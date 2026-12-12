@@ -239,7 +239,8 @@ def run(h: Hall, pk: list[dict], provider: str | None = None, out_dir: Path | No
 
 
 def _key(r: dict) -> tuple:
-    return r['id'], r.get('kind'), r.get('prompt')
+    # 換了模型就重送：同一份結果檔只放同一個模型的回覆
+    return r['id'], r.get('kind'), r.get('prompt'), r.get('model')
 
 
 def _write(path: Path, rows: list[dict]) -> None:

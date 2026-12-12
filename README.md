@@ -102,10 +102,10 @@ python -m foundry expert stats                    # 各類別的一致率與放�
 
 ## 還沒做、或沒驗證的
 
-- **獨立重查只能不上網跑**：2026-12-12 用 gemini-4-hydrogen 實跑（2.5 Pro 已不開放新使用者）。免費金鑰的搜尋與讀網址額度是 0，
-  所以事實卡改問「說法和原句是否一致＋依自己所知」；換付費金鑰後把 `rules/recheck.yaml` 的 `tools` 改成 `[google_search, url_context]`。
-  免費層級每個模型**每天只有 20 次**（兩館一輪約 108 包，要分 5～6 天）；用完時程式直接停，沒送的包記在結果檔，
-  隔天用 `foundry recheck <館> --retry <結果檔>` 接著補。金鑰的專案開啟付費後就沒有這個上限，也能開搜尋與讀網址。
+- **獨立重查用 Gemini 3.8 Flash＋上網查證**（2026-12-12 起，金鑰的專案已開付費）：模型自己搜尋（google_search）、讀起草者列的網址（url_context），每包約 30 秒。
+  `rules/recheck.yaml` 的 `tools` 改成 `[]` 就不上網，事實卡改問「說法和原句是否一致＋依自己所知」。
+  不上網會出錯：同一題問 Willow 碼距 7 用幾顆，不上網答 97（理論值），上網讀論文答 101（含 4 顆洩漏消除位元），後者才對。
+  免費層級每個模型每天只有 20 次、也不能上網；遇到每日額度用完，程式直接停，沒送的包隔天用 `foundry recheck <館> --retry <結果檔>` 補。
 - **Gemini 金鑰放哪裡**（不要寫進 repo）：
   - GitHub 月排程：repo 的 Settings → Secrets and variables → Actions，新增 `GEMINI_API_KEY`。
   - Claude 雲端環境：環境設定的「網路密鑰」（Network secrets）存一筆，主機 `generativelanguage.googleapis.com`、標頭 `x-goog-api-key`、不加前綴；
