@@ -116,6 +116,15 @@ def test_gemini_call_shape(monkeypatch):
     assert seen['body']['generationConfig']['responseMimeType'] == 'application/json'
 
 
+def test_packets_carry_page_context(halls):
+    h = halls['semi']
+    uses = recheck._page_uses(h, h.cards['F-SEMI-0005'])          # 卡片標題只有「曝光光源波長」：要附頁面上的寫法
+    assert '〔題目〕最先進的曝光機' in uses and uses.count('最先進的曝光機') == 1
+    seg = next(x for x in h.segments if x.uid == 'semi_v3:u4.frontier.hero.deeds[1]')
+    assert '瑞利男爵' in recheck._with_context(h, seg)               # 人物事蹟補上是誰
+    assert 'problems' in recheck._card_prompt(h.cards['F-SEMI-0005'], '2026-12-12', h)
+
+
 def test_retry_resends_only_failed_packets(monkeypatch, tmp_path):
     monkeypatch.setenv('GEMINI_API_KEY', 'dummy')
     f = tmp_path / 'r.jsonl'

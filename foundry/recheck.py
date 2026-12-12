@@ -28,6 +28,8 @@ PROMPT_CARD = """你是獨立的事實查核者。只根據你讀得到的原始
 今天是 {today}。
 
 說法：{claim}
+頁面上怎麼寫（卡片標題只是主題，要查的是這些寫法裡用到這張卡的數字與說法；寫得簡短本身不算問題）：
+{uses}
 層級：{layer}（原理＝不太會變；現況＝會隨時間變，要帶年份；前沿＝研究中）
 類型：{type}{attribution}
 說法裡的數字：{numbers}
@@ -37,7 +39,8 @@ PROMPT_CARD = """你是獨立的事實查核者。只根據你讀得到的原始
 
 請只回一個 JSON 物件：
 {{"verdict": "正確|不精確|過期|缺歸屬|錯誤|查不到", "quote": "你在來源裡讀到、支持你判斷的原句（原文照抄）",
-  "source": "原句出自哪裡（網址或書目）", "year": "這個說法成立的年份", "fix": "如果不是正確，建議怎麼改寫（繁體中文）",
+  "source": "原句出自哪裡（網址或書目）", "problems": ["不是正確時，每個具體問題一句話（哪個數字、哪個字錯）"],
+  "year": "這個說法成立的年份", "fix": "如果不是正確，建議怎麼改寫（繁體中文）",
   "confidence": 0 到 1 之間的數字}}
 「查不到」只能在你確實找過原始來源、仍找不到時使用。"""
 
@@ -47,6 +50,8 @@ PROMPT_CARD_OFFLINE = """你是獨立的事實查核者，但這次不能上網�
 今天是 {today}。
 
 說法：{claim}
+頁面上怎麼寫（卡片標題只是主題，要查的是這些寫法裡用到這張卡的數字與說法；寫得簡短本身不算問題）：
+{uses}
 層級：{layer}（原理＝不太會變；現況＝會隨時間變，要帶年份；前沿＝研究中）
 類型：{type}{attribution}
 說法裡的數字：{numbers}
@@ -88,11 +93,45 @@ def _tools(cfg: dict) -> list[str]:
     return list(g.get('tools') or []) + (['google_search'] if g.get('google_search') else [])
 
 
-def _card_prompt(c, today: str) -> str:
+def _with_context(h: Hall, s) -> str:
+    """片段單獨看會缺主詞的，補上前後文：人物卡的事蹟補上是誰。"""
+    m = re.match(r'(.+\.hero)\.(.+)$', s.path)
+    if not m or m.group(2) in ('name', 'en'):
+        return s.text
+    base = m.group(1)
+    f = {x.path[len(base) + 1:]: x.text for x in h.segments
+         if x.page == s.page and x.path.startswith(base + '.') and '@v' not in x.path}
+    who = '，'.join(v for v in (f.get('name'), f.get('en'), f.get('yrs'), f.get('role')) if v)
+    return f'（人物卡「{who}」的一句）{s.text}' if who else s.text
+
+
+def _page_uses(h: Hall | None, c, n: int = 3, width: int = 300) -> str:
+    """這張卡在頁面上怎麼被用：依 used_in 找題目與片段；沒標的話用數字與關鍵詞反查。"""
+    if h is None:
+        return '（沒有附上）'
+    from .deps import _matches, discover
+    pre = [p for p in c.used_in if p != '*']
+    out = []
+    for i in h.items:
+        if '@v' not in i.path and any(_matches(i.path, p) for p in pre):
+            out.append(f'〔題目〕{i.stem}' + ('（選項：' + '／'.join(map(str, i.options)) + '）' if i.options else '')
+                       + (f'（說明：{i.why}）' if i.why else ''))
+    segs = [x for x in h.segments if '@v' not in x.path and any(_matches(x.path, p) for p in pre)]
+    if not out and not segs:
+        segs = [hit.segment for hit in discover(h, c) if '@v' not in hit.segment.path]
+    for x in segs:
+        t = _with_context(h, x)
+        if not any(x.text in o for o in out):   # 題目的題幹、說明本身也是片段：已經附在題目裡就不重複
+            out.append(t)
+    out = [o if len(o) <= width else o[:width] + '…' for o in dict.fromkeys(out)]
+    return '\n'.join(f'- {o}' for o in out[:n]) or '（沒有標出用在哪裡）'
+
+
+def _card_prompt(c, today: str, h: Hall | None = None) -> str:
     # 不能上網時（例如免費金鑰沒有搜尋額度），改問「說法和原句是否一致＋依自己所知」
     tmpl = PROMPT_CARD if _tools(load_rules('recheck')) else PROMPT_CARD_OFFLINE
     return tmpl.format(
-        today=today, claim=c.title, layer=c.layer, type=c.type,
+        today=today, claim=c.title, uses=_page_uses(h, c), layer=c.layer, type=c.type,
         attribution=f'（說的人：{"、".join(c.attribution)}）' if c.attribution else '',
         numbers='、'.join(map(str, c.numbers)) or '（無）', sources='；'.join(c.sources) or '（無）',
         url=c.url or '（無）', quote=c.quote or '（無）')
@@ -127,7 +166,7 @@ def packets(h: Hall, units: list[Unit], today: str, blind_all: bool = False) -> 
         if u.route != 'C' or u.needs != 'recheck':
             continue
         if u.kind == 'card':
-            out.append({'id': u.id, 'kind': 'card', 'prompt': _card_prompt(h.cards[u.id], today), 'why': u.why})
+            out.append({'id': u.id, 'kind': 'card', 'prompt': _card_prompt(h.cards[u.id], today, h), 'why': u.why})
         elif u.kind == 'item':
             i = items[u.id]
             text = i.stem + ('\n選項：' + '／'.join(i.options) if i.options else '') + (f'\n說明：{i.why}' if i.why else '')
@@ -139,7 +178,7 @@ def packets(h: Hall, units: list[Unit], today: str, blind_all: bool = False) -> 
                 t = next((t for t in h.teaching if u.id.endswith(':' + t['id'])), None)
                 text = _teaching_text(h, t) if t else u.label
             else:
-                text = s.text
+                text = _with_context(h, s)
             out.append({'id': u.id, 'kind': 'text', 'why': u.why,
                         'prompt': PROMPT_TEXT.format(today=today, text=text, cards=_cards_text(h, u.cards))})
     for i in h.items:
@@ -212,7 +251,11 @@ def ask_gemini(prompt: str, cfg: dict, transport=None) -> dict:
                                  headers={'Content-Type': 'application/json', 'x-goog-api-key': key})
     send = transport or _send_with_retry
     data = json.loads(send(req))
-    text = ''.join(p.get('text', '') for p in data['candidates'][0]['content']['parts'] if not p.get('thought'))
+    cand = (data.get('candidates') or [{}])[0]
+    parts = (cand.get('content') or {}).get('parts')
+    if not parts:   # 例如 finishReason＝MAX_TOKENS、SAFETY：沒有內容，記下原因，之後 --retry
+        raise RuntimeError(f'Gemini 沒有回內容（finishReason：{cand.get("finishReason", "?")}）')
+    text = ''.join(p.get('text', '') for p in parts if not p.get('thought'))
     return _parse_json(text)
 
 
