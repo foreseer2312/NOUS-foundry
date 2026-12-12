@@ -48,3 +48,375 @@
   recommend: {key: '', by: A3, why: 建議抽 u2、u5、u6，這三段和這次查到的新論文最相關。}
   covers: [u2.research, u5.research, u6.research]
   status: pending
+- id: R1
+  to: 專家
+  title: F-QC-0004：獨立重查和原文不一致
+  brief: 卡片：中研院 2025 年 6 月以 8 吋晶圓機台做出超導量子位元。獨立重查：不精確。「雷射微調頻率」技術是中研院於 2026 年 1 月發表 20 位元超導量子電腦時公布的成果，2025 年 6 月發布 8 吋晶圓製程成果時並未包含此項技術。重查者建議改成：中央研究院在 2025 年成功以八吋晶圓機台製作高品質超導量子位元，並揭牌首座量子晶片製程研發平台（雷射微調位元頻率技術則於 2026 年初發表 20 位元系統時公布）。來源原句：「中央研究院今（10）日發表量子電腦晶片製程科學研發成果，不僅成功以8吋晶圓機台製作高品質超導量子位元，也揭牌國內首座量子晶片製程研發平台與量子計算測試平台。」（中央研究院新聞訊息《中研院發布量子晶片製程科學成果 揭牌兩項研發平台 推動臺灣量子科技研發》（2025-06-10））。
+  options:
+  - key: '1'
+    label: 照重查的建議改（開變更單）
+  - key: '2'
+    label: 維持原文（重查者錯了）
+  - key: '3'
+    label: 再找一個讀者重讀來源
+  covers: []
+  cards:
+  - F-QC-0004
+  status: pending
+  origin: recheck
+  source: F-QC-0004
+- id: R2
+  to: 專家
+  title: F-QC-0020：獨立重查和原文不一致
+  brief: 卡片：卡諾 1824 年《論火的動力》：熱機與冷凍的理論上限。獨立重查：錯誤。卡諾在 1824 年並未算出 (Th − Tc) ÷ Tc 這一公式；當時絕對溫標尚未建立（克耳文於 1848 年提出），卡諾在書中亦坦承尚不知道動力與溫度的具體函數關係，該公式是克勞修斯等人於 1850 年代完善熱力學第二定律後才推導出的。重查者建議改成：修正為：卡諾在 1824 年提出了理想可逆循環與冷凍逆循環的極限原理，後續熱力學家（克勞修斯等人於 1850 年代）據此確立了理論下限公式：每從低溫 Tc（絕對溫度）搬走 1 J 的熱到高溫 Th，至少要花 (Th − Tc) ÷ Tc 的功。來源原句：「Dans la chute du calorique la puissance motrice augmente sans doute avec la différence de température entre le corps chaud et le corps froid ; mais nous ignorons si elle est proportionnelle à cette différence. [...] À cette époque il n'existait pas encore de relation mathématique entre la puissance mécanique maximale théorique et la différence de température.」（https://journals.openedition.org/bibnum/858）。
+  options:
+  - key: '1'
+    label: 照重查的建議改（開變更單）
+  - key: '2'
+    label: 維持原文（重查者錯了）
+  - key: '3'
+    label: 再找一個讀者重讀來源
+  covers: []
+  cards:
+  - F-QC-0020
+  status: pending
+  origin: recheck
+  source: F-QC-0020
+- id: R3
+  to: 第二位讀者（重讀來源）
+  title: quantum_v3:u1.proof[1].items.D：獨立重查找不到根據
+  brief: 重查者查不到；要另一個讀者重讀來源才能下結論（E-SEMI-07）。
+  options:
+  - key: '1'
+    label: 照重查的建議改（開變更單）
+  - key: '2'
+    label: 維持原文（重查者錯了）
+  - key: '3'
+    label: 再找一個讀者重讀來源
+  covers:
+  - u1.proof[1].items.D
+  cards: []
+  status: pending
+  origin: recheck
+  source: quantum_v3:u1.proof[1].items.D
+- id: R4
+  to: 專家
+  title: quantum_v3:u5.dec.gaps[0]：獨立重查和原文不一致
+  brief: 獨立重查：不精確。「缺陷常會自己飄走」描述不精確，微觀物理上並非缺陷在實體空間中移動，而是材料介電層中的兩能階系統（TLS）缺陷躍遷頻率隨時間隨機漂移（spectral diffusion）脫離與量子位元的共振，且未向高中生指明這是超導量子計算脈絡。重查者建議改成：說明：超導量子位元材料中的兩能階缺陷，其共振頻率常會隨時間漂移而脫離共振（使 T1 恢復）。先在排程避開該位元、持續追蹤監測，既不讓使用者拿到不知情的壞數據，也不必為一顆位元波動耗時將整台稀釋冷凍機回溫。來源原句：「These defects fluctuate stochastically in frequency over time, drifting in and out of resonance with the qubit.」（Physical Review Letters 121, 090502 (2018) / arXiv:1809.01043 (Fluctuations of Energy-Relaxation Times in Superconducting Qubits)）。
+  options:
+  - key: '1'
+    label: 照重查的建議改（開變更單）
+  - key: '2'
+    label: 維持原文（重查者錯了）
+  - key: '3'
+    label: 再找一個讀者重讀來源
+  covers:
+  - u5.dec.gaps[0]
+  cards: []
+  status: pending
+  origin: recheck
+  source: quantum_v3:u5.dec.gaps[0]
+- id: R5
+  to: 第二位讀者（重讀來源）
+  title: quantum_v3:u8.dec.gaps[0]：獨立重查找不到根據
+  brief: 重查者查不到；要另一個讀者重讀來源才能下結論（E-SEMI-07）。
+  options:
+  - key: '1'
+    label: 照重查的建議改（開變更單）
+  - key: '2'
+    label: 維持原文（重查者錯了）
+  - key: '3'
+    label: 再找一個讀者重讀來源
+  covers:
+  - u8.dec.gaps[0]
+  cards: []
+  status: pending
+  origin: recheck
+  source: quantum_v3:u8.dec.gaps[0]
+- id: R6
+  to: 第二位讀者（重讀來源）
+  title: quantum_v3:u8.proof[0].items.C：獨立重查找不到根據
+  brief: 重查者查不到；要另一個讀者重讀來源才能下結論（E-SEMI-07）。
+  options:
+  - key: '1'
+    label: 照重查的建議改（開變更單）
+  - key: '2'
+    label: 維持原文（重查者錯了）
+  - key: '3'
+    label: 再找一個讀者重讀來源
+  covers:
+  - u8.proof[0].items.C
+  cards: []
+  status: pending
+  origin: recheck
+  source: quantum_v3:u8.proof[0].items.C
+- id: R7
+  to: 專家
+  title: quantum:teaching:T5：獨立重查和原文不一致
+  brief: 獨立重查：缺歸屬。「每一步 1 毫秒」為教學設定的假設/估計值，原文直接寫為既定事實，未說明為假設情境且缺乏事實卡來源依據。重查者建議改成：再算量子電腦。步數約 0.785 × √N = 0.785 × 10⁶ ≈ 7.85 × 10⁵ 步；若假設每一步含錯誤更正約需 1 毫秒，則需 785 秒。步數少了一百多萬倍，時間卻沒有比較短。來源原句：「起草者設定的教學值（編號 T5，只是代號）：量子電腦每一步的時間（含誤差更正，樂觀），頁面取 1 ms」（起草者設定說明）。
+  options:
+  - key: '1'
+    label: 照重查的建議改（開變更單）
+  - key: '2'
+    label: 維持原文（重查者錯了）
+  - key: '3'
+    label: 再找一個讀者重讀來源
+  covers:
+  - teaching:T5
+  cards: []
+  status: pending
+  origin: recheck
+  source: quantum:teaching:T5
+- id: R8
+  to: 專家
+  title: quantum:teaching:T6：獨立重查和原文不一致
+  brief: '獨立重查：不精確。起草者說明「頁面取 100 us」，但頁面上的原文卻寫「T1 = 50 μs」，前後數值不一致；起草者根據 68 ± 13 μs 推算合理範圍為 55～81 μs，但設定的 50 μs 與 100 μs 皆落在該統計區間之外（100 μs 較接近 Willow 另一組隨機線路取樣晶片的 98 ± 32 μs）；量子硬體參數會隨時間演進，引用 Google Willow 處理器數據時應標註發表年份（2024 年）。重查者建議改成：內容：起草者設定的教學值（編號 T6，只是代號）：題目用的 T1 取 50 μs（便於高中生心算估計）
+
+    頁面上的原文：閘時間 20 ns、T1 = 50 μs。每個閘因為 T1 出錯的機率，大約是百分之幾？
+
+    起草者的參考：Google 於 2024 年發布的 Willow 處理器平均 T1 為 68 ± 13 μs（約 55 μs～81 μs，另有晶片樣本達 98 ± 32 μs），教學題目取 50 μs 作為合理數量級之估算值。來源原句：「It maintains the tunability of our previous architecture, Sycamore, while improving the average qubit lifetimes (T 1) from about 20 μs to 68 µs ± 13 µs.」（Google Research Blog (2024-12-09) "Making quantum error correction work" / Willow Spec Sheet）。'
+  options:
+  - key: '1'
+    label: 照重查的建議改（開變更單）
+  - key: '2'
+    label: 維持原文（重查者錯了）
+  - key: '3'
+    label: 再找一個讀者重讀來源
+  covers:
+  - teaching:T6
+  cards: []
+  status: pending
+  origin: recheck
+  source: quantum:teaching:T6
+- id: R9
+  to: 專家
+  title: quantum:teaching:T7：獨立重查和原文不一致
+  brief: 獨立重查：不精確。原文未交代訊號頻率（約 5 GHz）與初始室溫（約 300 K 下約有 1250 個熱光子）的前提，高中生無法得知 0.00125 的計算基準；此數值僅計算室溫熱光子經衰減後的殘留量，未說明尚未計入各溫區衰減器自身的熱雜訊，亦未標明出處依據。重查者建議改成：在典型 5 GHz 超導線路中，室溫（約 300 K）黑體輻射約有 1250 個熱光子；經過 60 dB 的衰減後，室溫傳入的熱光子剩下約 0.00125 個（若再計入各溫區衰減器自發的熱雜訊，總熱光子數仍維持在約 10⁻³ 量級）。來源原句：「This is because a total attenuation of at least ∼60 dB is required to reduce blackbody radiation present in cables at room temperature to a level corresponding to a thermal photon occupation number of a few 10⁻³.」（Sebastian Krinner et al., (2019), EPJ Quantum Technology, Section 2.2.1）。
+  options:
+  - key: '1'
+    label: 照重查的建議改（開變更單）
+  - key: '2'
+    label: 維持原文（重查者錯了）
+  - key: '3'
+    label: 再找一個讀者重讀來源
+  covers:
+  - teaching:T7
+  cards: []
+  status: pending
+  origin: recheck
+  source: quantum:teaching:T7
+- id: R10
+  to: 專家
+  title: quantum_v3:u1.research：獨立重查和原文不一致
+  brief: 原文：「2025 年的諾貝爾物理獎，頒給四十年前在這種電路上量到量子行為的三位物理學家。今天的問題是：同樣的電路，換成鉭、高品質矽基板這些新材料，相干時間還能再拉長多少？」。獨立重查：不精確。「今天」屬於隨時間改變的相對時間詞，未明確標註具體年份；「這種電路」代名詞指代不明，未具體寫出是指超導電路（含約瑟夫森接面）。重查者建議改成：2025 年的諾貝爾物理獎，頒給約四十年前在超導電路上量到量子行為的三位物理學家。截至 2026 年，物理學界關注的問題是：同樣的電路，換成鉭、高品質矽基板這些新材料，相干時間還能再拉長多少？。來源原句：「The Nobel Prize in Physics 2025 was awarded jointly to John Clarke, Michel H. Devoret and John M. Martinis 'for the discovery of macroscopic quantum mechanical tunnelling and energy quantisation in an electric circuit'.」（NobelPrize.org (The Nobel Prize in Physics 2025)）。
+  options:
+  - key: '1'
+    label: 照重查的建議改（開變更單）
+  - key: '2'
+    label: 維持原文（重查者錯了）
+  - key: '3'
+    label: 再找一個讀者重讀來源
+  covers:
+  - u1.research
+  cards: []
+  status: pending
+  origin: recheck
+  source: quantum_v3:u1.research
+  change:
+    '1':
+    - page: quantum_v3
+      old: 2025 年的諾貝爾物理獎，頒給四十年前在這種電路上量到量子行為的三位物理學家。今天的問題是：同樣的電路，換成鉭、高品質矽基板這些新材料，相干時間還能再拉長多少？
+      new: 2025 年的諾貝爾物理獎，頒給約四十年前在超導電路上量到量子行為的三位物理學家。截至 2026 年，物理學界關注的問題是：同樣的電路，換成鉭、高品質矽基板這些新材料，相干時間還能再拉長多少？
+- id: R11
+  to: 專家
+  title: quantum_v3:u3.research：獨立重查和原文不一致
+  brief: 原文：「要做到上千、上萬個量子位元，線會多到塞不進一台冷凍機。把控制電路直接做成能在 4 K 工作的晶片、少拉幾條線，是各國都在搶的題目。」。獨立重查：不精確。「各國都在搶的題目」屬於會隨時間改變的研發現況描述，未標註年份且表述過於口語籠統。重查者建議改成：要做到上千、上萬個量子位元，線會多到塞不進一台冷凍機。把控制電路直接做成能在 4 K 工作的晶片、少拉幾條線，是 2020 年代各國科研與產業團隊積極投入的關鍵技術。來源原句：「把量子位元的數位電路移至低溫，例如在4K或更低的溫度，除了可以大幅減少高頻線的數量，還可以直接在致冷設備的低溫層以微弱訊號對量子位元進行控制甚至讀取，降低熱負載並解決佈線問題……各國從國安、資安與商業的角度，都積極投入量子電腦技術開發。」（《科學人》2021年11月〈量子世代產學佈局〉）。
+  options:
+  - key: '1'
+    label: 照重查的建議改（開變更單）
+  - key: '2'
+    label: 維持原文（重查者錯了）
+  - key: '3'
+    label: 再找一個讀者重讀來源
+  covers:
+  - u3.research
+  cards: []
+  status: pending
+  origin: recheck
+  source: quantum_v3:u3.research
+  change:
+    '1':
+    - page: quantum_v3
+      old: 要做到上千、上萬個量子位元，線會多到塞不進一台冷凍機。把控制電路直接做成能在 4 K 工作的晶片、少拉幾條線，是各國都在搶的題目。
+      new: 要做到上千、上萬個量子位元，線會多到塞不進一台冷凍機。把控制電路直接做成能在 4 K 工作的晶片、少拉幾條線，是 2020 年代各國科研與產業團隊積極投入的關鍵技術。
+- id: R12
+  to: 專家
+  title: quantum_v3:u4.research：獨立重查和原文不一致
+  brief: 原文：「每個量子位元都要好幾條線。有沒有辦法讓很多個量子位元共用一條線、或把控制電路直接搬進冰箱裡？」。獨立重查：不精確。「每個量子位元都要好幾條線」說法過於絕對，此配線瓶頸主要存在於超導或半導體自旋等固態量子硬體，離子阱或光學量子位元等系統並非如此。重查者建議改成：以超導等固態系統來說，每個量子位元通常都要好幾條線。有沒有辦法讓很多個量子位元共用一條線、或把控制電路直接搬進冰箱裡？。來源原句：「In superconducting and spin-qubit systems, each qubit typically requires multiple coaxial cables for control and readout, creating a severe wiring bottleneck inside the dilution refrigerator.」（IEEE Spectrum / Nature Electronics（關於低溫量子計算布線瓶頸與 cryo-CMOS 控制晶片綜述））。
+  options:
+  - key: '1'
+    label: 照重查的建議改（開變更單）
+  - key: '2'
+    label: 維持原文（重查者錯了）
+  - key: '3'
+    label: 再找一個讀者重讀來源
+  covers:
+  - u4.research
+  cards: []
+  status: pending
+  origin: recheck
+  source: quantum_v3:u4.research
+  change:
+    '1':
+    - page: quantum_v3
+      old: 每個量子位元都要好幾條線。有沒有辦法讓很多個量子位元共用一條線、或把控制電路直接搬進冰箱裡？
+      new: 以超導等固態系統來說，每個量子位元通常都要好幾條線。有沒有辦法讓很多個量子位元共用一條線、或把控制電路直接搬進冰箱裡？
+- id: R13
+  to: 專家
+  title: quantum_v3:u7.research：獨立重查和原文不一致
+  brief: 原文：「找出 SWAP 最少的排法，本身就是一個很難的搜尋問題。現在的編譯器用啟發式的方法和機器學習去猜；能不能有更好的保證？」。獨立重查：不精確。「現在」為隨時間變化的模糊時間詞，未標註具體年份；未指明該問題屬於「量子計算的量子電路編譯（qubit routing）」領域，高中生讀者易缺乏背景脈絡；指出編譯器依賴啟發式方法與機器學習，但未明確指出是哪些編譯器（如 Qiskit 等）或提出此說法的文獻歸屬。重查者建議改成：在量子計算中，找出讓量子線路插入 SWAP 閘最少的排法，在理論上已被證明是 NP-hard 的困難問題。截至 2026 年，主流量子編譯器（如 Qiskit）多採用啟發式演算法（如 SABRE）或機器學習模型來尋找可行解，而學界仍在探索能否提供更好的理論近似保證。來源原句：「Finding an optimal mapping with minimum SWAP count has been proven NP-complete (Siraichi et al., 2018)... The workhorse algorithm is SABRE (Swap-Based Bidirectional heuristic search), Qiskit's default router. ... Existing heuristic methods rely on local rules with limited lookahead, while recent learning-based approaches often treat routing as a generic sequential decision problem」（Siraichi et al. (ASPLOS 2018) / QAP-Router (2026)）。
+  options:
+  - key: '1'
+    label: 照重查的建議改（開變更單）
+  - key: '2'
+    label: 維持原文（重查者錯了）
+  - key: '3'
+    label: 再找一個讀者重讀來源
+  covers:
+  - u7.research
+  cards: []
+  status: pending
+  origin: recheck
+  source: quantum_v3:u7.research
+  change:
+    '1':
+    - page: quantum_v3
+      old: 找出 SWAP 最少的排法，本身就是一個很難的搜尋問題。現在的編譯器用啟發式的方法和機器學習去猜；能不能有更好的保證？
+      new: 在量子計算中，找出讓量子線路插入 SWAP 閘最少的排法，在理論上已被證明是 NP-hard 的困難問題。截至 2026 年，主流量子編譯器（如 Qiskit）多採用啟發式演算法（如 SABRE）或機器學習模型來尋找可行解，而學界仍在探索能否提供更好的理論近似保證。
+- id: R14
+  to: 專家
+  title: quantum_v3:u8.research：獨立重查和原文不一致
+  brief: 原文：「2019 年 Google 研究者的估計是：破解 2048 位元的 RSA 加密，要 2,000 萬個有雜訊的量子位元；2025 年同一位研究者的新估計降到不到 100 萬個。2026 年又有預印本宣稱，換一種編碼可以不到 10 萬個。演算法和誤差更正的進步，讓這條線一直在移動。」。獨立重查：缺歸屬。未指明 2019 年與 2025 年估計的具體研究者姓名（Google 研究員 Craig Gidney，2019 年係與 Martin Ekerå 合著）；2026 年指出更換編碼可降至 10 萬個量子位元以下的預印本未具名發表團隊（Iceberg Quantum 團隊）。重查者建議改成：2019 年 Google 研究員 Craig Gidney 等人的估計是：破解 2048 位元的 RSA 加密，要 2,000 萬個有雜訊的量子位元；2025 年 Gidney 的新估計降到不到 100 萬個。2026 年 Iceberg Quantum 團隊又有預印本宣稱，換用量子 LDPC 編碼可以不到 10 萬個。演算法和誤差更正的進步，讓這條線一直在移動。來源原句：「In Gidney+Ekerå 2019, I co-published an estimate stating that 2048 bit RSA integers could be factored in eight hours by a quantum computer with 20 million noisy qubits. In this paper, I substantially reduce the number of qubits required. I estimate that a 2048 bit RSA integer could be factored in less than a week by a quantum computer with less than a million noisy qubits.」（Craig Gidney, "How to factor 2048 bit RSA integers with less than a million noisy qubits", arXiv:2505.15917 (2025)）。
+  options:
+  - key: '1'
+    label: 照重查的建議改（開變更單）
+  - key: '2'
+    label: 維持原文（重查者錯了）
+  - key: '3'
+    label: 再找一個讀者重讀來源
+  covers:
+  - u8.research
+  cards: []
+  status: pending
+  origin: recheck
+  source: quantum_v3:u8.research
+  change:
+    '1':
+    - page: quantum_v3
+      old: 2019 年 Google 研究者的估計是：破解 2048 位元的 RSA 加密，要 2,000 萬個有雜訊的量子位元；2025 年同一位研究者的新估計降到不到 100 萬個。2026 年又有預印本宣稱，換一種編碼可以不到 10 萬個。演算法和誤差更正的進步，讓這條線一直在移動。
+      new: 2019 年 Google 研究員 Craig Gidney 等人的估計是：破解 2048 位元的 RSA 加密，要 2,000 萬個有雜訊的量子位元；2025 年 Gidney 的新估計降到不到 100 萬個。2026 年 Iceberg Quantum 團隊又有預印本宣稱，換用量子 LDPC 編碼可以不到 10 萬個。演算法和誤差更正的進步，讓這條線一直在移動。
+- id: R15
+  to: 專家
+  title: quantum_v3:u5.field：獨立重查和原文不一致
+  brief: 原文：「中央研究院 20 位元系統的相干時間，從上一代的 15 到 30 微秒提升到 530 微秒（2026 年 1 月公布）。」。獨立重查：不精確。相干時間（T1）是指「量子位元」的物理特性指標，而非指「整個系統」的相干時間，且原文「上一代」未指明為 5 位元時期；宣稱未明確標示出處歸屬，應註明為中研院官方公布之數據。重查者建議改成：中央研究院於 2026 年 1 月公布，其超導量子電腦的量子位元相干時間（T1），從 5 位元時期的 15 到 30 微秒提升至 530 微秒。來源原句：「在關鍵突破方面，研究團隊成功將量子位元的相干時間(T1)，從5位元時期的15-30微秒(µs)，推升至530微秒，大幅強化量子狀態的穩定度」（中央研究院新聞訊息《中研院發表20位元超導量子電腦製程實力躋身全球領先行列》（2026-01-29））。
+  options:
+  - key: '1'
+    label: 照重查的建議改（開變更單）
+  - key: '2'
+    label: 維持原文（重查者錯了）
+  - key: '3'
+    label: 再找一個讀者重讀來源
+  covers:
+  - u5.field
+  cards: []
+  status: pending
+  origin: recheck
+  source: quantum_v3:u5.field
+  change:
+    '1':
+    - page: quantum_v3
+      old: 中央研究院 20 位元系統的相干時間，從上一代的 15 到 30 微秒提升到 530 微秒（2026 年 1 月公布）。
+      new: 中央研究院於 2026 年 1 月公布，其超導量子電腦的量子位元相干時間（T1），從 5 位元時期的 15 到 30 微秒提升至 530 微秒。
+- id: R16
+  to: 專家
+  title: quantum_v3:u5.frontier.hero.deeds[2]：獨立重查和原文不一致
+  brief: 原文：「2022 年，三位用實驗驗證它的物理學家獲得諾貝爾物理獎；他本人在 1990 年過世，沒能等到。」。獨立重查：不精確。實驗並非「驗證」貝爾不等式成立，而是「檢驗」並證實量子系統「違反了貝爾不等式」，寫「驗證它」容易造成物理概念上的誤解。重查者建議改成：2022 年，三位用實驗檢驗它並證實違反該不等式的物理學家獲得諾貝爾物理獎；他本人在 1990 年過世，沒能等到。來源原句：「for experiments with entangled photons, establishing the violation of Bell inequalities and pioneering quantum information science」（NobelPrize.org (The Nobel Prize in Physics 2022)）。
+  options:
+  - key: '1'
+    label: 照重查的建議改（開變更單）
+  - key: '2'
+    label: 維持原文（重查者錯了）
+  - key: '3'
+    label: 再找一個讀者重讀來源
+  covers:
+  - u5.frontier.hero.deeds[2]
+  cards: []
+  status: pending
+  origin: recheck
+  source: quantum_v3:u5.frontier.hero.deeds[2]
+  change:
+    '1':
+    - page: quantum_v3
+      old: 2022 年，三位用實驗驗證它的物理學家獲得諾貝爾物理獎；他本人在 1990 年過世，沒能等到。
+      new: 2022 年，三位用實驗檢驗它並證實違反該不等式的物理學家獲得諾貝爾物理獎；他本人在 1990 年過世，沒能等到。
+- id: R17
+  to: 專家
+  title: quantum_v3:u6.field：獨立重查和原文不一致
+  brief: 原文：「誤差更正目前以國際大廠與大學的研究為主；它需要的是數學、資訊與物理的底子，不一定要有實驗室。」。獨立重查：缺歸屬。「目前」為隨時間變動的說法，未標註具體年份；宣稱「以國際大廠與大學的研究為主」及「不一定要有實驗室」為現況陳述與專家觀點，卻未說明是由誰或哪份調查提出，且缺乏事實卡來源；未指明此處為「量子誤差更正」，若對象是高中生容易與古典通訊的錯誤更正碼混淆。重查者建議改成：截至 2026 年，量子誤差更正的研究以國際大廠與大學為主；學者指出，投入這項研究需要扎實的數學、資訊與物理基礎，若從事理論或演算法研究，不一定需要自建實驗室。
+  options:
+  - key: '1'
+    label: 照重查的建議改（開變更單）
+  - key: '2'
+    label: 維持原文（重查者錯了）
+  - key: '3'
+    label: 再找一個讀者重讀來源
+  covers:
+  - u6.field
+  cards: []
+  status: pending
+  origin: recheck
+  source: quantum_v3:u6.field
+  change:
+    '1':
+    - page: quantum_v3
+      old: 誤差更正目前以國際大廠與大學的研究為主；它需要的是數學、資訊與物理的底子，不一定要有實驗室。
+      new: 截至 2026 年，量子誤差更正的研究以國際大廠與大學為主；學者指出，投入這項研究需要扎實的數學、資訊與物理基礎，若從事理論或演算法研究，不一定需要自建實驗室。
+- id: R18
+  to: 專家
+  title: quantum_v3:u6.frontier.hook：獨立重查和原文不一致
+  brief: '原文：「1950 年代的電腦用真空管，燒壞是家常便飯。有一個人問了一個根本的問題：如果每個零件都可能出錯，整台機器還有可能可靠嗎？他的答案，七十年後成了量子電腦的希望。」。獨立重查：缺歸屬。未指明提出該根本問題與理論的「那個人」為數學家約翰·馮·諾伊曼（John von Neumann），缺少發言者歸屬；未載明該觀點提出的年份（1952 年演講、1956 年論文發表）以及其「答案」具體指容錯計算（冗餘與閾值）架構。重查者建議改成：1950 年代的電腦用真空管，燒壞是家常便飯。數學家馮·諾伊曼（John von Neumann）在 1952 年提出了一個根本問題：如果每個零件都可能出錯，整台機器還有可能可靠嗎？他提出的容錯計算理論，七十年後成了量子電腦克服雜訊的希望。來源原句：「In these lectures, von Neumann tackled a problem that remains fundamental to computing: How can you build a reliable machine out of components that are themselves prone to failure? ... This shows that quantum computers can be made fault-tolerant, as an analogue to von Neumann''s threshold theorem for classical computation.」（John von Neumann, "Lectures on Probabilistic Logics and the Synthesis of Reliable Organisms from Unreliable Components" (Caltech, 1952; Automata Studies, 1956) 與 Wikipedia: Threshold theorem）。'
+  options:
+  - key: '1'
+    label: 照重查的建議改（開變更單）
+  - key: '2'
+    label: 維持原文（重查者錯了）
+  - key: '3'
+    label: 再找一個讀者重讀來源
+  covers:
+  - u6.frontier.hook
+  cards: []
+  status: pending
+  origin: recheck
+  source: quantum_v3:u6.frontier.hook
+  change:
+    '1':
+    - page: quantum_v3
+      old: 1950 年代的電腦用真空管，燒壞是家常便飯。有一個人問了一個根本的問題：如果每個零件都可能出錯，整台機器還有可能可靠嗎？他的答案，七十年後成了量子電腦的希望。
+      new: 1950 年代的電腦用真空管，燒壞是家常便飯。數學家馮·諾伊曼（John von Neumann）在 1952 年提出了一個根本問題：如果每個零件都可能出錯，整台機器還有可能可靠嗎？他提出的容錯計算理論，七十年後成了量子電腦克服雜訊的希望。
+- id: R19
+  to: 第二位讀者（重讀來源）
+  title: quantum_v3:u7.case.data[2][0]：獨立重查找不到根據
+  brief: 原文：「編譯器目前的排法」。重查者查不到；要另一個讀者重讀來源才能下結論（E-SEMI-07）。
+  options:
+  - key: '1'
+    label: 照重查的建議改（開變更單）
+  - key: '2'
+    label: 維持原文（重查者錯了）
+  - key: '3'
+    label: 再找一個讀者重讀來源
+  covers:
+  - u7.case.data[2][0]
+  cards: []
+  status: pending
+  origin: recheck
+  source: quantum_v3:u7.case.data[2][0]

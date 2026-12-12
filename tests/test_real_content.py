@@ -44,5 +44,5 @@ def test_triage_matches_trial_shape(halls, gate_results):
     assert by_id['quantum_v3:u3.proof[0].items.B'].needs == 'expert'
     assert by_id['quantum_v3:u2.research'].decision == 'H4'
     assert by_id['F-QC-0013'].route == 'C'
-    # 已經決定的 H3 不再擋 u8
-    assert by_id['quantum_v3:u8.research'].decision == ''
+    # 已經決定的 H3 不再擋 u8（u8 若還有別張待決定的卡，例如獨立重查建的 R 卡，照擋）
+    assert by_id['quantum_v3:u8.research'].decision != 'H3'

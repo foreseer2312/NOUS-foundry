@@ -365,7 +365,8 @@ def judge(row: dict, h: Hall, cfg: dict | None = None) -> dict:
         if card and card.is_claim and cfg['close_when'].get('claims_need_quote') and not r.get('quote'):
             return {'id': row['id'], 'result': 'expert', 'why': '說是正確，但宣稱或推估沒附原句（E-SEMI-08）'}
         return {'id': row['id'], 'result': 'close', 'why': f'獨立重查：{v}', 'quote': r.get('quote', ''), 'source': r.get('source', '')}
-    return {'id': row['id'], 'result': 'expert', 'why': f'獨立重查：{v}。{"；".join(r.get("problems", []))}'.strip('。；'),
+    probs = '；'.join(str(x).strip().rstrip('。；') for x in r.get('problems') or [] if str(x).strip())
+    return {'id': row['id'], 'result': 'expert', 'why': f'獨立重查：{v}' + (f'。{probs}' if probs else ''),
             'fix': r.get('fix', ''), 'quote': r.get('quote', ''), 'source': r.get('source', '')}
 
 
@@ -382,9 +383,12 @@ def draft_decisions(h: Hall, judged: list[dict], start: int = 1) -> list[dict]:
         # 送的是頁面上的一段、又有建議改寫：專家選「照建議改」時，直接開這段的變更單
         change = {'1': [{'page': s.page, 'old': s.text, 'new': j['fix']}]} if s and j.get('fix') and j['fix'] != s.text else None
         out.append({
-            'id': f'R{n}', 'to': '專家', 'title': f'{j["id"]}：獨立重查和原文不一致',
-            'brief': j['why'] + (f'。重查者建議改成：{j["fix"]}' if j.get('fix') else '')
-            + (f'。來源原句：「{j["quote"]}」（{j.get("source", "")}）' if j.get('quote') else ''),
+            'id': f'R{n}', 'to': '專家' if j['result'] == 'expert' else '第二位讀者（重讀來源）',
+            'title': f'{j["id"]}：' + ('獨立重查和原文不一致' if j['result'] == 'expert' else '獨立重查找不到根據'),
+            'brief': '。'.join(x.rstrip('。；') for x in (
+                f'原文：「{s.text}」' if s else (f'卡片：{h.cards[j["id"]].title}' if j['id'] in h.cards else ''),
+                j['why'], f'重查者建議改成：{j["fix"]}' if j.get('fix') else '',
+                f'來源原句：「{j["quote"]}」（{j.get("source", "")}）' if j.get('quote') else '') if x) + '。',
             'options': [{'key': '1', 'label': '照重查的建議改（開變更單）'}, {'key': '2', 'label': '維持原文（重查者錯了）'},
                         {'key': '3', 'label': '再找一個讀者重讀來源'}],
             'covers': [path] if path else [], 'cards': [j['id']] if j['id'] in h.cards else [],
@@ -397,12 +401,18 @@ def load_results(path: Path) -> list[dict]:
     return [json.loads(l) for l in path.read_text(encoding='utf-8').splitlines() if l.strip()]
 
 
+DECISIONS_HEAD = """# 給真人的決策卡。covers：這張卡蓋到的內容路徑；決定前，這些內容在分流裡一律是「送專家」
+# R 開頭的由獨立重查判讀後建立（foundry recheck <館> --judge <結果檔> --save）；change：選這個選項就開的變更單
+"""
+
+
 def save_decisions(h: Hall, drafts: list[dict]) -> list[str]:
+    """把草稿接在 decisions.yaml 後面：不重寫原有內容（保留人寫的註解與格式）；同一個項目已有決策卡就跳過。"""
     p = h.root / 'decisions.yaml'
     cur = yamlio.read(p, []) or []
     have = {d['id'] for d in cur}
     seen = {d.get('source') for d in cur if d.get('source')}
-    added = []
+    new = []
     for d in drafts:
         if d.get('source') in seen:   # 同一個項目已經有決策卡（重複判讀同一份結果）
             continue
@@ -410,7 +420,12 @@ def save_decisions(h: Hall, drafts: list[dict]) -> list[str]:
             d['id'] = f'R{int(d["id"][1:]) + 1}'
         have.add(d['id'])
         seen.add(d.get('source'))
-        cur.append(d)
-        added.append(d['id'])
-    yamlio.write(p, cur)
-    return added
+        new.append(d)
+    if new:
+        text = p.read_text(encoding='utf-8') if p.exists() else ''
+        if not cur:   # 空檔（或只有 []）：只留註解
+            text = ''.join(l for l in text.splitlines(keepends=True) if l.startswith('#')) or DECISIONS_HEAD
+        if text and not text.endswith('\n'):
+            text += '\n'
+        p.write_text(text + yamlio.dump(new), encoding='utf-8')
+    return [d['id'] for d in new]

@@ -156,7 +156,7 @@ def test_link_records_slug_without_losing_comments(sandbox):
 
 
 @pytest.mark.skipif(shutil.which('node') is None, reason='沒有 node')
-@pytest.mark.parametrize('bid,key', [('calib-001', 'calib1'), ('decide-quantum', 'decide-quantum')])
+@pytest.mark.parametrize('bid,key', [('calib-001', 'calib1'), ('decide-quantum', 'decide-quantum'), ('decide-semi', 'decide-semi')])
 def test_answer_page_end_to_end(sandbox, bid, key):
     """用瀏覽器像專家一樣答完，再把頁面存的作答匯入。"""
     b = expert.load_batch(bid, sandbox)
@@ -173,19 +173,26 @@ def test_answer_page_end_to_end(sandbox, bid, key):
     if bid == 'calib-001':
         assert yamlio.read(sandbox / 'rules/calibrated.yaml')['R-teaching-ratio']['value'] == 3
         assert 'quantum/H1' in r['decided']
+    elif bid == 'decide-semi':
+        assert len(r['decided']) == len(b['cards']) and all(x.startswith('semi/R') for x in r['decided'])
     else:
-        assert set(r['decided']) == {'quantum/H2', 'quantum/H4'}
+        assert {'quantum/H2', 'quantum/H4'} <= set(r['decided'])
+        assert all(x in ('quantum/H2', 'quantum/H4') or x.startswith('quantum/R') for x in r['decided'])   # R：獨立重查建的
 
 
 def test_recheck_decision_opens_change_when_expert_agrees(sandbox):
     from foundry import recheck
     from foundry.model import load_hall
     h = load_hall('quantum', sandbox)
-    s = next(x for x in h.segments if '@v' not in x.uid and '.hero.deeds[' in x.uid and x.page == 'quantum_v3')
+    taken = {d.get('source') for d in yamlio.read(h.root / 'decisions.yaml')}
+    s = next(x for x in h.segments if '@v' not in x.uid and '.hero.deeds[' in x.uid and x.page == 'quantum_v3' and x.uid not in taken)
     judged = [{'id': s.uid, 'result': 'expert', 'why': '獨立重查：缺歸屬', 'fix': s.text.rstrip('。') + '（2024 年）。'}]
     recheck.save_decisions(h, recheck.draft_decisions(h, judged))
     recheck.save_decisions(h, recheck.draft_decisions(h, judged))   # 同一份結果判讀兩次：不重複建卡
-    ds = [d for d in yamlio.read(h.root / 'decisions.yaml') if d.get('origin') == 'recheck']
+    text = (h.root / 'decisions.yaml').read_text(encoding='utf-8')
+    assert text.startswith('# 給真人的決策卡（量子館試跑') and "- {key: '1', label: 維持" in text   # 原有註解與格式不動
+    ds = [d for d in yamlio.read(h.root / 'decisions.yaml') if d.get('source') == s.uid]
+    assert '。。' not in ds[0]['brief'] and ds[0]['brief'].startswith('原文：「')
     assert len(ds) == 1 and ds[0]['source'] == s.uid and ds[0]['change']['1'][0]['old'] == s.text
     b = expert.load_batch('decide-quantum', sandbox)
     cid = f'quantum-{ds[0]["id"]}'

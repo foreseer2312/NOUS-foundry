@@ -1,0 +1,204 @@
+# 給真人的決策卡。covers：這張卡蓋到的內容路徑；決定前，這些內容在分流裡一律是「送專家」
+# R 開頭的由獨立重查判讀後建立（foundry recheck <館> --judge <結果檔> --save）；change：選這個選項就開的變更單
+- id: R1
+  to: 專家
+  title: F-SEMI-0015：獨立重查和原文不一致
+  brief: 卡片：室溫下的熱力學底線。獨立重查：不精確。內文混入了與蘭道爾熱力學極限無關的量子穿隧機率題目（厚度從 2 nm 變 1 nm，穿隧機率變成幾倍），且該題目缺少位能障高度等參數；說法標註之數字清單包含 59.5（通常指室溫 300 K 下次臨界擺幅的熱力學極限 59.5 mV/dec），但正文完全未出現該數字與相關說明。重查者建議改成：蘭道爾原理本身的敘述與計算皆正確（300 K 下 kT ln2 約為 2.87 × 10⁻²¹ J）。建議刪除混入的穿隧機率題目；若欲保留數字 59.5，應在正文補充室溫 300 K 下電晶體次臨界擺幅的玻茲曼極限約為 59.5 mV/dec，否則應自數字清單移除 59.5。來源原句：「This logical irreversibility is associated with physical irreversibility and requires a minimal heat generation, per machine cycle, typically of the order of kT for each irreversible function.」（Rolf Landauer, 'Irreversibility and Heat Generation in the Computing Process', IBM Journal of Research and Development, 5(3), pp. 183-191 (1961)）。
+  options:
+  - key: '1'
+    label: 照重查的建議改（開變更單）
+  - key: '2'
+    label: 維持原文（重查者錯了）
+  - key: '3'
+    label: 再找一個讀者重讀來源
+  covers: []
+  cards:
+  - F-SEMI-0015
+  status: pending
+  origin: recheck
+  source: F-SEMI-0015
+- id: R2
+  to: 專家
+  title: F-SEMI-0016：獨立重查和原文不一致
+  brief: '卡片：微影解析度。獨立重查：不精確。「半間距 35.7 nm」是特定條件（DUV 浸潤式微影 λ = 193 nm、NA = 1.35）下算出的極限值，說法中未標註任何波長與 NA 條件即寫入通論原理中，會誤導讀者以為此數值為普遍常數；起草者所附網址與原句為 High-NA EUV 機台（TWINSCAN EXE:5000，解析度 8 nm），與內文所引用的 193 nm 浸潤式計算案例（35.7 nm）彼此脫節且不匹配。重查者建議改成：將「最小週期變成 p = λ ／ (2NA)，半間距 35.7 nm——這就是 k₁ = 0.25 的由來」改寫為「最小週期變成 p = λ ／ (2NA)，對應半間距為 p / 2 = 0.25λ ／ NA——這就是單次曝光物理極限 k₁ = 0.25 的由來（例如波長 193 nm、NA 1.35 的浸潤式機台極限半間距即約為 35.7 nm）」，並更新相應來源連結。來源原句：「With fully tilted illumination, only the zero order and one first order are needed, the two can sit at opposite edges of the pupil, and the minimum pitch halves to λ/(2·NA). Half of that pitch is 0.25·λ/NA. ... At 193 nm and NA 1.35 that works out to about 35.7 nm half pitch.」（https://safeguard.sh/guides/photolithography/ (Photolithography Explained: Contact Printing to DUV Immersion and Overlay)；另見 ASML: https://www.asml.com/en/technology/all-about-microchips/the-rayleigh-criterion）。'
+  options:
+  - key: '1'
+    label: 照重查的建議改（開變更單）
+  - key: '2'
+    label: 維持原文（重查者錯了）
+  - key: '3'
+    label: 再找一個讀者重讀來源
+  covers: []
+  cards:
+  - F-SEMI-0016
+  status: pending
+  origin: recheck
+  source: F-SEMI-0016
+- id: R3
+  to: 專家
+  title: v3_opening:g11：獨立重查和原文不一致
+  brief: '獨立重查：不精確。「現在主流」屬於隨時間變化的動態說法，未標註年份或產業機構（如 SEMI）的統計歸屬；起草者所附事實卡 F-SEMI-0004 未列出任何來源與原句，且 F-SEMI-0002（Intel 4004）與本題內容不相干。重查者建議改成：題目改為：「目前（截至 2020 年代）半導體主流的 12 吋（300 毫米）晶圓，直徑大約多長？」。來源原句：「SEMI M1: Specification for Polished Single Crystal Silicon Wafers specifies the nominal diameter of 300 mm wafers (commonly referred to as 12-inch wafers) as 300.0 ± 0.2 mm.」（SEMI Standards (SEMI M1)）。'
+  options:
+  - key: '1'
+    label: 照重查的建議改（開變更單）
+  - key: '2'
+    label: 維持原文（重查者錯了）
+  - key: '3'
+    label: 再找一個讀者重讀來源
+  covers:
+  - g11
+  cards: []
+  status: pending
+  origin: recheck
+  source: v3_opening:g11
+- id: R4
+  to: 第二位讀者（重讀來源）
+  title: semi:teaching:S2：獨立重查找不到根據
+  brief: 重查者查不到；要另一個讀者重讀來源才能下結論（E-SEMI-07）。
+  options:
+  - key: '1'
+    label: 照重查的建議改（開變更單）
+  - key: '2'
+    label: 維持原文（重查者錯了）
+  - key: '3'
+    label: 再找一個讀者重讀來源
+  covers:
+  - teaching:S2
+  cards: []
+  status: pending
+  origin: recheck
+  source: semi:teaching:S2
+- id: R5
+  to: 第二位讀者（重讀來源）
+  title: semi:teaching:S6：獨立重查找不到根據
+  brief: 重查者查不到；要另一個讀者重讀來源才能下結論（E-SEMI-07）。
+  options:
+  - key: '1'
+    label: 照重查的建議改（開變更單）
+  - key: '2'
+    label: 維持原文（重查者錯了）
+  - key: '3'
+    label: 再找一個讀者重讀來源
+  covers:
+  - teaching:S6
+  cards: []
+  status: pending
+  origin: recheck
+  source: semi:teaching:S6
+- id: R6
+  to: 第二位讀者（重讀來源）
+  title: semi:teaching:S7：獨立重查找不到根據
+  brief: 重查者查不到；要另一個讀者重讀來源才能下結論（E-SEMI-07）。
+  options:
+  - key: '1'
+    label: 照重查的建議改（開變更單）
+  - key: '2'
+    label: 維持原文（重查者錯了）
+  - key: '3'
+    label: 再找一個讀者重讀來源
+  covers:
+  - teaching:S7
+  cards: []
+  status: pending
+  origin: recheck
+  source: semi:teaching:S7
+- id: R7
+  to: 第二位讀者（重讀來源）
+  title: semi:teaching:S8：獨立重查找不到根據
+  brief: 重查者查不到；要另一個讀者重讀來源才能下結論（E-SEMI-07）。
+  options:
+  - key: '1'
+    label: 照重查的建議改（開變更單）
+  - key: '2'
+    label: 維持原文（重查者錯了）
+  - key: '3'
+    label: 再找一個讀者重讀來源
+  covers:
+  - teaching:S8
+  cards: []
+  status: pending
+  origin: recheck
+  source: semi:teaching:S8
+- id: R8
+  to: 專家
+  title: semi_v3:u0.research：獨立重查和原文不一致
+  brief: 原文：「電晶體的通道已經薄到只剩幾十層原子。少一層、多一層都會改變電性，怎麼量、怎麼控制每一層原子？」。獨立重查：不精確。「已經薄到只剩幾十層原子」屬於隨時間與製程技術演進的說法，未標註年份或先進製程世代（如 2020 年代奈米片/GAA 電晶體）；起草者未提供事實卡以供核對宣稱出處與原始數據依據。重查者建議改成：到了 2020 年代先進製程，電晶體的通道厚度已縮減至僅約幾十層原子。少一層、多一層都會改變電性，怎麼量、怎麼控制每一層原子？。來源原句：「通道做成幾片疊起來的薄片，閘極連片和片之間都填進去，四面包住……它在2020 年代、大約新聞說的3 奈米、2 奈米前後才開始量產。……1 奈米只排得下幾個矽原子」（fab24hr《電晶體還能多小：從「幾奈米」到「埃米世代」》及先進半導體元件物理（GAA 奈米片通道厚度約 5 nm，約合數十層原子））。
+  options:
+  - key: '1'
+    label: 照重查的建議改（開變更單）
+  - key: '2'
+    label: 維持原文（重查者錯了）
+  - key: '3'
+    label: 再找一個讀者重讀來源
+  covers:
+  - u0.research
+  cards: []
+  status: pending
+  origin: recheck
+  source: semi_v3:u0.research
+  change:
+    '1':
+    - page: semi_v3
+      old: 電晶體的通道已經薄到只剩幾十層原子。少一層、多一層都會改變電性，怎麼量、怎麼控制每一層原子？
+      new: 到了 2020 年代先進製程，電晶體的通道厚度已縮減至僅約幾十層原子。少一層、多一層都會改變電性，怎麼量、怎麼控制每一層原子？
+- id: R9
+  to: 專家
+  title: semi_v3:u3.research：獨立重查和原文不一致
+  brief: 原文：「負電容的構想在 2008 年提出，2017 年已有二維材料元件量到遠低於 60 mV/dec 的擺幅。下一關：怎麼讓穿隧電晶體的電流夠大、讓負電容又穩又能量產？」。獨立重查：缺歸屬。「負電容的構想在 2008 年提出」未指明提出者為學者沙拉胡丁（Sayeef Salahuddin）與達塔（Supriyo Datta）；「2017 年已有二維材料元件量到……擺幅」未指明是負電容元件且缺少實驗團隊歸屬（如杜克大學或普渡大學研究團隊）；前文完全未提及「穿隧電晶體」，末句突然出現該技術挑戰，語意跳躍且缺乏背景交代。重查者建議改成：學者沙拉胡丁（Sayeef Salahuddin）與達塔（Supriyo Datta）於 2008 年提出利用負電容突破電晶體物理極限的構想，2017 年杜克大學等團隊已成功在二維材料負電容元件量得低於 60 mV/dec 的擺幅。然而新技術仍面臨挑戰：如何讓穿隧電晶體的電流夠大，以及如何讓負電容電晶體既穩定又能量產？。來源原句：「Sayeef Salahuddin and Supriyo Datta proposed the idea of including ferroelectric in MOSFET gate stack... (2008); In 2017, 2D MoS2 steep-slope and hysteresis-free NC-FETs were demonstrated by careful capacitance matching design.」（Nano Letters (2008, 8(2), 405–410) & arXiv:1903.03062 / Nano Letters (2017, 17(8), 4801–4806)）。
+  options:
+  - key: '1'
+    label: 照重查的建議改（開變更單）
+  - key: '2'
+    label: 維持原文（重查者錯了）
+  - key: '3'
+    label: 再找一個讀者重讀來源
+  covers:
+  - u3.research
+  cards: []
+  status: pending
+  origin: recheck
+  source: semi_v3:u3.research
+  change:
+    '1':
+    - page: semi_v3
+      old: 負電容的構想在 2008 年提出，2017 年已有二維材料元件量到遠低於 60 mV/dec 的擺幅。下一關：怎麼讓穿隧電晶體的電流夠大、讓負電容又穩又能量產？
+      new: 學者沙拉胡丁（Sayeef Salahuddin）與達塔（Supriyo Datta）於 2008 年提出利用負電容突破電晶體物理極限的構想，2017 年杜克大學等團隊已成功在二維材料負電容元件量得低於 60 mV/dec 的擺幅。然而新技術仍面臨挑戰：如何讓穿隧電晶體的電流夠大，以及如何讓負電容電晶體既穩定又能量產？
+- id: R10
+  to: 專家
+  title: semi_v3:u2.frontier.hero.deeds[2]：獨立重查和原文不一致
+  brief: '原文：「1932 年提出的穩定判據，到今天仍是類比與控制工程師的必修。」。獨立重查：不精確。「到今天」屬於隨時間改變的相對時間詞，未明確標註具體年份。重查者建議改成：1932 年提出的穩定判據，長年以來（截至 2020 年代）仍是類比與控制工程領域的核心必修內容。來源原句：「The Nyquist stability criterion is widely used in electronics and control system engineering, as well as other fields, for designing and analyzing systems with feedback.」（Wikipedia: Nyquist stability criterion（參照 Nyquist, H., 1932, ''Regeneration Theory'', Bell System Technical Journal））。'
+  options:
+  - key: '1'
+    label: 照重查的建議改（開變更單）
+  - key: '2'
+    label: 維持原文（重查者錯了）
+  - key: '3'
+    label: 再找一個讀者重讀來源
+  covers:
+  - u2.frontier.hero.deeds[2]
+  cards: []
+  status: pending
+  origin: recheck
+  source: semi_v3:u2.frontier.hero.deeds[2]
+  change:
+    '1':
+    - page: semi_v3
+      old: 1932 年提出的穩定判據，到今天仍是類比與控制工程師的必修。
+      new: 1932 年提出的穩定判據，長年以來（截至 2020 年代）仍是類比與控制工程領域的核心必修內容。
+- id: R11
+  to: 第二位讀者（重讀來源）
+  title: semi_v3:u6.case.ask：獨立重查找不到根據
+  brief: 原文：「壓力為什麼會自己升上來？是漏氣還是別的原因？現在該怎麼處理？」。重查者查不到；要另一個讀者重讀來源才能下結論（E-SEMI-07）。
+  options:
+  - key: '1'
+    label: 照重查的建議改（開變更單）
+  - key: '2'
+    label: 維持原文（重查者錯了）
+  - key: '3'
+    label: 再找一個讀者重讀來源
+  covers:
+  - u6.case.ask
+  cards: []
+  status: pending
+  origin: recheck
+  source: semi_v3:u6.case.ask
