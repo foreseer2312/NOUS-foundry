@@ -130,8 +130,8 @@ def cmd_recheck(args):
         print(dict(Counter(j['result'] for j in judged)))
         drafts = recheck.draft_decisions(h, judged)
         if args.save and drafts:
-            recheck.save_decisions(h, drafts)
-            print(f'新增 {len(drafts)} 張決策卡草稿到 {h.root / "decisions.yaml"}')
+            added = recheck.save_decisions(h, drafts)
+            print(f'新增 {len(added)} 張決策卡到 {h.root / "decisions.yaml"}（{len(drafts) - len(added)} 張已經有了）')
         return
     units = triage.run(h, _gate(h))
     pk = recheck.packets(h, units, today().isoformat(), blind_all=args.blind_all)

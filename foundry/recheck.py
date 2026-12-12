@@ -355,10 +355,14 @@ def draft_decisions(h: Hall, judged: list[dict], start: int = 1) -> list[dict]:
     """重查不一致的項目 → 決策卡草稿（append 到 decisions.yaml 由人看過再存）。"""
     out = []
     n = start
+    seg = {x.uid: x for x in h.segments}
     for j in judged:
         if j['result'] not in ('expert', 'second_reader'):
             continue
         path = j['id'].split(':', 1)[1] if ':' in j['id'] else ''
+        s = seg.get(j['id'])
+        # 送的是頁面上的一段、又有建議改寫：專家選「照建議改」時，直接開這段的變更單
+        change = {'1': [{'page': s.page, 'old': s.text, 'new': j['fix']}]} if s and j.get('fix') and j['fix'] != s.text else None
         out.append({
             'id': f'R{n}', 'to': '專家', 'title': f'{j["id"]}：獨立重查和原文不一致',
             'brief': j['why'] + (f'。重查者建議改成：{j["fix"]}' if j.get('fix') else '')
@@ -366,7 +370,7 @@ def draft_decisions(h: Hall, judged: list[dict], start: int = 1) -> list[dict]:
             'options': [{'key': '1', 'label': '照重查的建議改（開變更單）'}, {'key': '2', 'label': '維持原文（重查者錯了）'},
                         {'key': '3', 'label': '再找一個讀者重讀來源'}],
             'covers': [path] if path else [], 'cards': [j['id']] if j['id'] in h.cards else [],
-            'status': 'pending', 'origin': 'recheck'})
+            'status': 'pending', 'origin': 'recheck', 'source': j['id']} | ({'change': change} if change else {}))
         n += 1
     return out
 
@@ -375,13 +379,20 @@ def load_results(path: Path) -> list[dict]:
     return [json.loads(l) for l in path.read_text(encoding='utf-8').splitlines() if l.strip()]
 
 
-def save_decisions(h: Hall, drafts: list[dict]) -> None:
+def save_decisions(h: Hall, drafts: list[dict]) -> list[str]:
     p = h.root / 'decisions.yaml'
     cur = yamlio.read(p, []) or []
     have = {d['id'] for d in cur}
+    seen = {d.get('source') for d in cur if d.get('source')}
+    added = []
     for d in drafts:
+        if d.get('source') in seen:   # 同一個項目已經有決策卡（重複判讀同一份結果）
+            continue
         while d['id'] in have:
             d['id'] = f'R{int(d["id"][1:]) + 1}'
         have.add(d['id'])
+        seen.add(d.get('source'))
         cur.append(d)
+        added.append(d['id'])
     yamlio.write(p, cur)
+    return added

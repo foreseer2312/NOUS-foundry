@@ -519,6 +519,14 @@ def import_answers(b: dict, doc: dict, by: str, at: str = '', root: Path = ROOT)
         r = decide.import_reply(h, {'hall': hk, 'replies': replies}, root)
         report['decided'] += [f'{hk}/{x}' for x in r['decided']]
         report['reverify'].update(r['reverify'])
+        # 決策卡寫了「選這個就改這段」（例如獨立重查的建議改寫）：開變更單
+        by_id = {d['id']: d for d in yamlio.read(h.root / 'decisions.yaml', []) or []}
+        for did in r['decided']:
+            d = by_id.get(did, {})
+            edits = (d.get('change') or {}).get(str((d.get('decided') or {}).get('choice', '')))
+            if edits:
+                _propose({'hall': hk}, edits, f'專家（{by}）決策卡 {hk}/{did}：{d.get("title", "")}', f'decision:{hk}/{did}',
+                         root, report)
 
     # 寫檔：判例庫、校準規則、一致率、真人時間、回覆原文
     yamlio.write(root / 'rules' / 'precedents.yaml', sorted(precedents.values(), key=lambda p: p['id']))

@@ -175,3 +175,22 @@ def test_answer_page_end_to_end(sandbox, bid, key):
         assert 'quantum/H1' in r['decided']
     else:
         assert set(r['decided']) == {'quantum/H2', 'quantum/H4'}
+
+
+def test_recheck_decision_opens_change_when_expert_agrees(sandbox):
+    from foundry import recheck
+    from foundry.model import load_hall
+    h = load_hall('quantum', sandbox)
+    s = next(x for x in h.segments if '@v' not in x.uid and '.hero.deeds[' in x.uid and x.page == 'quantum_v3')
+    judged = [{'id': s.uid, 'result': 'expert', 'why': '獨立重查：缺歸屬', 'fix': s.text.rstrip('。') + '（2024 年）。'}]
+    recheck.save_decisions(h, recheck.draft_decisions(h, judged))
+    recheck.save_decisions(h, recheck.draft_decisions(h, judged))   # 同一份結果判讀兩次：不重複建卡
+    ds = [d for d in yamlio.read(h.root / 'decisions.yaml') if d.get('origin') == 'recheck']
+    assert len(ds) == 1 and ds[0]['source'] == s.uid and ds[0]['change']['1'][0]['old'] == s.text
+    b = expert.load_batch('decide-quantum', sandbox)
+    cid = f'quantum-{ds[0]["id"]}'
+    assert cid in {c['id'] for c in b['cards']} and 'change' not in next(c for c in b['cards'] if c['id'] == cid)
+    r = expert.import_answers(b, {'ans': {cid: {'v': '1'}}, 'sec': {cid: 12}}, '林教授', '2026-12-14', sandbox)
+    assert f'quantum/{ds[0]["id"]}' in r['decided']
+    assert r['changes'] and not r['problems'], r['problems']          # 選「照重查的建議改」：開了這段的變更單
+    assert any(c.data['source'] == f'decision:quantum/{ds[0]["id"]}@quantum_v3' for c in changes.load_all('quantum', sandbox))
