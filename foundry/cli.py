@@ -136,7 +136,11 @@ def cmd_recheck(args):
     units = triage.run(h, _gate(h))
     pk = recheck.packets(h, units, today().isoformat(), blind_all=args.blind_all)
     p = recheck.run(h, pk, args.provider)
-    print(f'{len(pk)} 包，存到 {p}')
+    rows = recheck.load_results(p)
+    ok = sum(1 for r in rows if r.get('response'))
+    quota = sum(1 for r in rows if r.get('error') == recheck.QUOTA_MSG)
+    print(f'{len(rows)} 包，拿到回覆 {ok}，存到 {p}' +
+          (f'｜每日額度用完，{quota} 包沒送：隔天跑 foundry recheck {h.key} --retry {p}' if quota else ''))
 
 
 def cmd_decide(args):

@@ -98,6 +98,26 @@ def _card_prompt(c, today: str) -> str:
         url=c.url or '（無）', quote=c.quote or '（無）')
 
 
+def _teaching_text(h: Hall, t: dict, around: int = 160) -> str:
+    """教學值送重查：頁面上用到它的那段原文（前後各取一段）＋可讀的參考說明，不送 YAML 原樣。"""
+    lines = [f'教學值 {t["id"]}：{t.get("name", "")}，頁面取 {t.get("value", "")}']
+    for s in h.segments:
+        m = t.get('find') and re.search(t['find'], s.text)
+        if m and (not t.get('unit') or s.unit == t['unit']):
+            a, b = max(0, m.start() - around), min(len(s.text), m.end() + around)
+            lines.append('頁面上的原文：' + ('…' if a else '') + s.text[a:b] + ('…' if b < len(s.text) else ''))
+            break
+    ref, why = t.get('reference') or {}, []
+    if 'min' in ref or 'max' in ref:
+        why.append(f'合理範圍 {ref.get("min", "?")}～{ref.get("max", "?")}')
+    for k in ('note', 'source'):
+        if ref.get(k):
+            why.append(str(ref[k]))
+    if why:
+        lines.append('起草者的參考：' + '；'.join(why))
+    return '\n'.join(lines)
+
+
 def packets(h: Hall, units: list[Unit], today: str, blind_all: bool = False) -> list[dict]:
     """把要重查的單位打包。blind_all=True 時，所有選擇題都送盲答（不只送審的）。"""
     out = []
@@ -117,7 +137,7 @@ def packets(h: Hall, units: list[Unit], today: str, blind_all: bool = False) -> 
             s = seg.get(u.id)
             if s is None:   # 教學值
                 t = next((t for t in h.teaching if u.id.endswith(':' + t['id'])), None)
-                text = f'教學值 {t["id"]}：{t.get("name", "")} = {t.get("value", "")}。參考：{t.get("reference", {})}' if t else u.label
+                text = _teaching_text(h, t) if t else u.label
             else:
                 text = s.text
             out.append({'id': u.id, 'kind': 'text', 'why': u.why,
@@ -149,14 +169,24 @@ def _parse_json(text: str) -> dict:
     return json.loads(m.group(0))
 
 
+QUOTA_MSG = '每日額度用完：沒送，隔天用 --retry 補'
+
+
+class DailyQuota(RuntimeError):
+    """每天的額度用完（免費層級每個模型每天 20 次）：再退避也沒用，要等隔天重置。"""
+
+
 def _send_with_retry(req, tries: int = 6) -> str:
-    """429 與 5xx 退避重試；其他錯誤直接丟出。"""
-    import time
+    """429 與 5xx 退避重試；每日額度用完直接丟 DailyQuota；其他錯誤直接丟出。"""
     import urllib.error
     for i in range(tries):
         try:
             return urllib.request.urlopen(req, timeout=180).read().decode()
         except urllib.error.HTTPError as e:
+            if e.code == 429:
+                body = e.read().decode(errors='ignore')
+                if 'PerDay' in body:
+                    raise DailyQuota(QUOTA_MSG) from e
             if e.code not in (429, 500, 502, 503, 504) or i == tries - 1:
                 raise
         except (TimeoutError, urllib.error.URLError):
@@ -193,19 +223,45 @@ def run(h: Hall, pk: list[dict], provider: str | None = None, out_dir: Path | No
     out_dir = out_dir or ROOT / 'recheck' / h.key
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f'{dt.date.today().isoformat()}-{provider}.jsonl'
-    with path.open('w', encoding='utf-8') as f:
-        for p in pk[: cfg.get('max_packets', 80)]:
-            row = dict(p, provider=provider, model=cfg.get(provider, {}).get('model', ''))
-            if provider == 'gemini':
-                try:
-                    row['response'] = ask_gemini(p['prompt'], cfg, transport)
-                except Exception as e:
-                    row['error'] = str(e)[:300]
-            f.write(json.dumps(row, ensure_ascii=False) + '\n')
-            f.flush()   # 跑很久：寫一包存一包，中途停掉也留得住
-            if provider == 'gemini' and cfg.get('gemini', {}).get('pause_seconds'):
-                time.sleep(cfg['gemini']['pause_seconds'])
+    # 同一天再跑：已經拿到回覆的包沿用，不重送（中途停掉或額度用完後接著跑）
+    old = {_key(r): r for r in load_results(path) if r.get('response')} if path.exists() else {}
+    rows, quota = [], False
+    for p in pk[: cfg.get('max_packets', 80)]:
+        row = dict(p, provider=provider, model=cfg.get(provider, {}).get('model', ''))
+        if _key(row) in old:
+            row = old.pop(_key(row))
+        elif provider == 'gemini':
+            quota = _ask_into(row, cfg, transport, quota)
+        rows.append(row)
+        _write(path, rows + list(old.values()))   # 跑很久：寫一包存一包，中途停掉也留得住
+    _write(path, rows)
     return path
+
+
+def _key(r: dict) -> tuple:
+    return r['id'], r.get('kind'), r.get('prompt')
+
+
+def _write(path: Path, rows: list[dict]) -> None:
+    path.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows), encoding='utf-8')
+
+
+def _ask_into(row: dict, cfg: dict, transport, quota: bool) -> bool:
+    """送一包，結果寫進 row；回傳每日額度是否已用完（用完後其餘的包不送，直接記下）。"""
+    if quota:
+        row['error'] = QUOTA_MSG
+        return True
+    try:
+        row['response'] = ask_gemini(row['prompt'], cfg, transport)
+        row.pop('error', None)
+    except DailyQuota:
+        row['error'] = QUOTA_MSG
+        return True
+    except Exception as e:
+        row['error'] = str(e)[:300]
+    if transport is None and cfg.get('gemini', {}).get('pause_seconds'):
+        time.sleep(cfg['gemini']['pause_seconds'])
+    return False
 
 
 def retry(path: Path, transport=None) -> tuple[int, int]:
@@ -213,19 +269,14 @@ def retry(path: Path, transport=None) -> tuple[int, int]:
     免費額度常回 429：整批跑完再補，不必整批重來。"""
     cfg = load_rules('recheck')
     rows = load_results(path)
-    tried = 0
+    tried, quota = 0, False
     for row in rows:
         if row.get('response') or not row.get('error') or row.get('provider') != 'gemini':
             continue
-        tried += 1
-        try:
-            row['response'] = ask_gemini(row['prompt'], cfg, transport)
-            row.pop('error', None)
-        except Exception as e:
-            row['error'] = str(e)[:300]
-        path.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows), encoding='utf-8')
-        if cfg.get('gemini', {}).get('pause_seconds') and transport is None:
-            time.sleep(cfg['gemini']['pause_seconds'])
+        if not quota:
+            tried += 1
+        quota = _ask_into(row, cfg, transport, quota)
+        _write(path, rows)
     return tried, sum(1 for r in rows if r.get('error') and not r.get('response'))
 
 

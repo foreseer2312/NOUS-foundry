@@ -84,6 +84,8 @@ def test_recheck_packets_and_judgement(halls, gate_results):
     assert {'card', 'text'} <= kinds
     card = next(p for p in pk if p['id'] == 'F-QC-0029')
     assert 'Iceberg' in card['prompt'] and '查不到' in card['prompt']
+    t4 = next(p for p in pk if p['id'].endswith(':T4'))            # 教學值：送頁面原文和可讀的參考，不送 YAML 原樣
+    assert '頁面上的原文' in t4['prompt'] and '一個閘 20 ns' in t4['prompt'] and "{'" not in t4['prompt']
     # 不給答案的盲答包
     blind = recheck.packets(h, units, '2026-12-12', blind_all=True)
     b = next(p for p in blind if p['kind'] == 'blind')
@@ -135,6 +137,57 @@ def test_retry_resends_only_failed_packets(monkeypatch, tmp_path):
     assert got['a']['response']['verdict'] == '正確'
     assert got['b']['response']['verdict'] == '錯誤' and 'error' not in got['b']
     assert 'error' in got['c']
+
+
+def test_daily_quota_stops_sending(monkeypatch, tmp_path):
+    import io
+    import urllib.error
+    body = b'{"error": {"code": 429, "details": [{"violations": [{"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}]}]}}'
+    calls = []
+
+    def urlopen(req, timeout=0):
+        calls.append(1)
+        raise urllib.error.HTTPError(req.full_url, 429, 'Too Many Requests', {}, io.BytesIO(body))
+    monkeypatch.setattr(recheck.urllib.request, 'urlopen', urlopen)
+    monkeypatch.setattr(recheck.time, 'sleep', lambda s: None)
+    req = recheck.urllib.request.Request('https://x')
+    try:
+        recheck._send_with_retry(req)
+        raise AssertionError('應該丟 DailyQuota')
+    except recheck.DailyQuota:
+        pass
+    assert len(calls) == 1                                        # 每日額度用完：不退避重試
+
+    monkeypatch.setenv('GEMINI_API_KEY', 'dummy')
+    f = tmp_path / 'r.jsonl'
+    rows = [{'id': x, 'kind': 'card', 'provider': 'gemini', 'prompt': x, 'error': 'HTTP Error 429'} for x in 'abc']
+    f.write_text(''.join(json.dumps(r) + '\n' for r in rows), encoding='utf-8')
+    sent = []
+
+    def fake(req):
+        p = json.loads(req.data)['contents'][0]['parts'][0]['text']
+        sent.append(p)
+        if p == 'b':
+            raise recheck.DailyQuota(recheck.QUOTA_MSG)
+        return json.dumps({'candidates': [{'content': {'parts': [{'text': '{"verdict": "正確"}'}]}}]})
+    assert recheck.retry(f, fake) == (2, 2)
+    assert sent == ['a', 'b']                                     # 額度用完後 c 不送
+    got = {r['id']: r for r in recheck.load_results(f)}
+    assert got['c']['error'] == recheck.QUOTA_MSG and got['a']['response']['verdict'] == '正確'
+
+
+def test_run_resumes_same_day(monkeypatch, tmp_path, halls):
+    monkeypatch.setenv('GEMINI_API_KEY', 'dummy')
+    pk = [{'id': x, 'kind': 'card', 'prompt': x} for x in 'ab']
+    sent = []
+
+    def fake(req):
+        sent.append(json.loads(req.data)['contents'][0]['parts'][0]['text'])
+        return json.dumps({'candidates': [{'content': {'parts': [{'text': '{"verdict": "正確"}'}]}}]})
+    p = recheck.run(halls['quantum'], pk[:1], 'gemini', tmp_path, fake)
+    p = recheck.run(halls['quantum'], pk, 'gemini', tmp_path, fake)
+    assert sent == ['a', 'b']                                     # a 已有回覆，第二次不重送
+    assert [r['id'] for r in recheck.load_results(p)] == ['a', 'b']
 
 
 def test_due_by_shelf_life(halls):
