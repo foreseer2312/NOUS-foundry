@@ -9,6 +9,12 @@ from pathlib import Path
 from .model import ROOT, all_halls, load_config, load_hall
 
 
+def _write_json(path: str, data) -> None:
+    p = Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)   # 新取下來的 repo 沒有 dist/
+    p.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
 def _halls(args):
     return [load_hall(args.hall)] if getattr(args, 'hall', None) else all_halls()
 
@@ -53,7 +59,7 @@ def cmd_gate(args):
                 if f.level == 'warn':
                     print(f'  ! {f.code} {f.target}：{f.msg}')
     if args.json:
-        Path(args.json).write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
+        _write_json(args.json, report)
     return 1 if total_blocks else 0
 
 
@@ -70,7 +76,7 @@ def cmd_triage(args):
         for k, v in s['table'].items():
             print(f'  {k:12s} {v}')
     if args.json:
-        Path(args.json).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
+        _write_json(args.json, out)
 
 
 def cmd_impact(args):
