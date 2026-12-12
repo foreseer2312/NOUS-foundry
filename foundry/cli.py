@@ -119,6 +119,10 @@ def cmd_recheck(args):
     from . import recheck, triage
     from .gate import today
     h = load_hall(args.hall)
+    if args.retry:
+        n, left = recheck.retry(Path(args.retry))
+        print(f'重送 {n} 包失敗的，還剩 {left} 包沒拿到回覆' + ('（再跑一次 --retry，或隔天額度重置後再補）' if left else ''))
+        return
     if args.judge:
         rows = recheck.load_results(Path(args.judge))
         judged = [recheck.judge(r, h) for r in rows]
@@ -267,7 +271,8 @@ def main(argv=None):
     s = sub.add_parser('due', help='到期清單與每月待辦'); s.add_argument('--hall'); s.add_argument('--months', type=int, default=1)
     s.add_argument('--issue', help='待辦寫到哪個檔（可用 {hall}）'); s.add_argument('--arxiv', action='store_true'); s.set_defaults(fn=cmd_due)
     s = sub.add_parser('recheck', help='獨立重查'); s.add_argument('hall'); s.add_argument('--provider', choices=['gemini', 'manual'])
-    s.add_argument('--blind-all', action='store_true'); s.add_argument('--judge', help='判讀重查結果 JSONL'); s.add_argument('--save', action='store_true'); s.set_defaults(fn=cmd_recheck)
+    s.add_argument('--blind-all', action='store_true'); s.add_argument('--judge', help='判讀重查結果 JSONL'); s.add_argument('--save', action='store_true')
+    s.add_argument('--retry', help='只重送這個結果檔裡失敗的包（例如免費額度回 429）'); s.set_defaults(fn=cmd_recheck)
     s = sub.add_parser('decide', help='決策卡'); s.add_argument('action', choices=['build', 'import']); s.add_argument('file', nargs='?'); s.add_argument('--hall'); s.set_defaults(fn=cmd_decide)
     s = sub.add_parser('expert', help='專家作答頁（判準卡＋決策卡）'); s.add_argument('action', choices=['build', 'import', 'stats', 'link'])
     s.add_argument('ids', nargs='*', help='build：批次（batches/*.yaml 或 decide-<館>）；import：批次 回覆檔；link：批次 slug')

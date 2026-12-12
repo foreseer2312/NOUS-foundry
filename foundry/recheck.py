@@ -207,6 +207,27 @@ def run(h: Hall, pk: list[dict], provider: str | None = None, out_dir: Path | No
     return path
 
 
+def retry(path: Path, transport=None) -> tuple[int, int]:
+    """只重送檔案裡失敗（有 error、沒 response）的那幾包，其餘原樣留著；回傳（重送幾包，還剩幾包失敗）。
+    免費額度常回 429：整批跑完再補，不必整批重來。"""
+    cfg = load_rules('recheck')
+    rows = load_results(path)
+    tried = 0
+    for row in rows:
+        if row.get('response') or not row.get('error') or row.get('provider') != 'gemini':
+            continue
+        tried += 1
+        try:
+            row['response'] = ask_gemini(row['prompt'], cfg, transport)
+            row.pop('error', None)
+        except Exception as e:
+            row['error'] = str(e)[:300]
+        path.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows), encoding='utf-8')
+        if cfg.get('gemini', {}).get('pause_seconds') and transport is None:
+            time.sleep(cfg['gemini']['pause_seconds'])
+    return tried, sum(1 for r in rows if r.get('error') and not r.get('response'))
+
+
 # ---------- 判讀 ----------
 def judge(row: dict, h: Hall, cfg: dict | None = None) -> dict:
     """一包重查結果 → close（結案）／expert（做成決策卡）／second_reader（查不到，要另一個讀者）／pending。"""

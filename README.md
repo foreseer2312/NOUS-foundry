@@ -104,6 +104,7 @@ python -m foundry expert stats                    # 各類別的一致率與放�
 
 - **獨立重查只能不上網跑**：2026-12-12 用 gemini-4-hydrogen 實跑（2.5 Pro 已不開放新使用者）。免費金鑰的搜尋與讀網址額度是 0，
   所以事實卡改問「說法和原句是否一致＋依自己所知」；換付費金鑰後把 `rules/recheck.yaml` 的 `tools` 改成 `[google_search, url_context]`。
+  免費額度偶爾回 429（每包會退避重試 6 次）；整批跑完後用 `foundry recheck <館> --retry <結果檔>` 只補失敗的那幾包。
   免費額度每包約 2 分鐘。GitHub 的月排程要在 repo 的 secrets 設 `GEMINI_API_KEY`。
 - **真人時間還沒量**：作答頁會計時，等林教授回覆第 1 批判準卡與決策卡才有數字；量滿 5 筆後，開場的「約幾分鐘」改用實測中位數。
 - **來源快照**：這個環境連不到大部分網站，沒有存來源網頁的快照；月排程會在 GitHub Actions 上查 arXiv。

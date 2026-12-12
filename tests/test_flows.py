@@ -114,6 +114,29 @@ def test_gemini_call_shape(monkeypatch):
     assert seen['body']['generationConfig']['responseMimeType'] == 'application/json'
 
 
+def test_retry_resends_only_failed_packets(monkeypatch, tmp_path):
+    monkeypatch.setenv('GEMINI_API_KEY', 'dummy')
+    f = tmp_path / 'r.jsonl'
+    rows = [{'id': 'a', 'kind': 'card', 'provider': 'gemini', 'prompt': 'p1', 'response': {'verdict': '正確'}},
+            {'id': 'b', 'kind': 'card', 'provider': 'gemini', 'prompt': 'p2', 'error': 'HTTP Error 429'},
+            {'id': 'c', 'kind': 'card', 'provider': 'gemini', 'prompt': 'p3', 'error': 'HTTP Error 429'}]
+    f.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows), encoding='utf-8')
+    sent = []
+
+    def fake(req):
+        p = json.loads(req.data)['contents'][0]['parts'][0]['text']
+        sent.append(p)
+        if p == 'p3':
+            raise OSError('HTTP Error 429')
+        return json.dumps({'candidates': [{'content': {'parts': [{'text': '{"verdict": "錯誤"}'}]}}]})
+    assert recheck.retry(f, fake) == (2, 1)
+    assert sent == ['p2', 'p3']                                   # 已有回覆的那包不重送
+    got = {r['id']: r for r in recheck.load_results(f)}
+    assert got['a']['response']['verdict'] == '正確'
+    assert got['b']['response']['verdict'] == '錯誤' and 'error' not in got['b']
+    assert 'error' in got['c']
+
+
 def test_due_by_shelf_life(halls):
     ds = freshness.due(halls['quantum'], dt.date(2027, 3, 5), 0)
     ids = {d.card.id for d in ds}
