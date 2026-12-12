@@ -131,6 +131,20 @@ def test_stats_by_category(sandbox):
     assert st['教學數值']['state'].startswith('繼續送卡')                    # 才一批，要連續兩批
 
 
+def test_publish_manifest_says_how_to_share_and_collect(sandbox):
+    b = expert.load_batch('calib-001', sandbox)
+    page = expert.build(b, sandbox / 'dist', sandbox)
+    m = json.loads((page.parent / 'publish.json').read_text())
+    assert m['url'] == 'https://claude.ai/artifact/KBp173f1XEWWSYDXaBJJ61' and m['expert'] == '林教授'
+    rules = m['capabilities']['db']['rules']
+    assert {'path': 'answers', 'read': 'owner', 'write': 'owner'} in rules       # 專家之間互相看不到
+    assert {'path': 'answers/{self}', 'read': 'interact', 'write': 'interact'} in rules
+    assert m['capabilities']['user'] == {}
+    assert '可互動' in m['share'] and 'db_list' in m['collect']
+    html = page.read_text()
+    assert "can('data.write')" in html and '只能看、不能存回答' in html
+
+
 def test_link_records_slug_without_losing_comments(sandbox):
     p = expert.link('calib-001', '9346e643-6fda-4438-8ac2-d7decf30b7ee', sandbox)
     text = p.read_text()

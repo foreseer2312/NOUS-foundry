@@ -84,12 +84,15 @@ textarea:focus{outline:2px solid var(--blue);border-color:var(--blue)}
 .sum td,.sum th{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
 .sum th{background:#f0f3f8;white-space:nowrap}
 .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.banner{background:var(--amber-bg);border:1px solid #ecd9ad;border-radius:12px;padding:12px 16px;margin:14px 0 0;font-size:14.5px}
+.banner b{color:var(--amber)}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
+<div class="banner" id="banner" role="status" hidden></div>
 
 <div id="intro">
 <header>
@@ -281,31 +284,41 @@ if(S.i>=CARDS.length)S.i=0;
 if(S.done)showDone();else if(S.started)showQuiz();
 
 function setSave(t){$('save').textContent=t}
+const MSG={
+  none:'這裡沒辦法自動儲存。您可以照常作答，答完按「複製全部回答」傳給我。',
+  signin:'<b>請先登入 claude.ai</b>，回答才能自動儲存。不登入也可以作答，答完按「複製全部回答」傳給我。',
+  view:'<b>這個連結目前只能看、不能存回答。</b>您可以照常作答，答完按「複製全部回答」傳給我；或請我用 email 邀請您（給「可互動」權限）後重新打開，回答就會自動存起來。'};
+function readOnly(kind){db=null;const b=$('banner');b.innerHTML=MSG[kind];b.hidden=false;setSave(kind==='none'?MSG.none:'沒辦法自動儲存；答完請按「複製全部回答」傳給我')}
 async function save(){
   if(!db||!uid)return;
   if(saving){pending=true;return}
   saving=true;
   try{await db.doc('answers/'+uid).set(payload());setSave('已自動儲存')}
-  catch(e){setSave('沒辦法自動儲存；答完請按「複製全部回答」傳給我')}
+  catch(e){if(e&&e.code==='invalid_argument'){saving=false;pending=false;readOnly('view');return}setSave('這次沒存到，下一個動作會再試；也可以答完按「複製全部回答」')}
   saving=false;if(pending){pending=false;save()}
 }
 (async()=>{
   try{
-    if(!window.claude||!window.claude.use){setSave('這裡沒辦法自動儲存；答完請按「複製全部回答」傳給我');return}
+    if(!window.claude||!window.claude.use){readOnly('none');return}
     const user=await window.claude.use('user');db=await window.claude.use('db');
-    if(!user||!db){db=null;setSave('沒辦法自動儲存；答完請按「複製全部回答」傳給我');return}
+    if(!user||!db){readOnly('none');return}
     uid=await user.id();
+    if(!uid){readOnly('signin');return}
+    if(await user.can('data.write')===false){readOnly('view');return}   // null＝平台沒說，照常試，存不進去再提示
     const timer=setTimeout(()=>setSave('讀取上次的回答比較慢，先在這台裝置上暫存'),10000);
     const snap=await db.doc('answers/'+uid).get();clearTimeout(timer);
-    if(snap.exists&&!(snap.metadata&&snap.metadata.fromCache)){
-      const d=snap.data();
+    let push=false;
+    if(!(snap.metadata&&snap.metadata.fromCache)){   // 只有確定讀到資料庫的內容，才比較兩邊誰比較新
+      const d=snap.exists?snap.data():{};
       const localN=Object.keys(S.ans).length,remoteN=Object.keys(d.ans||{}).length;
       if(remoteN>localN){S.ans=JSON.parse(JSON.stringify(d.ans||{}));S.sec=Object.assign({},d.sec||{});S.i=Math.min(d.i||0,CARDS.length-1);S.done=!!d.done;S.started=true;
         try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
         if(S.done)showDone();else showQuiz();}
+      else push=localN>remoteN;   // 這台裝置先前暫存、還沒存上去的回答
     }
     setSave('會自動儲存');
-  }catch(e){db=null;setSave('沒辦法自動儲存；答完請按「複製全部回答」傳給我')}
+    if(push)save();
+  }catch(e){readOnly('none')}
 })();
 }
 </script>

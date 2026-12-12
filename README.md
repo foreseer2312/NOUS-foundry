@@ -65,8 +65,15 @@ python -m foundry expert stats                    # 各類別的一致率與放�
 - **連結**：`build` 產生 `index.html` 和 `publish.json`（標題、要宣告的資料庫規則、已發布的 slug 與網址）。
   發布是 agent 的步驟：用 `publish_files` 發布、`declare_capabilities` 宣告資料庫，再 `expert link` 記下 slug；
   網址由 slug 算出來（base58）。分享給專家（含 `?sk=` 的分享連結）要由擁有者在 claude.ai 分享。
-- **回覆**：每位專家的作答存在 artifact 資料庫的 `answers/<使用者 id>`，只有自己和擁有者讀得到；中途離開回來接著答。
-  匯入接受資料庫文件、`db_list` 匯出的列，或頁面「複製全部回答」的文字（最後一行 `FOUNDRY-REPLY` 給程式讀）。
+- **讓專家直接存回答**：用 email 邀請專家，權限給「可互動（Contributor）」；選單沒有的話給「編輯者」。
+  公開連結進來的外部訪客、Viewer、Commenter 在資料庫只有「檢視」層級，平台規定檢視層級不能寫（規則也放不寬）。
+  頁面一打開就用 `user.can("data.write")` 判斷：沒登入、或只能檢視時，開場最上方直接說明，專家照常作答、答完按「複製全部回答」。
+  （2026-12-12 實測：檢視層級寫入被擋、可互動層級寫得進自己那份、寫別人那份被擋。）
+- **回覆**：每位專家的作答存在 artifact 資料庫的 `answers/<使用者 id>`，只有自己和擁有者讀得到，專家之間互相看不到；中途離開回來接著答。
+  回收：`db_list`（collection＝answers，as_file）存成檔案 → `foundry expert import <批次> <檔案>`；一批只有一份作答時，回覆者預設是批次檔的 `expert`。
+  也接受頁面「複製全部回答」的文字（最後一行 `FOUNDRY-REPLY` 給程式讀）。
+- **新的一批**：照 `batches/calib-001.yaml` 開頭的欄位說明寫一個新檔（例如 `calib-002.yaml`，`expert:` 寫專家），
+  `foundry expert build calib-002` → 發布 → `foundry expert link calib-002 <slug>` → 在 claude.ai 用 email 邀請專家。
 - **回答怎麼生效**：找門檻的答案寫成 `R-teaching-ratio`，前提檢查（P1）改用專家的門檻；情境寫明理由（`teaching.yaml` 的 `reason`）
   而專家說寫了理由就可以時放行。教學值卡寫回 `reviewed`；「要改」照卡上的 `change` 開變更單；重匯入不會重複開單。
 - **放權**：`rules/calibration.yaml` 的類別與條件（事實與歷史、教學數值要連續兩批一致 ≥ 90%；前沿判斷、工作實況不放權）。

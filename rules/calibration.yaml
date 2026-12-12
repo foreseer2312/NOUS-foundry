@@ -53,10 +53,16 @@ categories:
 # 規則的三種性質（守住的原則：偏好不升級成事實）
 rule_kinds: [物理對錯, 教學分寸, 寫作偏好]
 
-# 作答頁要宣告的 artifact 能力：每位專家的回答只存自己那一份，發送人（擁有者）讀得到全部
+# 作答頁要宣告的 artifact 能力：每位專家只讀寫自己那一份（answers/<使用者 id>），彼此看不到；只有擁有者讀得到全部
 capabilities:
   db:
     rules:
-      - {path: answers, read: admin, write: owner}
+      - {path: answers, read: owner, write: owner}
       - {path: 'answers/{self}', read: interact, write: interact}
   user: {}
+
+# 誰存得進回答：平台規定「檢視」層級（公開連結進來的外部訪客、Viewer、Commenter）永遠不能寫，規則也放不寬。
+# 所以專家要用 email 邀請，給「可互動（Contributor）」；選單沒有的話給「編輯者（Editor）」。
+# 存不進去時頁面一打開就會說明，專家照常作答、按「複製全部回答」傳回。
+share: 在 claude.ai 打開連結 → 分享 → 用 email 邀請專家，權限選「可互動（Contributor）」；選單沒有的話選「編輯者」。公開連結只能看、不能存回答。
+collect: 用 db_list（slug，collection＝answers，as_file）讀回所有作答，存成檔案後執行 foundry expert import <批次> <檔案> --by <專家>

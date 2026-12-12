@@ -253,8 +253,10 @@ def build(b: dict, out_root: Path | None = None, root: Path = ROOT) -> Path | No
     out.mkdir(parents=True, exist_ok=True)
     (out / 'index.html').write_text(render(b, root), encoding='utf-8')
     slug = b.get('artifact')
+    cfg = settings(root)
     manifest = {'batch': b['id'], 'title': b.get('title', b['id']), 'icon': 'checklist', 'files': ['index.html'],
-                'slug': slug, 'url': artifact_url(slug), 'capabilities': settings(root)['capabilities'],
+                'expert': b.get('expert', ''), 'slug': slug, 'url': artifact_url(slug), 'capabilities': cfg['capabilities'],
+                'share': cfg.get('share', ''), 'collect': cfg.get('collect', ''),
                 'next': ('republish：publish_files（slug 與 base_version 從 get_artifact 取）' if slug else
                          f'第一次發布：publish_files 建立 artifact → declare_capabilities 宣告 capabilities → foundry expert link {b["id"]} <slug>')}
     (out / 'publish.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding='utf-8')

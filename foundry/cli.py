@@ -166,6 +166,8 @@ def _build_expert(ids, units_by_hall=None):
         url = expert.artifact_url(b.get('artifact'))
         print(f'{bid}：{len(b["cards"])} 張卡 → {p.relative_to(ROOT)}｜' +
               (f'連結 {url}（重發布同一個 artifact）' if url else '還沒發布：見同資料夾的 publish.json'))
+        if b.get('expert'):
+            print(f'  給 {b["expert"]}：' + expert.settings().get('share', ''))
 
 
 def cmd_expert(args):
@@ -189,7 +191,8 @@ def cmd_expert(args):
         if not docs:
             raise SystemExit('回覆檔裡找不到作答（要有 ans 欄位，或「複製全部回答」最後那行 FOUNDRY-REPLY）')
         for doc in docs:
-            by = args.by or doc.get('by') or doc.get('uid') or '（沒填）'
+            # 一批通常只給一位專家：只有一份作答時，預設就是批次檔寫的那位
+            by = args.by or doc.get('by') or (b.get('expert') if len(docs) == 1 else '') or doc.get('uid') or '（沒填）'
             r = expert.import_answers(b, doc, by, args.at or '')
             print(f'{bid}｜{by}：答了 {len(r["answered"])} 張、沒答完 {len(r["unanswered"])} 張、不確定 {len(r["unsure"])} 張')
             for k, label in (('rules', '規則'), ('teaching', '教學值'), ('changes', '變更單'), ('decided', '決策卡結案'), ('problems', '要處理')):
