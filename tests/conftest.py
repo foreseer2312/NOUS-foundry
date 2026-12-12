@@ -24,8 +24,10 @@ def gate_results(halls):
 @pytest.fixture
 def sandbox(tmp_path):
     """一份可以亂改的 repo 副本（不含 .git）：發布、退版、變更單、決策卡回覆都在這裡試。"""
-    for name in ('foundry.yaml', 'rules', 'templates', 'sources', 'halls', 'data'):
+    for name in ('foundry.yaml', 'rules', 'templates', 'sources', 'halls', 'data', 'batches', 'changes'):
         src = ROOT / name
+        if not src.exists():
+            continue
         if src.is_dir():
             shutil.copytree(src, tmp_path / name)
         else:

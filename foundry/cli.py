@@ -136,14 +136,11 @@ def cmd_recheck(args):
 
 
 def cmd_decide(args):
-    """環節 8 專家仲裁：產生決策卡頁、匯入回覆。"""
-    from . import decide, triage
-    from .gate import today
+    """環節 8 專家仲裁：build 產生各館的決策卡作答頁（和判準卡同一個作答頁，見 foundry expert）；import 匯入舊格式回覆。"""
+    from . import decide
     if args.action == 'build':
         for h in _halls(args):
-            units = triage.run(h, _gate(h))
-            p = decide.build(h, ROOT / 'dist' / 'decide', units, today().isoformat())
-            print(f'{h.name}：{p or "沒有待決定的卡"}')
+            _build_expert([f'decide-{h.key}'], {h.key: _units(h)})
     else:
         reply = json.loads(Path(args.file).read_text(encoding='utf-8'))
         if isinstance(reply, list):   # 從決策卡頁的資料庫匯出的一列一列回覆
@@ -151,6 +148,70 @@ def cmd_decide(args):
         h = load_hall(reply['hall'])
         r = decide.import_reply(h, reply)
         print(f'寫回 {r["decided"]}；略過 {r["skipped"]}；要重驗 {len(r["reverify"])} 段')
+
+
+def _units(h):
+    from . import triage
+    return triage.run(h, _gate(h))
+
+
+def _build_expert(ids, units_by_hall=None):
+    from . import expert
+    for bid in ids:
+        b = expert.load_batch(bid, units_by_hall=units_by_hall)
+        p = expert.build(b)
+        if not p:
+            print(f'{bid}：沒有要問的卡')
+            continue
+        url = expert.artifact_url(b.get('artifact'))
+        print(f'{bid}：{len(b["cards"])} 張卡 → {p.relative_to(ROOT)}｜' +
+              (f'連結 {url}（重發布同一個 artifact）' if url else '還沒發布：見同資料夾的 publish.json'))
+
+
+def cmd_expert(args):
+    """專家作答頁：判準卡與決策卡共用。"""
+    from . import expert
+    if args.action == 'build':
+        ids = args.ids
+        if args.hall:
+            ids = ids + [f'decide-{args.hall}']
+        if not ids:   # 預設：還沒回覆的判準卡批次＋各館有待決定決策卡的作答頁
+            ids = [b for b in expert.list_batches() if not expert.answered_by(b)]
+            ids += [f'decide-{h.key}' for h in all_halls() if any(d.get('status') == 'pending' for d in h.decisions)]
+        halls = {i[len('decide-'):] for i in ids if i.startswith('decide-')}
+        _build_expert(ids, {k: _units(load_hall(k)) for k in halls})
+    elif args.action == 'import':
+        if len(args.ids) != 2:
+            raise SystemExit('用法：foundry expert import <批次> <回覆檔>')
+        bid, f = args.ids
+        b = expert.load_batch(bid)
+        docs = expert.parse_reply(Path(f).read_text(encoding='utf-8'))
+        if not docs:
+            raise SystemExit('回覆檔裡找不到作答（要有 ans 欄位，或「複製全部回答」最後那行 FOUNDRY-REPLY）')
+        for doc in docs:
+            by = args.by or doc.get('by') or doc.get('uid') or '（沒填）'
+            r = expert.import_answers(b, doc, by, args.at or '')
+            print(f'{bid}｜{by}：答了 {len(r["answered"])} 張、沒答完 {len(r["unanswered"])} 張、不確定 {len(r["unsure"])} 張')
+            for k, label in (('rules', '規則'), ('teaching', '教學值'), ('changes', '變更單'), ('decided', '決策卡結案'), ('problems', '要處理')):
+                if r[k]:
+                    print(f'  {label}：' + '；'.join(r[k]))
+            agree = [x['agree'] for x in r['rows'] if x['agree'] is not None]
+            if agree:
+                print(f'  Agent 和專家一致 {sum(agree)}/{len(agree)}；要重驗 {len(r["reverify"])} 段')
+    elif args.action == 'stats':
+        st = expert.stats()
+        if args.json:
+            _write_json(args.json, st)
+        for cat, c in st['categories'].items():
+            rate = f'{c["agree"]:.0%}' if c['agree'] is not None else '—'
+            print(f'{cat}：一致 {rate}（{c["n"]} 張）、不確定 {c["unsure"]}｜{c["state"]}')
+        for t, v in st['seconds'].items():
+            print(f'  {t}：中位數 {v["median"]:.0f} 秒（{v["n"]} 筆）')
+    elif args.action == 'link':
+        if len(args.ids) != 2:
+            raise SystemExit('用法：foundry expert link <批次> <slug>')
+        p = expert.link(*args.ids)
+        print(f'記到 {p.relative_to(ROOT)}：{expert.artifact_url(args.ids[1])}')
 
 
 def cmd_change(args):
@@ -205,6 +266,10 @@ def main(argv=None):
     s = sub.add_parser('recheck', help='獨立重查'); s.add_argument('hall'); s.add_argument('--provider', choices=['gemini', 'manual'])
     s.add_argument('--blind-all', action='store_true'); s.add_argument('--judge', help='判讀重查結果 JSONL'); s.add_argument('--save', action='store_true'); s.set_defaults(fn=cmd_recheck)
     s = sub.add_parser('decide', help='決策卡'); s.add_argument('action', choices=['build', 'import']); s.add_argument('file', nargs='?'); s.add_argument('--hall'); s.set_defaults(fn=cmd_decide)
+    s = sub.add_parser('expert', help='專家作答頁（判準卡＋決策卡）'); s.add_argument('action', choices=['build', 'import', 'stats', 'link'])
+    s.add_argument('ids', nargs='*', help='build：批次（batches/*.yaml 或 decide-<館>）；import：批次 回覆檔；link：批次 slug')
+    s.add_argument('--hall'); s.add_argument('--by', help='回覆的人'); s.add_argument('--at', help='回覆日期'); s.add_argument('--json')
+    s.set_defaults(fn=cmd_expert)
     s = sub.add_parser('change', help='變更單'); s.add_argument('action', choices=['propose', 'apply', 'export'])
     s.add_argument('--hall'); s.add_argument('--id'); s.add_argument('--file'); s.set_defaults(fn=cmd_change)
     s = sub.add_parser('release', help='發布'); s.add_argument('hall'); s.add_argument('--note'); s.add_argument('--allow-pending', action='store_true'); s.set_defaults(fn=cmd_release)

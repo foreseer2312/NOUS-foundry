@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ d.title }}</title>
+<meta name="claude:search" content="{{ search }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  --bg:#f4f6f9;--card:#fff;--ink:#1c2635;--muted:#5c6b80;--line:#dde4ed;
+  --blue:#1f5fd0;--teal:#0f8a7d;--violet:#6b4fd3;--amber:#b97708;--red:#c2452f;--slate:#54618a;
+  --blue-bg:#eaf1fc;--teal-bg:#e7f5f3;--violet-bg:#f0ecfa;--amber-bg:#faf2e2;--red-bg:#faece9;--slate-bg:#eceef6;
+  --font:'Noto Sans TC',"PingFang TC","Microsoft JhengHei",sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 var(--font);overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(16px,4vw) 80px}
+header{padding:30px 0 6px}
+.kicker{font-size:13px;letter-spacing:.12em;color:var(--blue);font-weight:700}
+h1{font-size:26px;font-weight:900;margin:6px 0 4px;line-height:1.35;text-wrap:balance}
+h2{font-size:18px;font-weight:900;margin:22px 0 8px}
+p{margin:6px 0}
+.note{font-size:13px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.edge{border-left:5px solid var(--blue)}.edge.teal{border-left-color:var(--teal)}
+.three{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:6px;margin:12px 0}
+.three .ar{display:grid;place-items:center;color:var(--muted);font-weight:900}
+.three div.s{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.three b{display:block;font-size:15px}.three span{font-size:13.5px;color:var(--muted);line-height:1.6;display:block}
+@media(max-width:620px){.three{grid-template-columns:1fr}.three .ar{transform:rotate(90deg)}}
+.types{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border-radius:12px;overflow:hidden}
+.types td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.types tr:last-child td{border-bottom:0}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 10px;border-radius:999px;white-space:nowrap}
+.t-tri{background:var(--blue-bg);color:var(--blue)}.t-thr{background:var(--amber-bg);color:var(--amber)}
+.t-pair{background:var(--violet-bg);color:var(--violet)}.t-rule{background:var(--teal-bg);color:var(--teal)}.t-diff{background:var(--slate-bg);color:var(--slate)}
+.t-choose{background:var(--red-bg);color:var(--red)}.t-sample{background:var(--teal-bg);color:var(--teal)}
+button{font-family:var(--font);cursor:pointer}
+.go{display:block;width:100%;font-size:17px;font-weight:900;color:#fff;background:var(--ink);border:0;border-radius:12px;padding:14px;margin:18px 0 6px;min-height:52px}
+.go:focus-visible,.opt:focus-visible,.nav button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px;border-bottom:1px solid var(--line)}
+.prog{display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted);font-weight:700}
+.bar{height:8px;background:var(--line);border-radius:99px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .25s}
+.qhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 4px}
+.where{font-size:13px;color:var(--muted);font-weight:700}
+.qt{font-size:21px;font-weight:900;line-height:1.4;margin:4px 0 10px}
+.ctx{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:15px}
+.ctx ul{margin:4px 0;padding-left:20px}.ctx li{margin:4px 0}
+.quote{border-left:4px solid var(--slate);background:var(--slate-bg);padding:8px 12px;border-radius:0 8px 8px 0;margin:6px 0;font-size:15px}
+.a3{background:var(--teal-bg);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:14.5px}
+.a3 b{color:var(--teal)}
+.ask{font-size:17px;font-weight:900;margin:16px 0 8px;line-height:1.5}
+.opts{display:grid;gap:8px}
+.opts.row3{grid-template-columns:repeat(3,1fr)}
+.opts.row2{grid-template-columns:1fr 1fr}
+.opt{font-size:16px;font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 10px;min-height:52px;text-align:center;line-height:1.45}
+.opt.left{text-align:left;font-weight:500;padding:12px 14px}
+.opt.left b{display:block;font-size:13px;color:var(--muted)}
+.opt .rec{display:inline-block;font-size:12px;font-weight:700;color:var(--teal);background:var(--teal-bg);border-radius:999px;padding:0 8px;margin-left:6px}
+.opt.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.opt.on b{color:#cfd6e2}
+.opt.on .rec{background:#fff}
+.opt.ok.on{background:var(--teal);border-color:var(--teal)}
+.opt.no.on{background:var(--red);border-color:var(--red)}
+textarea{width:100%;font:16px/1.6 var(--font);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:72px;margin-top:10px;background:var(--card);color:var(--ink)}
+textarea:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+.ladder{display:flex;gap:6px;margin:10px 0 2px;flex-wrap:wrap}
+.ladder span{flex:1;min-width:56px;text-align:center;font-weight:900;font-size:14px;padding:6px 4px;border-radius:8px;background:var(--line);color:var(--muted)}
+.ladder span.y{background:var(--teal);color:#fff}.ladder span.n{background:var(--red);color:#fff}.ladder span.cur{outline:3px solid var(--ink)}
+.res{font-weight:900;color:var(--teal);margin:8px 0}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.item .s{font-size:15px}
+.item .sg{font-size:13.5px;color:var(--teal);margin:4px 0 8px}
+.nav{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:20px}
+.nav button{font-size:16px;font-weight:900;border-radius:12px;min-height:52px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.nav button.next{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nav button:disabled{opacity:.4;cursor:default}
+.save{font-size:12.5px;color:var(--muted);text-align:right;margin-top:8px;min-height:18px}
+.sum{width:100%;border-collapse:collapse;font-size:14px;background:var(--card)}
+.sum td,.sum th{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.sum th{background:#f0f3f8;white-space:nowrap}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div id="intro">
+<header>
+  <div class="kicker">{{ d.kicker }}</div>
+  <h1>{{ d.headline }}</h1>
+  {% if d.byline %}<p class="note">{{ d.byline }}</p>{% endif %}
+</header>
+
+<h2>目的</h2>
+<div class="card edge"><p>{{ d.intro.purpose | safe }}</p></div>
+
+<h2>請{{ d.call }}配合三件事</h2>
+<div class="three">
+{% for s in d.intro.steps %}  <div class="s"><b>{{ s.t }}</b><span>{{ s.s }}</span></div>{% if not loop.last %}
+  <div class="ar" aria-hidden="true">→</div>{% endif %}
+{% endfor %}</div>
+
+<h2>能達到什麼</h2>
+<div class="card edge teal">
+  <ul style="margin:2px 0;padding-left:20px">
+{% for g in d.intro.gains %}    <li>{{ g | safe }}</li>
+{% endfor %}  </ul>
+</div>
+
+<h2>{{ d.n }} 張卡有{{ ['零','一','兩','三','四','五','六','七'][d.types|length] }}種</h2>
+<table class="types">
+{% for t in d.types %}  <tr><td><span class="tag {{ t.tag }}">{{ t.label }}</span></td><td>{{ t.desc }}。{{ t.n }} 張</td></tr>
+{% endfor %}</table>
+<p class="note" style="margin-top:10px">{% if d.hall_note %}{{ d.hall_note }}。{% endif %}{{ d.privacy }}</p>
+
+<button class="go" id="start">開始作答</button>
+</div>
+
+<div id="quiz" hidden>
+  <div class="top">
+    <div class="prog"><span id="pn"></span><span id="pt"></span></div>
+    <div class="bar"><i id="pb"></i></div>
+  </div>
+  <div id="q"></div>
+  <div class="nav"><button id="prev">上一張</button><button id="next" class="next">下一張</button></div>
+  <div class="save" id="save" aria-live="polite"></div>
+</div>
+
+<div id="done" hidden>
+  <header>
+    <div class="kicker">完成</div>
+    <h1>謝謝{{ d.call }}，{{ d.n }} 張都答完了</h1>
+    <p class="note" id="dsum"></p>
+  </header>
+  <div class="scroll"><table class="sum" id="stbl"></table></div>
+  <button class="go" id="copy">複製全部回答</button>
+  <p class="note" id="cmsg">若頁面顯示無法自動儲存，請按上面的按鈕，把回答貼給我。</p>
+  <button class="opt" id="back" style="width:100%;margin-top:8px">回去修改</button>
+</div>
+
+</div>
+<script type="application/json" id="data">{{ data | safe }}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const CARDS=D.cards, AGENT=D.agent, KEY=D.storage_key, UNSURE='不確定';
+const BY={};CARDS.forEach(c=>BY[c.id]=c);
+const TAG={};D.types.forEach(t=>TAG[t.type]=[t.label,t.tag]);
+let S={i:0,ans:{},sec:{},started:false};
+try{const s=localStorage.getItem(KEY);if(s)S=Object.assign(S,JSON.parse(s))}catch(e){}
+let db=null,uid=null,shown=0,saving=false,pending=false;
+const $=id=>document.getElementById(id);
+function esc(t){return String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+
+/* 找門檻：二分搜尋階梯，最多問 log2 次 */
+function thrResult(c,a){
+  if(!a||!a.steps||!a.steps.length)return null;
+  const L=c.ladder;let lo=-1,hi=L.length;
+  for(const st of a.steps){if(st.yes)lo=Math.max(lo,st.k);else hi=Math.min(hi,st.k)}
+  return {lo,hi,doneSearch:hi-lo===1,L};
+}
+function thrText(c){
+  const R=c.result||{},r=thrResult(c,S.ans[c.id]);
+  if(!r||!r.doneSearch)return R.unfinished||'還沒找到門檻。';
+  if(r.hi>=r.L.length)return (R.all||'{max} 以內都可以。').replace('{max}',r.L[r.L.length-1]);
+  if(r.lo<0)return R.none||'都不行。';
+  return (R.some||'最多 {x}。').replace('{x}',r.L[r.lo]);
+}
+function nextK(c,a){const r=thrResult(c,a);if(r&&r.doneSearch)return -1;const lo=r?r.lo:-1,hi=r?r.hi:c.ladder.length;return Math.floor((lo+hi)/2)}
+function ruleText(c){return c.rule.replace(/\{thr:(\w+)\}/g,(_,id)=>BY[id]?thrText(BY[id]):'')}
+
+function answered(c){
+  const a=S.ans[c.id];if(!a)return false;
+  if(c.type==='thr'){const r=thrResult(c,a);return !!(r&&r.doneSearch&&(!c.follow||a.f))}
+  if(c.type==='diff'||c.type==='sample')return c.items.every((_,k)=>a.v&&a.v[k]);
+  return !!a.v;
+}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}save()}
+function tick(){const c=CARDS[S.i];if(!c||$('quiz').hidden)return;const now=Date.now();S.sec[c.id]=(S.sec[c.id]||0)+Math.round((now-shown)/1000);shown=now}
+function btn(cls,attr,val,on,label){return `<button class="opt ${cls}${on?' on':''}" ${attr}="${esc(val)}" aria-pressed="${on}">${label}</button>`}
+function itemOpts(c){return c.type==='sample'?c.opts.map(o=>[o.label,o.key,o.key==='ok'?'ok':(o.key==='fix'?'no':'')]):[['不用改','不用改','ok'],['要改','要改','no']]}
+
+function render(){
+  const c=CARDS[S.i];const a=S.ans[c.id]||(S.ans[c.id]={});
+  $('pn').textContent=`第 ${S.i+1} 張，共 ${CARDS.length} 張`;
+  const n=CARDS.filter(answered).length;$('pt').textContent=`已答 ${n}`;
+  $('pb').style.width=(n/CARDS.length*100)+'%';
+  const tg=TAG[c.type];
+  let h=`<div class="qhead"><span class="tag ${tg[1]}">${tg[0]}</span><span class="where">${esc(c.where||'')}</span></div>
+  <div class="qt">${esc(c.title)}</div><div class="ctx">${c.ctx||''}${c.type==='rule'?`<div class="quote">${esc(ruleText(c))}</div>`:''}</div>`;
+  if(c.says)h+=`<div class="a3"><b>${esc(AGENT)}的${c.type==='choose'||c.type==='sample'?'建議':'判斷'}${c.conf?`（把握：${esc(c.conf)}）`:''}</b><br>${esc(c.says)}</div>`;
+  if(c.type==='tri'){
+    h+=`<div class="ask">${esc(c.ask)}</div><div class="opts row3">${[['可以','ok'],['要改','no'],[UNSURE,'']].map(([v,k])=>btn(k,'data-v',v,a.v===v,v)).join('')}</div>
+    <textarea id="r" placeholder="一句理由（選填；選「要改」時，請寫怎麼改）"></textarea>`;
+  }else if(c.type==='pair'){
+    h+=`<div class="ask">${esc(c.ask)}</div><div class="opts">
+    ${btn('left','data-v','A',a.v==='A',`<b>${esc(c.Alab||'寫法 A')}</b>${esc(c.A)}`)}
+    ${btn('left','data-v','B',a.v==='B',`<b>${esc(c.Blab||'寫法 B')}</b>${esc(c.B)}`)}</div>
+    <div class="opts row2" style="margin-top:8px">${['兩個都可以','兩個都不行'].map(v=>btn('','data-v',v,a.v===v,v)).join('')}</div>
+    <textarea id="r" placeholder="一句理由（選填）"></textarea>`;
+  }else if(c.type==='rule'){
+    h+=`<div class="ask">${esc(c.ask)}</div><div class="opts row2">${[['對','ok'],['要改','no']].map(([v,k])=>btn(k,'data-v',v,a.v===v,v)).join('')}</div>
+    <textarea id="r" placeholder="要改的話，請寫您會怎麼說這條規則"></textarea>`;
+  }else if(c.type==='diff'||c.type==='sample'){
+    h+=`<div class="ask">${esc(c.ask)}</div>`;a.v=a.v||{};
+    c.items.forEach((it,k)=>{h+=`<div class="item"><div class="s">${esc(it.s)}</div><div class="sg">${esc(it.sg)}</div>
+    <div class="opts row2">${itemOpts(c).map(([lab,v,cl])=>btn(cl,'data-v',v,a.v[k]===v,esc(lab)).replace('<button ',`<button data-k="${k}" `)).join('')}</div></div>`});
+    h+=`<textarea id="r" placeholder="要改的地方，可以寫您會怎麼改（選填）"></textarea>`;
+  }else if(c.type==='choose'){
+    h+=`<div class="ask">${esc(c.ask)}</div><div class="opts">${c.options.map(o=>btn('left','data-v',o.key,a.v===o.key,
+      `${esc(o.label)}${String(c.recommend||'').split('+').includes(o.key)?'<span class="rec">建議</span>':''}`)).join('')}
+      ${btn('left','data-v','?',a.v==='?','不確定，請找別人看')}</div>
+    <textarea id="r" placeholder="一句理由（選填；有別的做法也可以寫在這裡）"></textarea>`;
+  }else if(c.type==='thr'){
+    a.steps=a.steps||[];const r=thrResult(c,a),k0=nextK(c,a),u=c.unit||'';
+    h+=`<div class="ask">${esc(c.ask)}</div><div class="ladder">${c.ladder.map((x,k)=>{
+      let cl='';if(r&&k<=r.lo)cl='y';else if(r&&k>=r.hi)cl='n';return `<span class="${cl}${k===k0?' cur':''}">${x} ${esc(u)}</span>`}).join('')}</div>`;
+    if(!r||!r.doneSearch){
+      h+=`<p class="ask" style="font-size:16px">${(c.step||'{x}，可以嗎？').replace('{x}',c.ladder[k0])}</p>
+      <div class="opts row2"><button class="opt ok" data-s="1">可以</button><button class="opt no" data-s="0">不行</button></div>`;
+    }else{
+      h+=`<p class="res">${esc(thrText(c))}</p><button class="opt" id="redo" style="width:100%;margin-bottom:8px">重新找門檻</button>`;
+      if(c.follow)h+=`<div class="ask">${esc(c.follow)}</div><div class="opts row3">${[['可以','ok'],['要改','no'],[UNSURE,'']].map(([v,k])=>btn(k,'data-f',v,a.f===v,v)).join('')}</div>`;
+      h+=`<textarea id="r" placeholder="一句理由（選填）"></textarea>`;
+    }
+  }
+  $('q').innerHTML=h;
+  const ta=$('r');if(ta){ta.value=a.r||'';ta.addEventListener('input',()=>{a.r=ta.value;store()})}
+  $('q').querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{
+    if(b.dataset.k!==undefined){a.v[b.dataset.k]=b.dataset.v}else a.v=b.dataset.v;store();render()}));
+  $('q').querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{a.steps.push({k:nextK(c,a),yes:b.dataset.s==='1'});store();render()}));
+  $('q').querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{a.f=b.dataset.f;store();render()}));
+  const rd=$('redo');if(rd)rd.addEventListener('click',()=>{a.steps=[];delete a.f;store();render()});
+  $('prev').disabled=S.i===0;
+  $('next').disabled=!answered(c);
+  $('next').textContent=S.i===CARDS.length-1?'看彙整':'下一張';
+}
+
+function showQuiz(){$('intro').hidden=true;$('done').hidden=true;$('quiz').hidden=false;shown=Date.now();render();window.scrollTo({top:0})}
+function ansText(c){
+  const a=S.ans[c.id]||{};
+  if(c.type==='thr'){const r=thrResult(c,a);return `${r&&r.doneSearch?thrText(c):'未完成'}${c.follow?`｜${c.follow_label||'追問'}：${a.f||'未答'}`:''}`}
+  if(c.type==='diff'||c.type==='sample'){const lab={};itemOpts(c).forEach(([l,v])=>lab[v]=l);return c.items.map((it,k)=>`${c.type==='sample'?it.sg:'第 '+(k+1)+' 句'}：${(a.v&&lab[a.v[k]])||'未答'}`).join('；')}
+  if(c.type==='choose'){if(a.v==='?')return '不確定，請找別人看';const o=c.options.find(o=>o.key===a.v);return o?o.label:'未答'}
+  if(c.type==='pair'&&(a.v==='A'||a.v==='B'))return c[a.v+'lab']||a.v;
+  return a.v||'未答';
+}
+function showDone(){
+  tick();$('quiz').hidden=true;$('intro').hidden=true;$('done').hidden=false;S.done=true;store();
+  const tot=Object.values(S.sec).reduce((x,y)=>x+y,0);
+  $('dsum').textContent=`總共約 ${Math.max(1,Math.round(tot/60))} 分鐘。下面是您的回答。`;
+  const t=$('stbl');t.textContent='';
+  const hr=t.insertRow();['#','卡片','您的回答','理由','秒數'].forEach(x=>{const th=document.createElement('th');th.textContent=x;hr.appendChild(th)});
+  CARDS.forEach((c,k)=>{const r=t.insertRow();[String(k+1),c.title,ansText(c),(S.ans[c.id]||{}).r||'',String(S.sec[c.id]||0)].forEach(x=>{r.insertCell().textContent=x})});
+  window.scrollTo({top:0});
+}
+function payload(){return {batch:D.batch,ans:S.ans,sec:S.sec,i:S.i,done:!!S.done,updated:Date.now()}}
+function allText(){
+  return CARDS.map((c,k)=>`${k+1}. ${c.title}\n回答：${ansText(c)}\n理由：${(S.ans[c.id]||{}).r||'（無）'}\n秒數：${S.sec[c.id]||0}`).join('\n\n')
+    +'\n\n（下面這行給程式讀，請一起貼上）\nFOUNDRY-REPLY '+JSON.stringify(payload());
+}
+
+$('start').addEventListener('click',()=>{S.started=true;store();showQuiz()});
+$('prev').addEventListener('click',()=>{tick();if(S.i>0){S.i--;store();render();window.scrollTo({top:0})}});
+$('next').addEventListener('click',()=>{tick();if(S.i<CARDS.length-1){S.i++;store();render();window.scrollTo({top:0})}else showDone()});
+$('back').addEventListener('click',()=>{S.done=false;store();showQuiz()});
+$('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(allText());$('cmsg').textContent='已複製，可以直接貼給我。'}
+  catch(e){$('cmsg').textContent='這個瀏覽器不讓網頁複製，請截圖上面的表格傳給我。'}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){tick();store()}else shown=Date.now()});
+
+if(S.i>=CARDS.length)S.i=0;
+if(S.done)showDone();else if(S.started)showQuiz();
+
+function setSave(t){$('save').textContent=t}
+async function save(){
+  if(!db||!uid)return;
+  if(saving){pending=true;return}
+  saving=true;
+  try{await db.doc('answers/'+uid).set(payload());setSave('已自動儲存')}
+  catch(e){setSave('沒辦法自動儲存；答完請按「複製全部回答」傳給我')}
+  saving=false;if(pending){pending=false;save()}
+}
+(async()=>{
+  try{
+    if(!window.claude||!window.claude.use){setSave('這裡沒辦法自動儲存；答完請按「複製全部回答」傳給我');return}
+    const user=await window.claude.use('user');db=await window.claude.use('db');
+    if(!user||!db){db=null;setSave('沒辦法自動儲存；答完請按「複製全部回答」傳給我');return}
+    uid=await user.id();
+    const timer=setTimeout(()=>setSave('讀取上次的回答比較慢，先在這台裝置上暫存'),10000);
+    const snap=await db.doc('answers/'+uid).get();clearTimeout(timer);
+    if(snap.exists&&!(snap.metadata&&snap.metadata.fromCache)){
+      const d=snap.data();
+      const localN=Object.keys(S.ans).length,remoteN=Object.keys(d.ans||{}).length;
+      if(remoteN>localN){S.ans=JSON.parse(JSON.stringify(d.ans||{}));S.sec=Object.assign({},d.sec||{});S.i=Math.min(d.i||0,CARDS.length-1);S.done=!!d.done;S.started=true;
+        try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+        if(S.done)showDone();else showQuiz();}
+    }
+    setSave('會自動儲存');
+  }catch(e){db=null;setSave('沒辦法自動儲存；答完請按「複製全部回答」傳給我')}
+})();
+}
+</script>
+</body>
+</html>

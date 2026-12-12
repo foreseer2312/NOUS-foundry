@@ -2,10 +2,13 @@
 # 金鑰放在環境變數（GitHub Actions 的 secrets），不要寫進這個檔。
 provider: gemini
 gemini:
-  model: gemini-2.5-pro          # 換新版時改這裡
+  model: gemini-4-hydrogen       # 2026-12-12 實測：2.5 Pro 已不開放新使用者（404），carbon／neon／3.1 Pro 免費層級沒有額度，3.8 Flash 過載；hydrogen 可用且有推理
   key_env: GEMINI_API_KEY
   endpoint: https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent
-  google_search: false           # 開了可以讓模型自己上網找來源（要另外付費）
+  # 讓模型自己上網：google_search（搜尋）、url_context（讀起草者列的網址）。2026-12-12 實測：免費金鑰這兩個額度是 0（429），
+  # 所以先不開；不開時事實卡改問「說法和原句是否一致＋依自己所知」（PROMPT_CARD_OFFLINE）。換成付費金鑰後改成 [google_search, url_context]
+  tools: []
+  pause_seconds: 4              # 每包之間停幾秒，避免免費額度每分鐘的上限
 max_packets: 80                  # 每次最多送幾包，控制費用
 # 判讀：怎樣算重查一致、可以結案
 close_when:

@@ -14,7 +14,8 @@
   unit: u3
   find: '0\.5 μW'
   reference: {min: 0.013 uW, max: 0.025 uW, source: 'Krinner 等，EPJ Quantum Technology 6, 2 (2019) 表 2', card: F-QC-0013}
-  max_ratio: 10
+  # 門檻不寫死在這裡：用判準卡 calib-001/c1 專家校準的 R-teaching-ratio（rules/calibrated.yaml）
+  # reason: 這批線沒做好熱錨定      ← 情境補上理由後填這行；專家說「寫了理由就可以」時，前提檢查放行
   decision: H1
 - id: T3
   name: 稀釋冷凍機連同壓縮機的用電

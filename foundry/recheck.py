@@ -14,6 +14,7 @@ import datetime as dt
 import json
 import os
 import re
+import time
 import urllib.request
 from pathlib import Path
 
@@ -40,6 +41,27 @@ PROMPT_CARD = """你是獨立的事實查核者。只根據你讀得到的原始
   "confidence": 0 到 1 之間的數字}}
 「查不到」只能在你確實找過原始來源、仍找不到時使用。"""
 
+PROMPT_CARD_OFFLINE = """你是獨立的事實查核者，但這次不能上網。請只用兩件事判斷下面這個說法，不要相信說法本身：
+(1) 說法和「起草者讀到的原句」是否一致：數字、單位、年份、主詞（誰做的）、動詞強度（證明／發現／提出／量到……）；
+(2) 依你自己所知，這個說法對不對、是否過期。你不確定的部分，就說不確定，不要猜。
+今天是 {today}。
+
+說法：{claim}
+層級：{layer}（原理＝不太會變；現況＝會隨時間變，要帶年份；前沿＝研究中）
+類型：{type}{attribution}
+說法裡的數字：{numbers}
+起草者列的來源：{sources}
+起草者列的網址：{url}
+起草者讀到的原句：{quote}
+
+請只回一個 JSON 物件：
+{{"verdict": "正確|不精確|過期|缺歸屬|錯誤|查不到", "basis": "原句|自己所知|兩者",
+  "quote": "支持你判斷的原句（從上面的原句照抄；沒有就留空）", "source": "原句出處",
+  "problems": ["每個問題一句話"], "year": "這個說法成立的年份", "fix": "如果不是正確，建議怎麼改寫（繁體中文）",
+  "confidence": 0 到 1 之間的數字}}
+「查不到」用在：原句沒有、你自己也不確定的時候。"""
+
+
 PROMPT_TEXT = """你是獨立的事實查核者。下面是一段要給高中生讀的內容，以及起草者認為它根據的事實卡。
 今天是 {today}。請逐句檢查：事實、數字、年份、人名與動詞（證明、發明、率先、第一個……）是否都對得上原始來源；
 會隨時間改變的說法是否帶了年份；宣稱是否寫了是誰說的。
@@ -61,8 +83,15 @@ PROMPT_BLIND = """下面是一題給高中生的選擇題。請作答，並說�
 {options}"""
 
 
+def _tools(cfg: dict) -> list[str]:
+    g = cfg.get('gemini', {})
+    return list(g.get('tools') or []) + (['google_search'] if g.get('google_search') else [])
+
+
 def _card_prompt(c, today: str) -> str:
-    return PROMPT_CARD.format(
+    # 不能上網時（例如免費金鑰沒有搜尋額度），改問「說法和原句是否一致＋依自己所知」
+    tmpl = PROMPT_CARD if _tools(load_rules('recheck')) else PROMPT_CARD_OFFLINE
+    return tmpl.format(
         today=today, claim=c.title, layer=c.layer, type=c.type,
         attribution=f'（說的人：{"、".join(c.attribution)}）' if c.attribution else '',
         numbers='、'.join(map(str, c.numbers)) or '（無）', sources='；'.join(c.sources) or '（無）',
@@ -120,21 +149,39 @@ def _parse_json(text: str) -> dict:
     return json.loads(m.group(0))
 
 
+def _send_with_retry(req, tries: int = 6) -> str:
+    """429 與 5xx 退避重試；其他錯誤直接丟出。"""
+    import time
+    import urllib.error
+    for i in range(tries):
+        try:
+            return urllib.request.urlopen(req, timeout=180).read().decode()
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504) or i == tries - 1:
+                raise
+        except (TimeoutError, urllib.error.URLError):
+            if i == tries - 1:
+                raise
+        time.sleep(min(60, 10 * 2 ** i))
+    raise RuntimeError('unreachable')
+
+
 def ask_gemini(prompt: str, cfg: dict, transport=None) -> dict:
     g = cfg['gemini']
     key = os.environ.get(g['key_env'])
     if not key:
         raise RuntimeError(f'沒有 {g["key_env"]}：請在 GitHub Actions secrets 或環境變數設定')
     body = {'contents': [{'role': 'user', 'parts': [{'text': prompt}]}], 'generationConfig': {'temperature': 0}}
-    if g.get('google_search'):
-        body['tools'] = [{'google_search': {}}]
+    tools = _tools(cfg)
+    if tools:
+        body['tools'] = [{t: {}} for t in dict.fromkeys(tools)]
     else:
         body['generationConfig']['responseMimeType'] = 'application/json'
     req = urllib.request.Request(g['endpoint'].format(model=g['model']), data=json.dumps(body).encode(),
                                  headers={'Content-Type': 'application/json', 'x-goog-api-key': key})
-    send = transport or (lambda r: urllib.request.urlopen(r, timeout=120).read().decode())
+    send = transport or _send_with_retry
     data = json.loads(send(req))
-    text = ''.join(p.get('text', '') for p in data['candidates'][0]['content']['parts'])
+    text = ''.join(p.get('text', '') for p in data['candidates'][0]['content']['parts'] if not p.get('thought'))
     return _parse_json(text)
 
 
@@ -154,6 +201,9 @@ def run(h: Hall, pk: list[dict], provider: str | None = None, out_dir: Path | No
                 except Exception as e:
                     row['error'] = str(e)[:300]
             f.write(json.dumps(row, ensure_ascii=False) + '\n')
+            f.flush()   # 跑很久：寫一包存一包，中途停掉也留得住
+            if provider == 'gemini' and cfg.get('gemini', {}).get('pause_seconds'):
+                time.sleep(cfg['gemini']['pause_seconds'])
     return path
 
 

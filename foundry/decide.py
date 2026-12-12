@@ -1,16 +1,13 @@
 """專家仲裁：把送專家的項目做成決策卡（30 秒看完、選一個），回覆寫回 Git，並觸發重驗。
 
-- build：產生 decide/<館>.html。靜態頁，不需要伺服器；每張卡按「開始看」才計時（量真人審一張卡要多久）。
+- 作答頁：和判準卡共用，由 foundry/expert.py 產生（foundry expert build decide-<館>）。
 - import_reply：讀回覆 JSON，寫回 decisions.yaml、記下秒數到 data/metrics/human_time.jsonl，
   回傳要重驗的內容（決策卡蓋到的路徑＋相關事實卡的下游）。
 """
 from __future__ import annotations
 
-import datetime as dt
 import json
 from pathlib import Path
-
-from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from . import yamlio
 from .deps import impact
@@ -34,34 +31,6 @@ def _impact_line(h: Hall, d: dict, units: list[Unit] | None) -> str:
     if others:
         parts.append(f'{others} 個其他項目（卡片、教學值、段落）')
     return '這張卡決定前，' + '、'.join(parts) + '暫停放行。' if parts else ''
-
-
-def cards_for_page(h: Hall, units: list[Unit] | None = None) -> list[dict]:
-    out = []
-    for d in pending(h):
-        c = {k: d.get(k) for k in ('id', 'to', 'title', 'brief', 'options', 'recommend', 'kind')}
-        c['impact'] = _impact_line(h, d, units)
-        if d.get('kind') == 'sample':
-            segs = []
-            for path in d.get('sample', []):
-                s = next((s for s in reversed(h.segments) if s.path == path), None)
-                if s:
-                    segs.append({'path': path, 'text': s.text})
-            c['segments'] = segs
-        out.append(c)
-    return out
-
-
-def build(h: Hall, out_dir: Path, units: list[Unit] | None = None, today: str = '') -> Path | None:
-    cards = cards_for_page(h, units)
-    if not cards:
-        return None
-    env = Environment(loader=FileSystemLoader(ROOT / 'templates'), autoescape=select_autoescape(['html', 'j2']))
-    html = env.get_template('decide.html.j2').render(hall=h, pending=cards, today=today or dt.date.today().isoformat())
-    out_dir.mkdir(parents=True, exist_ok=True)
-    p = out_dir / f'{h.key}.html'
-    p.write_text(html, encoding='utf-8')
-    return p
 
 
 def import_reply(h: Hall, reply: dict, root: Path = ROOT) -> dict:

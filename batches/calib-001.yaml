@@ -1,0 +1,197 @@
+# 專家校準卡（判準卡）第 1 批：林教授，10 張，約 15 分鐘
+# 原頁：https://claude.ai/artifact/KBp173f1XEWWSYDXaBJJ61（手工做的第一版；這個檔讓程式能重產同一份）
+#
+# 每張卡：
+#   type      tri 三選一｜thr 找門檻｜pair 二選一｜rule 確認規則｜diff 看變動
+#   hall      這張卡屬於哪一館（both＝兩館共用）
+#   category  教學數值｜事實與歷史｜前沿判斷｜工作實況（rules/calibration.yaml 的放權類別）
+#   rule_kind 物理對錯｜教學分寸｜寫作偏好（守住的原則：偏好不升級成事實）
+#   agent     Agent（知識內容專家）先答：says 判斷、conf 把握、pred 它預測的答案（拿來算一致率）
+#   covers    這張卡蓋到的內容（館:路徑），回答「要改」時用來找要重驗的段落
+#   change    回答「要改」（或選到某個寫法）時，自動開的變更單；old 要在頁面原始碼裡剛好出現一次
+#   yields    這張卡的答案寫成哪一條規則（rules/calibrated.yaml）
+#   resolves  答到某個答案時，順便結掉哪張決策卡
+id: calib-001
+kind: calibration
+title: 專家校準卡 第 1 批
+expert: 林教授
+asker: 何敬欽｜AI研發中心
+date: 2026-12-12
+storage_key: calib1            # 沿用手工版的暫存鍵，作答進度才接得上
+artifact: 9346e643-6fda-4438-8ac2-d7decf30b7ee
+label: 第 1 批
+call: 教授                     # 頁面怎麼稱呼專家
+headline: 請教授幫 Agent（知識內容專家）校準判準
+type_notes:
+  thr: 教學數值放大幾倍還能接受，最多問 3 次
+cards:
+  - id: c1
+    type: thr
+    hall: quantum
+    category: 教學數值
+    rule_kind: 教學分寸
+    where: 量子館 u3｜低溫工程師
+    title: 線材帶進混合室的熱
+    ctx: |
+      <p>情境：多裝 24 條同軸線後，混合室從 16 mK 升到 22.5 mK，規格是 20 mK 以下。</p>
+      <ul><li>情境寫：每條新線帶進混合室的熱<b>約 0.5 μW（教學值）</b></li>
+      <li>公開量測（Krinner 等，2019，同型冷凍機）：每條約 <b>0.013 到 0.025 μW</b></li>
+      <li>教學值大約是量測的 <b>20 到 40 倍</b>。算式全對；若用量測值，多裝 24 條線不會超標。</li></ul>
+    agent: {says: 情境要寫明理由（例如「這批線沒做好熱錨定」），題目與算式不用動。, conf: 高, pred: 可以}
+    ask: 情境裡沒寫理由時，教學值比公開量測大幾倍，您還能接受？
+    ladder: [1.5, 3, 10, 40]
+    unit: 倍
+    step: 放大到 <b>{x} 倍</b>，情境沒寫理由，您能接受嗎？
+    result:
+      unfinished: 超出您設的門檻時，一律送您看。
+      all: 放大到 {max} 倍以內都可以；更大時送您看。
+      none: 沒寫理由時不放大；寫了理由的再送您看。
+      some: 沒寫理由時，最多放大到 {x} 倍；超過就送您看。
+    follow: 如果情境寫明「這批線沒做好熱錨定」，現在的 20 到 40 倍可以嗎？
+    follow_label: 寫明理由時
+    covers: ['quantum:u3.case', 'quantum:u3.num', 'quantum:u3.dec', 'quantum:u3.proof', 'quantum:u3.close']
+    yields: R-teaching-ratio
+    resolves:
+      - {decision: quantum/H1, when: {follow: 可以}, choice: '2', note: 判準卡 c1：寫明熱錨定的理由後可以}
+
+  - id: c2
+    type: rule
+    hall: both
+    category: 教學數值
+    rule_kind: 教學分寸
+    where: 兩館共用｜教學數值
+    title: 教學數值的規則
+    ctx: <p>Agent（知識內容專家）依上一張卡，把您的判斷寫成這條規則，會套用到兩館所有教學數值：</p>
+    rule: 情境數值可以為了讓效果看得見而放大，但要同時做到：① 在情境裡寫出放大的理由；② 不違反物理定律；③ 算式與單位都對。{thr:c1}
+    agent: {says: 這條規則會拿來重查兩館所有教學數值，變動的句子下次再請您看。, conf: 中, pred: 對}
+    ask: 這條規則對嗎？
+    yields: R-teaching-ratio
+
+  - id: c3
+    type: tri
+    hall: semi
+    category: 教學數值
+    rule_kind: 教學分寸
+    where: 半導體館 u1｜晶片設計工程師
+    title: 晶片功耗情境
+    ctx: <ul><li>每個節點電容 1 fF（教學值）、電壓 0.7 V</li><li>10¹⁰ 個節點，每一拍 1% 在切換，時脈 3 GHz</li><li>P = ½ αCV²fN ≈ <b>74 W</b>，預算 60 W</li></ul>
+    agent: {says: 算式對，74 W 和高效能晶片同一個量級；1 fF 與 1% 的切換比例，這次沒查到來源。, conf: 中, pred: 可以}
+    ask: 這組數值當成一顆高效能晶片的情境，合理嗎？
+    teaching: semi/S6
+    covers: ['semi:u1.case', 'semi:u1.num', 'semi:u1.proof']
+
+  - id: c4
+    type: tri
+    hall: semi
+    category: 教學數值
+    rule_kind: 教學分寸
+    where: 半導體館 u2｜電源管理工程師
+    title: LDO 的熱阻與接面溫度
+    ctx: <ul><li>LDO 把 4.2 V 降到 1.8 V，電流 150 mA，有 0.36 W 變成熱</li><li>封裝熱阻 θJA = <b>200 °C/W</b>，環境 60 °C</li><li>接面約 <b>132 °C</b>，超過上限 125 °C</li></ul>
+    agent: {says: 算式對；200 °C/W 與上限 125 °C 這次沒查到來源。, conf: 中, pred: 可以}
+    ask: 這組數值當成手機電源的情境，合理嗎？
+    teaching: semi/S7
+    covers: ['semi:u2.case', 'semi:u2.num']
+
+  - id: c5
+    type: tri
+    hall: semi
+    category: 教學數值
+    rule_kind: 物理對錯
+    where: 半導體館 u6｜設備工程師
+    title: 蝕刻機的壓升測試
+    ctx: <ul><li>保養後關閥 10 分鐘，壓力從 1 升到 21 mTorr，速率 2 mTorr／分鐘</li><li>規格：每分鐘 <b>0.5 mTorr</b> 以下</li><li>一直線上升、沒有變慢，判斷是漏氣，不是內壁釋氣</li></ul>
+    agent: {says: 判讀的邏輯對；規格值 0.5 mTorr／分鐘這次沒查到來源。, conf: 中, pred: 可以}
+    ask: 這個規格值與判讀，合理嗎？
+    teaching: semi/S8
+    covers: ['semi:u6.case', 'semi:u6.proof']
+
+  - id: c6
+    type: pair
+    hall: semi
+    category: 事實與歷史
+    rule_kind: 物理對錯
+    where: 半導體館 u6｜人物介紹
+    title: 朗繆爾的事蹟，寫到多強
+    ctx: <p>查證結果：1928 年取名「電漿」有原論文；鞘層的分區是隨後一年才明確提出，諾貝爾官網的傳記沒有提到鞘層。</p>
+    A: 1928 年，朗繆爾把發光的游離氣體取名為「電漿」，也發現電漿和器壁之間有一層薄薄的鞘層。
+    B: 1928 年，朗繆爾把發光的游離氣體取名為「電漿」；他和同事接著描述了電漿和器壁之間那層薄薄的鞘層。
+    Alab: 原句（現在）
+    Blab: Agent（知識內容專家）的改寫
+    agent: {says: 建議用改寫，動詞與時間都對得上來源。, conf: 中, pred: B}
+    ask: 哪一種寫法可以？
+    covers: ['semi:u6.frontier.steps[0].t']
+    change:
+      B:
+        - {page: semi_v3, old: '，也發現電漿和器壁之間有一層薄薄的鞘層', new: '；他和同事接著描述了電漿和器壁之間那層薄薄的鞘層'}
+        - {page: semi_v2, old: '，也發現電漿和器壁之間有一層薄薄的鞘層', new: '；他和同事接著描述了電漿和器壁之間那層薄薄的鞘層'}
+
+  - id: c7
+    type: tri
+    hall: semi
+    category: 前沿判斷
+    rule_kind: 物理對錯
+    where: 半導體館 u3｜研究者還在問
+    title: 前沿段落：負電容與穿隧電晶體
+    ctx: <div class="quote">負電容的構想在 2008 年提出，2017 年已有二維材料元件量到遠低於 60 mV/dec 的擺幅。下一關：怎麼讓穿隧電晶體的電流夠大、讓負電容又穩又能量產？</div>
+    agent: {says: 年份與數字對到 Purdue 新聞稿與論文（2017 年最低約 6 mV/dec）；「下一關」的提法沒發現錯誤。, conf: 中, pred: 可以}
+    ask: 這段對前沿的描述，可以嗎？
+    covers: ['semi:u3.research']
+
+  - id: c8
+    type: tri
+    hall: semi
+    category: 前沿判斷
+    rule_kind: 物理對錯
+    where: 半導體館 u4｜研究者還在問
+    title: 前沿段落：逆向微影與隨機缺陷
+    ctx: <div class="quote">下一步：讓電腦（甚至 AI）直接反推出整張光罩的「逆向微影」；以及 EUV 光子太少，造成的隨機缺陷。</div>
+    agent: {says: 方向沒發現錯誤；兩個題目都沒有逐句對到文獻。, conf: 低, pred: 可以}
+    ask: 這段對前沿的描述，可以嗎？
+    covers: ['semi:u4.research']
+
+  - id: c9
+    type: tri
+    hall: semi
+    category: 工作實況
+    rule_kind: 物理對錯
+    where: 半導體館 u1｜工作實況
+    title: IC 設計職缺的學歷
+    ctx: <div class="quote">IC 設計公司，例如聯發科、瑞昱、聯詠。多數職缺要求電機、電子相關碩士</div>
+    agent: {says: 人力銀行多數寫碩士或碩士以上，也有大學的；聯發科徵才文寫歡迎碩士，科系還有資工、通信。方向對，但來源是第三級、沒帶年份。建議改成「多數職缺要求電機、電子、資工相關碩士（2026 年）」。, conf: 中, pred: 要改}
+    ask: 這句工作實況，可以嗎？
+    covers: ['semi:u1.role.uCo']
+    change:
+      要改:
+        - {page: semi_v3, old: 多數職缺要求電機、電子相關碩士, new: 多數職缺要求電機、電子、資工相關碩士（2026 年）}
+        - {page: semi_v2, old: 多數職缺要求電機、電子相關碩士, new: 多數職缺要求電機、電子、資工相關碩士（2026 年）}
+
+  - id: c10
+    type: diff
+    hall: semi
+    category: 事實與歷史
+    rule_kind: 物理對錯
+    where: 半導體館｜人物介紹
+    title: 新規則找出的 4 句
+    ctx: <p>規則：「證明、寫下、發明、率先、第一個」這類動詞，要對到來源原句。這條規則來自先前改過的「蘭道爾證明 → 提出」。重查後找出這 4 句：</p>
+    ask: 逐句決定：要不要改？
+    agent: {says: 4 句裡建議改 1 句（第 3 句「證明」改成「量到」），其餘 3 句對得上來源。, conf: 中}
+    items:
+      - s: 1822 年，傅立葉寫下熱傳導定律：熱流和溫差成正比，和距離成反比。
+        sg: Agent（知識內容專家）：不用改，1822 年出版的《熱的解析理論》就是這條定律。
+        pred: 不用改
+        covers: ['semi:u7.frontier.steps[0].t']
+      - s: 1837 年，卜瓦松寫下一條分布：稀少、隨機的事件，在一塊範圍裡出現 0 次的機率是 e^(−平均次數)。
+        sg: Agent（知識內容專家）：不用改，1837 年的書裡就有這個分布。
+        pred: 不用改
+        covers: ['semi:u8.frontier.steps[0].t']
+      - s: 2012 年，法國里昂的團隊用一顆困在雙井位能中的小膠體粒子當作一位元記憶，證明抹除越慢，平均放熱越接近蘭道爾極限。
+        sg: Agent（知識內容專家）：建議把「證明」改成「量到」，實驗量到的是逼近極限的趨勢。
+        pred: 要改
+        change:
+          - {page: semi_v3, old: 證明抹除越慢, new: 量到抹除越慢}
+          - {page: semi_v2, old: 證明抹除越慢, new: 量到抹除越慢}
+      - s: 2012 年，實驗第一次量到它。
+        sg: Agent（知識內容專家）：不用改，論文與後續回顧都稱這是第一次的實驗驗證。
+        pred: 不用改
+        covers: ['semi:u1.frontier.hero.deeds[2]']

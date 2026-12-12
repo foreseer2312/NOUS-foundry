@@ -1,0 +1,163 @@
+"""專家作答頁：判準卡與決策卡同一個作答頁；回覆寫回規則、判例、教學值、變更單與決策卡。"""
+import json
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from foundry import changes, expert, yamlio
+from foundry.checks import premise
+from foundry.model import load_hall
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def _doc():
+    """一位專家答完第 1 批：門檻 3 倍、寫明理由可以；c4 要改（和 Agent 不同）、c5 不確定、c6 選改寫、c10 第 3 句要改。"""
+    return {'batch': 'calib-001', 'done': True,
+            'ans': {'c1': {'steps': [{'k': 1, 'yes': True}, {'k': 2, 'yes': False}], 'f': '可以'},
+                    'c2': {'v': '對'}, 'c3': {'v': '可以'}, 'c4': {'v': '要改', 'r': '手機 LDO 的封裝熱阻沒那麼高'},
+                    'c5': {'v': '不確定'}, 'c6': {'v': 'B'}, 'c7': {'v': '可以'}, 'c8': {'v': '可以'},
+                    'c9': {'v': '要改'}, 'c10': {'v': {'0': '不用改', '1': '不用改', '2': '要改', '3': '不用改'}}},
+            'sec': {f'c{i}': 20 + i for i in range(1, 11)}}
+
+
+def test_two_kinds_of_cards_share_one_page_but_differ():
+    b = expert.load_batch('calib-001')
+    assert [c['type'] for c in b['cards']].count('tri') == 6
+    assert {c['type'] for c in b['cards']} == set(expert.CALIB_TYPES)
+    assert all(c['agent'].get('says') for c in b['cards'])           # 判準卡：每張都附 Agent 的判斷
+    d = expert.load_batch('decide-quantum')
+    assert {c['type'] for c in d['cards']} <= set(expert.DECIDE_TYPES)
+    ids = [c['id'] for c in d['cards']]
+    assert 'quantum-H1' not in ids        # H1 由判準卡 c1 一起結掉，不重複問
+    assert 'quantum-H3' not in ids        # 已決定的不送
+
+
+def test_page_has_purpose_steps_and_every_card():
+    b = expert.load_batch('calib-001')
+    html = expert.render(b)
+    for must in ('目的', '請教授配合三件事', '能達到什麼', '10 張卡有五種', '約 15 分鐘', '開始作答', '複製全部回答',
+                 '半導體館 8 張、量子館 1 張、兩館共用 1 張'):
+        assert must in html, must
+    data = json.loads(re.search(r'<script type="application/json" id="data">(.*?)</script>', html, re.S).group(1))
+    assert [c['id'] for c in data['cards']] == [f'c{i}' for i in range(1, 11)]
+    assert data['storage_key'] == 'calib1'
+    # Agent 的預測答案、變更單、要結掉的決策卡只留在 Git，不放進頁面
+    for c in data['cards']:
+        assert not {'pred', 'change', 'resolves', 'covers'} & set(c)
+    assert '</script' not in re.search(r'id="data">(.*?)</script>', html, re.S).group(1)
+
+
+def test_decision_page_intro_and_options():
+    d = expert.load_batch('decide-quantum')
+    html = expert.render(d)
+    assert '請您裁決' in html and '請您配合三件事' in html
+    data = json.loads(re.search(r'id="data">(.*?)</script>', html, re.S).group(1))
+    h2 = next(c for c in data['cards'] if c['id'] == 'quantum-H2')
+    assert [o['key'] for o in h2['options']] == ['1', '2', '3']
+    h4 = next(c for c in data['cards'] if c['id'] == 'quantum-H4')
+    assert [i['sg'] for i in h4['items']] == ['u2.research', 'u5.research', 'u6.research']
+
+
+def test_artifact_url_from_slug():
+    assert expert.artifact_url('eaef00df-502e-4661-90e4-0b8d4e119003') == 'https://claude.ai/artifact/W1cfr4KADv1ShA29cPzLS6'
+    assert expert.artifact_url('9346e643-6fda-4438-8ac2-d7decf30b7ee') == 'https://claude.ai/artifact/KBp173f1XEWWSYDXaBJJ61'
+
+
+def test_parse_reply_accepts_db_doc_rows_and_copied_text():
+    doc = _doc()
+    assert expert.parse_reply(json.dumps(doc))[0]['ans']['c2'] == {'v': '對'}
+    rows = '\n'.join(json.dumps({'id': f'answers/{u}', 'data': doc}) for u in ('u1', 'u2'))
+    got = expert.parse_reply(rows)
+    assert [g['uid'] for g in got] == ['u1', 'u2']
+    text = '1. 線材帶進混合室的熱\n回答：……\n\n（下面這行給程式讀，請一起貼上）\nFOUNDRY-REPLY ' + json.dumps(doc, ensure_ascii=False)
+    assert expert.parse_reply(text)[0]['sec']['c3'] == 23
+
+
+def test_import_turns_answers_into_rules_precedents_changes_and_decisions(sandbox):
+    b = expert.load_batch('calib-001', sandbox)
+    r = expert.import_answers(b, _doc(), '林教授', '2026-12-14', sandbox)
+    assert len(r['answered']) == 10 and r['unsure'] == ['c5']
+    # 找門檻＋確認規則 → 一條規則
+    rule = yamlio.read(sandbox / 'rules/calibrated.yaml')['R-teaching-ratio']
+    assert rule['value'] == 3 and rule['with_reason'] == '可以' and rule['status'] == 'confirmed'
+    assert '最多放大到 3 倍' in rule['rule']
+    # 判準卡順便結掉決策卡 H1
+    assert r['decided'] == ['quantum/H1']
+    h1 = next(d for d in yamlio.read(sandbox / 'halls/quantum/decisions.yaml') if d['id'] == 'H1')
+    assert h1['status'] == 'decided' and h1['decided']['choice'] == '2'
+    # 教學值的審查紀錄
+    t = {x['id']: x for x in yamlio.read(sandbox / 'halls/semi/teaching.yaml')}
+    assert t['S6']['reviewed']['verdict'] == '合理' and t['S7']['reviewed']['verdict'] == '要改'
+    assert t['S8']['reviewed']['verdict'].startswith('不確定')
+    # 變更單：c6 選改寫、c9 要改、c10 第 3 句要改，兩版頁面各一張
+    srcs = sorted(c.data['source'] for c in changes.load_all('semi', sandbox))
+    assert len(srcs) == 6 and any('c10#3' in s for s in srcs)
+    # 判例庫：每張卡（看變動是每一句）一條
+    pre = yamlio.read(sandbox / 'rules/precedents.yaml')
+    assert len(pre) == 9 + 4
+    # 一致率：c4（Agent 說可以、專家說要改）不一致；c5 不確定不算
+    rows = [json.loads(l) for l in (sandbox / 'data/metrics/calibration.jsonl').read_text().splitlines()]
+    c4 = next(x for x in rows if x['card'] == 'c4')
+    assert c4['agree'] is False and next(x for x in rows if x['card'] == 'c5')['agree'] is None
+    assert any(u.startswith('semi_v3:u6.frontier.steps[0].t') for u in r['reverify'])
+    # 重匯入：不重開變更單、不重記
+    n_rows = len(rows)
+    expert.import_answers(expert.load_batch('calib-001', sandbox), _doc(), '林教授', '2026-12-14', sandbox)
+    assert len(changes.load_all('semi', sandbox)) == 6
+    assert len((sandbox / 'data/metrics/calibration.jsonl').read_text().splitlines()) == n_rows
+
+
+def test_calibrated_threshold_feeds_premise_check(sandbox):
+    expert.import_answers(expert.load_batch('calib-001', sandbox), _doc(), '林教授', '2026-12-14', sandbox)
+    h = load_hall('quantum', sandbox)
+    p1 = [f for f in premise.run(h) if f.code == 'P1' and 'T2' in f.msg]
+    assert p1[0].level == 'warn' and '門檻 3 倍' in p1[0].msg and '情境沒寫放大的理由' in p1[0].msg
+    # 情境補上理由，專家說寫了理由就可以 → 放行
+    p = sandbox / 'halls/quantum/teaching.yaml'
+    p.write_text(p.read_text().replace('  # reason: 這批線沒做好熱錨定', '  reason: 這批線沒做好熱錨定'))
+    p1 = [f for f in premise.run(load_hall('quantum', sandbox)) if f.code == 'P1' and 'T2' in f.msg]
+    assert p1[0].level == 'info' and '放行' in p1[0].msg
+
+
+def test_stats_by_category(sandbox):
+    expert.import_answers(expert.load_batch('calib-001', sandbox), _doc(), '林教授', '2026-12-14', sandbox)
+    st = expert.stats(sandbox)['categories']
+    assert st['前沿判斷']['state'].startswith('不放權')
+    assert st['教學數值']['n'] == 4 and st['教學數值']['agree'] == 0.75     # c1 c2 c3 一致、c4 不一致（c5 不確定不算）
+    assert st['教學數值']['state'].startswith('繼續送卡')                    # 才一批，要連續兩批
+
+
+def test_link_records_slug_without_losing_comments(sandbox):
+    p = expert.link('calib-001', '9346e643-6fda-4438-8ac2-d7decf30b7ee', sandbox)
+    text = p.read_text()
+    assert 'artifact: 9346e643-6fda-4438-8ac2-d7decf30b7ee' in text and text.startswith('# 專家校準卡')
+    expert.link('calib-001', 'eaef00df-502e-4661-90e4-0b8d4e119003', sandbox)
+    assert p.read_text().count('artifact:') == 1
+    expert.link('decide-quantum', '85d530b0-ffba-41da-b17b-4d00f18ca172', sandbox)
+    assert 'decide_artifact: 85d530b0' in (sandbox / 'halls/quantum/hall.yaml').read_text()
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='沒有 node')
+@pytest.mark.parametrize('bid,key', [('calib-001', 'calib1'), ('decide-quantum', 'decide-quantum')])
+def test_answer_page_end_to_end(sandbox, bid, key):
+    """用瀏覽器像專家一樣答完，再把頁面存的作答匯入。"""
+    b = expert.load_batch(bid, sandbox)
+    page = expert.build(b, sandbox / 'dist', sandbox)
+    out = subprocess.run(['node', str(ROOT / 'tests' / 'e2e_expert.js'), str(page), key], capture_output=True, text=True,
+                         check=True, timeout=120)
+    res = json.loads(out.stdout)
+    assert res['errors'] == [] and res['done'] and res['rows'] == len(b['cards']) + 1
+    assert '目的' in res['intro']
+    doc = res['state']
+    assert set(doc['ans']) == {c['id'] for c in b['cards']} and all(isinstance(s, int) for s in doc['sec'].values())
+    r = expert.import_answers(b, doc, '測試', '2026-12-14', sandbox)
+    assert r['unanswered'] == [] and len(r['answered']) == len(b['cards'])
+    if bid == 'calib-001':
+        assert yamlio.read(sandbox / 'rules/calibrated.yaml')['R-teaching-ratio']['value'] == 3
+        assert 'quantum/H1' in r['decided']
+    else:
+        assert set(r['decided']) == {'quantum/H2', 'quantum/H4'}

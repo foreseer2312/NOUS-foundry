@@ -10,7 +10,10 @@ import re
 
 from . import Finding
 from .. import calc
-from ..model import Hall
+from ..model import Hall, load_rules
+
+RULE = 'R-teaching-ratio'   # 專家用判準卡（找門檻＋確認規則）校準出的教學數值規則，見 rules/calibrated.yaml
+DEFAULT_RATIO = 10           # 還沒校準前的預設門檻
 
 
 def ratio_outside(v: float, lo: float, hi: float) -> float:
@@ -19,8 +22,15 @@ def ratio_outside(v: float, lo: float, hi: float) -> float:
     return v / hi if v > hi else lo / v
 
 
+def teaching_rule(h: Hall) -> dict:
+    return (load_rules('calibrated', h.root.parent.parent) or {}).get(RULE) or {}
+
+
 def run(h: Hall) -> list[Finding]:
     out = []
+    rule = teaching_rule(h)
+    default = rule.get('value') or DEFAULT_RATIO
+    src = f'（{RULE}：{rule.get("by", "")} {rule.get("at", "")} 校準）' if rule.get('value') else '（預設門檻，還沒經專家校準）'
     for t in h.teaching:
         where = [s for s in h.segments if t.get('find') and re.search(t['find'], s.text)
                  and (not t.get('unit') or s.unit == t['unit'])]
@@ -38,11 +48,17 @@ def run(h: Hall) -> list[Finding]:
         v = calc.Q_(t['value'])
         lo, hi = calc.Q_(ref['min']).to(v.units).magnitude, calc.Q_(ref['max']).to(v.units).magnitude
         r = ratio_outside(v.magnitude, lo, hi)
-        if r > t.get('max_ratio', 10):
+        limit = t.get('max_ratio', default)
+        if r > limit:
             lo_r, hi_r = v.magnitude / hi, v.magnitude / lo
-            out.append(Finding('P1', 'warn', h.key, target,
-                               f'{label} 比公開量測（{ref["min"]}–{ref["max"]}，{ref["source"]}）高 {lo_r:.0f} 到 {hi_r:.0f} 倍；算式對，前提要專家判斷',
-                               '前提錯（量子館 u3）', cards=[ref['card']] if ref.get('card') else [], text=where[0].text[:160] if where else ''))
+            msg = f'{label} 比公開量測（{ref["min"]}–{ref["max"]}，{ref["source"]}）高 {lo_r:.0f} 到 {hi_r:.0f} 倍，超過門檻 {limit:g} 倍{src}'
+            # 規則：情境寫明放大的理由，而且專家說寫了理由就可以 → 放行（留紀錄）
+            if t.get('reason') and rule.get('with_reason') == '可以':
+                out.append(Finding('P1', 'info', h.key, target, f'{msg}；情境已寫明理由「{t["reason"]}」，依專家校準的規則放行',
+                                   cards=[ref['card']] if ref.get('card') else [], text=where[0].text[:160] if where else ''))
+            else:
+                out.append(Finding('P1', 'warn', h.key, target, f'{msg}；算式對，前提要專家判斷' + ('' if t.get('reason') else '（情境沒寫放大的理由）'),
+                                   '前提錯（量子館 u3）', cards=[ref['card']] if ref.get('card') else [], text=where[0].text[:160] if where else ''))
         elif r > 3:
             out.append(Finding('P1', 'info', h.key, target, f'{label} 和參考範圍差 {r:.1f} 倍', text=where[0].text[:160] if where else ''))
     return out
