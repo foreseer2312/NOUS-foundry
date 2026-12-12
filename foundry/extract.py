@@ -100,7 +100,7 @@ def extract_all(root: Path, only: list[str] | None = None) -> list[tuple[str, st
             raise RuntimeError(f'{page} 抽取有錯：{data["errors"][:3]}')
         if 'split' in spec:
             for hall, part in split_by_hall(data, page, spec['split']).items():
-                save(root / 'halls' / hall, page, src.relative_to(root), part, spec.get('artifact', ''))
+                save(root / 'halls' / hall, page, src.relative_to(root), dict(part, sha256=data['sha256']), spec.get('artifact', ''))
                 done.append((page, hall, {'segments': len(part['segments']), 'items': len(part['items'])}))
         else:
             save(root / 'halls' / spec['hall'], page, src.relative_to(root), data, spec.get('artifact', ''))

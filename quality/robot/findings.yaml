@@ -1,0 +1,77 @@
+- id: bc92b2594c
+  criterion: LQ-Q3
+  where: v3_opening:g54
+  level: 改
+  problem: 「能搬六公斤的貨」與「一秒能動六次」只是拿數字 6 隨機湊單位，不是學生對「自由度」一詞的真實直覺猜想。
+  suggest: 錯項改為學生看到「自由度」容易聯想的概念，例如「能在空間向六個方向平移」或「能記住六種預設姿勢」。
+  by: A3
+  agree: 1/2
+  standard: '0.2'
+  at: '2026-12-12'
+  status: unconfirmed
+- id: 9783c10b49
+  criterion: LQ-Q3
+  where: v3_opening:g60
+  level: 改
+  problem: 「收音麥克風」是湊數選項，高中生不會直覺認為量握力是用聽的，一眼就能排除。
+  suggest: 將「收音麥克風」換成學生真正容易有的直覺迷思，例如「算手指收攏的角度」或「看馬達轉了幾圈」。
+  by: A3
+  agree: 1/2
+  standard: '0.2'
+  at: '2026-12-12'
+  status: unconfirmed
+- id: 9e474ac593
+  criterion: LQ-Q4
+  where: v3_opening:題 g10
+  level: 建議
+  problem: 錯誤選項皆為公制單位（約一公分、約一毫米），正解卻是具象比喻（比頭髮還細），選項長相與風格不對稱，容易被猜中。
+  suggest: 將選項風格統整為數值或比喻，例如數值化：「約一公分」、「約一毫米」、「小於 0.05 毫米（比頭髮還細）」；或全部使用生活尺度比喻。
+  by: A3
+  agree: 1/2
+  standard: '0.1'
+  at: '2026-12-12'
+  status: unconfirmed
+- id: c0acd0f92e
+  criterion: LQ-D2
+  where: v3_opening:題 g52
+  level: 改
+  problem: 選項「另一個國家」與「不需要醫師」過於極端且不合理，學生一眼就能排除，缺乏直覺錯答帶來的認知衝突
+  suggest: 可將干擾選項改為「隔壁的監控室」或「同一棟樓的控制室」，這符合許多人以為遠距手術已完全普及或醫師不需要進手術室的直覺迷思
+  by: A3
+  agree: 1/2
+  standard: '0.2'
+  at: '2026-12-12'
+  status: unconfirmed
+- id: c0ee366e5c
+  criterion: LQ-T4
+  where: v3_opening:題 g54
+  level: 改
+  problem: 將「6 個自由度」直接定義為「有六個轉動關節」，會讓學生帶走「自由度＝轉動關節數量」的迷思（自由度亦可由移動/滑動關節構成，且本質為空間獨立運動座標數）。
+  suggest: 正解可改為「能在空間中做出六種獨立方向的運動（前後左右上下與旋轉）」，並在說明補充：「常見的工業手臂常透過六個轉動關節來達成這六個自由度。」
+  by: A3
+  agree: 2/2
+  standard: '0.1'
+  at: '2026-12-12'
+  status: open
+- id: f8f2a3b3e9
+  criterion: LQ-D2
+  where: v3_opening:題 g60
+  level: 改
+  problem: 題幹問「握得多用力」，干擾選項「攝影的鏡頭」和「收音麥克風」幾乎沒有誘答力，學生不用思考就能用常識刪除
+  suggest: 可將干擾選項改為「看馬達轉了幾圈」或「測馬達通了多少電」（電流大小確實是傳統估算轉矩的直覺想法），更能引導思考力量感測器的必要性
+  by: A3
+  agree: 1/2
+  standard: '0.2'
+  at: '2026-12-12'
+  status: unconfirmed
+- id: 24b4d99f62
+  criterion: LQ-Q4
+  where: v3_opening:題 g60
+  level: 改
+  problem: 題幹問「握得多用力」，正解直接出現「力量的感測器」，文字高度重疊，學生靠題幹關鍵字就能猜中，沒有真正思考感測原理。
+  suggest: 避免在正解直接出現題幹關鍵字，可將選項改為：「接觸面的受力感測器（如應變規）」、「攝影鏡頭看變形量」、「收音麥克風聽摩擦聲」，或將題幹改為「機器人的手指抓取雞蛋時，如何掌握剛好不捏破的力道？」
+  by: A3
+  agree: 2/2
+  standard: '0.1'
+  at: '2026-12-12'
+  status: open

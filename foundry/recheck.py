@@ -326,10 +326,10 @@ def _ask_into(row: dict, cfg: dict, transport, quota: bool) -> bool:
     return False
 
 
-def retry(path: Path, transport=None) -> tuple[int, int]:
+def retry(path: Path, transport=None, cfg: dict | None = None) -> tuple[int, int]:
     """只重送檔案裡失敗（有 error、沒 response）的那幾包，其餘原樣留著；回傳（重送幾包，還剩幾包失敗）。
     免費額度常回 429：整批跑完再補，不必整批重來。"""
-    cfg = load_rules('recheck')
+    cfg = cfg or load_rules('recheck')
     rows = load_results(path)
     tried, quota = 0, False
     for row in rows:

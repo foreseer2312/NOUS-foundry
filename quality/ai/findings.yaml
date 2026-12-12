@@ -1,0 +1,154 @@
+- id: dea2c83d1b
+  criterion: LQ-Q1
+  where: v3_opening:g12
+  level: 改
+  problem: 題目純粹考歷史年份記憶（2016 年），不涉及科學原理或邏輯推理，答對不代表學會 AI 發展的本質概念。
+  suggest: 調整考點為觀念突破，例如問：「AlphaGo 能擊敗頂尖棋士，關鍵在於它除了搜尋棋局，還結合了什麼技術？」
+  by: A3
+  agree: 1/2
+  standard: '0.1'
+  at: '2026-12-12'
+  status: unconfirmed
+- id: 839b0d4e20
+  criterion: LQ-D2
+  where: v3_opening:g25
+  level: 改
+  problem: ChatGPT 於 2022 年底推出，到現在（2026年）才 4 年，選項「約十年」在時間軸上明顯不可能，干擾效果差
+  suggest: 縮小選項區間以突顯爆發速度，改為「約兩個月」、「約八個月」、「約兩年」
+  by: A3
+  agree: 1/2
+  standard: '0.2'
+  at: '2026-12-12'
+  status: unconfirmed
+- id: 0b5960d724
+  criterion: LQ-Q1
+  where: v3_opening:g27
+  level: 改
+  problem: 考 AlexNet 的錯誤率數字（15%）偏向死記冷知識，答對不代表理解深度學習在電腦視覺上的關鍵突破
+  suggest: 改考觀念或比較，例如：「2012 年 AlexNet 讓電腦視覺大突破，主要勝出的關鍵技術是？」（選項可對比傳統特徵萃取 vs. 深度卷積神經網路）
+  by: A3
+  agree: 1/2
+  standard: '0.1'
+  at: '2026-12-12'
+  status: unconfirmed
+- id: dd235890b1
+  criterion: LQ-T4
+  where: v3_opening:g27
+  level: 擋
+  problem: 題幹直接寫「錯誤率約 15%」，但此處是指 Top-5 錯誤率（AlexNet 的 Top-1 錯誤率其實超過 37%），未交代會讓學生誤以為模型一次就猜對的機率達 85%，建立錯誤認知。
+  suggest: 題幹改為：「2012 年，一個神經網路在圖片辨識比賽大勝。若讓它猜五次，五次都沒猜中的錯誤率（Top-5）大約是？」
+  by: A3
+  agree: 1/2
+  standard: '0.1'
+  at: '2026-12-12'
+  status: unconfirmed
+- id: 1d9f2b0324
+  criterion: LQ-Q3
+  where: v3_opening:g28
+  level: 改
+  problem: 選項「約四個段落」、「約四頁內容」尺度過於誇張，屬於明顯湊數的無效干擾項，測不出學生對 token 顆粒度的真實迷思。
+  suggest: 將錯誤選項改成常見混淆尺度，例如：「約四個單字」、「約一個句子」。
+  by: A3
+  agree: 2/2
+  standard: '0.1'
+  at: '2026-12-12'
+  status: open
+- id: b3a33da12a
+  criterion: LQ-D1
+  where: v3_opening:g30
+  level: 建議
+  problem: 題幹純考死記年份（1997 年），且與 g12 連續考棋類勝出年份，學生猜完只留下歷史記憶而非因果或數量級概念
+  suggest: 可轉移提問焦點至計算方式的代差，例如「擊敗西洋棋冠軍的深藍，靠的是什麼方法？（搜尋所有走法 / 模仿人類直覺 / 隨機走子）」
+  by: A3
+  agree: 1/2
+  standard: '0.2'
+  at: '2026-12-12'
+  status: unconfirmed
+- id: 39330ca98c
+  criterion: LQ-Q1
+  where: v3_opening:g30
+  level: 改
+  problem: 與 g12 相同，單純考西洋棋電腦擊敗人類的世界年份（1997 年），量到的是死記歷史而非運算思維。
+  suggest: 題幹聚焦在技術差異，例如：「深藍擊敗世界冠軍的核心方法，和現代下棋 AI 最大的差別是什麼？」
+  by: A3
+  agree: 1/2
+  standard: '0.1'
+  at: '2026-12-12'
+  status: unconfirmed
+- id: b8f4100a78
+  criterion: LQ-Q4
+  where: v3_opening:g31
+  level: 改
+  problem: 題幹寫「諾貝爾化學獎」，錯選項卻是「明天的天氣」與「股票的漲跌」，學生不用懂 AI 也能直接靠科目刪去秒猜，失去學習缺口
+  suggest: 選項改放化學與分子領域的真實猜測，例如「蛋白質的立體結構」、「分子的化學式」、「新元素的合成反應」，讓學生聚焦在 AI 解決的是立體摺疊難題
+  by: A3
+  agree: 1/2
+  standard: '0.2'
+  at: '2026-12-12'
+  status: unconfirmed
+- id: f0cb244ac5
+  criterion: LQ-D2
+  where: v3_opening:g32
+  level: 改
+  problem: 「過熱」和「當機」是硬體故障詞，學生不會把『說得頭頭之道但內容是編的』當成過熱，選項無法引導出思考缺口
+  suggest: 選項換成容易混淆的 AI 行為術語，例如「偏誤（Bias）」、「幻覺（Hallucination）」、「過擬合（Overfitting）」
+  by: A3
+  agree: 1/2
+  standard: '0.2'
+  at: '2026-12-12'
+  status: unconfirmed
+- id: 188a79bcf2
+  criterion: LQ-Q3
+  where: v3_opening:g33
+  level: 改
+  problem: 選項「只在電影的劇情」為極端湊數選項，缺乏診斷學生真實誤解的價值。
+  suggest: 改為具真實爭議或直覺迷思的選項，例如：「僅限特定封閉測試園區」或「只能在白天無雨時行駛」。
+  by: A3
+  agree: 2/2
+  standard: '0.1'
+  at: '2026-12-12'
+  status: open
+- id: 3d7b48eb2a
+  criterion: LQ-Q4
+  where: v3_opening:g33
+  level: 改
+  problem: 題幹問「現在已經在哪裡載客？」已預設且暗示它已經上路營運，學生不需思考就能直接排除實驗室與電影選項
+  suggest: 題幹改為中立情境，例如：「無人駕駛計程車（Robotaxi）目前的實際進展到哪一步？」
+  by: A3
+  agree: 1/2
+  standard: '0.1'
+  at: '2026-12-12'
+  status: unconfirmed
+- id: de5694a71f
+  criterion: LQ-Q3
+  where: v3_opening:g7
+  level: 改
+  problem: 選項「一串注音符」是湊數選項，語音辨識是通用技術，學生不會真心認為 AI 底層是透過台灣特有的注音符號來處理聲音訊號。
+  suggest: 改為具真實混淆力的選項，例如：「一段原始聲波波形」或「拼音字母代碼」。
+  by: A3
+  agree: 1/2
+  standard: '0.1'
+  at: '2026-12-12'
+  status: unconfirmed
+- id: 3a005c4fa1
+  criterion: LQ-D2
+  where: v3_opening:題 g28
+  level: 改
+  problem: 選項「約四個段落」「約四頁內容」級距跳太誇張、太容易排除；學生最直覺的錯答案通常是「大約一個完整單字」或「大約一句話」。
+  suggest: 錯的選項改為：「約一個完整單字」和「約一個完整句子」，讓猜測真正考驗「token 不等於單字」的關鍵概念。
+  by: A3
+  agree: 1/2
+  standard: '0.2'
+  at: '2026-12-12'
+  status: unconfirmed
+- id: 9932eaf8d9
+  criterion: LQ-D2
+  where: v3_opening:題 g33
+  level: 改
+  problem: 選項「只在電影的劇情」太過湊數、一眼就能刪除，沒有打中真實迷思；多數人的直覺是無人車「還在封閉園區測試」或「只有單一示範城市」。
+  suggest: 把錯的選項改為真實直覺：「只在封閉測試園區內」與「僅限單一示範城市」，更能營造揭曉時「原來已經有十多個城市」的驚訝感。
+  by: A3
+  agree: 2/2
+  standard: '0.2'
+  at: '2026-12-12'
+  status: open

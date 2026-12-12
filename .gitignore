@@ -5,3 +5,4 @@ node_modules/
 dist/
 recheck/*/*.jsonl
 *.egg-info/
+quality/*/*.jsonl

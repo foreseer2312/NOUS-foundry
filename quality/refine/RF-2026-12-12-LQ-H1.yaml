@@ -1,0 +1,30 @@
+id: RF-2026-12-12-LQ-H1
+to:
+- A2
+trigger: R2
+why: 疑問 2／套用 8 次：不是個案，是標準本身的問題
+criterion: LQ-H1 提點不給最終答案
+standard: '0.2'
+status: done
+at: '2026-12-12'
+ask: 請決定：改寫判準／拆成兩條／新增標準／維持並寫明例外。改完更新 rules/learning_quality.yaml（判準改變換小版號），把這張單的 status 改成 done，並寫下改了什麼。
+doubts:
+- where: quantum_v3:u5.num[0].gaps[0].hint.d
+  kind: 不確定
+  note: 程式回報示範算出來就是答案 50。雖然題目情境是 20 μs 剩 67%，提點換成 10 μs 剩 82%，但碰巧兩者算出的 T1 都是 50 μs，讓學生可以直接抄答案，程式判斷無誤。
+  by: A3
+- where: quantum_v3:u5.frontier.steps[1].gaps[0].hint.d
+  kind: 不確定
+  note: 提點直接寫出「2 × 1.414 = 2.828」，但該題本身就是問 2 × √2，題幹過度簡化導致提點無法示範而不洩題，根本問題在於題目的觀念深度不足（LQ-I1）。
+  by: A3
+doubts_ids:
+- d3e6452ec6
+- df93efc9fe
+done:
+  at: '2026-12-12'
+  by:
+  - A2
+  - A6
+  standard: '0.2'
+  decision: 不是標準的問題
+  what: 兩則都是 A3 同意程式的判斷（u5.num[0] 示範碰巧算出答案 50、u5.frontier.steps[1] 示範寫出 2 × 1.414），卻寫進疑問欄；這兩處提點本身該改（findings 已記）。觸發也偏早：只匯入量子館時 2／8，兩館都匯入後是 2／17。提示詞改成同意程式就不寫疑問、doubts 只寫標準本身的問題；R2 的最低套用次數從 5 提高到 10。

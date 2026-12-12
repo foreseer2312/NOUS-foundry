@@ -9257,7 +9257,8 @@
    "options": [],
    "answer": 5.148144009984567,
    "unit": "GHz",
-   "why": "8 × 15 × 0.242 ≈ 29.1，開根號約 5.39，再減 0.242 ≈ 5.15 GHz。"
+   "why": "8 × 15 × 0.242 ≈ 29.1，開根號約 5.39，再減 0.242 ≈ 5.15 GHz。",
+   "tol": 0.04
   },
   {
    "path": "u1.num[1].gaps[1]",
@@ -9565,7 +9566,8 @@
    "options": [],
    "answer": 4.782332947628715,
    "unit": "GHz",
-   "why": "√(8 × 13 × 0.242) ≈ 5.02，減 0.242 ≈ 4.78 GHz。"
+   "why": "√(8 × 13 × 0.242) ≈ 5.02，減 0.242 ≈ 4.78 GHz。",
+   "tol": 0.04
   },
   {
    "path": "u2.num[1].gaps[1]",
@@ -9731,7 +9733,8 @@
    "options": [],
    "answer": 5000000,
    "unit": "",
-   "why": ""
+   "why": "",
+   "sci": true
   },
   {
    "path": "u2.frontier.steps[2].gaps[0]",
@@ -9784,7 +9787,8 @@
    "options": [],
    "answer": 10000000,
    "unit": "",
-   "why": ""
+   "why": "",
+   "sci": true
   },
   {
    "path": "u2.frontier.steps[2].gaps[0]@v1",
@@ -10185,7 +10189,8 @@
    "options": [],
    "answer": 0.00125,
    "unit": "個",
-   "why": "1,250 ÷ 10⁶ ≈ 1.25 × 10⁻³ 個。"
+   "why": "1,250 ÷ 10⁶ ≈ 1.25 × 10⁻³ 個。",
+   "sci": true
   },
   {
    "path": "u4.num[1].gaps[0]",
@@ -10255,7 +10260,8 @@
    "options": [],
    "answer": 0.010416666666666664,
    "unit": "個",
-   "why": "1,042 ÷ 10⁵ ≈ 1.04 × 10⁻² 個。"
+   "why": "1,042 ÷ 10⁵ ≈ 1.04 × 10⁻² 個。",
+   "sci": true
   },
   {
    "path": "u4.proof[0].items.C",
@@ -10976,7 +10982,8 @@
    "options": [],
    "answer": 2.7000000000000006e-07,
    "unit": "",
-   "why": ""
+   "why": "",
+   "sci": true
   },
   {
    "path": "u6.frontier.steps[3].gaps[0]",
@@ -11029,7 +11036,8 @@
    "options": [],
    "answer": 4.320000000000001e-06,
    "unit": "",
-   "why": ""
+   "why": "",
+   "sci": true
   },
   {
    "path": "u6.frontier.steps[3].gaps[0]@v1",
@@ -11425,7 +11433,8 @@
    "options": [],
    "answer": 785000,
    "unit": "步",
-   "why": "√(1 × 10¹²) = 1 × 10⁶；乘 0.785 ≈ 7.85 × 10⁵ 步。"
+   "why": "√(1 × 10¹²) = 1 × 10⁶；乘 0.785 ≈ 7.85 × 10⁵ 步。",
+   "sci": true
   },
   {
    "path": "u8.num[1].gaps[1]",
@@ -11600,7 +11609,8 @@
    "options": [],
    "answer": 18014398509481984,
    "unit": "bytes",
-   "why": ""
+   "why": "",
+   "sci": true
   },
   {
    "path": "u8.frontier.steps[3].gaps[0]",
@@ -11653,7 +11663,8 @@
    "options": [],
    "answer": 18446744073709552000,
    "unit": "bytes",
-   "why": ""
+   "why": "",
+   "sci": true
   },
   {
    "path": "u8.frontier.steps[3].gaps[0]@v1",

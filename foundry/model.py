@@ -118,6 +118,8 @@ class Item:
     hall: str
     unit_label: str = ''
     why: str = ''
+    sci: bool = False          # 數值題用「□ × 10^□」兩格輸入
+    tol: float | None = None   # 另設的容許誤差（None＝頁面預設）
 
     @property
     def unit(self) -> str:
@@ -173,7 +175,7 @@ def load_hall(key: str, root: Path = ROOT) -> Hall:
         h.pages[page] = {k: v for k, v in d.items() if k not in ('segments', 'items', 'params')}
         h.segments += [Segment(s['path'], s['text'], page, key) for s in d['segments']]
         h.items += [Item(i['path'], i.get('type', ''), i.get('stem', ''), i.get('options', []), i.get('answer'),
-                         page, key, i.get('unit', ''), i.get('why', '')) for i in d['items']]
+                         page, key, i.get('unit', ''), i.get('why', ''), bool(i.get('sci')), i.get('tol')) for i in d['items']]
         h.params += [dict(p, page=page) for p in d.get('params', [])]
     h.teaching = _yaml(hroot / 'teaching.yaml', []) or []
     h.formulas = _yaml(hroot / 'formulas.yaml', []) or []

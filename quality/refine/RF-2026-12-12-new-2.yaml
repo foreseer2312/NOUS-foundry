@@ -1,0 +1,28 @@
+id: RF-2026-12-12-new-2
+to:
+- A6
+- A2
+trigger: R3
+why: 3 則「標準沒涵蓋」：可能要新增標準
+criterion: （新標準？）
+standard: '0.2'
+status: open
+at: '2026-12-12'
+ask: 請決定：改寫判準／拆成兩條／新增標準／維持並寫明例外。改完更新 rules/learning_quality.yaml（判準改變換小版號），把這張單的 status 改成 done，並寫下改了什麼。
+doubts:
+- where: semi_v3:u1.frontier.steps[3]
+  kind: 標準沒涵蓋
+  note: 高一尚未學過資訊熵（Shannon entropy），用對照表直接給出『剩 0.81 位元』雖然降載，但學生若不理解為什麼是 0.81，會覺得只是硬套公式，標準未明確界定前沿延伸對課外高階概念的抽象度底線。
+  by: A3
+- where: semi_v3:u1.case.data[5][1]
+  kind: 標準沒涵蓋
+  note: 電容標註了「約 1 fF（教學值）」，但在真實先進製程（如 3nm/5nm）閘極電容通常更小，標準未定義「教學值」是否需要向高中生解釋與實際工業數值的差距範圍。
+  by: A3
+- where: semi_v3:u3.gap.try.meas
+  kind: 標準沒涵蓋
+  note: u3.gap.try.q 讓學生預測『照撞球模型，關掉後的電流會剩下開著時的百分之幾？』，但撞球模型中動能小於位能理應為 0%，隨後給出的真實量測卻是 0.1%。這是填答數值還是自由想像未定義清楚，可能讓認真推導的學生挫折。
+  by: A3
+doubts_ids:
+- f0270e540b
+- 2e886ce8eb
+- 91bd717878

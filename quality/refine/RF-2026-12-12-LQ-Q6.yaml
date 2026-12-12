@@ -1,0 +1,23 @@
+id: RF-2026-12-12-LQ-Q6
+to:
+- A3
+- A2
+trigger: R2
+why: 疑問 2／套用 10 次：不是個案，是標準本身的問題
+criterion: LQ-Q6 說明講「為什麼」
+standard: '0.2'
+status: open
+at: '2026-12-12'
+ask: 請決定：改寫判準／拆成兩條／新增標準／維持並寫明例外。改完更新 rules/learning_quality.yaml（判準改變換小版號），把這張單的 status 改成 done，並寫下改了什麼。
+doubts:
+- where: semi_v3:u1.frontier.steps[0].gaps[0]
+  kind: 不確定
+  note: 進階延伸的逐步題有 40 題沒有說明欄，解說寫在每一步的前文。答錯時學生看得到為什麼嗎？這是設計如此（下一步就是解說），還是要補說明？
+  by: 程式
+- where: quantum_v3:u1.frontier.steps[0].gaps[0]
+  kind: 不確定
+  note: 進階延伸的逐步題有 40 題沒有說明欄，解說寫在每一步的前文。答錯時學生看得到為什麼嗎？這是設計如此（下一步就是解說），還是要補說明？
+  by: 程式
+doubts_ids:
+- 987d4d144f
+- d721d2dd24

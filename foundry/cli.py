@@ -264,6 +264,70 @@ def cmd_report(args):
     print(f'報告寫到 {p}')
 
 
+def cmd_quality(args):
+    """學習品質：check 程式檢查；review A3 逐單元審查；import 匯入 A3 的結果（並檢查要不要開精進單）；refine 精進單。"""
+    from . import quality
+    std = quality.standard()
+    if args.action == 'check':
+        allf = []
+        for h in ([load_hall(args.hall)] if args.hall else all_halls()):
+            fs, ds = quality.check(h, std)
+            quality.record_program_doubts(ds, h.key)
+            allf += fs
+            sm = quality.summary(fs)
+            print(f'{h.name}：{sm["total"]} 個（{"、".join(f"{k} {v}" for k, v in sm["by_level"].items())}）｜疑問 {len(ds)}')
+            for f in sorted(fs, key=lambda f: ['擋', '改', '建議'].index(f.level) if f.level in ('擋', '改', '建議') else 9):
+                if args.verbose or f.level != '建議':
+                    print(f'  {f.level}｜{f.criterion}｜{f.where}｜{f.msg}')
+        if args.json:
+            Path(args.json).write_text(json.dumps(quality.as_dicts(allf), ensure_ascii=False, indent=1), encoding='utf-8')
+        print(f'標準 v{std.get("version")}（{std.get("maturity")}）：只開建議、不擋發布')
+        return
+    if args.action == 'review':
+        h = load_hall(args.hall)
+        prov = args.provider or std.get('reviewer', {}).get('provider', 'gemini')
+        if args.retry:
+            p = Path(args.retry)
+            n, left = quality.retry(p)
+            print(f'{h.name}：重送 {n} 份，還有 {left} 份失敗')
+        else:
+            p = quality.run(h, prov, args.units.split(',') if args.units else None, force=args.all)
+        if p is None:
+            print(f'{h.name}：內容和標準都沒變，沒有要重審的單元（要全部重審加 --all）')
+            return
+        rows = [json.loads(l) for l in p.read_text(encoding='utf-8').splitlines() if l.strip()]
+        ok = sum(1 for r in rows if r.get('response'))
+        n = len({(r.get('page'), r.get('unit')) for r in rows})
+        print(f'{h.name}：{n} 個單元、共 {len(rows)} 份送 A3 審查（每單元 {rows[0].get("passes", 1) if rows else 1} 次），拿到 {ok} 份，存到 {p}')
+        if ok and not args.do_import:
+            print(f'下一步：foundry quality import {h.key} {p}')
+        if not (ok and args.do_import):
+            return
+    if args.action == 'close':
+        t = quality.close(args.hall, (args.by or 'A6,A2').split(','), args.file or '', args.why or '')
+        print(f'精進單 {t["id"]} 結案：{t["done"]["decision"]}')
+        return
+    if args.action == 'judge':
+        verdict = {'accept': 'accepted', 'reject': 'rejected'}[args.file]
+        n = quality.judge(args.hall, args.ids.split(','), verdict, args.by or '', args.why or '', level=args.level)
+        print(f'{n} 個 A3 的判斷標成 {verdict}')
+    if args.action in ('import', 'review'):
+        h = load_hall(args.hall)
+        r = quality.import_results(h, p if args.action == 'review' else Path(args.file))
+        print(f'{h.name}：{r["units"]} 個單元｜問題：每次都提出 {r["open"]} 個（待改）、只出現部分次數 {r["unconfirmed"]} 個（待確認），'
+              f'新記錄 {r["findings"]} 個｜疑問 {r["doubts"]} 則 → quality/{h.key}/findings.yaml、quality/doubts.jsonl')
+        if args.action == 'review':
+            return               # 排程一次審好幾館：最後再統一跑 refine
+    new = quality.refine()   # import 之後也檢查：疑問累積到門檻就主動開精進單
+    for t in new:
+        print(f'精進單 {t["id"]}：{t["criterion"]} → 給 {"、".join(t["to"])}（{t["why"]}）')
+    if not new:
+        print('疑問還沒累積到門檻，沒有新的精進單')
+    if args.issue:
+        Path(args.issue).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.issue).write_text(quality.refine_issue(new), encoding='utf-8')
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='foundry', description='NOUS Foundry：自動化知識產製')
     sub = ap.add_subparsers(dest='cmd', required=True)
@@ -278,6 +342,15 @@ def main(argv=None):
     s.add_argument('--blind-all', action='store_true'); s.add_argument('--judge', help='判讀重查結果 JSONL'); s.add_argument('--save', action='store_true')
     s.add_argument('--retry', help='只重送這個結果檔裡失敗的包（例如免費額度回 429）'); s.set_defaults(fn=cmd_recheck)
     s = sub.add_parser('decide', help='決策卡'); s.add_argument('action', choices=['build', 'import']); s.add_argument('file', nargs='?'); s.add_argument('--hall'); s.set_defaults(fn=cmd_decide)
+    s = sub.add_parser('quality', help='學習品質：程式檢查、A3 審查、精進單'); s.add_argument('action', choices=['check', 'review', 'import', 'refine', 'judge', 'close'])
+    s.add_argument('hall', nargs='?'); s.add_argument('file', nargs='?'); s.add_argument('--provider', choices=['gemini', 'manual'])
+    s.add_argument('--units', help='只審這些單元（逗號分隔，例如 u3,daily）'); s.add_argument('--issue', help='新開的精進單寫成 issue 內文')
+    s.add_argument('--ids', help='judge：問題 id（逗號分隔）'); s.add_argument('--by'); s.add_argument('--why')
+    s.add_argument('--level', choices=['擋', '改', '建議'], help='judge：成立但改等級')
+    s.add_argument('--all', action='store_true', help='review：沒改過的單元也重審')
+    s.add_argument('--retry', metavar='FILE', help='review：只重送這個結果檔裡失敗的那幾份')
+    s.add_argument('--import', dest='do_import', action='store_true', help='review：審完直接匯入（排程用）')
+    s.add_argument('--json'); s.add_argument('-v', '--verbose', action='store_true'); s.set_defaults(fn=cmd_quality)
     s = sub.add_parser('expert', help='專家作答頁（判準卡＋決策卡）'); s.add_argument('action', choices=['build', 'import', 'stats', 'link'])
     s.add_argument('ids', nargs='*', help='build：批次（batches/*.yaml 或 decide-<館>）；import：批次 回覆檔；link：批次 slug')
     s.add_argument('--hall'); s.add_argument('--by', help='回覆的人'); s.add_argument('--at', help='回覆日期'); s.add_argument('--json')

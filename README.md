@@ -17,6 +17,7 @@ python -m foundry gate            # 必過關卡（有 block 就回傳 1）
 python -m foundry triage          # 風險分流
 python -m foundry expert build    # 產生給專家的作答頁（判準卡＋決策卡）dist/expert/<批次>/index.html
 python -m foundry report          # 產線報告 dist/report.html
+python -m foundry quality check   # 學習品質：程式先查（提點洩答、示範沒換數字、驗收和主線同答案、時間、語氣……）
 pytest -q                         # 回歸測試、注入錯誤測試、內容快照一致性
 ```
 
@@ -83,6 +84,42 @@ python -m foundry expert stats                    # 各類別的一致率與放�
 所有內容修改都走變更單（`foundry change propose｜apply｜export`）：格式和 artifact 的 `edit_version` 一樣，
 同一張單可以改 Git 裡的頁面（自動重抽、重跑關卡），也可以匯出給 agent 發布到線上的 artifact。
 
+## 學習品質：A3 審查，疑問累積就找 A2、A6 精進
+
+正確性之外，另一條線審「學得好不好」。標準在 `rules/learning_quality.yaml`（v0.1，成熟度：假設），
+由 A6、A2、A3 一起起草。v0.2 共 28 條，分七層：單元弧線、講解、題目、提點、互動、每日一猜、語氣。每條都標明適用範圍（`applies`）：職業案例單元、每日一猜，或兩者。
+每條寫明「設計時問」、合格長什麼樣、館內真實的壞例與好例、誰判（程式或 A3）、等級（擋／改／建議）、誰負責精進。
+
+三層，便宜的先跑：
+
+| 層 | 誰 | 判什麼 | 指令 |
+|---|---|---|---|
+| 1 程式 | `foundry/quality.py` | 判得穩的：提點算出答案、示範沒換數字或接著本題的中間結果算、驗收和主線同答案、主線超過 10 分鐘、長句、負面詞、沒有說明、正解特別長、盲答歧義 | `foundry quality check` |
+| 2 A3 | Gemini 依 A3 的審查規格 | 要判斷的：先試後講有沒有一個「咦」、誘答是不是真迷思、示範有沒有替他想完、決定是不是真的取捨、收尾有沒有回到問題 | `foundry quality review <館>` → `import` |
+| 3 學生資料 | A1＋A2 | 誘答被選比例、看提示率、隔天驗收通過率（上線後；觸發條件 R5） | 還沒接 |
+
+- **A3 每個單元獨立審兩次**（`reviewer.passes`）：兩次都提出的才進待改（`status: open`），只出現一次的進待確認（`unconfirmed`），
+  之後的審查再提出就升成待改。同一單元兩次審查抓到的不完全一樣，這是 A3 本身的不穩定，不讓它直接變成別人的工作。
+- **只重審改過的**：每個單元記下內容與標準版本的雜湊（`quality/runs.jsonl`），沒變的下次略過；要全部重審加 `--all`。
+- **A3 判不了就寫疑問**（不確定／標準沒涵蓋／標準衝突／例外合理），記在 `quality/doubts.jsonl`。
+- **疑問累積到門檻，自動開精進單**（`quality/refine/RF-*.yaml`）給該層的負責人：
+  R1 同一條標準 ≥3 則；R2 疑問／套用 ≥ 0.2；R3「標準沒涵蓋」≥3 則（可能要新增標準）；R4 A3 判的被推翻 ≥ 30%。
+  同一處的同一則疑問只算一次。每月排程把新開的精進單開成 GitHub issue，審查紀錄開成 PR（合併後疑問才會跨月累積）。
+- **A2、A6 處理精進單**：改寫判準、拆成兩條、新增標準，或維持並寫明例外；判準改變換小版號，受影響的單元下次自動重審。
+- **抽查 A3**：`foundry quality judge <館> accept|reject --ids … --by … --why …`；推翻比例到門檻（R4）就開精進單。
+  處理完精進單用 `foundry quality close <單號> <決定> --by A6,A2 --why …` 結案。
+- 標準在「實測通過」以前**只開建議、不擋發布**；A3 的判斷不放進給林教授、高層或團隊看的報告頁面。
+
+第一輪（2026-12-12，五館；量子、半導體各 9 個案例單元＋每日一猜；每單元審兩次，共 50 次）：
+
+| | 結果 |
+|---|---|
+| 程式 | 擋 4（提點算出的就是答案）、改 9（示範沒換數字，或接著本題的中間結果算） |
+| A3 | 兩次都提出 50 個、只出現一次 151 個；抽查 LQ-Q5 的 15 個，推翻 14 個（A3 不知道數量級按鈕、兩格輸入、±10% 容許誤差：審查包已補） |
+| 精進單 | 開 8 張、結案 4 張：每日一猜另立適用範圍（升 v0.2，新增 LQ-D1、LQ-D2）；LQ-Q5 兩張（改審查包，標準不改）；LQ-H1 一張（假警報：A3 把同意寫成疑問）。待 A2、A6：LQ-U7 十分鐘的估法、LQ-U2 進階延伸的先備界線、LQ-Q6 逐步題要不要說明、三則標準沒涵蓋 |
+| 驗證 | v0.2 重審五館每日一猜：「標準沒涵蓋」從每館都有降到 0；D2 抓到半導體館 g22（導線用什麼金屬，選項放了「鐵」，卻沒放說明裡講的「鋁」） |
+- 要改用 Claude 當 A3：`foundry quality review <館> --provider manual` 匯出審查包，由 Claude 工作階段以 A3 身分填 `response`，再 `import`。
+
 ## 第一次跑的結果（2026-12-12，用試跑後的版本）
 
 | | 半導體館 | 量子館 |
@@ -113,7 +150,7 @@ python -m foundry expert stats                    # 各類別的一致率與放�
 - **真人時間還沒量**：作答頁會計時，等林教授回覆第 1 批判準卡與決策卡才有數字；量滿 5 筆後，開場的「約幾分鐘」改用實測中位數。
 - **來源快照**：這個環境連不到大部分網站，沒有存來源網頁的快照；月排程會在 GitHub Actions 上查 arXiv。
 - **來源分級是用規則猜的**（`foundry/sources.py`）；卡片可以用 `tiers` 欄位直接寫。
-- 圖解與影音（環節 4）、互動圖讀數、領綱代碼、九大原則符合度，都還沒接。
+- 圖解與影音（環節 4）、互動圖讀數、領綱代碼，都還沒接；A3 只看得到互動元件的文字說明，看不到圖與動畫本身。
 - AI、太空、機器人三館只有每日一猜，沒有事實卡，所以帶年份的說法都被標成 C9（待建卡）。
 
 ## 加一個新館
@@ -127,7 +164,8 @@ python -m foundry expert stats                    # 各類別的一致率與放�
 
 ```
 foundry.yaml              全域設定：五館、原型頁面
-rules/                    良率規則：research（研究規範的機器版）、triage（分流表）、recheck、regressions（錯誤回流）
+rules/                    良率規則：research（研究規範的機器版）、triage（分流表）、recheck、regressions（錯誤回流）、learning_quality（學習品質標準）
+quality/                  學習品質：<館>/findings.yaml（問題）、doubts.jsonl（疑問）、runs.jsonl（審過什麼）、refine/（精進單）
 halls/<館>/               hall.yaml、cards/（事實卡）、content/（內容快照）、formulas.yaml、teaching.yaml、decisions.yaml
 sources/prototypes/       原型頁面原始檔（內容的唯一來源）
 data/sheets/              試跑試算表的原始匯出（出處紀錄）

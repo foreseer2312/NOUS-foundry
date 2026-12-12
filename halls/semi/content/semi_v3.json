@@ -9335,7 +9335,8 @@
    "options": [],
    "answer": 4.994023465124319e+22,
    "unit": "個",
-   "why": "8 ÷ 1.60 × 10⁻²² = 5.0 × 10²² 個。"
+   "why": "8 ÷ 1.60 × 10⁻²² = 5.0 × 10²² 個。",
+   "sci": true
   },
   {
    "path": "u0.dec.gaps[0]",
@@ -9532,7 +9533,8 @@
    "options": [],
    "answer": 2.45e-16,
    "unit": "J",
-   "why": "0.5 × 1 × 10⁻¹⁵ × 0.7² ≈ 2.45 × 10⁻¹⁶ J。"
+   "why": "0.5 × 1 × 10⁻¹⁵ × 0.7² ≈ 2.45 × 10⁻¹⁶ J。",
+   "sci": true
   },
   {
    "path": "u1.num[1].gaps[0]",
@@ -9541,7 +9543,8 @@
    "options": [],
    "answer": 300000000000000000,
    "unit": "次",
-   "why": "1 × 10¹⁰ × 0.01 × 3.0 × 10⁹ ≈ 3.0 × 10¹⁷ 次。"
+   "why": "1 × 10¹⁰ × 0.01 × 3.0 × 10⁹ ≈ 3.0 × 10¹⁷ 次。",
+   "sci": true
   },
   {
    "path": "u1.dec.gaps[0]",
@@ -9698,7 +9701,8 @@
    "options": [],
    "answer": 2.870978885078724e-21,
    "unit": "J",
-   "why": ""
+   "why": "",
+   "sci": true
   },
   {
    "path": "u1.frontier.steps[2].gaps[0]",
@@ -9707,7 +9711,8 @@
    "options": [],
    "answer": 85336.74743249877,
    "unit": "倍",
-   "why": ""
+   "why": "",
+   "sci": true
   },
   {
    "path": "u1.frontier.steps[3].gaps[0]",
@@ -9725,7 +9730,8 @@
    "options": [],
    "answer": 7.052272533307377e-21,
    "unit": "J",
-   "why": ""
+   "why": "",
+   "sci": true
   },
   {
    "path": "u1.frontier.steps[4].gaps[0]",
@@ -9760,7 +9766,8 @@
    "options": [],
    "answer": 3.349475365925178e-21,
    "unit": "J",
-   "why": ""
+   "why": "",
+   "sci": true
   },
   {
    "path": "u1.frontier.steps[2].gaps[0]@v1",
@@ -9769,7 +9776,8 @@
    "options": [],
    "answer": 73145.78351357038,
    "unit": "倍",
-   "why": ""
+   "why": "",
+   "sci": true
   },
   {
    "path": "u1.frontier.steps[3].gaps[0]@v1",
@@ -9787,7 +9795,8 @@
    "options": [],
    "answer": 8.227651288858607e-21,
    "unit": "J",
-   "why": ""
+   "why": "",
+   "sci": true
   },
   {
    "path": "u1.frontier.steps[4].gaps[0]@v1",

@@ -30,6 +30,8 @@
     if ('ans' in v) rec.answer = asNum(v.ans, P, path);
     else if ('a' in v) rec.answer = asNum(v.a, P, path);
     if (v.type === 'GJ') rec.answer = { bad: v.bad ?? null };
+    if (v.sci) rec.sci = true;                       // 數值題用「□ × 10^□」兩格輸入
+    if (typeof v.tol === 'number') rec.tol = v.tol;  // 這題另設的容許誤差（沒寫就是頁面預設 ±10%）
     out.items.push(rec);
   }
   function walk(v, path, P, depth) {

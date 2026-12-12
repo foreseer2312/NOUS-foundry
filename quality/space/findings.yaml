@@ -1,0 +1,88 @@
+- id: cf93ddd8bd
+  criterion: LQ-D2
+  where: v3_opening:g46
+  level: 改
+  problem: 錯選項「剛飛出月球」「剛飛過火星」對高中生來說一眼就能排除（航海家發射近五十年不可能才到月球或火星），失去了猜測與思考的價值。
+  suggest: 將錯選項換成更有誘答力的天體或距離，例如「約一光年」與「剛穿過冥王星軌道」。
+  by: A3
+  agree: 2/2
+  standard: '0.2'
+  at: '2026-12-12'
+  status: open
+- id: a1f8486a7d
+  criterion: LQ-D1
+  where: v3_opening:g47.more
+  level: 建議
+  problem: 說明與補充只交代了年份與藍色起源的對比，沒有點出火箭回收「改變了什麼」或「為什麼難」，只考了純歷史年份。
+  suggest: 在 g47.more 補上一句它帶來的重大改變，例如：「火箭以往是一次性丟棄的耗材，第一節能回收重複使用，讓進入太空的成本降低了數倍以上。」
+  by: A3
+  agree: 2/2
+  standard: '0.2'
+  at: '2026-12-12'
+  status: open
+- id: f0c959b782
+  criterion: LQ-D2
+  where: v3_opening:g48
+  level: 改
+  problem: 學生學過幾何定位，最直覺的直覺錯答案是「3 顆」（三球交會），但選項只有 1、2、4 顆，漏掉了最關鍵的學習缺口，也容易用刪去法直接猜中 4 顆。
+  suggest: 將選項改成「2 顆」「3 顆」「4 顆」，讓學生掉入「空間三維只要三顆就夠」的直覺陷阱，再由說明解釋為何需要第 4 顆校正時間誤差。
+  by: A3
+  agree: 2/2
+  standard: '0.2'
+  at: '2026-12-12'
+  status: open
+- id: f3c7ecd060
+  criterion: LQ-Q3
+  where: v3_opening:題 g46
+  level: 改
+  problem: 錯選項「剛飛過火星」「剛飛出月球」過於荒謬湊數，飛了數十年的探測器不可能才剛過月球，高中生靠常識秒刪
+  suggest: 將錯選項改為真正的數量級迷思，例如「約一光年（混淆光日與光年）」與「剛飛出冥王星軌道」，才能讓學生體會航行半世紀在宇宙尺度中其實才走了一光日。
+  by: A3
+  agree: 2/2
+  standard: '0.1'
+  at: '2026-12-12'
+  status: open
+- id: 2da1363ac5
+  criterion: LQ-T3
+  where: v3_opening:題 g46
+  level: 改
+  problem: 題幹寫「在 2026 年 11 月到了哪裡」，若當前時間尚未到達，直接把推算預測寫成既定事實，會讓學生困惑。
+  suggest: 題幹改為標明推估或預計：「人類送出最遠的探測器（航海家 1 號），預計在 2026 年底會到達哪裡？」
+  by: A3
+  agree: 1/2
+  standard: '0.1'
+  at: '2026-12-12'
+  status: unconfirmed
+- id: 6168c86357
+  criterion: LQ-Q1
+  where: v3_opening:題 g47
+  level: 改
+  problem: 純考歷史年份記憶（1985/2000/2015），沒有量到任何物理或工程觀念
+  suggest: 改考垂直著陸背後的物理挑戰或工程取捨，例如：「要讓高速下墜的火箭第一節在降落前精準減速並直立著陸，最大的工程挑戰是什麼？」或若要維持猜題形式，選項可改為重大太空事件的相對時序。
+  by: A3
+  agree: 2/2
+  standard: '0.1'
+  at: '2026-12-12'
+  status: open
+- id: 4979b3b24f
+  criterion: LQ-Q3
+  where: v3_opening:題 g48
+  level: 改
+  problem: 選項漏掉了學生最直覺、最核心的迷思「3 顆」，讓原本極具診斷價值的觀念題變成不用動腦的送分題
+  suggest: 將選項「1 顆 / 2 顆 / 4 顆」改為「2 顆 / 3 顆 / 4 顆」。高中生大多知道空間三維座標交會需 3 顆衛星，放「3 顆」才能精準抓住『忽略接收端時鐘誤差』的真正迷思。
+  by: A3
+  agree: 2/2
+  standard: '0.1'
+  at: '2026-12-12'
+  status: open
+- id: 2f51ea6c22
+  criterion: LQ-T4
+  where: v3_opening:題 g50
+  level: 改
+  problem: 題幹寫「讓飛行器飛起來」定義不清，學生容易質疑阿波羅號登月小艇早已在月球點火起飛過，產生概念混淆
+  suggest: 題幹改為「利用大氣升力（旋翼）在另一個星球上飛行」，明確點出空氣動力的特性，也能更順暢銜接說明中火星大氣稀薄的知識點。
+  by: A3
+  agree: 1/2
+  standard: '0.1'
+  at: '2026-12-12'
+  status: unconfirmed

@@ -1,0 +1,38 @@
+id: RF-2026-12-12-LQ-U2
+to:
+- A6
+- A2
+trigger: R1
+why: 5 則疑問：這條標準寫得不夠清楚，或不適用某種內容
+criterion: LQ-U2 先備接得上
+standard: '0.2'
+status: open
+at: '2026-12-12'
+ask: 請決定：改寫判準／拆成兩條／新增標準／維持並寫明例外。改完更新 rules/learning_quality.yaml（判準改變換小版號），把這張單的 status 改成 done，並寫下改了什麼。
+doubts:
+- where: quantum_v3:u7.tools[1]
+  kind: 例外合理
+  note: 高一尚未學過自然底數 e 與指數函數 e^(−x)，但單元內有標示按鍵指南 conv 且計算機支援，視為黑盒子公式操作尚能接受。
+  by: A3
+- where: semi_v3:u1.frontier.steps[1].t
+  kind: 不確定
+  note: 自然對數 ln 與玻爾茲曼常數 kT 雖非高一必修核心，但右下角有計算機且題幹給出 ln2 約 0.693，在有鷹架支援下是否算超綱有待團隊共識。
+  by: A3
+- where: semi_v3:u4.see[1].t
+  kind: 例外合理
+  note: sinθ = λ / p 與傅立葉空間頻率的概念已超出高一地板（高二高三物理與選修數學），但單元中用「狹縫越窄波散越開」及圖案互動進行直觀鋪墊，高中生能否順暢吸收需視互動圖呈現品質而定
+  by: A3
+- where: semi_v3:u5.num[0].t
+  kind: 不確定
+  note: 微觀電阻率公式 ρ = 1/(q·n·μ) 包含三個連乘的物理量與負 19 次方的科學記號，高一學生尚未學過載子遷移率與微觀歐姆定律，純代公式是否算合格接得上，需視現場學生的數學耐受度而定。
+  by: A3
+- where: semi_v3:u8.frontier.steps[1].t
+  kind: 不確定
+  note: 高一尚未學習自然對數 ln，雖然題幹直接給予 −ln Y 的數值，但公式中出現未學符號是否會造成高一生過度恐慌，標準對高一地板與前沿符號引入的界線未明寫。
+  by: A3
+doubts_ids:
+- 2ae0beaf78
+- 7c820aa34d
+- 97716abd4c
+- 2d39ed28b8
+- 94a48bc730
