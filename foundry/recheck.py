@@ -170,7 +170,8 @@ def ask_gemini(prompt: str, cfg: dict, transport=None) -> dict:
     g = cfg['gemini']
     key = os.environ.get(g['key_env'])
     if not key:
-        raise RuntimeError(f'沒有 {g["key_env"]}：請在 GitHub Actions secrets 或環境變數設定')
+        raise RuntimeError(f'沒有 {g["key_env"]}：GitHub 排程在 repo 的 Actions secrets 設；Claude 雲端環境把金鑰存成網路密鑰，'
+                           f'再把 {g["key_env"]} 設成任意佔位字（例如 proxy），由 proxy 換成真的金鑰')
     body = {'contents': [{'role': 'user', 'parts': [{'text': prompt}]}], 'generationConfig': {'temperature': 0}}
     tools = _tools(cfg)
     if tools:
