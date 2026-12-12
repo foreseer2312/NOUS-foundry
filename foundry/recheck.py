@@ -105,26 +105,44 @@ def _with_context(h: Hall, s) -> str:
     return f'（人物卡「{who}」的一句）{s.text}' if who else s.text
 
 
-def _page_uses(h: Hall | None, c, n: int = 3, width: int = 300) -> str:
-    """這張卡在頁面上怎麼被用：依 used_in 找題目與片段；沒標的話用數字與關鍵詞反查。"""
+def _answer_text(i) -> str:
+    a = i.answer
+    if isinstance(a, int) and not isinstance(a, bool) and i.options and 0 <= a < len(i.options):
+        return f'（答案：{i.options[a]}）'
+    if isinstance(a, float):
+        return f'（答案：約 {a:.3g}）'
+    return f'（答案：{a}）' if a not in (None, '') else ''
+
+
+def _page_uses(h: Hall | None, c, n: int = 4, width: int = 300) -> str:
+    """這張卡在頁面上怎麼被用：依 used_in 找題目與片段（附答案），用到卡上數字或關鍵詞的排前面。
+    沒標 used_in 的卡不反查（數字巧合會抓到無關段落，例如 1.8 V 對上 1.8 兆美元）。"""
     if h is None:
         return '（沒有附上）'
-    from .deps import _matches, discover
+    from .deps import _matches
+    from .text import close, numbers
     pre = [p for p in c.used_in if p != '*']
-    out = []
+    if not pre:
+        return '（起草者沒標這張卡用在頁面哪裡：請只查說法本身）'
+    cand = []   # (顯示的文字, 拿來比對的文字)
     for i in h.items:
         if '@v' not in i.path and any(_matches(i.path, p) for p in pre):
-            out.append(f'〔題目〕{i.stem}' + ('（選項：' + '／'.join(map(str, i.options)) + '）' if i.options else '')
-                       + (f'（說明：{i.why}）' if i.why else ''))
-    segs = [x for x in h.segments if '@v' not in x.path and any(_matches(x.path, p) for p in pre)]
-    if not out and not segs:
-        segs = [hit.segment for hit in discover(h, c) if '@v' not in hit.segment.path]
-    for x in segs:
-        t = _with_context(h, x)
-        if not any(x.text in o for o in out):   # 題目的題幹、說明本身也是片段：已經附在題目裡就不重複
-            out.append(t)
-    out = [o if len(o) <= width else o[:width] + '…' for o in dict.fromkeys(out)]
-    return '\n'.join(f'- {o}' for o in out[:n]) or '（沒有標出用在哪裡）'
+            line = (f'〔題目〕{i.stem}' + ('（選項：' + '／'.join(map(str, i.options)) + '）' if i.options else '')
+                    + _answer_text(i) + (f'（說明：{i.why}）' if i.why else ''))
+            cand.append((line, line))
+    for x in h.segments:
+        if '@v' not in x.path and any(_matches(x.path, p) for p in pre) and not any(x.text in t for t, _ in cand):
+            cand.append((_with_context(h, x), x.text))   # 題目的題幹、說明本身也是片段：已經附在題目裡就不重複
+
+    def score(raw: str) -> int:
+        found = numbers(raw)
+        return (sum(1 for v in c.numbers if any(close(float(v), f) for f in found))
+                + sum(1 for k in c.keywords if k and k in raw))
+    scored = [(score(raw), k, t) for k, (t, raw) in enumerate(dict.fromkeys(cand))]
+    if any(sc for sc, _, _ in scored):   # 有用到卡上數字或關鍵詞的，只送這些（used_in 標的是整個單元時很重要）
+        scored = [x for x in scored if x[0]]
+    out = [t if len(t) <= width else t[:width] + '…' for _, _, t in sorted(scored, key=lambda x: (-x[0], x[1]))]
+    return '\n'.join(f'- {o}' for o in out[:n]) or '（沒有找到用在哪裡）'
 
 
 def _card_prompt(c, today: str, h: Hall | None = None) -> str:
@@ -139,7 +157,7 @@ def _card_prompt(c, today: str, h: Hall | None = None) -> str:
 
 def _teaching_text(h: Hall, t: dict, around: int = 160) -> str:
     """教學值送重查：頁面上用到它的那段原文（前後各取一段）＋可讀的參考說明，不送 YAML 原樣。"""
-    lines = [f'教學值 {t["id"]}：{t.get("name", "")}，頁面取 {t.get("value", "")}']
+    lines = [f'起草者設定的教學值（編號 {t["id"]}，只是代號）：{t.get("name", "")}，頁面取 {t.get("value", "")}']
     for s in h.segments:
         m = t.get('find') and re.search(t['find'], s.text)
         if m and (not t.get('unit') or s.unit == t['unit']):

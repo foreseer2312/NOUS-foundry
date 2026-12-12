@@ -123,6 +123,10 @@ def test_packets_carry_page_context(halls):
     seg = next(x for x in h.segments if x.uid == 'semi_v3:u4.frontier.hero.deeds[1]')
     assert '瑞利男爵' in recheck._with_context(h, seg)               # 人物事蹟補上是誰
     assert 'problems' in recheck._card_prompt(h.cards['F-SEMI-0005'], '2026-12-12', h)
+    assert '（答案：約 13.5 奈米）' in uses                          # 附答案，重查者才不會把卡上別的數字當成答案
+    nand = recheck._page_uses(h, h.cards['F-SEMI-0014'])            # used_in 含整個 u6：只送用到卡上數字的那題
+    assert '321 層' in nand and '腔體' not in nand
+    assert '只查說法本身' in recheck._page_uses(h, h.cards['F-SEMI-0017'])   # 沒標用處：不靠數字巧合亂找
 
 
 def test_retry_resends_only_failed_packets(monkeypatch, tmp_path):
