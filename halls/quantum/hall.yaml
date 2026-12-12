@@ -8,3 +8,5 @@ arxiv:
   - {query: 'cat:quant-ph AND abs:RSA AND abs:"logical qubits"', cards: [F-QC-0009, F-QC-0029]}
   - {query: 'cat:quant-ph AND abs:transmon AND abs:"coherence time"', cards: [F-QC-0012]}
   - {query: 'cat:quant-ph AND abs:"dilution refrigerator" AND abs:"cooling power"', cards: [F-QC-0013]}
+# 決策卡頁發布成 artifact 後，專家的回覆存在它的資料庫（replies/<館>-<卡號>），讀出來用 foundry decide import 寫回
+decide_artifact: 85d530b0-ffba-41da-b17b-4d00f18ca172

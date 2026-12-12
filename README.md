@@ -38,6 +38,10 @@ pytest -q                         # 回歸測試、注入錯誤測試、內容�
 | | 12 錯誤回流 | 錯一次，多一條檢查：每個錯誤留「錯的／改好的」寫法，自動變成測試；卡片的禁用寫法全館生效 | `rules/regressions.yaml`、`tests/test_regressions.py`、卡片 `forbidden` |
 | | 13 發布與退版 | 發布前關卡全過；已計分的題目凍結（改到要明寫 unfreeze）；每版存頁面快照，一鍵退回上一版 | `foundry release`、`foundry rollback`、`releases/` |
 
+決策卡頁可以直接發布成 claude.ai 的 artifact 給專家：選完會自動存進 artifact 的資料庫（每張卡一列，
+`replies/<館>-<卡號>`，含選項與秒數）；把那幾列讀出來存成 JSON，`foundry decide import 回覆.json` 就寫回 Git。
+專家要被邀請成可以互動的人（Contributor）才存得進去，否則頁面會請他複製回覆寄回。量子館的頁面記在 `halls/quantum/hall.yaml` 的 `decide_artifact`。
+
 所有內容修改都走變更單（`foundry change propose｜apply｜export`）：格式和 artifact 的 `edit_version` 一樣，
 同一張單可以改 Git 裡的頁面（自動重抽、重跑關卡），也可以匯出給 agent 發布到線上的 artifact。
 

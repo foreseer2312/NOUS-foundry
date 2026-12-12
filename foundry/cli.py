@@ -140,6 +140,8 @@ def cmd_decide(args):
             print(f'{h.name}：{p or "沒有待決定的卡"}')
     else:
         reply = json.loads(Path(args.file).read_text(encoding='utf-8'))
+        if isinstance(reply, list):   # 從決策卡頁的資料庫匯出的一列一列回覆
+            reply = {'hall': reply[0]['hall'], 'replies': reply}
         h = load_hall(reply['hall'])
         r = decide.import_reply(h, reply)
         print(f'寫回 {r["decided"]}；略過 {r["skipped"]}；要重驗 {len(r["reverify"])} 段')
