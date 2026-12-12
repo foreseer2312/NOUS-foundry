@@ -1,0 +1,10 @@
+code: QC
+name: 量子館
+cards_source: data/sheets/quantum_cards.json
+watch: [Google Quantum AI, IBM, Quantinuum, 中國科大, 中研院, Iceberg Quantum, 普林斯頓大學]
+# 每月 arXiv 監測：查詢 → 可能影響的卡（新論文進每月待辦，由人或 agent 判斷要不要開變更單）
+arxiv:
+  - {query: 'cat:quant-ph AND abs:"surface code" AND abs:"below threshold"', cards: [F-QC-0007, F-QC-0016]}
+  - {query: 'cat:quant-ph AND abs:RSA AND abs:"logical qubits"', cards: [F-QC-0009, F-QC-0029]}
+  - {query: 'cat:quant-ph AND abs:transmon AND abs:"coherence time"', cards: [F-QC-0012]}
+  - {query: 'cat:quant-ph AND abs:"dilution refrigerator" AND abs:"cooling power"', cards: [F-QC-0013]}

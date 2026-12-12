@@ -1,0 +1,18 @@
+id: F-SEMI-0007
+title: 製程名稱是世代代號
+layer: 原理
+history: false
+type: 事實
+shelf: 長
+numbers:
+- 3
+quote: considerably larger than 7 nm
+url: https://spectrum.ieee.org/a-better-way-to-measure-progress-in-semiconductors
+snapshot_date: '2026-12-12'
+sources:
+- IEEE Spectrum 2020-07-21〈A Better Way to Measure Progress in Semiconductors〉（第二級
+- IRDS 原文還沒讀）
+notes: 2026-12-12 補來源：節點名稱不對應實體尺寸
+used_in:
+- g18
+imported_from: 半導體｜事實卡表與依賴表（試跑 2026-12-12）／事實卡（2026-12-12）

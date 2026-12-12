@@ -1,0 +1,210 @@
+"""foundry 指令。每個子指令對應規劃案的一個環節，詳見 README。"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from .model import ROOT, all_halls, load_config, load_hall
+
+
+def _halls(args):
+    return [load_hall(args.hall)] if getattr(args, 'hall', None) else all_halls()
+
+
+def _gate(h):
+    from .gate import run_hall
+    return run_hall(h)
+
+
+def cmd_extract(args):
+    from .extract import extract_all
+    for page, hall, n in extract_all(ROOT, args.pages or None):
+        print(f'{page} → {hall}：{n["segments"]} 段、{n["items"]} 題')
+
+
+def cmd_import_cards(args):
+    from .importers.sheets import import_cards
+    h = load_hall(args.hall)
+    src = ROOT / h.config['cards_source']
+    aliases = {}
+    for s in h.segments:
+        if s.path.endswith('.frontier.name'):
+            aliases[s.text.strip()] = f'{s.unit}.frontier'
+    ids = import_cards(src, h.root / 'cards', aliases)
+    print(f'{h.name}：寫入 {len(ids)} 張卡')
+
+
+def cmd_gate(args):
+    """環節 5 程式檢查：必過關卡。有 block 就回傳 1（CI 失敗）。"""
+    total_blocks = 0
+    report = {}
+    for h in _halls(args):
+        r = _gate(h)
+        total_blocks += len(r.blocks)
+        report[h.key] = {'stats': r.stats, 'findings': [f.to_dict() for f in r.findings]}
+        print(f'{h.name}：block {len(r.blocks)}、warn {sum(r.count("warn").values())}、info {sum(r.count("info").values())}'
+              f'｜重算 {r.stats["inline"]["checked"]} 條算式、{r.stats["formulas"]["quantities"]} 個量')
+        for f in r.blocks:
+            print(f'  ✗ {f.code} {f.target}：{f.msg}')
+        if args.verbose:
+            for f in r.findings:
+                if f.level == 'warn':
+                    print(f'  ! {f.code} {f.target}：{f.msg}')
+    if args.json:
+        Path(args.json).write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
+    return 1 if total_blocks else 0
+
+
+def cmd_triage(args):
+    """環節 7 風險分流。"""
+    from . import triage
+    out = {}
+    for h in _halls(args):
+        units = triage.run(h, _gate(h))
+        s = triage.summary(units)
+        out[h.key] = {'summary': s, 'units': [u.to_dict() for u in units]}
+        print(f'{h.name}：{s["units"]} 個檢查單位，送審 {s["sent"]}（{s["sent_pct"]}%），'
+              f'其中直接給專家 {s["expert"]}（{s["expert_pct"]}%）、先交獨立重查 {s["recheck"]}')
+        for k, v in s['table'].items():
+            print(f'  {k:12s} {v}')
+    if args.json:
+        Path(args.json).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
+def cmd_impact(args):
+    """環節 10 依賴追蹤：改一張卡，下游有哪些要重驗。"""
+    from .deps import impact
+    hall = next(h for h in all_halls() if args.card in h.cards)
+    im = impact(hall, args.card)
+    print(f'{im["card"]} {im["title"]}')
+    print(f'  明示連結 {len(im["explicit"])} 段、反查多找到 {len(im["discovered_only"])} 段、用到的題目 {len(im["items"])} 題')
+    for k, v in im['by_unit'].items():
+        print(f'  {k}: {v}')
+    for x in im['discovered_only'][:10]:
+        print(f'  ? {x.segment.uid}（{x.why}）：{x.segment.text[:50]}')
+
+
+def cmd_due(args):
+    """環節 11 定期更新：到期清單＋每月待辦。"""
+    import datetime as dt
+    from . import changes, freshness
+    from .gate import today
+    t = today()
+    for h in _halls(args):
+        ds = freshness.due(h, t, args.months)
+        print(f'{h.name}：{len(ds)} 張到期或即將到期')
+        for d in ds:
+            print(f'  {d.card.id} {d.label} {"已到期" if d.overdue else ""} 下游 {d.downstream} 段')
+        if args.issue:
+            since = f'{t.year if t.month > 1 else t.year - 1}-{(t.month - 1) or 12:02d}-01'
+            hits = freshness.watch_arxiv(h, since) if args.arxiv else []
+            md = freshness.monthly_issue(h, t, ds, hits, [c for c in changes.load_all(h.key) if c.status != 'applied'],
+                                         [d for d in h.decisions if d.get('status') == 'pending'])
+            p = Path(args.issue.replace('{hall}', h.key))
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(md, encoding='utf-8')
+            print(f'  待辦寫到 {p}')
+
+
+def cmd_recheck(args):
+    """環節 6 獨立重查。"""
+    from . import recheck, triage
+    from .gate import today
+    h = load_hall(args.hall)
+    if args.judge:
+        rows = recheck.load_results(Path(args.judge))
+        judged = [recheck.judge(r, h) for r in rows]
+        from collections import Counter
+        print(dict(Counter(j['result'] for j in judged)))
+        drafts = recheck.draft_decisions(h, judged)
+        if args.save and drafts:
+            recheck.save_decisions(h, drafts)
+            print(f'新增 {len(drafts)} 張決策卡草稿到 {h.root / "decisions.yaml"}')
+        return
+    units = triage.run(h, _gate(h))
+    pk = recheck.packets(h, units, today().isoformat(), blind_all=args.blind_all)
+    p = recheck.run(h, pk, args.provider)
+    print(f'{len(pk)} 包，存到 {p}')
+
+
+def cmd_decide(args):
+    """環節 8 專家仲裁：產生決策卡頁、匯入回覆。"""
+    from . import decide, triage
+    from .gate import today
+    if args.action == 'build':
+        for h in _halls(args):
+            units = triage.run(h, _gate(h))
+            p = decide.build(h, ROOT / 'dist' / 'decide', units, today().isoformat())
+            print(f'{h.name}：{p or "沒有待決定的卡"}')
+    else:
+        reply = json.loads(Path(args.file).read_text(encoding='utf-8'))
+        h = load_hall(reply['hall'])
+        r = decide.import_reply(h, reply)
+        print(f'寫回 {r["decided"]}；略過 {r["skipped"]}；要重驗 {len(r["reverify"])} 段')
+
+
+def cmd_change(args):
+    """變更單：開單、套用到頁面（重抽內容）、匯出成 artifact 的 edit_version。"""
+    from . import changes
+    if args.action == 'propose':
+        spec = json.loads(Path(args.file).read_text(encoding='utf-8'))
+        c = changes.propose(spec['hall'], spec['page'], spec['edits'], spec.get('reason', ''), spec.get('cards', []),
+                            spec.get('source', ''))
+        print(f'開了 {c.id}：{c.path}')
+        return
+    c = next(c for c in changes.load_all(args.hall) if c.id == args.id)
+    if args.action == 'apply':
+        print(changes.apply(c))
+    else:
+        print(json.dumps(changes.edit_version_payload(c), ensure_ascii=False, indent=1))
+
+
+def cmd_release(args):
+    """環節 13 發布。"""
+    from . import release, triage
+    h = load_hall(args.hall)
+    g = _gate(h)
+    m = release.build(h, g, triage.run(h, g), note=args.note or '', allow_pending=args.allow_pending)
+    print(f'{h.name} 發布 {m["version"]}（凍結 {len(m["frozen"])} 題已計分題目）')
+
+
+def cmd_rollback(args):
+    """環節 13 一鍵退版。"""
+    from . import release
+    h = load_hall(args.hall)
+    r = release.rollback(h, args.to)
+    print(f'{h.name}：{r["from"]} → {r["to"]}，頁面 {"、".join(r["pages"])} 已換回並重抽')
+
+
+def cmd_report(args):
+    from .report import build
+    p = build(Path(args.out))
+    print(f'報告寫到 {p}')
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog='foundry', description='NOUS Foundry：自動化知識產製')
+    sub = ap.add_subparsers(dest='cmd', required=True)
+    s = sub.add_parser('extract', help='從原型頁面抽出內容'); s.add_argument('pages', nargs='*'); s.set_defaults(fn=cmd_extract)
+    s = sub.add_parser('import-cards', help='試算表事實卡 → YAML'); s.add_argument('hall'); s.set_defaults(fn=cmd_import_cards)
+    s = sub.add_parser('gate', help='必過關卡'); s.add_argument('--hall'); s.add_argument('--json'); s.add_argument('-v', '--verbose', action='store_true'); s.set_defaults(fn=cmd_gate)
+    s = sub.add_parser('triage', help='風險分流'); s.add_argument('--hall'); s.add_argument('--json'); s.set_defaults(fn=cmd_triage)
+    s = sub.add_parser('impact', help='依賴追蹤'); s.add_argument('card'); s.set_defaults(fn=cmd_impact)
+    s = sub.add_parser('due', help='到期清單與每月待辦'); s.add_argument('--hall'); s.add_argument('--months', type=int, default=1)
+    s.add_argument('--issue', help='待辦寫到哪個檔（可用 {hall}）'); s.add_argument('--arxiv', action='store_true'); s.set_defaults(fn=cmd_due)
+    s = sub.add_parser('recheck', help='獨立重查'); s.add_argument('hall'); s.add_argument('--provider', choices=['gemini', 'manual'])
+    s.add_argument('--blind-all', action='store_true'); s.add_argument('--judge', help='判讀重查結果 JSONL'); s.add_argument('--save', action='store_true'); s.set_defaults(fn=cmd_recheck)
+    s = sub.add_parser('decide', help='決策卡'); s.add_argument('action', choices=['build', 'import']); s.add_argument('file', nargs='?'); s.add_argument('--hall'); s.set_defaults(fn=cmd_decide)
+    s = sub.add_parser('change', help='變更單'); s.add_argument('action', choices=['propose', 'apply', 'export'])
+    s.add_argument('--hall'); s.add_argument('--id'); s.add_argument('--file'); s.set_defaults(fn=cmd_change)
+    s = sub.add_parser('release', help='發布'); s.add_argument('hall'); s.add_argument('--note'); s.add_argument('--allow-pending', action='store_true'); s.set_defaults(fn=cmd_release)
+    s = sub.add_parser('rollback', help='一鍵退版'); s.add_argument('hall'); s.add_argument('--to'); s.set_defaults(fn=cmd_rollback)
+    s = sub.add_parser('report', help='儀表板'); s.add_argument('--out', default=str(ROOT / 'dist' / 'report.html')); s.set_defaults(fn=cmd_report)
+    args = ap.parse_args(argv)
+    return args.fn(args) or 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

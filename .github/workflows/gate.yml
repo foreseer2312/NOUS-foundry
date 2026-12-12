@@ -1,0 +1,32 @@
+# 必過關卡：每次推送與合併請求都跑。有 block 就失敗，不能合併。
+name: gate
+on:
+  push:
+  pull_request:
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: 安裝
+        run: |
+          pip install -e '.[dev]'
+          npm install
+          npx playwright install --with-deps chromium
+      - name: 內容快照和頁面一致、回歸測試、注入錯誤測試
+        run: pytest -q
+      - name: 必過關卡
+        run: python -m foundry gate --json dist/gate.json
+      - name: 風險分流與報告
+        if: always()
+        run: |
+          python -m foundry triage --json dist/triage.json
+          python -m foundry decide build
+          python -m foundry report
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: foundry-report, path: dist/ }

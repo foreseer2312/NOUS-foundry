@@ -1,0 +1,118 @@
+# 錯一次，多一條檢查：每個抓到過的錯誤都留一組「錯的寫法／改好的寫法」。
+# tests/test_regressions.py 會逐條跑：錯的寫法一定要被 code 抓到；改好的寫法不能再被同一個 code 抓到。
+# path 決定片段的種類（role＝工作實況、frontier.hero＝人物、g12＝每日一猜…），會影響套用哪些檢查。
+
+- id: QC-Q1
+  source: 量子館試跑「修改與待辦」：u2 題幹（第二輪已改）
+  hall: quantum
+  path: u2.dec.gaps[0].ask
+  code: C2
+  bad: 目前對付這些缺陷的辦法是？
+  good: 到 2025 年，對付這些缺陷的辦法是？
+
+- id: QC-u8-超級電腦
+  source: 量子館試跑「修改與待辦」：u8（F-QC-0015）
+  hall: quantum
+  path: u8.field
+  code: C2
+  bad: 要模擬這麼大的系統，世界上最大的超級電腦也放不下了。
+  good: 要模擬這麼大的系統，2026 年最大的幾台超級電腦也放不下了。
+
+- id: QC-T1-一毫秒
+  source: 量子館試跑「修改與待辦」：u2、u5（F-QC-0012 的禁用寫法）
+  hall: quantum
+  path: u5.field
+  code: C7
+  bad: 相干時間這幾年從幾十微秒進步到接近一毫秒。
+  good: 相干時間這幾年從幾十微秒進步到超過一毫秒（2025 年）。
+
+- id: QC-u1-藍寶石
+  source: 量子館試跑「修改與待辦」：u1 第二輪（F-QC-0012）
+  hall: quantum
+  path: u1.research
+  code: C7
+  bad: 鉭、藍寶石這些新材料讓相干時間變長了。
+  good: 鉭、高品質矽基板這些新材料讓相干時間變長了。
+
+- id: QC-W1-職缺
+  source: 量子館決策卡 H2：工作實況的職缺句
+  hall: quantum
+  path: u1.role.uCo
+  code: C2
+  bad: 台灣目前的量子職缺不多，主要在研究機構、大學實驗室與企業的研究單位。
+  good: 2026 年，台灣的量子職缺不多，主要在研究機構、大學實驗室與企業的研究單位。
+
+- id: E-SEMI-01-M5
+  source: 半導體館 M5：「這幾年產能最吃緊」沒帶年份
+  hall: semi
+  path: u6.field
+  code: C2
+  bad: 這幾年產能最吃緊的是先進封裝。
+  good: 2024 到 2025 年，產能最吃緊的是先進封裝。
+
+- id: E-SEMI-04-g1
+  source: 半導體館 M1：g1 用了 Apple 的宣稱數字，沒寫是誰說的（F-SEMI-0001）
+  hall: semi
+  path: g1.why
+  code: C6
+  bad: 一款 2023 年的手機晶片，裡面有 190 億個電晶體。
+  good: 依 Apple 的說法，一款 2023 年的手機晶片，裡面有 190 億個電晶體。
+
+- id: E-SEMI-09-蘭道爾
+  source: 半導體館錯誤紀錄 E-SEMI-09：人物動詞要對到原句（F-SEMI-0018 的禁用寫法）
+  hall: semi
+  path: u1.frontier.hero.deeds[0]
+  code: C7
+  bad: 1961 年，蘭道爾證明抹掉一個位元至少要放出 kT ln2 的熱。
+  good: 1961 年，蘭道爾指出抹掉一個位元至少要放出 kT ln2 的熱。
+
+- id: E-SEMI-09-強動詞
+  source: 半導體館錯誤紀錄 E-SEMI-09：人物介紹的強動詞
+  hall: semi
+  path: u3.frontier.hero.deeds[1]
+  code: C8
+  bad: 他寫下 S = k log W，把熵和微觀狀態數連起來。
+  good: 這個關係後來寫成 S = k log W，把熵和微觀狀態數連起來。
+
+- id: E-SEMI-09-英特爾
+  source: 半導體館：「2011 年英特爾量產」與來源的 2012 年不符（F-SEMI-0021 的禁用寫法）
+  hall: semi
+  path: g23.why
+  code: C7
+  bad: 2011 年英特爾量產 22 奈米的立體電晶體。
+  good: 英特爾在 2011 年發表 22 奈米的立體電晶體，2012 年進入大量生產。
+
+- id: E-SEMI-顆原子
+  source: 半導體館：每日一猜的量詞（F-SEMI-0006 的禁用寫法）
+  hall: semi
+  path: g17.why
+  code: C7
+  bad: 純度要做到十一個 9，也就是一千億顆原子裡只能有一顆雜質。
+  good: 純度要做到十一個 9，也就是一千億個原子裡只能有一個雜質。
+
+- id: E-SEMI-最新的機器
+  source: 半導體館：EUV 機台的時效寫法（F-SEMI-0010 的禁用寫法）
+  hall: semi
+  path: g21.why
+  code: C7
+  bad: 最新的機器要拆開裝進約 40 個貨櫃。
+  good: 依 ASML 的說法，一台 EUV 曝光機要拆開裝進約 40 個貨櫃。
+
+# 算式（R1）：直接跑重算引擎
+- id: R1-科學記號
+  source: 重算引擎自己的回歸：科學記號、除號的優先順序
+  code: R1
+  bad: 所以每立方公分有 8 ÷ 1.60 × 10⁻²² ≈ 5.0 × 10²¹ 個。
+  good: 所以每立方公分有 8 ÷ 1.60 × 10⁻²² ≈ 5.0 × 10²² 個。
+
+- id: R1-百分比
+  source: 重算引擎自己的回歸：百分比
+  code: R1
+  bad: 量到 0 的機率是 a² = 0.6² = 63%。
+  good: 量到 0 的機率是 a² = 0.6² = 36%。
+
+- id: R1-字首單位
+  source: 重算引擎自己的回歸：算式算的是秒，結果寫 μs
+  code: R1
+  bad: f = 5 GHz 時，T1 ≈ 5.0 × 10⁶ ÷ (2π × 5 × 10⁹) ≈ 195 μs。
+  good: f = 5 GHz 時，T1 ≈ 5.0 × 10⁶ ÷ (2π × 5 × 10⁹) ≈ 159 μs。

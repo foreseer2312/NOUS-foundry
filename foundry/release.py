@@ -1,0 +1,143 @@
+"""發布與退版：
+
+- 發布前必須關卡全過（沒有 block），也沒有還在等的決策卡蓋到要發布的內容（可用 --allow-pending 放行，會記在版本裡）。
+- 每版存一份頁面原始檔快照（gzip）、內容雜湊、事實卡雜湊與分流統計，放在 releases/<館>/<版本>/。
+- 凍結已計分的題目：隔天驗收題（proof）一旦發布，題幹、選項、答案的雜湊就記下來；
+  之後的版本如果改到它，要有決策卡或變更單寫明 unfreeze，否則不能發布（學生的分數會失去意義）。
+- 一鍵退版：foundry rollback <館> 把頁面換回上一版的快照、重抽內容、CURRENT 指回去。
+"""
+from __future__ import annotations
+
+import datetime as dt
+import gzip
+import hashlib
+import json
+import shutil
+from pathlib import Path
+
+from .model import ROOT, Hall, load_config
+
+
+def _sha(s: str) -> str:
+    return hashlib.sha256(s.encode('utf-8')).hexdigest()[:16]
+
+
+def item_hash(i) -> str:
+    return _sha(json.dumps([i.stem, i.options, i.answer], ensure_ascii=False, sort_keys=True, default=str))
+
+
+def frozen_items(h: Hall) -> dict[str, str]:
+    return {i.uid: item_hash(i) for i in h.items if i.scored and '@v' not in i.path}
+
+
+def _dir(h: Hall, root: Path) -> Path:
+    return root / 'releases' / h.key
+
+
+def current(h: Hall, root: Path = ROOT) -> str | None:
+    p = _dir(h, root) / 'CURRENT'
+    return p.read_text().strip() if p.exists() else None
+
+
+def history(h: Hall, root: Path = ROOT) -> list[dict]:
+    p = _dir(h, root) / 'history.json'
+    return json.loads(p.read_text(encoding='utf-8')) if p.exists() else []
+
+
+def manifest(h: Hall, version: str, root: Path = ROOT) -> dict:
+    return json.loads((_dir(h, root) / version / 'manifest.json').read_text(encoding='utf-8'))
+
+
+def unfrozen(h: Hall, root: Path = ROOT) -> set[str]:
+    """決策卡或變更單裡明寫可以改的已計分題目（unfreeze: [頁:路徑]）。"""
+    from . import changes
+    out = set()
+    for d in h.decisions:
+        if d.get('status') == 'decided':
+            out.update(d.get('unfreeze', []))
+    for c in changes.load_all(h.key, root):
+        out.update(c.data.get('unfreeze', []))
+    return out
+
+
+def check(h: Hall, gate_result, units=None, root: Path = ROOT, allow_pending: bool = False) -> list[str]:
+    """發布前檢查，回傳擋下來的理由（空的就可以發布）。"""
+    problems = []
+    if gate_result.blocks:
+        problems.append(f'必過關卡有 {len(gate_result.blocks)} 個沒過')
+    pend = [d['id'] for d in h.decisions if d.get('status') == 'pending']
+    if pend and not allow_pending:
+        problems.append(f'還有決策卡沒決定：{"、".join(pend)}（確定要先發其他內容，加 --allow-pending）')
+    cur = current(h, root)
+    if cur:
+        old = manifest(h, cur, root).get('frozen', {})
+        now = frozen_items(h)
+        ok = unfrozen(h, root)
+        changed = [k for k, v in old.items() if k in now and now[k] != v and k not in ok]
+        gone = [k for k in old if k not in now and k not in ok]
+        if changed:
+            problems.append(f'改到 {len(changed)} 題已計分的題目（例如 {changed[0]}）；要改請在決策卡或變更單寫 unfreeze')
+        if gone:
+            problems.append(f'{len(gone)} 題已計分的題目不見了（例如 {gone[0]}）')
+    return problems
+
+
+def build(h: Hall, gate_result, units=None, root: Path = ROOT, note: str = '', allow_pending: bool = False,
+          today: dt.date | None = None) -> dict:
+    problems = check(h, gate_result, units, root, allow_pending)
+    if problems:
+        raise RuntimeError('不能發布：' + '；'.join(problems))
+    today = today or dt.date.today()
+    hist = history(h, root)
+    seq = sum(1 for x in hist if x['version'].startswith(today.strftime('%Y.%m.%d'))) + 1
+    version = f'{today:%Y.%m.%d}-{seq}'
+    d = _dir(h, root) / version
+    (d / 'pages').mkdir(parents=True, exist_ok=True)
+    cfg = load_config(root)
+    pages = {}
+    for page in h.pages:
+        spec = cfg['pages'][page]
+        src = (root / spec['file']).read_bytes()
+        (d / 'pages' / f'{page}.html.gz').write_bytes(gzip.compress(src))
+        pages[page] = {'file': spec['file'], 'sha256': hashlib.sha256(src).hexdigest(), 'artifact': spec.get('artifact', '')}
+    from .triage import summary
+    m = {
+        'hall': h.key, 'version': version, 'date': today.isoformat(), 'note': note, 'previous': current(h, root),
+        'pages': pages,
+        'cards': {c.id: _sha(c.path.read_text(encoding='utf-8')) for c in h.cards.values() if c.path},
+        'counts': {'cards': len(h.cards), 'segments': len(h.segments), 'items': len(h.items)},
+        'gate': {lvl: dict(gate_result.count(lvl)) for lvl in ('block', 'warn', 'info')},
+        'triage': summary(units) if units else {},
+        'pending_decisions': [x['id'] for x in h.decisions if x.get('status') == 'pending'],
+        'frozen': frozen_items(h),
+    }
+    (d / 'manifest.json').write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding='utf-8')
+    hist.append({'version': version, 'date': m['date'], 'note': note, 'action': 'release'})
+    (_dir(h, root) / 'history.json').write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding='utf-8')
+    (_dir(h, root) / 'CURRENT').write_text(version + '\n')
+    return m
+
+
+def rollback(h: Hall, to: str | None = None, root: Path = ROOT, reextract: bool = True) -> dict:
+    """一鍵退版：頁面換回指定版本（預設上一版）的快照，重抽內容，CURRENT 指回去。"""
+    cur = current(h, root)
+    if not cur:
+        raise RuntimeError(f'{h.name} 還沒有發布過')
+    target = to or manifest(h, cur, root).get('previous')
+    if not target:
+        raise RuntimeError(f'{cur} 是第一版，沒有上一版可以退')
+    m = manifest(h, target, root)
+    for page, info in m['pages'].items():
+        data = gzip.decompress((_dir(h, root) / target / 'pages' / f'{page}.html.gz').read_bytes())
+        if hashlib.sha256(data).hexdigest() != info['sha256']:
+            raise RuntimeError(f'{target} 的 {page} 快照壞了（雜湊對不上）')
+        (root / info['file']).write_bytes(data)
+    out = {'from': cur, 'to': target, 'pages': list(m['pages'])}
+    if reextract:
+        from .extract import extract_all
+        out['extracted'] = extract_all(root, list(m['pages']))
+    hist = history(h, root)
+    hist.append({'version': target, 'date': dt.date.today().isoformat(), 'note': f'從 {cur} 退回', 'action': 'rollback'})
+    (_dir(h, root) / 'history.json').write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding='utf-8')
+    (_dir(h, root) / 'CURRENT').write_text(target + '\n')
+    return out

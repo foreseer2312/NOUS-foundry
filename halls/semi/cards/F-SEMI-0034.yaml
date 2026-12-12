@@ -1,0 +1,19 @@
+id: F-SEMI-0034
+title: 可見光的波長範圍
+layer: 原理
+history: false
+type: 事實
+shelf: 長
+next_check: 2029-12
+numbers:
+- 380
+- 700
+- 400
+url: https://science.nasa.gov/ems/09_visiblelight/
+snapshot_date: '2026-12-12'
+sources:
+- NASA Science〈Visible Light〉
+notes: NASA 寫 380 到 700 奈米。g16 寫「大約在 400 到 700 奈米之間」，有「大約」，可接受
+used_in:
+- g16
+imported_from: 半導體｜事實卡表與依賴表（試跑 2026-12-12）／事實卡（2026-12-12）

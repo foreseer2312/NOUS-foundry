@@ -1,0 +1,9 @@
+code: SEMI
+name: 半導體館
+cards_source: data/sheets/semi_cards.json
+# 短期卡重查時一併搜尋的對手（E-SEMI-10：不能只追原來那一家）
+watch: [台積電, 三星, 英特爾, SK 海力士, 美光, 鎧俠, ASML]
+arxiv:
+  - {query: 'abs:"high-NA" AND abs:EUV AND abs:lithography', cards: [F-SEMI-0016, F-SEMI-0011]}
+  - {query: 'abs:"Landauer" AND abs:"erasure" AND abs:experiment', cards: [F-SEMI-0018, F-SEMI-0019]}
+  - {query: 'abs:"3D NAND" AND abs:layers', cards: [F-SEMI-0014]}

@@ -1,0 +1,22 @@
+id: F-QC-0023
+title: 馮紐曼：1952 年在加州理工演講、1956 年出版〈Probabilistic Logics…〉，證明用不可靠的零件可以組出可靠的機器
+layer: 原理
+history: true
+type: 事實
+shelf: 長
+next_check: 2029-12
+numbers:
+- 1956
+- 1952
+quote: lectures delivered at the California Institute of Technology, January 4-15, 1952
+url: https://static.ias.edu/pitp/archive/2012files/Probabilistic_Logics.pdf
+snapshot_date: '2026-12-12'
+sources:
+- 高等研究院存檔的講義與出版年表
+- Automata Studies (1956)
+notes: 題目寫「1956 年證明」，是出版年；演講在 1952 年。1932 年的著作與生卒年這次沒查原句。
+verdict: 正確
+used_in:
+- u6.frontier.hero
+- u6.frontier.hook
+imported_from: 量子｜事實卡、風險分流與決策卡（2026-12-12 審後版）／事實卡（2026-12-12）

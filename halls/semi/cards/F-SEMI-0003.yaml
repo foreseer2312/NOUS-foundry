@@ -1,0 +1,22 @@
+id: F-SEMI-0003
+title: 晶圓製造週期
+layer: 現況
+history: false
+type: 事實
+shelf: 中
+next_check: 2027-12
+numbers:
+- 12
+- 1400
+- 26
+- 2021
+quote: about 12 weeks on average but can take up to 14-20 weeks for advanced processes
+url: https://www.semiconductors.org/chipmakers-are-ramping-up-production-to-address-semiconductor-shortage-heres-why-that-takes-time/
+snapshot_date: '2026-12-12'
+sources:
+- SIA（美國半導體產業協會）2021-02-26
+- ECIA
+notes: 2026-12-12 更正：SIA 原文有「先進製程 14 到 20 週」，12-11 標成查不到是錯的（E-SEMI-07）。禁用寫法「14 到 20 週」已移除；要用時寫出是 SIA 2021 年的說明
+used_in:
+- g6
+imported_from: 半導體｜事實卡表與依賴表（試跑 2026-12-12）／事實卡（2026-12-12）

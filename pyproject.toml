@@ -1,0 +1,22 @@
+[project]
+name = "nous-foundry"
+version = "0.1.0"
+description = "NOUS 知識產製工程：事實卡、必過關卡、風險分流、獨立重查、決策卡、定期更新、發布與退版"
+requires-python = ">=3.11"
+dependencies = ["pint>=0.24", "sympy>=1.12", "PyYAML>=6.0", "Jinja2>=3.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+foundry = "foundry.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["foundry", "foundry.checks", "foundry.importers"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

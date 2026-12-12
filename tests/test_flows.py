@@ -1,0 +1,133 @@
+"""維護流程：決策卡回覆寫回、變更單、發布與退版、重查判讀、到期。都在 repo 副本裡跑。"""
+import datetime as dt
+import json
+
+import pytest
+
+from foundry import changes, decide, freshness, recheck, release, triage, yamlio
+from foundry.gate import run_hall
+from foundry.model import load_hall
+
+
+def test_decision_reply_writes_back_and_records_time(sandbox):
+    h = load_hall('quantum', sandbox)
+    reply = {'hall': 'quantum', 'replies': [
+        {'id': 'H1', 'choice': '2', 'seconds': 41, 'by': '林教授', 'at': '2026-12-13T09:00:00Z', 'note': ''},
+        {'id': 'H4', 'picks': {'u2.research': 'ok', 'u5.research': 'ok', 'u6.research': 'fix'}, 'seconds': 95, 'by': '林教授',
+         'at': '2026-12-13T09:05:00Z'},
+        {'id': 'H3', 'choice': '1', 'seconds': 3},          # 已經決定過，要略過
+        {'id': 'H2', 'choice': '9', 'seconds': 3},          # 沒有這個選項，要略過
+    ]}
+    r = decide.import_reply(h, reply, sandbox)
+    assert r['decided'] == ['H1', 'H4'] and set(r['skipped']) == {'H3', 'H2'}
+    assert any('u3.' in u for u in r['reverify'])
+    saved = {d['id']: d for d in yamlio.read(sandbox / 'halls/quantum/decisions.yaml')}
+    assert saved['H1']['status'] == 'decided' and saved['H1']['decided']['seconds'] == 41
+    rows = [json.loads(l) for l in (sandbox / 'data/metrics/human_time.jsonl').read_text().splitlines()]
+    assert [x['seconds'] for x in rows] == [41, 95]
+    # 決定之後，H1 蓋到的題目不再送專家
+    h2 = load_hall('quantum', sandbox)
+    units = {u.id: u for u in triage.run(h2, run_hall(h2))}
+    assert units['quantum_v3:u3.proof[0].items.B'].decision == ''
+
+
+def test_change_request_applies_exactly_once(sandbox):
+    c = changes.propose('quantum', 'quantum_v3', [{'old': '混合室', 'new': '混合腔'}], '原文出現好幾次', root=sandbox)
+    with pytest.raises(ValueError, match='出現'):   # 頁面裡有好幾處，不能含糊地只改一處
+        changes.apply(c, sandbox, reextract=False)
+    # 職缺句在頁面原始碼裡是共用的一句：改一處，8 個單元一起改好
+    c = changes.propose('quantum', 'quantum_v3', [{'old': '台灣目前的量子職缺不多', 'new': '2026 年，台灣的量子職缺不多'}],
+                        '決策卡 H2：職缺句加年份', ['F-QC-0002'], 'H2', root=sandbox)
+    assert changes.apply(c, sandbox, reextract=False)['edits'] == 1
+    c = changes.propose('quantum', 'quantum_v3', [{'old': '目前卻是 ${p.q} μW', 'new': '這批線沒做好熱錨定，每條是 ${p.q} μW'}],
+                        '決策卡 H1 選 (2)', ['F-QC-0013'], 'H1', root=sandbox)
+    out = changes.apply(c, sandbox, reextract=False)
+    assert out['edits'] == 1
+    assert '這批線沒做好熱錨定' in (sandbox / 'sources/prototypes/quantum_v3.html').read_text()
+    assert changes.load_all('quantum', sandbox)[-1].status == 'applied'
+    p = changes.edit_version_payload(c)
+    assert p['slug'] and p['path'] == 'qc/index.html' and p['edits'][0]['old_text'] == '目前卻是 ${p.q} μW'
+
+
+def test_release_freezes_scored_items_and_rolls_back(sandbox):
+    h = load_hall('quantum', sandbox)
+    g = run_hall(h)
+    with pytest.raises(RuntimeError, match='決策卡'):
+        release.build(h, g, root=sandbox)
+    m1 = release.build(h, g, root=sandbox, allow_pending=True, today=dt.date(2026, 12, 12))
+    assert m1['version'] == '2026.12.12-1' and len(m1['frozen']) > 50
+    # 改到已計分的題目：不能發布
+    item = next(i for i in h.items if i.scored)
+    item.stem += '（改）'
+    with pytest.raises(RuntimeError, match='已計分'):
+        release.build(h, g, root=sandbox, allow_pending=True)
+    # 沒改到計分題的新版本可以發
+    h = load_hall('quantum', sandbox)
+    src = sandbox / 'sources/prototypes/quantum_v3.html'
+    original = src.read_bytes()
+    src.write_bytes(original.replace('目前卻是 ${p.q} μW'.encode(), '這批線沒做好熱錨定，每條是 ${p.q} μW'.encode()))
+    assert src.read_bytes() != original
+    m2 = release.build(h, g, root=sandbox, allow_pending=True, today=dt.date(2026, 12, 12))
+    assert m2['version'] == '2026.12.12-2' and m2['previous'] == '2026.12.12-1'
+    # 一鍵退版：頁面換回第一版
+    r = release.rollback(h, root=sandbox, reextract=False)
+    assert r == {'from': '2026.12.12-2', 'to': '2026.12.12-1', 'pages': ['quantum_v3', 'v3_opening']}
+    assert src.read_bytes() == original
+    assert release.current(h, sandbox) == '2026.12.12-1'
+
+
+def test_recheck_packets_and_judgement(halls, gate_results):
+    h = halls['quantum']
+    units = triage.run(h, gate_results['quantum'])
+    pk = recheck.packets(h, units, '2026-12-12')
+    kinds = {p['kind'] for p in pk}
+    assert {'card', 'text'} <= kinds
+    card = next(p for p in pk if p['id'] == 'F-QC-0029')
+    assert 'Iceberg' in card['prompt'] and '查不到' in card['prompt']
+    # 不給答案的盲答包
+    blind = recheck.packets(h, units, '2026-12-12', blind_all=True)
+    b = next(p for p in blind if p['kind'] == 'blind')
+    assert str(b['answer_key']) not in b['prompt'].split('選項：')[0][-3:]
+    cfg = {'close_when': {'verdicts': ['正確'], 'claims_need_quote': True}, 'not_found_needs_second_reader': True}
+    j = lambda row: recheck.judge(row, h, cfg)['result']
+    assert j({'id': 'F-QC-0010', 'kind': 'card', 'response': {'verdict': '正確', 'quote': 'x'}}) == 'close'
+    assert j({'id': 'F-QC-0029', 'kind': 'card', 'response': {'verdict': '正確', 'quote': ''}}) == 'expert'   # 推估沒原句
+    assert j({'id': 'F-QC-0029', 'kind': 'card', 'response': {'verdict': '查不到'}}) == 'second_reader'
+    assert j({'id': 'x', 'kind': 'blind', 'answer_key': 2, 'response': {'answer': 1}}) == 'expert'
+    assert j({'id': 'x', 'kind': 'card'}) == 'pending'
+    drafts = recheck.draft_decisions(h, [{'id': 'quantum_v3:u8.field', 'result': 'expert', 'why': '過期', 'fix': '改成 2026 年'}])
+    assert drafts[0]['covers'] == ['u8.field'] and drafts[0]['status'] == 'pending'
+
+
+def test_gemini_call_shape(monkeypatch):
+    monkeypatch.setenv('GEMINI_API_KEY', 'dummy')
+    seen = {}
+
+    def fake(req):
+        seen['url'] = req.full_url
+        seen['key'] = req.headers.get('X-goog-api-key')
+        seen['body'] = json.loads(req.data)
+        return json.dumps({'candidates': [{'content': {'parts': [{'text': '{"verdict": "正確", "quote": "q"}'}]}}]})
+    cfg = {'gemini': {'model': 'm', 'key_env': 'GEMINI_API_KEY', 'endpoint': 'https://x/{model}:generateContent'}}
+    r = recheck.ask_gemini('問題', cfg, fake)
+    assert r['verdict'] == '正確' and seen['url'] == 'https://x/m:generateContent' and seen['key'] == 'dummy'
+    assert seen['body']['generationConfig']['responseMimeType'] == 'application/json'
+
+
+def test_due_by_shelf_life(halls):
+    ds = freshness.due(halls['quantum'], dt.date(2027, 3, 5), 0)
+    ids = {d.card.id for d in ds}
+    assert {'F-QC-0012', 'F-QC-0029'} <= ids                 # 短期卡 2027-03 到期
+    d = next(d for d in ds if d.card.id == 'F-QC-0012')
+    assert d.since == '2026-12-01'                              # 只看最近一季（E-SEMI-10）
+    assert any('IBM' in q for q in d.queries)                   # 連對手一起查
+    assert not freshness.due(halls['quantum'], dt.date(2026, 12, 12), 0) or all(
+        x.card.shelf != '長' for x in freshness.due(halls['quantum'], dt.date(2026, 12, 12), 0))
+
+
+def test_arxiv_feed_parsing():
+    xml = '''<feed xmlns="http://www.w3.org/2005/Atom"><entry><id>http://arxiv.org/abs/2601.00001v1</id>
+    <title>A  transmon with
+    2 ms coherence</title><published>2026-11-20T00:00:00Z</published><summary>We report...</summary></entry></feed>'''
+    [p] = freshness.parse_arxiv(xml)
+    assert p['title'] == 'A transmon with 2 ms coherence' and p['published'] == '2026-11-20'

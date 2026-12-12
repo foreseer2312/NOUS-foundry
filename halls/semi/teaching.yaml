@@ -1,0 +1,33 @@
+# 教學值：題目刻意給的數字，不建事實卡，但要登記參考範圍（出處＋數字），程式比數量級。
+# 清單來自錯誤紀錄（2026-12-12）：「教學值不建卡，只列清單」。
+- id: S1
+  name: 製程係數 k₁
+  value: 0.3
+  numbers: [0.3]
+  find: 'k₁ ?(=|取) ?0\.3'
+  reference: {min: 0.25, max: 0.33, source: 'k₁ 理論下限 0.25；由 ASML 高 NA 規格 8 nm 反推約 0.33', card: F-SEMI-0016}
+  decided: 2026-12-12 決定保留 0.3 當教學值，題目寫明「k₁ 取 0.3」
+- id: S2
+  name: 電子遷移率
+  value: 1200 cm**2/V/s
+  numbers: [1200]
+  unit: u5
+  find: '1,200 cm²'
+- id: S3
+  name: 有機基板的熱膨脹係數
+  value: 15 ppm/K
+  numbers: [15]
+  unit: u7
+  find: '15 ppm/°C'
+- id: S4
+  name: 凸塊高度
+  value: 80 um
+  numbers: [80]
+  unit: u7
+  find: '80 μm'
+- id: S5
+  name: 缺陷密度
+  value: 0.1 /cm**2
+  numbers: [0.1]
+  unit: u8
+  find: '0\.1 個／cm²'

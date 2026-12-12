@@ -1,0 +1,21 @@
+id: F-SEMI-0018
+title: 蘭道爾極限的提出
+layer: 原理
+history: true
+type: 事實
+shelf: 長
+next_check: 2029-12
+numbers:
+- 1961
+forbidden:
+- 蘭道爾證明
+quote: requires a minimal heat generation, per machine cycle, typically of the order of kT
+url: https://ieeexplore.ieee.org/document/5389195
+snapshot_date: '2026-12-12'
+sources:
+- Landauer, IBM J. Res. Dev. 5(3), 183–191 (1961)
+- Bennett 2003 回顧（arXiv:physics/0210005）
+notes: 原文是論證與提出，不是證明。V2、V3 各兩處已在 2026-12-12 把「蘭道爾證明」改成「蘭道爾提出」
+used_in:
+- u1.frontier
+imported_from: 半導體｜事實卡表與依賴表（試跑 2026-12-12）／事實卡（2026-12-12）

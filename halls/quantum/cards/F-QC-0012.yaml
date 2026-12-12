@@ -1,0 +1,25 @@
+id: F-QC-0012
+title: 超導量子位元的 T1：2025 年普林斯頓大學做到最長 1.68 毫秒（鉭加高阻矽基板）
+layer: 前沿
+history: false
+type: 事實
+shelf: 短
+next_check: 2027-03
+numbers:
+- 1.68
+forbidden:
+- 接近一毫秒
+- 鉭、藍寶石   # 2026-12-12 第二輪改成「鉭、高品質矽基板」
+quote: a lifetime (T1) up to 1.68 ms
+url: https://arxiv.org/abs/2503.14798
+snapshot_date: '2026-12-12'
+sources:
+- Bland 等，Nature（2025-11）
+- 普林斯頓工學院新聞 2025-11-05
+notes: 2025 年 1.68 毫秒（Nature）。2026-12-11 報導的普林斯頓預印本（arXiv:2612.10230）：最高 3.42 毫秒、12 顆平均 0.86 毫秒，還沒審查。u1 研究前沿已改成「鉭、高品質矽基板」。
+verdict: 正確（已改）
+used_in:
+- u2.frontier.steps[4]
+- u5.research
+- u1.research
+imported_from: 量子｜事實卡、風險分流與決策卡（2026-12-12 審後版）／事實卡（2026-12-12）

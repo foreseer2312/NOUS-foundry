@@ -1,0 +1,20 @@
+id: F-SEMI-0020
+title: 熱雜訊：強生與奈奎斯特
+layer: 原理
+history: true
+type: 事實
+shelf: 長
+next_check: 2029-12
+numbers:
+- 1928
+quote: In 1928, J. B. Johnson showed experimentally
+url: https://physicstoday.aip.org/features/the-fluctuation-dissipation-theorem
+snapshot_date: '2026-12-12'
+sources:
+- Johnson, Phys. Rev. 32, 97 (1928)
+- Nyquist, Phys. Rev. 32, 110 (1928)
+- Physics Today 1962
+notes: 2026-12-12 更正：原備註寫「兩人都在貝爾實驗室」不精確。IEEE 工程史維基寫奈奎斯特 1917 到 1934 年在 AT&T，1934 年起才在貝爾實驗室。題目寫強生在貝爾實驗室，正確；稱奈奎斯特為「同事」可接受（同屬貝爾系統）
+used_in:
+- u2.frontier
+imported_from: 半導體｜事實卡表與依賴表（試跑 2026-12-12）／事實卡（2026-12-12）

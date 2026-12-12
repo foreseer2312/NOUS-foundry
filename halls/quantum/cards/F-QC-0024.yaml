@@ -1,0 +1,23 @@
+id: F-QC-0024
+title: 圖靈〈On Computable Numbers〉：1936 年 5 月 28 日投稿、11 月 12 日宣讀
+layer: 原理
+history: true
+type: 事實
+shelf: 長
+next_check: 2029-12
+numbers:
+- 1936
+- 24
+- 1912
+- 1954
+quote: Received 28 May, 1936.—Read 12 November, 1936.
+url: https://www.cs.columbia.edu/~tal/3261/Turing_Paper_1936.pdf
+snapshot_date: '2026-12-12'
+sources:
+- Turing, Proc. London Math. Soc.（論文首頁）
+notes: 題目寫「1936 年，一位 24 歲的數學家」。圖靈 1912 年 6 月 23 日生，投稿時 23 歲，宣讀時 24 歲。在邊界上，要保險可改成「二十出頭」。1950 年的論文與破解恩尼格瑪這次沒查原句。
+verdict: 可接受
+used_in:
+- u7.frontier.hero
+- u7.frontier.hook
+imported_from: 量子｜事實卡、風險分流與決策卡（2026-12-12 審後版）／事實卡（2026-12-12）

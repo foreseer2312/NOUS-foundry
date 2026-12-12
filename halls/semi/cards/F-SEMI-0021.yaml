@@ -1,0 +1,26 @@
+id: F-SEMI-0021
+title: 鰭式電晶體：英特爾 2011 年發表、2012 年產品上市
+layer: 現況
+history: true
+type: 宣稱
+attribution:
+- 英特爾
+shelf: 長
+next_check: 2029-12
+numbers:
+- 2011
+- 2012
+- 22
+forbidden:
+- 2011 年英特爾量產
+quote: entered high volume production in 2012
+url: https://www.intel.co.id/content/dam/www/public/us/en/documents/corporate-information/history-moores-law-fun-facts-factsheet.pdf
+snapshot_date: '2026-12-12'
+sources:
+- Intel 新聞稿 2011-05-04
+- Intel 事實表
+- Intel 2011-05 簡報（22 奈米首次生產列在 2011）
+notes: Intel 自己的資料對量產年份有 2011 與 2012 兩種寫法。2026-12-12 已改為「2011 年英特爾發表鰭式電晶體，2012 年產品上市」
+used_in:
+- u3.dec
+imported_from: 半導體｜事實卡表與依賴表（試跑 2026-12-12）／事實卡（2026-12-12）

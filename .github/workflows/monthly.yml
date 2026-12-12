@@ -1,0 +1,39 @@
+# 定期更新：每月 1 日排出到期的卡、查 arXiv，各館開一張待辦。
+# 選擇性：設了 GEMINI_API_KEY 的話，把送審的項目交給 Gemini 獨立重查，結果存成工作產物。
+name: monthly
+on:
+  schedule:
+    - cron: '17 1 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  due:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: pip install -e .
+      - name: 到期清單與 arXiv
+        run: python -m foundry due --months 1 --arxiv --issue dist/issue-{hall}.md
+      - name: 開待辦
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          for f in dist/issue-*.md; do
+            hall=$(basename "$f" .md | sed 's/issue-//')
+            gh issue create --title "定期更新 $(date +%Y-%m)｜$hall" --body-file "$f" --label "定期更新" || \
+            gh issue create --title "定期更新 $(date +%Y-%m)｜$hall" --body-file "$f"
+          done
+      - name: 獨立重查（有金鑰才跑）
+        env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}' }
+        if: env.GEMINI_API_KEY != ''
+        run: |
+          for h in semi quantum; do python -m foundry recheck $h --provider gemini; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: monthly
+          path: |
+            dist/
+            recheck/

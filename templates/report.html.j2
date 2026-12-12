@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOUS Foundry｜產線報告 {{ today }}</title>
+<style>
+  :root { --ink:#1d2330; --mute:#5b6475; --line:#e2e6ec; --bg:#f6f7f9; --a:#1f7a4d; --b:#2457c5; --c:#a15c00; --x:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.6 -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:1040px; margin:0 auto; padding:28px 20px 80px; }
+  h1 { font-size:24px; margin:0 0 4px; } h2 { font-size:19px; margin:32px 0 10px; } h3 { font-size:16px; margin:18px 0 8px; }
+  .sub { color:var(--mute); margin:0 0 18px; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:14px; }
+  th, td { padding:7px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  th { background:#fafbfc; font-weight:600; color:var(--mute); }
+  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+  .tag { display:inline-block; padding:0 6px; border-radius:4px; font-size:12px; font-weight:600; }
+  .block { background:#fdecea; color:var(--x); } .warn { background:#fff4e5; color:var(--c); } .info { background:#eef3fd; color:var(--b); }
+  .A { color:var(--a); font-weight:600; } .B { color:var(--b); font-weight:600; } .C { color:var(--c); font-weight:600; }
+  details { background:#fff; border:1px solid var(--line); border-radius:10px; padding:8px 12px; margin:8px 0; }
+  summary { cursor:pointer; font-weight:600; }
+  code { font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; }
+  .stat { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+  .stat b { display:block; font-size:22px; } .stat span { color:var(--mute); font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+<h1>NOUS Foundry｜產線報告</h1>
+<p class="sub">{{ today }} 由 <code>foundry report</code> 產生。內容來源：原型頁面 {{ pages|length }} 個（{{ pages|join('、') }}）；事實卡在 Git。</p>
+
+<div class="grid">
+{% for h in halls %}
+  <div class="stat"><span>{{ h.name }}</span><b>{{ h.gate.block }} / {{ h.gate.warn }}</b><span>必過關卡擋下／待處理；送審 {{ h.triage.sent_pct }}%、給專家 {{ h.triage.expert_pct }}%</span></div>
+{% endfor %}
+</div>
+
+<h2>1. 必過關卡（程式檢查）</h2>
+<table>
+<tr><th>館</th><th class="n">事實卡</th><th class="n">題目</th><th class="n">重算算式</th><th class="n">被單位截斷（不判）</th><th class="n">公式重算的量</th><th class="n">不一致</th><th class="n">block</th><th class="n">warn</th><th class="n">info</th></tr>
+{% for h in halls %}
+<tr><td>{{ h.name }}</td><td class="n">{{ h.stats.cards }}</td><td class="n">{{ h.n_items }}</td><td class="n">{{ h.stats.inline.checked }}</td><td class="n">{{ h.stats.inline.partial }}</td>
+<td class="n">{{ h.stats.formulas.quantities }}</td><td class="n">{{ h.stats.inline.wrong + h.stats.formulas.mismatch }}</td>
+<td class="n">{{ h.gate.block }}</td><td class="n">{{ h.gate.warn }}</td><td class="n">{{ h.gate.info }}</td></tr>
+{% endfor %}
+</table>
+
+<h3>檢查碼</h3>
+<table>
+<tr><th>碼</th><th>意思</th>{% for h in halls %}<th class="n">{{ h.name }}</th>{% endfor %}</tr>
+{% for code, label in codes.items() %}{% if code in used_codes %}
+<tr><td>{{ code }}</td><td>{{ label }}</td>{% for h in halls %}<td class="n">{{ h.by_code.get(code, '') }}</td>{% endfor %}</tr>
+{% endif %}{% endfor %}
+</table>
+
+<h2>2. 風險分流</h2>
+<p class="sub">檢查單位和量子館試跑同一個定義：事實卡＋題目（不含極限挑戰的變體）＋沒建卡的項目。送審（C）分兩路：先交另一家模型重查，或直接做成決策卡給專家。</p>
+<table>
+<tr><th>館</th><th class="n">單位</th><th class="n">卡 A／B／C</th><th class="n">題 A／B-fix／C</th><th class="n">沒建卡</th><th class="n">送審</th><th class="n">先重查</th><th class="n">給專家</th><th class="n">決策卡</th></tr>
+{% for h in halls %}
+<tr><td>{{ h.name }}</td><td class="n">{{ h.triage.units }}</td>
+<td class="n">{{ h.triage.table.get('card:A', 0) }}／{{ h.triage.table.get('card:B', 0) }}／{{ h.triage.table.get('card:C', 0) }}</td>
+<td class="n">{{ h.triage.table.get('item:A', 0) }}／{{ h.triage.table.get('item:B-fix', 0) }}／{{ h.triage.table.get('item:C', 0) }}</td>
+<td class="n">{{ h.triage.by_kind.extra }}</td><td class="n">{{ h.triage.sent }}（{{ h.triage.sent_pct }}%）</td>
+<td class="n">{{ h.triage.recheck }}</td><td class="n">{{ h.triage.expert }}（{{ h.triage.expert_pct }}%）</td><td class="n">{{ h.pending|length }}</td></tr>
+{% endfor %}
+</table>
+{% if trial %}<p class="sub">對照量子館試跑（2026-12-12，人工跑）：{{ trial }}</p>{% endif %}
+
+<h2>3. 等專家決定</h2>
+{% for h in halls %}{% for d in h.pending %}
+<details><summary>{{ h.name }} {{ d.id }}｜{{ d.title }}（給 {{ d.to }}）</summary><p>{{ d.brief }}</p></details>
+{% endfor %}{% endfor %}
+{% if not any_pending %}<p>沒有。</p>{% endif %}
+{% if human.n %}<p class="sub">真人已回覆 {{ human.n }} 張，中位數 {{ human.median }} 秒。</p>{% else %}<p class="sub">真人審一張卡要多久：還沒有回覆紀錄（決策卡頁會計時）。</p>{% endif %}
+
+<h2>4. 到期與重查（未來 3 個月）</h2>
+<table>
+<tr><th>館</th><th>卡</th><th>到期</th><th>保存期限</th><th class="n">下游段落</th></tr>
+{% for h in halls %}{% for d in h.due %}
+<tr><td>{{ h.name }}</td><td>{{ d.card.id }} {{ d.card.title[:40] }}</td><td>{{ d.label }}{% if d.overdue %}（已到期）{% endif %}</td><td>{{ d.card.shelf }}</td><td class="n">{{ d.downstream }}</td></tr>
+{% endfor %}{% endfor %}
+</table>
+
+<h2>5. 待處理清單（warn 以上）</h2>
+{% for h in halls %}
+<details><summary>{{ h.name }}：{{ h.warns|length }} 項</summary>
+<table><tr><th>碼</th><th>位置</th><th>說明</th></tr>
+{% for f in h.warns %}<tr><td><span class="tag {{ f.level }}">{{ f.code }}</span></td><td><code>{{ f.target }}</code></td><td>{{ f.msg }}</td></tr>{% endfor %}
+</table></details>
+{% endfor %}
+
+<h2>6. 版本</h2>
+<table><tr><th>館</th><th>目前版本</th><th>凍結的已計分題目</th></tr>
+{% for h in halls %}<tr><td>{{ h.name }}</td><td>{{ h.release or '還沒發布' }}</td><td class="n">{{ h.frozen }}</td></tr>{% endfor %}
+</table>
+</main>
+</body>
+</html>

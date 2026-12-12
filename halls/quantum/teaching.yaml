@@ -1,0 +1,56 @@
+# 教學值與參考範圍。來源：量子｜事實卡、風險分流與決策卡（2026-12-12 審後版）的 T1–T7。
+- id: T1
+  name: EJ／h ≈ 133 ÷ Rn（kΩ）
+  value: 133 GHz
+  numbers: [133]
+  unit: u2
+  find: '133 ÷ Rn'
+  reference: {note: '由 Ambegaokar–Baratoff 關係，133 對應鋁的超導能隙約 171 μeV，在鋁薄膜的常見範圍內'}
+  reviewed: {by: A3, date: 2026-12-12, verdict: 合理}
+- id: T2
+  name: 每條新線帶進混合室的熱
+  value: 0.5 uW
+  numbers: [0.5]
+  unit: u3
+  find: '0\.5 μW'
+  reference: {min: 0.013 uW, max: 0.025 uW, source: 'Krinner 等，EPJ Quantum Technology 6, 2 (2019) 表 2', card: F-QC-0013}
+  max_ratio: 10
+  decision: H1
+- id: T3
+  name: 稀釋冷凍機連同壓縮機的用電
+  value: 12 kW
+  numbers: [12]
+  unit: u3
+  find: '12 kW'
+  reference: {min: 11.4 kW, max: 12.5 kW, source: 'Bluefors PT420 脈衝管規格（壓縮機輸入功率）'}
+- id: T4
+  name: 單位元閘的長度
+  value: 20 ns
+  numbers: [20]
+  unit: u4
+  find: '一個閘 20 ns'
+  reference: {note: '校準好的 DRAG 脈衝 20 ns 以上就夠用；實驗室已做到 7 到 13 ns'}
+  reviewed: {by: A3, date: 2026-12-12, verdict: 合理}
+- id: T5
+  name: 量子電腦每一步的時間（含誤差更正，樂觀）
+  value: 1 ms
+  numbers: [1]
+  unit: u8
+  find: '每一步 1 毫秒'
+  reference: {note: '一輪錯誤更正約 1.1 μs，碼距 27 的邏輯操作約幾十微秒；葛羅佛的一步包含很多邏輯閘'}
+  reviewed: {by: A3, date: 2026-12-12, verdict: 合理（題目已標樂觀）}
+- id: T6
+  name: 題目用的 T1（50 與 100 μs）
+  value: 100 us
+  numbers: [50, 100]
+  unit: u5
+  find: 'T1 ?= ?(50|100) μs|T1 (50|100) μs'
+  reference: {min: 55 us, max: 81 us, source: 'Google Willow 平均 T1 68 ± 13 μs（官方部落格）'}
+- id: T7
+  name: 到晶片的熱光子數（沒算衰減器自己的熱雜訊）
+  value: 0.00125
+  numbers: [0.00125]
+  unit: u4
+  find: '0\.00125'
+  reference: {note: '加上各層衰減器自己的熱雜訊約 0.004 個，仍低於題目的目標 0.01；Krinner 的設計目標約 10⁻³'}
+  reviewed: {by: A3, date: 2026-12-12, verdict: 結論不變，可加一句「先忽略衰減器自己的熱雜訊」}

@@ -1,0 +1,21 @@
+id: F-SEMI-0025
+title: EUV 開始用於量產
+layer: 現況
+history: true
+type: 宣稱
+attribution:
+- 台積電
+shelf: 長
+next_check: 2029-12
+numbers:
+- 2019
+quote: began volume production in the second quarter of 2019
+url: https://pr.tsmc.com/english/news/2010
+snapshot_date: '2026-12-12'
+sources:
+- 台積電新聞稿 2019-10-07（N7+，2019 年第二季量產）
+- 三星新聞稿 2018-10-18（7LPP 開始生產晶圓）
+notes: 2026-12-12 升級：兩個官方來源。三星 2018 年 10 月開始生產，題目寫「2019 年前後」成立
+used_in:
+- u4.dec
+imported_from: 半導體｜事實卡表與依賴表（試跑 2026-12-12）／事實卡（2026-12-12）

@@ -1,0 +1,24 @@
+id: F-QC-0013
+title: 稀釋冷凍機混合室冷卻功率：20 mK 時 19 μW；驅動線衰減 4 K、冷板、混合室各 20 dB
+layer: 現況
+history: false
+type: 事實
+shelf: 中
+next_check: 2027-12
+numbers:
+- 19
+- 20
+- 60
+quote: （論文表 1 的數值，沒有引原句）
+url: https://doi.org/10.1140/epjqt/s40507-019-0072-0
+snapshot_date: '2026-12-12'
+sources:
+- Krinner 等，EPJ Quantum Technology 6, 2 (2019)，機型 Bluefors XLD400
+notes: 題目寫「公開量測的機型數據」，對得上。只有這一篇，算單一來源。
+verdict: 正確
+used_in:
+- u3.case.data
+- u3.sets
+- u4.case.data
+- u4.sets
+imported_from: 量子｜事實卡、風險分流與決策卡（2026-12-12 審後版）／事實卡（2026-12-12）

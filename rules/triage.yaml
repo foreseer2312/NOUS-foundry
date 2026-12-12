@@ -1,0 +1,44 @@
+# 風險分流決策表（量子館試跑的分流規則，寫成資料；改這張表不用改程式）
+#
+# 檢查單位和試跑一樣分三種：事實卡、題目、沒建卡的項目（教學值、研究前沿段落、工作實況、沒有卡的細節）。
+# 每種由上往下比，第一條符合的就是結果。
+#
+# route：A 自動放行／B 放行並排程重查／B-fix 程式可修／C 送審
+# needs（只對 C）：recheck 先交給另一家模型獨立重查，重查不一致才變決策卡
+#                  expert  直接做成決策卡給專家（前提判斷、工作實況、抽樣）
+#
+# 條件（同一條裡全部要符合）：
+#   decision: pending          有還沒決定的決策卡蓋到它
+#   block: true                有必過關卡沒過
+#   codes: [..]                有這些檢查碼（warn 以上）
+#   only_fixable: true         所有 warn 都是程式可修的
+#   layer / type / verdict: [..]   卡片欄位（題目與片段看連到的卡）
+#   single_source: true        宣稱或推估，只有一個獨立來源
+#   no_tier1: true             沒有第一級來源
+#   unit: [teaching, research, work, detail]   沒建卡的項目種類
+
+card:
+  - {route: C, needs: expert, when: {decision: pending}, why: 有還沒決定的決策卡}
+  - {route: C, needs: recheck, when: {block: true}, why: 入庫檢查沒過}
+  - {route: C, needs: recheck, when: {verdict: [可接受, 不精確, 過期, 缺歸屬]}, why: 重查結論不是「正確」}
+  - {route: C, needs: recheck, when: {layer: [前沿]}, why: 前沿層}
+  - {route: C, needs: recheck, when: {single_source: true}, why: 宣稱或推估只有單一來源}
+  - {route: C, needs: recheck, when: {no_tier1: true}, why: 沒有第一級來源}
+  - {route: C, needs: recheck, when: {codes: [I2]}, why: 宣稱或推估的卡沒有原句（E-SEMI-08）}
+  - {route: B, when: {layer: [現況]}, why: 現況層、第一級來源；放行並依保存期限排程重查}
+  - {route: A, when: {}, why: 原理或歷史、第一級來源}
+
+item:
+  - {route: C, needs: expert, when: {decision: pending}, why: 有還沒決定的決策卡}
+  - {route: C, needs: recheck, when: {block: true}, why: 必過關卡沒過}
+  - {route: C, needs: recheck, when: {codes: [C2, C2b]}, why: 題幹或選項有時效詞（試跑 Q1「目前」）}
+  - {route: C, needs: recheck, when: {codes: [C10, C11, C6, C8, C9]}, why: 計分題依賴現況數字、答案外洩或說法要查證}
+  - {route: B-fix, when: {codes: [C1, C5]}, why: 程式可修（選項等長、數字品質）}
+  - {route: A, when: {}, why: 題目檢查都過}
+
+extra:
+  - {route: C, needs: expert, when: {decision: pending}, why: 有還沒決定的決策卡}
+  - {route: C, needs: expert, when: {codes: [P1]}, why: 教學值和公開量測差一個數量級以上}
+  - {route: C, needs: expert, when: {unit: [work]}, why: 工作實況沒有第一級來源，要業界的人看}
+  - {route: C, needs: recheck, when: {unit: [research]}, why: 研究前沿段落；重查後由專家抽樣}
+  - {route: C, needs: recheck, when: {}, why: 沒有事實卡的內容一律送審}

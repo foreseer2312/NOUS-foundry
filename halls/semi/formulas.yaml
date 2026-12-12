@@ -1,0 +1,45 @@
+# 獨立重算：用另寫的公式與 CODATA 常數，從頁面參數組的輸入重算，和頁面算出的值比對。
+# units 是頁面數字的隱含單位；check 依序計算，前面算出的量可以給後面用。
+- unit: u0
+  title: 一片晶圓有多少矽原子（pIntro）
+  units: {D: mm, t: um, pur: '', V: cm**3, m: g, mol: mol, N: '', n: 1/cm**3, n2: 1/cm**3, imp: 1/cm**3}
+  consts: {rho: 2.33 g/cm**3, M: 28.09 g/mol, a: 0.5431 nm}     # F-SEMI-0029
+  check:
+    V: pi*(D/2)**2*t
+    m: rho*V
+    mol: m/M
+    N: mol*N_A
+    n2: rho/M*N_A
+    n: 8/a**3
+    imp: n2/10**pur
+- unit: u3
+  title: 次臨界擺幅與關緊電晶體的電壓（pDev）
+  units: {T: K, dec: '', kt: eV, ss: mV, off: mV, cold: mV}
+  consts: {T77: 77 K}
+  check:
+    kt: kB*T
+    ss: kB*T*log(10)/e
+    off: ss*dec
+    cold: kB*T77*log(10)/e
+- unit: u4
+  title: 光子能量與瑞利解析度（pLitho）
+  units: {lam: nm, NA: '', E: eV, pex: nm, pmin: nm, R: nm, hp: nm, dp: nm}
+  consts: {k1: 0.3}           # 教學值，見 teaching.yaml S1
+  check:
+    E: h*c/lam
+    pmin: lam/NA
+    R: k1*lam/NA
+    hp: lam/(4*NA)
+    dp: lam/(8*NA)
+
+# 規格比對（E-SEMI-06）：自取的係數算出來，要和學生查得到的官方數字對得上，或寫明是教學值
+- id: highNA
+  title: 高 NA EUV 的半間距
+  given: {k1: 0.3, lam: 13.5 nm, NA: 0.55}
+  expr: k1*lam/NA
+  unit: nm
+  text: 'NA 0\.55[^。]*半間距約 7 nm'
+  stated: 7 nm
+  spec: {card: F-SEMI-0016, value: 8 nm, tol: 0.05}
+  declared: k₁ 取 0.3
+  rule: E-SEMI-06

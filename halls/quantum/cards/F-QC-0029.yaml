@@ -1,0 +1,23 @@
+id: F-QC-0029
+title: RSA-2048 的 2026 年估計：Iceberg Quantum 的 Pinnacle 架構宣稱少於 10 萬個實體量子位元（qLDPC 編碼）
+layer: 前沿
+history: false
+type: 推估
+attribution:
+- Iceberg Quantum
+shelf: 短
+next_check: 2027-03
+numbers:
+- 10
+quote: fewer than 100,000 physical qubits
+url: https://thequantuminsider.com/2026/02/13/new-architecture-could-cut-quantum-hardware-needed-to-break-rsa-2048-by-tenfold-study-finds/
+snapshot_date: '2026-12-12'
+sources:
+- The Quantum Insider 2026-02-13
+- arXiv:2602.11457（預印本）
+- Scott Aaronson 部落格評述
+notes: 模擬與理論估計，還沒審查；假設錯誤率千分之一、一輪 1 微秒。解碼速度不在研究範圍。題目寫的是「預印本宣稱」。執行時間各家轉述不一，沒有寫進題目。
+verdict: 正確
+used_in:
+- u8.research
+imported_from: 量子｜事實卡、風險分流與決策卡（2026-12-12 審後版）／事實卡（2026-12-12）

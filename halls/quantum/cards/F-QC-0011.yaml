@@ -1,0 +1,22 @@
+id: F-QC-0011
+title: 2023 年蘇黎世聯邦理工：30 公尺低溫連結，超導量子位元的無漏洞貝爾測試，S = 2.0747 ± 0.0033
+layer: 原理
+history: true
+type: 事實
+shelf: 長
+next_check: 2029-12
+numbers:
+- 2023
+- 30
+- 2.0747
+quote: an average S value of 2.0747 ± 0.0033
+url: https://doi.org/10.1038/s41586-023-05885-0
+snapshot_date: '2026-12-12'
+sources:
+- Storz 等，Nature 617, 265 (2023)
+- Optica OPN 報導
+notes: 題目寫「瑞士的團隊」「量到 S 超過 2」，對得上。
+verdict: 正確
+used_in:
+- u5.frontier.steps[4]
+imported_from: 量子｜事實卡、風險分流與決策卡（2026-12-12 審後版）／事實卡（2026-12-12）

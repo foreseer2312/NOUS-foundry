@@ -1,0 +1,25 @@
+id: F-SEMI-0010
+title: EUV 曝光機的運送
+layer: 現況
+history: false
+type: 宣稱
+attribution:
+- ASML
+shelf: 中
+next_check: 2027-12
+numbers:
+- 40
+- 20
+- 3
+- 180
+- 18
+- 10
+- 2017
+forbidden:
+- 最新的機器
+quote: An EUV system ships in 40 freight containers, spread over 20 trucks and 3 cargo planes
+url: https://medium.com/@ASMLcompany/a-backgrounder-on-extreme-ultraviolet-euv-lithography-a5fccb8e99f4
+snapshot_date: '2026-12-12'
+used_in:
+- g21
+imported_from: 半導體｜事實卡表與依賴表（試跑 2026-12-12）／事實卡（2026-12-12）

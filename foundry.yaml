@@ -1,0 +1,22 @@
+# NOUS Foundry 全域設定
+today: null            # 留空用系統日期；測試與回放時可以固定，例如 2026-12-12
+halls: [semi, quantum, ai, space, robot]
+
+# 原型頁面：Git 裡放頁面原始檔，foundry extract 會把內容攤平到各館的 content/
+pages:
+  semi_v2:
+    file: sources/prototypes/semi_v2.html
+    artifact: ff899e0a-f266-45af-a039-24fa191fca87   # NOUS Fab 第一章 V2 內測原型（工程師的一天）
+    hall: semi
+  semi_v3:
+    file: sources/prototypes/semi_v3.html
+    artifact: cf489065-a195-4ca7-babb-47555911b543#fab/index.html
+    hall: semi
+  quantum_v3:
+    file: sources/prototypes/quantum_v3.html
+    artifact: cf489065-a195-4ca7-babb-47555911b543#qc/index.html
+    hall: quantum
+  v3_opening:
+    file: sources/prototypes/v3_opening.html
+    artifact: cf489065-a195-4ca7-babb-47555911b543#index.html
+    split: {semi: semi, qc: quantum, ai: ai, space: space, robot: robot}   # 每日一猜依題目所屬的館分開

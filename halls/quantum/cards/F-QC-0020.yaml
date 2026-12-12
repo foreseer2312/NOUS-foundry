@@ -1,0 +1,20 @@
+id: F-QC-0020
+title: 卡諾 1824 年《論火的動力》：熱機與冷凍的理論上限
+layer: 原理
+history: true
+type: 事實
+shelf: 長
+next_check: 2029-12
+numbers:
+- 1824
+quote: （引書名）Réflexions sur la puissance motrice du feu
+url: https://journals.openedition.org/bibnum/858
+snapshot_date: '2026-12-12'
+sources:
+- Carnot 1824
+- BibNum 導讀
+notes: (Th − Tc) ÷ Tc 是由卡諾定理推得的現代寫法；300 ÷ 0.02 = 15,000 已重算。
+verdict: 正確
+used_in:
+- u3.frontier.steps[1]
+imported_from: 量子｜事實卡、風險分流與決策卡（2026-12-12 審後版）／事實卡（2026-12-12）

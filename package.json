@@ -1,0 +1,6 @@
+{
+  "name": "nous-foundry-extract",
+  "private": true,
+  "description": "抽取原型頁面內容用的瀏覽器（foundry/extract_runner.js）",
+  "dependencies": { "playwright": "1.63.0" }
+}

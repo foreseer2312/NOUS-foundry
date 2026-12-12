@@ -1,0 +1,25 @@
+id: F-SEMI-0022
+title: 環繞式閘極（奈米片）進入量產
+layer: 現況
+history: false
+type: 宣稱
+attribution:
+- 三星
+- 台積電
+shelf: 長
+next_check: 2027-12
+numbers:
+- 2022
+- 3
+- 2025
+- 2
+quote: started initial production of its 3-nanometer (nm) process node applying Gate-All-Around
+url: https://news.samsung.com/us/samsung-begins-chip-production-using-3nm-process-technology-with-gaa-architecture
+snapshot_date: '2026-12-12'
+sources:
+- 三星新聞稿 2022-06-30
+- 台積電官網 2 奈米技術頁（奈米片、2025 年第四季量產）
+notes: 2026-12-12 升級：台積電官網原文已讀到。題目寫法正確，而且帶年份
+used_in:
+- u3.dec
+imported_from: 半導體｜事實卡表與依賴表（試跑 2026-12-12）／事實卡（2026-12-12）

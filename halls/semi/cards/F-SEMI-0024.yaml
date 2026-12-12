@@ -1,0 +1,25 @@
+id: F-SEMI-0024
+title: 浸潤式微影
+layer: 原理
+history: true
+type: 事實
+shelf: 長
+next_check: 2029-12
+numbers:
+- 2002
+- 157
+- 193
+- 134
+- 1.44
+quote: The effective wavelength in water at 193nm becomes 193/1.44 or 134nm
+url: https://rit.edu/~w-lithography/research/immersion/SPIE_5040_58_immersion.pdf
+snapshot_date: '2026-12-12'
+sources:
+- Lin，J. Micro/Nanolith. 3(3) 2004（自述 2002 年在 157 nm 研討會主張 193 nm 加水）
+- Smith 等，SPIE 5040
+- Lin，C. R. Physique 7 (2006)
+notes: 浸潤的構想更早就有；2002 年是林本堅主張用 193 nm 加水取代 157 nm 的時間點。題目寫法可接受
+used_in:
+- u4.dec
+- u4.field
+imported_from: 半導體｜事實卡表與依賴表（試跑 2026-12-12）／事實卡（2026-12-12）

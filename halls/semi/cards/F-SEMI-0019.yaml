@@ -1,0 +1,19 @@
+id: F-SEMI-0019
+title: 蘭道爾極限的實驗驗證
+layer: 原理
+history: true
+type: 事實
+shelf: 長
+next_check: 2029-12
+numbers:
+- 2012
+quote: mean dissipated heat saturates at the Landauer bound
+url: https://pubmed.ncbi.nlm.nih.gov/22398556/
+snapshot_date: '2026-12-12'
+sources:
+- Bérut 等，Nature 483, 187–189 (2012)，里昂高等師範學校
+- Frank 2019 回顧（arXiv:1901.10327）
+notes: 題目寫法正確：膠體粒子、雙井位能、抹除越慢越接近極限
+used_in:
+- u1.research
+imported_from: 半導體｜事實卡表與依賴表（試跑 2026-12-12）／事實卡（2026-12-12）

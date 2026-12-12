@@ -1,0 +1,48 @@
+"""用真的內容跑：兩館的抽取數量、關卡結果、試跑已知的問題要抓得到。"""
+from foundry import triage
+
+
+def test_extracted_counts_match_trial(halls):
+    # 試跑：半導體 199 題、量子 194 題（不含極限挑戰變體）
+    for key, page, n in (('semi', 'semi_v3', 199), ('quantum', 'quantum_v3', 194)):
+        items = [i for i in halls[key].items if i.page == page and '@v' not in i.path]
+        assert len(items) == n
+
+
+def test_no_blocks_on_current_content(gate_results):
+    for key, r in gate_results.items():
+        assert not r.blocks, [(f.code, f.target, f.msg) for f in r.blocks]
+
+
+def test_recompute_covers_everything(gate_results):
+    s, q = gate_results['semi'].stats, gate_results['quantum'].stats
+    assert s['formulas']['mismatch'] == 0 and q['formulas']['mismatch'] == 0
+    assert s['formulas']['quantities'] >= 100 and q['formulas']['quantities'] >= 80
+    assert s['inline']['checked'] >= 150 and q['inline']['checked'] >= 150
+
+
+def _has(r, code, target_part='', msg_part='', level=None):
+    return any(f.code == code and target_part in f.target and msg_part in f.msg and (level is None or f.level == level)
+               for f in r.findings)
+
+
+def test_known_issues_are_flagged(gate_results):
+    q, s = gate_results['quantum'], gate_results['semi']
+    assert _has(q, 'P1', msg_part='T2', level='warn')                       # 0.5 μW 的前提（H1）
+    assert _has(q, 'C2', 'u1.role.uCo', '目前')                             # 職缺句（H2）
+    assert _has(s, 'R3', 'u4.proof[0].items.D', level='info')               # k₁ 0.3 vs 8 nm：寫明了，放行
+    assert _has(q, 'I2', 'F-QC-0014')                                      # 市場報告沒有原句
+
+
+def test_triage_matches_trial_shape(halls, gate_results):
+    units = triage.run(halls['quantum'], gate_results['quantum'])
+    s = triage.summary(units)
+    assert 240 <= s['units'] <= 290          # 試跑 254
+    assert s['by_kind']['card'] == 29
+    # 決策卡 H1 蓋到的 u3 題目、H2 的工作實況、H4 的研究段落都要送專家
+    by_id = {u.id: u for u in units}
+    assert by_id['quantum_v3:u3.proof[0].items.B'].needs == 'expert'
+    assert by_id['quantum_v3:u2.research'].decision == 'H4'
+    assert by_id['F-QC-0013'].route == 'C'
+    # 已經決定的 H3 不再擋 u8
+    assert by_id['quantum_v3:u8.research'].decision == ''

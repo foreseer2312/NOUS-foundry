@@ -1,0 +1,14 @@
+id: F-SEMI-0015
+title: 室溫下的熱力學底線
+layer: 原理
+history: false
+type: 事實
+shelf: 長
+numbers:
+- 300
+- 2.87
+- 59.5
+used_in:
+- u1.frontier
+- u3.frontier
+imported_from: 半導體｜事實卡表與依賴表（試跑 2026-12-12）／事實卡（2026-12-12）

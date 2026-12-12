@@ -1,0 +1,24 @@
+id: F-SEMI-0033
+title: 浸潤式微影進入量產
+layer: 現況
+history: true
+type: 宣稱
+attribution:
+- ASML
+shelf: 長
+next_check: 2029-12
+numbers:
+- 2003
+- 2006
+- 2007
+- 1.35
+quote: in 2006 the first volume production machine for immersion
+url: https://www.asml.com/en/company/about-asml/history
+snapshot_date: '2026-12-12'
+sources:
+- ASML 官網公司歷史
+- ASML 新聞稿 2007-12-05
+notes: 2003 年第一台浸潤式機台，2006 年第一台量產機型，2007 年 NA 1.35 的機型出貨。題目寫「2000 年代後期起，成為先進製程的主力」成立
+used_in:
+- u4.dec
+imported_from: 半導體｜事實卡表與依賴表（試跑 2026-12-12）／事實卡（2026-12-12）

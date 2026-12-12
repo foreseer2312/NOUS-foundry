@@ -1,0 +1,50 @@
+# 給真人的決策卡（量子館試跑 H1–H4，原文搬自「給真人的決策卡」分頁）
+# covers：這張卡蓋到的內容路徑（可用 * 萬用字元）；決定前，這些內容在分流裡一律是「送專家」
+# 回覆用 foundry decide import <回覆.json> 寫回：status、choice、seconds（真人花了幾秒）都會記下來
+- id: H1
+  to: 林教授
+  title: u3 案件的前提：每條新線帶進混合室約 0.5 μW
+  brief: 公開量測是每條 0.013 到 0.025 μW，教學值約高 20 到 40 倍；用真實數字，多裝 24 條線不會讓溫度超標。u3 有 10 題建立在這個情境上。
+  options:
+    - {key: '1', label: 維持，保留「教學值」字樣}
+    - {key: '2', label: 改情境：這批線沒做好熱錨定}
+    - {key: '3', label: 改成接近量測的數字並重設題目}
+  recommend: {key: '2', by: A3, why: 改一句話就能讓情境合理，題目與算式都不用動。}
+  covers: [u3.case, u3.num, u3.dec, u3.proof, u3.close]
+  cards: [F-QC-0013]
+  teaching: [T2]
+  status: pending
+- id: H2
+  to: 林教授或 1 到 2 位量子工程師
+  title: 工作實況：職缺句（8 處同一句）、誤差更正句、製造商句、八個單元的工作卡
+  brief: 都沒有第一級來源。A3 查到 2026 年 7 月廣達、緯創開缺等報導，方向大致對，但只有新聞。
+  options:
+    - {key: '1', label: 照 A3 的改寫加年份後放行}
+    - {key: '2', label: 等訪談後再放行}
+    - {key: '3', label: 先拿掉沒來源的句子}
+  recommend: {key: '1+2', by: A3, why: (1) 先上、(2) 補做：把職缺句改成帶 2026 年的版本，工作卡另排訪談。}
+  covers: ['u*.role']
+  status: pending
+- id: H3
+  to: 敬欽
+  title: u8 研究前沿：RSA 估計要不要補 2026 年
+  brief: 2026 年 2 月有預印本宣稱少於 10 萬個（不同的編碼）；3 月有約 1 萬多個中性原子的方案（執行時間長很多）。現在的句子帶年份，沒有錯。
+  options:
+    - {key: '1', label: 不補}
+    - {key: '2', label: 補一句「2026 年又有預印本宣稱不到 10 萬個」}
+  covers: [u8.research]
+  cards: [F-QC-0029, F-QC-0009]
+  status: decided
+  decided: {choice: '2', by: 敬欽, at: '2026-12-12', note: 已補上「2026 年又有預印本宣稱，換一種編碼可以不到 10 萬個」。這張卡結案。}
+- id: H4
+  to: 林教授
+  title: 九個單元的「研究者還在問」
+  brief: A3 逐段對過論文，沒有發現錯誤。但 A3 和起草的是同一家模型，可能錯在一起。
+  kind: sample          # 抽樣稽核：每段只回答「可以／要改」
+  sample: [u2.research, u5.research, u6.research]
+  options:
+    - {key: ok, label: 可以}
+    - {key: fix, label: 要改}
+  recommend: {key: '', by: A3, why: 建議抽 u2、u5、u6，這三段和這次查到的新論文最相關。}
+  covers: [u2.research, u5.research, u6.research]
+  status: pending

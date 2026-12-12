@@ -1,0 +1,25 @@
+id: F-QC-0028
+title: 量子館用到的物理常數與換算：h ÷ k = 0.048 K/GHz；80 fF 的 EC／h = 0.242 GHz；300 K、5 GHz 的熱光子約 1,250 個；鋁約 6.0 × 10²² 個原子／cm³
+layer: 原理
+history: false
+type: 事實
+shelf: 長
+next_check: 2029-12
+numbers:
+- 0.048
+- 0.242
+- 1250
+- 19.37
+quote: （用物理常數定義值重算，沒有引原句）
+snapshot_date: '2026-12-12'
+sources:
+- SI 定義常數（h、k、e）
+- 重算腳本 recompute_qc.py
+notes: 43 組參數、211 個量，和頁面的差都在 0.5% 以內。
+verdict: 正確
+used_in:
+- u1.params
+- u2.params
+- u4.params
+- u1.frontier.steps[1]
+imported_from: 量子｜事實卡、風險分流與決策卡（2026-12-12 審後版）／事實卡（2026-12-12）

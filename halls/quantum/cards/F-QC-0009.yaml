@@ -1,0 +1,29 @@
+id: F-QC-0009
+title: 破解 RSA-2048 的資源估計：2019 年 2,000 萬個有雜訊的量子位元（8 小時），2025 年少於 100 萬個（少於一週）
+layer: 前沿
+history: false
+type: 推估
+attribution:
+- Gidney
+- Google
+- 研究者
+shelf: 中
+next_check: 2027-06
+numbers:
+- 2000
+- 100
+- 2048
+- 2019
+- 2025
+quote: with less than a million noisy qubits
+url: https://arxiv.org/abs/2505.15917
+snapshot_date: '2026-12-12'
+sources:
+- Gidney, arXiv:2505.15917（2025-05，預印本）
+- Gidney & Ekerå 2019
+- Google 安全部落格 2025-05-23
+notes: 題目已改成「2019 年 Google 研究者的估計……2025 年同一位研究者的新估計」，並補上「2026 年又有預印本宣稱，換一種編碼可以不到 10 萬個」（見 F-QC-0029）。
+verdict: 正確（已改）
+used_in:
+- u8.research
+imported_from: 量子｜事實卡、風險分流與決策卡（2026-12-12 審後版）／事實卡（2026-12-12）

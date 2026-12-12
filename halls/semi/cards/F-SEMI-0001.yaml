@@ -1,0 +1,24 @@
+id: F-SEMI-0001
+title: 一款 2023 年手機晶片有 190 億個電晶體
+layer: 現況
+history: false
+type: 宣稱
+attribution:
+- Apple
+shelf: 長
+next_check: 2027-12
+numbers:
+- 190
+- 19
+- 2023
+- 3
+quote: （數字出自發表會影片，沒有文字原句）
+url: https://www.apple.com/newsroom/2023/09/apple-unveils-iphone-15-pro-and-iphone-15-pro-max/
+snapshot_date: '2026-12-12'
+sources:
+- Apple 2023-09-12 發表會（影片）
+- Tom's Hardware 2023 報導。Apple 新聞稿只寫 A17 Pro 與 3 奈米，沒有電晶體數
+notes: 2026-12-12 獨立重查：新聞稿沒有 190 億這個數字，來源欄已更正（E-SEMI-08）。g1 已在同日加上「依 Apple 的說法」（M1 已套用）
+used_in:
+- g1
+imported_from: 半導體｜事實卡表與依賴表（試跑 2026-12-12）／事實卡（2026-12-12）

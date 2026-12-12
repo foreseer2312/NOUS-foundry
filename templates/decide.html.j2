@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ hall.name }}｜給真人的決策卡</title>
+<style>
+  :root { --ink:#1d2330; --mute:#5b6475; --line:#dfe3ea; --bg:#f6f7f9; --card:#fff; --accent:#2457c5; --ok:#1f7a4d; --warn:#a15c00; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.65 -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:760px; margin:0 auto; padding:28px 18px 80px; }
+  h1 { font-size:24px; margin:0 0 4px; }
+  .sub { color:var(--mute); margin:0 0 20px; }
+  .who { display:flex; gap:8px; align-items:center; margin:0 0 20px; }
+  .who input { flex:1; padding:8px 10px; border:1px solid var(--line); border-radius:8px; font:inherit; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 18px 14px; margin:0 0 16px; }
+  .card header { display:flex; justify-content:space-between; gap:12px; align-items:baseline; }
+  .id { font-weight:700; color:var(--accent); }
+  .to { color:var(--mute); font-size:14px; }
+  .card h2 { font-size:18px; margin:6px 0 8px; }
+  .brief { margin:0 0 10px; }
+  .meta { font-size:14px; color:var(--mute); margin:0 0 12px; }
+  .rec { font-size:14px; background:#eef3fd; border-radius:8px; padding:8px 10px; margin:0 0 12px; }
+  .opts { display:grid; gap:8px; margin:0 0 10px; }
+  .opts button { text-align:left; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:#fff; font:inherit; cursor:pointer; }
+  .opts button:hover { border-color:var(--accent); }
+  .opts button.on { border-color:var(--accent); background:#eef3fd; font-weight:600; }
+  .sample { display:grid; gap:10px; margin:0 0 10px; }
+  .sample .seg { border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .sample .seg p { margin:0 0 8px; font-size:15px; }
+  .sample .seg .opts { grid-template-columns:1fr 1fr; margin:0; }
+  textarea { width:100%; min-height:44px; padding:8px 10px; border:1px solid var(--line); border-radius:8px; font:inherit; }
+  .foot { display:flex; justify-content:space-between; align-items:center; font-size:14px; color:var(--mute); margin-top:8px; }
+  .timer { font-variant-numeric:tabular-nums; }
+  .done { color:var(--ok); font-weight:600; }
+  .closed { opacity:.6; }
+  .start { padding:10px 14px; border:0; border-radius:8px; background:var(--accent); color:#fff; font:inherit; cursor:pointer; }
+  .body[hidden] { display:none; }
+  #out { margin-top:28px; }
+  #out pre { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px; overflow:auto; font-size:13px; max-height:260px; }
+  #out .btns { display:flex; gap:8px; }
+  #out button { padding:8px 12px; border:1px solid var(--line); border-radius:8px; background:#fff; font:inherit; cursor:pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1>{{ hall.name }}｜給真人的決策卡</h1>
+  <p class="sub">{{ pending|length }} 張待決定。每張卡按「開始看」才計時，選完就停；計時只用來估算真人審一張卡要多久。產生於 {{ today }}。</p>
+  <div class="who"><label for="by">你是誰</label><input id="by" placeholder="例如：林教授"></div>
+  <div id="cards"></div>
+  <section id="out">
+    <h2>回覆</h2>
+    <p class="sub">全部選完後，把下面的內容下載或複製，交給系統執行 <code>foundry decide import</code>。</p>
+    <pre id="json">（還沒有選擇）</pre>
+    <div class="btns"><button id="copy">複製</button><button id="dl">下載 JSON</button></div>
+  </section>
+</main>
+<script>
+const HALL = {{ hall.key|tojson }};
+const CARDS = {{ pending|tojson }};
+const state = {};
+const $ = (t, a = {}, ...kids) => { const e = document.createElement(t); Object.entries(a).forEach(([k, v]) => k === 'on' ? Object.entries(v).forEach(([ev, f]) => e.addEventListener(ev, f)) : e.setAttribute(k, v)); kids.flat().forEach(k => e.append(k)); return e; };
+function render() {
+  const root = document.getElementById('cards'); root.innerHTML = '';
+  for (const c of CARDS) {
+    const s = state[c.id] || (state[c.id] = { start: null, end: null, choice: null, picks: {}, note: '' });
+    const timer = $('span', { class: 'timer' });
+    const body = $('div', { class: 'body' });
+    if (!s.start) body.hidden = true;
+    const card = $('article', { class: 'card' + (s.end ? ' closed' : '') },
+      $('header', {}, $('span', { class: 'id' }, c.id), $('span', { class: 'to' }, '給：' + c.to)),
+      $('h2', {}, c.title));
+    if (!s.start) card.append($('button', { class: 'start', on: { click: () => { s.start = Date.now(); render(); } } }, '開始看'));
+    body.append($('p', { class: 'brief' }, c.brief));
+    if (c.impact) body.append($('p', { class: 'meta' }, c.impact));
+    if (c.recommend && c.recommend.why) body.append($('p', { class: 'rec' }, `${c.recommend.by || ''} 建議${c.recommend.key ? ' (' + c.recommend.key + ')' : ''}：${c.recommend.why}`));
+    if (c.kind === 'sample') {
+      const box = $('div', { class: 'sample' });
+      for (const seg of c.segments) {
+        const opts = $('div', { class: 'opts' });
+        for (const o of c.options) opts.append($('button', { class: s.picks[seg.path] === o.key ? 'on' : '', on: { click: () => { s.picks[seg.path] = o.key; if (Object.keys(s.picks).length === c.segments.length) s.end = s.end || Date.now(); render(); } } }, o.label));
+        box.append($('div', { class: 'seg' }, $('p', {}, $('b', {}, seg.path + '　'), seg.text), opts));
+      }
+      body.append(box);
+    } else {
+      const opts = $('div', { class: 'opts' });
+      for (const o of c.options) opts.append($('button', { class: s.choice === o.key ? 'on' : '', on: { click: () => { s.choice = o.key; s.end = s.end || Date.now(); render(); } } }, `(${o.key}) ${o.label}`));
+      body.append(opts);
+    }
+    const note = $('textarea', { placeholder: '補充（選填）', on: { input: e => { s.note = e.target.value; out(); } } }); note.value = s.note;
+    body.append(note);
+    const secs = s.start ? Math.round(((s.end || Date.now()) - s.start) / 1000) : 0;
+    timer.textContent = s.start ? `${secs} 秒` : '';
+    s.timerEl = timer;
+    body.append($('div', { class: 'foot' }, timer, s.end ? $('span', { class: 'done' }, '已選') : $('span', {}, '')));
+    card.append(body);
+    root.append(card);
+  }
+  out();
+}
+function out() {
+  const by = document.getElementById('by').value.trim();
+  const replies = CARDS.filter(c => state[c.id] && state[c.id].end).map(c => {
+    const s = state[c.id];
+    const r = { id: c.id, seconds: Math.round((s.end - s.start) / 1000), by, at: new Date().toISOString(), note: s.note };
+    if (c.kind === 'sample') r.picks = s.picks; else r.choice = s.choice;
+    return r;
+  });
+  document.getElementById('json').textContent = replies.length ? JSON.stringify({ hall: HALL, replies }, null, 1) : '（還沒有選擇）';
+}
+setInterval(() => { for (const c of CARDS) { const s = state[c.id]; if (s && s.start && !s.end && s.timerEl) s.timerEl.textContent = `${Math.round((Date.now() - s.start) / 1000)} 秒`; } }, 1000);
+document.getElementById('by').addEventListener('input', out);
+document.getElementById('copy').onclick = () => navigator.clipboard.writeText(document.getElementById('json').textContent);
+document.getElementById('dl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([document.getElementById('json').textContent], { type: 'application/json' })); a.download = `decisions-${HALL}.json`; a.click(); };
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+id: F-SEMI-0009
+title: 摩爾定律
+layer: 原理
+history: false
+type: 事實
+shelf: 長
+numbers:
+- 1965
+- 1975
+quote: a doubling every two years, rather than every year
+url: https://www.computerhistory.org/siliconengine/moores-law-predicts-the-future-of-integrated-circuits/
+snapshot_date: '2026-12-12'
+sources:
+- 電腦歷史博物館〈Moore's Law Predicts the Future of Integrated Circuits〉
+- 同館人物頁（共同創辦快捷半導體 1957、英特爾 1968）
+notes: 2026-12-12 補來源。1965 年時摩爾在快捷半導體；「共同創辦人」併入這張卡
+used_in:
+- g20
+imported_from: 半導體｜事實卡表與依賴表（試跑 2026-12-12）／事實卡（2026-12-12）

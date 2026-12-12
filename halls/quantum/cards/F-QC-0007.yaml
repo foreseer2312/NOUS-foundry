@@ -1,0 +1,29 @@
+id: F-QC-0007
+title: Google Willow：碼距每加 2，邏輯錯誤率除以 2.14 ± 0.02；碼距 7 用 101 顆，每輪 0.143%；一輪 1.1 微秒
+layer: 前沿
+history: false
+type: 事實
+attribution:
+- Google
+shelf: 中
+next_check: 2027-12
+numbers:
+- 2.14
+- 0.143
+- 101
+- 1.1
+- 7
+quote: suppressed by a factor of Λ = 2.14 ± 0.02
+url: https://arxiv.org/abs/2408.13687
+snapshot_date: '2026-12-12'
+sources:
+- Google Quantum AI, Nature 638, 920 (2025)，線上發表 2024-12
+- IEEE Spectrum 報導
+notes: 四個數字都對得上論文摘要。題目寫 2024 年，是預印本與線上發表的年份。
+verdict: 正確
+used_in:
+- u6.case.body
+- u6.case.data
+- u6.num
+- u6.sets
+imported_from: 量子｜事實卡、風險分流與決策卡（2026-12-12 審後版）／事實卡（2026-12-12）

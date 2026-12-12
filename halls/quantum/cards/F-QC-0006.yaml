@@ -1,0 +1,21 @@
+id: F-QC-0006
+title: 中研院量子電腦系統已開放國內學研界，規劃提供產業界
+layer: 現況
+history: false
+type: 宣稱
+attribution:
+- 中央研究院
+- 中研院
+shelf: 中
+next_check: 2027-06
+quote: （同 F-QC-0003 的新聞稿，不另引原句）
+url: https://www.sinica.edu.tw/news_content/55/3655
+snapshot_date: '2026-12-12'
+sources:
+- 中研院新聞稿 2026-01-29
+notes: 題目已寫出是中研院。沒帶年份，建議加「2026 年起」。
+verdict: 正確
+quote_ref: F-QC-0003
+used_in:
+- u8.field
+imported_from: 量子｜事實卡、風險分流與決策卡（2026-12-12 審後版）／事實卡（2026-12-12）

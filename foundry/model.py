@@ -1,0 +1,193 @@
+"""資料模型：館、事實卡、內容片段、題目、參數組，以及從 repo 讀進來的方法。"""
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from foundry import yamlio
+
+ROOT = Path(__file__).resolve().parent.parent
+LAYERS = ('原理', '現況', '前沿')
+TYPES = ('事實', '推估', '宣稱')
+SHELVES = {'長': 36, '中': 12, '短': 3}  # 月數，見研究規範第 4 節
+
+
+@dataclass
+class Card:
+    id: str
+    title: str
+    layer: str
+    type: str
+    shelf: str
+    history: bool = False
+    attribution: list[str] = field(default_factory=list)
+    next_check: str = ''
+    numbers: list[float] = field(default_factory=list)
+    forbidden: list[str] = field(default_factory=list)
+    quote: str = ''
+    quote_ref: str = ''
+    url: str = ''
+    snapshot_date: str = ''
+    sources: list[str] = field(default_factory=list)
+    notes: str = ''
+    verdict: str = ''
+    used_in: list[str] = field(default_factory=list)
+    keywords: list[str] = field(default_factory=list)
+    watch: list[str] = field(default_factory=list)
+    path: Path | None = None
+
+    @property
+    def is_claim(self) -> bool:
+        return self.type in ('宣稱', '推估')
+
+    @property
+    def has_quote(self) -> bool:
+        q = self.quote.strip()
+        return bool(q) and not q.startswith('（')
+
+    @classmethod
+    def load(cls, p: Path) -> 'Card':
+        d = yamlio.load(p.read_text(encoding='utf-8'))
+        d = {k: v for k, v in d.items() if k in cls.__dataclass_fields__}
+        for k in ('next_check', 'snapshot_date'):
+            if k in d and d[k] is not None:
+                d[k] = str(d[k])
+        c = cls(**d)
+        c.path = p
+        return c
+
+
+def kind_of(path: str) -> str:
+    """由內容路徑判斷片段的種類（兩館同一套骨架）。"""
+    p = re.sub(r'@v\d+$', '', path)
+    rest = p.split('.', 1)[1] if '.' in p else ''
+    if re.match(r'g\d+', p):
+        return 'daily'
+    table = [
+        (r'^role\.', 'work'), (r'^field$', 'field'), (r'^research$', 'research'),
+        (r'^frontier\.hero', 'bio'), (r'^frontier\.(hook|name|intro|why)', 'challenge'),
+        (r'^frontier\.', 'drill'),   # 極限挑戰的演算步驟、提示、挖空：是計算，不是事實陳述
+        (r'^proof\[\d+\]', 'proof'), (r'^case\.', 'case'),
+        (r'^(see|num|dec|fix|summary|close)', 'lesson'), (r'^(guess|start)', 'warmup'),
+    ]
+    for pat, k in table:
+        if re.match(pat, rest):
+            return k
+    return 'meta'
+
+
+def unit_of(path: str) -> str:
+    m = re.match(r'(u\d+|g\d+)', path)
+    return m.group(1) if m else ''
+
+
+@dataclass
+class Segment:
+    path: str
+    text: str
+    page: str
+    hall: str
+
+    @property
+    def unit(self) -> str:
+        return unit_of(self.path)
+
+    @property
+    def kind(self) -> str:
+        return kind_of(self.path)
+
+    @property
+    def scored(self) -> bool:
+        return self.kind == 'proof'
+
+    @property
+    def uid(self) -> str:
+        return f'{self.page}:{self.path}'
+
+
+@dataclass
+class Item:
+    path: str
+    type: str
+    stem: str
+    options: list[str]
+    answer: object
+    page: str
+    hall: str
+    unit_label: str = ''
+    why: str = ''
+
+    @property
+    def unit(self) -> str:
+        return unit_of(self.path)
+
+    @property
+    def kind(self) -> str:
+        return kind_of(self.path)
+
+    @property
+    def scored(self) -> bool:
+        return self.kind == 'proof'
+
+    @property
+    def uid(self) -> str:
+        return f'{self.page}:{self.path}'
+
+
+@dataclass
+class Hall:
+    key: str
+    code: str
+    name: str
+    root: Path
+    config: dict
+    cards: dict[str, Card] = field(default_factory=dict)
+    segments: list[Segment] = field(default_factory=list)
+    items: list[Item] = field(default_factory=list)
+    params: list[dict] = field(default_factory=list)
+    teaching: list[dict] = field(default_factory=list)
+    formulas: list[dict] = field(default_factory=list)
+    decisions: list[dict] = field(default_factory=list)
+    pages: dict[str, dict] = field(default_factory=dict)
+
+    def params_for(self, unit: str) -> list[dict]:
+        return [p for p in self.params if p['unit'] == unit]
+
+
+def _yaml(p: Path, default):
+    return yamlio.load(p.read_text(encoding='utf-8')) if p.exists() else default
+
+
+def load_hall(key: str, root: Path = ROOT) -> Hall:
+    hroot = root / 'halls' / key
+    cfg = _yaml(hroot / 'hall.yaml', {})
+    h = Hall(key=key, code=cfg.get('code', key.upper()), name=cfg.get('name', key), root=hroot, config=cfg)
+    for p in sorted((hroot / 'cards').glob('*.yaml')):
+        c = Card.load(p)
+        h.cards[c.id] = c
+    for p in sorted((hroot / 'content').glob('*.json')):
+        d = json.loads(p.read_text(encoding='utf-8'))
+        page = d['page']
+        h.pages[page] = {k: v for k, v in d.items() if k not in ('segments', 'items', 'params')}
+        h.segments += [Segment(s['path'], s['text'], page, key) for s in d['segments']]
+        h.items += [Item(i['path'], i.get('type', ''), i.get('stem', ''), i.get('options', []), i.get('answer'),
+                         page, key, i.get('unit', ''), i.get('why', '')) for i in d['items']]
+        h.params += [dict(p, page=page) for p in d.get('params', [])]
+    h.teaching = _yaml(hroot / 'teaching.yaml', []) or []
+    h.formulas = _yaml(hroot / 'formulas.yaml', []) or []
+    h.decisions = _yaml(hroot / 'decisions.yaml', []) or []
+    return h
+
+
+def load_config(root: Path = ROOT) -> dict:
+    return _yaml(root / 'foundry.yaml', {})
+
+
+def load_rules(name: str, root: Path = ROOT):
+    return _yaml(root / 'rules' / f'{name}.yaml', {})
+
+
+def all_halls(root: Path = ROOT) -> list[Hall]:
+    return [load_hall(k, root) for k in load_config(root).get('halls', [])]

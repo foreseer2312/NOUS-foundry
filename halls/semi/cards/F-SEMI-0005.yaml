@@ -1,0 +1,12 @@
+id: F-SEMI-0005
+title: 曝光光源波長
+layer: 原理
+history: false
+type: 事實
+shelf: 長
+numbers:
+- 13.5
+- 193
+used_in:
+- g16
+imported_from: 半導體｜事實卡表與依賴表（試跑 2026-12-12）／事實卡（2026-12-12）

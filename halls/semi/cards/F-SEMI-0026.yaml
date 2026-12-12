@@ -1,0 +1,19 @@
+id: F-SEMI-0026
+title: 「電漿」的命名
+layer: 原理
+history: true
+type: 事實
+shelf: 長
+next_check: 2029-12
+numbers:
+- 1928
+quote: We shall use the name plasma to describe this region
+url: https://meetings-archive.aps.org/gec/2005/ht/1/
+snapshot_date: '2026-12-12'
+sources:
+- Langmuir, Proc. Nat. Acad. Sci. 14, 627 (1928)（由 APS 氣體電子學會議 2005 的摘要引用）
+- Tonks 與 Langmuir，Phys. Rev. 33, 195 (1929)
+notes: 2026-12-12：1928 是原論文的出版年，這次確認。PNAS 原文頁面讀不到。鞘層的分區是隨後一年才明確提出
+used_in:
+- u6.frontier
+imported_from: 半導體｜事實卡表與依賴表（試跑 2026-12-12）／事實卡（2026-12-12）

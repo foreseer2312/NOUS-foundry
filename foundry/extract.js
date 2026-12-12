@@ -1,0 +1,97 @@
+// 在原型頁面裡執行（Playwright page.evaluate）：把內容攤平成紀錄。
+// 支援兩種頁面：
+//   1. 館的原型：全域 UNITS（u0…u8），路徑寫法與試跑的依賴表相同，例如 u3.num[1].t、u6.case.data[1][1]
+//   2. 開場頁：全域 G（每日一猜），每題 { id, hall, title, o, a, why, more }
+// 函式型的文字（p => `...`）用該單元的參數組算出來；極限挑戰的每個變體各算一次，路徑加 @v1、@v2。
+(() => {
+  const strip = s => String(s).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  const out = { kind: '', segments: [], items: [], params: [], errors: [] };
+  const OPTKEYS = ['opts', 'o', 'cards', 'options'];
+  const call = (f, P, path) => { try { return f(P); } catch (e) { out.errors.push({ path, error: String(e).slice(0, 160) }); return undefined; } };
+  function asText(v, P, path) {
+    if (typeof v === 'function') return asText(call(v, P, path), P, path);
+    if (typeof v === 'string') return strip(v);
+    if (typeof v === 'number') return String(v);
+    return null;
+  }
+  function asNum(v, P, path) {
+    if (typeof v === 'function') v = call(v, P, path);
+    return typeof v === 'number' ? v : (Array.isArray(v) ? v : null);
+  }
+  function item(v, path, P) {
+    const ok = OPTKEYS.find(k => Array.isArray(v[k]) || (k !== 'cards' && typeof v[k] === 'function'));
+    const isQ = (typeof v.type === 'string' && /^G/.test(v.type)) || (ok && ('a' in v));
+    if (!isQ) return;
+    let opts = ok ? v[ok] : [];
+    if (typeof opts === 'function') opts = call(opts, P, path) || [];
+    const rec = { path, type: v.type || '', stem: asText(v.ask ?? v.q ?? v.title ?? '', P, path),
+      options: (opts || []).map(o => Array.isArray(o) ? o.map(x => asText(x, P, path)).join('｜') : asText(o, P, path)),
+      answer: null, unit: v.unit ? asText(v.unit, P, path) : '', why: asText(v.why ?? '', P, path) || '' };
+    if ('ans' in v) rec.answer = asNum(v.ans, P, path);
+    else if ('a' in v) rec.answer = asNum(v.a, P, path);
+    if (v.type === 'GJ') rec.answer = { bad: v.bad ?? null };
+    out.items.push(rec);
+  }
+  function walk(v, path, P, depth) {
+    if (depth > 40 || v === null || v === undefined) return;
+    if (typeof v === 'function') { const r = call(v, P, path); return walk(r, path, P, depth + 1); }
+    if (typeof v === 'string') { const t = strip(v); if (t) out.segments.push({ path, text: t }); return; }
+    if (typeof v === 'number' || typeof v === 'boolean') return;
+    if (Array.isArray(v)) { v.forEach((x, i) => walk(x, `${path}[${i}]`, P, depth + 1)); return; }
+    if (typeof v === 'object') {
+      item(v, path, P);
+      for (const k of Object.keys(v)) {
+        if (['params', 'img', 'caseImg', 'lg', 'vis', 'preview', 'key', 'tg', 'type', 'lv', 'a', 'ans', 'bad', 'sets', 'vars', 'n'].includes(k)) continue;
+        walk(v[k], path ? `${path}.${k}` : k, P, depth + 1);
+      }
+    }
+  }
+  if (typeof UNITS !== 'undefined') {
+    out.kind = 'units';
+    for (const uid of Object.keys(UNITS)) {
+      const U = UNITS[uid];
+      const learn = U.sets ? (U.sets.learn || Object.values(U.sets)[0]) : {};
+      let P = learn || {};
+      try { if (typeof U.params === 'function') P = U.params(learn); } catch (e) { out.errors.push({ path: `${uid}.params`, error: String(e).slice(0, 160) }); }
+      const nums = o => Object.fromEntries(Object.entries(o || {}).filter(([, x]) => typeof x === 'number'));
+      out.params.push({ unit: uid, set: 'learn', input: learn || {}, values: nums(P) });
+      const { frontier, proof, ...rest } = U;
+      // 隔天驗收的題目用各自的參數組（頁面是 U.params(P.set)），挖空版的 proofC 跟著同一組
+      if (rest.gap && rest.gap.proofC) { const { proofC, ...g } = rest.gap; rest.gap = g; }
+      walk(rest, uid, P, 0);
+      (proof || []).forEach((PV, i) => {
+        let PP = P;
+        try { if (typeof U.params === 'function') PP = U.params(PV.set); } catch (e) { out.errors.push({ path: `${uid}.proof[${i}]`, error: String(e).slice(0, 160) }); }
+        out.params.push({ unit: uid, set: `proof[${i}]`, input: PV.set || {}, values: nums(PP) });
+        walk(PV, `${uid}.proof[${i}]`, PP, 0);
+        if (U.gap && U.gap.proofC && U.gap.proofC[i]) walk(U.gap.proofC[i], `${uid}.gap.proofC[${i}]`, PP, 0);
+      });
+      if (frontier) {
+        const vs = frontier.vars && frontier.vars.length ? frontier.vars : [{}];
+        vs.forEach((cv, i) => {
+          let FP = { ...P, cv };
+          try {
+            if (typeof U.params === 'function') FP = { ...U.params({ ...((U.sets && (U.sets.frontier || U.sets.learn)) || {}), ...(cv.set || {}) }), cv };
+          } catch (e) { out.errors.push({ path: `${uid}.frontier@v${i}`, error: String(e).slice(0, 160) }); }
+          out.params.push({ unit: uid, set: `frontier@v${i}`, input: cv, values: nums(FP) });
+          const before = out.segments.length, beforeI = out.items.length;
+          walk(frontier, `${uid}.frontier`, FP, 0);
+          if (i > 0) {
+            for (const s of out.segments.slice(before)) s.path += `@v${i}`;
+            for (const q of out.items.slice(beforeI)) q.path += `@v${i}`;
+          }
+        });
+      }
+    }
+  }
+  if (typeof G !== 'undefined' && Array.isArray(G)) {
+    out.kind = out.kind || 'daily';
+    for (const g of G) {
+      out.items.push({ path: g.id, hall: g.hall, type: 'daily', stem: strip(g.title), options: (g.o || []).map(strip), answer: g.a, why: strip(g.why || ''), more: strip(g.more || '') });
+      for (const k of ['title', 'why', 'more']) if (g[k]) out.segments.push({ path: `${g.id}.${k}`, hall: g.hall, text: strip(g[k]) });
+      (g.o || []).forEach((o, i) => out.segments.push({ path: `${g.id}.o[${i}]`, hall: g.hall, text: strip(o) }));
+    }
+  }
+  if (!out.kind) out.errors.push({ path: '', error: '頁面沒有 UNITS 也沒有 G' });
+  return out;
+})()

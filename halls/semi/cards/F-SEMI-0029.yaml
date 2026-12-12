@@ -1,0 +1,25 @@
+id: F-SEMI-0029
+title: 矽的基本常數
+layer: 原理
+history: false
+type: 事實
+shelf: 長
+next_check: 2029-12
+numbers:
+- 2.33
+- 28.09
+- 0.543
+- 8
+- 5
+- 2.6
+quote: 'Lattice constant: a=0.543 nm'
+url: https://lampx.tugraz.at/~hadley/memm/materials/silicon/silicon.php
+snapshot_date: '2026-12-12'
+sources:
+- 格拉茲科技大學 Hadley 教材（a = 0.543 nm、28.09、2.33 g/cm³、4.995×10²²）
+- CERN 矽偵測器資料表（5.43095 Å、28.086、2.328、熱膨脹 2.6×10⁻⁶/K）
+notes: 每個晶胞 8 個原子；原子密度約 5×10²²/cm³。題目用的數字都對得上
+used_in:
+- u0
+- u7
+imported_from: 半導體｜事實卡表與依賴表（試跑 2026-12-12）／事實卡（2026-12-12）

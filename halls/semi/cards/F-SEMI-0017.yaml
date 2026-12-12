@@ -1,0 +1,16 @@
+id: F-SEMI-0017
+title: 全球半導體市場規模
+layer: 現況
+history: false
+type: 推估
+attribution:
+- WSTS
+shelf: 短
+next_check: 2027-06
+numbers:
+- 2026
+- 1.8
+- 127
+- 2027
+- 2.6
+imported_from: 半導體｜事實卡表與依賴表（試跑 2026-12-12）／事實卡（2026-12-12）

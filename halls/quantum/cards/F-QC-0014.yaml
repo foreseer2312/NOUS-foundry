@@ -1,0 +1,19 @@
+id: F-QC-0014
+title: 稀釋冷凍機的主要製造商：Bluefors（芬蘭）、Oxford Instruments（英國）等
+layer: 現況
+history: false
+type: 推估
+attribution:
+- 市場研究
+shelf: 中
+next_check: 2027-12
+quote: （市場報告摘要，沒有引原句）
+url: https://www.marketresearch.com/APO-Research-Inc-v4273/Global-Dilution-Refrigerators-Forecast-43616613
+snapshot_date: '2026-12-12'
+sources:
+- 多份市場研究報告摘要（第三級來源）
+notes: 題目寫「主要的製造商在歐美」，大致對得上；日本、中國也有廠商。沒有第一級來源。
+verdict: 可接受
+used_in:
+- u3.field
+imported_from: 量子｜事實卡、風險分流與決策卡（2026-12-12 審後版）／事實卡（2026-12-12）

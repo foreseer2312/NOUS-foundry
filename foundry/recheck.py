@@ -1,0 +1,220 @@
+"""獨立重查：把送審（C、needs=recheck）的項目打包給另一家模型，答案收回來比對。
+
+三種包：
+- card：一張事實卡。重查者只拿到卡的說法、來源與網址，判斷正確／不精確／過期／缺歸屬／錯誤／查不到，附原句。
+- text：一段沒有卡、或卡有疑慮的內容，連同連到的卡。
+- blind：選擇題盲答。只給題幹與選項、不給答案，答完和答案比對（試跑沒做的 107 題盲答）。
+
+provider：gemini（REST，金鑰在環境變數）或 manual（匯出 JSONL，人或其他工具填完再匯入）。
+重查一致就結案；不一致、查不到（E-SEMI-07 要第二個讀者）或盲答答錯，就產生決策卡草稿給專家。
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import re
+import urllib.request
+from pathlib import Path
+
+from . import yamlio
+from .model import ROOT, Hall, load_rules
+from .triage import Unit
+
+VERDICTS = ['正確', '不精確', '過期', '缺歸屬', '錯誤', '查不到']
+
+PROMPT_CARD = """你是獨立的事實查核者。只根據你讀得到的原始來源判斷下面這個說法，不要相信說法本身。
+今天是 {today}。
+
+說法：{claim}
+層級：{layer}（原理＝不太會變；現況＝會隨時間變，要帶年份；前沿＝研究中）
+類型：{type}{attribution}
+說法裡的數字：{numbers}
+起草者列的來源：{sources}
+起草者列的網址：{url}
+起草者讀到的原句：{quote}
+
+請只回一個 JSON 物件：
+{{"verdict": "正確|不精確|過期|缺歸屬|錯誤|查不到", "quote": "你在來源裡讀到、支持你判斷的原句（原文照抄）",
+  "source": "原句出自哪裡（網址或書目）", "year": "這個說法成立的年份", "fix": "如果不是正確，建議怎麼改寫（繁體中文）",
+  "confidence": 0 到 1 之間的數字}}
+「查不到」只能在你確實找過原始來源、仍找不到時使用。"""
+
+PROMPT_TEXT = """你是獨立的事實查核者。下面是一段要給高中生讀的內容，以及起草者認為它根據的事實卡。
+今天是 {today}。請逐句檢查：事實、數字、年份、人名與動詞（證明、發明、率先、第一個……）是否都對得上原始來源；
+會隨時間改變的說法是否帶了年份；宣稱是否寫了是誰說的。
+
+內容：{text}
+
+起草者的事實卡：
+{cards}
+
+請只回一個 JSON 物件：
+{{"verdict": "正確|不精確|過期|缺歸屬|錯誤|查不到", "problems": ["每個問題一句話"], "quote": "支持你判斷的來源原句",
+  "source": "原句出處", "fix": "建議的改寫（繁體中文，只改有問題的地方）", "confidence": 0 到 1 之間的數字}}"""
+
+PROMPT_BLIND = """下面是一題給高中生的選擇題。請作答，並說明理由。只回一個 JSON 物件：
+{{"answer": 選項的編號（從 0 開始的整數）, "why": "一兩句理由", "ambiguous": true 或 false（是否有兩個以上選項都說得通）}}
+
+題目：{stem}
+選項：
+{options}"""
+
+
+def _card_prompt(c, today: str) -> str:
+    return PROMPT_CARD.format(
+        today=today, claim=c.title, layer=c.layer, type=c.type,
+        attribution=f'（說的人：{"、".join(c.attribution)}）' if c.attribution else '',
+        numbers='、'.join(map(str, c.numbers)) or '（無）', sources='；'.join(c.sources) or '（無）',
+        url=c.url or '（無）', quote=c.quote or '（無）')
+
+
+def packets(h: Hall, units: list[Unit], today: str, blind_all: bool = False) -> list[dict]:
+    """把要重查的單位打包。blind_all=True 時，所有選擇題都送盲答（不只送審的）。"""
+    out = []
+    seg = {s.uid: s for s in h.segments}
+    items = {i.uid: i for i in h.items}
+    for u in units:
+        if u.route != 'C' or u.needs != 'recheck':
+            continue
+        if u.kind == 'card':
+            out.append({'id': u.id, 'kind': 'card', 'prompt': _card_prompt(h.cards[u.id], today), 'why': u.why})
+        elif u.kind == 'item':
+            i = items[u.id]
+            text = i.stem + ('\n選項：' + '／'.join(i.options) if i.options else '') + (f'\n說明：{i.why}' if i.why else '')
+            out.append({'id': u.id, 'kind': 'text', 'why': u.why,
+                        'prompt': PROMPT_TEXT.format(today=today, text=text, cards=_cards_text(h, u.cards))})
+        else:
+            s = seg.get(u.id)
+            if s is None:   # 教學值
+                t = next((t for t in h.teaching if u.id.endswith(':' + t['id'])), None)
+                text = f'教學值 {t["id"]}：{t.get("name", "")} = {t.get("value", "")}。參考：{t.get("reference", {})}' if t else u.label
+            else:
+                text = s.text
+            out.append({'id': u.id, 'kind': 'text', 'why': u.why,
+                        'prompt': PROMPT_TEXT.format(today=today, text=text, cards=_cards_text(h, u.cards))})
+    for i in h.items:
+        if '@v' in i.path or i.type not in ('G4', 'daily') or not isinstance(i.answer, int) or len(i.options) < 2:
+            continue
+        if not blind_all and not any(u.id == i.uid and u.route == 'C' for u in units):
+            continue
+        out.append({'id': i.uid, 'kind': 'blind', 'answer_key': i.answer,
+                    'prompt': PROMPT_BLIND.format(stem=i.stem, options='\n'.join(f'{k}. {o}' for k, o in enumerate(i.options)))})
+    return out
+
+
+def _cards_text(h: Hall, ids: list[str]) -> str:
+    lines = []
+    for cid in ids:
+        c = h.cards.get(cid)
+        if c:
+            lines.append(f'- {c.id}｜{c.title}｜{c.layer}／{c.type}｜來源：{"；".join(c.sources) or "（無）"}｜原句：{c.quote or "（無）"}')
+    return '\n'.join(lines) or '（這段沒有事實卡）'
+
+
+# ---------- 送出 ----------
+def _parse_json(text: str) -> dict:
+    m = re.search(r'\{.*\}', text, re.S)
+    if not m:
+        raise ValueError('回覆裡沒有 JSON')
+    return json.loads(m.group(0))
+
+
+def ask_gemini(prompt: str, cfg: dict, transport=None) -> dict:
+    g = cfg['gemini']
+    key = os.environ.get(g['key_env'])
+    if not key:
+        raise RuntimeError(f'沒有 {g["key_env"]}：請在 GitHub Actions secrets 或環境變數設定')
+    body = {'contents': [{'role': 'user', 'parts': [{'text': prompt}]}], 'generationConfig': {'temperature': 0}}
+    if g.get('google_search'):
+        body['tools'] = [{'google_search': {}}]
+    else:
+        body['generationConfig']['responseMimeType'] = 'application/json'
+    req = urllib.request.Request(g['endpoint'].format(model=g['model']), data=json.dumps(body).encode(),
+                                 headers={'Content-Type': 'application/json', 'x-goog-api-key': key})
+    send = transport or (lambda r: urllib.request.urlopen(r, timeout=120).read().decode())
+    data = json.loads(send(req))
+    text = ''.join(p.get('text', '') for p in data['candidates'][0]['content']['parts'])
+    return _parse_json(text)
+
+
+def run(h: Hall, pk: list[dict], provider: str | None = None, out_dir: Path | None = None, transport=None) -> Path:
+    """送出並存檔。manual：只匯出，等人填 response 欄位。"""
+    cfg = load_rules('recheck')
+    provider = provider or cfg.get('provider', 'manual')
+    out_dir = out_dir or ROOT / 'recheck' / h.key
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / f'{dt.date.today().isoformat()}-{provider}.jsonl'
+    with path.open('w', encoding='utf-8') as f:
+        for p in pk[: cfg.get('max_packets', 80)]:
+            row = dict(p, provider=provider, model=cfg.get(provider, {}).get('model', ''))
+            if provider == 'gemini':
+                try:
+                    row['response'] = ask_gemini(p['prompt'], cfg, transport)
+                except Exception as e:
+                    row['error'] = str(e)[:300]
+            f.write(json.dumps(row, ensure_ascii=False) + '\n')
+    return path
+
+
+# ---------- 判讀 ----------
+def judge(row: dict, h: Hall, cfg: dict | None = None) -> dict:
+    """一包重查結果 → close（結案）／expert（做成決策卡）／second_reader（查不到，要另一個讀者）／pending。"""
+    cfg = cfg or load_rules('recheck')
+    r = row.get('response')
+    if not r:
+        return {'id': row['id'], 'result': 'pending', 'why': row.get('error', '還沒有重查結果')}
+    if row['kind'] == 'blind':
+        ok = r.get('answer') == row['answer_key'] and not r.get('ambiguous')
+        return {'id': row['id'], 'result': 'close' if ok else 'expert',
+                'why': '盲答和答案一致' if ok else f'盲答選 {r.get("answer")}，答案是 {row["answer_key"]}'
+                + ('；重查者認為題目有歧義' if r.get('ambiguous') else '')}
+    v = r.get('verdict')
+    if v not in VERDICTS:
+        return {'id': row['id'], 'result': 'expert', 'why': f'看不懂的結論：{v}'}
+    if v == '查不到':
+        res = 'second_reader' if cfg.get('not_found_needs_second_reader', True) else 'expert'
+        return {'id': row['id'], 'result': res, 'why': '重查者查不到；要另一個讀者重讀來源才能下結論（E-SEMI-07）'}
+    if v in cfg['close_when']['verdicts']:
+        card = h.cards.get(row['id'])
+        if card and card.is_claim and cfg['close_when'].get('claims_need_quote') and not r.get('quote'):
+            return {'id': row['id'], 'result': 'expert', 'why': '說是正確，但宣稱或推估沒附原句（E-SEMI-08）'}
+        return {'id': row['id'], 'result': 'close', 'why': f'獨立重查：{v}', 'quote': r.get('quote', ''), 'source': r.get('source', '')}
+    return {'id': row['id'], 'result': 'expert', 'why': f'獨立重查：{v}。{"；".join(r.get("problems", []))}'.strip('。；'),
+            'fix': r.get('fix', ''), 'quote': r.get('quote', ''), 'source': r.get('source', '')}
+
+
+def draft_decisions(h: Hall, judged: list[dict], start: int = 1) -> list[dict]:
+    """重查不一致的項目 → 決策卡草稿（append 到 decisions.yaml 由人看過再存）。"""
+    out = []
+    n = start
+    for j in judged:
+        if j['result'] not in ('expert', 'second_reader'):
+            continue
+        path = j['id'].split(':', 1)[1] if ':' in j['id'] else ''
+        out.append({
+            'id': f'R{n}', 'to': '專家', 'title': f'{j["id"]}：獨立重查和原文不一致',
+            'brief': j['why'] + (f'。重查者建議改成：{j["fix"]}' if j.get('fix') else '')
+            + (f'。來源原句：「{j["quote"]}」（{j.get("source", "")}）' if j.get('quote') else ''),
+            'options': [{'key': '1', 'label': '照重查的建議改（開變更單）'}, {'key': '2', 'label': '維持原文（重查者錯了）'},
+                        {'key': '3', 'label': '再找一個讀者重讀來源'}],
+            'covers': [path] if path else [], 'cards': [j['id']] if j['id'] in h.cards else [],
+            'status': 'pending', 'origin': 'recheck'})
+        n += 1
+    return out
+
+
+def load_results(path: Path) -> list[dict]:
+    return [json.loads(l) for l in path.read_text(encoding='utf-8').splitlines() if l.strip()]
+
+
+def save_decisions(h: Hall, drafts: list[dict]) -> None:
+    p = h.root / 'decisions.yaml'
+    cur = yamlio.read(p, []) or []
+    have = {d['id'] for d in cur}
+    for d in drafts:
+        while d['id'] in have:
+            d['id'] = f'R{int(d["id"][1:]) + 1}'
+        have.add(d['id'])
+        cur.append(d)
+    yamlio.write(p, cur)

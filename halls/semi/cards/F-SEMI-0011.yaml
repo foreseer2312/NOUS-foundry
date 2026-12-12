@@ -1,0 +1,20 @@
+id: F-SEMI-0011
+title: EUV 曝光機的供應商
+layer: 現況
+history: false
+type: 事實
+attribution:
+- ASML
+shelf: 短
+next_check: 2027-03
+numbers:
+- 2026
+snapshot_date: '2026-12-12'
+sources:
+- ASML 官網 EUV 產品頁（「unique to ASML」）
+- Reuters 2025-12
+- TrendForce 2026-10-15
+notes: 2026-12-12 重查：沒有變動。2026 年 10 月中國新創公司展示 EUV 光源原型，報導說量產還要 3 到 5 年
+used_in:
+- g21
+imported_from: 半導體｜事實卡表與依賴表（試跑 2026-12-12）／事實卡（2026-12-12）
