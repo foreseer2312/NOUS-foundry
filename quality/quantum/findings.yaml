@@ -1,3 +1,25 @@
+- id: 7c95c1cc5b
+  criterion: LQ-U4
+  where: quantum_v3:u0.case.data
+  level: 建議
+  problem: 情境資料表直接給出 16 bytes 和 16 GB 筆電記憶體，但 case.ask 的問題（20個/50個存得下嗎）沒有在隨堂講解中由學生完整拿筆電規格對照結算
+  suggest: 在 u0.num[1] 算出 17 MB 後加一小題讓學生對比筆電的 16 GB，並連結到 guess 的 50 個位元（18 PB），呼應新人面對實際機器的情境
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: beeb8e3f09
+  criterion: LQ-I5
+  where: quantum_v3:u0.guess
+  level: 改
+  problem: 開場的 guess 是四選一選擇題（18GB/18TB/18PB/18EB），直接把四種可能攤在眼前，削弱了探索與思考的缺口
+  suggest: 改成 G3 數量級按鈕或填空題，讓學生在沒有四個具體選項提示的情況下估計 2⁵⁰ 的記憶體規模（例如先猜 10 的幾次方或單位下拉）
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: open
 - id: c903711257
   criterion: LQ-I1
   where: quantum_v3:u0.num[0].gaps[0]
@@ -8,6 +30,17 @@
   agree: 1/2
   standard: '0.1'
   at: '2026-12-12'
+  status: unconfirmed
+- id: 4af3a94658
+  criterion: LQ-T1
+  where: quantum_v3:u0.num[0].gaps[0]
+  level: 改
+  problem: 前文剛直接講出「機率是 a² = 0.6² = 36%」，隨後的題目馬上問「a = 0.6 時量到 0 的機率是多少」，只是抄寫前一句話而非真正運用
+  suggest: 前文示範 a = 0.8 時的機率計算（0.8² = 64%），題目換成讓學生自己算 a = 0.6 或 a = 0.7 的機率，才有「學完馬上算一次」的效果
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
   status: unconfirmed
 - id: a0c45d40da
   criterion: LQ-Q5
@@ -25,6 +58,17 @@
     at: '2026-12-12'
     why: 數量級按鈕（G3）：學生從一排 10ⁿ 按鈕選，取整或四捨五入都算對；A3 看到的是存的原值，誤以為要填十幾位數（審查包已改成照作答方式顯示）
   refined: RF-2026-12-12-LQ-Q5-overturn
+- id: c2468ac044
+  criterion: LQ-Q4
+  where: quantum_v3:u0.proof[0].items.D
+  level: 建議
+  problem: 三個選項中只有正解帶有因果推論詞「所以」，且與前面講解用完全相同的數字（0.6 與 36%），學生不需思考即可看出破綻。
+  suggest: 去除「所以」使三句結構對稱（例如：「振幅 0.6 的那一項，機率是 60%」），或換一組非講解出現過的數字（如 a = 0.5 時機率為 50%）。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: b0d91f0fcb
   criterion: LQ-Q5
   where: quantum_v3:u0.proof[1].items.B
@@ -74,6 +118,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: open
+- id: f0ddbe4ea6
+  criterion: LQ-U5
+  where: quantum_v3:u1.close
+  level: 建議
+  problem: 收尾段落回答了工程規格的取捨，但沒有把一開始開場猜的「想讓閘做快，該調哪個數字」拿出來核對呼應。
+  suggest: 在收尾加上一句呼應：「現在回頭看一開始猜的：要讓閘更快，關鍵正是先確保非簡諧性夠大，而不是盲目拉高頻率。」
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: 9287be6fca
   criterion: LQ-T2
   where: quantum_v3:u1.dec.after
@@ -128,6 +183,105 @@
     at: '2026-12-12'
     why: 數量級按鈕（G3）：學生從一排 10ⁿ 按鈕選，取整或四捨五入都算對；A3 看到的是存的原值，誤以為要填十幾位數（審查包已改成照作答方式顯示）
   refined: RF-2026-12-12-LQ-Q5-overturn
+- id: 277192da46
+  criterion: LQ-Q4
+  where: quantum_v3:u1.frontier.steps[1].t
+  level: 改
+  problem: 前文直接寫出「所以裡面約有 9.6 × 10¹⁴ 個鋁原子」，緊接著題目問「這片鋁裡大約有 10 的幾次方個原子」，題前文字完全洩漏答案，測不到估算能力。
+  suggest: 前文停在「鋁每立方公分約有 6.0 × 10²² 個原子，整片電容板裡到底有多少原子？」，讓學生自己用體積相乘去算數量級。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: d9647135d4
+  criterion: LQ-I1
+  where: quantum_v3:u1.frontier.steps[2].t
+  level: 改
+  problem: 正文直接講出「頻率 5 GHz 就是 0.24 K」，下方題目隨即問「頻率 5 GHz 的能階間距相當於幾 K？」，學生完全不需自己算乘法。
+  suggest: 正文只介紹「能階間距每 1 GHz 約對應 0.048 K」，讓學生在題目裡自己將 5 GHz 乘上 0.048 算得 0.24 K。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: 46aa208999
+  criterion: LQ-I1
+  where: quantum_v3:u1.frontier.steps[3].t
+  level: 改
+  problem: 正文已經明確點出「能階間距是熱能的 12 倍」，後續題目立刻詢問「間距是熱能的幾倍？」，題目失去檢驗效果。
+  suggest: 正文僅提供環境溫度 0.02 K 與能階間距 0.24 K 的條件，由題目引導學生自己相除求出 12 倍。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: 979c324bea
+  criterion: LQ-I5
+  where: quantum_v3:u1.guess
+  level: 改
+  problem: 開場的預測題使用了四選一選擇題，把可能的選項攤開，削弱了探索與認知缺口的張力。
+  suggest: 改用簡答或從規格表兩三個關鍵參數中直覺點選填寫，不要用標註好的四選一單選題。
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: open
+- id: dde86efa10
+  criterion: LQ-T1
+  where: quantum_v3:u1.num[0].gaps[0]
+  level: 改
+  problem: 正文段落整段在講充電能量 EC 與電容的關係，隨堂題卻突然插進一題考能階差與頻率的 E = hf，觀念切換突兀且打斷了 EC 的計算主線。
+  suggest: 將 E = hf 的題目移至介紹能階躍遷的 see[0] 或 see[1] 之後，或者讓 num[0] 專注於充電能量 EC 的計算。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: bcbc46d875
+  criterion: LQ-I1
+  where: quantum_v3:u1.num[0].t
+  level: 改
+  problem: 正文直接寫出「EC／h ≈ 0.242 GHz，也就是 242 MHz」，緊接著 gap[1] 立即問「C = 80 fF 時，EC／h 約幾 MHz？」，學生只需照抄文字，沒有動腦或按計算機算一次。
+  suggest: 正文給出公式 EC／h（GHz）≈ 19.4 ÷ C（fF）後，讓學生在題目中自己把 80 fF 代入算出 242 MHz，正文不要預先爆雷算好的數值。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: da0fd6c922
+  criterion: LQ-T1
+  where: quantum_v3:u1.num[0].t
+  level: 改
+  problem: 講解文字已經把計算結果（242 MHz）直接算出來寫在正文裡，學生做後面的填答題時只是照抄上一行，沒有自己算過一次。
+  suggest: 正文只給公式和代入式，把算出的數字留給學生算。例如寫：「這顆的電容是 80 fF，請你代入公式算出它的 EC／h 是多少 MHz？」
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: 3bca54f21d
+  criterion: LQ-I1
+  where: quantum_v3:u1.num[1].t
+  level: 改
+  problem: 正文已完整算完並寫出「5.15 GHz」與「比值 ≈ 62」，接在後面的兩題 G2 卻直接詢問這兩個完全相同的數字，互動淪為文字搬移。
+  suggest: 正文只給公式 f ≈ √(8 × EJ × EC) − EC 與 EJ ÷ EC 的定義，並說明參數含義，計算過程交由學生在 gaps[0] 與 gaps[1] 親自計算輸入。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: eb08bb2dc6
+  criterion: LQ-T1
+  where: quantum_v3:u1.num[1].t
+  level: 改
+  problem: 正文一口氣把頻率算式結果 5.15 GHz 和比值 62 全寫出來，隨後的兩道計算題變成純抄書，剝奪了學生自己操作計算機與判讀的機會。
+  suggest: 正文給出公式後停在代入步驟，讓學生在隨堂題親手按計算機算出頻率與 EJ/EC 比值，再由下一段回饋確認是否符合規格。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: 22d62fe5b8
   criterion: LQ-Q3
   where: quantum_v3:u1.proof[0].items.C
@@ -161,6 +315,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: open
+- id: 313ccf71e5
+  criterion: LQ-I1
+  where: quantum_v3:u2.frontier.steps[1].t
+  level: 改
+  problem: 進階延伸前文已直接寫出 Q = 1 ÷ (1 × 10⁻⁴ × 2 × 10⁻³) = 5.0 × 10⁶ 及下一步 T1 ≈ 159 μs，隨堂題目再次變成抄答案。
+  suggest: 前文講解參與率與損耗正切的物理意義與 Q 的定義公式 Q = 1 ÷ (參與率 × 損耗正切)，將數值運算留給 steps[1].gaps[0] 與 steps[2].gaps[0] 讓學生實際操作計算機。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: 152b580d1d
   criterion: LQ-T1
   where: quantum_v3:u2.frontier.steps[1].t 與 u2.frontier.steps[1].gaps[0]
@@ -183,6 +348,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: 616d3a8498
+  criterion: LQ-I5
+  where: quantum_v3:u2.guess
+  level: 改
+  problem: 開場的預測題目採用四選一選擇題，把可能的答案攤在學生眼前，縮小了先猜後講的認知缺口。
+  suggest: 改為填充題或開放簡答，例如：「氧化層每厚 0.2 奈米（約一層原子），你猜電阻會變成原本的大約幾倍？」讓學生憑直覺填寫倍數。
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: open
 - id: 875d432c7a
   criterion: LQ-T1
   where: quantum_v3:u2.num[0].t 與 u2.num[0].gaps[0]
@@ -201,9 +377,20 @@
   problem: 講解文字把算式和答案（13 GHz、4.78 GHz、354 MHz）全部直接寫出，學生做底下的隨堂題只要照抄上方文字，完全沒有自己按計算機或思考。
   suggest: 講解段只給公式與示範（如設計目標的計算），把這批晶片的實際數據（10.2 kΩ）留給學生在隨堂題自己代入計算。
   by: A3
-  agree: 1/2
+  agree: 2/2
   standard: '0.1'
-  at: '2026-12-12'
+  at: '2026-12-13'
+  status: open
+- id: ea6481c4a2
+  criterion: LQ-I1
+  where: quantum_v3:u2.num[1].t
+  level: 改
+  problem: 前文把頻率 4.78 GHz 以及差值 354 MHz 全部算好列出，後面的兩道填答題完全淪為抄寫前文答案。
+  suggest: 前文只給頻率公式 f ≈ √(8 × EJ × EC) − EC 與設計值 5.14 GHz，引導學生：「把剛算出的 EJ／h = 13 GHz 與 EC／h = 0.242 GHz 代入公式，看看這批頻率掉了多少？」讓學生親自算出 4.78 GHz 和 354 MHz。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
   status: unconfirmed
 - id: 6b33096748
   criterion: LQ-T1
@@ -238,6 +425,28 @@
   standard: '0.1'
   at: '2026-12-12'
   status: open
+- id: afb3166aed
+  criterion: LQ-T5
+  where: quantum_v3:u2.see[1].t
+  level: 建議
+  problem: 內文提到「拉拉看下面的圖，找出規格對應的電阻範圍」，但下方只接了一道 G4 選擇題，並沒有可拖拉的互動滑桿或圖表元件說明，指令容易讓學生感到困惑。
+  suggest: 若無互動元件，應刪除「拉拉看下面的圖，找出規格對應的電阻範圍」這句話；若有元件，應在規格中補充互動滑桿（例如拖動 Rn 觀察頻率 f 變化）的圖表與操作說明。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: 5743fa6d95
+  criterion: LQ-U3
+  where: quantum_v3:u3.close
+  level: 改
+  problem: 結尾收束了加線與對策，卻漏掉了開頭 u3.guess 所建立的懸念（20 mK 的冷卻能力竟然小到只有微瓦級）
+  suggest: 在收尾補上一句呼應開頭：「這也印證了一開始的直覺差距：20 mK 的冷卻能力真的只有微瓦級（千分之一顆 LED），所以多加幾條同軸線的微小漏熱，就足以讓溫度全面失守。」
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: 9ef2ecb8ce
   criterion: LQ-T2
   where: quantum_v3:u3.dec.after
@@ -271,6 +480,28 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: 0d0608fef8
+  criterion: LQ-H1
+  where: quantum_v3:u3.frontier.steps[1].gaps[0].hint.s
+  level: 擋
+  problem: 拆步驟提點直接寫出「300 ÷ 0.02」，等於把這題的最終算式全部給出，沒有留最後一步給學生拆解
+  suggest: 改為引導代入公式的形式，例如：「將環境溫度 Th = 300 與目標溫度 Tc = 0.02 代入 (Th ÷ Tc) 試試看。」
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: a78712a581
+  criterion: LQ-I1
+  where: quantum_v3:u3.frontier.steps[1].t
+  level: 改
+  problem: 前文直接給出「300 ÷ 0.02 ≈ 15,000 J」，緊接著的 gaps[0] 完全不需要計算就能填答
+  suggest: 前文停在「每從低溫 Tc 搬走 1 J 的熱到高溫 Th，至少要花 (Th − Tc) ÷ Tc 的功。Tc 遠小於 Th 時，大約就是 Th ÷ Tc」，由題目讓學生自己輸入 300 ÷ 0.02 的計算結果。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: fb0ec6379b
   criterion: LQ-I1
   where: quantum_v3:u3.frontier.steps[1]~steps[3]
@@ -281,6 +512,28 @@
   agree: 1/2
   standard: '0.1'
   at: '2026-12-12'
+  status: unconfirmed
+- id: 7d37e5a9d0
+  criterion: LQ-H1
+  where: quantum_v3:u3.frontier.steps[2].gaps[0].hint.s
+  level: 擋
+  problem: 拆步驟提點直接寫出完整算式「19 × 10⁻⁶ × 15,000」，沒有留思考空間
+  suggest: 改為文字指引：「將每秒搬走的熱功率（19 μW 換成 W）乘上每 1 J 所需的功。」
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: f67efc8795
+  criterion: LQ-I1
+  where: quantum_v3:u3.frontier.steps[2].t
+  level: 改
+  problem: 前文直接算出「19 × 10⁻⁶ × 15,000 ≈ 0.28 W」，隨堂題失去親手換算單位與相乘的練習意義
+  suggest: 前文改為說明「混合室每秒要搬走 19 μW 的熱。照剛剛算出的卡諾下限，室溫這一頭每秒最少要花多少功率？」，算式留在說明中。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
   status: unconfirmed
 - id: 450f6f4e56
   criterion: LQ-I1
@@ -293,6 +546,39 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: 64627b0534
+  criterion: LQ-I1
+  where: quantum_v3:u3.frontier.steps[3].t
+  level: 改
+  problem: 前文直接破梗「它是這個理論下限的 4.2 萬倍」，隨後的題目直接對著填入 4.21
+  suggest: 前文寫出「真實的冷凍機連同壓縮機用電約 12 kW（教學值），和理論下限差了非常多」，倍數計算留給學生自行操作。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: 944c6f8345
+  criterion: LQ-T4
+  where: quantum_v3:u3.frontier.steps[4].gaps[0]
+  level: 擋
+  problem: 將無法達到絕對零度歸因於「越接近零，每一步能帶走的熱越少」，混淆了冷卻機器的功率限制與熱力學第三定律（能斯特定理：有限步驟內無法使系統熵降為零/達到絕對零度），會讓學生誤以為只是機器效能問題
+  suggest: 題幹與說明補充物理本質：說明「要降溫必須由外界吸熱降低系統的熵，但在絕對零度附近熵趨近於常數，有限步驟不可能抽光所有的熵降到 0 K」或強調熱力學第三定律的極限，避免讓學生以為只是「散熱功率跟 T² 成正比所以變慢」。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: 2ea617c35e
+  criterion: LQ-I5
+  where: quantum_v3:u3.guess
+  level: 改
+  problem: 缺口預測使用了四選一單選題，四個量級攤在眼前削弱了直覺猜測的缺口張力
+  suggest: 改用數量級按鈕（G3）或填空題，讓學生在毫無選項提示下憑直覺估計冷卻功率的數量級。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: b901ec9326
   criterion: LQ-H1
   where: quantum_v3:u3.num[0].gaps[0]
@@ -304,6 +590,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: 4c63c34391
+  criterion: LQ-I1
+  where: quantum_v3:u3.num[0].t
+  level: 改
+  problem: 前文直接寫出「總共 24 μW」，隨後的隨堂題學生不需動腦計算、直接照抄前文數字
+  suggest: 將前文改為「我們先算加線之後的熱負載：原本約 12 μW，加上 24 條新線帶進來的熱……」，將最終數值交由隨後的題目計算。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: 6b219ed5cb
   criterion: LQ-I1
   where: quantum_v3:u3.num[0].t 與 u3.num[0].gaps[0]
@@ -314,6 +611,28 @@
   agree: 1/2
   standard: '0.1'
   at: '2026-12-12'
+  status: unconfirmed
+- id: 956f91aa88
+  criterion: LQ-T1
+  where: quantum_v3:u3.num[0].t 與 u3.num[1].t
+  level: 改
+  problem: 講解前文直接把算式與最終計算結果（總負載 24、停在 22.5 mK、預算 0.29 μW）全部講完，隨後的題目只是照著抄或重複按一次計算機，沒有真正讓學生自己先推導一次
+  suggest: 前文只給關係式與情境引導，例如改為：「我們先把加線後的總熱負載算出來：原本是 12 μW，新線加上去後會是多少？」把具體數值交由隨堂題讓學生算出來後，再在說明中確認。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: 3bb82be36e
+  criterion: LQ-I1
+  where: quantum_v3:u3.num[1].t
+  level: 改
+  problem: 一段文字直接把平衡溫度 22.5 mK 與熱預算 0.29 μW 算完並公布，讓後續兩道填答題退化為單純抄寫
+  suggest: 前文只給出平衡概念與公式原型（例如冷卻功率等於熱負載），讓學生在 gaps[0] 自己代入算 22.5 mK；接著再提問「要守在 20 mK，每條線能分到多少」，讓學生在 gaps[1] 自己算出 0.29 μW。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
   status: unconfirmed
 - id: f8639591f3
   criterion: LQ-T4
@@ -336,6 +655,17 @@
   agree: 1/2
   standard: '0.1'
   at: '2026-12-12'
+  status: unconfirmed
+- id: 2665d94a46
+  criterion: LQ-Q5
+  where: quantum_v3:u4.dec.gaps[1]
+  level: 擋
+  problem: 題幹問「發熱會怎樣？」未定義是發熱功率還是單次閘總熱量，說明又寫「每做一個閘放出的熱是 2 倍」，與正解「也變成約 4 倍」互相矛盾。
+  suggest: 題幹物理量改為明確的瞬間功率：「送脈衝時，混合室瞬間的發熱功率會怎樣？」，或將正解改為 2 倍並明確問「每個閘產生的總發熱量」。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
   status: unconfirmed
 - id: e066d8791c
   criterion: LQ-T4
@@ -370,6 +700,28 @@
   standard: '0.1'
   at: '2026-12-12'
   status: open
+- id: 93796eadd7
+  criterion: LQ-T4
+  where: quantum_v3:u4.frontier.steps[0].gaps[0]
+  level: 擋
+  problem: 將「強度」與「振幅」混為一談，說明寫「擺盪的快慢和微波的振幅成正比：強度加倍，擺得快一倍」，違反高中物理強度正比於振幅平方（I ∝ A²）的先備觀念。
+  suggest: 將題幹與說明的強度改為「電場振幅」：「微波的電場振幅加倍，π 脈衝的長度會？」，說明改為「擺盪快慢和電場振幅成正比：振幅加倍，擺得快一倍，時間減半」。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: 88223bdca3
+  criterion: LQ-T1
+  where: quantum_v3:u4.frontier.steps[2].t
+  level: 改
+  problem: 「非簡諧性」為全新名詞且非高中課綱範圍，首次出現未提供白話定義，學生難以理解其物理意義。
+  suggest: 補上一句白話解釋：「量子位元除了 0 和 1 還有第 2 階，0→1 和 1→2 的頻率差叫做『非簡諧性』（這裡約 242 MHz）。」
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: open
 - id: 832469968e
   criterion: LQ-U3
   where: quantum_v3:u4.guess
@@ -397,6 +749,28 @@
     at: '2026-12-12'
     why: 數值題容許 ±10%：照題幹算出的值都在範圍內，不會被判錯（25 對 25.1）
   refined: RF-2026-12-12-LQ-Q5-overturn
+- id: c3b6bc7fc3
+  criterion: LQ-Q5
+  where: quantum_v3:u4.proof[0].items.B
+  level: 擋
+  problem: 情境表寫「約 1,040 個雜訊光子」，本題題幹與說明卻變成「約 1,042 個」，而同情境的 items.D 說明又寫 1,040，數據前後不一致。
+  suggest: 統一數字設定，在情境、題幹與說明中一致使用「1,040 個」（或「1,042 個」）。
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: open
+- id: 1f3778575f
+  criterion: LQ-Q3
+  where: quantum_v3:u4.proof[0].items.C
+  level: 改
+  problem: 選項「把三層的衰減器全部通通都拿掉」為明顯湊數選項，不對應任何真實工程迷思。
+  suggest: 替換為常見迷思選項，例如「把 4 K 層的 20 dB 換成 30 dB」或「在混合室多串一顆 10 dB 衰減器」。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: 7a78922392
   criterion: LQ-Q5
   where: quantum_v3:u4.proof[0].scene
@@ -435,6 +809,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: 32de8210ea
+  criterion: LQ-U3
+  where: quantum_v3:u5.case.body
+  level: 改
+  problem: 情境文字第一句就直接說出「量子位元被推到 1 之後，會自己慢慢掉回 0」，下一屏猜題（u5.guess）毫無懸念也不具備「咦」的張力
+  suggest: 情境文字先保留懸疑，例如寫「推到 1 之後放著不管，它能撐多久？今天的數據和昨天不一樣……」，讓學生先在 guess 憑直覺猜它會怎樣，再揭曉能量耗散的機制
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: a25494ea98
   criterion: LQ-I2
   where: quantum_v3:u5.dec.gaps[0]
@@ -446,6 +831,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: open
+- id: 7e168f09e1
+  criterion: LQ-I4
+  where: quantum_v3:u5.frontier
+  level: 建議
+  problem: 進階延伸完全跳到「貝爾不等式與量子糾纏驗證」，沒有用到本單元核心工具（T1 指數衰減、弛豫時間計算），主題斷裂成另一門物理課題
+  suggest: 延伸主題可改為與校正工程密切相關的進階課題，例如「拉比振盪（Rabi oscillation）校正微波脈衝時間」或「T2（相位去相干時間）與 Hahn echo 消除低頻雜訊」，更能延續校正工程師的日常工具
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: 1721520f71
   criterion: LQ-I4
   where: quantum_v3:u5.frontier.q
@@ -479,6 +875,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: open
+- id: b16cf2c29f
+  criterion: LQ-Q1
+  where: quantum_v3:u5.frontier.steps[1].gaps[0]
+  level: 改
+  problem: 題目直接考「2 × √2 大約是多少？」，只量到高中生會不會按計算機算 2 × 1.414，沒有測到量子關聯或貝爾不等式的物理意涵
+  suggest: 改為觀念判斷或結合物理量測意義，例如問「量子預測的 2.83 與古典上限 2 相比，代表什麼？」或直接讓學生判斷量子相關性是否突破古典極限
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: a17d0de037
   criterion: LQ-Q6
   where: quantum_v3:u5.frontier.steps[1].gaps[0]
@@ -489,6 +896,50 @@
   agree: 1/2
   standard: '0.1'
   at: '2026-12-12'
+  status: unconfirmed
+- id: 9847165f73
+  criterion: LQ-I1
+  where: quantum_v3:u5.frontier.steps[1].t
+  level: 改
+  problem: 進階延伸的步驟文字直接暴雷「S = 2 × √2 ≈ 2.83」，緊接著題目問「2 × √2 大約是多少？」，學生只需照抄文字
+  suggest: 前文只給理論預測式 S = 2√2，讓學生在題目中自己按計算機或用提示的 √2 ≈ 1.414 算出 2.83
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: 384ed5cc44
+  criterion: LQ-H1
+  where: quantum_v3:u5.frontier.steps[3].gaps[0]
+  level: 擋
+  problem: 「看示範」提點直接寫出「2 ÷ 2.83 ≈ 0.707」，直接算出了這題要填的答案（70.7%），學生看完示範就不用自己算了
+  suggest: 示範改用不同門檻或不同數值，例如「例：若上限是 2.5，則 2 ÷ 2.5 = 0.8 = 80%」，留原本的 2 ÷ 2.83 給學生自己算
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: 23a0ec1ac2
+  criterion: LQ-I1
+  where: quantum_v3:u5.frontier.steps[3].t
+  level: 改
+  problem: 講解文字直接寫出「解出 V ≈ 70.7%」，題目隨後問「可見度至少要百分之幾？」，互動淪為數字搬移
+  suggest: 文字停在「讓 2.83 × V = 2，V 必須達到多少？」，讓學生自己用 2 ÷ 2.83 算出 70.7%
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: e744967e80
+  criterion: LQ-I5
+  where: quantum_v3:u5.guess
+  level: 改
+  problem: 開場猜題使用了四選一單選題，先把「慢慢掉回 0」等選項攤開給學生看，削弱了探索與直覺缺口
+  suggest: 改為簡答或拖拉預測，例如問「你覺得把量子位元推到 1 放著不管，過了一段時間它會發生什麼事？」讓學生主動描述
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
   status: unconfirmed
 - id: 32b0dba5e1
   criterion: LQ-U3
@@ -501,6 +952,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: 615a37bd1e
+  criterion: LQ-I1
+  where: quantum_v3:u5.num[0].t
+  level: 改
+  problem: 講解文字直接把代入數值與答案「T1 = −20 ÷ ln(0.67) ≈ 50 μs」寫出來，下方的隨堂填答題只是讓學生抄寫文字裡的 50
+  suggest: 講解只說明公式反推原理 T1 = −t ÷ ln(P)，把「等 20 μs、剩 67%」的具體計算留給學生自己按計算機算出來，不要在講解中預先寫出 50 μs
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: 6f4c99a51b
   criterion: LQ-T1
   where: quantum_v3:u5.num[0].t
@@ -512,6 +974,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: open
+- id: f82aa2d61a
+  criterion: LQ-I1
+  where: quantum_v3:u5.num[1].t
+  level: 改
+  problem: 講解文字直接把「20 ns ÷ 50 μs = 0.04%」和「大約只夠做 2,500 個閘」兩個答案都寫完，後續兩道填答題完全失去思考與動手算的價值
+  suggest: 講解只給出關係式「出錯機率 ≈ 閘時間 ÷ T1」與概念說明，把 0.04% 與可執行閘數 2,500 個留給下方的 gaps[0] 和 gaps[1] 讓學生親自算出
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: 45224c287c
   criterion: LQ-T1
   where: quantum_v3:u5.num[1].t
@@ -523,6 +996,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: open
+- id: da90ef1c7b
+  criterion: LQ-T2
+  where: quantum_v3:u6.dec.after
+  level: 建議
+  problem: 文字「主張每顆邏輯位元要幾顆代價 先做大約 1,457 顆線、冷卻、控制全部放大十幾倍...」排版粘連沒有標點與表格分隔，造成不必要的閱讀負荷。
+  suggest: 改為結構化的 Markdown 表格或條列式換行呈現，讓欄位與各方案代價一目了然。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: 7234c1c26d
   criterion: LQ-T3
   where: quantum_v3:u6.dec.cards[1][1]
@@ -583,6 +1067,17 @@
     at: '2026-12-12'
     why: 「□ × 10^□」兩格輸入：學生填係數和次方，不必打一長串數字或科學記號字串（審查包已標出）
   refined: RF-2026-12-12-LQ-Q5-overturn
+- id: 01f104c631
+  criterion: LQ-I1
+  where: quantum_v3:u6.frontier.steps[2].t
+  level: 改
+  problem: 文字中直接寫出「3 × (3.0 × 10⁻⁴)² ≈ 2.7 × 10⁻⁷」，下一題卻直接問「變成多少？」，學生不需要計算即可填入答案。
+  suggest: 把算式結果拿掉，改為：「把第一層的錯誤率當成新零件的 p，再代進 3p² 算一次看看。」讓學生自己在計算機輸入並填答。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: f91c8d3f98
   criterion: LQ-H1
   where: quantum_v3:u6.frontier.steps[3].gaps[0]
@@ -594,6 +1089,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: 257a97640a
+  criterion: LQ-I1
+  where: quantum_v3:u6.frontier.steps[3].t
+  level: 改
+  problem: 進階延伸前文直接說出「也就是 p 要小於 三分之一（約 33%）」，隨堂題馬上問門檻是百分之幾，學生不用解不等式直接看上文抄答案
+  suggest: 前文停在「3p² < p 才有保護效果」，把化簡 3p < 1 並求出 p < 33.3% 的推導留給隨堂題讓學生自己動手
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: open
 - id: 6da4c95d9c
   criterion: LQ-Q3
   where: quantum_v3:u6.frontier.steps[4].gaps[0]
@@ -605,6 +1111,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: 8593cd42ff
+  criterion: LQ-I5
+  where: quantum_v3:u6.guess
+  level: 改
+  problem: 開場的缺口預測使用了四選一選擇題，選項直接把三、三十、上千、上億列出，縮小了學生的直覺缺口
+  suggest: 改為數量級選擇按鈕（G3）或填答題，讓學生在毫無選項提示下憑直覺猜需要多少顆實體位元
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: open
 - id: a4d0ac0ecc
   criterion: LQ-U3
   where: quantum_v3:u6.guess
@@ -627,6 +1144,28 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: 38b2a6b2c4
+  criterion: LQ-I1
+  where: quantum_v3:u6.num[0].t
+  level: 改
+  problem: 前文直接寫出算式與答案「2 × 7² − 1 = 97 顆」，隨堂題馬上問碼距 7 要幾顆，互動失去思考與練習代入的意義
+  suggest: 前文說明格子與檢查位元的幾何關係並給出公式「2d² − 1」，接著由隨堂題讓學生自己代入 d = 7 算出 97 顆
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: 6fc58c38c6
+  criterion: LQ-I1
+  where: quantum_v3:u6.num[1].t
+  level: 改
+  problem: 講解段落把「還要再壓低 1,430 倍」與「要 1,457 顆實體量子位元」直接算好給出來，隨後的兩道隨堂題卻原封不動考這兩個數字，學生只是在抄前文
+  suggest: 講解段落只說明目標（10⁻⁶）與計算思路，把「算出 1,430 倍」與「代入 d = 27 算出 1,457 顆」留給題目讓學生自己按計算機算一次
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: open
 - id: 7a228fcca1
   criterion: LQ-Q3
   where: quantum_v3:u6.proof[0].items.A
@@ -637,6 +1176,17 @@
   agree: 1/2
   standard: '0.1'
   at: '2026-12-12'
+  status: unconfirmed
+- id: e96202e9aa
+  criterion: LQ-U6
+  where: quantum_v3:u6.proof[0].items.B
+  level: 擋
+  problem: 驗收題問碼距 15 要幾個實體量子位元（正解 449），但「碼距 15、449 顆」在前文決策卡片與提點中已經直接出現過兩次，學生靠記憶就能寫出答案，未能檢驗是否真的會算。
+  suggest: 將 proof[0] 的數值情境微調（例如情境設定讓碼距加到 11 或 13），讓學生用公式計算沒出現過的數字（如碼距 13 為 2 × 13² − 1 = 337 顆）。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
   status: unconfirmed
 - id: 49a90af885
   criterion: LQ-T5
@@ -667,10 +1217,10 @@
   problem: 提點（看示範）直接把該選項的計算與最終數值完整算出來（135 × 0.005 = 0.675；e^(−0.675) ≈ 0.51），等於直接公佈答案。
   suggest: 看示範應換一組數字或只示範另一個做法的計算過程，例如：「示範算換晶片那一區：210 × 0.003 = 0.63，e^(−0.63) ≈ 53%。」讓學生自己動手算 135 個閘的機率。
   by: A3
-  agree: 1/2
+  agree: 2/2
   standard: '0.1'
-  at: '2026-12-12'
-  status: unconfirmed
+  at: '2026-12-13'
+  status: open
 - id: 913da80525
   criterion: LQ-Q6
   where: quantum_v3:u7.frontier.steps[0].gaps[0]
@@ -681,6 +1231,39 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
+  status: open
+- id: 8288a392a2
+  criterion: LQ-I1
+  where: quantum_v3:u7.frontier.steps[2].t
+  level: 改
+  problem: 正文直接寫出「一段有 10 個托佛利閘的程式，就是 60 個 CNOT」，隨後的題目又問「10 個托佛利閘一共要幾個 CNOT？」，成為純粹抄寫題。
+  suggest: 正文停在「常用的三位元運算『托佛利閘』，拆成基本閘之後要 6 個 CNOT」，題目再問「一段程式如果有 10 個托佛利閘，落到硬體上一共是幾個 CNOT？」
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: 623d22c8ae
+  criterion: LQ-I1
+  where: quantum_v3:u7.frontier.steps[3].t
+  level: 改
+  problem: 正文先寫出「60 個全對的機率 ≈ e^(−60 × 0.005) ≈ 74%」，題目立刻問「60 個 CNOT、每個出錯 0.5%，全對機率大約百分之幾？」，再次洩漏計算答案。
+  suggest: 正文改為：「每個 CNOT 有 0.5% 的機率出錯。這 60 個 CNOT 全部做對的機率還剩多少？動手算算看。」把 74% 的計算過程留給題目與後續解析。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: 902b5c96aa
+  criterion: LQ-I5
+  where: quantum_v3:u7.guess
+  level: 改
+  problem: 猜測題採用四選一，選項先把 37%、5% 等數字攤開，削弱了直覺預測的衝擊力。
+  suggest: 改用 G2 數值填答或 G3 數量級預測，讓學生直接輸入心裡預期的百分比，更能抓出「直覺以為有 90% 以上、實際卻掉到 37%」的認知落差。
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
   status: open
 - id: 84dbeec605
   criterion: LQ-I1
@@ -693,6 +1276,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: 56490d5dd8
+  criterion: LQ-I1
+  where: quantum_v3:u7.num[0].t
+  level: 改
+  problem: 前文直接寫出「120 × 0.005 = 0.6，全對的機率 ≈ e^(−0.6) ≈ 55%」，學生做緊接著的填答題時只是抄答案，沒有自己動手算與思考。
+  suggest: 前文只給公式與概念，把算式留給學生：「先算使用者原本的程式：120 個閘、每個出錯 0.5%。全對的機率可以用 e^(−閘數 × 每個閘出錯的機率) 來估，算算看還在不在 50% 以上？」
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: open
 - id: 29a8323485
   criterion: LQ-I1
   where: quantum_v3:u7.num[0].t / u7.num[1].t
@@ -703,6 +1297,17 @@
   agree: 1/2
   standard: '0.1'
   at: '2026-12-12'
+  status: unconfirmed
+- id: c716b45033
+  criterion: LQ-I1
+  where: quantum_v3:u7.num[1].t
+  level: 改
+  problem: 前文直接講明「總共 210 個。全對的機率 ≈ e^(−1.05) ≈ 35%」，後面兩題連續問總閘數與機率，完全失去互動計算的意義。
+  suggest: 前文改為引導：「接著把 SWAP 算進來。30 個 SWAP 會多出幾個雙位元閘？加上原本的 120 個，全對的機率會掉到多少？」讓兩題數值填答由學生親自算出 210 與 35%。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
   status: unconfirmed
 - id: 7fa85cb2e9
   criterion: LQ-Q3
@@ -764,6 +1369,17 @@
     at: '2026-12-12'
     why: 數量級按鈕（G3）：學生從一排 10ⁿ 按鈕選，取整或四捨五入都算對；A3 看到的是存的原值，誤以為要填十幾位數（審查包已改成照作答方式顯示）
   refined: RF-2026-12-12-LQ-Q5-overturn
+- id: fc406bd2f7
+  criterion: LQ-Q4
+  where: quantum_v3:u8.frontier.steps[1].t
+  level: 改
+  problem: 前文直接寫出「n = 50 時，要記 2⁵⁰ ≈ 1.1 × 10¹⁵ 個數字」，下一題立刻問「2⁵⁰ 大約是 10 的幾次方？」，形成直接洩題
+  suggest: 前文改為「n = 50 時，傳統電腦要記下 2⁵⁰ 個數字。這個數字到底有多大？」讓學生靠數量級按鈕自己估算出來。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: b1bc2587ef
   criterion: LQ-Q5
   where: quantum_v3:u8.frontier.steps[2].gaps[0]
@@ -780,6 +1396,39 @@
     at: '2026-12-12'
     why: 「□ × 10^□」兩格輸入：學生填係數和次方，不必打一長串數字或科學記號字串（審查包已標出）
   refined: RF-2026-12-12-LQ-Q5-overturn
+- id: 389c758e77
+  criterion: LQ-Q4
+  where: quantum_v3:u8.frontier.steps[2].t
+  level: 改
+  problem: 前文直接寫出「每個數字 16 bytes，一共約 1.8 × 10¹⁶ bytes」，隨堂題馬上要求計算這個乘積，失去練習意義
+  suggest: 前文改為「每個數字需要 16 bytes 的記憶體。把剛剛算出的數字乘上去，總共需要多少 bytes？」
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: 8fbc808a7d
+  criterion: LQ-I5
+  where: quantum_v3:u8.guess
+  level: 改
+  problem: 缺口預測用了四選一選擇題，選項把數量級直接攤開，削弱了學生先猜與直覺碰撞的效果
+  suggest: 改為 G3（數量級按鈕）或 G2 數值填答，讓學生不看選項自己推估大約需要幾步
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: open
+- id: 0ce4aca889
+  criterion: LQ-Q4
+  where: quantum_v3:u8.num[0].t
+  level: 改
+  problem: 前文直接寫出「要 500 秒，不到十分鐘」，下一行的隨堂題馬上問「傳統電腦大約要幾秒？」，學生不需思考就能直接抄答案
+  suggest: 前文改為引導式文字，不先透露計算結果，例如：「我們先算傳統電腦。如果要在 10¹² 個選項裡找一個，平均要試一半（5 × 10¹¹ 次），看看每秒跑 10⁹ 次需要多久？」
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: 775835befb
   criterion: LQ-I1
   where: quantum_v3:u8.num[0].t 與 u8.num[1].t
@@ -791,6 +1440,28 @@
   standard: '0.1'
   at: '2026-12-12'
   status: open
+- id: 2c9366e7c2
+  criterion: LQ-T1
+  where: quantum_v3:u8.num[0].t 與 u8.num[1].t
+  level: 改
+  problem: 講解段落把計算過程和答案直接完整講出來（500 秒、7.85 × 10⁵ 步、785 秒），隨後的題目變成照抄數字而非自己算一次
+  suggest: 講解段落只給公式與思路（例如：平均試 N/2 次，每秒 10⁹ 次；量子約 0.785 × √N 步），把具體計算留給底下的 gap 題目讓學生自己算出來
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: d7a21833de
+  criterion: LQ-Q4
+  where: quantum_v3:u8.num[1].t
+  level: 改
+  problem: 前文直接揭露「步數約 0.785 × 10⁶ ≈ 7.85 × 10⁵ 步；每一步 1 毫秒，要 785 秒」，隨後的兩道計算題正解被完全洩露
+  suggest: 前文刪除算式結果，保留問題動機即可：「再看量子電腦。葛羅佛演算法的步數公式是 0.785 × √N，算算看在 N = 10¹² 時要跑幾步、換算成時間是多久？」
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: 75bc757a87
   criterion: LQ-Q3
   where: quantum_v3:u8.see[0].gaps[0]
@@ -846,6 +1517,17 @@
   standard: '0.2'
   at: '2026-12-12'
   status: open
+- id: 7a267ec567
+  criterion: LQ-T4
+  where: v3_opening:g37
+  level: 建議
+  problem: 題幹延續了「同時是 0 和 1」的表述，強化了疊加態就是「兩者兼具」的迷思。
+  suggest: 題幹改為：「量測一個處於 0 和 1 疊加態的量子位元，會讀到什麼結果？」
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: 5d58554e3f
   criterion: LQ-D2
   where: v3_opening:g38
@@ -911,4 +1593,15 @@
   agree: 1/2
   standard: '0.2'
   at: '2026-12-12'
+  status: unconfirmed
+- id: 2cdee22da2
+  criterion: LQ-Q3
+  where: v3_opening:g8
+  level: 改
+  problem: 錯誤選項「光速其實可以超過」是違背高一基本物理認知的荒謬干擾項，缺乏真實迷思與誘答力
+  suggest: 改放真正與微觀/巨觀現象混淆的概念，例如「日常溫度的物體也有波動性」或「單顆光子能被切成兩半」。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
   status: unconfirmed
