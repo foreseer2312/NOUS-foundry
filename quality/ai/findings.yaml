@@ -20,6 +20,28 @@
   standard: '0.2'
   at: '2026-12-12'
   status: unconfirmed
+- id: 3604b06e31
+  criterion: LQ-Q3
+  where: v3_opening:g25
+  level: 改
+  problem: ChatGPT 於 2022 年底問世，選項放「約十年」在時間軸上不合邏輯，學生一眼就能剔除湊數選項。
+  suggest: 錯選項應設在具有迷惑性的時間長度，例如「約半年」與「約兩年」。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: 2b8a8e1fa8
+  criterion: LQ-Q3
+  where: v3_opening:g26
+  level: 改
+  problem: 「隨機選一個數」是沒有學習者會認真相信的湊數選項，無法診斷出學生對神經網路運作的真實誤解
+  suggest: 將錯選項改為常見的傳統程式迷思，例如「判斷有沒有符合預設條件（if-else）」或「在內建資料庫裡比對特徵」
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: open
 - id: 0b5960d724
   criterion: LQ-Q1
   where: v3_opening:g27
@@ -53,6 +75,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: open
+- id: 4bba411663
+  criterion: LQ-Q4
+  where: v3_opening:g28
+  level: 改
+  problem: 題幹已經明講是「小單位」，錯選項卻給「約四個段落」與「約四頁內容」，題幹明顯洩題且選項一眼即可刪除。
+  suggest: 錯選項改為尺度相近的常見單位，例如「約一個字母」、「約一個完整單字」。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: b3a33da12a
   criterion: LQ-D1
   where: v3_opening:g30
@@ -82,10 +115,10 @@
   problem: 題幹寫「諾貝爾化學獎」，錯選項卻是「明天的天氣」與「股票的漲跌」，學生不用懂 AI 也能直接靠科目刪去秒猜，失去學習缺口
   suggest: 選項改放化學與分子領域的真實猜測，例如「蛋白質的立體結構」、「分子的化學式」、「新元素的合成反應」，讓學生聚焦在 AI 解決的是立體摺疊難題
   by: A3
-  agree: 1/2
+  agree: 2/2
   standard: '0.2'
-  at: '2026-12-12'
-  status: unconfirmed
+  at: '2026-12-13'
+  status: open
 - id: f0cb244ac5
   criterion: LQ-D2
   where: v3_opening:g32

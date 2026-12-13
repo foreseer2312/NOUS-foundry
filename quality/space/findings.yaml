@@ -53,6 +53,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: f5fe9758e8
+  criterion: LQ-D1
+  where: v3_opening:題 g47
+  level: 建議
+  problem: 題目與說明偏向記憶特定歷史年份，說明中只補充了日期與另一家公司，沒有解釋火箭第一節回收「為什麼極難」或「顛覆了什麼」，學生答完帶不走工程或物理觀念。
+  suggest: 在說明或 g47.more 補充核心物理與工程因果，例如：「第一節火箭以數倍音速重返時要精準反向點火、像在風中立起筆一樣維持姿態平衡；成功回收讓火箭不再是一次性消耗品，將發射成本降到原本的幾分之一。」
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: open
 - id: 6168c86357
   criterion: LQ-Q1
   where: v3_opening:題 g47

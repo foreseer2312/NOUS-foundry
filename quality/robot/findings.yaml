@@ -27,10 +27,10 @@
   problem: 錯誤選項皆為公制單位（約一公分、約一毫米），正解卻是具象比喻（比頭髮還細），選項長相與風格不對稱，容易被猜中。
   suggest: 將選項風格統整為數值或比喻，例如數值化：「約一公分」、「約一毫米」、「小於 0.05 毫米（比頭髮還細）」；或全部使用生活尺度比喻。
   by: A3
-  agree: 1/2
+  agree: 2/2
   standard: '0.1'
-  at: '2026-12-12'
-  status: unconfirmed
+  at: '2026-12-13'
+  status: open
 - id: c0acd0f92e
   criterion: LQ-D2
   where: v3_opening:題 g52
@@ -41,6 +41,28 @@
   agree: 1/2
   standard: '0.2'
   at: '2026-12-12'
+  status: unconfirmed
+- id: ef2565e061
+  criterion: LQ-T3
+  where: v3_opening:題 g53 說明
+  level: 改
+  problem: 引用 IFR「每一萬名製造業員工約有 1,012 台」的精確數據，但未標註是哪一年的統計數據，機器人密度每年變動快速，無年份容易失真。
+  suggest: 補上統計年份，例如：「國際機器人聯合會（IFR）2024 年的統計：韓國每一萬名製造業員工……」。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: 3a5816c031
+  criterion: LQ-D2
+  where: v3_opening:題 g53 選項
+  level: 改
+  problem: 問工廠機器人最密集的國家，大眾最強的直覺刻板印象通常是「日本」，選項卻是「韓國／美國／德國」，少了最直覺的錯答案，揭曉時的衝擊感減弱。
+  suggest: 將較不可能的「美國」替換為「日本」，讓選項變成「韓國／日本／德國」，更能引發認知衝突。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
   status: unconfirmed
 - id: c0ee366e5c
   criterion: LQ-T4
