@@ -16,10 +16,21 @@
   problem: 「看示範」提點直接給出該題的最終計算結果 5 × 10¹³，等於直接公布答案。
   suggest: 換一組數字示範，例如：「如果每立方公分有 2 × 10²² 個原子，純度 9N（10⁻⁹）的雜質就是 2 × 10²² ÷ 10⁹ = 2 × 10¹³ 個。」
   by: A3
-  agree: 1/2
+  agree: 2/2
   standard: '0.1'
-  at: '2026-12-12'
-  status: unconfirmed
+  at: '2026-12-13'
+  status: open
+- id: 95a8ad4e56
+  criterion: LQ-I5
+  where: semi_v3:u0.guess
+  level: 改
+  problem: 開場的缺口預測使用四選一選擇題，提早把數量級範圍攤在學生面前，削弱了直覺猜測的衝擊力。
+  suggest: 改為 G3 數量級按鈕或數字填答，讓學生在一整排數量級按鈕中完全憑直覺點選 10 的幾次方。
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: open
 - id: 680771131d
   criterion: LQ-H1
   where: semi_v3:u0.num[0].gaps[0]
@@ -54,10 +65,10 @@
   problem: 講解文字已經把計算過程與答案全部列出（128 g 與 2.7 × 10²⁴ 個），緊接著的兩題隨堂題只是讓學生把上一段看到的數字照抄，缺乏思考與計算體驗。
   suggest: 講解段只交代計算策略與公式（例如體積乘密度得質量、再換算莫耳數與原子數），具體代入晶圓數值的計算留給隨堂題讓學生親手算一次。
   by: A3
-  agree: 1/2
+  agree: 2/2
   standard: '0.1'
-  at: '2026-12-12'
-  status: unconfirmed
+  at: '2026-12-13'
+  status: open
 - id: b16357fd6b
   criterion: LQ-H1
   where: semi_v3:u0.num[1].gaps[0]
@@ -74,6 +85,17 @@
     at: '2026-12-13'
     why: 提點把最後一步算掉了，成立
   fixed_by: CR-SEMI-0003
+- id: 7fdf4f9721
+  criterion: LQ-I1
+  where: semi_v3:u0.num[1].t
+  level: 改
+  problem: 講解已直接給出算式與答案「8 ÷ 1.60 × 10⁻²² ≈ 5.0 × 10²²」，隨後的題目又讓學生填一樣的數字，失去讓學生練習指數運算的目的。
+  suggest: 講解段落停在「一個晶胞有 8 個原子、體積是 1.60 × 10⁻²² cm³」，讓學生在隨堂題親自計算 8 ÷ (1.60 × 10⁻²²) 的係數與次方。
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: open
 - id: 5d3c14770b
   criterion: LQ-Q3
   where: semi_v3:u0.proof[0].items.A
@@ -84,6 +106,17 @@
   agree: 1/2
   standard: '0.1'
   at: '2026-12-12'
+  status: unconfirmed
+- id: a7f55a9872
+  criterion: LQ-U1
+  where: semi_v3:u0.proof[0].items.B
+  level: 改
+  problem: 目標 B 承諾「數得出一片晶圓有多少原子」，但隔天驗收題只考到體積乘密度求質量（53.1 g），沒有驗收莫耳數與原子數計算。
+  suggest: 將題目改為進一步計算原子數（或拆成兩問），要求學生算出 8 吋晶圓所含的矽原子數量級，才能完整覆蓋目標 B。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
   status: unconfirmed
 - id: b08e7513cd
   criterion: LQ-Q5
@@ -111,6 +144,28 @@
   agree: 1/2
   standard: '0.1'
   at: '2026-12-12'
+  status: unconfirmed
+- id: 3f000051bb
+  criterion: LQ-T2
+  where: semi_v3:u1.dec.after
+  level: 建議
+  problem: 整理表格的欄位與文字黏合在一起（如「招省多少代價要找誰一起確認 時脈閘控看有多少白做的切換...」），排版不良增加閱讀干擾。
+  suggest: 加上適當的標點符號、換行或排版標籤，明確隔開「策略」、「節省量」、「代價」與「確認對象」四個欄位。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: 143b8794c6
+  criterion: LQ-I2
+  where: semi_v3:u1.dec.gaps[0]
+  level: 建議
+  problem: 卡片介紹中僅時脈閘控寫了「速度不變」，其他兩招直接標註變慢，對照題幹「客戶要求速度不能掉」，學生只需比對關鍵字即可找出答案，缺乏深入評估代價的取捨過程。
+  suggest: 卡片描述中強調各方案的具體得失與工程代價（例如時脈閘控需額外邏輯電路與驗證工期），題幹引導學生從「為何此時這個代價付得起」的角度作答。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
   status: unconfirmed
 - id: 13d7ed00e7
   criterion: LQ-H1
@@ -156,6 +211,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: a0cad12d70
+  criterion: LQ-Q4
+  where: semi_v3:u1.frontier.steps[3].t
+  level: 改
+  problem: 前文直接寫出「三輸入 AND ... 每次運算平均抹掉 2.46 位元，至少放熱 7.05 × 10⁻²¹ J」，緊接著 gaps[0] 和 gaps[1] 連續問這兩個數字，變成純視力對照而非推導。
+  suggest: 將 u1.frontier.steps[3].t 最後一句改為「現在換成三輸入 AND（三個輸入都是 1，輸出才是 1）：查查對照表，它每次運算平均抹掉多少資訊、放多少熱？」，刪除直接給予的 2.46 位元與 7.05 × 10⁻²¹ J。
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: open
 - id: 27020a2291
   criterion: LQ-T1
   where: semi_v3:u1.frontier.steps[3].t
@@ -167,6 +233,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: open
+- id: 4b9117c743
+  criterion: LQ-I5
+  where: semi_v3:u1.guess
+  level: 改
+  problem: 開場的缺口預測使用單選題，選項把可能的槓桿與數值攤在眼前，削弱了好奇心與缺口感。
+  suggest: 改為非選擇題或簡答形式，例如讓學生自由點選/拖拉晶片的三個旋鈕（電壓、時脈、切換比例），或直接輸入「你覺得降哪一個省最多電」。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: 027d32785a
   criterion: LQ-T1
   where: semi_v3:u1.num[0].gaps[0]
@@ -189,6 +266,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: 3ab7d76afc
+  criterion: LQ-Q4
+  where: semi_v3:u1.num[0].t
+  level: 改
+  problem: 前文直接把算式結果寫成「≈ 2.45 × 10⁻¹⁶ J」，下一題 gaps[1] 緊接著考這題數值，學生不用算直接照抄前文即可得分。
+  suggest: 將 u1.num[0].t 改為「先算今天的晶片。電容 C = 1 fF（1 fF = 10⁻¹⁵ F，教學值）、電壓 V = 0.7 V。一次切換會花掉多少能量？」，把數值留給學生自己按計算機算出來。
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: open
 - id: dce60e0fd3
   criterion: LQ-Q5
   where: semi_v3:u1.num[1].gaps[0]
@@ -205,6 +293,17 @@
     at: '2026-12-12'
     why: 「□ × 10^□」兩格輸入：學生填係數和次方，不必打一長串數字或科學記號字串（審查包已標出）
   refined: RF-2026-12-12-LQ-Q5-overturn
+- id: 12f06d6138
+  criterion: LQ-Q4
+  where: semi_v3:u1.num[1].t
+  level: 改
+  problem: 前文直接寫出「每秒切換次數 ... ≈ 3.0 × 10¹⁷ 次」，下一題 gaps[0] 馬上問「每秒總共切換幾次？」，答案就在上一行字裡。
+  suggest: 將 u1.num[1].t 拆開，先講「每秒切換次數 ＝ 電晶體數 × 切換比例 × 時脈頻率」，讓學生自己算 gaps[0]，算完後的下一段講解再接續「功耗 P ＝ 每秒次數 × 每次能量」。
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: open
 - id: 27ce853009
   criterion: LQ-Q4
   where: semi_v3:u1.proof[0].items.C
@@ -249,6 +348,28 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: 8d3d4a29c9
+  criterion: LQ-T2
+  where: semi_v3:u2.dec.after
+  level: 建議
+  problem: 表格文字格式黏合混亂（例如「做法得到什麼代價常用在 LDO輸出乾淨...」），標題與內容缺乏分隔，增加閱讀負荷。
+  suggest: 將 u2.dec.after 排版為清晰的 Markdown 表格或條列卡片，分欄呈現做法、代價與適用情境。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: 134322847a
+  criterion: LQ-Q3
+  where: semi_v3:u2.dec.gaps[0]
+  level: 改
+  problem: 錯誤選項「照用 LDO，把輸入電壓再調高些」是明顯反直覺且不合理的湊數選項，無法對應真實學生迷思（調高輸入電壓只會讓壓差更大、更燙）。
+  suggest: 改為真實常見迷思，例如「加裝散熱片硬撐，繼續用 LDO」或「降低輸出電壓以減輕負載」。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: b8ea8984e8
   criterion: LQ-Q6
   where: semi_v3:u2.frontier.steps[0..3].gaps
@@ -282,6 +403,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: 3435d9d831
+  criterion: LQ-I1
+  where: semi_v3:u2.frontier.steps[1].t
+  level: 改
+  problem: 文本結尾直接寫出「C = 4 pF 時，雜訊約 32 μV」，緊接著題目問 C = 4 pF 時雜訊電壓約幾 μV，學生直接抄答案。
+  suggest: 刪除文本中的「C = 4 pF 時，雜訊約 32 μV」，讓學生看著簡化公式雜訊 ≈ 64 ÷ √C 自行代入計算。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: 1dce2931be
   criterion: LQ-T3
   where: semi_v3:u2.frontier.steps[1].t
@@ -309,6 +441,17 @@
     at: '2026-12-12'
     why: 數值題容許 ±10%：照題幹算出的值都在範圍內，不會被判錯（17.5 對 17.8、1338 對 1339、1050 對 1053）
   refined: RF-2026-12-12-LQ-Q5-overturn
+- id: a881fde65e
+  criterion: LQ-I1
+  where: semi_v3:u2.frontier.steps[3].t
+  level: 改
+  problem: 延伸閱讀前文直接寫出「電容至少要 17.8 pF」，後續題目 gaps[0] 問電容至少要幾 pF，失去了步步推導的練習意義
+  suggest: 前文停在「雜訊要壓到一格以下（64 ÷ √C ≤ 15.3），電容至少要多大？」，讓學生在題目中自己完成移項與平方運算
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: open
 - id: 95ec968130
   criterion: LQ-T1
   where: semi_v3:u2.frontier.steps[3].t
@@ -320,6 +463,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: 35f1426b42
+  criterion: LQ-I5
+  where: semi_v3:u2.guess
+  level: 改
+  problem: 開場猜題採用四選一選擇題，選項直接攤給學生看，削弱了直覺缺口的效果
+  suggest: 改為數值填答或滑桿預測（例如讓學生直接填寫預測的百分比數字「你猜電池送出的能量有大約 □ % 給了負載」）
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: open
 - id: a70eee6e21
   criterion: LQ-Q3
   where: semi_v3:u2.num[0].gaps[0]
@@ -342,6 +496,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: 805823379d
+  criterion: LQ-I1
+  where: semi_v3:u2.num[0].t
+  level: 改
+  problem: 講解前文已直接寫出「變成熱的功率 P = (Vin − Vout) × I = 2.4 V × 0.15 A = 0.36 W」，後續 gaps[0] 與 gaps[1] 變成抄寫前文答案，沒有真正讓學生動腦計算
+  suggest: 前文只給公式與引導（例如「多餘的電壓會轉成熱，發熱功率等於壓差乘上電流。現在來算算這顆 LDO 浪費了多少功率：」），把乘法計算留給 gaps[1] 讓學生自己算出來
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: open
 - id: 4939ad29ed
   criterion: LQ-Q4
   where: semi_v3:u2.num[0].t 與 u2.num[0].gaps[1]、u2.num[1].t 與 u2.num[1].gaps[0]
@@ -364,6 +529,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: d3562f71cd
+  criterion: LQ-I1
+  where: semi_v3:u2.num[1].t
+  level: 改
+  problem: 講解前文直接算出「接面溫度 Tj = 60 + 0.36 × 200 ≈ 132 °C」，緊接著 gaps[0] 題目直接問接面溫度，學生無需思考即可照抄 132
+  suggest: 前文說明熱阻定義與公式「接面溫度 = 環境溫度 + 發熱功率 × 熱阻」即可，將具體數值代入與計算保留在題目中由學生親自完成
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: open
 - id: ddddc3b35e
   criterion: LQ-Q4
   where: semi_v3:u3.dec.gaps[0]
@@ -374,6 +550,17 @@
   agree: 1/2
   standard: '0.1'
   at: '2026-12-12'
+  status: unconfirmed
+- id: 0efb8fe4a4
+  criterion: LQ-Q3
+  where: semi_v3:u3.frontier.steps[0].gaps[0]
+  level: 改
+  problem: 選項「把閘極電壓加大」和「把電晶體再做小」過於容易直覺排除，未對應到典型的量子或熱物理迷思
+  suggest: 將選項換成更具誘答力與典型迷思的想法，例如「把閘極包得更緊（奈米片）」或「改用導電度更高的半導體材料」，說明點出這些依然受限於熱激發機制。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
   status: unconfirmed
 - id: a1f72d5fda
   criterion: LQ-Q6
@@ -413,6 +600,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: open
+- id: 3f95300868
+  criterion: LQ-Q5
+  where: semi_v3:u3.frontier.steps[1].gaps[1]
+  level: 擋
+  problem: 題幹前文已直接給出「厚度只要改 ln10 ／ (2κ) ≈ 0.32 nm」，題目卻問「厚度要改變幾 nm？」，洩露最終數值
+  suggest: 將前文中的計算結果刪除，改寫為『電流要變 10 倍，厚度需要改變多少？請依公式計算』
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: f88d744196
   criterion: LQ-Q6
   where: semi_v3:u3.frontier.steps[1].gaps[1]
@@ -423,6 +621,17 @@
   agree: 1/2
   standard: '0.1'
   at: '2026-12-12'
+  status: unconfirmed
+- id: eac56bcbe1
+  criterion: LQ-H1
+  where: semi_v3:u3.frontier.steps[1].gaps[1].hint.s
+  level: 擋
+  problem: 提點（拆步驟）直接寫出「ln10 ÷ (2 × 3.6)」，將算式直接攤開給學生，失去提點應逐步指引的意義
+  suggest: 拆步驟改為：「先找出使穿隧機率變 10 倍所需的指數變化量（ln10），再除以厚度的係數 (2κ)。」
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
   status: unconfirmed
 - id: 14d37f08ba
   criterion: LQ-Q4
@@ -435,6 +644,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: a859746e5e
+  criterion: LQ-T1
+  where: semi_v3:u3.frontier.steps[1].t
+  level: 改
+  problem: 前文直接把兩題的計算結果（1,339 倍與 0.32 nm）完整說破，學生在作答時淪為抄寫前文數字，無法真正自我檢驗
+  suggest: 將前文中的計算結論隱去，改為提問引導：「能障厚度從 2 nm 變成 1 nm，穿隧機率會變成多少倍？電流要變 10 倍，厚度又該改多少？算算看下方題目。」讓學生親自算出 1,339 與 0.32。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: 8f236cbf15
   criterion: LQ-Q6
   where: semi_v3:u3.frontier.steps[2].gaps[0]
@@ -445,6 +665,28 @@
   agree: 1/2
   standard: '0.1'
   at: '2026-12-12'
+  status: unconfirmed
+- id: 8f09fbf3af
+  criterion: LQ-H1
+  where: semi_v3:u3.frontier.steps[2].gaps[0].hint
+  level: 擋
+  problem: 提點（拆步驟）直接給出「59.5 ÷ 2」，沒有留最後一步運算或拆解思維
+  suggest: 將提點（拆步驟）改為：『用原來的次臨界擺幅 59.5 除以電壓放大倍數 A。』
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: open
+- id: 72d2c9a0a5
+  criterion: LQ-Q4
+  where: semi_v3:u3.frontier.steps[3].gaps[0]
+  level: 改
+  problem: 選項『已經完全打敗，手機都在用』與『不可能打敗，那是物理定律』過於極端，學生容易用常識猜出中間穩健的選項
+  suggest: 微調選項設計，例如增加『在室溫矽基晶片中已量產解決』等更具迷惑性的工程迷思選項
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
   status: unconfirmed
 - id: af55a3704d
   criterion: LQ-Q6
@@ -479,6 +721,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: a6b75f9482
+  criterion: LQ-H1
+  where: semi_v3:u3.num[0].gaps[0].hint.s
+  level: 擋
+  problem: 提點（拆步驟）寫「e^(ΔE ／ kT) = 10，兩邊取 ln」，直接給出正解的核心推導，幾乎沒有保留思考空間
+  suggest: 拆步驟改為引導式提問：「想一想：指數函數 e^x = 10，要解出 x 該用什麼運算符號？」
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: 6fed5b2d93
   criterion: LQ-Q4
   where: semi_v3:u3.num[0].t
@@ -489,6 +742,17 @@
   agree: 1/2
   standard: '0.1'
   at: '2026-12-12'
+  status: unconfirmed
+- id: d898f6447b
+  criterion: LQ-H1
+  where: semi_v3:u3.num[1].gaps[0].hint
+  level: 改
+  problem: 提點（看示範）寫『每階 60、爬 4 階 → 240』，而題幹直接是 6 階，拆步驟也直接說 6 × 59.5，提示層級過於直接
+  suggest: 提點（拆步驟）改為提示『每降一個數量級（10 倍）需要 59.5 mV，關小 10⁶ 倍相當於需要幾個 10 倍？』
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
   status: unconfirmed
 - id: ca6d93a444
   criterion: LQ-Q4
@@ -501,6 +765,28 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: 7889ba0d8e
+  criterion: LQ-T3
+  where: semi_v3:u3.num[1].t
+  level: 改
+  problem: 「剩下能把電晶體開大的電壓只有約 143 mV（簡化的估算）」未說明 143 mV 是如何得出的（500 mV - 357 mV），且缺乏教學值或簡化邏輯的銜接說明
+  suggest: 補充白話算式：「500 mV - 357 mV = 143 mV（這裡先簡化，假設開啟電壓由剩餘電壓全額提供）。」
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: 0c5c31cb53
+  criterion: LQ-U3
+  where: semi_v3:u3.start
+  level: 建議
+  problem: 開頭先備題（撞球動能翻倍）與情境核心「熱能分布與指數衰減」的落差很大，撞球翻坡與熱能分布的連結在開場偏生硬
+  suggest: 在撞球暖身題後，加入一句轉折提點：「真實世界中不是只有一顆撞球，而是一整群動能有高有低的撞球（熱分布）。」加強從力學到統計熱力學的過渡。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: 251a43f649
   criterion: LQ-U1
   where: semi_v3:u3.start.end
@@ -512,6 +798,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: 1fa51c6646
+  criterion: LQ-U1
+  where: semi_v3:u3.targets.D
+  level: 改
+  problem: 目標 D（找出一段元件報告裡站不住腳的說法）在正規教學路徑中僅以 fix 段落呈現，缺乏對應的一般練習題，只在 proof 驗收中出現
+  suggest: 在收尾前增加一道檢視工程報告謬誤的互動練習題，或是調整 targets 的對應結構
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: 2189c409f6
   criterion: LQ-T1
   where: semi_v3:u4.case.data[2][1]
@@ -522,6 +819,17 @@
   agree: 1/2
   standard: '0.1'
   at: '2026-12-12'
+  status: unconfirmed
+- id: f03fb8b26b
+  criterion: LQ-T4
+  where: semi_v3:u4.case.data[2][1]
+  level: 擋
+  problem: 前面說加水讓 NA 變成 1.35，但 field 卻說在水中等效波長縮短，兩者切入角度不同且沒說明『波長縮短與 NA 變大本質相同』，會讓學生困惑加水到底改了波長還是 NA
+  suggest: 在 u4.case 或 u4.see 明確補上一句說明：『介質中光的等效波長變短，光學上等同於將數值孔徑 NA 提高到 n 倍（NA = n sinθ）』，消除定義上的矛盾。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
   status: unconfirmed
 - id: fff991ea95
   criterion: LQ-U3
@@ -545,6 +853,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: a6a276115f
+  criterion: LQ-T2
+  where: semi_v3:u4.field
+  level: 建議
+  problem: field 中一句話超過 90 字且包含多個技術概念（157 nm、浸潤式、等效波長），閱讀負荷稍重
+  suggest: 拆成兩句：『2002 年，業界卡在 157 nm 光源的研發瓶頸。台積電林本堅提出在鏡頭和晶圓間加水，讓 193 nm 光的等效波長縮短到約 134 nm，成功延續了這項技術好幾個世代。』
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: 1d0db7fdb9
   criterion: LQ-T4
   where: semi_v3:u4.field 與 u4.dec.cards[0][1]
@@ -567,6 +886,28 @@
   standard: '0.1'
   at: '2026-12-12'
   status: open
+- id: 5ff21113d9
+  criterion: LQ-Q4
+  where: semi_v3:u4.frontier.steps[1].gaps[1]
+  level: 改
+  problem: 前文 steps[1].t 直接寫出「半間距 35.7 nm」，下方緊接著考半間距數值填答，學生不需要思考或計算就能照抄過關
+  suggest: 將 steps[1].t 中的「半間距 35.7 nm——這就是 k₁ = 0.25 的由來」改為「斜射照明能把半間距壓到多少？這就是理論極限 k₁ = 0.25 的由來」，讓 35.7 nm 保留給學生自己算。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: 83b213e983
+  criterion: LQ-Q5
+  where: semi_v3:u4.frontier.steps[1].gaps[1]
+  level: 改
+  problem: 題幹僅問「半間距（週期的一半）約是幾 nm？」，未給出代入計算所需的波長 λ 與 NA 條件
+  suggest: 題幹補足條件：「若同樣使用 193 nm 浸潤式機台（NA = 1.35），斜射照明下的半間距（週期的一半）約是幾 nm？」
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: d80a5db625
   criterion: LQ-Q4
   where: semi_v3:u4.frontier.steps[1].t
@@ -578,6 +919,28 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: cfad9c9a32
+  criterion: LQ-Q4
+  where: semi_v3:u4.frontier.steps[3].gaps[0]
+  level: 改
+  problem: 前文 steps[3].t  прямо 寫出「NA 至少要 λ ／ (4 × 半間距) ≈ 1.61」以及「雙重圖案化，半間距再除以 2 ≈ 17.9 nm」，下方的 gaps[0]（填 1.61）與 gaps[1]（填 17.9）答案全被劇透
+  suggest: 修改 steps[3].t：保留公式 NA = λ ／ (4 × 半間距) 與目標 30 nm，但不寫出計算結果 1.61 與 17.9 nm，讓兩個數值留給學生在題目的 gaps 內自己算出。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: 500479d084
+  criterion: LQ-U3
+  where: semi_v3:u4.guess
+  level: 改
+  problem: guess 是三選一加一個組合選項，且選項設計直接把正確答案攤開，缺乏讓學生真正直覺猜測後的驚訝感（沒有缺口）
+  suggest: 改為針對直覺提問，例如：『想把線印得細一倍，把光照得更亮有用嗎？』讓學生先踩進『光越強越清楚』的直覺迷思，再藉由繞射原理解開。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: 9f4dda41c8
   criterion: LQ-T1
   where: semi_v3:u4.num[1].t
@@ -588,6 +951,28 @@
   agree: 1/2
   standard: '0.1'
   at: '2026-12-12'
+  status: unconfirmed
+- id: 146ef3853c
+  criterion: LQ-Q3
+  where: semi_v3:u4.proof[0].items.A
+  level: 改
+  problem: 選項『EUV 的光子把光阻刻更深』屬於湊數選項，並非高中生常見的繞射或光學迷思
+  suggest: 改成真正常見的迷思，例如：『EUV 的鏡頭數值孔徑 NA 做得特別大』，讓學生辨析 EUV 的優勢其實在於波長極短，而非 NA。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: 650b1be4c1
+  criterion: LQ-T4
+  where: semi_v3:u4.see[2].t
+  level: 擋
+  problem: 將數值孔徑簡化為「只收得到 sinθ ≤ NA」，但隨後浸潤式機台給出 NA = 1.35；高中生已知正弦值最大為 1，會陷入「sinθ 怎能大於 1」的迷思與矛盾
+  suggest: 說明數值孔徑完整定義為 NA = n sinθ（n 為介質折射率）：空氣中 n ≈ 1 所以 NA 不可能超過 1，而加水後因水在 193 nm 下折射率約 1.44，才讓 NA 能衝到 1.35。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
   status: unconfirmed
 - id: bef0a5833d
   criterion: LQ-U5
@@ -649,6 +1034,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: 6a10c108be
+  criterion: LQ-Q4
+  where: semi_v3:u5.frontier.steps[1].gaps[0]
+  level: 改
+  problem: 前文直接寫出「這個通道裡平均只有 4 顆摻雜原子」，題目馬上問平均有幾顆，學生不用算直接抄答案
+  suggest: 前文改為「通道只有 20 nm × 20 nm × 10 nm，體積約 4 × 10⁻¹⁸ cm³。如果摻雜濃度是 10¹⁸／cm³，算算看裡面有幾顆？」，將答案交由學生自己乘出來
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: d6987176a2
   criterion: LQ-I1
   where: semi_v3:u5.frontier.steps[1].t
@@ -660,6 +1056,28 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: e9ca5d9923
+  criterion: LQ-Q4
+  where: semi_v3:u5.frontier.steps[2].gaps[0]
+  level: 改
+  problem: 前文直接透露「這裡 √4 = 2 顆，是平均的 50%」，隨堂題馬上問起伏是平均的百分之幾，完全洩題
+  suggest: 前文保留「起伏約為 √N 顆」，刪除「是平均的 50%」，讓學生在題目中自己計算 2 ÷ 4 × 100%
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: 62ca938d37
+  criterion: LQ-I5
+  where: semi_v3:u5.guess
+  level: 改
+  problem: 開場的缺口預測使用了單選題（四選一），選項攤開削弱了直覺猜測的衝擊力
+  suggest: 改用數量級按鈕（G3）或填空輸入，讓學生直接選出或填入數量級（例如 10⁶），強化「原來摻雜比例這麼低」的意外感
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: open
 - id: c7e3d73b8c
   criterion: LQ-I1
   where: semi_v3:u5.num[0].t
@@ -693,6 +1111,39 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: 6b06090b0f
+  criterion: LQ-U1
+  where: semi_v3:u5.targets.B
+  level: 改
+  problem: 學習目標承諾「算得出片電阻」，但隨堂練習與驗收題都只要求算電阻率 ρ，片電阻（ρ ÷ 厚度）從未讓學生算過
+  suggest: 在 u5.num[0] 增設或改寫一題計算片電阻（代入厚度 1 μm），並在 proof 驗收題中加入片電阻的計算，落實目標
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: open
+- id: 7a3c4233c8
+  criterion: LQ-T2
+  where: semi_v3:u6.dec.after
+  level: 建議
+  problem: 總結表格的純文字全部連在一起（如「壓力上升的樣子可能的原因怎麼處理 一直線...」），排版黏合增加不必要的閱讀負荷。
+  suggest: 採用標準 Markdown 表格或結構化條列排版，將「曲線外觀」、「可能原因」、「處理動作」清楚分欄呈現。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: e5500ff184
+  criterion: LQ-I2
+  where: semi_v3:u6.dec.cards[2] 與 u6.dec.gaps[1]
+  level: 改
+  problem: 決策選項「先復機跑貨（反正差不多）」以及主管對話中的「先不要通知製程工程師」屬於明顯擺爛與違規，沒有真實取捨的拉扯感
+  suggest: 改為具備真實誘因與代價的決策，例如：「先降速跑非關鍵層的測試片，邊跑邊用感測器觀察壓力變化」，說明其可能承擔報廢測試片與延誤排查的代價
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: open
 - id: ccfef9873a
   criterion: LQ-I2
   where: semi_v3:u6.dec.gaps[0]
@@ -748,6 +1199,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: 6883012cb0
+  criterion: LQ-I1
+  where: semi_v3:u6.frontier.steps[1].t
+  level: 改
+  problem: 前文直接揭露「深寬比 = 深 ÷ 寬 = 60」，緊接著題目問深寬比是多少，學生不需進行單位換算（微米換奈米）直接照抄 60。
+  suggest: 前文介紹深寬比定義「深度 ÷ 寬度」即可，移除「= 60」與後續井的比喻，讓學生親手完成 6 μm = 6,000 nm 並除以 100 nm 的計算。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: 512108b282
   criterion: LQ-Q6
   where: semi_v3:u6.frontier.steps[2].gaps[0]
@@ -759,6 +1221,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: 22547f983a
+  criterion: LQ-H1
+  where: semi_v3:u6.frontier.steps[2].gaps[0].hint
+  level: 擋
+  problem: 「拆步驟」提點直接寫出「4 ÷ (3 × 60)」，把深寬比 60 代入公式的這一步直接給出，剝奪了學生自行套用公式的思考空間
+  suggest: 拆步驟改為引導代入：「把前一步算出的深寬比數值代入題目給的公式 4 ÷ (3 × 深寬比)」，不要直接替學生寫出 60
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: 9d036f08c5
   criterion: LQ-H1
   where: semi_v3:u6.frontier.steps[2].gaps[0].hint.s
@@ -769,6 +1242,17 @@
   agree: 1/2
   standard: '0.1'
   at: '2026-12-12'
+  status: unconfirmed
+- id: 24037f0d4b
+  criterion: LQ-I1
+  where: semi_v3:u6.frontier.steps[2].t
+  level: 改
+  problem: 前文直接寫出「深寬比 60 時，到得了孔底的只有約 2.2%」，題目隨即問到得了孔底的約百分之幾，學生不用公式計算直接抄答案。
+  suggest: 前文給出估算公式「細長孔通過率大約是 4 ÷ (3 × 深寬比)」後，直接讓學生將上一題算出的深寬比 60 代入計算，不要在前文講出 2.2%。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
   status: unconfirmed
 - id: 4f7a49670e
   criterion: LQ-Q4
@@ -803,6 +1287,28 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: 8132fd3271
+  criterion: LQ-I5
+  where: semi_v3:u6.guess
+  level: 改
+  problem: 開場猜題使用單選題，直接把「兩種都可能，要看怎麼上升」擺在選項中，提前暴露出核心解答，削弱了學生的思考缺口
+  suggest: 改用簡答填空預測，例如問：「如果閥門完全關死，壓力卻依然上升，你推測氣體可能從哪裡來？寫出一種可能」，讓學生先靠直覺調動生活經驗
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: open
+- id: '3599158310'
+  criterion: LQ-I1
+  where: semi_v3:u6.num[0].t
+  level: 改
+  problem: 前文直接把算式與答案寫出「(21 − 1) ÷ 10 = 2 mTorr／分鐘」，下一題馬上問每分鐘上升幾 mTorr，學生完全不需動腦只需抄答案。
+  suggest: 前文只給方法與觀念：「把總上升量除以時間就是速率，請算出這台機台的壓升速率」，讓學生自己算出一分鐘升 2 mTorr。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: 32b8cdd96b
   criterion: LQ-Q4
   where: semi_v3:u6.num[0].t
@@ -825,6 +1331,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: 1bac75615c
+  criterion: LQ-H1
+  where: semi_v3:u6.num[1].gaps[0].hint
+  level: 擋
+  problem: 「拆步驟」提點直接給出算式「20 × 6」，學生不用思考如何組合條件，只剩按計算機，沒有留最後一步給學生
+  suggest: 改為引導思考：「用每小時處理的晶圓片數，乘上預估停機的總小時數」，不直接寫出題目數字的相乘算式
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: open
 - id: 161d16952d
   criterion: LQ-H1
   where: semi_v3:u6.num[1].gaps[0].hint.s
@@ -835,6 +1352,17 @@
   agree: 1/2
   standard: '0.1'
   at: '2026-12-12'
+  status: unconfirmed
+- id: 34ac3e5046
+  criterion: LQ-I1
+  where: semi_v3:u6.num[1].t
+  level: 改
+  problem: 前文直接寫出「如果從現在到修好要 6 小時，產線就少做 120 片」，題目隨後問停機 6 小時少做幾片，喪失互動與思考價值。
+  suggest: 前文改為：「這台機台每小時處理 20 片，修復需要 6 小時。請算算看停機這段時間產線會少做多少片？」，答案留給題目填答。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
   status: unconfirmed
 - id: 94e34e7fd7
   criterion: LQ-Q4
@@ -946,6 +1474,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: e6bc1cf5d0
+  criterion: LQ-U3
+  where: semi_v3:u7.guess
+  level: 改
+  problem: 猜題問「邊長加倍，拉扯會怎樣？」，正解「大約變成兩倍」完全符合線性正比的直覺，沒有製造出意料之外的「咦」或認知衝突
+  suggest: 改猜衝擊感更強的比例，例如：「邊長從 10 mm 變 20 mm，邊緣接點錯開的量，大約相當於接點自身高度的多少？」，多數人直覺以為微米級微不足道（不到 1%），公布竟超過 30% 時才會真正震驚
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: open
 - id: 72c134d925
   criterion: LQ-T1
   where: semi_v3:u7.num[0].t
@@ -957,6 +1496,17 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: cfeccaea9c
+  criterion: LQ-T4
+  where: semi_v3:u7.num[0].t
+  level: 擋
+  problem: 前一題才剛建立「最外圈的角落離中心最遠、最容易裂」的觀念，這裡算邊緣卻直接代 10 mm（邊緣中點），會讓學生誤以為 20 mm 晶粒的角落離中心也是 10 mm，製造了幾何上的迷思
+  suggest: 說明先簡化或交代清楚：「我們先算邊緣中點（離中心 10 mm）；若是角落的凸塊，離中心約 14.1 mm，拉扯其實比這個還要大！」
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: open
 - id: 2817909d96
   criterion: LQ-U3
   where: semi_v3:u7.num[0].t
@@ -967,6 +1517,28 @@
   agree: 1/2
   standard: '0.1'
   at: '2026-12-12'
+  status: unconfirmed
+- id: 2d82d495f7
+  criterion: LQ-I1
+  where: semi_v3:u7.num[0].t, u7.num[1].t, u7.frontier.steps[1].t, u7.frontier.steps[2].t
+  level: 改
+  problem: 講解文字裡已經直接把答案算出來並寫明（25 μm / 31% / 75 W/cm² / 7.5 °C），隨後的題目馬上要學生輸入一模一樣的數字，計算變成照抄上面的文字
+  suggest: 講解段落只給情境、公式與參數，把最後的數值留給學生在隨堂題親手按計算機算出來，題目答對後再解讀該數值的物理意義
+  by: A3
+  agree: 2/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: open
+- id: 234a577605
+  criterion: LQ-I1
+  where: semi_v3:u7.num[1].t, u7.frontier.steps[1].t, u7.frontier.steps[2].t
+  level: 改
+  problem: 多處文字直接揭露答案數值（如 31%、75 W/cm²、7.5 °C），題目緊接著問一模一樣的數字，互動淪為「在上一行找答案」的視力測驗。
+  suggest: 文字段落停在給出條件與問題（例如『凸塊高度只有 80 μm，錯開 25 μm 到底算不算嚴重？』），由題目讓學生自己相除算出 31%，再由反饋說明其嚴重性。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
   status: unconfirmed
 - id: 73c3e39062
   criterion: LQ-Q4
@@ -1000,6 +1572,28 @@
   agree: 1/2
   standard: '0.1'
   at: '2026-12-12'
+  status: unconfirmed
+- id: 89f1e5db81
+  criterion: LQ-Q3
+  where: semi_v3:u7.proof[0].items.C, u7.see[0].gaps[0]
+  level: 改
+  problem: 錯的選項出現明顯湊數（如「把晶粒做得更大」、「縮得一樣多了」），不符合高一學生實際會有的合理迷思
+  suggest: 替換為工程上常見的直覺誤區，例如 proof[0].items.C 錯項改為「只要冷卻時降溫慢一點就不會裂」或「多加幾排凸塊把晶粒抓牢」；see[0].gaps[0] 改為「降到室溫後應力就會自然消失」
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: 2558ee220a
+  criterion: LQ-Q3
+  where: semi_v3:u7.proof[1].items.A
+  level: 改
+  problem: 選項『陶瓷比較重，可以把晶粒壓住』是明顯湊數且不合物理常理的選項，不是學生真正的常見迷思。
+  suggest: 將湊數選項改成真實迷思，例如：『陶瓷是絕緣體，不會傳導熱膨脹產生的應力』或『陶瓷硬度高，能強迫矽晶粒跟著它一起縮』。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
   status: unconfirmed
 - id: 053c61b265
   criterion: LQ-Q4
@@ -1072,6 +1666,28 @@
     at: '2026-12-12'
     why: 數值題容許 ±10%：照題幹算出的值都在範圍內，不會被判錯（17.5 對 17.8、1338 對 1339、1050 對 1053）
   refined: RF-2026-12-12-LQ-Q5-overturn
+- id: dce1c1d90e
+  criterion: LQ-I1
+  where: semi_v3:u8.frontier.steps[1].t
+  level: 改
+  problem: 前文已把答案「約 1,053 ppm」直接寫出來，緊接著題目問「出貨的不良率約幾 ppm？」，學生只需照抄文本
+  suggest: 前文停在「良率 Y = 90%（−ln Y ≈ 0.105）、涵蓋率 T = 99% 時，出貨的不良率是多少？」，刪除「約 1,053 ppm」，讓學生自行帶入公式計算
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: c9c52ed3b3
+  criterion: LQ-Q4
+  where: semi_v3:u8.frontier.steps[1].t
+  level: 擋
+  problem: 講解正文直接寫出「約 1,053 ppm」，緊接著的填空題立刻問「不良率約幾 ppm」，學生不必代入公式計算，直接抄前文數字即可過關。
+  suggest: 正文只給公式與變數定義（或只示範另一組數字），將「良率 90%、涵蓋率 99% 時的不良率」留給學生自己在隨堂題算出。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: 3b0d3a5ebd
   criterion: LQ-U2
   where: semi_v3:u8.frontier.steps[1].t
@@ -1082,6 +1698,28 @@
   agree: 1/2
   standard: '0.1'
   at: '2026-12-12'
+  status: unconfirmed
+- id: 9797d8ac67
+  criterion: LQ-I1
+  where: semi_v3:u8.frontier.steps[2].t
+  level: 改
+  problem: 前文已直接給出答案「不良率降到約 105 ppm」，隨後的題目又問「不良率約幾 ppm？」變成抄書
+  suggest: 前文改為「把涵蓋率從 99% 拉到 99.9%（1 − T = 0.001），不良率會降到多少？」，拿掉「降到約 105 ppm」
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: 47c10eca29
+  criterion: LQ-Q4
+  where: semi_v3:u8.frontier.steps[2].t
+  level: 擋
+  problem: 正文直接寫出「不良率降到約 105 ppm」，隨後的題目又直接問「不良率約幾 ppm」，完全洩題且喪失讓學生親手計算感受涵蓋率提升效果的機會。
+  suggest: 正文改為引導思考「如果涵蓋率提高到 99.9%（1 − T 縮小為十分之一），不良率會降到多少？」，計算留給學生完成。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
   status: unconfirmed
 - id: 5d346a9f8b
   criterion: LQ-H1
@@ -1094,6 +1732,39 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: 0c265647fb
+  criterion: LQ-I1
+  where: semi_v3:u8.frontier.steps[3].t
+  level: 改
+  problem: 前文直接洩漏答案「不良率變成約 4,769 ppm」，題目隨後要求填答出貨不良率
+  suggest: 前文結尾改為「同樣 99% 的涵蓋率，不良率會變成多少？」，將數值 4,769 ppm 留給學生在 gaps[0] 計算
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: 728db73da0
+  criterion: LQ-Q4
+  where: semi_v3:u8.frontier.steps[3].t
+  level: 擋
+  problem: 正文直接寫出「不良率變成約 4,769 ppm」，隨後的 G2 填空題答案即為 4,770 ppm，學生不需要做乘法運算。
+  suggest: 正文給出本批良率 62%（-ln Y ≈ 0.478）與涵蓋率 99%，把計算「這批貨漏網的不良率到底飆高到多少 ppm」交由題目讓學生動手算。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: 6ea8b4d447
+  criterion: LQ-I2
+  where: semi_v3:u8.guess
+  level: 改
+  problem: 選項除了正解之外過於荒謬（整批直接報廢、完全不管直接放行），一眼就能選出正確答案，沒有真實決策的兩難
+  suggest: 將錯誤選項改成工程師常見的直覺直覺反應，例如「直接換一張新的探針卡上機重測」或「立刻通知晶圓廠調整機台參數」，讓學生在看 map 之前體驗到先入為主的盲點
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: 3e593ab4f6
   criterion: LQ-U3
   where: semi_v3:u8.guess
@@ -1104,6 +1775,17 @@
   agree: 1/2
   standard: '0.1'
   at: '2026-12-12'
+  status: unconfirmed
+- id: b038caf2af
+  criterion: LQ-I1
+  where: semi_v3:u8.num[0].gaps[0]
+  level: 改
+  problem: 前文已直接寫出良率公式 Y = e^(−D × A)，緊接的 G1 題直接問公式長怎樣，學生不需思考只要肉眼比對符號
+  suggest: 前文先描述「每顆晶粒平均有 D × A 個缺陷，一個缺陷都沒有才算良品」，題目讓學生根據機率相乘或直覺判斷指數形式，或改問變數增加時良率的變化趨勢
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
   status: unconfirmed
 - id: 021d943542
   criterion: LQ-Q4
@@ -1116,6 +1798,28 @@
   standard: '0.1'
   at: '2026-12-12'
   status: unconfirmed
+- id: b6e3c7d9a4
+  criterion: LQ-I1
+  where: semi_v3:u8.num[0].t
+  level: 改
+  problem: 前文直接寫出「預期良率會變成 78.7%」，緊接著下一題就問加大到 2.4 cm² 的預期良率是多少，學生直接抄文字不用算
+  suggest: 將前文改為「同一條產線如果改做面積兩倍（2.4 cm²）的晶片，預期良率會掉到多少？」，把 78.7% 留給學生在 gaps[1] 親自用計算機算出來
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
+- id: 66d7ffc32b
+  criterion: LQ-Q4
+  where: semi_v3:u8.num[0].t
+  level: 改
+  problem: 正文直接寫出「改做面積兩倍（2.4 cm²）的晶片，預期良率會變成 78.7%」，下一題 G2 題目完全問同一個數字（正解 78.7），毫無思考與操作空間。
+  suggest: 正文示範算原本的 1.2 cm²（88.7%），刪除面積 2.4 cm² 的計算結果，讓學生在隨堂題親自按計算機算 e^(−0.24)。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
+  status: unconfirmed
 - id: d9a3730934
   criterion: LQ-Q4
   where: semi_v3:u8.num[1].gaps[0]
@@ -1126,6 +1830,17 @@
   agree: 1/2
   standard: '0.1'
   at: '2026-12-12'
+  status: unconfirmed
+- id: 22e6028a73
+  criterion: LQ-Q4
+  where: semi_v3:u8.num[1].t
+  level: 改
+  problem: 正文直接講出「掉到 62% 只剩 327 顆」，隨後的隨堂題問「良率 62% 時，約有幾顆是好的？」，答案正是 327，直接抄前文文字就能答對。
+  suggest: 正文只給「一片可切 528 顆，原本 88.7% 約 468 顆」，問句改在題目由學生計算 528 × 0.62。
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
   status: unconfirmed
 - id: 7d3f22c88d
   criterion: LQ-T3
@@ -1148,6 +1863,17 @@
   agree: 1/2
   standard: '0.1'
   at: '2026-12-12'
+  status: unconfirmed
+- id: e987db124b
+  criterion: LQ-D1
+  where: v3_opening:g19/說明與g19.more
+  level: 建議
+  problem: 科技史考題僅交代時間、機構與材料（鍺換成矽），未交代電晶體誕生「改變了什麼」，學生猜完只記下一個年份，沒帶走科技變革的重量。
+  suggest: 在說明或 more 補上它改變了什麼，例如：「它取代了體積巨大、發熱又易燒壞的真空管，讓收音機和電腦能縮小千萬倍，開啟了現代資訊時代。」
+  by: A3
+  agree: 1/2
+  standard: '0.3'
+  at: '2026-12-13'
   status: unconfirmed
 - id: 0f2a662373
   criterion: LQ-D1

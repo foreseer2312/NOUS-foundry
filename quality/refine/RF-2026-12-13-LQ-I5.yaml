@@ -1,0 +1,36 @@
+id: RF-2026-12-13-LQ-I5
+to:
+- A2
+- A6
+trigger: R1
+why: 3 則疑問：這條標準寫得不夠清楚，或不適用某種內容
+criterion: LQ-I5 缺口預測用填充或簡答
+standard: '0.3'
+status: done
+at: '2026-12-13'
+ask: 請決定：改寫判準／拆成兩條／新增標準／維持並寫明例外。改完更新 rules/learning_quality.yaml（判準改變換小版號），把這張單的 status 改成 done，並寫下改了什麼。
+doubts:
+- where: quantum_v3:u4.guess
+  kind: 標準衝突
+  note: 標準 LQ-I5 要求「缺口預測用填充或簡答，不用選擇題」，但平台規格同時支援「guess 講解前先猜」為三選一/四選一題型，兩者在開場預測題型定義上存在衝突。
+  by: A3
+- where: semi_v3:u4.guess
+  kind: 標準沒涵蓋
+  note: 標準 LQ-I5 規定『缺口型開場用填充或簡答』，但系統提供的 guess 題型規範本身常常是選擇題，缺乏規範 guess 何時應強制使用 G2/簡答。
+  by: A3
+- where: semi_v3:u6.guess
+  kind: 標準衝突
+  note: 平台題型庫明訂包含 guess（三/四選一猜測），但 LQ-I5 要求缺口預測必須用填充或簡答、不得用選擇題，兩者規範產生衝突。
+  by: A3
+doubts_ids:
+- 793161be25
+- a634d89ddc
+- b0ff69bfc0
+done:
+  at: '2026-12-13'
+  by:
+  - A2
+  - A6
+  standard: '0.3'
+  decision: 維持並寫明例外
+  what: 依 12-13 決定「只設缺口預測用填充或簡答」：LQ-I5 只管缺口型開場（gap），講解前先猜（guess）維持選擇題；三則疑問都是把 guess 當成缺口預測。合格條件補寫範圍，審查包的題型說明標出 guess 不在 LQ-I5
