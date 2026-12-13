@@ -1,0 +1,15 @@
+id: CR-QC-0003
+hall: quantum
+page: quantum_v3
+status: applied
+opened: '2026-12-13'
+reason: 學習品質 LQ-H1（擋）：提點不給最終答案。u1 筆記修正的「看示範」直接算出這顆的 1→2 頻率 4.91 GHz，等於告訴學生哪一句錯。改成另一顆量子位元的例子（A3 兩次審查都提出）。
+source: quality:quantum_v3:u1.fix.hint.d
+cards: []
+edits:
+- old: 'd: ''5.15 − 0.242 ≈ 4.91。'''
+  new: 'd: ''例：另一顆 0→1 是 4.80 GHz、EC 約 0.20 GHz → 1→2 約 4.80 − 0.20 = 4.60 GHz，比 0→1 低。'''
+applied: '2026-12-13'
+sha_before: 879c42173d79
+sha_after: 0e37c12f75c0
+published: {artifact: cf489065-a195-4ca7-babb-47555911b543, path: qc/index.html, version: '1797122815-8a68', at: '2026-12-13'}

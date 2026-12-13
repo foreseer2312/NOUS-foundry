@@ -1,0 +1,15 @@
+id: CR-QC-0001
+hall: quantum
+page: quantum_v3
+status: applied
+opened: '2026-12-13'
+reason: 學習品質 LQ-H1（擋）：提點不給最終答案。u5.num[0] 的「看示範」換了數字卻剛好也算出 T1 ≈ 50 μs，就是這題的答案。改成算出 102 μs 的例子（各參數組的答案是 50、80、30）。
+source: quality:quantum_v3:u5.num[0].gaps[0].hint.d
+cards: []
+edits:
+- old: 'd: ''例：等 10 μs 剩 82% → ln(0.82) ≈ −0.2 → T1 ≈ 50 μs。'''
+  new: 'd: ''例：等 50 μs 剩 61% → ln(0.61) ≈ −0.49 → T1 ≈ 50 ÷ 0.49 ≈ 102 μs。'''
+applied: '2026-12-13'
+sha_before: 0583af954394
+sha_after: 1d332f8f4795
+published: {artifact: cf489065-a195-4ca7-babb-47555911b543, path: qc/index.html, version: '1797122815-8a68', at: '2026-12-13'}

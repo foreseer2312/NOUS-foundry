@@ -6,7 +6,7 @@ trigger: R3
 why: 3 則「標準沒涵蓋」：可能要新增標準
 criterion: （新標準？）
 standard: '0.2'
-status: open
+status: done
 at: '2026-12-12'
 ask: 請決定：改寫判準／拆成兩條／新增標準／維持並寫明例外。改完更新 rules/learning_quality.yaml（判準改變換小版號），把這張單的 status 改成 done，並寫下改了什麼。
 doubts:
@@ -26,3 +26,11 @@ doubts_ids:
 - f0270e540b
 - 2e886ce8eb
 - 91bd717878
+done:
+  at: '2026-12-13'
+  by:
+  - A2
+  - A6
+  standard: '0.3'
+  decision: 只新增 LQ-I5 缺口預測用填充或簡答
+  what: 新增 LQ-I5（程式＋A3 檢查，等級：改）；前沿延伸的抽象度底線、教學值要不要交代與實際的差距，不另立標準（v0.3）

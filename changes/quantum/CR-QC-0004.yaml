@@ -1,0 +1,15 @@
+id: CR-QC-0004
+hall: quantum
+page: quantum_v3
+status: applied
+opened: '2026-12-13'
+reason: 修正 CR-QC-0001：新示範的等待時間 50 μs 和這題的答案 T1 ≈ 50 同一個數字，學生容易看錯，程式也再次標出。改成等 60 μs、T1 = 100 μs。
+source: quality:quantum_v3:u5.num[0].gaps[0].hint.d
+cards: []
+edits:
+- old: 'd: ''例：等 50 μs 剩 61% → ln(0.61) ≈ −0.49 → T1 ≈ 50 ÷ 0.49 ≈ 102 μs。'''
+  new: 'd: ''例：等 60 μs 剩 55% → ln(0.55) ≈ −0.60 → T1 ≈ 60 ÷ 0.60 = 100 μs。'''
+applied: '2026-12-13'
+sha_before: 0e37c12f75c0
+sha_after: 39fdce3f03a7
+published: {artifact: cf489065-a195-4ca7-babb-47555911b543, path: qc/index.html, version: '1797122815-8a68', at: '2026-12-13'}

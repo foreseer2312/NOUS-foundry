@@ -95,7 +95,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6（抽查）
+    at: '2026-12-13'
+    why: 提點把最後一步算掉了，成立
+  fixed_by: CR-QC-0003
 - id: e412028b04
   criterion: LQ-Q6
   where: quantum_v3:u1.frontier.steps[0..4].gaps[0]

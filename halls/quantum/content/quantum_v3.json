@@ -2,7 +2,7 @@
  "page": "quantum_v3",
  "source": "sources/prototypes/quantum_v3.html",
  "artifact": "cf489065-a195-4ca7-babb-47555911b543#qc/index.html",
- "sha256": "0583af954394a1bc52a91fda026c39bf21a69bc03414ec1ac23be3ddad83d6a6",
+ "sha256": "39fdce3f03a7f5b390d35952333b5b363a86ec859a088799f0ae8080f094cb9a",
  "counts": {
   "segments": 2244,
   "items": 234
@@ -1038,7 +1038,7 @@
   },
   {
    "path": "u1.fix.hint.d",
-   "text": "5.15 − 0.242 ≈ 4.91。"
+   "text": "例：另一顆 0→1 是 4.80 GHz、EC 約 0.20 GHz → 1→2 約 4.80 − 0.20 = 4.60 GHz，比 0→1 低。"
   },
   {
    "path": "u1.fix.hint.w",
@@ -5046,7 +5046,7 @@
   },
   {
    "path": "u5.num[0].gaps[0].hint.d",
-   "text": "例：等 10 μs 剩 82% → ln(0.82) ≈ −0.2 → T1 ≈ 50 μs。"
+   "text": "例：等 60 μs 剩 55% → ln(0.55) ≈ −0.60 → T1 ≈ 60 ÷ 0.60 = 100 μs。"
   },
   {
    "path": "u5.num[0].gaps[0].hint.w",
@@ -5586,7 +5586,7 @@
   },
   {
    "path": "u5.frontier.steps[1].gaps[0].hint.d",
-   "text": "2 × 1.414 = 2.828。"
+   "text": "例：3 × √2 ≈ 3 × 1.414 ≈ 4.24。"
   },
   {
    "path": "u5.frontier.steps[1].gaps[0].hint.w",
@@ -5770,7 +5770,7 @@
   },
   {
    "path": "u5.frontier.steps[1].gaps[0].hint.d@v1",
-   "text": "2 × 1.414 = 2.828。"
+   "text": "例：3 × √2 ≈ 3 × 1.414 ≈ 4.24。"
   },
   {
    "path": "u5.frontier.steps[1].gaps[0].hint.w@v1",

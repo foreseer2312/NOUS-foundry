@@ -44,6 +44,26 @@ def criteria(std: dict) -> dict[str, dict]:
 
 
 # ---------- 單元結構 ----------
+def ignored(std: dict) -> set[str]:
+    """已決定不處理的標準（refine.ignore）：程式不報、不送 A3、疑問不開精進單。"""
+    return set(std.get('refine', {}).get('ignore') or [])
+
+
+def gap_mode(seg: dict, unit: str) -> str | None:
+    """缺口型開場的預測怎麼作答：填數字、寫一句話、選擇。沒有缺口預測回 None。"""
+    pre = f'{unit}.gap.try.'
+    keys = [p[len(pre):] for p in seg if p.startswith(pre)]
+    if not keys:
+        return None
+    if any(re.match(r'(opts|o)(\[|\.|$)', k) for k in keys):
+        return '選擇'
+    if 'unit' in keys:
+        return f'填數字（單位 {seg[pre + "unit"]}）'
+    if 'ph' in keys:
+        return '寫一句話'
+    return '看不出作答方式'
+
+
 def profile(unit: str) -> str:
     """單元的型態：每日一猜（daily）是單題、先猜再看為什麼；其餘是完整的職業案例單元（unit）。"""
     return 'daily' if unit == 'daily' else 'unit'
@@ -151,12 +171,13 @@ def check(h: Hall, std: dict | None = None, root: Path = ROOT) -> tuple[list[QFi
 
     prof = 'unit'
 
+    skip = ignored(std)
+
     def F(cid, where, msg, level=None):
-        if cid in crit and not applies(crit[cid], prof):
+        if cid in skip or (cid in crit and not applies(crit[cid], prof)):
             return
         out.append(QFinding(cid, level or crit.get(cid, {}).get('level', '建議'), h.key, where, msg))
 
-    no_why_steps: list[str] = []
     for (page, unit), segs in units(h, std).items():
         prof = profile(unit)
         seg = {s.path: s.text for s in segs}
@@ -169,6 +190,10 @@ def check(h: Hall, std: dict | None = None, root: Path = ROOT) -> tuple[list[QFi
             # LQ-U3 先試後講
             if not blocks & {'guess', 'gap'}:
                 F('LQ-U3', f'{page}:{unit}', '講解之前沒有先猜或先試（沒有 guess、gap）')
+            # LQ-I5 缺口預測用填充或簡答
+            mode = gap_mode(seg, unit)
+            if mode in ('選擇', '看不出作答方式'):
+                F('LQ-I5', f'{page}:{unit}.gap.try', f'缺口預測的作答方式是「{mode}」；要讓學生自己填數字或寫一句話')
             # LQ-U6 驗收題的答案和主線題一樣：記住答案就能過
             main_ans = [(i, _ans_key(i)) for i in items if block_of(i.path) in MAIN_BLOCKS]
             for i in items:
@@ -205,12 +230,9 @@ def check(h: Hall, std: dict | None = None, root: Path = ROOT) -> tuple[list[QFi
             where = i.uid
             is_choice = bool(i.options) and isinstance(i.answer, int) and not isinstance(i.answer, bool) \
                 and 0 <= i.answer < len(i.options)
-            # LQ-Q6 說明（進階延伸的逐步題：解說寫在每一步前文，判不了，記成疑問）
+            # LQ-Q6 說明（v0.3：進階延伸的逐步題也要有）
             if i.type and not (i.why or '').strip():
-                if '.frontier.steps[' in i.path:
-                    no_why_steps.append(i.uid)
-                else:
-                    F('LQ-Q6', where, '這題沒有說明')
+                F('LQ-Q6', where, '這題沒有說明')
             if is_choice:
                 right = str(i.options[i.answer])
                 lens = sorted((len(str(o)) for o in i.options), reverse=True)
@@ -242,10 +264,6 @@ def check(h: Hall, std: dict | None = None, root: Path = ROOT) -> tuple[list[QFi
                 hit = next((v for v in mid if any(_same(v, x) for x in _sig(d))), None)
                 if hit is not None:
                     F('LQ-H2', f'{where}.hint.d', f'「看示範」用的是這題算到一半的結果 {hit:g}：{d[:40]}')
-    if no_why_steps:
-        doubts.append({'criterion': 'LQ-Q6', 'kind': '不確定', 'where': f'{no_why_steps[0]}', 'by': '程式',
-                       'note': f'進階延伸的逐步題有 {len(no_why_steps)} 題沒有說明欄，解說寫在每一步的前文。'
-                               '答錯時學生看得到為什麼嗎？這是設計如此（下一步就是解說），還是要補說明？'})
     # LQ-Q2 盲答（獨立重查的結果，有才看）
     out += _blind_findings(h, root)
     return out, doubts
@@ -324,6 +342,7 @@ def unit_text(h: Hall, page: str, unit: str, segs: list) -> str:
     items = {i.path: i for i in _items(h, page, unit)}
     item_paths = sorted(items, key=len, reverse=True)
     shown, lines = set(), []
+    mode = gap_mode({s.path: s.text for s in segs}, unit)
     for s in sorted(segs, key=lambda s: (ORDER.index(block_of(s.path)) if block_of(s.path) in ORDER else 99)):
         owner = next((p for p in item_paths if s.path == p or s.path.startswith(p + '.')), None)
         if owner:
@@ -344,6 +363,9 @@ def unit_text(h: Hall, page: str, unit: str, segs: list) -> str:
                         lines.append(f'   提點（{name}）：{t}')
             if s.text in (i.stem, i.why) or s.text in map(str, i.options) or '.hint.' in s.path:
                 continue
+        if mode and s.path.startswith(f'{unit}.gap.try.') and 'gap.try' not in shown:
+            shown.add('gap.try')
+            lines.append(f'【缺口預測｜作答方式：{mode}】')
         lines.append(f'{s.path}：{s.text}')
     return '\n'.join(lines)
 
@@ -353,7 +375,8 @@ def packets(h: Hall, std: dict | None = None, only: list[str] | None = None, roo
     prog, _ = check(h, std, root)
     def crit_text(prof):
         return '\n'.join(f'{c["id"]} {c["name"]}｜{c["layer"]}｜{c["level"]}｜合格：{c["pass"]}｜設計時問：{c.get("ask", "")}'
-                         for c in std.get('criteria', []) if 'A3' in c.get('check', []) and applies(c, prof))
+                         for c in std.get('criteria', []) if 'A3' in c.get('check', []) and applies(c, prof)
+                         and c['id'] not in ignored(std))
     passes = max(1, int(std.get('reviewer', {}).get('passes', 1)))
     out = []
     for (page, unit), segs in sorted(units(h, std).items()):
@@ -587,9 +610,10 @@ def refine(root: Path = ROOT, at: str = '') -> list[dict]:
     tdir = root / rf.get('ticket_dir', f'{QDIR}/refine')
     tickets = [yamlio.read(p, {}) for p in sorted(tdir.glob('*.yaml'))] if tdir.exists() else []
     covered = {d for t in tickets for d in t.get('doubts_ids', [])}
+    skip = ignored(std)
     seen, doubts = {}, []
     for d in _jsonl(root / QDIR / 'doubts.jsonl'):
-        if d['id'] in covered or _stale(d, std):
+        if d['id'] in covered or _stale(d, std) or d.get('criterion') in skip:
             continue
         # 同一館、同一條標準、同一處（不同次審查、不同天）只算一則；其餘的 id 跟著一起結案
         k = (d.get('hall'), d.get('criterion'), d.get('kind'), tuple(sorted(_paths(d.get('where', '')))))
@@ -658,7 +682,8 @@ def refine(root: Path = ROOT, at: str = '') -> list[dict]:
         judged = defaultdict(lambda: [0, 0])
         for fp in (root / QDIR).glob('*/findings.yaml'):
             for f in yamlio.read(fp, []) or []:
-                if f.get('by') == 'A3' and f.get('status') in ('accepted', 'rejected') and not f.get('refined'):
+                if f.get('by') == 'A3' and f.get('status') in ('accepted', 'rejected') and not f.get('refined') \
+                        and f['criterion'] not in skip:
                     judged[f['criterion']][f['status'] == 'rejected'] += 1
         done = {t['criterion'].split()[0] for t in tickets if t.get('trigger') == 'R4' and t.get('status') == 'open'}
         for cid, (acc, rej) in judged.items():

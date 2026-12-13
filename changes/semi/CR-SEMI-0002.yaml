@@ -1,0 +1,15 @@
+id: CR-SEMI-0002
+hall: semi
+page: semi_v3
+status: applied
+opened: '2026-12-13'
+reason: 學習品質 LQ-H1（擋）：提點不給最終答案。u5 進階延伸問 20 年加倍幾倍，「看示範」寫 2¹⁰ = 1,024（就是答案），「拆步驟」也已經把 2¹⁰ 列出來。拆步驟改成只講做法，示範換成每三年加倍的例子（程式與 A3 都提出）。
+source: quality:semi_v3:u5.frontier.steps[0].gaps[0].hint.d
+cards: []
+edits:
+- old: 's: ''20 年 ÷ 2 年 = 10 次加倍，也就是 2¹⁰。'', d: ''2¹⁰ = 1,024'''
+  new: 's: ''先算 20 年裡加倍了幾次，再把 2 連乘那麼多次。'', d: ''例：每三年加倍，12 年是 4 次加倍：2⁴ = 16 倍。'''
+applied: '2026-12-13'
+sha_before: 58dcf3b44190
+sha_after: f106d14a373d
+published: {artifact: cf489065-a195-4ca7-babb-47555911b543, path: fab/index.html, version: '1797122824-b85d', at: '2026-12-13'}

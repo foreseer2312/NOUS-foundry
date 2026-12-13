@@ -1,0 +1,15 @@
+id: CR-SEMI-0001
+hall: semi
+page: semi_v3
+status: applied
+opened: '2026-12-13'
+reason: 學習品質 LQ-H1（擋）：提點不給最終答案。u6.num[0] 的「看示範」算出每分鐘 2，就是這題的答案。改成 1.5 的例子（各參數組的答案是 2、0.5、3）。
+source: quality:semi_v3:u6.num[0].gaps[0].hint.d
+cards: []
+edits:
+- old: 'd: ''例：5 分鐘升了 10 → 每分鐘 2。'''
+  new: 'd: ''例：8 分鐘升了 12 → 每分鐘 1.5。'''
+applied: '2026-12-13'
+sha_before: 65c1b1e5ff9f
+sha_after: 58dcf3b44190
+published: {artifact: cf489065-a195-4ca7-babb-47555911b543, path: fab/index.html, version: '1797122824-b85d', at: '2026-12-13'}

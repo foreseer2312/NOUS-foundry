@@ -21,16 +21,73 @@ def test_standard_is_complete():
     assert std['reviewer']['passes'] >= 2
 
 
-def test_program_catches_hint_leaks(halls):
-    fs, _ = quality.check(halls['quantum'])
-    at = {(f.criterion, f.where) for f in fs}
-    # 看示範算出來的就是這題的答案
+def _edit_content(root, hall, page, fn):
+    p = root / f'halls/{hall}/content/{page}.json'
+    d = json.loads(p.read_text(encoding='utf-8'))
+    fn(d)
+    p.write_text(json.dumps(d, ensure_ascii=False), encoding='utf-8')
+    return load_hall(hall, root)
+
+
+def test_program_catches_hint_leaks(sandbox):
+    # 館內的洩答已經用變更單修掉（CR-QC-0001、0004）：在副本裡放回一個「看示範算出來就是答案」的提點
+    def leak(d):
+        seg = next(s for s in d['segments'] if s['path'] == 'u5.num[0].gaps[0].hint.d')
+        seg['text'] = '例：等 50 μs 剩 37% → ln(0.37) ≈ −1 → T1 ≈ 50 μs。'
+    h = _edit_content(sandbox, 'quantum', 'quantum_v3', leak)
+    at = {(f.criterion, f.where) for f in quality.check(h, root=sandbox)[0]}
     assert ('LQ-H1', 'quantum_v3:u5.num[0].gaps[0].hint.d') in at
-    assert any(c == 'LQ-H1' and 'u5.frontier.steps[1]' in w for c, w in at)
     # 看示範接著這題算到一半的結果（16.8）往下算：替他算完前半段
     assert ('LQ-H2', 'quantum_v3:u3.dec.gaps[1].hint.d') in at
-    # 進階延伸的逐步題沒有說明欄：判不了，記成一則疑問，不灌成 40 個問題
-    assert not any(c == 'LQ-Q6' and '.frontier.steps[' in w for c, w in at)
+
+
+def test_frontier_steps_need_why(sandbox):
+    """v0.3：進階延伸的逐步題也要有說明，沒有就是 LQ-Q6。"""
+    hit = {}
+
+    def drop(d):
+        i = next(i for i in d['items'] if '.frontier.steps[' in i['path'])
+        i['why'] = ''
+        hit['uid'] = f'quantum_v3:{i["path"]}'
+    h = _edit_content(sandbox, 'quantum', 'quantum_v3', drop)
+    fs, doubts = quality.check(h, root=sandbox)
+    assert ('LQ-Q6', hit['uid']) in {(f.criterion, f.where) for f in fs}
+    assert not any(d.get('criterion') == 'LQ-Q6' for d in doubts)
+
+
+def test_gap_prediction_must_be_fill_in(halls, sandbox):
+    """v0.3 LQ-I5：缺口預測讓學生填數字或寫一句話，不用選擇題。"""
+    h = halls['semi']
+    std = quality.standard()
+    assert not any(f.criterion == 'LQ-I5' for f in quality.check(h, std)[0])
+    t = quality.unit_text(h, 'semi_v3', 'u3', quality.units(h, std)[('semi_v3', 'u3')])
+    assert '【缺口預測｜作答方式：填數字（單位 %）】' in t
+
+    def to_choice(d):
+        base = next(s for s in d['segments'] if s['path'] == 'u3.gap.try.unit')
+        d['segments'] = [s for s in d['segments'] if s['path'] != 'u3.gap.try.unit']
+        d['segments'] += [dict(base, path=f'u3.gap.try.opts[{k}]', text=o) for k, o in enumerate(['還剩很多', '剩一點', '歸零'])]
+    h2 = _edit_content(sandbox, 'semi', 'semi_v3', to_choice)
+    [f] = [f for f in quality.check(h2, root=sandbox)[0] if f.criterion == 'LQ-I5']
+    assert f.where == 'semi_v3:u3.gap.try' and '選擇' in f.msg and f.level == '改'
+
+
+def test_ignored_criterion_is_dropped_everywhere(halls, sandbox):
+    """refine.ignore（LQ-U7 一次十分鐘：決定不處理）：程式不報、不送 A3、疑問不開單。"""
+    std = quality.standard()
+    assert 'LQ-U7' in quality.ignored(std)
+    tight = dict(std, timing=dict(std.get('timing', {}), main_line_minutes=1))
+    assert not any(f.criterion == 'LQ-U7' for f in quality.check(halls['quantum'], tight)[0])
+    loose = dict(tight, refine=dict(std['refine'], ignore=[]))
+    assert any(f.criterion == 'LQ-U7' for f in quality.check(halls['quantum'], loose)[0])
+    [pk] = quality.packets(halls['quantum'], std, ['u3'])[:1]
+    assert 'LQ-U7 ' not in pk['prompt'] and 'LQ-U3 ' in pk['prompt']
+    q = sandbox / 'quality'
+    q.mkdir()
+    rows = [{'id': f'u7-{i}', 'run': 'quantum/x', 'hall': 'quantum', 'unit': f'u{i}', 'criterion': 'LQ-U7', 'kind': '例外合理',
+             'where': f'quantum_v3:u{i}', 'note': '超過一點但合理', 'standard': std['version']} for i in range(5)]
+    (q / 'doubts.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows), encoding='utf-8')
+    assert quality.refine(sandbox, at='2026-12-13') == []
 
 
 def test_unknown_block_becomes_doubt(halls):
@@ -140,7 +197,7 @@ def test_cli_quality_check(capsys, monkeypatch):
     monkeypatch.setattr(quality, 'record_program_doubts', lambda *a, **k: None)   # 不寫進 repo 的疑問紀錄
     assert main(['quality', 'check', 'quantum']) in (0, None)
     out = capsys.readouterr().out
-    assert '量子' in out and 'LQ-H1' in out and '不擋發布' in out
+    assert '量子' in out and 'LQ-H2' in out and '不擋發布' in out
 
 
 def test_daily_gets_only_daily_criteria(halls):
@@ -172,16 +229,16 @@ def test_refine_merges_into_open_ticket_and_never_overwrites(sandbox):
         return [{'id': f'{hall}{crit}{i}', 'run': f'{hall}/x', 'hall': hall, 'unit': f'u{i}', 'criterion': crit, 'kind': kind,
                  'where': f'{hall}_v3:u{i}.case', 'note': '判不了', 'standard': quality.standard(sandbox)['version']}
                 for i in range(start, start + n)]
-    rows = doubts('quantum', 'LQ-U7', '不確定', 3) + doubts('quantum', None, '標準沒涵蓋', 3)
+    rows = doubts('quantum', 'LQ-U3', '不確定', 3) + doubts('quantum', None, '標準沒涵蓋', 3)
     (q / 'doubts.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows), encoding='utf-8')
     t1 = quality.refine(sandbox, at='2026-12-12')
-    assert sorted(t['id'] for t in t1) == ['RF-2026-12-12-LQ-U7', 'RF-2026-12-12-new-2']   # 已結案的單不被蓋掉
+    assert sorted(t['id'] for t in t1) == ['RF-2026-12-12-LQ-U3', 'RF-2026-12-12-new-2']   # 已結案的單不被蓋掉
     assert yamlio.read(q / 'refine/RF-2026-12-12-new.yaml')['status'] == 'done'
     # 另一館再來 1 則同一條標準的疑問：沒到門檻，也併進還沒處理的那張單
-    rows += doubts('semi', 'LQ-U7', '不確定', 1)
+    rows += doubts('semi', 'LQ-U3', '不確定', 1)
     (q / 'doubts.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows), encoding='utf-8')
     [t2] = quality.refine(sandbox, at='2026-12-12')
-    assert t2['id'] == 'RF-2026-12-12-LQ-U7' and len(t2['doubts']) == 4 and t2['updated'] == '2026-12-12'
+    assert t2['id'] == 'RF-2026-12-12-LQ-U3' and len(t2['doubts']) == 4 and t2['updated'] == '2026-12-12'
     assert '更新' in quality.refine_issue([t2])
     assert len(list((q / 'refine').glob('*.yaml'))) == 3
 

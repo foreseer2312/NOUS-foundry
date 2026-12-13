@@ -2,7 +2,7 @@
  "page": "semi_v3",
  "source": "sources/prototypes/semi_v3.html",
  "artifact": "cf489065-a195-4ca7-babb-47555911b543#fab/index.html",
- "sha256": "65c1b1e5ff9f3ffa49894fd0026ba07b50ebf1f6d42d31d26360bbd1ce5f4e76",
+ "sha256": "e5ea7bd2a1e418db2978993eb803398bc49b647789405330201991c3df931949",
  "counts": {
   "segments": 2315,
   "items": 239
@@ -270,7 +270,7 @@
   },
   {
    "path": "u0.num[1].gaps[0].hint.s",
-   "text": "8 ÷ 1.6 = 5；10 的次方：除以 10⁻²² 就是乘 10²²。"
+   "text": "先把係數相除（8 ÷ 1.6），再處理 10 的次方：除以 10 的負幾次方，等於乘以 10 的正幾次方。"
   },
   {
    "path": "u0.num[1].gaps[0].hint.d",
@@ -6010,11 +6010,11 @@
   },
   {
    "path": "u5.frontier.steps[0].gaps[0].hint.s",
-   "text": "20 年 ÷ 2 年 = 10 次加倍，也就是 2¹⁰。"
+   "text": "先算 20 年裡加倍了幾次，再把 2 連乘那麼多次。"
   },
   {
    "path": "u5.frontier.steps[0].gaps[0].hint.d",
-   "text": "2¹⁰ = 1,024"
+   "text": "例：每三年加倍，12 年是 4 次加倍：2⁴ = 16 倍。"
   },
   {
    "path": "u5.frontier.steps[0].gaps[0].hint.w",
@@ -6170,11 +6170,11 @@
   },
   {
    "path": "u5.frontier.steps[0].gaps[0].hint.s@v1",
-   "text": "20 年 ÷ 2 年 = 10 次加倍，也就是 2¹⁰。"
+   "text": "先算 20 年裡加倍了幾次，再把 2 連乘那麼多次。"
   },
   {
    "path": "u5.frontier.steps[0].gaps[0].hint.d@v1",
-   "text": "2¹⁰ = 1,024"
+   "text": "例：每三年加倍，12 年是 4 次加倍：2⁴ = 16 倍。"
   },
   {
    "path": "u5.frontier.steps[0].gaps[0].hint.w@v1",
@@ -6490,7 +6490,7 @@
   },
   {
    "path": "u6.num[0].gaps[0].hint.d",
-   "text": "例：5 分鐘升了 10 → 每分鐘 2。"
+   "text": "例：8 分鐘升了 12 → 每分鐘 1.5。"
   },
   {
    "path": "u6.num[0].gaps[0].hint.w",

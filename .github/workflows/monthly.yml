@@ -39,11 +39,10 @@ jobs:
             recheck/
 
   # 學習品質：程式檢查 → A3 審查（只審內容或標準改過的單元）→ 疑問累積到門檻就開 issue 給 A2、A6。
-  # 審查紀錄（quality/）開成 PR：合併之後，疑問才會跨月累積。
-  # 要讓這一步能開 PR：repo 的 Settings → Actions → General 勾「Allow GitHub Actions to create and approve pull requests」。
+  # 審查紀錄（quality/）直接提交回 main：疑問跨月累積，不必等人合併。只動 quality/，不碰內容與標準。
   quality:
     runs-on: ubuntu-latest
-    permissions: { contents: write, pull-requests: write, issues: write }
+    permissions: { contents: write, issues: write }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -66,20 +65,18 @@ jobs:
             gh issue create --title "$t" --body-file dist/quality-refine.md --label "學習品質" || \
             gh issue create --title "$t" --body-file dist/quality-refine.md
           fi
-      - name: 審查紀錄開 PR
-        env: { GH_TOKEN: '${{ github.token }}' }
+      - name: 審查紀錄提交回 main
         run: |
           git add quality
           if git diff --cached --quiet; then echo "審查紀錄沒有變化"; exit 0; fi
-          b="quality-$(date +%Y-%m)-${{ github.run_id }}"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git switch -c "$b"
           git commit -m "學習品質：$(date +%Y-%m) 審查紀錄"
-          git push -u origin "$b"
-          gh pr create --base "${{ github.ref_name }}" --title "學習品質審查紀錄 $(date +%Y-%m)" \
-            --body "A3 審查結果與疑問（quality/）。合併之後，下個月的疑問才會接著累積。" || \
-            echo "PR 沒開成（多半是 repo 沒允許 Actions 開 PR）：分支 $b 已推上去，可以手動開"
+          for n in 1 2 3; do
+            git push origin "HEAD:${{ github.ref_name }}" && exit 0
+            git pull --rebase origin "${{ github.ref_name }}" || exit 1
+          done
+          echo "推不上去：審查紀錄在這次的工作產物（quality）裡"; exit 1
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -6,7 +6,7 @@ trigger: R1
 why: 5 則疑問：這條標準寫得不夠清楚，或不適用某種內容
 criterion: LQ-U2 先備接得上
 standard: '0.2'
-status: open
+status: done
 at: '2026-12-12'
 ask: 請決定：改寫判準／拆成兩條／新增標準／維持並寫明例外。改完更新 rules/learning_quality.yaml（判準改變換小版號），把這張單的 status 改成 done，並寫下改了什麼。
 doubts:
@@ -36,3 +36,11 @@ doubts_ids:
 - 97716abd4c
 - 2d39ed28b8
 - 94a48bc730
+done:
+  at: '2026-12-13'
+  by:
+  - A2
+  - A6
+  standard: '0.3'
+  decision: 沒超過地板
+  what: LQ-U2 合格條件補上：頁面計算機有按鍵、題目給了數值或提示的 ln、e^x、三角函數、√，以及單元裡直接給出、照著代入的公式，不算超出地板（v0.3）

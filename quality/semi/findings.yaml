@@ -68,7 +68,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6（抽查）
+    at: '2026-12-13'
+    why: 提點把最後一步算掉了，成立
+  fixed_by: CR-SEMI-0003
 - id: 5d3c14770b
   criterion: LQ-Q3
   where: semi_v3:u0.proof[0].items.A
@@ -616,7 +621,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6（抽查）
+    at: '2026-12-13'
+    why: 提點把最後一步算掉了，成立
+  fixed_by: CR-SEMI-0002
 - id: b2d286e3c9
   criterion: LQ-I1
   where: semi_v3:u5.frontier.steps[0].t

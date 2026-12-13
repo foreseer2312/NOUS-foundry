@@ -94,7 +94,7 @@ def test_import_turns_answers_into_rules_precedents_changes_and_decisions(sandbo
     assert t['S6']['reviewed']['verdict'] == '合理' and t['S7']['reviewed']['verdict'] == '要改'
     assert t['S8']['reviewed']['verdict'].startswith('不確定')
     # 變更單：c6 選改寫、c9 要改、c10 第 3 句要改，兩版頁面各一張
-    srcs = sorted(c.data['source'] for c in changes.load_all('semi', sandbox))
+    srcs = sorted(c.data['source'] for c in changes.load_all('semi', sandbox) if str(c.data.get('source', '')).startswith('expert:'))
     assert len(srcs) == 6 and any('c10#3' in s for s in srcs)
     # 判例庫：每張卡（看變動是每一句）一條
     pre = yamlio.read(sandbox / 'rules/precedents.yaml')
@@ -107,7 +107,7 @@ def test_import_turns_answers_into_rules_precedents_changes_and_decisions(sandbo
     # 重匯入：不重開變更單、不重記
     n_rows = len(rows)
     expert.import_answers(expert.load_batch('calib-001', sandbox), _doc(), '林教授', '2026-12-14', sandbox)
-    assert len(changes.load_all('semi', sandbox)) == 6
+    assert len([c for c in changes.load_all('semi', sandbox) if str(c.data.get('source', '')).startswith('expert:')]) == 6
     assert len((sandbox / 'data/metrics/calibration.jsonl').read_text().splitlines()) == n_rows
 
 

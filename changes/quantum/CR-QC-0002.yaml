@@ -1,0 +1,15 @@
+id: CR-QC-0002
+hall: quantum
+page: quantum_v3
+status: applied
+opened: '2026-12-13'
+reason: 學習品質 LQ-H1（擋）：提點不給最終答案。u5 進階延伸問 2 × √2，「看示範」直接寫 2 × 1.414 = 2.828。改成 3 × √2 的例子。
+source: quality:quantum_v3:u5.frontier.steps[1].gaps[0].hint.d
+cards: []
+edits:
+- old: 'd: ''2 × 1.414 = 2.828。'''
+  new: 'd: ''例：3 × √2 ≈ 3 × 1.414 ≈ 4.24。'''
+applied: '2026-12-13'
+sha_before: 1d332f8f4795
+sha_after: 879c42173d79
+published: {artifact: cf489065-a195-4ca7-babb-47555911b543, path: qc/index.html, version: '1797122815-8a68', at: '2026-12-13'}
