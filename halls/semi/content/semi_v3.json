@@ -2,7 +2,7 @@
  "page": "semi_v3",
  "source": "sources/prototypes/semi_v3.html",
  "artifact": "cf489065-a195-4ca7-babb-47555911b543#fab/index.html",
- "sha256": "c8a51bd5ff164f2f75369bbffe1455d33a92e1aa1a80e74ad45a6f0fe3ce7b50",
+ "sha256": "3bee0098e0e244e8bdff792cc07dbc618bc01399d4aac651aed4b4e392aa53c4",
  "counts": {
   "segments": 2395,
   "items": 239
@@ -334,7 +334,7 @@
   },
   {
    "path": "u0.dec.gaps[0].hint.d",
-   "text": "5 × 10¹⁶ ÷ 10¹⁵ = 50。"
+   "text": "例：雜質 4 × 10¹⁴、摻雜 10¹⁶：4 × 10¹⁴ ÷ 10¹⁶ = 0.04，雜質只有摻雜的 4%。"
   },
   {
    "path": "u0.dec.gaps[0].hint.w",
@@ -366,7 +366,7 @@
   },
   {
    "path": "u0.dec.gaps[1].hint.d",
-   "text": "100 ÷ 5 = 20。"
+   "text": "例：10¹⁷ ÷ (2 × 10¹⁴)：次方相減是 10³ = 1000，再除以 2：1000 ÷ 2 = 500。"
   },
   {
    "path": "u0.dec.gaps[1].hint.w",
@@ -1346,7 +1346,7 @@
   },
   {
    "path": "u1.frontier.steps[1].gaps[0].hint.d",
-   "text": "先算 1.38 × 300 × 0.693，再把 10⁻²³ 補回去。"
+   "text": "例：T = 100 K：先算 1.38 × 100 × 0.693 ≈ 95.6，再把 10⁻²³ 補回去：95.6 × 10⁻²³ ≈ 9.56 × 10⁻²² J。"
   },
   {
    "path": "u1.frontier.steps[1].gaps[0].hint.w",
@@ -1374,7 +1374,7 @@
   },
   {
    "path": "u1.frontier.steps[2].gaps[0].hint.d",
-   "text": "10 的次方相除，就是把次方相減。例：10⁻¹⁶ ÷ 10⁻²¹ = 10⁵。"
+   "text": "前面的數相除，10 的次方相減。例：(6 × 10⁻¹⁸) ÷ (2 × 10⁻²²)：6 ÷ 2 = 3，次方 −18 − (−22) = 4，得 3 × 10⁴。"
   },
   {
    "path": "u1.frontier.steps[2].gaps[0].hint.w",
@@ -1590,7 +1590,7 @@
   },
   {
    "path": "u1.frontier.steps[1].gaps[0].hint.d@v1",
-   "text": "先算 1.38 × 350 × 0.693，再把 10⁻²³ 補回去。"
+   "text": "例：T = 100 K：先算 1.38 × 100 × 0.693 ≈ 95.6，再把 10⁻²³ 補回去：95.6 × 10⁻²³ ≈ 9.56 × 10⁻²² J。"
   },
   {
    "path": "u1.frontier.steps[1].gaps[0].hint.w@v1",
@@ -1618,7 +1618,7 @@
   },
   {
    "path": "u1.frontier.steps[2].gaps[0].hint.d@v1",
-   "text": "10 的次方相除，就是把次方相減。例：10⁻¹⁶ ÷ 10⁻²¹ = 10⁵。"
+   "text": "前面的數相除，10 的次方相減。例：(6 × 10⁻¹⁸) ÷ (2 × 10⁻²²)：6 ÷ 2 = 3，次方 −18 − (−22) = 4，得 3 × 10⁴。"
   },
   {
    "path": "u1.frontier.steps[2].gaps[0].hint.w@v1",
@@ -2126,7 +2126,7 @@
   },
   {
    "path": "u2.dec.gaps[1].hint.d",
-   "text": "壓差 1.4 V × 0.01 A = 0.014 W。"
+   "text": "例：3.3 V 降到 1.8 V、電流 0.05 A：壓差 1.5 V × 0.05 A = 0.075 W。"
   },
   {
    "path": "u2.dec.gaps[1].hint.w",
@@ -2566,7 +2566,7 @@
   },
   {
    "path": "u2.frontier.steps[3].gaps[0].hint.d",
-   "text": "C ≥ 4.22²"
+   "text": "例：如果 √C ≥ 3，C ≥ 3² = 9 pF。"
   },
   {
    "path": "u2.frontier.steps[3].gaps[0].hint.w",
@@ -2774,7 +2774,7 @@
   },
   {
    "path": "u2.frontier.steps[3].gaps[0].hint.d@v1",
-   "text": "C ≥ 1.05²"
+   "text": "例：如果 √C ≥ 3，C ≥ 3² = 9 pF。"
   },
   {
    "path": "u2.frontier.steps[3].gaps[0].hint.w@v1",
@@ -3942,7 +3942,7 @@
   },
   {
    "path": "u3.frontier.steps[1].gaps[0].hint.d",
-   "text": "把 e^7.2 拆成題目給的兩個數相乘。"
+   "text": "次方相加，就是兩個數相乘。例：e^5.5 = e^5 × e^0.5 ≈ 148 × 1.65 ≈ 244。"
   },
   {
    "path": "u3.frontier.steps[1].gaps[0].hint.w",
@@ -3966,7 +3966,7 @@
   },
   {
    "path": "u3.frontier.steps[1].gaps[1].hint.d",
-   "text": "2κ = 7.2 nm⁻¹。"
+   "text": "例：若 2κ = 10 nm⁻¹、電流要變 100 倍：Δd = ln100 ÷ 10 ≈ 4.605 ÷ 10 ≈ 0.46 nm。"
   },
   {
    "path": "u3.frontier.steps[1].gaps[1].hint.w",
@@ -4162,7 +4162,7 @@
   },
   {
    "path": "u3.frontier.steps[1].gaps[0].hint.d@v1",
-   "text": "把 e^3.6 拆成題目給的兩個數相乘。"
+   "text": "次方相加，就是兩個數相乘。例：e^5.5 = e^5 × e^0.5 ≈ 148 × 1.65 ≈ 244。"
   },
   {
    "path": "u3.frontier.steps[1].gaps[0].hint.w@v1",
@@ -4186,7 +4186,7 @@
   },
   {
    "path": "u3.frontier.steps[1].gaps[1].hint.d@v1",
-   "text": "2κ = 7.2 nm⁻¹。"
+   "text": "例：若 2κ = 10 nm⁻¹、電流要變 100 倍：Δd = ln100 ÷ 10 ≈ 4.605 ÷ 10 ≈ 0.46 nm。"
   },
   {
    "path": "u3.frontier.steps[1].gaps[1].hint.w@v1",
@@ -7206,7 +7206,7 @@
   },
   {
    "path": "u6.frontier.steps[1].gaps[0].hint.d",
-   "text": "6000 ÷ 100"
+   "text": "例：深 2 μm、寬 40 nm：2 μm = 2,000 nm，2,000 ÷ 40 = 50。"
   },
   {
    "path": "u6.frontier.steps[1].gaps[0].hint.w",
@@ -7386,7 +7386,7 @@
   },
   {
    "path": "u6.frontier.steps[1].gaps[0].hint.d@v1",
-   "text": "8000 ÷ 100"
+   "text": "例：深 2 μm、寬 40 nm：2 μm = 2,000 nm，2,000 ÷ 40 = 50。"
   },
   {
    "path": "u6.frontier.steps[1].gaps[0].hint.w@v1",
@@ -9266,7 +9266,7 @@
   },
   {
    "path": "u8.frontier.steps[1].gaps[0].hint.d",
-   "text": "0.00105，再乘 10⁶ 換成 ppm。"
+   "text": "例：比例 0.0004，乘上 10⁶ 就是 400 ppm。"
   },
   {
    "path": "u8.frontier.steps[1].gaps[0].hint.w",
@@ -9294,7 +9294,7 @@
   },
   {
    "path": "u8.frontier.steps[2].gaps[0].hint.d",
-   "text": "0.000105，再乘 10⁶ 換成 ppm。"
+   "text": "例：0.002 × 0.3 = 0.0006，乘上 10⁶ 就是 600 ppm。"
   },
   {
    "path": "u8.frontier.steps[2].gaps[0].hint.w",
@@ -9322,7 +9322,7 @@
   },
   {
    "path": "u8.frontier.steps[3].gaps[0].hint.d",
-   "text": "0.00478，再乘 10⁶。"
+   "text": "例：0.02 × 0.15 = 0.003，乘上 10⁶ 就是 3,000 ppm。"
   },
   {
    "path": "u8.frontier.steps[3].gaps[0].hint.w",
@@ -9478,7 +9478,7 @@
   },
   {
    "path": "u8.frontier.steps[1].gaps[0].hint.d@v1",
-   "text": "0.00223，再乘 10⁶ 換成 ppm。"
+   "text": "例：比例 0.0004，乘上 10⁶ 就是 400 ppm。"
   },
   {
    "path": "u8.frontier.steps[1].gaps[0].hint.w@v1",
@@ -9506,7 +9506,7 @@
   },
   {
    "path": "u8.frontier.steps[2].gaps[0].hint.d@v1",
-   "text": "0.000223，再乘 10⁶ 換成 ppm。"
+   "text": "例：0.002 × 0.3 = 0.0006，乘上 10⁶ 就是 600 ppm。"
   },
   {
    "path": "u8.frontier.steps[2].gaps[0].hint.w@v1",
@@ -9534,7 +9534,7 @@
   },
   {
    "path": "u8.frontier.steps[3].gaps[0].hint.d@v1",
-   "text": "0.00478，再乘 10⁶。"
+   "text": "例：0.02 × 0.15 = 0.003，乘上 10⁶ 就是 3,000 ppm。"
   },
   {
    "path": "u8.frontier.steps[3].gaps[0].hint.w@v1",

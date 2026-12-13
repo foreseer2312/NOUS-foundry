@@ -30,10 +30,11 @@ def _edit_content(root, hall, page, fn):
 
 
 def test_program_catches_hint_leaks(sandbox):
-    # 館內的洩答已經用變更單修掉（CR-QC-0001、0004）：在副本裡放回一個「看示範算出來就是答案」的提點
+    # 館內的洩答已經用變更單修掉（CR-QC-0001、0004、0006）：在副本裡放回原本的提點
     def leak(d):
-        seg = next(s for s in d['segments'] if s['path'] == 'u5.num[0].gaps[0].hint.d')
-        seg['text'] = '例：等 50 μs 剩 37% → ln(0.37) ≈ −1 → T1 ≈ 50 μs。'
+        seg = {s['path']: s for s in d['segments']}
+        seg['u5.num[0].gaps[0].hint.d']['text'] = '例：等 50 μs 剩 37% → ln(0.37) ≈ −1 → T1 ≈ 50 μs。'
+        seg['u3.dec.gaps[1].hint.d']['text'] = '16.8 ÷ 19 ≈ 0.88，√0.88 ≈ 0.94。'
     h = _edit_content(sandbox, 'quantum', 'quantum_v3', leak)
     at = {(f.criterion, f.where) for f in quality.check(h, root=sandbox)[0]}
     assert ('LQ-H1', 'quantum_v3:u5.num[0].gaps[0].hint.d') in at
@@ -104,7 +105,7 @@ def test_unit_text_marks_answer_and_hints(halls):
     segs = quality.units(h, std)[('quantum_v3', 'u3')]
     t = quality.unit_text(h, 'quantum_v3', 'u3', segs)
     assert '【題 u3.dec.gaps[1]｜G4】' in t and '✓ 約 18.8 mK' in t
-    assert '提點（看示範）：16.8 ÷ 19' in t
+    assert '提點（看示範）：例：' in t
     assert 'u3.dec.gaps[1].hint.d：' not in t          # 提點已經掛在題目底下，不再重複列
 
 
@@ -195,9 +196,9 @@ def test_unconfirmed_becomes_open_when_seen_again(sandbox):
 
 def test_cli_quality_check(capsys, monkeypatch):
     monkeypatch.setattr(quality, 'record_program_doubts', lambda *a, **k: None)   # 不寫進 repo 的疑問紀錄
-    assert main(['quality', 'check', 'quantum']) in (0, None)
+    assert main(['quality', 'check', 'semi']) in (0, None)
     out = capsys.readouterr().out
-    assert '量子' in out and 'LQ-H2' in out and '不擋發布' in out
+    assert '半導體' in out and '｜LQ-' in out and '不擋發布' in out
 
 
 def test_daily_gets_only_daily_criteria(halls):

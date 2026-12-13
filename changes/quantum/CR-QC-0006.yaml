@@ -1,0 +1,17 @@
+id: CR-QC-0006
+hall: quantum
+page: quantum_v3
+status: applied
+opened: '2026-12-13'
+reason: 「看示範」原本用這題的數字或算到一半的結果，等於替學生算了一步；改成用另一組數字示範同一個方法（LQ-H2）。新示範的結果都不落在兩組題目答案的 ±10% 內。
+source: quality:LQ-H2 quantum_v3（2 處）
+cards: []
+edits:
+- old: 'd: ''16.8 ÷ 19 ≈ 0.88，√0.88 ≈ 0.94。'''
+  new: 'd: ''例：熱負載 7.6 μW → 7.6 ÷ 19 = 0.4，√0.4 ≈ 0.63，T ≈ 20 × 0.63 ≈ 12.6 mK。'''
+- old: 'd: ''e^(−1) = 1 ÷ 2.718 ≈ 0.37。'''
+  new: 'd: ''例：等了 2 個 T1，是 e^(−2) = 1 ÷ 2.718² ≈ 1 ÷ 7.39 ≈ 0.135，剩約 14%。'''
+applied: '2026-12-13'
+sha_before: c19e68b0938c
+sha_after: 1b83c07ba8a8
+published: {artifact: cf489065-a195-4ca7-babb-47555911b543, path: qc/index.html, version: '1797127133-7ab7', at: '2026-12-13'}

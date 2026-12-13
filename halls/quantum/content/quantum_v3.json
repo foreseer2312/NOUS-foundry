@@ -2,7 +2,7 @@
  "page": "quantum_v3",
  "source": "sources/prototypes/quantum_v3.html",
  "artifact": "cf489065-a195-4ca7-babb-47555911b543#qc/index.html",
- "sha256": "c19e68b0938ca485f04c50d947c612a697db467323bcd35a008a76b8bf12c67c",
+ "sha256": "1b83c07ba8a83517e207c15035bdd670264e9dec99ff045aa858bf42cf0f190b",
  "counts": {
   "segments": 2324,
   "items": 234
@@ -3158,7 +3158,7 @@
   },
   {
    "path": "u3.dec.gaps[1].hint.d",
-   "text": "16.8 ÷ 19 ≈ 0.88，√0.88 ≈ 0.94。"
+   "text": "例：熱負載 7.6 μW → 7.6 ÷ 19 = 0.4，√0.4 ≈ 0.63，T ≈ 20 × 0.63 ≈ 12.6 mK。"
   },
   {
    "path": "u3.dec.gaps[1].hint.w",
@@ -5142,7 +5142,7 @@
   },
   {
    "path": "u5.see[0].gaps[0].hint.d",
-   "text": "e^(−1) = 1 ÷ 2.718 ≈ 0.37。"
+   "text": "例：等了 2 個 T1，是 e^(−2) = 1 ÷ 2.718² ≈ 1 ÷ 7.39 ≈ 0.135，剩約 14%。"
   },
   {
    "path": "u5.see[0].gaps[0].hint.w",
