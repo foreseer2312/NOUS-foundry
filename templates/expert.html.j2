@@ -52,6 +52,21 @@ button{font-family:var(--font);cursor:pointer}
 .ctx ul{margin:4px 0;padding-left:20px}.ctx li{margin:4px 0}
 .quote{border-left:4px solid var(--slate);background:var(--slate-bg);padding:8px 12px;border-radius:0 8px 8px 0;margin:6px 0;font-size:15px}
 .a3{background:var(--teal-bg);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:14.5px}
+.lbl{font-size:12.5px;font-weight:900;color:var(--muted);letter-spacing:.04em;margin:14px 0 4px}
+.ctx>.lbl:first-child{margin-top:2px}
+.quote.new{border-left-color:var(--teal);background:var(--teal-bg)}
+.quote del{color:var(--red);background:var(--red-bg);text-decoration:line-through;text-decoration-thickness:1.5px}
+.quote ins{color:#0b6b61;background:#cdebe6;text-decoration:none;font-weight:700;border-radius:3px}
+.quote b{display:block}
+.qo{margin:6px 0 2px;padding-left:22px}.qo li{margin:2px 0}.qo li.ok{font-weight:700;color:var(--teal)}.qo li.ok::after{content:"　← 正解";font-size:12.5px}
+.vd{display:inline-block;font-size:13px;font-weight:900;color:var(--amber);background:var(--amber-bg);border-radius:999px;padding:1px 12px}
+.ctx details{margin:12px 0 2px;font-size:14px}
+.ctx summary{cursor:pointer;color:var(--blue);font-weight:700;padding:4px 0}
+.src{background:#f6f8fb;border-radius:8px;padding:8px 12px;margin-top:4px;line-height:1.65}
+.src .note{display:block;margin-top:4px}
+.opt .ol{display:block;font-weight:700}
+.opt .hint{display:block;font-size:13.5px;color:var(--muted);margin-top:2px;line-height:1.5}
+.opt.on .hint{color:#cfd6e2}
 .a3 b{color:var(--teal)}
 .ask{font-size:17px;font-weight:900;margin:16px 0 8px;line-height:1.5}
 .opts{display:grid;gap:8px}
@@ -213,13 +228,13 @@ function render(){
     <textarea id="r" placeholder="要改的話，請寫您會怎麼說這條規則"></textarea>`;
   }else if(c.type==='diff'||c.type==='sample'){
     h+=`<div class="ask">${esc(c.ask)}</div>`;a.v=a.v||{};
-    c.items.forEach((it,k)=>{h+=`<div class="item"><div class="s">${esc(it.s)}</div><div class="sg">${esc(it.sg)}</div>
+    c.items.forEach((it,k)=>{h+=`<div class="item">${c.type==='sample'?`<div class="lbl" style="margin-top:0">${esc(it.lab||it.sg)}</div><div class="s">${esc(it.s)}</div>`:`<div class="s">${esc(it.s)}</div><div class="sg">${esc(it.sg)}</div>`}
     <div class="opts row2">${itemOpts(c).map(([lab,v,cl])=>btn(cl,'data-v',v,a.v[k]===v,esc(lab)).replace('<button ',`<button data-k="${k}" `)).join('')}</div></div>`});
     h+=`<textarea id="r" placeholder="要改的地方，可以寫您會怎麼改（選填）"></textarea>`;
   }else if(c.type==='choose'){
     h+=`<div class="ask">${esc(c.ask)}</div><div class="opts">${c.options.map(o=>btn('left','data-v',o.key,a.v===o.key,
-      `${esc(o.label)}${String(c.recommend||'').split('+').includes(o.key)?'<span class="rec">建議</span>':''}`)).join('')}
-      ${btn('left','data-v','?',a.v==='?','不確定，請找別人看')}</div>
+      `<span class="ol">${esc(o.label)}${String(c.recommend||'')===o.key?'<span class="rec">建議</span>':''}</span>${o.hint?`<span class="hint">${esc(o.hint)}</span>`:''}`)).join('')}
+      ${btn('left','data-v','?',a.v==='?','<span class="ol">不確定，請找別人看</span><span class="hint">這張另外找人，不照建議硬改</span>')}</div>
     <textarea id="r" placeholder="一句理由（選填；有別的做法也可以寫在這裡）"></textarea>`;
   }else if(c.type==='thr'){
     a.steps=a.steps||[];const r=thrResult(c,a),k0=nextK(c,a),u=c.unit||'';
@@ -250,7 +265,7 @@ function showQuiz(){$('intro').hidden=true;$('done').hidden=true;$('quiz').hidde
 function ansText(c){
   const a=S.ans[c.id]||{};
   if(c.type==='thr'){const r=thrResult(c,a);return `${r&&r.doneSearch?thrText(c):'未完成'}${c.follow?`｜${c.follow_label||'追問'}：${a.f||'未答'}`:''}`}
-  if(c.type==='diff'||c.type==='sample'){const lab={};itemOpts(c).forEach(([l,v])=>lab[v]=l);return c.items.map((it,k)=>`${c.type==='sample'?it.sg:'第 '+(k+1)+' 句'}：${(a.v&&lab[a.v[k]])||'未答'}`).join('；')}
+  if(c.type==='diff'||c.type==='sample'){const lab={};itemOpts(c).forEach(([l,v])=>lab[v]=l);return c.items.map((it,k)=>`${c.type==='sample'?(it.lab||it.sg):'第 '+(k+1)+' 句'}：${(a.v&&lab[a.v[k]])||'未答'}`).join('；')}
   if(c.type==='choose'){if(a.v==='?')return '不確定，請找別人看';const o=c.options.find(o=>o.key===a.v);return o?o.label:'未答'}
   if(c.type==='pair'&&(a.v==='A'||a.v==='B'))return c[a.v+'lab']||a.v;
   return a.v||'未答';

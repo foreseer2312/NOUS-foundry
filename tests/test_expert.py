@@ -62,6 +62,21 @@ def test_decision_page_intro_and_options():
     assert [i['sg'] for i in h4['items']] == ['u2.research', 'u5.research', 'u6.research']
 
 
+def test_decision_cards_read_like_calibration_cards():
+    """決策卡比照判準卡：看得到原文、重查意見、建議改成（標出改了哪裡），選項說明選了會怎樣，不露出內部代號。"""
+    data = json.loads(re.search(r'id="data">(.*?)</script>', expert.render(expert.load_batch('decide-quantum')), re.S).group(1))
+    cards = {c['id']: c for c in data['cards']}
+    r10 = cards['quantum-R10']
+    assert all(k in r10['ctx'] for k in ('頁面上的原文', '重查的意見', '建議改成', '<ins>', '看來源原句'))
+    assert r10['where'].startswith('量子館 u1｜') and r10['title'].startswith('研究者還在問：')
+    assert [o['label'] for o in r10['options']] == ['照建議改', '維持原文', '請別人重讀來源'] and all(o['hint'] for o in r10['options'])
+    r3 = cards['quantum-R3']        # 查不到：沒有建議改寫，不能選「照建議改」；整道題照頁面排出來
+    assert [o['key'] for o in r3['options']] == ['2', '3'] and '頁面上的題目' in r3['ctx'] and '正解' not in r3['title']
+    assert cards['quantum-H2']['recommend'] == '1'          # 兩個建議時只標第一個，另一個寫在理由裡
+    blob = json.dumps(data['cards'], ensure_ascii=False)
+    assert not re.search(r'\bA3\b|E-SEMI-|quantum_v3:', blob)
+
+
 def test_artifact_url_from_slug():
     assert expert.artifact_url('eaef00df-502e-4661-90e4-0b8d4e119003') == 'https://claude.ai/artifact/W1cfr4KADv1ShA29cPzLS6'
     assert expert.artifact_url('9346e643-6fda-4438-8ac2-d7decf30b7ee') == 'https://claude.ai/artifact/KBp173f1XEWWSYDXaBJJ61'

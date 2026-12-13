@@ -78,8 +78,11 @@ python -m foundry expert stats                    # 各類別的一致率與放�
 - **回答怎麼生效**：找門檻的答案寫成 `R-teaching-ratio`，前提檢查（P1）改用專家的門檻；情境寫明理由（`teaching.yaml` 的 `reason`）
   而專家說寫了理由就可以時放行。教學值卡寫回 `reviewed`；「要改」照卡上的 `change` 開變更單；重匯入不會重複開單。
 - **放權**：`rules/calibration.yaml` 的類別與條件（事實與歷史、教學數值要連續兩批一致 ≥ 90%；前沿判斷、工作實況不放權）。
+- **決策卡的版面比照判準卡**：上方寫在哪一館、哪個單元、哪一段，標題用頁面上的那句話；重查卡分成「頁面上的原文」（重查的是一道題時，整題連選項、正解、說明排出來）、
+  「重查的意見」、「建議改成」（刪掉的字畫線、新加的字標色）、「看來源原句」（收合）；選項附一行「選了會怎樣」，沒有建議改寫時不給「照建議改」。
+  給專家看的文字不出現內部代號（A3 改稱 Agent、規範編號拿掉）。
 - 目前的連結：第 1 批判準卡 https://claude.ai/artifact/KBp173f1XEWWSYDXaBJJ61（手工版，程式可重產同一份）；
-  量子館決策卡 https://claude.ai/artifact/HXXH34giLDs5TqbQeJsiJM。
+  量子館決策卡 https://claude.ai/artifact/HXXH34giLDs5TqbQeJsiJM；半導體館決策卡 https://claude.ai/artifact/RK7CBpeLGNUEYEuypMRSAp。
 
 所有內容修改都走變更單（`foundry change propose｜apply｜export`）：格式和 artifact 的 `edit_version` 一樣，
 同一張單可以改 Git 裡的頁面（自動重抽、重跑關卡），也可以匯出給 agent 發布到線上的 artifact。

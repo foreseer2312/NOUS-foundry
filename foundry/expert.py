@@ -85,10 +85,162 @@ def _resolved_refs(root: Path) -> set[str]:
     return out
 
 
+# ---------- 決策卡：給專家看的樣子 ----------
+# 頁面上的區塊名稱（和原型上看到的一致）；決策卡的「在哪裡」用它，不露出內部路徑
+BLOCK_NAMES = {'start': '先從你會的開始', 'gap': '先用你會的，試一次', 'guess': '先猜', 'case': '案件', 'see': '今天的工作',
+               'num': '今天的工作', 'dec': '今天的工作', 'fix': '今天的工作', 'proof': '證據', 'close': '收尾', 'summary': '重點',
+               'frontier': '進階延伸', 'role': '工作實況', 'field': '現場在哪裡', 'research': '研究者還在問', 'more': '想多知道一點',
+               'tools': '工具', 'targets': '目標', 'bb': '主線', 'cross': '跨館', 'title': '單元名稱'}
+# 獨立重查的結論 → 問專家的一句話
+RECHECK_ASK = {'不精確': '另一個模型重查後，認為這段寫得不夠精確。您怎麼處理？',
+               '錯誤': '另一個模型重查後，認為這段寫錯了。您怎麼處理？',
+               '缺歸屬': '另一個模型重查後，認為這段沒寫出是誰說的、哪一年的事。您怎麼處理？',
+               '過期': '另一個模型重查後，認為這段已經過時。您怎麼處理？',
+               '查不到': '另一個模型找不到這段的出處。您怎麼處理？'}
+# 獨立重查卡的三個選項：短標籤＋選了會怎樣
+RECHECK_OPTS = {'1': ('照建議改', '開變更單把這段改掉，用到的題目自動重驗'),
+                '2': ('維持原文', '重查的意見不成立，這段不動'),
+                '3': ('請別人重讀來源', '交給第二位讀者看原始來源，再決定')}
+_CODE = re.compile(r'（E-[A-Z]+-\d+）')
+
+
+def _plain(t: str, agent: str = 'Agent') -> str:
+    """給專家看的文字：內部代號換成 Agent、拿掉規範編號。"""
+    return _CODE.sub('', re.sub(r'\bA3\b', agent, str(t or ''))).strip()
+
+
+def _excerpt(t: str, n: int = 24) -> str:
+    t = re.sub(r'\s+', ' ', t or '').strip()
+    return t if len(t) <= n else t[:n].rstrip('，、；。 ') + '…'
+
+
+def _recheck_parts(brief: str) -> dict:
+    """獨立重查卡的 brief（recheck.draft_decisions 固定格式）拆回各段：原文、結論、問題、建議、來源原句。"""
+    b = brief or ''
+    keys = ['原文：', '卡片：', '獨立重查：', '重查者查不到', '重查者建議改成：', '來源原句：']
+    pos = sorted((b.find(k), k) for k in keys if b.find(k) >= 0)
+    part = {}
+    for i, (at, k) in enumerate(pos):
+        nxt = pos[i + 1][0] if i + 1 < len(pos) else len(b)
+        part[k] = b[at + len(k) if k != '重查者查不到' else at:nxt].strip().rstrip('。').strip()
+    out = {'orig': (part.get('原文：') or '').strip('「」'), 'card': part.get('卡片：', ''), 'fix': part.get('重查者建議改成：', ''),
+           'verdict': '', 'problems': [], 'quote': '', 'cite': ''}
+    if '重查者查不到' in part:
+        out['verdict'] = '查不到'
+    elif '獨立重查：' in part:
+        v, _, rest = part['獨立重查：'].partition('。')
+        out['verdict'] = v.strip()
+        out['problems'] = [x.strip().rstrip('。') for x in re.split(r'[；]', rest) if x.strip()]
+    q = part.get('來源原句：', '')
+    if q:
+        k = q.rfind('」（')
+        if q.startswith('「') and k > 0:
+            out['quote'], out['cite'] = q[1:k], q[k + 2:].rstrip('）')
+        else:
+            out['quote'] = q
+    return out
+
+
+def _diff_html(old: str, new: str) -> tuple[str, str]:
+    """原文與建議改寫並排時，標出刪掉的字（<del>）和新加的字（<ins>）；差太多就不標。"""
+    import difflib
+    e = html.escape
+    sm = difflib.SequenceMatcher(None, old, new, autojunk=False)
+    if sm.ratio() < 0.45:
+        return e(old), e(new)
+    a, b = [], []
+    for op, i1, i2, j1, j2 in sm.get_opcodes():
+        if op == 'equal':
+            a.append(e(old[i1:i2])); b.append(e(new[j1:j2]))
+        else:
+            if i2 > i1:
+                a.append(f'<del>{e(old[i1:i2])}</del>')
+            if j2 > j1:
+                b.append(f'<ins>{e(new[j1:j2])}</ins>')
+    return ''.join(a), ''.join(b)
+
+
+def _place(h: Hall, uid: str) -> dict:
+    """內部的位置（頁面:路徑、事實卡編號、館:teaching:編號）→ 給人看的位置、主題與頁面上的原文。"""
+    seg = {s.uid: s for s in h.segments}
+    if uid in h.cards:
+        c = h.cards[uid]
+        return {'where': f'{h.name}｜事實卡', 'topic': c.title, 'text': c.title}
+    if ':teaching:' in uid:
+        tid = uid.rsplit(':', 1)[1]
+        t = next((x for x in h.teaching if x.get('id') == tid), {})
+        unit = t.get('unit', '')
+        return {'where': f'{h.name}{" " + unit if unit else ""}｜教學值', 'topic': f'教學值：{t.get("name", tid)}',
+                'text': (f'{t.get("name", "")}：頁面取 {t.get("value", "")}'.replace('**2', '²').replace('**3', '³') if t else '')}
+    page, _, path = uid.partition(':')
+    s = seg.get(uid)
+    it = next((i for i in h.items if i.page == page and i.path == path), None)
+    text = s.text if s else (it.stem if it else ' ／ '.join(x.text for x in h.segments if x.uid.startswith(uid + '.'))[:400])
+    qhtml = ''
+    if it and not s:                      # 一道題：題目、選項（標出正解）、說明，照頁面上的樣子排
+        e = html.escape
+        ans = (f'<ol class="qo">' + ''.join(f'<li{" class=ok" if k == it.answer else ""}>{e(str(o))}</li>' for k, o in enumerate(it.options)) + '</ol>'
+               if it.options else (f'<p class="note">正解：{e(str(it.answer))}{" " + e(it.unit_label) if it.unit_label else ""}</p>' if it.answer not in (None, '') else ''))
+        qhtml = f'<div class="quote"><b>{e(it.stem)}</b>{ans}' + (f'<p class="note">說明：{e(it.why)}</p>' if it.why else '') + '</div>'
+    m = re.match(r'(u\d+)\.([a-z]+)', path)
+    if m:
+        unit, block = m.groups()
+        ut = next((x.text for x in h.segments if x.uid == f'{page}:{unit}.title'), '')
+        label = BLOCK_NAMES.get(block, '')
+        return {'where': '｜'.join(x for x in (f'{h.name} {unit}', ut, label) if x),
+                'topic': f'{label}：{_excerpt(text)}' if label else _excerpt(text), 'text': text, 'html': qhtml}
+    if re.match(r'g\d+', path):
+        return {'where': f'{h.name}｜每日一猜 {path}', 'topic': f'每日一猜：{_excerpt(text)}', 'text': text, 'html': qhtml}
+    return {'where': h.name, 'topic': _excerpt(text) or uid, 'text': text, 'html': qhtml}
+
+
+def _recheck_card(h: Hall, d: dict) -> dict:
+    """獨立重查卡：原文、重查意見、建議改成（標出改了哪裡）、來源原句，各放一塊。"""
+    p = _recheck_parts(d.get('brief', ''))
+    pl = _place(h, d.get('source', ''))
+    orig = p['orig'] or pl['text'] or p['card']
+    e = html.escape
+    blocks = []
+    if p['fix'] and orig:
+        old_h, new_h = _diff_html(orig, p['fix'])
+    else:
+        old_h, new_h = e(orig), e(p['fix'])
+    if pl.get('html'):                    # 重查的是一道題：整題照頁面排（題目、選項、說明），建議不做逐字比對
+        blocks.append(f'<div class="lbl">頁面上的題目</div>{pl["html"]}')
+        new_h = e(p['fix'])
+    elif orig:
+        lab = '事實卡的說法' if d.get('source') in h.cards else '頁面上的原文'
+        blocks.append(f'<div class="lbl">{lab}</div><div class="quote">{old_h}</div>')
+    v = p['verdict'] or '有意見'
+    if v == '查不到':
+        blocks.append('<div class="lbl">重查的意見</div><p><span class="vd">查不到出處</span> 要另一位讀者重讀原始來源，才能下結論。</p>')
+    else:
+        probs = ''.join(f'<li>{e(_plain(x))}</li>' for x in p['problems'])
+        blocks.append(f'<div class="lbl">重查的意見</div><p><span class="vd">{e(v)}</span></p>' + (f'<ul>{probs}</ul>' if probs else ''))
+    if p['fix']:
+        blocks.append(f'<div class="lbl">建議改成</div><div class="quote new">{new_h}</div>')
+    if p['quote']:
+        blocks.append(f'<details><summary>看來源原句</summary><div class="src">「{e(p["quote"])}」'
+                      + (f'<span class="note">{e(p["cite"])}</span>' if p['cite'] else '') + '</div></details>')
+    opts = []
+    for o in d.get('options', []):
+        k = str(o['key'])
+        if k == '1' and not p['fix']:
+            continue                      # 沒有建議改寫，「照建議改」不能選
+        lab, hint = RECHECK_OPTS.get(k, (o['label'], ''))
+        if k == '2' and p['verdict'] == '查不到':
+            hint = '您確認原文沒問題，這段不動'
+        opts.append({'key': k, 'label': lab, 'hint': hint})
+    return {'where': pl['where'], 'title': pl['topic'], 'ctx': ''.join(blocks), 'options': opts,
+            'ask': RECHECK_ASK.get(p['verdict'], '這一項怎麼處理？')}
+
+
 def decision_cards(h: Hall, units: list[Unit] | None = None, expert: str | None = None,
                    skip: set[str] = frozenset(), only: list[str] | None = None) -> list[dict]:
-    """把一館待決定的決策卡轉成作答頁的卡。"""
+    """把一館待決定的決策卡轉成作答頁的卡：版面比照判準卡，看得到原文、意見與建議，選項說明選了會怎樣。"""
     agent = settings().get('agent', 'Agent')
+    short = agent.split('（')[0]
+    seg = {s.path: s.text for s in h.segments}
     out = []
     for d in decide.pending(h):
         ref = f'{h.key}/{d["id"]}'
@@ -97,26 +249,40 @@ def decision_cards(h: Hall, units: list[Unit] | None = None, expert: str | None 
         if expert and expert not in (d.get('to') or ''):
             continue
         rec = d.get('recommend') or {}
-        opts = [{'key': str(o['key']), 'label': o['label']} for o in d.get('options', [])]
+        opts = [{'key': str(o['key']), 'label': _plain(o['label'], short)} for o in d.get('options', [])]
         label = {o['key']: o['label'] for o in opts}
         keys = [k for k in str(rec.get('key') or '').split('+') if k]
+        why = _plain(rec.get('why', ''), short)
         if keys and all(k in label for k in keys):
-            says = '建議' + '，再'.join(f'{"選" if i == 0 else "做"}「{label[k]}」' for i, k in enumerate(keys)) + f'。{rec.get("why", "")}'
+            says = f'建議選「{label[keys[0]]}」。{why}'
         elif rec.get('key'):
-            says = f'建議：{rec["key"]}。{rec.get("why", "")}'
+            says = f'建議：{_plain(rec["key"], short)}。{why}'
         else:
-            says = rec.get('why', '')
+            says = why
         impact = decide._impact_line(h, d, units)
-        ctx = f'<p>{html.escape(d.get("brief", ""))}</p>' + (f'<p class="note">{html.escape(impact)}</p>' if impact else '')
-        card = {'id': f'{h.key}-{d["id"]}', 'ref': ref, 'hall': h.key, 'to': d.get('to', ''), 'where': f'{h.name}｜決策卡 {d["id"]}｜給 {d.get("to", "")}',
-                'title': d['title'], 'ctx': ctx, 'agent': {'says': f'{says}（{rec.get("by", agent)}）' if says else ''},
-                'category': d.get('category', ''), 'covers': [f'{h.key}:{c}' for c in d.get('covers', [])]}
-        if d.get('kind') == 'sample':
-            segs = {s.path: s.text for s in h.segments}
-            card.update(type='sample', ask='逐段回答：可以嗎？', opts=opts,
-                        items=[{'s': segs.get(p, '（找不到這段內容）'), 'sg': p, 'key': p} for p in d.get('sample', [])])
+        to = d.get('to', '')
+        card = {'id': f'{h.key}-{d["id"]}', 'ref': ref, 'hall': h.key, 'to': to,
+                'agent': {'says': says}, 'category': d.get('category', ''),
+                'covers': [f'{h.key}:{c}' for c in d.get('covers', [])]}
+        if d.get('origin') == 'recheck':
+            rc = _recheck_card(h, d)
+            card.update(type='choose', title=rc['title'], ask=rc['ask'], options=rc['options'], recommend='',
+                        ctx=rc['ctx'] + (f'<p class="note">{html.escape(impact)}</p>' if impact else ''),
+                        where=rc['where'] + (f'｜請{to}看' if to and to != '專家' and not to.startswith('第二位讀者') else ''))
         else:
-            card.update(type='choose', ask='這一項怎麼處理？', options=opts, recommend=rec.get('key', ''))
+            shown = ''.join(f'<div class="quote">{html.escape(seg[p])}</div>' for p in d.get('show', []) if p in seg)
+            ctx = (f'<p>{html.escape(_plain(d.get("brief", ""), short))}</p>'
+                   + (f'<div class="lbl">頁面上的原文</div>{shown}' if shown else '')
+                   + (f'<p class="note">{html.escape(impact)}</p>' if impact else ''))
+            card.update(title=_plain(d['title'], short), ctx=ctx,
+                        where='｜'.join(x for x in (h.name, d.get('category', ''), f'請{to}看' if to and to != '專家' else '') if x))
+            if d.get('kind') == 'sample':
+                card.update(type='sample', ask='逐段回答：可以嗎？', opts=opts,
+                            items=[{'s': seg.get(p, '（找不到這段內容）'), 'sg': p, 'key': p,
+                                    'lab': _place(h, next((x.uid for x in h.segments if x.path == p), p))['where'].replace(h.name + ' ', '')}
+                                   for p in d.get('sample', [])])
+            else:
+                card.update(type='choose', ask='這一項怎麼處理？', options=opts, recommend=keys[0] if keys else '')
         out.append(card)
     return out
 
@@ -217,7 +383,7 @@ def page_data(b: dict, root: Path = ROOT) -> dict:
         a = c.get('agent') or {}
         pc['says'], pc['conf'] = a.get('says', ''), a.get('conf', '')
         if c.get('items'):
-            pc['items'] = [{'s': it['s'], 'sg': it.get('sg', '')} for it in c['items']]
+            pc['items'] = [{'s': it['s'], 'sg': it.get('sg', ''), **({'lab': it['lab']} if it.get('lab') else {})} for it in c['items']]
         page_cards.append(pc)
     call = b.get('call', '您')
     headline = b.get('headline') or ('請您校準 Agent（知識內容專家）的判準' if kind == 'calibration' else '請您裁決產線解不了的項目')

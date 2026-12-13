@@ -11,18 +11,20 @@
     - {key: '3', label: 改成接近量測的數字並重設題目}
   recommend: {key: '2', by: A3, why: 改一句話就能讓情境合理，題目與算式都不用動。}
   covers: [u3.case, u3.num, u3.dec, u3.proof, u3.close]
+  show: ['u3.num[0].t']
   cards: [F-QC-0013]
   teaching: [T2]
   status: pending
 - id: H2
   to: 林教授或 1 到 2 位量子工程師
-  title: 工作實況：職缺句（8 處同一句）、誤差更正句、製造商句、八個單元的工作卡
-  brief: 都沒有第一級來源。A3 查到 2026 年 7 月廣達、緯創開缺等報導，方向大致對，但只有新聞。
+  title: 工作實況：職缺、誤差更正、製造商這幾句和八張工作卡，沒有第一手來源
+  brief: 職缺句（八個單元同一句）、誤差更正句、製造商句，以及八個單元的工作卡，都沒有第一手來源。A3 查到 2026 年 7 月廣達、緯創開缺等報導，方向大致對，但只有新聞。A3 的改寫：職缺句前面加上「截至 2026 年，」。
+  show: [u1.role.uCo, u6.field, u3.field]
   options:
     - {key: '1', label: 照 A3 的改寫加年份後放行}
     - {key: '2', label: 等訪談後再放行}
     - {key: '3', label: 先拿掉沒來源的句子}
-  recommend: {key: '1+2', by: A3, why: (1) 先上、(2) 補做：把職缺句改成帶 2026 年的版本，工作卡另排訪談。}
+  recommend: {key: '1+2', by: A3, why: 職缺句加上年份先放行；工作卡另排工程師訪談，之後再補。}
   covers: ['u*.role']
   status: pending
 - id: H3
