@@ -1,0 +1,40 @@
+{
+ "by": "sim:gemini",
+ "model": "gemini-3.8-flash",
+ "at": "2026-12-14",
+ "answers": {
+  "quantum-H2": {
+   "answer": "?",
+   "reason": "工作卡、職缺與在地維護實況缺乏論文或官方規格等第一手來源佐證，無法引出原句支持放行或修改，依規則答不確定並請外部專家判定。",
+   "quote": "",
+   "url": "",
+   "confidence": "中"
+  },
+  "quantum-H4": {
+   "answer": {
+    "0": "ok",
+    "1": "ok",
+    "2": "ok"
+   },
+   "reason": "三段描述在物理事實、工程瓶頸、前沿年份（2025 年超導 transmon 相干時間突破 1 毫秒）與教學提問意識上均完全正確且精確。",
+   "quote": "For our best qubit, we achieve a Qavg of 1.5 × 107, reaching a maximum Q of 2.5 × 107, corresponding to a lifetime (T1) up to 1.68 ms. ... The tantalum-on-silicon platform comprises a simple material stack that can potentially be fabricated at the wafer scale and therefore can be readily translated to large-scale quantum processors.",
+   "url": "https://doi.org/10.1038/s41586-025-09687-4",
+   "confidence": "高"
+  },
+  "quantum-R1": {
+   "answer": "2",
+   "reason": "事實卡原文並未提及「雷射微調頻率」，且其陳述與中研院官方新聞完全相符，重查意見不成立且屬個人補充偏好。",
+   "quote": "中央研究院今（10）日發表量子電腦晶片製程科學研發成果，不僅成功以8吋晶圓機台製作高品質超導量子位元，也揭牌國內首座量子晶片製程研發平台與量子計算測試平台。",
+   "url": "https://www.sinica.edu.tw/news_content/55/3181",
+   "confidence": "高"
+  },
+  "quantum-R2": {
+   "answer": "1",
+   "reason": "卡諾在 1824 年雖提出可逆循環極限原理，但明確表示尚不知道動力與溫差的具體數學關係，將絕對溫度的效率公式直接歸於卡諾並不符合史實，應照建議修正。",
+   "quote": "Dans la chute du calorique la puissance motrice augmente sans doute avec la différence de température entre le corps chaud et le corps froid ; mais nous ignorons si elle est proportionnelle à cette différence.",
+   "url": "https://journals.openedition.org/bibnum/858",
+   "confidence": "高"
+  }
+ },
+ "errors": {}
+}
