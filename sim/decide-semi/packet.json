@@ -1,0 +1,338 @@
+[
+ {
+  "id": "semi-R1",
+  "type": "choose",
+  "kind": "決策卡",
+  "where": "半導體館｜事實卡",
+  "title": "室溫下的熱力學底線",
+  "context": "【事實卡的說法】\n室溫下的熱力學底線\n【重查的意見】\n不精確\n・內文混入了與蘭道爾熱力學極限無關的量子穿隧機率題目（厚度從 2 nm 變 1 nm，穿隧機率變成幾倍），且該題目缺少位能障高度等參數\n・說法標註之數字清單包含 59.5（通常指室溫 300 K 下次臨界擺幅的熱力學極限 59.5 mV/dec），但正文完全未出現該數字與相關說明\n【建議改成】\n蘭道爾原理本身的敘述與計算皆正確（300 K 下 kT ln2 約為 2.87 × 10⁻²¹ J）。建議刪除混入的穿隧機率題目；若欲保留數字 59.5，應在正文補充室溫 300 K 下電晶體次臨界擺幅的玻茲曼極限約為 59.5 mV/dec，否則應自數字清單移除 59.5\n【看來源原句】\n「This logical irreversibility is associated with physical irreversibility and requires a minimal heat generation, per machine cycle, typically of the order of kT for each irreversible function.」Rolf Landauer, 'Irreversibility and Heat Generation in the Computing Process', IBM Journal of Research and Development, 5(3), pp. 183-191 (1961)\n這張卡決定前，1 個其他項目（卡片、教學值、段落）暫停放行。",
+  "ask": "另一個模型重查後，認為這段寫得不夠精確。您怎麼處理？",
+  "format": "選項的 key（例如 \"1\"），拿不準就答 \"?\"",
+  "options": [
+   {
+    "key": "1",
+    "label": "照建議改",
+    "hint": "開變更單把這段改掉，用到的題目自動重驗"
+   },
+   {
+    "key": "2",
+    "label": "維持原文",
+    "hint": "重查的意見不成立，這段不動"
+   },
+   {
+    "key": "3",
+    "label": "請別人重讀來源",
+    "hint": "交給第二位讀者看原始來源，再決定"
+   },
+   {
+    "key": "?",
+    "label": "不確定，請找別人看"
+   }
+  ],
+  "evidence": [
+   {
+    "card": "F-SEMI-0015",
+    "claim": "室溫下的熱力學底線",
+    "quote": "",
+    "quote_ref": "",
+    "url": "",
+    "checked": ""
+   }
+  ]
+ },
+ {
+  "id": "semi-R2",
+  "type": "choose",
+  "kind": "決策卡",
+  "where": "半導體館｜事實卡",
+  "title": "微影解析度",
+  "context": "【事實卡的說法】\n微影解析度\n【重查的意見】\n不精確\n・「半間距 35.7 nm」是特定條件（DUV 浸潤式微影 λ = 193 nm、NA = 1.35）下算出的極限值，說法中未標註任何波長與 NA 條件即寫入通論原理中，會誤導讀者以為此數值為普遍常數\n・起草者所附網址與原句為 High-NA EUV 機台（TWINSCAN EXE:5000，解析度 8 nm），與內文所引用的 193 nm 浸潤式計算案例（35.7 nm）彼此脫節且不匹配\n【建議改成】\n將「最小週期變成 p = λ ／ (2NA)，半間距 35.7 nm——這就是 k₁ = 0.25 的由來」改寫為「最小週期變成 p = λ ／ (2NA)，對應半間距為 p / 2 = 0.25λ ／ NA——這就是單次曝光物理極限 k₁ = 0.25 的由來（例如波長 193 nm、NA 1.35 的浸潤式機台極限半間距即約為 35.7 nm）」，並更新相應來源連結\n【看來源原句】\n「With fully tilted illumination, only the zero order and one first order are needed, the two can sit at opposite edges of the pupil, and the minimum pitch halves to λ/(2·NA). Half of that pitch is 0.25·λ/NA. ... At 193 nm and NA 1.35 that works out to about 35.7 nm half pitch.」https://safeguard.sh/guides/photolithography/ (Photolithography Explained: Contact Printing to DUV Immersion and Overlay)；另見 ASML: https://www.asml.com/en/technology/all-about-microchips/the-rayleigh-criterion\n這張卡決定前，1 個其他項目（卡片、教學值、段落）暫停放行。",
+  "ask": "另一個模型重查後，認為這段寫得不夠精確。您怎麼處理？",
+  "format": "選項的 key（例如 \"1\"），拿不準就答 \"?\"",
+  "options": [
+   {
+    "key": "1",
+    "label": "照建議改",
+    "hint": "開變更單把這段改掉，用到的題目自動重驗"
+   },
+   {
+    "key": "2",
+    "label": "維持原文",
+    "hint": "重查的意見不成立，這段不動"
+   },
+   {
+    "key": "3",
+    "label": "請別人重讀來源",
+    "hint": "交給第二位讀者看原始來源，再決定"
+   },
+   {
+    "key": "?",
+    "label": "不確定，請找別人看"
+   }
+  ],
+  "evidence": [
+   {
+    "card": "F-SEMI-0016",
+    "claim": "微影解析度",
+    "quote": "will provide 8 nm resolution",
+    "quote_ref": "",
+    "url": "https://www.asml.com/products/euv-lithography-systems/twinscan-exe-5000",
+    "checked": "2026-12-12"
+   }
+  ]
+ },
+ {
+  "id": "semi-R3",
+  "type": "choose",
+  "kind": "決策卡",
+  "where": "半導體館｜每日一猜 g11",
+  "title": "每日一猜：現在主流的 12 吋晶圓，直徑大約多長？",
+  "context": "【頁面上的題目】\n現在主流的 12 吋晶圓，直徑大約多長？\n・約 12 公分\n・（頁面標的正解）約 30 公分\n・約 60 公分\n說明：12 吋大約是 30 公分，也就是 300 毫米，差不多一個大披薩的大小。\n【重查的意見】\n不精確\n・「現在主流」屬於隨時間變化的動態說法，未標註年份或產業機構（如 SEMI）的統計歸屬\n・起草者所附事實卡 F-SEMI-0004 未列出任何來源與原句，且 F-SEMI-0002（Intel 4004）與本題內容不相干\n【建議改成】\n題目改為：「目前（截至 2020 年代）半導體主流的 12 吋（300 毫米）晶圓，直徑大約多長？」\n【看來源原句】\n「SEMI M1: Specification for Polished Single Crystal Silicon Wafers specifies the nominal diameter of 300 mm wafers (commonly referred to as 12-inch wafers) as 300.0 ± 0.2 mm.」SEMI Standards (SEMI M1)\n這張卡決定前，1 題暫停放行。",
+  "ask": "另一個模型重查後，認為這段寫得不夠精確。您怎麼處理？",
+  "format": "選項的 key（例如 \"1\"），拿不準就答 \"?\"",
+  "options": [
+   {
+    "key": "1",
+    "label": "照建議改",
+    "hint": "開變更單把這段改掉，用到的題目自動重驗"
+   },
+   {
+    "key": "2",
+    "label": "維持原文",
+    "hint": "重查的意見不成立，這段不動"
+   },
+   {
+    "key": "3",
+    "label": "請別人重讀來源",
+    "hint": "交給第二位讀者看原始來源，再決定"
+   },
+   {
+    "key": "?",
+    "label": "不確定，請找別人看"
+   }
+  ]
+ },
+ {
+  "id": "semi-R4",
+  "type": "choose",
+  "kind": "決策卡",
+  "where": "半導體館 u5｜教學值",
+  "title": "教學值：電子遷移率",
+  "context": "【頁面上的原文】\n電子遷移率：頁面取 1200 cm²/V/s\n【重查的意見】\n查不到出處 要另一位讀者重讀原始來源，才能下結論。",
+  "ask": "另一個模型找不到這段的出處。您怎麼處理？",
+  "format": "選項的 key（例如 \"1\"），拿不準就答 \"?\"",
+  "options": [
+   {
+    "key": "2",
+    "label": "維持原文",
+    "hint": "您確認原文沒問題，這段不動"
+   },
+   {
+    "key": "3",
+    "label": "請別人重讀來源",
+    "hint": "交給第二位讀者看原始來源，再決定"
+   },
+   {
+    "key": "?",
+    "label": "不確定，請找別人看"
+   }
+  ]
+ },
+ {
+  "id": "semi-R5",
+  "type": "choose",
+  "kind": "決策卡",
+  "where": "半導體館 u1｜教學值",
+  "title": "教學值：晶片功耗情境的節點電容與切換比例",
+  "context": "【頁面上的原文】\n晶片功耗情境的節點電容與切換比例：頁面取 1 fF\n【重查的意見】\n查不到出處 要另一位讀者重讀原始來源，才能下結論。",
+  "ask": "另一個模型找不到這段的出處。您怎麼處理？",
+  "format": "選項的 key（例如 \"1\"），拿不準就答 \"?\"",
+  "options": [
+   {
+    "key": "2",
+    "label": "維持原文",
+    "hint": "您確認原文沒問題，這段不動"
+   },
+   {
+    "key": "3",
+    "label": "請別人重讀來源",
+    "hint": "交給第二位讀者看原始來源，再決定"
+   },
+   {
+    "key": "?",
+    "label": "不確定，請找別人看"
+   }
+  ]
+ },
+ {
+  "id": "semi-R6",
+  "type": "choose",
+  "kind": "決策卡",
+  "where": "半導體館 u2｜教學值",
+  "title": "教學值：LDO 封裝熱阻 θJA",
+  "context": "【頁面上的原文】\nLDO 封裝熱阻 θJA：頁面取 200 delta_degC/W\n【重查的意見】\n查不到出處 要另一位讀者重讀原始來源，才能下結論。",
+  "ask": "另一個模型找不到這段的出處。您怎麼處理？",
+  "format": "選項的 key（例如 \"1\"），拿不準就答 \"?\"",
+  "options": [
+   {
+    "key": "2",
+    "label": "維持原文",
+    "hint": "您確認原文沒問題，這段不動"
+   },
+   {
+    "key": "3",
+    "label": "請別人重讀來源",
+    "hint": "交給第二位讀者看原始來源，再決定"
+   },
+   {
+    "key": "?",
+    "label": "不確定，請找別人看"
+   }
+  ]
+ },
+ {
+  "id": "semi-R7",
+  "type": "choose",
+  "kind": "決策卡",
+  "where": "半導體館 u6｜教學值",
+  "title": "教學值：蝕刻機保養後的壓升規格",
+  "context": "【頁面上的原文】\n蝕刻機保養後的壓升規格：頁面取 0.5 millitorr/minute\n【重查的意見】\n查不到出處 要另一位讀者重讀原始來源，才能下結論。",
+  "ask": "另一個模型找不到這段的出處。您怎麼處理？",
+  "format": "選項的 key（例如 \"1\"），拿不準就答 \"?\"",
+  "options": [
+   {
+    "key": "2",
+    "label": "維持原文",
+    "hint": "您確認原文沒問題，這段不動"
+   },
+   {
+    "key": "3",
+    "label": "請別人重讀來源",
+    "hint": "交給第二位讀者看原始來源，再決定"
+   },
+   {
+    "key": "?",
+    "label": "不確定，請找別人看"
+   }
+  ]
+ },
+ {
+  "id": "semi-R8",
+  "type": "choose",
+  "kind": "決策卡",
+  "where": "半導體館 u0｜入門：從沙子到晶圓｜研究者還在問",
+  "title": "研究者還在問：電晶體的通道已經薄到只剩幾十層原子。少一層、多一…",
+  "context": "【頁面上的原文】\n電晶體的通道已經薄到只剩幾十層原子。少一層、多一層都會改變電性，怎麼量、怎麼控制每一層原子？\n【重查的意見】\n不精確\n・「已經薄到只剩幾十層原子」屬於隨時間與製程技術演進的說法，未標註年份或先進製程世代（如 2020 年代奈米片/GAA 電晶體）\n・起草者未提供事實卡以供核對宣稱出處與原始數據依據\n【建議改成】\n到了 2020 年代先進製程，電晶體的通道厚度已縮減至僅約幾十層原子。少一層、多一層都會改變電性，怎麼量、怎麼控制每一層原子？\n【看來源原句】\n「通道做成幾片疊起來的薄片，閘極連片和片之間都填進去，四面包住……它在2020 年代、大約新聞說的3 奈米、2 奈米前後才開始量產。……1 奈米只排得下幾個矽原子」fab24hr《電晶體還能多小：從「幾奈米」到「埃米世代」》及先進半導體元件物理（GAA 奈米片通道厚度約 5 nm，約合數十層原子\n這張卡決定前，1 個其他項目（卡片、教學值、段落）暫停放行。",
+  "ask": "另一個模型重查後，認為這段寫得不夠精確。您怎麼處理？",
+  "format": "選項的 key（例如 \"1\"），拿不準就答 \"?\"",
+  "options": [
+   {
+    "key": "1",
+    "label": "照建議改",
+    "hint": "開變更單把這段改掉，用到的題目自動重驗"
+   },
+   {
+    "key": "2",
+    "label": "維持原文",
+    "hint": "重查的意見不成立，這段不動"
+   },
+   {
+    "key": "3",
+    "label": "請別人重讀來源",
+    "hint": "交給第二位讀者看原始來源，再決定"
+   },
+   {
+    "key": "?",
+    "label": "不確定，請找別人看"
+   }
+  ]
+ },
+ {
+  "id": "semi-R9",
+  "type": "choose",
+  "kind": "決策卡",
+  "where": "半導體館 u3｜元件工程師｜研究者還在問",
+  "title": "研究者還在問：負電容的構想在 2008 年提出，2017 年已…",
+  "context": "【頁面上的原文】\n負電容的構想在 2008 年提出，2017 年已有二維材料元件量到遠低於 60 mV/dec 的擺幅。下一關：怎麼讓穿隧電晶體的電流夠大、讓負電容又穩又能量產？\n【重查的意見】\n缺歸屬\n・「負電容的構想在 2008 年提出」未指明提出者為學者沙拉胡丁（Sayeef Salahuddin）與達塔（Supriyo Datta）\n・「2017 年已有二維材料元件量到……擺幅」未指明是負電容元件且缺少實驗團隊歸屬（如杜克大學或普渡大學研究團隊）\n・前文完全未提及「穿隧電晶體」，末句突然出現該技術挑戰，語意跳躍且缺乏背景交代\n【建議改成】\n學者沙拉胡丁（Sayeef Salahuddin）與達塔（Supriyo Datta）於 2008 年提出利用負電容突破電晶體物理極限的構想，2017 年杜克大學等團隊已成功在二維材料負電容元件量得低於 60 mV/dec 的擺幅。然而新技術仍面臨挑戰：如何讓穿隧電晶體的電流夠大，以及如何讓負電容電晶體既穩定又能量產？\n【看來源原句】\n「Sayeef Salahuddin and Supriyo Datta proposed the idea of including ferroelectric in MOSFET gate stack... (2008); In 2017, 2D MoS2 steep-slope and hysteresis-free NC-FETs were demonstrated by careful capacitance matching design.」Nano Letters (2008, 8(2), 405–410) & arXiv:1903.03062 / Nano Letters (2017, 17(8), 4801–4806)\n這張卡決定前，1 個其他項目（卡片、教學值、段落）暫停放行。",
+  "ask": "另一個模型重查後，認為這段沒寫出是誰說的、哪一年的事。您怎麼處理？",
+  "format": "選項的 key（例如 \"1\"），拿不準就答 \"?\"",
+  "options": [
+   {
+    "key": "1",
+    "label": "照建議改",
+    "hint": "開變更單把這段改掉，用到的題目自動重驗"
+   },
+   {
+    "key": "2",
+    "label": "維持原文",
+    "hint": "重查的意見不成立，這段不動"
+   },
+   {
+    "key": "3",
+    "label": "請別人重讀來源",
+    "hint": "交給第二位讀者看原始來源，再決定"
+   },
+   {
+    "key": "?",
+    "label": "不確定，請找別人看"
+   }
+  ]
+ },
+ {
+  "id": "semi-R10",
+  "type": "choose",
+  "kind": "決策卡",
+  "where": "半導體館 u2｜類比 IC 設計工程師｜進階延伸",
+  "title": "進階延伸：1932 年提出的穩定判據，到今天仍是類比與控制…",
+  "context": "【頁面上的原文】\n1932 年提出的穩定判據，到今天仍是類比與控制工程師的必修。\n【重查的意見】\n不精確\n・「到今天」屬於隨時間改變的相對時間詞，未明確標註具體年份\n【建議改成】\n1932 年提出的穩定判據，長年以來（截至 2020 年代）仍是類比與控制工程領域的核心必修內容\n【看來源原句】\n「The Nyquist stability criterion is widely used in electronics and control system engineering, as well as other fields, for designing and analyzing systems with feedback.」Wikipedia: Nyquist stability criterion（參照 Nyquist, H., 1932, 'Regeneration Theory', Bell System Technical Journal",
+  "ask": "另一個模型重查後，認為這段寫得不夠精確。您怎麼處理？",
+  "format": "選項的 key（例如 \"1\"），拿不準就答 \"?\"",
+  "options": [
+   {
+    "key": "1",
+    "label": "照建議改",
+    "hint": "開變更單把這段改掉，用到的題目自動重驗"
+   },
+   {
+    "key": "2",
+    "label": "維持原文",
+    "hint": "重查的意見不成立，這段不動"
+   },
+   {
+    "key": "3",
+    "label": "請別人重讀來源",
+    "hint": "交給第二位讀者看原始來源，再決定"
+   },
+   {
+    "key": "?",
+    "label": "不確定，請找別人看"
+   }
+  ]
+ },
+ {
+  "id": "semi-R11",
+  "type": "choose",
+  "kind": "決策卡",
+  "where": "半導體館 u6｜設備工程師｜案件",
+  "title": "案件：壓力為什麼會自己升上來？是漏氣還是別的原因？現在…",
+  "context": "【頁面上的原文】\n壓力為什麼會自己升上來？是漏氣還是別的原因？現在該怎麼處理？\n【重查的意見】\n查不到出處 要另一位讀者重讀原始來源，才能下結論。\n這張卡決定前，1 個其他項目（卡片、教學值、段落）暫停放行。",
+  "ask": "另一個模型找不到這段的出處。您怎麼處理？",
+  "format": "選項的 key（例如 \"1\"），拿不準就答 \"?\"",
+  "options": [
+   {
+    "key": "2",
+    "label": "維持原文",
+    "hint": "您確認原文沒問題，這段不動"
+   },
+   {
+    "key": "3",
+    "label": "請別人重讀來源",
+    "hint": "交給第二位讀者看原始來源，再決定"
+   },
+   {
+    "key": "?",
+    "label": "不確定，請找別人看"
+   }
+  ]
+ }
+]

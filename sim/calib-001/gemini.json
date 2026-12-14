@@ -1,0 +1,86 @@
+{
+ "by": "sim:gemini",
+ "model": "gemini-3.8-flash",
+ "at": "2026-12-14",
+ "answers": {
+  "c1": {
+   "answer": {
+    "max": 3,
+    "follow": "可以"
+   },
+   "reason": "在未說明原因時放大 3 倍尚在工程保守餘裕與額外耗散的可接受範圍，但 10 倍已跨越物理數量級；若明確標註熱錨定不良，則 20 至 40 倍的熱洩漏完全符合低溫工程的實際故障情境。",
+   "quote": "The passive heat load of stainless steel and NbTi coaxial cables and the active load due to signal dissipation are measured, validating our robust and extensible concept for thermal anchoring of attenuators, cables, and other microwave components.",
+   "url": "https://doi.org/10.1140/epjqt/s40507-019-0072-0",
+   "confidence": "高"
+  },
+  "c3": {
+   "answer": "可以",
+   "reason": "這組數值（0.7 V、3 GHz、10¹⁰ 節點、1 fF 電容與 1% 切換率）在物理數量級上完全符合先進製程高效能處理器的典型參數，動態功耗約 73.5 W 略超 60 W 預算的設定亦符合工程教學的情境設計需求。",
+   "quote": "Supply voltage V : CMOS processors can potentially be run at significantly below the roughly 0.7 V of today",
+   "url": "https://arxiv.org/abs/2312.08861",
+   "confidence": "高"
+  },
+  "c4": {
+   "answer": "可以",
+   "reason": "單串鋰電池滿電 4.2 V 降至 1.8 V、小型封裝熱阻約 200 °C/W 且接面溫度上限為 125 °C，皆完全符合手機電源設計的典型參數與散熱計算情境。",
+   "quote": "maximum junction temperature is 125°C. The junction to ambient thermal resistance, θJA, is layout dependent. For TSOT-23-5 package, the thermal resistance, θJA, is 230.6°C/W on a standard JEDEC 51-7 four-layer thermal test board.",
+   "url": "https://www.richtek.com/assets/product_file/RT9077/DS9077-03.pdf",
+   "confidence": "高"
+  },
+  "c5": {
+   "answer": "可以",
+   "reason": "半導體蝕刻腔體壓升率規格要求低於 0.5 mTorr/min 相當常見且合理，且壓升若呈恆定直線上升未減緩，代表大氣持續漏入（real leak），不同於釋氣（outgassing）會隨時間趨於平緩飽和。",
+   "quote": "If the pressure continues to rise at a steady rate over time, you've got a leak, and it's time to go into leak detection mode in order to find and fix the leak. If the rate of pressure rise begins to slowly tail off, though, the cause of the deviation from normal in the pumpdown curve is an internal gas load that would fall under the broad heading of “outgassing.”",
+   "url": "https://www.lesker.com/newweb/vacuum_valves/tech_valves_1.cfm",
+   "confidence": "高"
+  },
+  "c6": {
+   "answer": "B",
+   "reason": "朗繆爾於1928年提出「電漿」一詞，而電漿與器壁鞘層的系統性理論分區是他與同事湯克斯（Lewi Tonks）於1929年才進一步發表的，A選項將兩者皆綁定於1928年朗繆爾一人並不符合史實。",
+   "quote": "The introduction of the terms sheath in 1923 and plasma in 1928 by Langmuir is described, followed by their use in the Tonks and Langmuir theory of the positive column at low pressures in 1929.",
+   "url": "https://doi.org/10.1088/0963-0252/18/1/014004",
+   "confidence": "高"
+  },
+  "c7": {
+   "answer": "可以",
+   "reason": "內文準確概述了 2008 年提出負電容概念、2017 年二維材料量測突破次臨界擺幅 60 mV/dec 物理極限之發展歷程，且精確點出穿隧電晶體（開態電流不足）與負電容技術（穩定性與量產整合）當前的關鍵研發挑戰。",
+   "quote": "In this work, we demonstrate sustained sub-60 mV/dec switching, with a minimum subthreshold swing (SS) of 6.07 mV/dec (average of 8.03 mV/dec over 4 orders of magnitude in drain current), by incorporating hafnium zirconium oxide (HfZrO2 or HZO) ferroelectric into the gate stack of a MoS2 2D-FET.",
+   "url": "https://doi.org/10.1021/acs.nanolett.7b01584",
+   "confidence": "高"
+  },
+  "c8": {
+   "answer": "可以",
+   "reason": "物理原理與技術現況正確，逆向微影（ILT）結合 AI 求解全光罩圖形，以及 EUV 因單一光子能量高導致光子數稀少所引發的光子散粒雜訊與隨機缺陷，皆為當前微影技術的核心前沿挑戰。",
+   "quote": "Because each 13.5 nm photon carries 14x more energy than a 193 nm photon, constant exposure dose delivers 14x fewer photons per nm². Shot noise causes stochastic micro-bridges or missing vias.",
+   "url": "https://hpsportech.com/euv-lithography-opc-mask-prep/",
+   "confidence": "高"
+  },
+  "c9": {
+   "answer": "可以",
+   "reason": "國家發展委員會產業人才調查指出，IC 設計產業多數職務以碩士以上為主要門檻，且普遍要求電機電子等理工背景，敘述符合產業現況。",
+   "quote": "整體而言，IC設計產業專業人才在學歷需求方面，多數職務以碩士以上教育程度為主要門檻，僅佈局工程師部分職缺仍可接受大專以上學歷。在科系背景方面，各項人才普遍要求具備電機電子工程、資訊技術、軟體開發、電算機應用或系統設計等理工相關學類背景。",
+   "url": "https://www.ndc.gov.tw",
+   "confidence": "高"
+  },
+  "c10": {
+   "answer": {
+    "0": "不用改",
+    "1": "不用改",
+    "2": "要改",
+    "3": "不用改"
+   },
+   "reason": "實驗研究在科學規範上應使用「驗證」或「證實」而非「證明」，其餘各句的動詞與史實描述皆準確對應原著與論文原句。",
+   "quote": "Despite its fundamental importance for information theory and computer science, the erasure principle has not been verified experimentally so far... Using a system of a single colloidal particle trapped in a modulated double-well potential, we establish that the mean dissipated heat saturates at the Landauer bound in the limit of long erasure cycles.",
+   "url": "https://www.nature.com/articles/nature10872",
+   "confidence": "高"
+  },
+  "c2": {
+   "answer": "要改",
+   "reason": "情境數值若經放大應一律標明理由或縮放比例，文獻（2024年）指出未說明的誇大表徵是造成學生迷思概念的主因，不應放寬為未寫理由即可放大至 3 倍。",
+   "quote": "The main factors include persistent use of the didactic model of transmission–reception, the influences of students' daily experiences, decontextualization of the addressed content, limited development of research skills, usage of inadequate teaching methods, texts full of formulas, and exaggerated schemas.",
+   "url": "https://doi.org/10.3390/educsci14050497",
+   "confidence": "高"
+  }
+ },
+ "errors": {}
+}
