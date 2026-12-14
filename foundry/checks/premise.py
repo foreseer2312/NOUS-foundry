@@ -30,7 +30,8 @@ def run(h: Hall) -> list[Finding]:
     out = []
     rule = teaching_rule(h)
     default = rule.get('value') or DEFAULT_RATIO
-    src = f'（{RULE}：{rule.get("by", "")} {rule.get("at", "")} 校準）' if rule.get('value') else '（預設門檻，還沒經專家校準）'
+    word = '暫定校準，等外部專家複核' if rule.get('status') == 'provisional' else '校準'   # 模擬專家或內部答的
+    src = f'（{RULE}：{rule.get("by", "")} {rule.get("at", "")} {word}）' if rule.get('value') else '（預設門檻，還沒經專家校準）'
     for t in h.teaching:
         where = [s for s in h.segments if t.get('find') and re.search(t['find'], s.text)
                  and (not t.get('unit') or s.unit == t['unit'])]

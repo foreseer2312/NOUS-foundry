@@ -220,3 +220,29 @@ def test_arxiv_feed_parsing():
     2 ms coherence</title><published>2026-11-20T00:00:00Z</published><summary>We report...</summary></entry></feed>'''
     [p] = freshness.parse_arxiv(xml)
     assert p['title'] == 'A transmon with 2 ms coherence' and p['published'] == '2026-11-20'
+
+
+def test_decision_write_back_keeps_comments_and_other_cards(sandbox):
+    """寫回決定只動那一張卡：檔頭註解、其他卡的單行格式都留著；再放回待決定也一樣。"""
+    from foundry import decide, expert, yamlio
+    from foundry.model import load_hall
+    path = sandbox / 'halls/quantum/decisions.yaml'
+    before = path.read_text(encoding='utf-8')
+    h = load_hall('quantum', sandbox)
+    r = decide.import_reply(h, {'hall': 'quantum', 'replies': [{'id': 'H1', 'choice': '2', 'by': 'sim:claude', 'tier': 'sim', 'time': False}]}, sandbox)
+    assert r['decided'] == ['H1']
+    after = path.read_text(encoding='utf-8')
+    head = ''.join(l for l in before.splitlines(keepends=True)[:5] if l.startswith('#'))
+    assert head and after.startswith(head)
+    assert "- {key: '1', label: 維持，保留「教學值」字樣}" in after
+    h1 = next(d for d in yamlio.load(after) if d['id'] == 'H1')
+    assert h1['status'] == 'decided' and h1['decided']['tier'] == 'sim'
+    # 只有 H1 那一段變了
+    tail = before[before.index('- id: H2'):]
+    assert after.endswith(tail)
+    assert expert.reopen(sandbox) == ['quantum/H1', 'quantum/H3']     # 敬欽是內部，H3 也是暫定
+    again = path.read_text(encoding='utf-8')
+    h2 = before[before.index('- id: H2'):before.index('- id: H3')]
+    assert again.startswith(head) and h2 in again
+    h1 = next(d for d in yamlio.load(again) if d['id'] == 'H1')
+    assert h1['status'] == 'pending' and h1['provisional']['by'] == 'sim:claude'

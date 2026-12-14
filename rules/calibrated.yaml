@@ -1,0 +1,10 @@
+R-teaching-ratio:
+  value: 3
+  text: 沒寫理由時，最多放大到 3 倍；超過就送您看。
+  with_reason: 可以
+  from: calib-001/c1
+  by: sim:panel
+  tier: sim
+  at: '2026-12-14'
+  rule_kind: 教學分寸
+  status: provisional

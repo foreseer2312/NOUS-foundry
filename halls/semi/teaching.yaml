@@ -40,6 +40,7 @@
   find: '1 fF'
   reference: {note: '1 fF 與 1% 的切換比例這次沒查到來源；算出 74 W 和高效能晶片同一個量級'}
   ask: calib-001/c3
+  reviewed: {by: sim:panel, date: 2026-12-14, verdict: 合理, from: calib-001/c3, tier: sim}
 - id: S7
   name: LDO 封裝熱阻 θJA
   value: 200 delta_degC/W
@@ -48,6 +49,7 @@
   find: '200 °C/W'
   reference: {note: '200 °C/W 與接面上限 125 °C 這次沒查到來源'}
   ask: calib-001/c4
+  reviewed: {by: sim:panel, date: 2026-12-14, verdict: 合理, from: calib-001/c4, tier: sim}
 - id: S8
   name: 蝕刻機保養後的壓升規格
   value: 0.5 millitorr/minute
@@ -56,3 +58,4 @@
   find: '0.5 mTorr'
   reference: {note: '規格值 0.5 mTorr／分鐘這次沒查到來源；判讀邏輯（直線上升＝漏氣）沒問題'}
   ask: calib-001/c5
+  reviewed: {by: sim:panel, date: 2026-12-14, verdict: 合理, from: calib-001/c5, tier: sim}

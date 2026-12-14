@@ -325,7 +325,8 @@ def _say(c: dict, a: dict | None, v) -> str:
     elif t == 'thr':
         pick = f'門檻 {v[0]:g}{c.get("unit", "")}、寫明理由時「{v[1]}」' if isinstance(v, tuple) and v[0] is not None else '沒答完'
     elif isinstance(v, dict):
-        pick = '、'.join(f'第 {int(k) + 1} {"句" if t == "diff" else "段"}「{x}」' for k, x in v.items())
+        word = '句' if t == 'diff' else '段'      # 抽查卡的答案以段落路徑為鍵，照順序編號
+        pick = '、'.join(f'第 {n} {word}「{x}」' for n, x in enumerate(v.values(), 1))
     else:
         pick = f'選「{v}」'
     q = f'｜原句：「{a["quote"][:120]}」' if a.get('quote') else '｜沒有引原句'
@@ -340,6 +341,8 @@ def panel(bids: list[str], root: Path = ROOT, at: str = '') -> dict:
     include: dict[str, list] = {}
     decisions: list[str] = []
     notes: dict[str, str] = {}
+    # 第一輪只讀不寫：三批都比對完、每張卡的說明都組得出來，才開始寫回（中途出錯不會留下一半的結果）
+    plan = []
     for bid in bids:
         b = expert.load_batch(bid, root)
         d = sim_dir(bid, root)
@@ -347,6 +350,12 @@ def panel(bids: list[str], root: Path = ROOT, at: str = '') -> dict:
         B = json.loads((d / 'gemini.json').read_text(encoding='utf-8'))
         rows = compare(b, A, B)
         cards = {c['id']: c for c in b['cards']}
+        for r in rows:
+            c = cards[r['id']]
+            r['A_says'] = _say(c, (A.get('answers') or {}).get(r['id']), r['A'])
+            r['B_says'] = _say(c, (B.get('answers') or {}).get(r['id']), r['B'])
+        plan.append((bid, b, d, A, B, rows, cards))
+    for bid, b, d, A, B, rows, cards in plan:
         page = lambda R: {'ans': {c['id']: to_page(c, (R.get('answers') or {}).get(c['id'])) for c in b['cards']
                                   if to_page(c, (R.get('answers') or {}).get(c['id']))}}
         ra = expert.import_answers(b, page(A), by_a, at, root, tier='sim', apply=False)
@@ -357,11 +366,9 @@ def panel(bids: list[str], root: Path = ROOT, at: str = '') -> dict:
                       for k, v in doc['ans'].items() if k in agreed}
         rp = expert.import_answers(b, doc, cfg.get('panel', 'sim:panel'), at, root, tier='sim', apply=True, record=False)
         for r in rows:
-            c = cards[r['id']]
-            r['A_says'] = _say(c, (A.get('answers') or {}).get(r['id']), r['A'])
-            r['B_says'] = _say(c, (B.get('answers') or {}).get(r['id']), r['B'])
             if r['consensus']:
                 continue
+            c = cards[r['id']]
             out['disputes'].append(dict(r, batch=bid))
             if c.get('ref'):
                 decisions.append(c['ref'])

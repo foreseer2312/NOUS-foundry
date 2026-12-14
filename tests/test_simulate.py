@@ -183,3 +183,15 @@ def test_reopen_puts_provisional_decisions_back_for_experts(sandbox):
     h1 = next(d for d in load_hall('quantum', sandbox).decisions if d['id'] == 'H1')
     assert h1['status'] == 'pending' and h1['provisional']['by'] == 'sim:claude'
     assert 'quantum/H1' not in expert.provisional(sandbox)['decisions']
+
+
+def test_panel_handles_sample_cards_keyed_by_segment(sandbox):
+    """抽查卡的答案以段落路徑為鍵：比對與給內部看的說明都要接得住（第一次實跑在這裡出錯）。"""
+    b = expert.load_batch('decide-quantum', sandbox)
+    h4 = next(c for c in b['cards'] if c['type'] == 'sample')
+    keys = [str(k) for k in range(len(h4['items']))]
+    A = {'answers': {h4['id']: {'answer': {k: 'ok' for k in keys}, 'reason': 'A', 'quote': '原句'}}}
+    B = {'answers': {h4['id']: {'answer': {k: ('fix' if k == '0' else 'ok') for k in keys}, 'reason': 'B'}}}
+    r = next(x for x in simulate.compare(b, A, B) if x['id'] == h4['id'])
+    assert r['status'] == 'A、B 不一致'
+    assert simulate._say(h4, B['answers'][h4['id']], r['B']).startswith('第 1 段「fix」、第 2 段「ok」')

@@ -1,0 +1,85 @@
+{
+ "by": "sim:gemini",
+ "model": "gemini-3.8-flash",
+ "at": "2026-12-14",
+ "answers": {
+  "semi-R1": {
+   "answer": "1",
+   "reason": "蘭道爾原理規範的是邏輯不可逆操作引發的熱力學耗散極限（約 kT），與量子穿隧機率無關，且卡片正文缺漏次臨界擺幅說明卻殘留數值 59.5，確實存在物理概念混淆與缺漏，應採納建議修正。",
+   "quote": "This logical irreversibility is associated with physical irreversibility and requires a minimal heat generation, per machine cycle, typically of the order of kT for each irreversible function.",
+   "url": "https://doi.org/10.1147/rd.53.0183",
+   "confidence": "高"
+  },
+  "semi-R2": {
+   "answer": "1",
+   "reason": "35.7 nm 確實是波長 193 nm 與 NA 1.35 條件下算出的特定數值而非普遍通式，且原引來源為 High-NA EUV 機台規格，與內文脫節，應採納建議修正以符物理邏輯與正確引用。",
+   "quote": "At 193 nm and NA 1.35 that works out to about 35.7 nm half pitch.",
+   "url": "https://safeguard.sh/guides/photolithography/",
+   "confidence": "高"
+  },
+  "semi-R3": {
+   "answer": "2",
+   "reason": "12 吋晶圓依產業標準名義直徑即為 300 毫米（約 30 公分），原題物理事實與科普教學設計皆正確，重查意見僅屬偏好且建議修改案直接在題幹標註「300 毫米」會造成洩題。",
+   "quote": "SEMI M1: Specification for Polished Single Crystal Silicon Wafers specifies the nominal diameter of 300 mm wafers (commonly referred to as 12-inch wafers) as 300.0 ± 0.2 mm.",
+   "url": "https://store-us.semi.org/products/m00100-semi-m1-specification-for-polished-single-crystal-silicon-wafers",
+   "confidence": "高"
+  },
+  "semi-R4": {
+   "answer": "3",
+   "reason": "室溫下本徵矽的電子遷移率標準值約為 1400 cm²/V·s，查無將 1200 cm²/V/s 作為通用教學值的第一手標準出處，應交由第二位讀者重讀原始來源確認。",
+   "quote": "Mobility electrons, ≤1400 cm2 V-1s-1.",
+   "url": "http://www.ioffe.ru/SVA/NSM/Semicond/Si/electric.html",
+   "confidence": "高"
+  },
+  "semi-R5": {
+   "answer": "2",
+   "reason": "在 CMOS 晶片動態功耗教學估算中，節點電容取 1 fF 屬於標準且常見的教學數量級假設，物理概念與教學示範上完全合理，無須更動。",
+   "quote": "C = 1 fF/μm (gate) + 0.8 fF/μm (diffusion)",
+   "url": "https://archive.org/stream/cmos-vlsi-design-a-circuits-and-systems-perspective/CMOS%20VLSI%20Design%20A%20Circuits%20And%20Systems%20Perspective_djvu.txt",
+   "confidence": "高"
+  },
+  "semi-R6": {
+   "answer": "2",
+   "reason": "LDO 於小型封裝或評估模組中，其接面至環境熱阻 θJA 取 200 °C/W 作為教學典型值完全符合工程實務規格，無須修改。",
+   "quote": "The thermal resistance from junction to ambient for the TLV700xxEVM has a typically value of 200°C/W.",
+   "url": "https://www.ti.com/lit/ug/slvu379b/slvu379b.pdf",
+   "confidence": "高"
+  },
+  "semi-R7": {
+   "answer": "?",
+   "reason": "半導體蝕刻機腔體測漏之壓升規格因機型容積與製程要求而異，查無權威公開標準或文獻將其固定規範為 0.5 millitorr/minute，因引不出第一手支持原句，依規則判定不確定。",
+   "quote": "",
+   "url": "",
+   "confidence": "低"
+  },
+  "semi-R8": {
+   "answer": "1",
+   "reason": "依規則現況數字應帶年份，來源原句明確指出該結構於 2020 年代才開始量產，照建議修改補上時空背景更為精確且符合規範。",
+   "quote": "它在2020 年代、大約新聞說的3 奈米、2 奈米前後才開始量產。",
+   "url": "https://fab24hr.com/learn/scaling/",
+   "confidence": "高"
+  },
+  "semi-R10": {
+   "answer": "2",
+   "reason": "「到今天仍是必修」在工程教學敘述上完全正確且通順，重查者要求標註年代純屬寫法偏好，不構成修改理由。",
+   "quote": "The Nyquist stability criterion is widely used in electronics and control system engineering, as well as other fields, for designing and analyzing systems with feedback.",
+   "url": "https://en.wikipedia.org/wiki/Nyquist_stability_criterion",
+   "confidence": "高"
+  },
+  "semi-R11": {
+   "answer": "2",
+   "reason": "原文為設備工程教學的情境設問，物理上真空腔體隔離後壓力自主上升確實可能源於漏氣（實漏）或材料排氣與脫附（虛漏），教學引導完全合理且無誤，應維持原文。",
+   "quote": "壓力上升測試可提供整體系統完整性的初步指示。請記住壓力上升不會自動確認真實洩漏。排氣、蒸發、脫附或溫度效應也會造成影響。",
+   "url": "https://www.buschvacuum.com/tw/zh/news/newsletter/seven-checks-vacuum-troubleshooting/",
+   "confidence": "高"
+  },
+  "semi-R9": {
+   "answer": "2",
+   "reason": "原文已明確標註年份且物理陳述正確，重查意見要求補齊學者譯名與研究團隊機構僅屬寫作偏好，教學呈現上無需變更。",
+   "quote": "Sayeef Salahuddin and Supriyo Datta proposed the idea of including ferroelectric in MOSFET gate stack... (2008); In 2017, 2D MoS2 steep-slope and hysteresis-free NC-FETs were demonstrated by careful capacitance matching design.",
+   "url": "https://doi.org/10.1021/nl071804g",
+   "confidence": "高"
+  }
+ },
+ "errors": {}
+}

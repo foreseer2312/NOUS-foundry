@@ -51,9 +51,9 @@ def test_page_has_purpose_steps_and_every_card():
     assert '</script' not in re.search(r'id="data">(.*?)</script>', html, re.S).group(1)
 
 
-def test_decision_page_intro_and_options():
-    d = expert.load_batch('decide-quantum')
-    html = expert.render(d)
+def test_decision_page_intro_and_options(sandbox):
+    d = expert.load_batch('decide-quantum', sandbox)
+    html = expert.render(d, sandbox)
     assert '請您裁決' in html and '請您配合三件事' in html
     data = json.loads(re.search(r'id="data">(.*?)</script>', html, re.S).group(1))
     h2 = next(c for c in data['cards'] if c['id'] == 'quantum-H2')
@@ -62,9 +62,10 @@ def test_decision_page_intro_and_options():
     assert [i['sg'] for i in h4['items']] == ['u2.research', 'u5.research', 'u6.research']
 
 
-def test_decision_cards_read_like_calibration_cards():
+def test_decision_cards_read_like_calibration_cards(sandbox):
     """決策卡比照判準卡：看得到原文、重查意見、建議改成（標出改了哪裡），選項說明選了會怎樣，不露出內部代號。"""
-    data = json.loads(re.search(r'id="data">(.*?)</script>', expert.render(expert.load_batch('decide-quantum')), re.S).group(1))
+    html = expert.render(expert.load_batch('decide-quantum', sandbox), sandbox)
+    data = json.loads(re.search(r'id="data">(.*?)</script>', html, re.S).group(1))
     cards = {c['id']: c for c in data['cards']}
     r10 = cards['quantum-R10']
     assert all(k in r10['ctx'] for k in ('頁面上的原文', '重查的意見', '建議改成', '<ins>', '看來源原句'))

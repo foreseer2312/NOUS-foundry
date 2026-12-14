@@ -1,0 +1,17 @@
+id: CR-SEMI-0008
+hall: semi
+page: semi_v3
+status: applied
+opened: '2026-12-14'
+reason: 模擬專家（sim:panel）決策卡 semi/R2：事實卡 F-SEMI-0016 的半間距 35.7 nm 只在 λ = 193 nm、NA = 1.35 成立，頁面先寫通式 0.25λ／NA，再代入這台機器的條件（數字照參數算，不寫死）
+source: decision:semi/R2@semi_v3
+cards:
+- F-SEMI-0016
+edits:
+- old: ，半間距 ${k('hp', fx(p.hp, 1) + ' nm')}——這就是 k₁ = 0.25 的由來。
+  new: ，半間距是它的一半：0.25λ ／ NA。代入這台機器的 λ = ${p.lam} nm、NA = ${p.NA}，半間距約 ${k('hp', fx(p.hp, 1) + ' nm')}——這就是 k₁ = 0.25 的由來。
+tier: sim
+applied: '2026-12-14'
+sha_before: 683f638f7c50
+sha_after: 7b7ae0435946
+published: {artifact: cf489065-a195-4ca7-babb-47555911b543, path: fab/index.html, version: '1797234318-4c12', at: '2026-12-14'}

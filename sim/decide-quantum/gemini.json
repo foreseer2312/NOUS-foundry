@@ -111,6 +111,48 @@
    "quote": "Finding an optimal mapping with minimum SWAP count has been proven NP-complete (Siraichi et al., 2018), and the routing subproblem is NP-hard even when the physical topology is a star graph. The workhorse algorithm is SABRE (Swap-Based Bidirectional heuristic search), Qiskit's default router.",
    "url": "https://dl.acm.org/doi/10.1145/3168822",
    "confidence": "高"
+  },
+  "quantum-R14": {
+   "answer": "1",
+   "reason": "依規範公司與研究宣稱應明確指明發表者，建議修改精準補齊 Craig Gidney 等人、Iceberg Quantum 團隊及其採用的量子 LDPC 編碼，符合第一手論文文獻。",
+   "quote": "In Gidney+Ekerå 2019, I co-published an estimate stating that 2048 bit RSA integers could be factored in eight hours by a quantum computer with 20 million noisy qubits. In this paper, I substantially reduce the number of qubits required. I estimate that a 2048 bit RSA integer could be factored in less than a week by a quantum computer with less than a million noisy qubits.",
+   "url": "https://arxiv.org/abs/2505.15917",
+   "confidence": "高"
+  },
+  "quantum-R15": {
+   "answer": "1",
+   "reason": "相干時間（T1）為量子位元層級的物理特性指標而非整個系統，且依中研院官方公告，精確指明為5位元時期提升至530微秒更符合物理定義與第一手資料。",
+   "quote": "在關鍵突破方面，研究團隊成功將量子位元的相干時間(T1)，從5位元時期的15-30微秒(µs)，推升至530微秒，大幅強化量子狀態的穩定度",
+   "url": "https://www.sinica.edu.tw",
+   "confidence": "高"
+  },
+  "quantum-R16": {
+   "answer": "1",
+   "reason": "實驗證實的是量子糾纏系統違反貝爾不等式而非不等式成立，原文寫「驗證它」容易造成物理概念混淆，應照建議修改。",
+   "quote": "for experiments with entangled photons, establishing the violation of Bell inequalities and pioneering quantum information science",
+   "url": "https://www.nobelprize.org/prizes/physics/2022/summary/",
+   "confidence": "高"
+  },
+  "quantum-R17": {
+   "answer": "2",
+   "reason": "單元已在量子館脈絡下，敘述符合產學現況且對學科背景要求陳述無誤；重查意見要求加上空泛的「學者指出」與偽精確年份純屬寫法偏好，不構成修改理由。",
+   "quote": "PhD degree in Quantum Computing domain, such as Math, Physics, Computer Science, Electrical Engineering, or equivalent practical experience.",
+   "url": "https://www.google.com/about/careers/applications/jobs/results/92120005510668998-research-scientist-quantum-error-correction-quantum-ai",
+   "confidence": "高"
+  },
+  "quantum-R18": {
+   "answer": "2",
+   "reason": "原文所述物理與歷史事實正確，以故事性設問引入概念在教學上完全可行，重查意見要求具名與載明年份純屬寫法偏好，偏好不構成修改理由。",
+   "quote": "In these lectures, von Neumann tackled a problem that remains fundamental to computing: How can you build a reliable machine out of components that are themselves prone to failure?",
+   "url": "https://stemcell.eco/products/original-1952-john-von-neumann-caltech-lecture-notes-probabilistic-logics",
+   "confidence": "高"
+  },
+  "quantum-R19": {
+   "answer": "3",
+   "reason": "原文缺乏出處與完整上下文而無法核實，同意依重查意見交由第二位讀者檢閱原始來源後再作決定。",
+   "quote": "查不到出處 要另一位讀者重讀原始來源，才能下結論。",
+   "url": "",
+   "confidence": "高"
   }
  },
  "errors": {}

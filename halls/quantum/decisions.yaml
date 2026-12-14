@@ -14,7 +14,14 @@
   show: ['u3.num[0].t']
   cards: [F-QC-0013]
   teaching: [T2]
-  status: pending
+  status: decided
+  decided:
+    choice: '2'
+    by: sim:panel
+    at: '2026-12-14'
+    seconds: null
+    note: 判準卡 c1：寫明熱錨定的理由後可以
+    tier: sim
 - id: H2
   to: 林教授或 1 到 2 位量子工程師
   title: 工作實況：職缺、誤差更正、製造商這幾句和八張工作卡，沒有第一手來源
@@ -49,7 +56,17 @@
     - {key: fix, label: 要改}
   recommend: {key: '', by: A3, why: 建議抽 u2、u5、u6，這三段和這次查到的新論文最相關。}
   covers: [u2.research, u5.research, u6.research]
-  status: pending
+  status: decided
+  decided:
+    picks:
+      u2.research: ok
+      u5.research: ok
+      u6.research: ok
+    by: sim:panel
+    at: '2026-12-14'
+    seconds: null
+    note: A：0：一般 transmon 接面約 0.01–0.03 μm²（邊長約 100–170 nm），氧化層 1–2 nm（約數層原子）；『幾百奈米見方』稍微偏大，但數量級對。接面不均造成頻率碰撞，是擴大規模的主要障礙（Hertzberg 2021）。1：Bland 等人 2025 年做到 T1 最高 1.68 ms，損耗以介電層裡的 TLS 為主，表面與塊材的貢獻差不多，正好對應『缺陷藏在哪一層材料』。2：IBM 的 gross code 用 288 顆實體位元保護 12 顆邏輯位元；Willow 每輪 1.1 μs，即時解碼延遲 63 μs。三段都對得上。注意：我和起草者可能是同一家模型，獨立性有限。｜B：三段描述在物理事實、工程瓶頸、前沿年份（2025 年超導 transmon 相干時間突破 1 毫秒）與教學提問意識上均完全正確且精確。
+    tier: sim
 - id: R1
   to: 專家
   title: F-QC-0004：獨立重查和原文不一致
@@ -64,7 +81,14 @@
   covers: []
   cards:
   - F-QC-0004
-  status: pending
+  status: decided
+  decided:
+    choice: '2'
+    by: sim:panel
+    at: '2026-12-14'
+    seconds: null
+    note: A：事實卡只寫『2025 年 6 月以 8 吋晶圓機台做出超導量子位元』，和 2025-06-10 新聞稿原句一致，本來就沒有提到雷射微調，所以重查的批評套不上這張卡。卡的備註也已註明雷射微調頻率是 2026 年 1 月才發表。建議改寫把『2025 年 6 月』放寬成『2025 年』，又加進揭牌平台等原卡沒有的內容，反而比原卡不精確。｜B：事實卡原文並未提及「雷射微調頻率」，且其陳述與中研院官方新聞完全相符，重查意見不成立且屬個人補充偏好。
+    tier: sim
   origin: recheck
   source: F-QC-0004
 - id: R2
@@ -98,7 +122,14 @@
   covers:
   - u1.proof[1].items.D
   cards: []
-  status: pending
+  status: decided
+  decided:
+    choice: '2'
+    by: sim:panel
+    at: '2026-12-14'
+    seconds: null
+    note: A：這是計算型證據題，沒有外部出處可查，用公式重算即可。EC/h = 0.215 GHz 對應 C ≈ 90 fF；f01 = √(8·12·0.215) − 0.215 ≈ 4.33 GHz；EJ/EC = 12/0.215 ≈ 55.8 ≈ 56。三句裡只有『EJ÷EC 大約是 20』站不住，頁面標的正解和說明都對。｜B：這道題目是依據超導 transmon 量子位元物理公式進行的數據自洽性檢查題，由躍遷頻率與電容充能算出 EJ/EC 約為 56 而非 20，正解與說明在物理推導上完全正確，無需追查外部文獻出處。
+    tier: sim
   origin: recheck
   source: quantum_v3:u1.proof[1].items.D
 - id: R4
@@ -149,7 +180,14 @@
   covers:
   - u8.proof[0].items.C
   cards: []
-  status: pending
+  status: decided
+  decided:
+    choice: '2'
+    by: sim:panel
+    at: '2026-12-14'
+    seconds: null
+    note: A：這是推理型證據題，數字和 R7 的教學值自洽：N ≈ 10¹⁴ 時，0.785√N × 1 ms ≈ 2.18 h；傳統每步約 0.5 ns 時為 13.8 h，14 ÷ 2.2 ≈ 6.4，和誘答『快了六倍』一致。連跑約 2 小時不出錯（約 10⁹–10¹⁰ 個 1 μs 週期），遠超過 2024 年 Willow 每輪 0.143% 的邏輯錯誤率，需要成熟的誤差更正，結論有文獻支持。｜B：本段為教學測驗的假設情境題而非實證論文數據宣稱，其物理觀念完全正確（未經誤差更正的量子硬體無法支撐長達兩小時的運算，必須依賴容錯架構與誤差更正），教學設計合宜，應維持原文。
+    tier: sim
   origin: recheck
   source: quantum_v3:u8.proof[0].items.C
 - id: R7
@@ -166,7 +204,14 @@
   covers:
   - teaching:T5
   cards: []
-  status: pending
+  status: decided
+  decided:
+    choice: '2'
+    by: sim:panel
+    at: '2026-12-14'
+    seconds: null
+    note: A：這是教學值，不是誰的宣稱，『缺歸屬（誰說的、哪一年）』套不上。物理上，含誤差更正的一步要 1 ms 合理而且偏樂觀：Babbush 2021 與 Hoefler 2023 都指出，誤差更正的常數成本使平方加速很難划算。重算 0.785 × 10⁶ × 1 ms = 785 s，10¹²/7.85×10⁵ ≈ 1.27×10⁶ 倍，都對。建議改寫拿掉了『樂觀』這個關鍵限定，又把館內統一用的『誤差更正』改成『錯誤更正』。若 A3 要讓學生看出這是題目設定，應最小改動標『（題目設定，樂觀估計）』，不照這版改。｜B：該數值已明確置於「教學值」區塊並標明「頁面取 1 ms」，本屬教學簡化之假設設定而非客觀物理事實卡，重查意見要求歸屬與事實來源並不成立。
+    tier: sim
   origin: recheck
   source: quantum:teaching:T5
 - id: R8
@@ -187,7 +232,14 @@
   covers:
   - teaching:T6
   cards: []
-  status: pending
+  status: decided
+  decided:
+    choice: '2'
+    by: sim:panel
+    at: '2026-12-14'
+    seconds: null
+    note: A：卡的標題寫明題目用了 50 與 100 μs 兩個值，『前後不一致』是誤讀。教學值不必落在 Willow 的 ±1σ 區間內：Google 2024 年平均 T1 為 68 ± 13 μs，官方也說 T1 已接近 100 μs，50 與 100 μs 都是正確數量級。20 ns ÷ 50 μs = 0.04%，算式成立。建議改寫文字殘缺（『頁面上的』斷句），又加了『便於高中生心算』這種原文沒有的理由，不能照改。｜B：原文已明確標註 2024 年且 50 μs 屬合理之數量級心算教學取值，重查意見的各項挑剔皆不成立，故維持原文。
+    tier: sim
   origin: recheck
   source: quantum:teaching:T6
 - id: R9
@@ -243,7 +295,14 @@
   covers:
   - u3.research
   cards: []
-  status: pending
+  status: decided
+  decided:
+    choice: '2'
+    by: sim:panel
+    at: '2026-12-14'
+    seconds: null
+    note: A：內容正確：在 4 K 工作的低溫控制晶片可以大幅減少進冷凍機的線。多國都有團隊投入：Intel 與荷蘭 QuTech 的 Horse Ridge、在 4 K 驗證功能；中研院 5 位元系統也供測試極低溫 CMOS。所以『各國都在搶』是口語但站得住，這句也沒有『目前／現在』這類時間詞。建議改寫只是換成較正式的說法，屬寫法偏好；它引的《科學人》是第二級來源。｜B：原文物理概念正確且無涉及需附年份之具體統計數字，重查意見純屬文風修飾偏好，依規則偏好不構成修改理由，應維持原文。
+    tier: sim
   origin: recheck
   source: quantum_v3:u3.research
   change:
@@ -287,7 +346,14 @@
   covers:
   - u7.research
   cards: []
-  status: pending
+  status: decided
+  decided:
+    choice: '2'
+    by: sim:panel
+    at: '2026-12-14'
+    seconds: null
+    note: A：原文物理上正確：找 SWAP 最少的排法是 NP-hard（Ito 等人證明）；Qiskit 預設用 SABRE 啟發式；IBM 2024 年把強化學習加進轉譯流程。建議改寫加進 NP-hard、Qiskit、SABRE、『理論近似保證』等原文沒有的細節，也把『研究者還在問』的問句改成陳述句，屬轉述加料，不照改。唯一成立的是『現在』沒附年份；建議另開最小改動，改成『到 2026 年，編譯器多用……』。｜B：原文在科學概念上完全正確且符合高中教學語境，重查意見要求補入年份、軟體名與學術術語純屬寫法偏好，偏好不構成修改理由。
+    tier: sim
   origin: recheck
   source: quantum_v3:u7.research
   change:
@@ -331,7 +397,14 @@
   covers:
   - u5.field
   cards: []
-  status: pending
+  status: decided
+  decided:
+    choice: '1'
+    by: sim:panel
+    at: '2026-12-14'
+    seconds: null
+    note: A：530 μs 是中研院新聞稿的宣稱（F-QC-0003 類型為宣稱），依研究規範應寫出『依中研院的說法』。原文『系統的相干時間』也不精確，新聞稿講的是量子位元的 T1。建議改寫幾乎逐句對應新聞稿原句（中研院公布、量子位元、T1、5 位元時期、15–30 → 530 微秒），沒有加料。｜B：相干時間（T1）為量子位元層級的物理特性指標而非整個系統，且依中研院官方公告，精確指明為5位元時期提升至530微秒更符合物理定義與第一手資料。
+    tier: sim
   origin: recheck
   source: quantum_v3:u5.field
   change:
@@ -353,7 +426,14 @@
   covers:
   - u5.frontier.hero.deeds[2]
   cards: []
-  status: pending
+  status: decided
+  decided:
+    choice: '1'
+    by: sim:panel
+    at: '2026-12-14'
+    seconds: null
+    note: A：依上下文，『它』指貝爾不等式。2022 年得獎的實驗是證實不等式被違反，不是驗證不等式成立；『驗證它』容易讓學生讀反，這是物理概念錯誤，不是寫法偏好。改寫『檢驗它並證實違反該不等式』直接對應諾貝爾官方的得獎理由，沒有加料。貝爾 1990 年過世不變。｜B：實驗證實的是量子糾纏系統違反貝爾不等式而非不等式成立，原文寫「驗證它」容易造成物理概念混淆，應照建議修改。
+    tier: sim
   origin: recheck
   source: quantum_v3:u5.frontier.hero.deeds[2]
   change:
@@ -397,7 +477,14 @@
   covers:
   - u6.frontier.hook
   cards: []
-  status: pending
+  status: decided
+  decided:
+    choice: '2'
+    by: sim:panel
+    at: '2026-12-14'
+    seconds: null
+    note: A：這段是 u6 進階延伸的開場鉤子，故意先不說名字；同一單元的人物段（F-QC-0023 用在 u6.frontier.hero）就是馮紐曼，歸屬在同一段內就會揭曉。內容也對得上：1952 年加州理工演講、1956 年出版，主題正是用不可靠的零件組出可靠的機器。建議改寫用中國大陸譯名『馮·諾伊曼』，和館內、台灣通用的『馮紐曼』不一致，又把鉤子的懸念拿掉，不照改。｜B：原文所述物理與歷史事實正確，以故事性設問引入概念在教學上完全可行，重查意見要求具名與載明年份純屬寫法偏好，偏好不構成修改理由。
+    tier: sim
   origin: recheck
   source: quantum_v3:u6.frontier.hook
   change:

@@ -883,13 +883,12 @@ def reopen(root: Path = ROOT) -> list[str]:
     for h in all_halls(root):
         path = h.root / 'decisions.yaml'
         ds = yamlio.read(path, []) or []
-        hit = False
+        hit = []
         for d in ds:
             if d.get('status') == 'decided' and _tier(d.get('decided') or {}, root) != 'expert':
                 d['provisional'] = d.pop('decided')
                 d['status'] = 'pending'
                 out.append(f'{h.key}/{d["id"]}')
-                hit = True
-        if hit:
-            yamlio.write(path, ds)
+                hit.append(d['id'])
+        decide.save(path, ds, hit)
     return out

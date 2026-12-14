@@ -1,0 +1,16 @@
+id: CR-SEMI-0007
+hall: semi
+page: semi_v3
+status: applied
+opened: '2026-12-14'
+reason: 模擬專家（sim:panel）決策卡 semi/R8：semi_v3:u0.research：獨立重查和原文不一致
+source: decision:semi/R8@semi_v3
+cards: []
+edits:
+- old: 電晶體的通道已經薄到只剩幾十層原子。少一層、多一層都會改變電性，怎麼量、怎麼控制每一層原子？
+  new: 到了 2020 年代先進製程，電晶體的通道厚度已縮減至僅約幾十層原子。少一層、多一層都會改變電性，怎麼量、怎麼控制每一層原子？
+tier: sim
+applied: '2026-12-14'
+sha_before: 3bee0098e0e2
+sha_after: 683f638f7c50
+published: {artifact: cf489065-a195-4ca7-babb-47555911b543, path: fab/index.html, version: '1797234318-4c12', at: '2026-12-14'}

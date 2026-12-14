@@ -1,0 +1,16 @@
+id: CR-QC-0007
+hall: quantum
+page: quantum_v3
+status: applied
+opened: '2026-12-14'
+reason: 模擬專家（sim:panel）決策卡 quantum/R15：quantum_v3:u5.field：獨立重查和原文不一致
+source: decision:quantum/R15@quantum_v3
+cards: []
+edits:
+- old: 中央研究院 20 位元系統的相干時間，從上一代的 15 到 30 微秒提升到 530 微秒（2026 年 1 月公布）。
+  new: 中央研究院於 2026 年 1 月公布，其超導量子電腦的量子位元相干時間（T1），從 5 位元時期的 15 到 30 微秒提升至 530 微秒。
+tier: sim
+applied: '2026-12-14'
+sha_before: 1b83c07ba8a8
+sha_after: a98bdeea0555
+published: {artifact: cf489065-a195-4ca7-babb-47555911b543, path: qc/index.html, version: '1797234308-4c1b', at: '2026-12-14'}

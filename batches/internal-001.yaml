@@ -1,0 +1,126 @@
+id: internal-001
+kind: internal
+title: 內部裁決 第 1 批
+expert: 敬欽
+asker: 產線（模擬專家）
+date: '2026-12-14'
+storage_key: internal-001
+artifact: d969c1c6-8039-4041-81f5-458dd8afdca4
+label: 內測
+call: 你
+headline: 兩位模擬專家意見不一的卡，請你裁決
+intro:
+  purpose: <b>內測期還沒有外部專家。</b>這些卡由兩個不同家的模型各自盲答，意見不一，請你裁決；你也拿不準的就選「不確定」，留給 MVP 的外部專家。你的裁決也是暫定的，MVP 時會交外部專家盲答複核。
+include:
+  calib-001:
+  - c2
+  - c6
+  - c9
+  - c10
+decisions:
+- quantum/H2
+- quantum/R2
+- quantum/R4
+- quantum/R5
+- quantum/R9
+- quantum/R10
+- quantum/R12
+- quantum/R14
+- quantum/R17
+- quantum/R19
+- semi/R1
+- semi/R4
+- semi/R7
+- semi/R9
+note_label: 兩位模擬專家的答案（各自盲答）
+notes:
+  c2: 'A、B 一致，和產線建議不同
+
+    ・模擬專家 A（Claude，科學領域專家）選「要改」：代入 c1 的 3 倍，我會把規則寫成：「教學值先對照公開量測或官方規格；差 3 倍以內可以直接用；超過 3 倍，要在情境寫出理由，而且這個理由在物理上要能造成那個倍數（不只是不違反定律），算式與單位都對，並讓學生看得出是題目給的數字。」原規則的②太寬：每條 0.5 μW 不寫理由也沒違反任何定律；真正要檢查的是理由的量級對不對（例如熱錨定只到 4 K 才到得了每條約 0.9 μW）。｜原句：「Note that these estimates assume thermalization of outer conductor, dielectric, and center conductor at every temperatur」
+
+    ・模擬專家 B（Gemini）選「要改」：情境數值若經放大應一律標明理由或縮放比例，文獻（2024年）指出未說明的誇大表徵是造成學生迷思概念的主因，不應放寬為未寫理由即可放大至 3 倍。｜原句：「The main factors include persistent use of the didactic model of transmission–reception, the influences of students'' dai」'
+  c6: 'A、B 不一致
+
+    ・模擬專家 A（Claude，科學領域專家）選「兩個都不行」：鞘層不是 1928 年才發現，也不是取名電漿之後才描述：Mott-Smith 與朗繆爾 1926 年的論文就已描述電極外圍的「sheath」，綜述也把朗繆爾 1923 年的文章列為鞘層的出處。1928 年是「電漿」的命名；1929 年（與 Tonks）才把放電明確分成電漿區與鞘層區。所以 A 的「1928 年也發現」錯，B 的「接著描述」把先後顛倒。我會寫：「1928 年，朗繆爾把發光的游離氣體取名為『電漿』；在這之前，他和同事已經研究過電極周圍那層薄薄的『鞘層』。」｜原句：「it becomes surrounded by a symmetrical space-charge region or "sheath" of positive or of negative ions (or electrons)」
+
+    ・模擬專家 B（Gemini）選「B」：朗繆爾於1928年提出「電漿」一詞，而電漿與器壁鞘層的系統性理論分區是他與同事湯克斯（Lewi Tonks）於1929年才進一步發表的，A選項將兩者皆綁定於1928年朗繆爾一人並不符合史實。｜原句：「The introduction of the terms sheath in 1923 and plasma in 1928 by Langmuir is described, followed by their use in the T」'
+  c9: 'A、B 一致，和產線建議不同
+
+    ・模擬專家 A（Claude，科學領域專家）選「可以」：經濟部（工業局／產業發展署）IC 設計產業人才供需調查寫明：所需人才多要求碩士以上（只有 DRAM 設計工程師例外）。114–116 年的需求表也把數位 IC 工程師的學歷列為碩士、學類為電機與電子工程。另外，聯詠職缺寫「碩士以上，電子、電機、資工…」，聯發科徵才文寫「歡迎碩士畢業，電機、電子、資工、通信等相關科系」，兩方以上互相印證。瑞昱公司頁寫「大學以上理工相關科系」，但那是全公司的通則。可以考慮補上「資工」與「依經濟部調查」，但不是必要。｜原句：「需之人才多要求具備碩士以上學歷」
+
+    ・模擬專家 B（Gemini）選「可以」：國家發展委員會產業人才調查指出，IC 設計產業多數職務以碩士以上為主要門檻，且普遍要求電機電子等理工背景，敘述符合產業現況。｜原句：「整體而言，IC設計產業專業人才在學歷需求方面，多數職務以碩士以上教育程度為主要門檻，僅佈局工程師部分職缺仍可接受大專以上學歷。在科系背景方面，各項人才普遍要求具備電機電子工程、資訊技術、軟體開發、電算機應用或系統設計等理工相關學類背景。」'
+  c10: 'A、B 不一致
+
+    ・模擬專家 A（Claude，科學領域專家）第 1 句「要改」、第 2 句「不用改」、第 3 句「不用改」、第 4 句「不用改」：0：傅立葉的導熱定義在 1807 年未出版的手稿就已提出，約 1811 年寫成梯度形式，1822 年是出書發表。「1822 年寫下」的時間對不上，改成「1822 年，傅立葉在《熱的解析理論》中發表熱傳導定律」。1：卜瓦松 1837 年的書確實把這個分布寫成二項分布的極限；句子沒說「第一個」，P(0) = e^(−平均次數) 也對。2：Bérut 等原文是「we establish that … the mean dissipated heat saturates at the Landauer bound」，實驗確立了這件事，用「證明」可以接受（想更保守可寫「證實」）；膠體粒子、雙井、一位元、越慢越接近都對。3：同一篇 Nature 摘要寫明在此之前這個原理「has not been verified experimentally so far」，所以「第一次量到」有來源。｜原句：「Nevertheless, this development presented in the 1807 unpublished memoire did not satisfy Fourier.」
+
+    ・模擬專家 B（Gemini）第 1 句「不用改」、第 2 句「不用改」、第 3 句「要改」、第 4 句「不用改」：實驗研究在科學規範上應使用「驗證」或「證實」而非「證明」，其餘各句的動詞與史實描述皆準確對應原著與論文原句。｜原句：「Despite its fundamental importance for information theory and computer science, the erasure principle has not been verif」'
+  quantum-H2: '有人不確定
+
+    ・模擬專家 A（Claude，科學領域專家）選「等訪談後再放行」：這三句與八張工作卡屬工作實況；研究規範要求公開職缺說明、官方訪談或工程師自述兩篇以上互相印證，沒有來源一律送審。我只查到 104 職場力文章（第三級）提到廣達、緯創徵才，沒有學歷門檻的原句；製造商只有付費市調摘要點名 Bluefors、Oxford Instruments。加「截至 2026 年」不會補上來源，所以不選 1。句子方向大致對，也沒發現錯誤，直接拿掉（選 3）損失太大，等訪談驗證後再放行。｜原句：「緯創此次大舉開出量子電腦職缺（104 職場力文章，第三級來源；搜尋摘錄）」
+
+    ・模擬專家 B（Gemini）選「不確定」：工作卡、職缺與在地維護實況缺乏論文或官方規格等第一手來源佐證，無法引出原句支持放行或修改，依規則答不確定並請外部專家判定。｜沒有引原句'
+  quantum-R2: 'A、B 不一致
+
+    ・模擬專家 A（Claude，科學領域專家）選「維持原文」：事實卡只說 1824 年的書提出熱機與冷凍的理論上限，沒有說卡諾算出 (Th−Tc)/Tc；卡的備註也已註明那是由卡諾定理推得的現代寫法。卡諾書中確實討論把循環倒過來做：消耗動力，把熱由冷物體送回熱物體；他也用可逆性定義出動力最大的理想循環，所以『冷凍的上限』站得住。建議改寫加進『克勞修斯等人於 1850 年代確立公式』，沒有附第一手出處，算轉述加料。如果頁面正文把公式寫成卡諾本人算出，那是另一個頁面問題，不是這張卡的問題。｜原句：「Les opérations inverses seraient ici toutes possibles（Carnot 1824 原文，搜尋摘錄）；nous ignorons si elle est proportionnelle à c」
+
+    ・模擬專家 B（Gemini）選「照建議改」：卡諾在 1824 年雖提出可逆循環極限原理，但明確表示尚不知道動力與溫差的具體數學關係，將絕對溫度的效率公式直接歸於卡諾並不符合史實，應照建議修正。｜原句：「Dans la chute du calorique la puissance motrice augmente sans doute avec la différence de température entre le corps cha」'
+  quantum-R4: 'A、B 不一致
+
+    ・模擬專家 A（Claude，科學領域專家）選「維持原文」：物理核心沒錯：TLS 缺陷的頻率會隨時間漂移，移進移出量子位元的共振，T1 會跟著起伏又恢復。『缺陷會自己飄走』正是業界的說法，Google 研究者自己也用加了引號的 ''move'' 描述。重查附的英文原句在論文摘要裡對不上。建議改寫加長了說明，又加進原文沒有的『排程』『稀釋冷凍機回溫耗時』等細節。真要更精確，只需最小改動成『缺陷的頻率常會自己飄走』，不必整段換掉。｜原句：「the energy-relaxation hot spots are not static, but “move” on timescales ranging from minutes to hours（Google AI Blog 20」
+
+    ・模擬專家 B（Gemini）選「照建議改」：原文字面稱「缺陷常會自己飄走」容易誤導為空間位移，依文獻實為兩能階系統缺陷之躍遷頻率隨時間隨機漂移脫離共振，應採納建議以釐清物理機制。｜原句：「These defects fluctuate stochastically in frequency over time, drifting in and out of resonance with the qubit.」'
+  quantum-R5: '有人不確定
+
+    ・模擬專家 A（Claude，科學領域專家）選「不確定」：原理有第一手支持：平方加速要等問題規模很大、而且有成熟的誤差更正，才有優勢（Babbush 2021）。但『規模再大一萬倍才開始有優勢』這個數字要用案件本身的數字才能驗證，盲答包裡看不到。拿 R6、R7 反推（每步 1 ms、傳統每步約 0.5 ns）：若案件基準是 N = 10¹²，交叉點約在 2.5 × 10¹²；規模大 100 倍（10¹⁴）時量子已經快 6 倍，和『一萬倍才開始』對不上。若基準是 10¹⁰ 才說得通。證據可能互相矛盾，請起草者或 A3 用案件數字跑 recalc 重驗。｜原句：「We conclude that quadratic speedups will not enable quantum advantage on early generations of such fault-tolerant device」
+
+    ・模擬專家 B（Gemini）選「請別人重讀來源」：量子計算在小規模問題效能不如古典計算、需達特定問題交叉點規模且硬體穩定容錯才具優勢符合學理，但「規模再大一萬倍」查無通用文獻依據，應由第二位讀者核對原始出處。｜原句：「classical computers will thus always be faster for small problems and quantum advantage is realized beyond a problem-dep」'
+  quantum-R9: 'A、B 不一致
+
+    ・模擬專家 A（Claude，科學領域專家）選「維持原文」：重算：300 K、5 GHz 的熱光子數 n = 1/(e^{hf/kT}−1) ≈ 1250，乘上 60 dB（10⁻⁶）得 0.00125，正確。原文已經寫明『沒算衰減器自己的熱雜訊』，重查說『未說明』不成立；這也正是 Krinner 2019 的作法，他們同樣說明這樣算是忽略衰減器輻射的下限。這行是教學值設定，5 GHz、300 K 的前提在頁面參數裡（F-QC-0028）。建議改寫加進原文沒有的括號結論，屬轉述加料。｜原句：「A total attenuation of at least ∼60 dB is required to reduce room temperature blackbody radiation, present in cables the」
+
+    ・模擬專家 B（Gemini）選「照建議改」：建議改法補足了 5 GHz 訊號頻率、300 K 室溫黑體輻射（約 1250 個熱光子）與 60 dB 衰減等計算前提，讓數值 0.00125 的物理推導依據清晰且完全契合文獻計算。｜原句：「This is because a total attenuation of at least ∼60 dB is required to reduce blackbody radiation present in cables at ro」'
+  quantum-R10: 'A、B 不一致
+
+    ・模擬專家 A（Claude，科學領域專家）選「照建議改」：『今天的問題是』屬研究規範第 6 節的沒附年份時間詞（同『現在』），應該補年份。建議改寫只做三處小改：補『約』（1984–85 到 2025 約 40 年）、把『這種電路』具體化為『超導電路』（得獎實驗用的就是含約瑟夫森接面的超導電路），以及改成『截至 2026 年』。沒有新增錯誤事實，鉭加高阻矽基板也對得上 Bland 2025。｜原句：「for the discovery of macroscopic quantum mechanical tunnelling and energy quantisation in an electric circuit（Nobel Priz」
+
+    ・模擬專家 B（Gemini）選「維持原文」：原文物理事實正確且教學語意清晰，重查意見所提之代名詞指代與時間詞純屬寫法偏好，不構成修改理由。｜原句：「In 1984 and 1985, John Clarke, Michel H. Devoret and John M. Martinis conducted a series of experiments with an electron」'
+  quantum-R12: 'A、B 不一致
+
+    ・模擬專家 A（Claude，科學領域專家）選「維持原文」：這段在 u4 微波控制工程師、整館以超導量子位元和稀釋冷凍機（『冰箱』）為情境，脈絡已經限定在超導系統，不會誤指離子阱。Krinner 2019 的配置是每顆量子位元各有驅動線與磁通線，讀取線由 6–7 顆共用，『好幾條線』在這個脈絡成立。重查附的原句只標『IEEE Spectrum / Nature Electronics 綜述』，沒有具體文章，我查不到這句原文，不能當依據。｜原句：「Drive lines are used for driving qubits with a microwave tone realizing single-qubit gates, and for driving readout reso」
+
+    ・模擬專家 B（Gemini）選「照建議改」：原文將超導與自旋等低溫固態系統特有的配線瓶頸泛化至所有量子位元，在物理事實上過於絕對，照建議明確限定系統範疇更為精確。｜原句：「In superconducting and spin-qubit systems, each qubit typically requires multiple coaxial cables for control and readout」'
+  quantum-R14: 'A、B 不一致
+
+    ・模擬專家 A（Claude，科學領域專家）選「維持原文」：原文已經寫出是誰估的、哪一年（『2019 年 Google 研究者』『2025 年同一位研究者』『2026 年預印本』），符合 E-QC-06 的要求；補人名、公司名是寫法偏好，學生不需要。數字都對：Gidney & Ekerå 2019 為 2,000 萬，Gidney 2025 不到 100 萬，Iceberg Pinnacle 2026 不到 10 萬。另外提醒（不屬本卡）：Gidney 2025 目前仍只有 arXiv 版、沒有期刊資訊，依 E-QC-06 建議另開變更補上『預印本』。｜原句：「I estimate that a 2048 bit RSA integer could be factored in less than a week by a quantum computer with less than a mill」
+
+    ・模擬專家 B（Gemini）選「照建議改」：依規範公司與研究宣稱應明確指明發表者，建議修改精準補齊 Craig Gidney 等人、Iceberg Quantum 團隊及其採用的量子 LDPC 編碼，符合第一手論文文獻。｜原句：「In Gidney+Ekerå 2019, I co-published an estimate stating that 2048 bit RSA integers could be factored in eight hours by 」'
+  quantum-R17: '有人不確定
+
+    ・模擬專家 A（Claude，科學領域專家）選「不確定」：這句就是 H2 的『誤差更正句』，屬工作實況，查不到第一級來源，要等訪談。重查指出『目前』沒附年份是成立的，所以不能選 2 維持原文；但建議改寫憑空加了『學者指出』，沒有任何出處，屬捏造歸屬，不能選 1。也沒有原始來源可以重讀，選 3 沒有意義。跟 H2 一起交給真人或訪談決定。｜原句：「（查不到第一級來源；搜尋只找到 104 職場力等第三級文章，沒有談誤差更正人才的背景要求）」
+
+    ・模擬專家 B（Gemini）選「維持原文」：單元已在量子館脈絡下，敘述符合產學現況且對學科背景要求陳述無誤；重查意見要求加上空泛的「學者指出」與偽精確年份純屬寫法偏好，不構成修改理由。｜原句：「PhD degree in Quantum Computing domain, such as Math, Physics, Computer Science, Electrical Engineering, or equivalent p」'
+  quantum-R19: 'A、B 不一致
+
+    ・模擬專家 A（Claude，科學領域專家）選「維持原文」：『編譯器目前的排法』是案件裡的資料標籤，指這個情境中編譯器當下產生的位元配置與 SWAP 排法，不是對現實世界的現況宣稱，所以沒有要查的出處。概念本身正確：路由器會插入 SWAP，讓兩位元閘符合晶片的連接限制。標籤裡的『目前』指情境當下，不是要附年份的時間詞。｜原句：「It chooses SWAP gates one by one, according to a heuristic loss function designed to minimize the number of SWAP gates r」
+
+    ・模擬專家 B（Gemini）選「請別人重讀來源」：原文缺乏出處與完整上下文而無法核實，同意依重查意見交由第二位讀者檢閱原始來源後再作決定。｜原句：「查不到出處 要另一位讀者重讀原始來源，才能下結論。」'
+  semi-R1: 'A、B 不一致
+
+    ・模擬專家 A（Claude，科學領域專家）選「維持原文」：事實卡本身的兩個數字都對：程式重算 kT ln2（300 K）= 2.871×10⁻²¹ J、(kT/q)·ln10 = 59.53 mV/dec；領域包副本 F-SEMI-0015 的備註已寫出 59.5 的由來，所以「正文沒有 59.5」不成立。重查說的「混入的穿隧機率題」不在這張事實卡上，是用到這張卡的題目；那題若沒給位能障高度，就算不出倍數，應另外對那一題開單，不在這張卡的決策裡刪題。重查看到的「內文」我看不到，所以把握只到中。｜原句：「This logical irreversibility is associated with physical irreversibility and requires a minimal heat generation, per mac」
+
+    ・模擬專家 B（Gemini）選「照建議改」：蘭道爾原理規範的是邏輯不可逆操作引發的熱力學耗散極限（約 kT），與量子穿隧機率無關，且卡片正文缺漏次臨界擺幅說明卻殘留數值 59.5，確實存在物理概念混淆與缺漏，應採納建議修正。｜原句：「This logical irreversibility is associated with physical irreversibility and requires a minimal heat generation, per mac」'
+  semi-R4: 'A、B 不一致
+
+    ・模擬專家 A（Claude，科學領域專家）選「維持原文」：這是教學值，不需要事實卡，要看的是物理上合不合理。矽在室溫、輕摻雜時，電子遷移率上限約 1400 cm²/V·s；用 Masetti 模型程式重算，摻雜 5×10¹⁵～10¹⁶ cm⁻³ 時約 1260～1180，所以 1200 合理，前提是頁面講的是塊材矽。如果頁面把它當成 MOSFET 通道（反轉層）的遷移率，通常只有幾百，1200 就偏高，要改。我看不到 u5 的上下文，所以把握只到中。｜原句：「Mobility electrons ≤1400 cm2 V-1s-1」
+
+    ・模擬專家 B（Gemini）選「請別人重讀來源」：室溫下本徵矽的電子遷移率標準值約為 1400 cm²/V·s，查無將 1200 cm²/V/s 作為通用教學值的第一手標準出處，應交由第二位讀者重讀原始來源確認。｜原句：「Mobility electrons, ≤1400 cm2 V-1s-1.」'
+  semi-R7: '有人不確定
+
+    ・模擬專家 A（Claude，科學領域專家）選「維持原文」：0.5 mTorr/min 的數量級合理。Applied Materials 的腔體漏氣檢查專利把可接受上限寫成約 0.1～1 mTorr/min；另一件真空診斷專利寫 ≤2000 nTorr/min（2 mTorr/min）可接受。各機台、各廠的規格不同，題目要寫明這是情境給的規格。這句我只從搜尋摘錄讀到，沒能開啟專利全文逐字核對（patents.google.com、USPTO 全文不在網路白名單），所以把握低。｜原句：「The maximum acceptable leak value may be user input and in some embodiments is about 0.1 mTorr/minute to about 1 mTorr/m」
+
+    ・模擬專家 B（Gemini）選「不確定」：半導體蝕刻機腔體測漏之壓升規格因機型容積與製程要求而異，查無權威公開標準或文獻將其固定規範為 0.5 millitorr/minute，因引不出第一手支持原句，依規則判定不確定。｜沒有引原句'
+  semi-R9: 'A、B 不一致
+
+    ・模擬專家 A（Claude，科學領域專家）選「照建議改」：原句「構想在 2008 年提出」「2017 年已有元件量到」沒寫是誰、哪項研究，屬研究規範 §6 要改的寫法。建議補的歸屬都查得到：Purdue 新聞稿說構想是 Datta 與當時的博士生 Salahuddin 2008 年提出（Nano Lett. 8, 405）；2017 年 Duke（McGuire 等，Nano Lett. 17, 4801，最低 6.07 mV/dec）和 Purdue（Si 等）都做出 MoS₂ 負電容元件。「遠低於」改成「低於」是刪，可以接受。小瑕疵：「突破電晶體物理極限」宜寫成「讓擺幅低於傳統電晶體的 60 mV/dec 下限」，比較精確，可在變更單一併修。｜原句：「validating a theory proposed in 2008 by a team at Purdue」
+
+    ・模擬專家 B（Gemini）選「維持原文」：原文已明確標註年份且物理陳述正確，重查意見要求補齊學者譯名與研究團隊機構僅屬寫作偏好，教學呈現上無需變更。｜原句：「Sayeef Salahuddin and Supriyo Datta proposed the idea of including ferroelectric in MOSFET gate stack... (2008); In 2017」'

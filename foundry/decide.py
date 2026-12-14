@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from . import yamlio
@@ -79,8 +80,42 @@ def import_reply(h: Hall, reply: dict, root: Path = ROOT) -> dict:
             if cid in h.cards:
                 im = impact(h, cid)
                 reverify.update(s.uid for s in im['explicit'])
-    yamlio.write(path, decisions)
+    save(path, decisions, done)
     return {'decided': done, 'skipped': skipped, 'reverify': sorted(reverify)}
+
+
+STATE_KEYS = ('decided', 'provisional')
+
+
+def save(path: Path, decisions: list[dict], ids) -> None:
+    """只改動到的卡：換掉它的 status 那一行，決定接在下面；其他卡、人寫的註解與格式都不動。
+    改完讀回來和要寫的內容對不上（例如格式太特別），才整份重寫。"""
+    ids = list(ids)
+    if not ids:
+        return
+    text = path.read_text(encoding='utf-8') if path.exists() else ''
+    if text and not text.endswith('\n'):
+        text += '\n'
+    by_id = {d['id']: d for d in decisions}
+    ok = True
+    for i in ids:
+        d = by_id[i]
+        m = re.search(rf'^- id: {re.escape(str(i))}[ \t]*\n(?:(?!- )[^\n]*\n)*', text, re.M)
+        if not m:
+            ok = False
+            break
+        body = re.sub(r'^  (?:decided|provisional):.*\n(?:    [^\n]*\n)*', '', m.group(0), flags=re.M)
+        state = {k: d[k] for k in STATE_KEYS if k in d}
+        extra = ''.join(f'  {line}\n' for line in yamlio.dump(state).splitlines()) if state else ''
+        body, n = re.subn(r'^  status: .*\n', lambda _: f'  status: {d.get("status")}\n' + extra, body, count=1, flags=re.M)
+        if not n:
+            ok = False
+            break
+        text = text[:m.start()] + body + text[m.end():]
+    if ok and yamlio.load(text) == decisions:
+        path.write_text(text, encoding='utf-8')
+    else:
+        yamlio.write(path, decisions)
 
 
 def human_time(root: Path = ROOT) -> dict:

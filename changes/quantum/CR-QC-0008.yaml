@@ -1,0 +1,16 @@
+id: CR-QC-0008
+hall: quantum
+page: quantum_v3
+status: applied
+opened: '2026-12-14'
+reason: 模擬專家（sim:panel）決策卡 quantum/R16：quantum_v3:u5.frontier.hero.deeds[2]：獨立重查和原文不一致
+source: decision:quantum/R16@quantum_v3
+cards: []
+edits:
+- old: 2022 年，三位用實驗驗證它的物理學家獲得諾貝爾物理獎；他本人在 1990 年過世，沒能等到。
+  new: 2022 年，三位用實驗檢驗它並證實違反該不等式的物理學家獲得諾貝爾物理獎；他本人在 1990 年過世，沒能等到。
+tier: sim
+applied: '2026-12-14'
+sha_before: a98bdeea0555
+sha_after: 57babbd09b40
+published: {artifact: cf489065-a195-4ca7-babb-47555911b543, path: qc/index.html, version: '1797234308-4c1b', at: '2026-12-14'}
