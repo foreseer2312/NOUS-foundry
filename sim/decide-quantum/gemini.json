@@ -104,6 +104,13 @@
    "quote": "In superconducting and spin-qubit systems, each qubit typically requires multiple coaxial cables for control and readout, creating a severe wiring bottleneck inside the dilution refrigerator.",
    "url": "https://doi.org/10.1038/s41928-023-01031-6",
    "confidence": "高"
+  },
+  "quantum-R13": {
+   "answer": "2",
+   "reason": "原文在科學概念上完全正確且符合高中教學語境，重查意見要求補入年份、軟體名與學術術語純屬寫法偏好，偏好不構成修改理由。",
+   "quote": "Finding an optimal mapping with minimum SWAP count has been proven NP-complete (Siraichi et al., 2018), and the routing subproblem is NP-hard even when the physical topology is a star graph. The workhorse algorithm is SABRE (Swap-Based Bidirectional heuristic search), Qiskit's default router.",
+   "url": "https://dl.acm.org/doi/10.1145/3168822",
+   "confidence": "高"
   }
  },
  "errors": {}
