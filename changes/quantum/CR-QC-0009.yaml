@@ -1,0 +1,18 @@
+id: CR-QC-0009
+hall: quantum
+page: quantum_v3
+status: applied
+opened: '2026-12-14'
+reason: 用語統一：量子館一律寫「誤差更正」，u6 案件資料表還有 2 處「錯誤更正」（領域包 E-QC-13；check_content.py 用語檢查標出；敬欽 2026-12-14 同意）
+source: rule:E-QC-13
+cards: []
+edits:
+- old: '[''實測（d = 7）'', ''每一輪錯誤更正，邏輯錯誤率 0.143%'']'
+  new: '[''實測（d = 7）'', ''每一輪誤差更正，邏輯錯誤率 0.143%'']'
+- old: '[''一輪錯誤更正'', ''約 1.1 μs'']'
+  new: '[''一輪誤差更正'', ''約 1.1 μs'']'
+tier: internal
+applied: '2026-12-14'
+sha_before: 57babbd09b40
+sha_after: 8b4e439a3b2c
+published: {artifact: cf489065-a195-4ca7-babb-47555911b543, path: qc/index.html, version: '1797246605-7e0f', at: '2026-12-14'}

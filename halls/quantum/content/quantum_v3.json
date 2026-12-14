@@ -2,7 +2,7 @@
  "page": "quantum_v3",
  "source": "sources/prototypes/quantum_v3.html",
  "artifact": "cf489065-a195-4ca7-babb-47555911b543#qc/index.html",
- "sha256": "57babbd09b408627d769b50862ac652059a0f7ea484049c7669e52767e1ac4b1",
+ "sha256": "8b4e439a3b2cdc95c26226881c8e0ef408f538314857694c3b908164fdd04fe4",
  "counts": {
   "segments": 2324,
   "items": 234
@@ -6110,7 +6110,7 @@
   },
   {
    "path": "u6.case.data[1][1]",
-   "text": "每一輪錯誤更正，邏輯錯誤率 0.143%"
+   "text": "每一輪誤差更正，邏輯錯誤率 0.143%"
   },
   {
    "path": "u6.case.data[2][0]",
@@ -6130,7 +6130,7 @@
   },
   {
    "path": "u6.case.data[4][0]",
-   "text": "一輪錯誤更正"
+   "text": "一輪誤差更正"
   },
   {
    "path": "u6.case.data[4][1]",
