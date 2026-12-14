@@ -34,6 +34,55 @@
    "quote": "Dans la chute du calorique la puissance motrice augmente sans doute avec la différence de température entre le corps chaud et le corps froid ; mais nous ignorons si elle est proportionnelle à cette différence.",
    "url": "https://journals.openedition.org/bibnum/858",
    "confidence": "高"
+  },
+  "quantum-R3": {
+   "answer": "2",
+   "reason": "這道題目是依據超導 transmon 量子位元物理公式進行的數據自洽性檢查題，由躍遷頻率與電容充能算出 EJ/EC 約為 56 而非 20，正解與說明在物理推導上完全正確，無需追查外部文獻出處。",
+   "quote": "The transmon frequency is f_01 = (sqrt(8*E_J*E_C) - E_C) / h, where E_J is the Josephson energy (set by the junction critical current I_c and the flux bias), E_C is the charging energy (set by the total capacitance), and h is Planck's constant.",
+   "url": "https://rfessentials.com/transmon-qubit-operating-frequency-range/",
+   "confidence": "高"
+  },
+  "quantum-R4": {
+   "answer": "1",
+   "reason": "原文字面稱「缺陷常會自己飄走」容易誤導為空間位移，依文獻實為兩能階系統缺陷之躍遷頻率隨時間隨機漂移脫離共振，應採納建議以釐清物理機制。",
+   "quote": "These defects fluctuate stochastically in frequency over time, drifting in and out of resonance with the qubit.",
+   "url": "https://doi.org/10.1103/PhysRevLett.121.090502",
+   "confidence": "高"
+  },
+  "quantum-R5": {
+   "answer": "3",
+   "reason": "量子計算在小規模問題效能不如古典計算、需達特定問題交叉點規模且硬體穩定容錯才具優勢符合學理，但「規模再大一萬倍」查無通用文獻依據，應由第二位讀者核對原始出處。",
+   "quote": "classical computers will thus always be faster for small problems and quantum advantage is realized beyond a problem-dependent crossover scale where the gain due to quantum speedup overcomes the constant slowdown of the quantum computer.",
+   "url": "https://arxiv.org/abs/2307.00523",
+   "confidence": "高"
+  },
+  "quantum-R6": {
+   "answer": "2",
+   "reason": "本段為教學測驗的假設情境題而非實證論文數據宣稱，其物理觀念完全正確（未經誤差更正的量子硬體無法支撐長達兩小時的運算，必須依賴容錯架構與誤差更正），教學設計合宜，應維持原文。",
+   "quote": "with these noisy devices we don't expect to be able to execute a circuit that contains many more than about 1000 gates — that is, 1000 fundamental two-qubit operations — because the noise will overwhelm the signal in a circuit much larger than that. That limitation on circuit size imposes a ceiling on the computational power of NISQ technology. Eventually we'll do better, using quantum error correction to scale up to larger circuits.",
+   "url": "https://arxiv.org/abs/1801.00862",
+   "confidence": "高"
+  },
+  "quantum-R7": {
+   "answer": "2",
+   "reason": "該數值已明確置於「教學值」區塊並標明「頁面取 1 ms」，本屬教學簡化之假設設定而非客觀物理事實卡，重查意見要求歸屬與事實來源並不成立。",
+   "quote": "起草者設定的教學值（編號 T5，只是代號）：量子電腦每一步的時間（含誤差更正，樂觀），頁面取 1 ms",
+   "url": "quantum-R7",
+   "confidence": "高"
+  },
+  "quantum-R8": {
+   "answer": "2",
+   "reason": "原文已明確標註 2024 年且 50 μs 屬合理之數量級心算教學取值，重查意見的各項挑剔皆不成立，故維持原文。",
+   "quote": "It maintains the tunability of our previous architecture, Sycamore, while improving the average qubit lifetimes (T 1) from about 20 μs to 68 µs ± 13 µs.",
+   "url": "https://blog.google/technology/research/google-willow-quantum-chip/",
+   "confidence": "高"
+  },
+  "quantum-R9": {
+   "answer": "1",
+   "reason": "建議改法補足了 5 GHz 訊號頻率、300 K 室溫黑體輻射（約 1250 個熱光子）與 60 dB 衰減等計算前提，讓數值 0.00125 的物理推導依據清晰且完全契合文獻計算。",
+   "quote": "This is because a total attenuation of at least ∼60 dB is required to reduce blackbody radiation present in cables at room temperature to a level corresponding to a thermal photon occupation number of a few 10⁻³.",
+   "url": "https://doi.org/10.1140/epjqt/s40507-019-0072-0",
+   "confidence": "高"
   }
  },
  "errors": {}
