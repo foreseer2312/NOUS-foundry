@@ -1,0 +1,158 @@
+{
+  "by": "sim:claude",
+  "model": "claude",
+  "at": "2026-12-14",
+  "answers": {
+    "quantum-H2": {
+      "answer": "2",
+      "reason": "這三句與八張工作卡屬工作實況；研究規範要求公開職缺說明、官方訪談或工程師自述兩篇以上互相印證，沒有來源一律送審。我只查到 104 職場力文章（第三級）提到廣達、緯創徵才，沒有學歷門檻的原句；製造商只有付費市調摘要點名 Bluefors、Oxford Instruments。加「截至 2026 年」不會補上來源，所以不選 1。句子方向大致對，也沒發現錯誤，直接拿掉（選 3）損失太大，等訪談驗證後再放行。",
+      "quote": "緯創此次大舉開出量子電腦職缺（104 職場力文章，第三級來源；搜尋摘錄）",
+      "url": "https://blog.104.com.tw/quanta-wistron-quantum-talent/",
+      "confidence": "中"
+    },
+    "quantum-H4": {
+      "answer": {
+        "0": "ok",
+        "1": "ok",
+        "2": "ok"
+      },
+      "reason": "0：一般 transmon 接面約 0.01–0.03 μm²（邊長約 100–170 nm），氧化層 1–2 nm（約數層原子）；『幾百奈米見方』稍微偏大，但數量級對。接面不均造成頻率碰撞，是擴大規模的主要障礙（Hertzberg 2021）。1：Bland 等人 2025 年做到 T1 最高 1.68 ms，損耗以介電層裡的 TLS 為主，表面與塊材的貢獻差不多，正好對應『缺陷藏在哪一層材料』。2：IBM 的 gross code 用 288 顆實體位元保護 12 顆邏輯位元；Willow 每輪 1.1 μs，即時解碼延遲 63 μs。三段都對得上。注意：我和起草者可能是同一家模型，獨立性有限。",
+      "quote": "0: 'Using conventional transmon fabrication, scaled-up qubit lattices will fail to evade frequency collisions'（Hertzberg et al., npj QI 2021）；1: 'losses ... dominated by two-level systems (TLSs) with comparable contributions from both the surface and bulk dielectrics'、'T1 up to 1.68 ms'（Bland et al., arXiv:2503.14798 / Nature 647, 2025）；2: '12 logical qubits ... using 288 physical qubits'（Bravyi et al., Nature 627, 2024）；'63 µs average decoder latency at distance 5 ... cycle time of 1.1 µs'（Google Quantum AI, arXiv:2408.13687）",
+      "url": "https://www.nature.com/articles/s41534-021-00464-5 ; https://arxiv.org/abs/2503.14798 ; https://arxiv.org/abs/2308.07915 ; https://arxiv.org/abs/2408.13687",
+      "confidence": "中"
+    },
+    "quantum-R1": {
+      "answer": "2",
+      "reason": "事實卡只寫『2025 年 6 月以 8 吋晶圓機台做出超導量子位元』，和 2025-06-10 新聞稿原句一致，本來就沒有提到雷射微調，所以重查的批評套不上這張卡。卡的備註也已註明雷射微調頻率是 2026 年 1 月才發表。建議改寫把『2025 年 6 月』放寬成『2025 年』，又加進揭牌平台等原卡沒有的內容，反而比原卡不精確。",
+      "quote": "中央研究院今（10）日發表量子電腦晶片製程科學研發成果，不僅成功以8吋晶圓機台製作高品質超導量子位元，也揭牌國內首座量子晶片製程研發平台與量子計算測試平台。",
+      "url": "https://www.sinica.edu.tw/news_content/55/3181",
+      "confidence": "高"
+    },
+    "quantum-R2": {
+      "answer": "2",
+      "reason": "事實卡只說 1824 年的書提出熱機與冷凍的理論上限，沒有說卡諾算出 (Th−Tc)/Tc；卡的備註也已註明那是由卡諾定理推得的現代寫法。卡諾書中確實討論把循環倒過來做：消耗動力，把熱由冷物體送回熱物體；他也用可逆性定義出動力最大的理想循環，所以『冷凍的上限』站得住。建議改寫加進『克勞修斯等人於 1850 年代確立公式』，沒有附第一手出處，算轉述加料。如果頁面正文把公式寫成卡諾本人算出，那是另一個頁面問題，不是這張卡的問題。",
+      "quote": "Les opérations inverses seraient ici toutes possibles（Carnot 1824 原文，搜尋摘錄）；nous ignorons si elle est proportionnelle à cette différence（BibNum 引卡諾原文）",
+      "url": "https://journals.openedition.org/bibnum/858 ; https://fr.wikisource.org/wiki/R%C3%A9flexions_sur_la_puissance_motrice_du_feu",
+      "confidence": "中"
+    },
+    "quantum-R3": {
+      "answer": "2",
+      "reason": "這是計算型證據題，沒有外部出處可查，用公式重算即可。EC/h = 0.215 GHz 對應 C ≈ 90 fF；f01 = √(8·12·0.215) − 0.215 ≈ 4.33 GHz；EJ/EC = 12/0.215 ≈ 55.8 ≈ 56。三句裡只有『EJ÷EC 大約是 20』站不住，頁面標的正解和說明都對。",
+      "quote": "ω_q = (√(8E_J E_C) − E_C)/ℏ ；E_C = e²/(2C)（Krantz et al., A quantum engineer's guide to superconducting qubits, 2019）",
+      "url": "https://arxiv.org/abs/1904.06560",
+      "confidence": "高"
+    },
+    "quantum-R4": {
+      "answer": "2",
+      "reason": "物理核心沒錯：TLS 缺陷的頻率會隨時間漂移，移進移出量子位元的共振，T1 會跟著起伏又恢復。『缺陷會自己飄走』正是業界的說法，Google 研究者自己也用加了引號的 'move' 描述。重查附的英文原句在論文摘要裡對不上。建議改寫加長了說明，又加進原文沒有的『排程』『稀釋冷凍機回溫耗時』等細節。真要更精確，只需最小改動成『缺陷的頻率常會自己飄走』，不必整段換掉。",
+      "quote": "the energy-relaxation hot spots are not static, but “move” on timescales ranging from minutes to hours（Google AI Blog 2018，Klimov et al. PRL 121, 090502 的官方說明；搜尋摘錄）",
+      "url": "https://research.google/blog/understanding-performance-fluctuations-in-quantum-processors/",
+      "confidence": "中"
+    },
+    "quantum-R5": {
+      "answer": "?",
+      "reason": "原理有第一手支持：平方加速要等問題規模很大、而且有成熟的誤差更正，才有優勢（Babbush 2021）。但『規模再大一萬倍才開始有優勢』這個數字要用案件本身的數字才能驗證，盲答包裡看不到。拿 R6、R7 反推（每步 1 ms、傳統每步約 0.5 ns）：若案件基準是 N = 10¹²，交叉點約在 2.5 × 10¹²；規模大 100 倍（10¹⁴）時量子已經快 6 倍，和『一萬倍才開始』對不上。若基準是 10¹⁰ 才說得通。證據可能互相矛盾，請起草者或 A3 用案件數字跑 recalc 重驗。",
+      "quote": "We conclude that quadratic speedups will not enable quantum advantage on early generations of such fault-tolerant devices unless there is a significant improvement in how we would realize quantum error-correction.",
+      "url": "https://arxiv.org/abs/2011.04149",
+      "confidence": "低"
+    },
+    "quantum-R6": {
+      "answer": "2",
+      "reason": "這是推理型證據題，數字和 R7 的教學值自洽：N ≈ 10¹⁴ 時，0.785√N × 1 ms ≈ 2.18 h；傳統每步約 0.5 ns 時為 13.8 h，14 ÷ 2.2 ≈ 6.4，和誘答『快了六倍』一致。連跑約 2 小時不出錯（約 10⁹–10¹⁰ 個 1 μs 週期），遠超過 2024 年 Willow 每輪 0.143% 的邏輯錯誤率，需要成熟的誤差更正，結論有文獻支持。",
+      "quote": "We conclude that quadratic speedups will not enable quantum advantage on early generations of such fault-tolerant devices unless there is a significant improvement in how we would realize quantum error-correction.",
+      "url": "https://arxiv.org/abs/2011.04149",
+      "confidence": "中"
+    },
+    "quantum-R7": {
+      "answer": "2",
+      "reason": "這是教學值，不是誰的宣稱，『缺歸屬（誰說的、哪一年）』套不上。物理上，含誤差更正的一步要 1 ms 合理而且偏樂觀：Babbush 2021 與 Hoefler 2023 都指出，誤差更正的常數成本使平方加速很難划算。重算 0.785 × 10⁶ × 1 ms = 785 s，10¹²/7.85×10⁵ ≈ 1.27×10⁶ 倍，都對。建議改寫拿掉了『樂觀』這個關鍵限定，又把館內統一用的『誤差更正』改成『錯誤更正』。若 A3 要讓學生看出這是題目設定，應最小改動標『（題目設定，樂觀估計）』，不照這版改。",
+      "quote": "even a single floating point or integer operation leads to crossover times of several months（Hoefler, Häner, Troyer, CACM 2023；搜尋摘錄）",
+      "url": "https://cacm.acm.org/research/disentangling-hype-from-practicality-on-realistically-achieving-quantum-advantage/",
+      "confidence": "中"
+    },
+    "quantum-R8": {
+      "answer": "2",
+      "reason": "卡的標題寫明題目用了 50 與 100 μs 兩個值，『前後不一致』是誤讀。教學值不必落在 Willow 的 ±1σ 區間內：Google 2024 年平均 T1 為 68 ± 13 μs，官方也說 T1 已接近 100 μs，50 與 100 μs 都是正確數量級。20 ns ÷ 50 μs = 0.04%，算式成立。建議改寫文字殘缺（『頁面上的』斷句），又加了『便於高中生心算』這種原文沒有的理由，不能照改。",
+      "quote": "It maintains the tunability of our previous architecture, Sycamore, while improving the average qubit lifetimes (T1) from about 20 μs to 68 µs ± 13 µs.",
+      "url": "https://research.google/blog/making-quantum-error-correction-work/",
+      "confidence": "高"
+    },
+    "quantum-R9": {
+      "answer": "2",
+      "reason": "重算：300 K、5 GHz 的熱光子數 n = 1/(e^{hf/kT}−1) ≈ 1250，乘上 60 dB（10⁻⁶）得 0.00125，正確。原文已經寫明『沒算衰減器自己的熱雜訊』，重查說『未說明』不成立；這也正是 Krinner 2019 的作法，他們同樣說明這樣算是忽略衰減器輻射的下限。這行是教學值設定，5 GHz、300 K 的前提在頁面參數裡（F-QC-0028）。建議改寫加進原文沒有的括號結論，屬轉述加料。",
+      "quote": "A total attenuation of at least ∼60 dB is required to reduce room temperature blackbody radiation, present in cables thermalized at room temperature, to a level corresponding to a thermal photon occupation number of a few 10−3 at the sample.（同文：This is a lower bound since blackbody radiation emitted by attenuators at all other temperature stages is neglected.）",
+      "url": "https://doi.org/10.1140/epjqt/s40507-019-0072-0",
+      "confidence": "高"
+    },
+    "quantum-R10": {
+      "answer": "1",
+      "reason": "『今天的問題是』屬研究規範第 6 節的沒附年份時間詞（同『現在』），應該補年份。建議改寫只做三處小改：補『約』（1984–85 到 2025 約 40 年）、把『這種電路』具體化為『超導電路』（得獎實驗用的就是含約瑟夫森接面的超導電路），以及改成『截至 2026 年』。沒有新增錯誤事實，鉭加高阻矽基板也對得上 Bland 2025。",
+      "quote": "for the discovery of macroscopic quantum mechanical tunnelling and energy quantisation in an electric circuit（Nobel Prize in Physics 2025）",
+      "url": "https://www.nobelprize.org/prizes/physics/2025/press-release/",
+      "confidence": "中"
+    },
+    "quantum-R11": {
+      "answer": "2",
+      "reason": "內容正確：在 4 K 工作的低溫控制晶片可以大幅減少進冷凍機的線。多國都有團隊投入：Intel 與荷蘭 QuTech 的 Horse Ridge、在 4 K 驗證功能；中研院 5 位元系統也供測試極低溫 CMOS。所以『各國都在搶』是口語但站得住，這句也沒有『目前／現在』這類時間詞。建議改寫只是換成較正式的說法，屬寫法偏好；它引的《科學人》是第二級來源。",
+      "quote": "Horse Ridge II ... its functionality has been verified at 4 kelvins（Intel 官方新聞稿，搜尋摘錄）；包含測試極低溫CMOS以及參數放大器等（中研院 2024-01，F-QC-0005）",
+      "url": "https://www.intel.com/content/www/us/en/newsroom/news/2nd-gen-horse-ridge-cryogenic-quantum-control-chip.html",
+      "confidence": "中"
+    },
+    "quantum-R12": {
+      "answer": "2",
+      "reason": "這段在 u4 微波控制工程師、整館以超導量子位元和稀釋冷凍機（『冰箱』）為情境，脈絡已經限定在超導系統，不會誤指離子阱。Krinner 2019 的配置是每顆量子位元各有驅動線與磁通線，讀取線由 6–7 顆共用，『好幾條線』在這個脈絡成立。重查附的原句只標『IEEE Spectrum / Nature Electronics 綜述』，沒有具體文章，我查不到這句原文，不能當依據。",
+      "quote": "Drive lines are used for driving qubits with a microwave tone realizing single-qubit gates, and for driving readout resonators. Flux lines are mainly used for implementing two-qubit gates.（Krinner et al., EPJ Quantum Technology 6, 2 (2019)；搜尋摘錄）",
+      "url": "https://doi.org/10.1140/epjqt/s40507-019-0072-0",
+      "confidence": "中"
+    },
+    "quantum-R13": {
+      "answer": "2",
+      "reason": "原文物理上正確：找 SWAP 最少的排法是 NP-hard（Ito 等人證明）；Qiskit 預設用 SABRE 啟發式；IBM 2024 年把強化學習加進轉譯流程。建議改寫加進 NP-hard、Qiskit、SABRE、『理論近似保證』等原文沒有的細節，也把『研究者還在問』的問句改成陳述句，屬轉述加料，不照改。唯一成立的是『現在』沒附年份；建議另開最小改動，改成『到 2026 年，編譯器多用……』。",
+      "quote": "demonstrates the integration of Reinforcement Learning into quantum transpiling workflows, significantly enhancing the synthesis and routing of quantum circuits（Kremer et al., IBM, arXiv:2405.13196）",
+      "url": "https://arxiv.org/abs/2405.13196",
+      "confidence": "中"
+    },
+    "quantum-R14": {
+      "answer": "2",
+      "reason": "原文已經寫出是誰估的、哪一年（『2019 年 Google 研究者』『2025 年同一位研究者』『2026 年預印本』），符合 E-QC-06 的要求；補人名、公司名是寫法偏好，學生不需要。數字都對：Gidney & Ekerå 2019 為 2,000 萬，Gidney 2025 不到 100 萬，Iceberg Pinnacle 2026 不到 10 萬。另外提醒（不屬本卡）：Gidney 2025 目前仍只有 arXiv 版、沒有期刊資訊，依 E-QC-06 建議另開變更補上『預印本』。",
+      "quote": "I estimate that a 2048 bit RSA integer could be factored in less than a week by a quantum computer with less than a million noisy qubits.（Gidney, arXiv:2505.15917）；The Pinnacle Architecture: Reducing the cost of breaking RSA-2048 to 100 000 physical qubits using quantum LDPC codes（arXiv:2602.11457）",
+      "url": "https://arxiv.org/abs/2505.15917 ; https://arxiv.org/abs/2602.11457",
+      "confidence": "中"
+    },
+    "quantum-R15": {
+      "answer": "1",
+      "reason": "530 μs 是中研院新聞稿的宣稱（F-QC-0003 類型為宣稱），依研究規範應寫出『依中研院的說法』。原文『系統的相干時間』也不精確，新聞稿講的是量子位元的 T1。建議改寫幾乎逐句對應新聞稿原句（中研院公布、量子位元、T1、5 位元時期、15–30 → 530 微秒），沒有加料。",
+      "quote": "在關鍵突破方面，研究團隊成功將量子位元的相干時間(T1)，從5位元時期的15-30微秒(µs)，推升至530微秒",
+      "url": "https://www.sinica.edu.tw/news_content/55/3655",
+      "confidence": "中"
+    },
+    "quantum-R16": {
+      "answer": "1",
+      "reason": "依上下文，『它』指貝爾不等式。2022 年得獎的實驗是證實不等式被違反，不是驗證不等式成立；『驗證它』容易讓學生讀反，這是物理概念錯誤，不是寫法偏好。改寫『檢驗它並證實違反該不等式』直接對應諾貝爾官方的得獎理由，沒有加料。貝爾 1990 年過世不變。",
+      "quote": "for experiments with entangled photons, establishing the violation of Bell inequalities and pioneering quantum information science",
+      "url": "https://www.nobelprize.org/prizes/physics/2022/press-release/",
+      "confidence": "中"
+    },
+    "quantum-R17": {
+      "answer": "?",
+      "reason": "這句就是 H2 的『誤差更正句』，屬工作實況，查不到第一級來源，要等訪談。重查指出『目前』沒附年份是成立的，所以不能選 2 維持原文；但建議改寫憑空加了『學者指出』，沒有任何出處，屬捏造歸屬，不能選 1。也沒有原始來源可以重讀，選 3 沒有意義。跟 H2 一起交給真人或訪談決定。",
+      "quote": "（查不到第一級來源；搜尋只找到 104 職場力等第三級文章，沒有談誤差更正人才的背景要求）",
+      "url": "https://blog.104.com.tw/quanta-wistron-quantum-talent/",
+      "confidence": "中"
+    },
+    "quantum-R18": {
+      "answer": "2",
+      "reason": "這段是 u6 進階延伸的開場鉤子，故意先不說名字；同一單元的人物段（F-QC-0023 用在 u6.frontier.hero）就是馮紐曼，歸屬在同一段內就會揭曉。內容也對得上：1952 年加州理工演講、1956 年出版，主題正是用不可靠的零件組出可靠的機器。建議改寫用中國大陸譯名『馮·諾伊曼』，和館內、台灣通用的『馮紐曼』不一致，又把鉤子的懸念拿掉，不照改。",
+      "quote": "Probabilistic Logics and the Synthesis of Reliable Organisms from Unreliable Components ... lectures delivered at the California Institute of Technology, January 4-15, 1952",
+      "url": "https://static.ias.edu/pitp/archive/2012files/Probabilistic_Logics.pdf",
+      "confidence": "中"
+    },
+    "quantum-R19": {
+      "answer": "2",
+      "reason": "『編譯器目前的排法』是案件裡的資料標籤，指這個情境中編譯器當下產生的位元配置與 SWAP 排法，不是對現實世界的現況宣稱，所以沒有要查的出處。概念本身正確：路由器會插入 SWAP，讓兩位元閘符合晶片的連接限制。標籤裡的『目前』指情境當下，不是要附年份的時間詞。",
+      "quote": "It chooses SWAP gates one by one, according to a heuristic loss function designed to minimize the number of SWAP gates required and the depth overhead incurred.（SABRE 描述，arXiv:2502.03908）",
+      "url": "https://arxiv.org/abs/2502.03908",
+      "confidence": "中"
+    }
+  }
+}

@@ -83,6 +83,27 @@
    "quote": "This is because a total attenuation of at least ∼60 dB is required to reduce blackbody radiation present in cables at room temperature to a level corresponding to a thermal photon occupation number of a few 10⁻³.",
    "url": "https://doi.org/10.1140/epjqt/s40507-019-0072-0",
    "confidence": "高"
+  },
+  "quantum-R10": {
+   "answer": "2",
+   "reason": "原文物理事實正確且教學語意清晰，重查意見所提之代名詞指代與時間詞純屬寫法偏好，不構成修改理由。",
+   "quote": "In 1984 and 1985, John Clarke, Michel H. Devoret and John M. Martinis conducted a series of experiments with an electronic circuit built of superconductors, components that can conduct a current with no electrical resistance.",
+   "url": "https://www.nobelprize.org/prizes/physics/2025/press-release/",
+   "confidence": "高"
+  },
+  "quantum-R11": {
+   "answer": "2",
+   "reason": "原文物理概念正確且無涉及需附年份之具體統計數字，重查意見純屬文風修飾偏好，依規則偏好不構成修改理由，應維持原文。",
+   "quote": "把量子位元的數位電路移至低溫，例如在4K或更低的溫度，除了可以大幅減少高頻線的數量，還可以直接在致冷設備的低溫層以微弱訊號對量子位元進行控制甚至讀取，降低熱負載並解決佈線問題",
+   "url": "https://pansci.asia/archives/362624",
+   "confidence": "高"
+  },
+  "quantum-R12": {
+   "answer": "1",
+   "reason": "原文將超導與自旋等低溫固態系統特有的配線瓶頸泛化至所有量子位元，在物理事實上過於絕對，照建議明確限定系統範疇更為精確。",
+   "quote": "In superconducting and spin-qubit systems, each qubit typically requires multiple coaxial cables for control and readout, creating a severe wiring bottleneck inside the dilution refrigerator.",
+   "url": "https://doi.org/10.1038/s41928-023-01031-6",
+   "confidence": "高"
   }
  },
  "errors": {}
