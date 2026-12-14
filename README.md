@@ -84,6 +84,41 @@ python -m foundry expert stats                    # 各類別的一致率與放�
 - 目前的連結：第 1 批判準卡 https://claude.ai/artifact/KBp173f1XEWWSYDXaBJJ61（手工版，程式可重產同一份）；
   量子館決策卡 https://claude.ai/artifact/HXXH34giLDs5TqbQeJsiJM；半導體館決策卡 https://claude.ai/artifact/RK7CBpeLGNUEYEuypMRSAp。
 
+### 內測期：模擬專家先答，MVP 再交外部專家
+
+內測期林教授等外部專家還不參與。要驗的是流程（卡看不看得懂、回答能不能正確寫回、變更單與重驗、統計），
+不是專家判斷，所以先由兩個不同家的模型當模擬專家，把整條流程跑通。
+
+回答的人分三層（`rules/calibration.yaml` 的 `tiers`）：
+
+| | 誰 | 算放權 | 記真人時間 | 產生的判例、規則、決定、變更單 |
+|---|---|---|---|---|
+| 模擬專家 | `sim:claude`（Agent（科學領域專家））、`sim:gemini`；三方一致的套用記成 `sim:panel` | 否 | 否 | 暫定 |
+| 內部 | `names` 列的人（敬欽） | 否 | 是 | 暫定 |
+| 外部專家 | 其他人（林教授、工程師） | 是 | 是 | 正式；會蓋過暫定的，暫定的不會蓋過它 |
+
+```bash
+python -m foundry expert sim export                    # 盲答包 sim/<批次>/packet.md：拿掉產線建議、Agent 的判斷與預測
+GEMINI_API_KEY=… python -m foundry expert sim gemini   # 模擬專家 B：每張卡送 Gemini（上網查證）→ sim/<批次>/gemini.json
+# 模擬專家 A：另開 Claude 工作階段，以科學領域專家身分只讀 packet.md 作答 → sim/<批次>/claude.json
+python -m foundry expert sim panel                     # 三方比對；一致的套用（暫定），其他的組成內部裁決頁
+python -m foundry expert build internal-001            # 內部裁決頁（看得到兩位模擬專家各自的答案與引的原句）
+python -m foundry expert import internal-001 回覆.json --by 敬欽
+python -m foundry expert stats                         # 放權只看外部專家；模擬專家、內部另列和 Agent、和外部專家的一致率
+python -m foundry expert provisional                   # 暫定的判例、規則、決策卡、變更單
+```
+
+- **盲答**：模擬專家看不到頁面上的「建議」、Agent 的判斷與把握、預測答案、看變動卡每句底下 Agent 的意見；
+  看得到卡上的證據、重查的意見與建議改寫（那是要裁決的內容）、相關事實卡的原句與網址。每個回答要引一句原句，引不出來就答不確定。
+- **為什麼要兩家**：決策卡多半是「Claude 起草、Gemini 重查挑錯」的爭點，只讓一家判都會偏向自己。
+  兩家各自作答，再和產線的建議比：判準卡比 Agent 的預測，決策卡比頁面上的建議；獨立重查卡沒有建議，兩家一致就算。
+- **套用**：三方一致的以 `sim:panel` 套用：判例、規則（`provisional`）、決策卡結案、變更單都記下層級。
+  其他的（兩家不一致、有人不確定、兩家一致但和產線建議不同）寫成 `batches/internal-<編號>.yaml`，交內部裁決；
+  內部也拿不準就答不確定，留給 MVP 的外部專家。借來的卡，判例與一致率記回原批。
+- **MVP 時**：`foundry expert provisional --reopen` 把模擬與內部決定的決策卡放回待決定（原本的決定收在 `provisional`），
+  外部專家照常盲答第 1 批判準卡與各館決策卡；`expert stats` 依類別算「模擬專家和外部專家一致多少」：
+  一致率高的類別之後由模擬專家先答、專家抽查；低的類別維持專家答。外部專家的答案和暫定的不同時，照變更單的退版流程改回。
+
 所有內容修改都走變更單（`foundry change propose｜apply｜export`）：格式和 artifact 的 `edit_version` 一樣，
 同一張單可以改 Git 裡的頁面（自動重抽、重跑關卡），也可以匯出給 agent 發布到線上的 artifact。
 

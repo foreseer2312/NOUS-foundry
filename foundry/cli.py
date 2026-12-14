@@ -185,8 +185,9 @@ def cmd_expert(args):
         ids = args.ids
         if args.hall:
             ids = ids + [f'decide-{args.hall}']
-        if not ids:   # 預設：還沒回覆的判準卡批次＋各館有待決定決策卡的作答頁
-            ids = [b for b in expert.list_batches() if not expert.answered_by(b)]
+        if not ids:   # 預設：外部專家還沒回覆的判準卡批次＋各館有待決定決策卡的作答頁（內部裁決頁答過就不再產）
+            ids = [b for b in expert.list_batches() if not expert.answered_by(b)
+                   and not (b.startswith('internal-') and expert.answered_by(b, tiers=('internal',)))]
             ids += [f'decide-{h.key}' for h in all_halls() if any(d.get('status') == 'pending' for d in h.decisions)]
         halls = {i[len('decide-'):] for i in ids if i.startswith('decide-')}
         _build_expert(ids, {k: _units(load_hall(k)) for k in halls})
@@ -201,9 +202,12 @@ def cmd_expert(args):
         for doc in docs:
             # 一批通常只給一位專家：只有一份作答時，預設就是批次檔寫的那位
             by = args.by or doc.get('by') or (b.get('expert') if len(docs) == 1 else '') or doc.get('uid') or '（沒填）'
-            r = expert.import_answers(b, doc, by, args.at or '')
-            print(f'{bid}｜{by}：答了 {len(r["answered"])} 張、沒答完 {len(r["unanswered"])} 張、不確定 {len(r["unsure"])} 張')
-            for k, label in (('rules', '規則'), ('teaching', '教學值'), ('changes', '變更單'), ('decided', '決策卡結案'), ('problems', '要處理')):
+            r = expert.import_answers(b, doc, by, args.at or '', tier=args.tier)
+            word = expert.TIER_WORD.get(r['tier'], '')
+            print(f'{bid}｜{by}（{word}）：答了 {len(r["answered"])} 張、沒答完 {len(r["unanswered"])} 張、不確定 {len(r["unsure"])} 張'
+                  + ('' if r['tier'] == 'expert' else '｜暫定：不算進放權，MVP 時交外部專家複核'))
+            for k, label in (('rules', '規則'), ('teaching', '教學值'), ('changes', '變更單'), ('decided', '決策卡結案'),
+                             ('kept', '外部專家已答、沒蓋過去'), ('problems', '要處理')):
                 if r[k]:
                     print(f'  {label}：' + '；'.join(r[k]))
             agree = [x['agree'] for x in r['rows'] if x['agree'] is not None]
@@ -218,6 +222,43 @@ def cmd_expert(args):
             print(f'{cat}：一致 {rate}（{c["n"]} 張）、不確定 {c["unsure"]}｜{c["state"]}')
         for t, v in st['seconds'].items():
             print(f'  {t}：中位數 {v["median"]:.0f} 秒（{v["n"]} 筆）')
+        pct = lambda x: f'{x["agree"]:.0%}（{x["n"]}）' if x['agree'] is not None else '—'
+        for by, o in st['others'].items():
+            print(f'{by}（{expert.TIER_WORD.get(o["tier"], "")}，不算放權）：')
+            for cat, c in o['categories'].items():
+                print(f'  {cat}：答了 {c["answered"]}、不確定 {c["unsure"]}｜和 Agent 一致 {pct(c["vs_agent"])}｜和外部專家一致 {pct(c["vs_expert"])}')
+    elif args.action == 'provisional':
+        if args.reopen:
+            ids = expert.reopen()
+            print(f'放回待決定 {len(ids)} 張：' + '、'.join(ids) + '（原本的決定收在 provisional，外部專家作答頁看不到）')
+        p = expert.provisional()
+        for k, label in (('precedents', '判例'), ('rules', '規則'), ('decisions', '決策卡'), ('changes', '變更單')):
+            print(f'暫定的{label} {len(p[k])}：' + '、'.join(p[k]))
+    elif args.action == 'sim':
+        from . import simulate
+        if not args.ids or args.ids[0] not in ('export', 'gemini', 'panel'):
+            raise SystemExit('用法：foundry expert sim export|gemini|panel <批次>…')
+        step, bids = args.ids[0], args.ids[1:] or ['calib-001', 'decide-quantum', 'decide-semi']
+        if step == 'panel':
+            r = simulate.panel(bids, at=args.at or '')
+            for bid, x in r['batches'].items():
+                print(f'{bid}：{x["cards"]} 張｜' + '、'.join(f'{k} {v}' for k, v in x['status'].items()))
+                for k, label in (('decided', '決策卡結案'), ('rules', '規則'), ('changes', '變更單'), ('problems', '要處理')):
+                    if x['applied'][k]:
+                        print(f'  {label}（暫定）：' + '；'.join(x['applied'][k]))
+            if r['internal']:
+                print(f'意見不一 {len(r["disputes"])} 張 → batches/{r["internal"]}.yaml；foundry expert build {r["internal"]} 產生內部裁決頁')
+            return
+        for bid in bids:
+            b = expert.load_batch(bid, units_by_hall={bid[len('decide-'):]: _units(load_hall(bid[len('decide-'):]))}
+                                  if bid.startswith('decide-') else None)
+            if step == 'export':
+                d = simulate.export(b)
+                print(f'{bid}：{len(b["cards"])} 張 → {d.relative_to(ROOT)}/packet.md（給 Claude 的模擬專家）、packet.json')
+            else:
+                p = simulate.ask_gemini(b)
+                res = json.loads(p.read_text(encoding='utf-8'))
+                print(f'{bid}：Gemini 答了 {len(res["answers"])} 張、失敗 {len(res["errors"])} 張 → {p.relative_to(ROOT)}')
     elif args.action == 'link':
         if len(args.ids) != 2:
             raise SystemExit('用法：foundry expert link <批次> <slug>')
@@ -351,9 +392,12 @@ def main(argv=None):
     s.add_argument('--retry', metavar='FILE', help='review：只重送這個結果檔裡失敗的那幾份')
     s.add_argument('--import', dest='do_import', action='store_true', help='review：審完直接匯入（排程用）')
     s.add_argument('--json'); s.add_argument('-v', '--verbose', action='store_true'); s.set_defaults(fn=cmd_quality)
-    s = sub.add_parser('expert', help='專家作答頁（判準卡＋決策卡）'); s.add_argument('action', choices=['build', 'import', 'stats', 'link'])
-    s.add_argument('ids', nargs='*', help='build：批次（batches/*.yaml 或 decide-<館>）；import：批次 回覆檔；link：批次 slug')
+    s = sub.add_parser('expert', help='專家作答頁（判準卡＋決策卡）')
+    s.add_argument('action', choices=['build', 'import', 'stats', 'link', 'sim', 'provisional'])
+    s.add_argument('ids', nargs='*', help='build：批次（batches/*.yaml 或 decide-<館>）；import：批次 回覆檔；link：批次 slug；sim：export｜gemini｜panel 批次…')
     s.add_argument('--hall'); s.add_argument('--by', help='回覆的人'); s.add_argument('--at', help='回覆日期'); s.add_argument('--json')
+    s.add_argument('--tier', choices=['sim', 'internal', 'expert'], help='import：回覆的人屬於哪一層（預設依名字判斷）')
+    s.add_argument('--reopen', action='store_true', help='provisional：MVP 時把暫定的決策卡放回待決定，交外部專家盲答')
     s.set_defaults(fn=cmd_expert)
     s = sub.add_parser('change', help='變更單'); s.add_argument('action', choices=['propose', 'apply', 'export'])
     s.add_argument('--hall'); s.add_argument('--id'); s.add_argument('--file'); s.set_defaults(fn=cmd_change)

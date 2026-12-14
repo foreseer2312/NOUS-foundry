@@ -63,9 +63,13 @@ def import_reply(h: Hall, reply: dict, root: Path = ROOT) -> dict:
         d['status'] = 'decided'
         d['decided'].update({'by': r.get('by') or '（沒填）', 'at': r.get('at', '')[:10], 'seconds': r.get('seconds'),
                              'note': r.get('note', '')})
-        with metrics.open('a', encoding='utf-8') as f:
-            f.write(json.dumps({'hall': h.key, 'id': d['id'], 'kind': d.get('kind', 'choice'), 'seconds': r.get('seconds'),
-                                'by': d['decided']['by'], 'at': d['decided']['at']}, ensure_ascii=False) + '\n')
+        if r.get('tier') and r['tier'] != 'expert':     # 模擬專家、內部的決定是暫定的，MVP 時交外部專家複核
+            d['decided']['tier'] = r['tier']
+        if r.get('time', True):                          # 模擬專家的秒數不記
+            with metrics.open('a', encoding='utf-8') as f:
+                f.write(json.dumps({'hall': h.key, 'id': d['id'], 'kind': d.get('kind', 'choice'), 'seconds': r.get('seconds'),
+                                    'by': d['decided']['by'], 'at': d['decided']['at'],
+                                    **({'tier': r['tier']} if r.get('tier') else {})}, ensure_ascii=False) + '\n')
         done.append(d['id'])
         # 重驗：蓋到的路徑＋相關卡的下游
         for s in h.segments:

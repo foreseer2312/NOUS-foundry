@@ -42,11 +42,14 @@ def next_id(hall: str, root: Path = ROOT) -> str:
 
 
 def propose(hall: str, page: str, edits: list[dict], reason: str, cards: list[str] = (), source: str = '',
-            root: Path = ROOT) -> Change:
-    """開一張變更單（更新維護、錯誤回流、決策卡都從這裡進來）。"""
+            root: Path = ROOT, tier: str = '') -> Change:
+    """開一張變更單（更新維護、錯誤回流、決策卡都從這裡進來）。
+    tier：依模擬專家（sim）或內部（internal）的暫定結論開的單要記下來，MVP 時交外部專家複核。"""
     cid = next_id(hall, root)
     data = {'id': cid, 'hall': hall, 'page': page, 'status': 'proposed', 'opened': dt.date.today().isoformat(),
             'reason': reason, 'source': source, 'cards': list(cards), 'edits': edits}
+    if tier:
+        data['tier'] = tier
     p = root / 'changes' / hall / f'{cid}.yaml'
     yamlio.write(p, data)
     return Change(p, data)

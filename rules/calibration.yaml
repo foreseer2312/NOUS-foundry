@@ -1,10 +1,10 @@
 # 專家作答頁的設定（foundry expert）
 #
 # 兩種卡，同一個作答頁：
-#   判準卡（校準卡）：教 Agent（知識內容專家）判準。一個回答變成一條規則、判例或數量級基準，套用到全館；
+#   判準卡（校準卡）：教 Agent（科學領域專家）判準。一個回答變成一條規則、判例或數量級基準，套用到全館；
 #                    卡上附 Agent 的判斷與把握，量 Agent 和專家一致多少，達標的類別改成抽查。
 #   決策卡：產線（程式＋另一個模型）解不了的單一項目，請專家裁決這一項怎麼處理；回覆寫回、觸發重編與重驗。
-agent: Agent（知識內容專家）
+agent: Agent（科學領域專家）
 
 # 題型：label 標籤、tag 顏色、desc 開場表的說明、seconds 預估秒數（diff／sample 是每一句）
 # 量到真人時間（data/metrics/human_time.jsonl）滿 min_measured 筆後，改用實測的中位數
@@ -13,7 +13,7 @@ types:
   tri:    {label: 三選一,   tag: t-tri,    desc: 可以／要改／不確定,                         seconds: 75}
   thr:    {label: 找門檻,   tag: t-thr,    desc: 數值放大幾倍還能接受，最多問 3 次,            seconds: 120}
   pair:   {label: 二選一,   tag: t-pair,   desc: 兩種寫法，哪個可以,                         seconds: 75}
-  rule:   {label: 確認規則, tag: t-rule,   desc: Agent（知識內容專家）把您的判斷寫成規則，請您確認, seconds: 45}
+  rule:   {label: 確認規則, tag: t-rule,   desc: Agent（科學領域專家）把您的判斷寫成規則，請您確認, seconds: 45}
   diff:   {label: 看變動,   tag: t-diff,   desc: 新規則找出的句子，逐句決定要不要改,            seconds: 30}
   choose: {label: 決策,     tag: t-choose, desc: 產線解不了的項目，選一個處理方式,              seconds: 60}
   sample: {label: 抽查,     tag: t-sample, desc: 抽幾段原文，逐段回答可以或要改,               seconds: 45}
@@ -21,26 +21,45 @@ types:
 # 開場文字：目的、請專家配合三件事、能達到什麼。批次檔可以用 intro: 覆寫任何一段
 intro:
   calibration:
-    purpose: <b>讓 Agent（知識內容專家）學會您審內容的判準。</b>之後各館的內容由 Agent（知識內容專家）先審，您只需要裁決少數爭議、定期抽查。
+    purpose: <b>讓 Agent（科學領域專家）學會您審內容的判準。</b>之後各館的內容由 Agent（科學領域專家）先審，您只需要裁決少數爭議、定期抽查。
     steps:
-      - {t: ① 一張一張回答, s: '{n} 張卡，手機就能答。每張附上 Agent（知識內容專家）的判斷和把握。'}
+      - {t: ① 一張一張回答, s: '{n} 張卡，手機就能答。每張附上 Agent（科學領域專家）的判斷和把握。'}
       - {t: ② 先選，再補一句, s: 大多只要按選項；有時間再補一句理由，語音輸入也可以。}
       - {t: ③ 不確定就說不確定, s: 「不確定」也是有用的答案，代表這題要另外找人。}
     gains:
       - <b>一個判斷變成一條規則</b>：您的回答會寫成規則，套用到各館所有內容，不只這一題。
-      - <b>第一次量出真人的時間</b>：每張卡花幾秒、Agent（知識內容專家）和您一致多少，決定之後每週是否只需 15 分鐘。
+      - <b>第一次量出真人的時間</b>：每張卡花幾秒、Agent（科學領域專家）和您一致多少，決定之後每週是否只需 15 分鐘。
       - <b>知道哪裡可以放手</b>：一致的類別改成抽查，不一致的類別繼續送卡。
   decision:
     purpose: <b>請您裁決產線解不了的少數項目。</b>程式與另一個模型都查過了，剩下的這幾張需要專業判斷；您選好，內容就照著改，用到的題目自動重驗。
     steps:
-      - {t: ① 一張一張看, s: '{n} 張卡，手機就能答。每張附上 Agent（知識內容專家）的建議與理由。'}
+      - {t: ① 一張一張看, s: '{n} 張卡，手機就能答。每張附上 Agent（科學領域專家）的建議與理由。'}
       - {t: ② 選一個處理方式, s: 大多只要按選項；有時間再補一句理由，語音輸入也可以。}
       - {t: ③ 拿不定就選不確定, s: 「不確定」代表這張要另外找人，不會照建議硬改。}
     gains:
       - <b>您的決定直接寫回內容</b>：選好之後開變更單，用到的題目自動重驗，不必再來回確認。
       - <b>量出真人的時間</b>：每張卡花幾秒，決定之後送卡的節奏。
-      - <b>變成判例</b>：同類的情況下次由 Agent（知識內容專家）照您的判斷先處理。
+      - <b>變成判例</b>：同類的情況下次由 Agent（科學領域專家）照您的判斷先處理。
   privacy: 頁面會記下您的選擇、理由和每張卡花的秒數，只有發送人看得到。中途離開，回來會從上次的地方接著答。
+
+# 回答的人分三層。內測期還沒有外部專家：先由兩個不同家的模型模擬專家，意見不一的由內部的人裁決。
+#   sim      模擬專家：by 以 sim: 開頭（sim:claude、sim:gemini；兩者和產線建議三方一致的，記成 sim:panel 套用）
+#   internal 內部：names 列的人（不是領域專家，但看得懂產線，能裁決模擬專家意見不一的卡）
+#   expert   外部專家：其他所有人（林教授、量子工程師…）
+# 只有 expert 算進放權；模擬與內部產生的判例、規則、決定、變更單都標「暫定」，MVP 時交外部專家盲答複核
+# （foundry expert provisional --reopen）。time：真人時間要不要記（模擬的秒數沒有意義）。
+tiers:
+  sim:      {label: 模擬專家, release: false, time: false}
+  internal: {label: 內部,     release: false, time: true, names: [敬欽, 何敬欽]}
+  expert:   {label: 外部專家, release: true,  time: true}
+
+# 模擬作答（foundry expert sim）：兩位模擬專家各自盲答——看不到頁面上的建議、Agent 的判斷與預測、起草時的推理；
+# 每個回答要引一句來源，引不出來就選不確定。
+sim:
+  A: {by: 'sim:claude', label: 模擬專家 A（Claude，科學領域專家）}
+  B: {by: 'sim:gemini', label: 模擬專家 B（Gemini）}
+  panel: 'sim:panel'          # A、B 和產線建議三方一致的卡，用這個名字套用（暫定）
+  internal_batch: internal    # 意見不一的卡，組成給內部裁決的作答頁 batches/internal-<批次>.yaml
 
 # 放權：依類別看 Agent 和專家的一致率（foundry expert stats）
 # agree：一致率門檻；rounds：連續幾批都達標；min_n：每批至少幾張；release false＝不放權
@@ -48,7 +67,7 @@ categories:
   事實與歷史:   {now: 獨立重查 158 個欄位 150 個一致, release: 改成每月抽查, agree: 0.9, rounds: 2, min_n: 3}
   教學數值:     {now: 要逐筆對文獻, release: 故意放的錯抓到九成以上，連續兩輪, agree: 0.9, rounds: 2, min_n: 3, needs_seeded_errors: true}
   前沿判斷:     {now: 只能整理，不能下結論, release: 維持專家抽查, auto_release: false}
-  工作實況:     {now: 沒有來源, release: 交給工程師訪談，不由 Agent（知識內容專家）做, auto_release: false}
+  工作實況:     {now: 沒有來源, release: 交給工程師訪談，不由 Agent（科學領域專家）做, auto_release: false}
 
 # 規則的三種性質（守住的原則：偏好不升級成事實）
 rule_kinds: [物理對錯, 教學分寸, 寫作偏好]

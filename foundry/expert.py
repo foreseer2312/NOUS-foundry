@@ -1,7 +1,7 @@
 """專家作答頁：判準卡（校準卡）與決策卡共用同一個作答頁，由程式產生，發布成 artifact 連結給專家。
 
 兩種卡的差別（詳見 rules/calibration.yaml）：
-- 判準卡：教 Agent（知識內容專家）判準。卡上附 Agent 的判斷與把握；一個回答變成一條規則、判例或數量級基準，
+- 判準卡：教 Agent（科學領域專家）判準。卡上附 Agent 的判斷與把握；一個回答變成一條規則、判例或數量級基準，
   套用到全館；量 Agent 和專家一致多少，達標的類別改成抽查。題型：tri／thr／pair／rule／diff。
 - 決策卡：產線解不了的單一項目，專家裁決這一項怎麼處理；回覆寫回 decisions.yaml、觸發重編與重驗。題型：choose／sample。
 
@@ -12,6 +12,9 @@
   import  讀回覆（資料庫 answers/<uid> 的文件、db_list 匯出的列，或頁面「複製全部回答」的文字）→
           判例庫、校準規則、教學值審查紀錄、變更單、決策卡、一致率與真人時間
   stats   依類別看 Agent 和專家的一致率，對照放權條件
+
+回答的人分三層（rules/calibration.yaml 的 tiers）：模擬專家（sim:…）、內部、外部專家。只有外部專家算進放權；
+其他兩層產生的判例、規則、決定、變更單都標「暫定」，不蓋掉外部專家的結論，MVP 時交外部專家盲答複核。
 """
 from __future__ import annotations
 
@@ -38,6 +41,29 @@ MARK = 'FOUNDRY-REPLY '
 
 def settings(root: Path = ROOT) -> dict:
     return load_rules('calibration', root) or {}
+
+
+# ---------- 回答的人：模擬專家／內部／外部專家 ----------
+
+TIER_WORD = {'sim': '模擬專家', 'internal': '內部', 'expert': '專家'}
+
+
+def tier_of(by: str, root: Path = ROOT) -> str:
+    """sim: 開頭＝模擬專家；設定裡列的名字＝內部；其他人＝外部專家。"""
+    if str(by or '').startswith('sim:'):
+        return 'sim'
+    names = ((settings(root).get('tiers') or {}).get('internal') or {}).get('names') or []
+    return 'internal' if by in names else 'expert'
+
+
+def tier_spec(tier: str, root: Path = ROOT) -> dict:
+    """release：算不算進放權；time：記不記真人時間。"""
+    return (settings(root).get('tiers') or {}).get(tier) or {'release': tier == 'expert', 'time': tier != 'sim'}
+
+
+def _tier(x: dict, root: Path = ROOT) -> str:
+    """一筆紀錄（回答、判例、一致率的列）的層級：有寫就用，舊資料依 by 推。"""
+    return x.get('tier') or tier_of(x.get('by', ''), root)
 
 
 # ---------- 連結 ----------
@@ -69,8 +95,9 @@ def _answers_path(bid: str, root: Path) -> Path:
     return root / 'batches' / f'{bid}.answers.yaml'
 
 
-def answered_by(bid: str, root: Path = ROOT) -> list[str]:
-    return [a.get('by', '') for a in yamlio.read(_answers_path(bid, root), []) or []]
+def answered_by(bid: str, root: Path = ROOT, tiers: tuple = ('expert',)) -> list[str]:
+    """答過這一批的人。預設只算外部專家：模擬和內部答過，這批還是要送外部專家。"""
+    return [a.get('by', '') for a in yamlio.read(_answers_path(bid, root), []) or [] if _tier(a, root) in tiers]
 
 
 def _resolved_refs(root: Path) -> set[str]:
@@ -261,7 +288,7 @@ def decision_cards(h: Hall, units: list[Unit] | None = None, expert: str | None 
             says = why
         impact = decide._impact_line(h, d, units)
         to = d.get('to', '')
-        card = {'id': f'{h.key}-{d["id"]}', 'ref': ref, 'hall': h.key, 'to': to,
+        card = {'id': f'{h.key}-{d["id"]}', 'ref': ref, 'hall': h.key, 'to': to, 'origin': f'decide-{h.key}',
                 'agent': {'says': says}, 'category': d.get('category', ''),
                 'covers': [f'{h.key}:{c}' for c in d.get('covers', [])]}
         if d.get('origin') == 'recheck':
@@ -304,6 +331,9 @@ def load_batch(bid: str, root: Path = ROOT, units_by_hall: dict | None = None) -
     if b is None:
         raise FileNotFoundError(f'找不到批次 {bid}（batches/{bid}.yaml）')
     cards = list(b.get('cards', []))
+    for ob, ids in (b.get('include') or {}).items():   # 從別批借卡（例：給內部裁決的頁面），判例與一致率記回原批
+        src = {c['id']: c for c in yamlio.read(batch_path(ob, root), {}).get('cards', [])}
+        cards += [dict(src[i], origin=ob) for i in ids if i in src]
     for spec in b.get('decisions', []) or []:   # 夾帶決策卡：quantum/H2，或 {hall: quantum, pending: true}
         if isinstance(spec, str):
             hk, did = spec.split('/')
@@ -313,6 +343,10 @@ def load_batch(bid: str, root: Path = ROOT, units_by_hall: dict | None = None) -
         h = load_hall(hk, root)
         cards += decision_cards(h, (units_by_hall or {}).get(hk), expert=None if isinstance(spec, str) else b.get('expert'),
                                 only=only)
+    notes = b.get('notes') or {}            # 加在卡上的補充（例：兩位模擬專家各自的答案），在 Agent 的建議底下另起一塊
+    for i, c in enumerate(cards):
+        if c['id'] in notes:
+            cards[i] = dict(c, note=notes[c['id']], note_label=b.get('note_label', '補充'))
     b['cards'] = cards
     return b
 
@@ -325,7 +359,7 @@ def _measured_seconds(root: Path) -> dict:
     if p.exists():
         for l in p.read_text(encoding='utf-8').splitlines():
             r = json.loads(l) if l.strip() else {}
-            if isinstance(r.get('seconds'), (int, float)) and r.get('kind'):
+            if isinstance(r.get('seconds'), (int, float)) and r.get('kind') and tier_spec(_tier(r, root), root).get('time', True):
                 kind = {'choice': 'choose'}.get(r['kind'], r['kind'])   # 舊的決策卡頁記成 choice
                 per.setdefault(kind, []).append(r['seconds'] / max(1, r.get('n_items') or 1))
     return per
@@ -357,7 +391,7 @@ def _hall_note(cards: list[dict], root: Path) -> str:
 
 
 PAGE_KEYS = ('id', 'type', 'where', 'title', 'ctx', 'ask', 'ladder', 'unit', 'step', 'result', 'follow', 'follow_label',
-             'A', 'B', 'Alab', 'Blab', 'rule', 'options', 'recommend', 'opts')
+             'A', 'B', 'Alab', 'Blab', 'rule', 'options', 'recommend', 'opts', 'note', 'note_label')
 
 
 def page_data(b: dict, root: Path = ROOT) -> dict:
@@ -386,7 +420,7 @@ def page_data(b: dict, root: Path = ROOT) -> dict:
             pc['items'] = [{'s': it['s'], 'sg': it.get('sg', ''), **({'lab': it['lab']} if it.get('lab') else {})} for it in c['items']]
         page_cards.append(pc)
     call = b.get('call', '您')
-    headline = b.get('headline') or ('請您校準 Agent（知識內容專家）的判準' if kind == 'calibration' else '請您裁決產線解不了的項目')
+    headline = b.get('headline') or (f'請您校準 {cfg.get("agent", "Agent")}的判準' if kind == 'calibration' else '請您裁決產線解不了的項目')
     return {
         'batch': b['id'], 'kind': kind, 'title': b.get('title', b['id']), 'headline': f'{headline}：{n} 張卡，約 {minutes} 分鐘',
         'kicker': 'NOUS FOUNDRY · 專家校準' if kind == 'calibration' else 'NOUS FOUNDRY · 專家決策',
@@ -534,7 +568,7 @@ def _page_file(page: str, root: Path) -> Path | None:
     return root / p['file'] if p else None
 
 
-def _propose(c: dict, edits: list[dict], why: str, source: str, root: Path, report: dict) -> None:
+def _propose(c: dict, edits: list[dict], why: str, source: str, root: Path, report: dict, tier: str = 'expert') -> None:
     hall = c.get('hall')
     have = {ch.data.get('source') for ch in changes.load_all(hall, root)}
     for e in edits:
@@ -547,8 +581,12 @@ def _propose(c: dict, edits: list[dict], why: str, source: str, root: Path, repo
         if n != 1:
             report['problems'].append(f'{src}：原文在頁面原始碼出現 {n} 次（要剛好 1 次），沒開變更單')
             continue
-        ch = changes.propose(hall, e['page'], [{'old': e['old'], 'new': e['new']}], why, source=src, root=root)
+        ch = changes.propose(hall, e['page'], [{'old': e['old'], 'new': e['new']}], why, source=src, root=root,
+                             tier='' if tier == 'expert' else tier)
         report['changes'].append(ch.id)
+
+
+REVIEWED_TIER = re.compile(r'^  reviewed:.*tier: (sim|internal)', re.M)
 
 
 def _reverify(c: dict, root: Path, report: dict) -> None:
@@ -562,31 +600,69 @@ def _reverify(c: dict, root: Path, report: dict) -> None:
                                   and s.path.startswith(path) or ('*' in path and covers(path, s.path)))
 
 
-def import_answers(b: dict, doc: dict, by: str, at: str = '', root: Path = ROOT) -> dict:
-    """把一位專家的回覆寫回 Git。重複匯入同一個人的同一批不會重複開變更單、不會重複記時間。"""
+def import_answers(b: dict, doc: dict, by: str, at: str = '', root: Path = ROOT, tier: str | None = None,
+                   apply: bool = True, record: bool = True) -> dict:
+    """把一個人的回覆寫回 Git。重複匯入同一個人的同一批不會重複開變更單、不會重複記時間。
+
+    tier：sim 模擬專家／internal 內部／expert 外部專家（預設依 by 判斷）。不是外部專家的回答都是「暫定」：
+    判例標暫定、規則標 provisional、決定與變更單記下層級，而且不蓋掉外部專家已經給的結論。
+    apply=False：只記一致率與回覆原文，不寫判例、規則、決定、變更單（模擬專家 A、B 各自的答案）。
+    record=False：不記一致率（A、B 已經各記一次，三方一致的套用不重複算）。
+    借來的卡（origin）把判例與一致率記回原批。
+    """
     at = (at or dt.date.today().isoformat())[:10]
+    tier = tier or tier_of(by, root)
+    spec = tier_spec(tier, root)
+    official = tier == 'expert'
+    who = f'{TIER_WORD.get(tier, "專家")}（{by}）'
     raw = doc.get('ans') or {}
-    secs = doc.get('sec') or {}
+    secs = (doc.get('sec') or {}) if spec.get('time', True) else {}
     cards = {c['id']: c for c in b['cards']}
     cards['_ans'] = raw
-    report = {'batch': b['id'], 'by': by, 'answered': [], 'unanswered': [], 'unsure': [], 'precedents': [], 'rules': [],
-              'teaching': [], 'changes': [], 'decided': [], 'problems': [], 'reverify': set(), 'rows': [], '_halls': {}}
+    report = {'batch': b['id'], 'by': by, 'tier': tier, 'answered': [], 'unanswered': [], 'unsure': [], 'precedents': [],
+              'rules': [], 'teaching': [], 'changes': [], 'decided': [], 'kept': [], 'problems': [], 'reverify': set(), 'rows': [],
+              '_halls': {}}
     precedents = {p['id']: p for p in yamlio.read(root / 'rules' / 'precedents.yaml', []) or []}
     calibrated = yamlio.read(root / 'rules' / 'calibrated.yaml', {}) or {}
     decision_replies: dict[str, list] = {}
 
+    def origin(c):
+        return c.get('origin') or b['id']
+
     def row(c, expert, pred=None, item=None):
+        if not record:
+            return
         agree = None if pred is None or expert in (None, UNSURE) else (expert == pred)
-        report['rows'].append({'batch': b['id'], 'card': c['id'], 'item': item, 'type': c['type'], 'hall': c.get('hall', ''),
+        report['rows'].append({'batch': origin(c), 'card': c['id'], 'item': item, 'type': c['type'], 'hall': c.get('hall', ''),
                                'category': c.get('category', ''), 'rule_kind': c.get('rule_kind', ''), 'agent': pred,
-                               'expert': expert, 'agree': agree, 'unsure': expert == UNSURE, 'by': by, 'at': at})
+                               'expert': expert, 'agree': agree, 'unsure': expert == UNSURE, 'by': by, 'tier': tier, 'at': at})
 
     def precedent(c, answer, item=None, text=''):
-        pid = f'P-{b["id"]}-{c["id"]}' + (f'-{item}' if item is not None else '')
-        precedents[pid] = {'id': pid, 'batch': b['id'], 'card': c['id'], 'hall': c.get('hall', ''), 'category': c.get('category', ''),
+        if not apply:
+            return
+        pid = f'P-{origin(c)}-{c["id"]}' + (f'-{item}' if item is not None else '')
+        old = precedents.get(pid)
+        if old and not official and _tier(old, root) == 'expert':
+            report['kept'].append(pid)            # 外部專家答過的，暫定的不蓋過去
+            return
+        precedents[pid] = {'id': pid, 'batch': origin(c), 'card': c['id'], 'hall': c.get('hall', ''), 'category': c.get('category', ''),
                            'rule_kind': c.get('rule_kind', ''), 'question': text or c.get('title', ''), 'answer': answer,
-                           'reason': (raw.get(c['id']) or {}).get('r', ''), 'by': by, 'at': at, 'covers': c.get('covers', [])}
+                           'reason': (raw.get(c['id']) or {}).get('r', ''), 'by': by, 'tier': tier,
+                           'status': '確認' if official else '暫定', 'at': at, 'covers': c.get('covers', [])}
         report['precedents'].append(pid)
+
+    def rule_open(name):
+        """這條規則能不能由這次的回答寫：外部專家寫過的，暫定的回答不動它。"""
+        r = calibrated.get(name) or {}
+        if r and not official and _tier(r, root) == 'expert' and r.get('by'):
+            report['kept'].append(name)
+            return False
+        return True
+
+    def propose(c, edits, why, source):
+        if apply:
+            _propose(c, edits, why, source, root, report, tier)
+            _reverify(c, root, report)
 
     for cid, c in list(cards.items()):
         if cid == '_ans':
@@ -599,53 +675,56 @@ def import_answers(b: dict, doc: dict, by: str, at: str = '', root: Path = ROOT)
         t, v = c['type'], ans['value']
         pred = (c.get('agent') or {}).get('pred')
         reason = (raw.get(cid) or {}).get('r', '')
+        ob = origin(c)
         if t == 'tri':
             row(c, v, pred)
             precedent(c, v)
             if v == UNSURE:
                 report['unsure'].append(cid)
-            if c.get('teaching'):
+            if apply and c.get('teaching'):
                 hk, tid = c['teaching'].split('/')
                 p = root / 'halls' / hk / 'teaching.yaml'
                 text = p.read_text(encoding='utf-8')
                 verdict = {'可以': '合理', '要改': '要改', UNSURE: '不確定，要另外找人'}[v]
-                stamp = f'  reviewed: {{by: {by}, date: {at}, verdict: {verdict}, from: {b["id"]}/{cid}}}'
+                stamp = f'  reviewed: {{by: {by}, date: {at}, verdict: {verdict}, from: {ob}/{cid}' + \
+                    ('' if official else f', tier: {tier}') + '}'
                 block = re.search(rf'^- id: {tid}\n(?:  .*\n?)*', text, flags=re.M)
-                if block:
+                if block and not official and re.search(r'^  reviewed:', block.group(0), re.M) \
+                        and not REVIEWED_TIER.search(block.group(0)):
+                    report['kept'].append(f'{hk}/{tid}')
+                elif block:
                     body = re.sub(r'^  reviewed:.*\n?', '', block.group(0), flags=re.M).rstrip('\n') + '\n' + stamp + '\n'
                     p.write_text(text[:block.start()] + body + text[block.end():], encoding='utf-8')
                     report['teaching'].append(f'{hk}/{tid}：{verdict}')
             if v == '要改':
-                _propose(c, (c.get('change') or {}).get('要改', []), f'專家（{by}）判準卡 {b["id"]}/{cid}：{reason or "要改"}',
-                         f'expert:{b["id"]}/{cid}', root, report)
-                _reverify(c, root, report)
+                propose(c, (c.get('change') or {}).get('要改', []), f'{who}判準卡 {ob}/{cid}：{reason or "要改"}', f'expert:{ob}/{cid}')
         elif t == 'pair':
             row(c, v, pred)
             precedent(c, v)
             if (c.get('change') or {}).get(v):
-                _propose(c, c['change'][v], f'專家（{by}）判準卡 {b["id"]}/{cid}：選「{c.get(v + "lab", v)}」', f'expert:{b["id"]}/{cid}',
-                         root, report)
-                _reverify(c, root, report)
+                propose(c, c['change'][v], f'{who}判準卡 {ob}/{cid}：選「{c.get(v + "lab", v)}」', f'expert:{ob}/{cid}')
         elif t == 'thr':
             row(c, ans['follow'], pred)
             precedent(c, f'{ans["text"]}｜{c.get("follow_label", "追問")}：{ans["follow"]}')
             if ans['follow'] == UNSURE:
                 report['unsure'].append(cid)
-            if c.get('yields'):
+            if apply and c.get('yields') and rule_open(c['yields']):
                 r = calibrated.setdefault(c['yields'], {})
-                r.update({'value': ans['value'], 'text': ans['text'], 'with_reason': ans['follow'], 'from': f'{b["id"]}/{cid}',
-                          'by': by, 'at': at, 'rule_kind': c.get('rule_kind', ''), 'status': r.get('status', 'proposed')})
-                report['rules'].append(f'{c["yields"]}：門檻 {ans["value"]}，寫明理由時 {ans["follow"]}')
+                r.update({'value': ans['value'], 'text': ans['text'], 'with_reason': ans['follow'], 'from': f'{ob}/{cid}',
+                          'by': by, 'tier': tier, 'at': at, 'rule_kind': c.get('rule_kind', ''),
+                          'status': r.get('status', 'proposed') if official else 'provisional'})
+                report['rules'].append(f'{c["yields"]}：門檻 {ans["value"]}，寫明理由時 {ans["follow"]}' + ('' if official else '（暫定）'))
         elif t == 'rule':
             row(c, v, pred)
             precedent(c, v, text=ans['rule'])
-            if c.get('yields'):
+            if apply and c.get('yields') and rule_open(c['yields']):
                 r = calibrated.setdefault(c['yields'], {})
-                r.update({'rule': ans['rule'], 'status': 'confirmed' if v == '對' else 'revise', 'confirmed_by': by, 'confirmed_at': at,
-                          'confirm_from': f'{b["id"]}/{cid}'})
+                r.update({'rule': ans['rule'], 'status': ('confirmed' if v == '對' else 'revise') if official else 'provisional',
+                          'confirmed_by': by, 'confirmed_at': at, 'confirm_from': f'{ob}/{cid}', 'tier': tier})
+                r.setdefault('by', by)
                 if v != '對':
                     r['revise'] = reason
-                report['rules'].append(f'{c["yields"]}：{"確認" if v == "對" else "要改：" + reason}')
+                report['rules'].append(f'{c["yields"]}：{"確認" if v == "對" else "要改：" + reason}' + ('' if official else '（暫定）'))
         elif t == 'diff':
             for k, it in enumerate(c['items']):
                 ev = v.get(str(k)) if str(k) in v else v.get(k)
@@ -653,9 +732,7 @@ def import_answers(b: dict, doc: dict, by: str, at: str = '', root: Path = ROOT)
                 precedent(c, ev, item=k, text=it['s'])
                 if ev in ('要改', 'no'):
                     sub = dict(c, covers=it.get('covers', c.get('covers', [])))
-                    _propose(sub, it.get('change', []), f'專家（{by}）判準卡 {b["id"]}/{cid} 第 {k + 1} 句：{reason or "要改"}',
-                             f'expert:{b["id"]}/{cid}#{k + 1}', root, report)
-                    _reverify(sub, root, report)
+                    propose(sub, it.get('change', []), f'{who}判準卡 {ob}/{cid} 第 {k + 1} 句：{reason or "要改"}', f'expert:{ob}/{cid}#{k + 1}')
         elif t in DECIDE_TYPES:
             hk, did = c['ref'].split('/')
             if t == 'choose':
@@ -669,16 +746,18 @@ def import_answers(b: dict, doc: dict, by: str, at: str = '', root: Path = ROOT)
                 picks = {k: x for k, x in v.items()}
                 row(c, json.dumps(picks, ensure_ascii=False))
                 r = {'id': did, 'picks': picks}
-            r.update({'by': by, 'at': at, 'seconds': secs.get(cid), 'note': reason})
-            decision_replies.setdefault(hk, []).append(r)
+            r.update({'by': by, 'at': at, 'seconds': secs.get(cid), 'note': reason, 'tier': tier, 'time': spec.get('time', True)})
+            if apply:
+                decision_replies.setdefault(hk, []).append(r)
         # 判準卡答到某個答案時，順便結掉決策卡
-        for res in c.get('resolves', []):
+        for res in c.get('resolves', []) if apply else []:
             field, want = next(iter(res['when'].items()))
             got = ans.get(field) if field in ans else ans.get('value')
             if got == want:
                 hk, did = res['decision'].split('/')
                 decision_replies.setdefault(hk, []).append({'id': did, 'choice': str(res['choice']), 'by': by, 'at': at,
-                                                            'seconds': None, 'note': res.get('note', f'{b["id"]}/{cid}')})
+                                                            'seconds': None, 'note': res.get('note', f'{ob}/{cid}'),
+                                                            'tier': tier, 'time': False})
 
     for hk, replies in decision_replies.items():
         h = report['_halls'].get(hk) or load_hall(hk, root)
@@ -691,24 +770,27 @@ def import_answers(b: dict, doc: dict, by: str, at: str = '', root: Path = ROOT)
             d = by_id.get(did, {})
             edits = (d.get('change') or {}).get(str((d.get('decided') or {}).get('choice', '')))
             if edits:
-                _propose({'hall': hk}, edits, f'專家（{by}）決策卡 {hk}/{did}：{d.get("title", "")}', f'decision:{hk}/{did}',
-                         root, report)
+                _propose({'hall': hk}, edits, f'{who}決策卡 {hk}/{did}：{d.get("title", "")}', f'decision:{hk}/{did}',
+                         root, report, tier)
 
     # 寫檔：判例庫、校準規則、一致率、真人時間、回覆原文
-    yamlio.write(root / 'rules' / 'precedents.yaml', sorted(precedents.values(), key=lambda p: p['id']))
-    if calibrated:
-        yamlio.write(root / 'rules' / 'calibrated.yaml', calibrated)
+    if apply:
+        yamlio.write(root / 'rules' / 'precedents.yaml', sorted(precedents.values(), key=lambda p: p['id']))
+        if calibrated:
+            yamlio.write(root / 'rules' / 'calibrated.yaml', calibrated)
     mdir = root / 'data' / 'metrics'
     mdir.mkdir(parents=True, exist_ok=True)
-    _replace_rows(mdir / 'calibration.jsonl', report['rows'], b['id'], by)
-    # 決策卡的秒數由 decide.import_reply 記，這裡只記判準卡
-    times = [{'hall': c.get('hall', ''), 'id': f'{b["id"]}/{cid}', 'batch': b['id'], 'kind': c['type'],
-              'n_items': len(c.get('items', [])) or 1, 'seconds': secs.get(cid), 'by': by, 'at': at}
-             for cid, c in cards.items() if cid != '_ans' and cid in report['answered'] and c['type'] not in DECIDE_TYPES]
-    _replace_rows(mdir / 'human_time.jsonl', times, b['id'], by)
+    if record:
+        _replace_rows(mdir / 'calibration.jsonl', report['rows'], by, ('batch', 'card', 'item'))
+    # 決策卡的秒數由 decide.import_reply 記，這裡只記判準卡；模擬專家不記
+    if spec.get('time', True):
+        times = [{'hall': c.get('hall', ''), 'id': f'{origin(c)}/{cid}', 'batch': origin(c), 'kind': c['type'],
+                  'n_items': len(c.get('items', [])) or 1, 'seconds': secs.get(cid), 'by': by, 'tier': tier, 'at': at}
+                 for cid, c in cards.items() if cid != '_ans' and cid in report['answered'] and c['type'] not in DECIDE_TYPES]
+        _replace_rows(mdir / 'human_time.jsonl', times, by, ('id',))
     ap = _answers_path(b['id'], root)
     log = [x for x in (yamlio.read(ap, []) or []) if x.get('by') != by]
-    log.append({'by': by, 'at': at, 'uid': doc.get('uid', ''), 'ans': raw, 'sec': secs,
+    log.append({'by': by, 'tier': tier, 'at': at, 'uid': doc.get('uid', ''), 'ans': raw, 'sec': secs,
                 'summary': {k: report[k] for k in ('answered', 'unanswered', 'unsure', 'rules', 'teaching', 'changes', 'decided')}})
     yamlio.write(ap, log)
     report['reverify'] = sorted(report['reverify'])
@@ -716,23 +798,40 @@ def import_answers(b: dict, doc: dict, by: str, at: str = '', root: Path = ROOT)
     return report
 
 
-def _replace_rows(p: Path, rows: list[dict], batch: str, by: str) -> None:
-    """同一批、同一個人重匯入時，先拿掉舊的列再寫新的。舊格式（決策卡頁）的列沒有 batch，原樣保留。"""
+def _replace_rows(p: Path, rows: list[dict], by: str, keys: tuple) -> None:
+    """同一個人重匯入時，先拿掉同一張卡（同一句）的舊列再寫新的；別人的列、舊格式的列原樣保留。"""
     old = [json.loads(l) for l in p.read_text(encoding='utf-8').splitlines() if l.strip()] if p.exists() else []
-    keep = [r for r in old if not (r.get('batch') == batch and r.get('by') == by)]
+    new = {tuple(r.get(k) for k in keys) for r in rows}
+    keep = [r for r in old if not (r.get('by') == by and tuple(r.get(k) for k in keys) in new)]
     p.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in keep + rows), encoding='utf-8')
 
 
 # ---------- 一致率與放權 ----------
 
-def stats(root: Path = ROOT) -> dict:
-    cfg = settings(root)
+def _rows(root: Path) -> list[dict]:
     p = root / 'data' / 'metrics' / 'calibration.jsonl'
     rows = [json.loads(l) for l in p.read_text(encoding='utf-8').splitlines() if l.strip()] if p.exists() else []
+    for r in rows:
+        r['tier'] = _tier(r, root)
+    return rows
+
+
+def _rate(pairs: list[bool]) -> dict:
+    return {'n': len(pairs), 'agree': (sum(pairs) / len(pairs)) if pairs else None}
+
+
+def stats(root: Path = ROOT) -> dict:
+    """放權只看外部專家；模擬專家與內部另列：和 Agent 一致多少、和外部專家一致多少（MVP 後才有）。"""
+    cfg = settings(root)
+    rows = _rows(root)
+    official = [r for r in rows if tier_spec(r['tier'], root).get('release', r['tier'] == 'expert')]
+    others = [r for r in rows if r not in official]
     times = _measured_seconds(root)
-    out = {'categories': {}, 'seconds': {t: {'n': len(v), 'median': statistics.median(v)} for t, v in times.items() if v}}
+    out = {'categories': {}, 'seconds': {t: {'n': len(v), 'median': statistics.median(v)} for t, v in times.items() if v},
+           'others': {}}
+    key = lambda r: (r['batch'], r['card'], r.get('item'))
     for cat, pol in (cfg.get('categories') or {}).items():
-        rs = [r for r in rows if r.get('category') == cat]
+        rs = [r for r in official if r.get('category') == cat]
         batches = []
         for bid in dict.fromkeys(r['batch'] for r in rs):
             br = [r for r in rs if r['batch'] == bid and r['agree'] is not None]
@@ -750,4 +849,47 @@ def stats(root: Path = ROOT) -> dict:
         out['categories'][cat] = {'n': len(judged), 'agree': (sum(r['agree'] for r in judged) / len(judged)) if judged else None,
                                   'unsure': sum(1 for r in rs if r['unsure']), 'batches': batches, 'release': pol.get('release', ''),
                                   'state': state}
+        # 模擬專家與內部：不算放權，只看準不準
+        exp = {key(r): r['expert'] for r in rs if r['expert'] not in (None, UNSURE)}
+        for by in dict.fromkeys(r['by'] for r in others if r.get('category') == cat):
+            mine = [r for r in others if r.get('category') == cat and r['by'] == by]
+            o = out['others'].setdefault(by, {'tier': mine[0]['tier'], 'categories': {}})
+            o['categories'][cat] = {'answered': len(mine), 'unsure': sum(1 for r in mine if r['unsure']),
+                                    'vs_agent': _rate([r['agree'] for r in mine if r['agree'] is not None]),
+                                    'vs_expert': _rate([r['expert'] == exp[key(r)] for r in mine
+                                                        if key(r) in exp and r['expert'] not in (None, UNSURE)])}
+    return out
+
+
+# ---------- 暫定的結論：MVP 時交外部專家複核 ----------
+
+def provisional(root: Path = ROOT) -> dict:
+    """模擬與內部留下的暫定結論：判例、規則、決策卡、變更單。"""
+    from .model import all_halls
+    pre = [p for p in yamlio.read(root / 'rules' / 'precedents.yaml', []) or [] if p.get('status') == '暫定']
+    rules = {k: r for k, r in (yamlio.read(root / 'rules' / 'calibrated.yaml', {}) or {}).items() if r.get('status') == 'provisional'}
+    dec, chg = [], []
+    for h in all_halls(root):
+        dec += [f'{h.key}/{d["id"]}' for d in h.decisions
+                if d.get('status') == 'decided' and _tier(d.get('decided') or {}, root) != 'expert']
+        chg += [c.id for c in changes.load_all(h.key, root) if c.data.get('tier')]
+    return {'precedents': [p['id'] for p in pre], 'rules': sorted(rules), 'decisions': dec, 'changes': chg}
+
+
+def reopen(root: Path = ROOT) -> list[str]:
+    """MVP：把模擬與內部決定的決策卡放回待決定，原本的決定收在 provisional，外部專家看不到、盲答後再比對。"""
+    from .model import all_halls
+    out = []
+    for h in all_halls(root):
+        path = h.root / 'decisions.yaml'
+        ds = yamlio.read(path, []) or []
+        hit = False
+        for d in ds:
+            if d.get('status') == 'decided' and _tier(d.get('decided') or {}, root) != 'expert':
+                d['provisional'] = d.pop('decided')
+                d['status'] = 'pending'
+                out.append(f'{h.key}/{d["id"]}')
+                hit = True
+        if hit:
+            yamlio.write(path, ds)
     return out

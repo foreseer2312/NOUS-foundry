@@ -68,6 +68,8 @@ button{font-family:var(--font);cursor:pointer}
 .opt .hint{display:block;font-size:13.5px;color:var(--muted);margin-top:2px;line-height:1.5}
 .opt.on .hint{color:#cfd6e2}
 .a3 b{color:var(--teal)}
+.sim{border:1px dashed var(--line,#ccc);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:14.5px;white-space:pre-line}
+.sim b{display:block;margin-bottom:2px}
 .ask{font-size:17px;font-weight:900;margin:16px 0 8px;line-height:1.5}
 .opts{display:grid;gap:8px}
 .opts.row3{grid-template-columns:repeat(3,1fr)}
@@ -214,6 +216,7 @@ function render(){
   let h=`<div class="qhead"><span class="tag ${tg[1]}">${tg[0]}</span><span class="where">${esc(c.where||'')}</span></div>
   <div class="qt">${esc(c.title)}</div><div class="ctx">${c.ctx||''}${c.type==='rule'?`<div class="quote">${esc(ruleText(c))}</div>`:''}</div>`;
   if(c.says)h+=`<div class="a3"><b>${esc(AGENT)}的${c.type==='choose'||c.type==='sample'?'建議':'判斷'}${c.conf?`（把握：${esc(c.conf)}）`:''}</b><br>${esc(c.says)}</div>`;
+  if(c.note)h+=`<div class="sim"><b>${esc(c.note_label||'補充')}</b>${esc(c.note)}</div>`;
   if(c.type==='tri'){
     h+=`<div class="ask">${esc(c.ask)}</div><div class="opts row3">${[['可以','ok'],['要改','no'],[UNSURE,'']].map(([v,k])=>btn(k,'data-v',v,a.v===v,v)).join('')}</div>
     <textarea id="r" placeholder="一句理由（選填；選「要改」時，請寫怎麼改）"></textarea>`;
