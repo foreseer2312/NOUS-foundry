@@ -18,16 +18,22 @@ prereqs:
   source: 起草
   conf: 低
 tools:
-- to: TL-0003
-  strength: 硬
-  why: 0.785 × √N
-  source: 起草
-  conf: 低
 - to: TL-0001
   strength: 硬
   why: 10⁶ × 0.001 秒
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
+- to: TL-0003
+  strength: 軟
+  why: A：第 1 版已給出 0.785 × √N ≈ 7.85 × 10⁶ 步，只要乘上 1 毫秒；第 2 版是 N ÷ 2 再除以每秒次數，兩版都不必自己開根號。會開根號只是比較看得懂步數從哪裡來。｜B：題目已直接給出計算後的步數 7.85 × 10⁶ 步，解題只需以步數乘以單步時間，未掌握開根號仍可算出答案，故非硬先備而是軟先備。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-001
+    card: e16
+    by: sim:panel
+    tier: sim
+    at: '2026-12-15'
 starts:
 - to: ST-0009
   why: √N
@@ -38,7 +44,7 @@ backbone:
 - WY-02
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'

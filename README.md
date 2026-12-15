@@ -237,6 +237,23 @@ python -m foundry graph report graph-001 graph-002 --hall quantum --json graph/r
 - **規則庫** `rules/graph_rules.yaml`：候選 → 暫定（模擬或內部同意）→ 確認（外部專家同意）；退回的附改寫意見。
   候選規則蓋得到的邊不另外出卡，歸到那張規則卡。答過「沒有」的邊記在節點的 `rejected`，下次比對不再送審。
 - 不同意見照內容線的模擬流程走（`sim/<批次>/`：Claude、Gemini 盲答 → panel → 內部裁決），標暫定，等外部專家。
+- `graph check` 還沒接 CI：45 個學習點都還沒有量測題與迷思，G3 每個都擋；補齊後再接。
+
+量子館試點（2026-12-15，步驟 1–5；步驟 6 接學習引擎、7 重跑 sim100 在 Fab）：
+
+| 指標 | 結果 |
+|---|---|
+| 學習點 | 45 個（概念點 14、能力指標 31）；另 5 件事目標寫了、驗收沒驗，不成點（`missing.yaml`）；9 個目標兩輪驗收考的是不同的事，各拆成 2 點 |
+| 工具、起點 | 工具 11 個（量子 7、半導體 7，3 個跨館合併）；起點 9 個 |
+| **缺口重現** | **dB（TL-0007）與 e 的次方（TL-0005）都標出來了**：起草 7 個學習點、Gemini 獨立重建 4 個，兩家都抓到。頁面有當場補的工具卡，所以 G4 不擋，但仍在硬鏈上超出高一地板。年級待核對（`country/tw.yaml` 標 verified: false） |
+| 邊一致率 | 117 條邊，起草和重建一致 55 條（47%）：強度不同 15、只有起草 33、只有重建 14 |
+| 送判準比例 | 判準前：送判準 16 條（13.7%）、候選規則蓋得到 46 條、自動通過 55 條。模擬作答後：送判準剩 4 條（3.4%），已判準 6、照規則 7、規則待確認 39 |
+| 判準卡 | 2 批 32 張（領域專家 18、LXA 14），預估 30 分鐘；Claude、Gemini 各自盲答，一致 17 張暫定套用，15 張進內部裁決 `internal-002` |
+| 規則套用 | 7 條候選規則；GR-03（數量級與單位）兩家都同意 → 暫定，照規則落地 7 條邊；其他 6 條等內部裁決 |
+| sim100 改善 | 等 Fab |
+
+- 模擬作答時 Gemini 的預付額度用完（HTTP 402），graph-002 的 5 張規則卡只有 Claude 的答案，歸內部裁決。
+- 兩批借來的卡代號撞名（兩批都有 r2）時，內部裁決頁改用「批次:代號」；匯入時圖譜的卡寫回節點、規則庫或 `halls/<館>/graph/decisions.yaml`。
 
 ## 第一次跑的結果（2026-12-12，用試跑後的版本）
 
@@ -261,6 +278,7 @@ python -m foundry graph report graph-001 graph-002 --hall quantum --json graph/r
   `rules/recheck.yaml` 的 `tools` 改成 `[]` 就不上網，事實卡改問「說法和原句是否一致＋依自己所知」。
   不上網會出錯：同一題問 Willow 碼距 7 用幾顆，不上網答 97（理論值），上網讀論文答 101（含 4 顆洩漏消除位元），後者才對。
   免費層級每個模型每天只有 20 次、也不能上網；遇到每日額度用完，程式直接停，沒送的包隔天用 `foundry recheck <館> --retry <結果檔>` 補。
+  付費專案用的是預付額度：用完會回 HTTP 402（prepayment credits are depleted），要到 AI Studio 的專案帳務加值；加值後重跑同一個指令，只補沒答到的。
 - **Gemini 金鑰放哪裡**（不要寫進 repo）：
   - GitHub 月排程：repo 的 Settings → Secrets and variables → Actions，新增 `GEMINI_API_KEY`。
   - Claude 雲端環境：環境設定的「網路密鑰」（Network secrets）存一筆，主機 `generativelanguage.googleapis.com`、標頭 `x-goog-api-key`、不加前綴；

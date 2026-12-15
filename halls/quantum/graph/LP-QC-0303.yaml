@@ -12,16 +12,28 @@ proof:
 - u2.proof[1].items.C
 floor: 高一
 prereqs:
-- to: LP-QC-0302
-  strength: 硬
-  why: 要知道電阻調高 → EJ 降 → 頻率降，才選得對調整方向
-  source: 起草
-  conf: 低
 - to: LP-QC-0301
   strength: 軟
-  why: ''
-  source: 起草
-  conf: 低
+  why: A：題幹已寫出「電阻偏低、頻率偏高」，學生從這裡就看得出兩者反向，再加上本學習點教的「雷射只能把電阻調高」就選得出來；第 2 版只要知道調其中一顆讓兩顆錯開。懂為什麼室溫電阻能預測頻率會更有把握，但不是非有不可。｜B：解題僅需依據「雷射退火使電阻增加、頻率隨電阻反向降低」的定性規則即可作答，不須推導 Ambegaokar-Baratoff 微觀物理機制，故非硬先備。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-001
+    card: e5
+    by: sim:panel
+    tier: sim
+    at: '2026-12-15'
+- to: LP-QC-0302
+  strength: 軟
+  why: A：兩版的頻率都已算好給在題目裡，學生不必自己從電阻算 EJ 與頻率，只要知道調整方向，而方向從題幹「電阻偏低、頻率偏高」就讀得出來；算過 EJ 的學生對「電阻高→EJ 低→頻率低」比較有感，所以是軟先備。｜B：驗收題僅需掌握「雷射調高電阻使頻率下降」的定性變化方向，無須動筆定量計算出數值，但若缺乏從電阻推導至頻率的物理關聯理解，判斷時容易卡住或混淆，故屬軟先備。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-001
+    card: e6
+    by: sim:panel
+    tier: sim
+    at: '2026-12-15'
 tools: []
 starts: []
 backbone:
@@ -29,7 +41,7 @@ backbone:
 - WY-01
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'

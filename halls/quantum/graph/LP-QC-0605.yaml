@@ -13,10 +13,16 @@ proof:
 floor: 高一
 prereqs:
 - to: LP-QC-0604
-  strength: 硬
-  why: 要拿出錯機率和規格比
-  source: 起草
-  conf: 低
+  strength: 軟
+  why: A：兩版都已給出錯機率（0.03%、0.067%），學生只要拿去和規格 0.05% 比再選處置，不用自己估；會估的學生比較能看穿「把閘時間拉長」這類誘答。｜B：題幹已直接提供出錯機率與放行規格數值，學員無需自行從 T1 估算即可比對作答，但理解其關聯有助於快速排除干擾選項，故屬軟先備。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-001
+    card: e10
+    by: sim:panel
+    tier: sim
+    at: '2026-12-15'
 tools: []
 starts: []
 backbone:
@@ -24,7 +30,7 @@ backbone:
 - WY-04
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'

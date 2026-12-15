@@ -15,19 +15,26 @@ prereqs:
 - to: LP-QC-0102
   strength: 硬
   why: 第二版要看出 2⁴⁰ ≈ 10¹² 的推算對不對
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 - to: LP-QC-0101
   strength: 軟
-  why: 第一版要知道機率是振幅的平方；這件事單元有教，但沒有單獨的驗收題
-  source: 起草
-  conf: 低
+  why: A：第 1 版從第一句「0.8 → 64%」就看得出是平方，0.6 → 60% 跟它對不上（兩項加起來也超過 100%）；第 2 版只是 2 的次方與數量級。疊加與量測的概念提供脈絡，但「機率是振幅平方」不是它的內容，不會它也找得出錯句。｜B：即使未掌握疊加與量測落定，單憑題幹已給的「兩項機率加起來是 100%」也能透過基礎算術矛盾解出答案，但若缺乏該概念在理解題幹情境時會卡慢，故屬軟先備。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-001
+    card: e3
+    by: sim:panel
+    tier: sim
+    at: '2026-12-15'
 tools:
 - to: TL-0001
   strength: 硬
   why: 2⁴⁰ = 2²⁰ × 2²⁰ ≈ 10¹²
-  source: 起草
-  conf: 低
+  source: 規則 GR-03
+  conf: 暫定
+  ruled_at: '2026-12-15'
 starts:
 - to: ST-0001
   why: 機率 0.36 是 36%
@@ -38,7 +45,7 @@ backbone:
 - WY-02
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'

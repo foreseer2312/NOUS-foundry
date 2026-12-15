@@ -14,26 +14,27 @@ prereqs:
 - to: LP-QC-0401
   strength: 硬
   why: 題目沒給式子，要知道冷卻功率隨溫度平方變，才推得出溫度 ∝ √熱負載
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 tools:
 - to: TL-0003
   strength: 硬
   why: 20 × √(22 ÷ 19)
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 - to: TL-0001
   strength: 硬
   why: μW、mK
-  source: 起草
-  conf: 低
+  source: 規則 GR-03
+  conf: 暫定
+  ruled_at: '2026-12-15'
 starts: []
 backbone:
 - PR-01
 - WY-01
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'

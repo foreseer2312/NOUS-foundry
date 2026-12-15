@@ -107,6 +107,27 @@
    "quote": "說明：80 + 30 = 110 個。",
    "url": "LP-QC-0806",
    "confidence": "高"
+  },
+  "e16": {
+   "answer": "軟",
+   "reason": "題目已直接給出計算後的步數 7.85 × 10⁶ 步，解題只需以步數乘以單步時間，未掌握開根號仍可算出答案，故非硬先備而是軟先備。",
+   "quote": "葛羅佛約要 0.785 × √N ≈ 7.85 × 10⁶ 步，每一步 1 毫秒。量子電腦大約要跑幾秒？說明：7.85 × 10⁶ × 0.001 ≈ 7,850 秒。",
+   "url": "LP-QC-0902",
+   "confidence": "高"
+  },
+  "r1": {
+   "answer": "對",
+   "reason": "若解出驗收題必須進行單位換算或指數計算，該能力即為完成目標任務的必要條件（硬先備）；若僅為題目給定數值的單位標籤而無須運算，則僅具理解情境的輔助性質（軟先備）。",
+   "quote": "Soft prerequisites capture optional, but helpful, dependencies between concepts. For example, while we contend that an understanding of data types in programming languages is essential knowledge for understanding variables as containers of state (hard prerequisite), a conceptualization of expressions is not strictly necessary.",
+   "url": "https://dl.acm.org/doi/10.1145/3626252.3653381",
+   "confidence": "高"
+  },
+  "r2": {
+   "answer": "對",
+   "reason": "若判斷題或找錯題必須透過重算數值才能判定正誤，則執行該計算所需的工具即為解題的必要條件，符合硬先備的定義。",
+   "quote": "A hard prerequisite is knowledge a later subject actively uses",
+   "url": "https://www.knowledgegate.ai/blog/gate-cs-subject-order",
+   "confidence": "高"
   }
  },
  "errors": {}

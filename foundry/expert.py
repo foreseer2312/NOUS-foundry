@@ -323,6 +323,11 @@ def hall_batch(h: Hall, units: list[Unit] | None = None, root: Path = ROOT) -> d
             'artifact': h.config.get('decide_artifact'), 'cards': cards, 'call': '您'}
 
 
+def page_id(ob: str, cid: str, include: dict) -> str:
+    """借來的卡在作答頁上的代號：兩批借來的卡代號一樣（例：兩批都有 r1）時改成「批次:代號」，原代號記在 src_id。"""
+    return f'{ob}:{cid}' if sum(cid in (ids or []) for ids in include.values()) > 1 else cid
+
+
 def load_batch(bid: str, root: Path = ROOT, units_by_hall: dict | None = None) -> dict:
     if bid.startswith('decide-') and not batch_path(bid, root).exists():
         h = load_hall(bid[len('decide-'):], root)
@@ -331,9 +336,11 @@ def load_batch(bid: str, root: Path = ROOT, units_by_hall: dict | None = None) -
     if b is None:
         raise FileNotFoundError(f'找不到批次 {bid}（batches/{bid}.yaml）')
     cards = list(b.get('cards', []))
-    for ob, ids in (b.get('include') or {}).items():   # 從別批借卡（例：給內部裁決的頁面），判例與一致率記回原批
+    inc = b.get('include') or {}
+    for ob, ids in inc.items():   # 從別批借卡（例：給內部裁決的頁面），判例與一致率記回原批
         src = {c['id']: c for c in yamlio.read(batch_path(ob, root), {}).get('cards', [])}
-        cards += [dict(src[i], origin=ob) for i in ids if i in src]
+        cards += [dict(src[i], origin=ob, **({'id': page_id(ob, i, inc), 'src_id': i} if page_id(ob, i, inc) != i else {}))
+                  for i in ids if i in src]
     for spec in b.get('decisions', []) or []:   # 夾帶決策卡：quantum/H2，或 {hall: quantum, pending: true}
         if isinstance(spec, str):
             hk, did = spec.split('/')
@@ -633,19 +640,19 @@ def import_answers(b: dict, doc: dict, by: str, at: str = '', root: Path = ROOT,
         if not record:
             return
         agree = None if pred is None or expert in (None, UNSURE) else (expert == pred)
-        report['rows'].append({'batch': origin(c), 'card': c['id'], 'item': item, 'type': c['type'], 'hall': c.get('hall', ''),
+        report['rows'].append({'batch': origin(c), 'card': c.get('src_id', c['id']), 'item': item, 'type': c['type'], 'hall': c.get('hall', ''),
                                'category': c.get('category', ''), 'rule_kind': c.get('rule_kind', ''), 'agent': pred,
                                'expert': expert, 'agree': agree, 'unsure': expert == UNSURE, 'by': by, 'tier': tier, 'at': at})
 
     def precedent(c, answer, item=None, text=''):
         if not apply:
             return
-        pid = f'P-{origin(c)}-{c["id"]}' + (f'-{item}' if item is not None else '')
+        pid = f'P-{origin(c)}-{c.get("src_id", c["id"])}' + (f'-{item}' if item is not None else '')
         old = precedents.get(pid)
         if old and not official and _tier(old, root) == 'expert':
             report['kept'].append(pid)            # 外部專家答過的，暫定的不蓋過去
             return
-        precedents[pid] = {'id': pid, 'batch': origin(c), 'card': c['id'], 'hall': c.get('hall', ''), 'category': c.get('category', ''),
+        precedents[pid] = {'id': pid, 'batch': origin(c), 'card': c.get('src_id', c['id']), 'hall': c.get('hall', ''), 'category': c.get('category', ''),
                            'rule_kind': c.get('rule_kind', ''), 'question': text or c.get('title', ''), 'answer': answer,
                            'reason': (raw.get(c['id']) or {}).get('r', ''), 'by': by, 'tier': tier,
                            'status': '確認' if official else '暫定', 'at': at, 'covers': c.get('covers', [])}
@@ -676,6 +683,15 @@ def import_answers(b: dict, doc: dict, by: str, at: str = '', root: Path = ROOT,
         pred = (c.get('agent') or {}).get('pred')
         reason = (raw.get(cid) or {}).get('r', '')
         ob = origin(c)
+        if c.get('graph') or c.get('graph_rule') or 'graph_nodes' in c:      # 知識圖譜的卡：寫回節點、規則庫或圖譜決定
+            unsure = v in ('?', UNSURE)
+            row(c, UNSURE if unsure else v, pred if t == 'rule' else (c.get('recommend') or None))
+            if unsure:
+                report['unsure'].append(cid)
+            elif apply:
+                from . import graph
+                report['decided'].append(graph.decide(c['hall'], ob, dict(c, id=c.get('src_id', cid)), v, reason, by, tier, root, at))
+            continue
         if t == 'tri':
             row(c, v, pred)
             precedent(c, v)

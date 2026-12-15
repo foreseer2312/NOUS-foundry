@@ -15,13 +15,19 @@ prereqs:
 - to: LP-QC-0804
   strength: 硬
   why: 第一版：80 + 30 個閘
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 - to: LP-QC-0803
-  strength: 硬
-  why: 第二版：機率是連乘，不是相除
-  source: 起草
-  conf: 低
+  strength: 軟
+  why: A：第 1 版只是 80 + 30 = 110 的加法；第 2 版的錯句「機率除以 1.4」只要知道全對機率是連乘就看得出不對，不必會估全對機率。會估的學生能驗算 55%、43% 這些數，比較快也比較有把握。｜B：第 1 版僅需閘數加法（80 + 30 = 110）即可作答，第 2 版亦僅需具備機率為連乘而非線性相除之基本概念，無須熟練真機全對機率的精確估算亦能解題，故屬軟先備。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-001
+    card: e15
+    by: sim:panel
+    tier: sim
+    at: '2026-12-15'
 tools:
 - to: TL-0005
   strength: 硬
@@ -39,7 +45,7 @@ backbone:
 - WY-03
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'

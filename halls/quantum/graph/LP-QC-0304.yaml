@@ -15,8 +15,8 @@ prereqs:
 - to: LP-QC-0302
   strength: 硬
   why: 兩版都要知道電阻、EJ、頻率的方向與 √EJ
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 tools:
 - to: TL-0003
   strength: 硬
@@ -29,7 +29,7 @@ backbone:
 - WY-01
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'

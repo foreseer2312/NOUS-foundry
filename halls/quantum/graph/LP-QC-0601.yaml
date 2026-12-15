@@ -15,19 +15,19 @@ tools:
 - to: TL-0005
   strength: 軟
   why: 知道 e^(−t／T1) 的樣子比較懂；說得出意思不一定要會算
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 starts:
 - to: ST-0006
   why: 每過一段固定的時間，就剩下固定的比例
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 backbone:
 - PR-05
 - WY-04
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'

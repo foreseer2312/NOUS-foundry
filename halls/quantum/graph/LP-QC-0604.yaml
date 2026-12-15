@@ -14,21 +14,21 @@ prereqs:
 - to: LP-QC-0601
   strength: 硬
   why: 要知道 T1 代表多久會衰減掉
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 tools:
 - to: TL-0001
   strength: 硬
   why: 20 ns ÷ 30 μs，要換成同一個單位
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 starts: []
 backbone:
 - PR-05
 - WY-04
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'

@@ -12,16 +12,22 @@ proof:
 floor: 高一
 prereqs:
 - to: LP-QC-0601
-  strength: 硬
-  why: 要知道 T1 是衰減的時間常數
-  source: 起草
-  conf: 低
+  strength: 軟
+  why: A：題目已給公式 T1 = −t ÷ ln(P) 和 ln(0.61) ≈ −0.49，只要代入相除就得到約 80 μs，不懂 T1 是時間常數也算得出來；懂了只是比較知道自己在算什麼。｜B：題幹已直接給出計算公式與數值，代入即可解題，因此不會該概念也能算出答案，但缺乏此先備在理解公式與題意時會較為卡慢。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-001
+    card: e9
+    by: sim:panel
+    tier: sim
+    at: '2026-12-15'
 tools:
 - to: TL-0004
   strength: 軟
   why: 題目給了 ln(0.61) ≈ −0.49，只要做除法
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 starts:
 - to: ST-0006
   why: 剩下的比例
@@ -32,7 +38,7 @@ backbone:
 - WY-04
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'

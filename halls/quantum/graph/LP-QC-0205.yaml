@@ -15,21 +15,27 @@ prereqs:
 - to: LP-QC-0203
   strength: 硬
   why: 第二版要重算 12 ÷ 0.215
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 - to: LP-QC-0202
   strength: 硬
   why: 第一版要分清非簡諧性約等於 EC，不是 EJ ÷ EC
-  source: 起草
-  conf: 低
-tools: []
+  source: 兩家一致
+  conf: 中
+tools:
+- to: TL-0001
+  strength: 硬
+  why: 核對審查紀錄中的 EC 數值時需在 GHz 與 MHz 之間切換確認
+  source: 規則 GR-03
+  conf: 暫定
+  ruled_at: '2026-12-15'
 starts: []
 backbone:
 - PR-04
 - WY-03
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'

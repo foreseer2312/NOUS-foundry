@@ -14,8 +14,8 @@ prereqs:
 - to: LP-QC-0101
   strength: 硬
   why: 要知道單次量測只給 0 或 1
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 tools:
 - to: TL-0006
   strength: 軟
@@ -28,7 +28,7 @@ backbone:
 - WY-04
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'

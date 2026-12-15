@@ -1,0 +1,77 @@
+{
+ "by": "sim:gemini",
+ "model": "gemini-3.8-flash",
+ "at": "2026-12-15",
+ "answers": {
+  "g6": {
+   "answer": "維持",
+   "reason": "依據修訂版布魯姆教育目標分類，執行計算（Applying）與檢出謬誤（Evaluating 之 Checking）分屬不同認知歷程向度，審查他人論述與自行計算在認知結構上確為兩件事，且現狀劃分無教學違誤，調整顆粒度之偏好不構成修改理由。",
+   "quote": "Applying: Carrying out or using a procedure through executing, or implementing. ... Evaluating: Making judgments based on criteria and standards through checking and critiquing.",
+   "url": "https://www.greatbooks.org/resources/shared-inquiry/blooms-taxonomy/",
+   "confidence": "高"
+  },
+  "g7": {
+   "answer": "維持",
+   "reason": "單元 1 屬於問題特性的定性篩選，單元 9 則是計入容錯更正開銷並比對古典基準的定量資源估算，兩者認知層次與評量目標截然不同，並非重複驗收，應維持獨立代號並以軟先備相連。",
+   "quote": "Quantum resource estimation is the practice of working out, on paper or with software, what an algorithm would need on a fault-tolerant quantum computer: how many logical qubits, how many expensive gates, how deep the circuit is, how many physical qubits that implies and how long it would run. It is the only way to cost an algorithm that no current machine can execute, and it is where most honest discussion of \"when will this be useful\" starts.",
+   "url": "https://arxiv.org/abs/2211.07629",
+   "confidence": "高"
+  },
+  "g8": {
+   "answer": "維持",
+   "reason": "兩件工具卡物理內容皆正確且教學用途不同（半導體館需額外結合波速與波長進行能隙換算），合併或拆分純屬架構編排偏好，偏好不構成修改理由。",
+   "quote": "The energy of the incident photon is E f = hf = hc/λ, where we use fλ = c.",
+   "url": "https://openstax.org/details/books/university-physics-volume-3",
+   "confidence": "高"
+  },
+  "g9": {
+   "answer": "部分",
+   "reason": "歐姆定律與電功率公式在物理學上是兩個獨立的基本關係式，歐姆定律本質相同應予合併，但功率公式不屬於歐姆定律，應另立獨立起點避免概念混淆。",
+   "quote": "Although all the possible combinations may seem overwhelming, don't forget that they all are combinations of just two equations, Ohm's law (V = IR) and power (P = IV) .",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/9-5-electrical-energy-and-power",
+   "confidence": "高"
+  },
+  "g10": {
+   "answer": "合併",
+   "reason": "兩館在此處指涉的皆為機率論中「獨立事件同時發生的機率相乘」這一相同數學基礎，本質上屬同一觀念，應合併為單一起點以避免重複。",
+   "quote": "Independent events are pairs of events A and B whose probabilities satisfy P(A intersection B)=P(A)P(B).",
+   "url": "https://mathworld.wolfram.com/IndependentEvents.html",
+   "confidence": "高"
+  },
+  "g11": {
+   "answer": "?",
+   "reason": "此議題屬於教學圖譜本體設計與顆粒度偏好，查無第一手標準文獻或實證研究支持維持或合併的絕對優劣，依規則引不出具體來源原句時應判定為不確定。",
+   "quote": "",
+   "url": "",
+   "confidence": "低"
+  },
+  "g12": {
+   "answer": "?",
+   "reason": "數據已證實現行補一張卡練一題的做法成效不足（高一生僅約50%），但現有模擬與文獻證據無法斷定單元前加台階或重設指數相加起點何者有效，依規則不以印象定論。",
+   "quote": "sim100：高一生在這個單元的「真的會」約 50%，比高二自然組低約 20 個百分點；操作簡化後只多 1 到 4 個百分點。",
+   "url": "https://cirn.k12ea.gov.tw/Upload/ckfile/images/E08.png",
+   "confidence": "中"
+  },
+  "g13": {
+   "answer": "維持",
+   "reason": "物理上以 e^(−閘數 × 錯誤率) 作為獨立閘成功率連乘 (1 − 錯誤率)^閘數 的近似完全正確且數值幾乎一致，教學上亦能以工具卡補充先備知識；更換算法與計算機規格僅屬教學表述偏好，依規則偏好不構成要改的理由。",
+   "quote": "Having found the error rates of the individual gates and readout, we can model the fidelity of a quantum circuit as the product of the probabilities of error-free operation of all gates and measurements.",
+   "url": "https://doi.org/10.1038/s41586-019-1666-5",
+   "confidence": "高"
+  },
+  "g14": {
+   "answer": "不高",
+   "reason": "起點評量本旨在診斷先備概念並提供適性補救，物理定義正確且教學機制可行，個別學校排課差異不構成更換起點的理由。",
+   "quote": "PKd-Ⅴc-1 光具有粒子性，光子能量E=hν，與其頻率ν成正比。",
+   "url": "https://cirn.moe.edu.tw/",
+   "confidence": "高"
+  }
+ },
+ "errors": {
+  "r1": "HTTP Error 402: Payment Required",
+  "r2": "HTTP Error 402: Payment Required",
+  "r3": "HTTP Error 402: Payment Required",
+  "r4": "HTTP Error 402: Payment Required",
+  "r5": "HTTP Error 402: Payment Required"
+ }
+}

@@ -1016,9 +1016,10 @@ def panel(hall: str, bids: list[str], root: Path = ROOT, at: str = '') -> dict:
             else:
                 out['internal'].setdefault(bid, []).append(c['id'])
                 lab = lambda v: next((o['label'] for o in c.get('options', []) if o['key'] == v), v or '沒答')
-                out['notes'][c['id'] if len(bids) == 1 else f'{c["id"]}'] = (
+                out['notes'][(bid, c['id'])] = (
                     f'・模擬專家 A（Claude）選「{lab(va)}」：{(a or {}).get("r", "")}\n'
                     f'・模擬專家 B（Gemini）選「{lab(vb)}」：{(g or {}).get("r", "")}')
+    out['notes'] = {expert.page_id(b, i, out['internal']): v for (b, i), v in out['notes'].items()}   # 和作答頁的卡代號一致
     return out
 
 

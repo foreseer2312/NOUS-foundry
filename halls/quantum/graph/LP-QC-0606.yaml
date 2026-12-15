@@ -15,13 +15,19 @@ prereqs:
 - to: LP-QC-0601
   strength: 硬
   why: 第二版：指數衰減不會在某個時間剛好歸零
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 - to: LP-QC-0604
   strength: 軟
-  why: 第一版：T1 時間內能跑幾個閘
-  source: 起草
-  conf: 低
+  why: A：第 1 版的錯句靠 80,000 ns ÷ 25 ns = 3,200 的換單位與除法就抓得到，第 2 版靠「指數衰減不會剛好歸零」，兩版都不必會估每個閘的出錯機率；會估的學生能用 0.03% 交叉驗證，比較快。｜B：驗收題第 1 版的破綻在於時間除法的算術錯誤（80,000 ns ÷ 25 ns = 3,200 個），第 2 版在於指數衰減特性，均不依賴單閘錯誤率估算即可找出答案；但若不掌握單閘出錯率，驗證各選項合理性時會遲疑卡住，故屬軟先備而非硬先備。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-001
+    card: e11
+    by: sim:panel
+    tier: sim
+    at: '2026-12-15'
 tools:
 - to: TL-0005
   strength: 硬
@@ -31,15 +37,15 @@ tools:
 - to: TL-0001
   strength: 硬
   why: 80,000 ns ÷ 25 ns
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 starts: []
 backbone:
 - PR-05
 - WY-04
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'

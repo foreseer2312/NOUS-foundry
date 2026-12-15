@@ -20,13 +20,19 @@ tools:
 - to: TL-0005
   strength: 硬
   why: e^(−1.1) ≈ 33%：頁面用 e^(−閘數 × 錯誤率) 估
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 - to: TL-0006
   strength: 硬
-  why: 全對＝每個閘都對
-  source: 起草
-  conf: 低
+  why: A：要從「每個出錯 1%」想到每個對 99%、全對是每個都對所以相乘，再把結果讀成百分比，全是機率的基本功；不會機率連題目在問什麼都抓不到。｜B：評估全對機率必須依賴互補事件（1 減錯誤率）以及獨立事件聯合機率的連乘法則，不具備機率基礎根本無法列式求解。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-001
+    card: e14
+    by: sim:panel
+    tier: sim
+    at: '2026-12-15'
 starts:
 - to: ST-0008
   why: 兩件事都要發生，機率相乘
@@ -37,7 +43,7 @@ backbone:
 - WY-03
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'

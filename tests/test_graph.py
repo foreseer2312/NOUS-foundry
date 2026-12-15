@@ -173,3 +173,27 @@ def test_judged_edges_are_not_sent_again(sandbox, tmp_path):
     m = graph.metrics('quantum', after, sandbox, draft_nodes=dn, first=first)
     assert m['first']['judge_edges'] == before['by_route'].get('送判準', 0)
     assert m['gaps']['起草']['caught']
+
+
+def test_internal_batch_routes_graph_cards(sandbox):
+    """內部裁決批次從兩批借卡、代號撞名（兩批都有 r2）時改成「批次:代號」；匯入時圖譜的卡寫回節點與規則庫。"""
+    from foundry import expert, simulate
+    inc = {'graph-001': ['r2', 'e13'], 'graph-002': ['r2', 'g12']}
+    bid = simulate.write_internal(inc, [], {'graph-001:r2': 'A', 'graph-002:r2': 'B'}, sandbox)
+    b = expert.load_batch(bid, sandbox)
+    ids = [c['id'] for c in b['cards']]
+    assert ids == ['graph-001:r2', 'e13', 'graph-002:r2', 'g12'] and len(set(ids)) == 4
+    assert next(c for c in b['cards'] if c['id'] == 'graph-001:r2')['note'] == 'A'
+    doc = {'ans': {'graph-001:r2': {'v': '要改', 'r': '只算不重算就分不出的'}, 'e13': {'v': '軟', 'r': '題目給了公式'},
+                   'graph-002:r2': {'v': '對'}, 'g12': {'v': '?'}}}
+    r = expert.import_answers(b, doc, '敬欽', '2026-12-16', sandbox, tier='internal')
+    assert set(r['answered']) == set(ids) and r['unsure'] == ['g12']
+    rules = {x['id']: x for x in graph.graph_rules(sandbox)['rules']}
+    g001 = {c['id']: c for c in expert.load_batch('graph-001', sandbox)['cards']}
+    g002 = {c['id']: c for c in expert.load_batch('graph-002', sandbox)['cards']}
+    assert rules[g001['r2']['graph_rule']]['status'] == '退回' and rules[g002['r2']['graph_rule']]['status'] == '暫定'
+    e = g001['e13']['graph']
+    node = graph.lps('quantum', sandbox)[e['from']]
+    edge = next(x for x in node[{'先備': 'prereqs', '工具': 'tools', '起點': 'starts'}[e['kind']]] if x['to'] == e['to'])
+    assert edge['strength'] == '軟' and edge['judged']['tier'] == 'internal' and edge['judged']['card'] == 'e13'
+    assert all(row['card'] in ('r2', 'e13', 'g12') for row in r['rows'])

@@ -47,7 +47,39 @@ def pristine(root: Path) -> Path:
         t2 = re.sub(r'^  reviewed:.*tier: (sim|internal).*\n', '', t, flags=re.M)
         if t2 != t:
             path.write_text(t2, encoding='utf-8')
+    _pristine_graph(root)
     return root
+
+
+def _pristine_graph(root: Path) -> None:
+    """知識圖譜：規則回到候選、節點的邊回到起草快照、圖譜決定清掉（外部專家答過的保留）。"""
+    import json
+    from foundry import yamlio
+    rp = root / 'rules' / 'graph_rules.yaml'
+    if rp.exists():
+        data = yamlio.read(rp)
+        for r in data.get('rules') or []:
+            if (r.get('decided') or {}).get('tier') in ('sim', 'internal'):
+                r['status'] = '候選'
+                r.pop('decided'), r.pop('revise', None)
+        yamlio.write(rp, data)
+    for snap in (root / 'graph' / 'runs').glob('*/draft-*.json'):
+        hall = snap.parent.name
+        draft = json.loads(snap.read_text(encoding='utf-8'))['nodes']
+        for p in (root / 'halls' / hall / 'graph').glob('LP-*.yaml'):
+            n = yamlio.read(p)
+            edges = [e for k in ('prereqs', 'tools', 'starts') for e in n.get(k) or []] + (n.get('rejected') or [])
+            if n['id'] not in draft or any((e.get('judged') or {}).get('tier') == 'expert' for e in edges):
+                continue
+            n.update(draft[n['id']])
+            n.pop('rejected', None)
+            n['status'] = '草稿'
+            yamlio.write(p, n)
+        dp = root / 'halls' / hall / 'graph' / 'decisions.yaml'
+        if dp.exists():
+            d = yamlio.read(dp, {}) or {}
+            d['decisions'] = [x for x in d.get('decisions') or [] if x.get('tier') == 'expert']
+            yamlio.write(dp, d)
 
 
 @pytest.fixture(scope='session')

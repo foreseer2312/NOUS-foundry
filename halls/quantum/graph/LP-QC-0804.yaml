@@ -14,8 +14,8 @@ prereqs:
 - to: LP-QC-0802
   strength: 硬
   why: 要知道一個 SWAP 算 3 個雙位元閘
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 tools: []
 starts: []
 backbone:
@@ -23,7 +23,7 @@ backbone:
 - WY-03
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'

@@ -16,24 +16,25 @@ tools:
 - to: TL-0007
   strength: 硬
   why: 50 dB → 10⁵ 倍、20 dB → 100 倍
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 - to: TL-0001
   strength: 硬
   why: 1,042 ÷ 10⁵、nW
-  source: 起草
-  conf: 低
+  source: 規則 GR-03
+  conf: 暫定
+  ruled_at: '2026-12-15'
 starts:
 - to: ST-0005
   why: 每 10 dB 除以 10，就是連續縮小十倍
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 backbone:
 - PR-04
 - WY-03
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'

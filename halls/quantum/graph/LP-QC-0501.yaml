@@ -26,15 +26,15 @@ tools:
 - to: TL-0002
   strength: 硬
   why: 第二版：頻率越低，每個光子能量 hf 越小，雜訊光子越多
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 starts: []
 backbone:
 - PR-04
 - WY-03
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'

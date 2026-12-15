@@ -15,26 +15,26 @@ prereqs:
 - to: LP-QC-0201
   strength: 軟
   why: 知道頻率代表能階差，比較懂這條式子在算什麼；直接代入也算得出
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 tools:
 - to: TL-0003
   strength: 硬
   why: f ≈ √(8 × EJ × EC) − EC
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 - to: TL-0001
   strength: 硬
   why: fF、GHz、MHz 換算
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 starts: []
 backbone:
 - PR-04
 - WY-03
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'

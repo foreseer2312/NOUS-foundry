@@ -13,10 +13,16 @@ proof:
 floor: 高一
 prereqs:
 - to: LP-QC-0101
-  strength: 硬
-  why: 要知道量測只給一個結果、量子電腦擅長振幅的運算，才判斷得了
-  source: 起草
-  conf: 低
+  strength: 軟
+  why: A：兩版的答案靠的是「量子電腦擅長什麼、不擅長什麼」（資料庫不適合、材料模擬適合），這是本學習點自己的內容；懂量測只給一個結果，能幫學生排除「疊加可以一次存下全部訂單」這個誘答，但不懂也選得出來。｜B：即使未掌握量測落定機制，也能根據問題本質是否為量子系統（如化學與電子模擬）做出正確認知，但在排除『疊加可一次存下全部訂單』等干擾選項時會猶豫受阻，符合軟先備定義。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-001
+    card: e2
+    by: sim:panel
+    tier: sim
+    at: '2026-12-15'
 tools: []
 starts: []
 backbone:
@@ -24,7 +30,7 @@ backbone:
 - WY-02
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'

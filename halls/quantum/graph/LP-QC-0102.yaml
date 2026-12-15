@@ -14,22 +14,29 @@ floor: 高一
 prereqs:
 - to: LP-QC-0101
   strength: 軟
-  why: 知道疊加時每一種組合都帶一個振幅，比較知道為什麼是 2ⁿ；只會套 2ⁿ 也算得出來
-  source: 起草
-  conf: 低
+  why: A：第 1 版直接給了 1.07 × 10⁹ 個數字，只要乘 16 再換成 GB；第 2 版只要會套 2ⁿ。知道疊加時每種組合各帶一個振幅，能幫學生明白為什麼是 2ⁿ，但不會它也算得出來。｜B：驗收題核心為指數與容量換算，學生即使尚未理解疊加與量測落定的物理機制，只要被告知或套用 $2^n$ 規則仍能完成計算，但缺乏該概念會因無法理解振幅來源而卡住，故屬軟先備而非硬先備。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-001
+    card: e1
+    by: sim:panel
+    tier: sim
+    at: '2026-12-15'
 tools:
 - to: TL-0001
   strength: 硬
   why: 2³⁰ ≈ 1.07 × 10⁹、換成 GB，要會 10 的次方與單位換算
-  source: 起草
-  conf: 低
+  source: 規則 GR-03
+  conf: 暫定
+  ruled_at: '2026-12-15'
 starts: []
 backbone:
 - PR-05
 - WY-02
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'

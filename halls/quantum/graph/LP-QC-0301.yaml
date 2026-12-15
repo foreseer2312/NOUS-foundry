@@ -21,14 +21,14 @@ tools: []
 starts:
 - to: ST-0003
   why: 從歐姆定律出發：電阻反映氧化層多好穿隧
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 backbone:
 - PR-02
 - WY-01
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'
