@@ -21,7 +21,7 @@ sources:
 - IEEE Spectrum 報導
 notes: '四個數字都對得上論文摘要。題目寫 2024 年，是預印本與線上發表的年份。
 
-  2026-12-15：牆第二輪的「真實世界」寫碼距 7 用了 101 顆；同一輪教 2d² − 1，碼距 7 是 97 顆。摘要原句是「a 101-qubit distance-7 code」，多出的 4 顆做什麼用要讀全文，已交 Fab（foundry-to-fab-20261215-2）。'
+  2026-12-15：牆第二輪的「真實世界」寫碼距 7 用了 101 顆；同一輪教 2d² − 1，碼距 7 是 97 顆。摘要原句是「a 101-qubit distance-7 code」。全文（arXiv 2408.13687v1）寫明：「a distance-7 surface code memory comprising 49 data qubits, 48 measure qubits, and 4 additional leakage removal qubits」，多出的 4 顆是清除資料量子位元「漏到更高能階」（leakage）用的，不參與編碼；97＋4＝101。已交 Fab（foundry-to-fab-20261215-3）。'
 verdict: 正確
 used_in:
 - u6.case.body
