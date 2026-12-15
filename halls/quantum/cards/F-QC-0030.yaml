@@ -1,0 +1,29 @@
+id: F-QC-0030
+title: IBM 的 gross 碼（Nature 2024）：288 顆實體量子位元保護 12 顆邏輯量子位元，每顆連 6 顆；同樣保護力的表面碼要將近 3,000 顆，約十倍
+layer: 前沿
+history: false
+type: 推估
+attribution:
+- IBM
+shelf: 中
+next_check: 2027-12
+numbers:
+- 288
+- 3000
+- 0.8
+- 0.1
+quote: 12 logical qubits can be preserved for nearly one million syndrome cycles using 288 physical qubits in total
+url: https://arxiv.org/abs/2308.07915
+snapshot_date: '2026-12-15'
+sources:
+- Bravyi 等，Nature 2024（arXiv:2308.07915，2026-12-15 讀到摘要原文）
+- IBM 部落格 2024-03
+notes: 摘要原句還有：「The required qubit connectivity is a degree-6 graph」「achieving the same level of error suppression on 12 logical qubits with the surface code would require nearly 3000 physical qubits」。288 顆＝144 顆資料＋144 顆輔助；條件是實體錯誤率 0.1%。原型說明「待確認」第 3 項（表面碼要幾顆）可以結案：摘要寫將近 3,000 顆，約 10 倍；學生選碼距 11 算出 2,892 顆，正好對上。
+verdict: 正確
+used_in:
+- u6.frontier.r3.pick
+- u6.frontier.r3.est
+- u6.frontier.r3.fin
+- u6.frontier.r3.cards[0]
+- u6.frontier.r3.cards[2]
+- u6.frontier.r3.does

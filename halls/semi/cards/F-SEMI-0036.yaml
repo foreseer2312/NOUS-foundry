@@ -1,0 +1,25 @@
+id: F-SEMI-0036
+title: NA 0.55 曝光機一台約 3.8 億到 4 億美元，約是 NA 0.33 機型的兩倍（2023 到 2025 年的報導）
+layer: 現況
+history: false
+type: 宣稱
+attribution:
+- ASML
+- 媒體報導
+shelf: 中
+next_check: 2027-12
+numbers:
+- 400
+- 380
+- 350
+quote: could cost $400 million
+url: https://www.tomshardware.com/pc-components/cpus/asml-ships-groundbreaking-new-chipmaking-tool-to-intel-high-na-lithography-tool-needed-for-next-gen-process-nodes-could-cost-dollar400-million
+snapshot_date: '2026-12-15'
+sources:
+- Tom's Hardware（ASML 出貨第一台 NA 0.55 機台給英特爾時的報導，標題寫 could cost $400 million）
+- Tom's Hardware（ASML 自己給的價格約 3.5 億歐元，約 3.8 億美元）
+- TechPowerUp 2025-04-15 報導（nearly USD 400 million）
+notes: 頁面卡片 e4 寫「（2026 年的報導）」，來源欄寫「2026 年媒體報導的價格」；這次找到的價格報導都在 2023 到 2025 年，沒有找到 2026 年的，年份待 Fab 確認或拿掉。「約是前一代的兩倍」成立（前一代約 1.8 億美元）。ASML 自己說過約 3.5 億歐元，所以「不是官方定價」要小心：數字來自 ASML 的說法，只是沒有公開牌價。原句取自搜尋結果的摘錄；這個工作環境的網路讀不到該網站全文，下次重查要開原文核對。
+verdict: 部分正確（價格與兩倍成立；「2026 年的報導」找不到）
+used_in:
+- u4.frontier.r3.cards[3]

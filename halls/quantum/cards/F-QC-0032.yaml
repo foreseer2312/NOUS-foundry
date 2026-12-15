@@ -1,0 +1,19 @@
+id: F-QC-0032
+title: 2026 年 11 月 IBM 量子開發者大會：Starling 仍以 2029 年為目標
+layer: 現況
+history: false
+type: 宣稱
+attribution:
+- IBM
+shelf: 短
+next_check: 2027-03
+quote: （搜尋摘錄沒有可直接引用的原句：IBM 網誌把 Starling 列為 2029 年的第一台容錯量子電腦）
+url: https://www.ibm.com/quantum/blog/qdc-2026
+snapshot_date: '2026-12-15'
+sources:
+- IBM 部落格〈The year of advantage—and what comes next〉2026-11
+- The Cryptonomist 2026-11-28 報導
+notes: 原型說明的來源是 postquantum.com 2026-11-13（二手、單一來源），這次找不到那一篇，改用 IBM 自己的網誌（一手）。網誌也寫每個模組的約瑟夫森接面從約 5,000 減到 2,000、解碼已經達到 Starling 的需求。「目標不變」是比對前後兩版路線圖得出的，IBM 沒有直接寫「不變」。原句取自搜尋結果的摘錄；這個工作環境的網路讀不到該網站全文，下次重查要開原文核對。
+verdict: 正確（搜尋摘錄）
+used_in:
+- u6.wallnow.news[2]

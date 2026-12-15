@@ -4,7 +4,7 @@
  "artifact": "cf489065-a195-4ca7-babb-47555911b543#fab/index.html",
  "sha256": "ebd31e76f529cd9ef270d0efb16b58d2da11b8be143635366738a7cf8baf1e8f",
  "counts": {
-  "segments": 2614,
+  "segments": 2620,
   "items": 266
  },
  "segments": [
@@ -10463,6 +10463,30 @@
   {
    "path": "u8.frontier.does[2]@v1",
    "text": "判斷良率低的批次，漏出去的壞晶粒也比較多。"
+  },
+  {
+   "path": "u4.wallnow.at",
+   "text": "2026 年 12 月"
+  },
+  {
+   "path": "u4.wallnow.line",
+   "text": "到 2026 年，一次曝光最細印到 8 nm（NA 0.55 的 EUV，ASML 的規格）。要更細，目前得拆成多次曝光。"
+  },
+  {
+   "path": "u4.wallnow.news[0][0]",
+   "text": "2026 年 7 月"
+  },
+  {
+   "path": "u4.wallnow.news[0][1]",
+   "text": "ASML 宣布：英特爾開始用 NA 0.55 的曝光機，量產處理器的部分層。"
+  },
+  {
+   "path": "u4.wallnow.news[1][0]",
+   "text": "2026 年 9 月"
+  },
+  {
+   "path": "u4.wallnow.news[1][1]",
+   "text": "ASML 表示 NA 0.75 的機型正在開發；導入時間在 2030 年以後，還沒有決定。"
   }
  ],
  "items": [

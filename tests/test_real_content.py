@@ -53,7 +53,7 @@ def test_triage_matches_trial_shape(halls, gate_results):
     units = triage.run(halls['quantum'], gate_results['quantum'])
     s = triage.summary(units)
     assert 240 <= s['units'] <= 290          # 試跑 254
-    assert s['by_kind']['card'] == 29
+    assert s['by_kind']['card'] == 33        # 試跑 29；2026-12-15 加牆用的 4 張（F-QC-0030～0033）
     # 決策卡 H1 蓋到的 u3 題目、H2 的工作實況、H4 的研究段落都要送專家
     by_id = {u.id: u for u in units}
     assert by_id['quantum_v3:u3.proof[0].items.B'].needs == 'expert'

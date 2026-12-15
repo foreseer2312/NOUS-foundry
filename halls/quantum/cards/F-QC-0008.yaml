@@ -20,4 +20,6 @@ quote_ref: F-QC-0007
 used_in:
 - u6.frontier.steps[4]
 - u6.case.body
+- u6.frontier.r3.bg
+- u6.wallnow.line
 imported_from: 量子｜事實卡、風險分流與決策卡（2026-12-12 審後版）／事實卡（2026-12-12）

@@ -24,4 +24,7 @@ url: https://www.asml.com/products/euv-lithography-systems/twinscan-exe-5000
 snapshot_date: '2026-12-12'
 used_in:
 - u4.frontier
+- u4.wallnow.line
+- mwall
 imported_from: 半導體｜事實卡表與依賴表（試跑 2026-12-12）／事實卡（2026-12-12）
+notes: 2026-12-15：牆的現況（u4.wallnow）與開場頁的阿光的牆（mwall）也連到這張卡。阿光的牆第 3 格用 k₁ = 0.25 算出 NA 0.33 約 10.2 nm、說 12 nm「夠了」，和這張卡的 13 nm 規格與半導體館第二輪（12 nm 要拆 2 張）不一致，已交 Fab（foundry-to-fab-20261215-2）。

@@ -1,6 +1,7 @@
 // 在原型頁面裡執行（Playwright page.evaluate）：把內容攤平成紀錄。
 // 支援兩種頁面：
-//   1. 館的原型：全域 UNITS（u0…u8），路徑寫法與試跑的依賴表相同，例如 u3.num[1].t、u6.case.data[1][1]
+//   1. 館的原型：全域 UNITS（u0…u8），路徑寫法與試跑的依賴表相同，例如 u3.num[1].t、u6.case.data[1][1]；
+//      牆的現況 WALLNOW[uid] 存成 uid.wallnow
 //   2. 開場頁：全域 G（每日一猜），每題 { id, hall, title, o, a, why, more }
 //      開場頁的「阿光的牆」：MW（數字組）與 mwSteps(v)（三格），歸在半導體館；第 2 組起路徑加 @v1
 // 函式型的文字（p => `...`）用該單元的參數組算出來；極限挑戰的每個變體各算一次，路徑加 @v1、@v2。
@@ -114,6 +115,10 @@
         }
       }
     }
+  }
+  // 牆的現況（WALLNOW[uid]：一句現況＋新聞），知識庫每月更新、最會過期，路徑寫成 u4.wallnow.line、u4.wallnow.news[0][1]
+  if (typeof WALLNOW !== 'undefined' && WALLNOW && typeof WALLNOW === 'object') {
+    for (const uid of Object.keys(WALLNOW)) walk(WALLNOW[uid], `${uid}.wallnow`, {}, 0);
   }
   if (typeof G !== 'undefined' && Array.isArray(G)) {
     out.kind = out.kind || 'daily';

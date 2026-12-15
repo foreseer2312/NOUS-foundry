@@ -1,0 +1,20 @@
+id: F-SEMI-0037
+title: 2026 年 2 月日經引 ASML 執行長：High NA 最早的採用者預計是英特爾、三星、SK 海力士
+layer: 現況
+history: false
+type: 宣稱
+attribution:
+- ASML
+- 日經
+shelf: 短
+next_check: 2027-06
+quote: According to Nikkei, citing ASML CEO Christophe Fouquet, Intel, Samsung, and SK hynix are expected to be the first adopters.
+url: https://www.trendforce.com/news/2026/02/16/news-asmls-high-na-euv-for-2027-28-which-giants-are-betting-big-intel-samsung-sk-hynix-or-tsmc/
+snapshot_date: '2026-12-15'
+sources:
+- TrendForce 2026-02-16（轉述日經）
+- 日經（原文未讀）
+notes: 頁面寫「依 2026 年 2 月日經的報導，預計最早採用的是英特爾、三星和 SK 海力士，不是每一家都急著換」成立。後續：英特爾 2026 年 7 月已量產部分層（F-SEMI-0035）；台積電據報因為成本，最快 2030 年才用。原句取自搜尋結果的摘錄；這個工作環境的網路讀不到該網站全文，下次重查要開原文核對。
+verdict: 正確（搜尋摘錄）
+used_in:
+- u4.frontier.r2.real

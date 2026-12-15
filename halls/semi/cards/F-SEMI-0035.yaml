@@ -1,0 +1,23 @@
+id: F-SEMI-0035
+title: 2026 年 7 月：ASML 宣布英特爾用 High NA EUV（NA 0.55）在 18A 製程量產一部分 Core Ultra 3 系列處理器（只用在部分層）
+layer: 現況
+history: false
+type: 宣稱
+attribution:
+- ASML
+- Intel
+shelf: 短
+next_check: 2027-06
+quote: Intel Foundry is using ASML's High NA EUV technology on the Intel 18A process node to produce a subset of its Intel® Core™ Ultra Series 3 processors
+url: https://www.nasdaq.com/press-release/high-na-euv-reaches-new-readiness-milestone-first-high-volume-logic-product-2026-07
+snapshot_date: '2026-12-15'
+sources:
+- ASML 新聞稿 2026-07-15（Nasdaq 轉載）
+- The Next Web 2026-07-15（同日報導，轉述 ASML 新聞稿）
+- Tom's Hardware 2026-07（同日報導：select Panther Lake layers on 18A are now dual qualified）
+notes: 新聞稿寫「一部分處理器」；同日報導寫只用在「specific Intel 18A layers」，而且這些層 dual-qualified（NA 0.55 和 0.33 的機台都能做、良率相當）。頁面寫「量產處理器的部分層」成立。原句取自搜尋結果的摘錄；這個工作環境的網路讀不到該網站全文，下次重查要開原文核對。
+verdict: 正確（搜尋摘錄）
+used_in:
+- u4.wallnow.news[0]
+- u4.frontier.r2.real
+- u4.frontier.r3.bg

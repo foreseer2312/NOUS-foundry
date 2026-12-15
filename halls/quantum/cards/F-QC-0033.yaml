@@ -1,0 +1,25 @@
+id: F-QC-0033
+title: qLDPC 碼的硬體示範：到 2025 年只做到碼距 3、4（中國科大 32 顆量子位元的崑崙處理器）
+layer: 前沿
+history: false
+type: 事實
+attribution:
+- 中國科大
+shelf: 短
+next_check: 2027-03
+numbers:
+- 32
+- 8.91
+- 7.77
+quote: a distance-4 bivariate bicycle code and a distance-3 qLDPC code, on our latest superconducting processor, Kunlun, featuring 32 long-range-coupled transmon qubits
+url: https://arxiv.org/abs/2505.09684
+snapshot_date: '2026-12-15'
+sources:
+- arXiv:2505.09684（2025-05-14 預印本，2026-12-15 讀到摘要原文）
+- Google Quantum AI，Nature 2024（表面碼碼距 3、5、7）
+notes: 碼距 4 的 BB 碼每輪每顆邏輯量子位元出錯 8.91%，遠高於 Google 表面碼的 0.143%。這次只搜到這一個硬體示範，沒有找到 2026 年更大碼距的示範，所以頁面「新編碼在硬體上只做過碼距很小的版本」成立；這類「只做過」的句子一季就可能過期。
+verdict: 正確
+used_in:
+- u6.wallnow.line
+- u6.frontier.r3.bg
+- u6.frontier.r3.cards[3]

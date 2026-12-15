@@ -4,7 +4,7 @@
  "artifact": "cf489065-a195-4ca7-babb-47555911b543#qc/index.html",
  "sha256": "1b35faca2c04c46beeea0d1924fdfe0e9eefd16335af6366df7e7d59b8877435",
  "counts": {
-  "segments": 2543,
+  "segments": 2551,
   "items": 261
  },
  "segments": [
@@ -10179,6 +10179,38 @@
   {
    "path": "u8.frontier.does[2]@v1",
    "text": "估出量子電腦做同一件事需要的實體量子位元數。"
+  },
+  {
+   "path": "u6.wallnow.at",
+   "text": "2026 年 12 月"
+  },
+  {
+   "path": "u6.wallnow.line",
+   "text": "到 2026 年，表面碼已經在實驗上跨過門檻；更省量子位元的新編碼，在硬體上只做過碼距很小的版本。"
+  },
+  {
+   "path": "u6.wallnow.news[0][0]",
+   "text": "2024 年"
+  },
+  {
+   "path": "u6.wallnow.news[0][1]",
+   "text": "Google 發表：表面碼的碼距從 3 加到 7，出錯率每加一級就降到一半以下（Λ = 2.14）。"
+  },
+  {
+   "path": "u6.wallnow.news[1][0]",
+   "text": "2025 年 6 月"
+  },
+  {
+   "path": "u6.wallnow.news[1][1]",
+   "text": "IBM 公布路線圖：改用更省量子位元的新編碼，目標 2029 年做出 200 顆邏輯量子位元的機器。"
+  },
+  {
+   "path": "u6.wallnow.news[2][0]",
+   "text": "2026 年 11 月"
+  },
+  {
+   "path": "u6.wallnow.news[2][1]",
+   "text": "IBM 更新路線圖，2029 年的目標不變。"
   }
  ],
  "items": [

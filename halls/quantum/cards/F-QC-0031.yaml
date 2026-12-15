@@ -1,0 +1,24 @@
+id: F-QC-0031
+title: IBM 2025 年 6 月的路線圖：2029 年 Starling，200 顆邏輯量子位元、1 億個閘；記憶體碼要另接邏輯處理單元才能運算
+layer: 前沿
+history: false
+type: 宣稱
+attribution:
+- IBM
+shelf: 短
+next_check: 2027-06
+numbers:
+- 200
+- 100
+quote: 100 million quantum gates on 200 logical qubits
+url: https://www.ibm.com/quantum/blog/large-scale-ftqc
+snapshot_date: '2026-12-15'
+sources:
+- IBM 部落格 2025-06（large-scale-ftqc）
+- IBM Research 部落格（path to Starling）
+notes: IBM 另一篇寫「200 qubits」沒有寫 logical，以寫 logical 的這篇為準。Starling 的模組是記憶體配一個邏輯處理單元（LPU）：頁面卡片 e5「要在上面做運算，得另外接一個邏輯處理單元」成立。下一台 Blue Jay 規劃 2033 年、2,000 顆邏輯量子位元。原句取自搜尋結果的摘錄；這個工作環境的網路讀不到該網站全文，下次重查要開原文核對。
+verdict: 正確（搜尋摘錄）
+used_in:
+- u6.wallnow.news[1]
+- u6.frontier.r3.bg
+- u6.frontier.r3.cards[4]
