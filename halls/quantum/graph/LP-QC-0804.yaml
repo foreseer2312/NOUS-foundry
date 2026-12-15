@@ -21,10 +21,78 @@ starts: []
 backbone:
 - PR-05
 - WY-03
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 使用者的程式有 45 個雙位元閘。編譯器為了搬資料，插入 8 個 SWAP。
+  ask: 這支程式在晶片上實際要做幾個雙位元閘？
+  answer: 69
+  unit: 個
+  vars:
+    g:
+      value: 45
+      from: 情境
+    s:
+      value: 8
+      from: 情境
+  calc: g+3*s
+  why: 一個 SWAP 等於 3 個雙位元閘：45 + 8 × 3 = 69 個。
+- level: 中
+  scene: 編譯後的程式一共 150 個雙位元閘，使用者原本只寫了 105 個。
+  ask: 編譯器插入了幾個 SWAP？
+  options:
+  - 45 個
+  - 15 個
+  - 50 個
+  answer: 1
+  unit: 個
+  vars:
+    t0:
+      value: 150
+      from: 情境
+    g:
+      value: 105
+      from: 情境
+  calc: (t0-g)/3
+  distractors:
+    0: M1
+    2: 算錯
+  why: 多出來的是 150 − 105 = 45 個閘，每個 SWAP 算 3 個，所以是 15 個 SWAP。45 是把一個 SWAP 當一個閘；50 是忘了先扣掉原本的 105 個。
+- level: 難
+  scene: 兩種排法。甲：保留原本的 100 個雙位元閘，插入 20 個 SWAP。乙：把程式改寫成 130 個雙位元閘，只要插入 6 個 SWAP。
+  ask: 哪一種在晶片上要做的雙位元閘比較少？
+  options:
+  - 甲，少 16 個
+  - 甲，少 48 個
+  - 乙，少 12 個
+  answer: 2
+  unit: 個
+  vars:
+    g1:
+      value: 100
+      from: 情境
+    s1:
+      value: 20
+      from: 情境
+    g2:
+      value: 130
+      from: 情境
+    s2:
+      value: 6
+      from: 情境
+  calc: (g1+3*s1)-(g2+3*s2)
+  distractors:
+    0: M1
+    1: 算錯
+  why: 甲 100 + 20 × 3 = 160 個；乙 130 + 6 × 3 = 148 個，乙少 12 個。把 SWAP 當一個閘會算成甲 120、乙 136；把 3 乘在總數上會算成 360 和 408。
+misconceptions:
+- id: M1
+  text: 一個 SWAP 就算一個雙位元閘。
 status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'
 note: 目標 B 寫了兩件事，第二版驗這一件
+measures_other:
+  reading: 題目短；難的題要比較兩種排法，不用讀圖表。
+  calc: 一到四步加減乘除，不用特殊鍵。
+  background: 要記得一個 SWAP 等於 3 個雙位元閘（先備 LP-QC-0802），題目沒有給。

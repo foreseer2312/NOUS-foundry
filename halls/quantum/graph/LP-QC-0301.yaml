@@ -33,8 +33,59 @@ starts:
 backbone:
 - PR-02
 - WY-01
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 室溫量到一顆接面的電阻，比設計目標低。
+  ask: 降溫之後，它的 EJ 和設計值比起來會怎樣？
+  options:
+  - 比設計值小
+  - 看不出來，要降溫才知道
+  - 比設計值大
+  answer: 2
+  distractors:
+    0: M1
+    1: M2
+  why: 室溫的電阻和低溫的 EJ，走的是同一道氧化層：電阻低代表電子比較好穿隧，EJ 就比較大。兩者成反比，所以室溫就預告得到。
+- level: 中
+  scene: 兩片晶圓的接面做法一樣，只是 B 的氧化層比 A 厚了一點點。
+  ask: 和 A 比，B 的室溫電阻與降溫後的頻率會怎樣？
+  options:
+  - 電阻高很多，頻率比較低
+  - 電阻高很多，頻率也比較高
+  - 兩者都只差一點點，可以不管
+  answer: 0
+  distractors:
+    1: M1
+    2: M3
+  why: 電子靠穿隧通過氧化層，厚度多一點點，穿隧機率就少好幾成，電阻高出一截；電阻高代表 EJ 小，頻率就比較低。
+- level: 難
+  scene: 兩批晶片的接面電阻量起來一模一樣，但第二批的電容做得比較大。
+  ask: 降溫之後，兩批的頻率會一樣嗎？
+  options:
+  - 一樣：電阻一樣，頻率就一樣
+  - 不一樣：電容也會改變頻率
+  - 一樣：電容只管非簡諧性
+  answer: 1
+  distractors:
+    0: M4
+    2: M5
+  why: 室溫電阻預告的是 EJ；頻率還要看 EC，而 EC 由電容決定。電容大、EC 小，第二批的頻率會比較低。所以用電阻預測頻率，前提是電容照設計做。
+misconceptions:
+- id: M1
+  text: 電阻越高，EJ 越大、頻率也越高。
+  seen_in: u2.see[1].gaps[0].opts[1]
+- id: M2
+  text: 室溫量的電阻和降溫後的超導性質是兩回事，一定要降溫才知道。
+- id: M3
+  text: 氧化層只厚一點點，電阻也只會高一點點。
+- id: M4
+  text: 頻率完全由接面電阻決定：電阻一樣，頻率就一樣。
+- id: M5
+  text: 電容只影響非簡諧性，不影響頻率。
+measures_other:
+  reading: 題目約 40 到 60 字，不用讀圖表。
+  calc: 不用計算。
+  background: 要知道頁面教的穿隧、EJ 和電阻成反比、頻率由 EJ 和 EC 決定；不需要題目以外的背景知識。
 status: 審核中
 drafted:
   by: Claude（Agent）

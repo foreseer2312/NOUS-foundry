@@ -44,9 +44,79 @@ starts:
 backbone:
 - PR-04
 - WY-02
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 一台傳統電腦每秒能檢查 2 × 10⁸ 個選項。
+  ask: 把 3 × 10¹⁰ 個選項全部檢查完，要幾秒？
+  answer: 150
+  unit: s
+  vars:
+    cps:
+      value: 200000000.0
+      unit: 1/s
+      from: 情境
+    n:
+      value: 30000000000.0
+      from: 情境
+  calc: n/cps
+  why: 時間 = 次數 ÷ 每秒次數：3 × 10¹⁰ ÷ (2 × 10⁸) = 150 秒。
+- level: 中
+  scene: 搜尋空間 N = 4 × 10¹⁰。量子電腦用葛羅佛演算法，約要 0.785 × √N 步，每一步 1 毫秒。
+  ask: 跑完大約要多久？
+  options:
+  - 約 1.6 × 10⁵ 秒
+  - 約 157 秒
+  - 約 200 秒
+  answer: 1
+  unit: s
+  vars:
+    n:
+      value: 40000000000.0
+      from: 情境
+    c:
+      value: 0.785
+      from: 情境
+    t:
+      value: 1
+      unit: ms
+      from: T5
+  calc: c*sqrt(n)*t
+  distractors:
+    0: M1
+    2: M2
+  why: √(4 × 10¹⁰) = 2 × 10⁵，乘 0.785 約 1.57 × 10⁵ 步；每步 0.001 秒，約 157 秒。1.6 × 10⁵ 秒是把毫秒當成秒；200 秒是漏乘 0.785。
+- level: 難
+  scene: 搜尋空間 N = 9 × 10¹⁴。傳統電腦平均試一半，每秒試 10⁹ 次。量子電腦約要 0.785 × √N 步，每步 1 毫秒。
+  ask: 量子比傳統快幾倍？
+  answer: 19.1
+  unit: 倍
+  vars:
+    n:
+      value: 900000000000000.0
+      from: 情境
+    cps:
+      value: 1000000000.0
+      unit: 1/s
+      from: 情境
+    c:
+      value: 0.785
+      from: 情境
+    t:
+      value: 1
+      unit: ms
+      from: T5
+  calc: (n/2/cps)/(c*sqrt(n)*t)
+  why: 傳統：4.5 × 10¹⁴ ÷ 10⁹ = 4.5 × 10⁵ 秒。量子：√N = 3 × 10⁷，乘 0.785 約 2.36 × 10⁷ 步，每步 0.001 秒，約 2.36 × 10⁴ 秒。4.5 × 10⁵ ÷ 2.36 × 10⁴ ≈ 19 倍。
+misconceptions:
+- id: M1
+  text: 每步 1 毫秒，步數直接當成秒數就好。
+- id: M2
+  text: 葛羅佛的步數就是 √N，不用再乘 0.785。
 status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'
+measures_other:
+  reading: 題目短，不用讀圖表。
+  calc: 易一步除法；中三步（開根號、乘 0.785、毫秒換秒）；難兩邊各算再相除，約六步；會用到 ×10^ 與 √( 鍵。
+  background: 題目給了步數的寫法和每步的時間，不需要別的背景。

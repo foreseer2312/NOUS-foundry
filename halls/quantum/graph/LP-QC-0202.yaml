@@ -21,8 +21,72 @@ starts: []
 backbone:
 - PR-04
 - WY-03
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  ask: 量子位元的「非簡諧性」指的是什麼？
+  options:
+  - 最低兩個能階之間的能量差
+  - EJ 除以 EC 得到的比值
+  - 第二段能階間距比第一段少多少
+  answer: 2
+  distractors:
+    0: M5
+    1: M6
+  why: 約瑟夫森接面讓能階越往上越擠：1→2 的頻率比 0→1 低，兩者的差就是非簡諧性。最低兩階的能量差是量子位元的頻率；EJ ÷ EC 是另一個規格（怕不怕電荷雜訊）。
+- level: 中
+  scene: 兩顆量子位元，A 的非簡諧性是 300 MHz，B 的是 150 MHz，其他條件都一樣。
+  ask: 哪一顆的閘可以做得比較快？
+  options:
+  - A：第二階離得遠，不容易誤推
+  - B：能階比較整齊，比較好控制
+  - 一樣快：微波只會推它上一階
+  answer: 0
+  vars:
+    a:
+      value: 300
+      unit: MHz
+      from: 情境
+    b:
+      value: 150
+      unit: MHz
+      from: 情境
+  distractors:
+    1: M4
+    2: M1
+  why: 非簡諧性越大，1→2 和 0→1 的頻率差得越遠，短脈衝也不容易把它誤推到第 2 階，所以 A 的閘可以更快。能階整齊反而糟：間距一樣時，同一個微波會一路往上推。
+- level: 難
+  scene: 量測工程師發現：用很短的脈衝把量子位元從 0 推到 1，常有一部分跑到第 2 階。
+  ask: 接面不動，電容該怎麼改？
+  options:
+  - 改大：電容大，非簡諧性跟著大
+  - 改小：EC 變大，非簡諧性跟著大
+  - 不用改：非簡諧性只由接面決定
+  answer: 1
+  distractors:
+    0: M3
+    2: M2
+  why: 跑到第 2 階，代表 1→2 離 0→1 太近，非簡諧性不夠。非簡諧性約等於 EC，EC 和電容成反比，所以要把電容改小。改大會讓非簡諧性更小；非簡諧性由電容決定，不是接面。
+misconceptions:
+- id: M1
+  text: 能階間距都一樣也沒關係，微波只會把它推上一階。
+  seen_in: u1.see[0].gaps[0]
+- id: M2
+  text: 非簡諧性只由接面決定，和電容無關。
+  seen_in: u1.see[1].gaps[0].opts[2]
+- id: M3
+  text: 電容越大，非簡諧性越大。
+  seen_in: u1.see[1].gaps[0].opts[1]
+- id: M4
+  text: 非簡諧性越小，能階越整齊，越好控制。
+- id: M5
+  text: 非簡諧性就是量子位元的頻率（最低兩階的能量差）。
+- id: M6
+  text: 非簡諧性就是 EJ ÷ EC 這個比值。
+  seen_in: u1.proof[0].items.D
+measures_other:
+  reading: 題目約 15 到 60 字，不用讀圖表。
+  calc: 不用計算。
+  background: 要知道頁面教的能階、非簡諧性約等於 EC、EC 和電容成反比；不需要題目以外的背景知識。
 status: 審核中
 drafted:
   by: Claude（Agent）

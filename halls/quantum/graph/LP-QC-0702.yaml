@@ -27,10 +27,79 @@ starts:
 backbone:
 - PR-02
 - WY-02
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  ask: 表面碼的「門檻」，是拿哪一個數字來比？
+  options:
+  - 邏輯量子位元的錯誤率
+  - 晶片上量子位元的數量
+  - 實體量子位元的錯誤率
+  answer: 2
+  distractors:
+    0: M2
+    1: M3
+  why: 門檻是實體錯誤率的一條線：在線下面，加大碼距才會讓邏輯錯誤率變小。邏輯錯誤率是要壓低的結果，不是拿來比門檻的；數量也不是。
+- level: 中
+  scene: 甲晶片的實體錯誤率在門檻下面，乙晶片在門檻上面。兩邊都把碼距從 5 加到 9。
+  ask: 兩邊的邏輯錯誤率會怎麼變？
+  options:
+  - 甲變小，乙反而變大
+  - 兩邊都變小，甲小得多
+  - 甲變小，乙維持不變
+  answer: 0
+  vars:
+    d0:
+      value: 5
+      from: 情境
+    d1:
+      value: 9
+      from: 情境
+  distractors:
+    1: M1
+    2: M4
+  why: 低於門檻，碼距越大保護越多；高於門檻，多出來的量子位元帶進的錯比修掉的多，邏輯錯誤反而變多，不是不變。
+- level: 難
+  scene: 某團隊量到每一輪的邏輯錯誤率：碼距 3 是 2%，碼距 5 是 3%，碼距 7 是 4.5%。
+  ask: 他們的實體錯誤率在門檻的哪一邊？
+  options:
+  - 下面：錯誤率都還不算高
+  - 上面：碼距越大反而越糟
+  - 剛好在門檻上：變化不大
+  answer: 1
+  vars:
+    d1:
+      value: 5
+      from: 情境
+    d2:
+      value: 7
+      from: 情境
+    e3:
+      value: 4.5
+      unit: '%'
+      from: 情境
+  distractors:
+    0: M2
+    2: 算錯
+  why: 碼距越大，邏輯錯誤率越高（2% → 3% → 4.5%），這是高於門檻的樣子。在門檻下面會倍數往下掉；剛好在門檻上會幾乎不變。錯誤率高不高，不是判斷門檻的依據。
+misconceptions:
+- id: M1
+  text: 量子位元用得越多，錯誤一定越少。
+  seen_in: u6.see[1].gaps[0].opts[1]
+- id: M2
+  text: 門檻看的是邏輯錯誤率：邏輯錯誤率夠低，就是在門檻下面。
+  seen_in: u6.proof[1].items.A
+- id: M3
+  text: 門檻是量子位元數量的上限。
+  seen_in: u6.proof[1].items.A
+- id: M4
+  text: 高於門檻時加大碼距，頂多沒效，不會更糟。
+  seen_in: u6.see[1].gaps[0].opts[2]
 status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'
 note: 目標 A 寫了兩件事，第二版驗這一件
+measures_other:
+  reading: 題目短；難的題要讀三個碼距的錯誤率、看出趨勢，不用讀圖表。
+  calc: 不用計算，只比大小。
+  background: 不需要題目以外的背景知識。

@@ -27,8 +27,93 @@ starts: []
 backbone:
 - PR-04
 - WY-03
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 三個規格目前都過關。有人提議把電容改大一點，讓量子位元更不怕電荷雜訊。
+  ask: 這樣做要付出什麼代價？
+  options:
+  - EJ ÷ EC 變小，反而更怕雜訊
+  - 沒有代價，每個規格都變好
+  - 非簡諧性變小，閘得放慢
+  answer: 2
+  distractors:
+    0: M1
+    1: M2
+  why: 電容大，EC 變小：EJ ÷ EC 變大（更不怕雜訊），但非簡諧性約等於 EC，也跟著變小，閘只能做慢；頻率也會往下掉。電容同時牽動好幾個規格，不會只有好處。
+- level: 中
+  scene: 為了讓閘更快，有人提議把電容從 80 fF 改成 58 fF，接面不動（EJ／h = 15 GHz）。EC／h（GHz）≈ 19.4 ÷ C（fF）。
+  ask: 改完之後，EJ ÷ EC 約是多少？
+  answer: 44.8
+  vars:
+    C0:
+      value: 80
+      unit: fF
+      from: u1.params
+    C:
+      value: 58
+      unit: fF
+      from: 情境
+    EJ:
+      value: 15
+      unit: GHz
+      from: u1.params
+    c:
+      value: 19.4
+      unit: GHz*fF
+      from: F-QC-0028
+  calc: EJ * C / c
+  why: EC／h ≈ 19.4 ÷ 58 ≈ 0.334 GHz；EJ ÷ EC ≈ 15 ÷ 0.334 ≈ 45，掉到規格 50 以下。閘變快的代價，是更怕電荷雜訊。
+- level: 難
+  scene: 這顆的非簡諧性 190 MHz（規格至少 200 MHz），EJ ÷ EC 約 88（規格至少 50），頻率 4.85 GHz（規格 4.8 到 5.2 GHz）。
+  ask: 只動一個地方，要讓三個規格都過，該怎麼改？
+  options:
+  - 把電容改小一些
+  - 把接面的 EJ 調高一些
+  - 把電容改大一些
+  answer: 0
+  vars:
+    an:
+      value: 190
+      unit: MHz
+      from: 情境
+    an_min:
+      value: 200
+      unit: MHz
+      from: 情境
+    r:
+      value: 88
+      from: 情境
+    r_min:
+      value: 50
+      from: 情境
+    f:
+      value: 4.85
+      unit: GHz
+      from: 情境
+    f_lo:
+      value: 4.8
+      unit: GHz
+      from: 情境
+    f_hi:
+      value: 5.2
+      unit: GHz
+      from: 情境
+  distractors:
+    1: M3
+    2: M1
+  why: 不過的是非簡諧性，它約等於 EC，只能把電容改小來加大。代價是 EJ ÷ EC 變小、頻率變高；但 88 離 50 還遠，頻率也還有往上的空間（EC 升到 0.21 GHz 時，比值約 80、頻率約 5.1 GHz）。調 EJ 不會改變非簡諧性；電容改大，非簡諧性更小。
+misconceptions:
+- id: M1
+  text: 電容越大，EC 也越大（所以非簡諧性變大、EJ ÷ EC 變小）。
+- id: M2
+  text: 三個規格各管各的，動一個旋鈕只會改變一個規格。
+- id: M3
+  text: 調接面的 EJ，就能把非簡諧性調大。
+  seen_in: u1.see[1].gaps[0].opts[2]
+measures_other:
+  reading: 題目約 45 到 105 字；難題要同時看三個規格，不用讀圖表。
+  calc: 中題兩步除法；其他不用計算；用不到特殊鍵。
+  background: 要知道頁面教的電容、接面和三個規格的關係；不需要題目以外的背景知識。
 status: 審核中
 drafted:
   by: Claude（Agent）

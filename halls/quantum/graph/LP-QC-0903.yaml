@@ -39,9 +39,110 @@ starts: []
 backbone:
 - PR-04
 - WY-02
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 客戶的搜尋問題，傳統電腦約 40 秒跑完。改用量子電腦（每步 1 毫秒），估計約 4 分鐘。
+  ask: 該怎麼建議客戶？
+  options:
+  - 改用量子：量子的步數少了很多
+  - 先用傳統：這個規模量子比較慢
+  - 改用量子：量子電腦一定比較快
+  answer: 1
+  vars:
+    tc:
+      value: 40
+      from: 情境
+    t:
+      value: 1
+      unit: ms
+      from: T5
+    tq:
+      value: 4
+      from: 情境
+  distractors:
+    0: M3
+    2: M1
+  why: 量子的步數雖然少，每一步卻慢很多。這個規模算出來量子要 4 分鐘，傳統只要 40 秒，給建議要看總時間。
+- level: 中
+  scene: 顧問報告：「N = 10¹¹ 時，傳統約 50 秒，量子約 250 秒。N 就算再大 10⁴ 倍，量子還是比較慢，這類問題不必考慮量子。」
+  ask: 這段結論哪裡站不住？
+  options:
+  - 沒有問題：慢就是慢，規模大也一樣
+  - N 變大時，量子的時間長得比較慢
+  - 錯在量子本來就應該一直比較快
+  answer: 1
+  vars:
+    n1:
+      value: 100000000000.0
+      from: 情境
+    tc:
+      value: 50
+      from: 情境
+    tq:
+      value: 250
+      from: 情境
+    k:
+      value: 10000.0
+      from: 情境
+  distractors:
+    0: M5
+    2: M1
+  why: N 大 10⁴ 倍，傳統的時間也大 10⁴ 倍（約 5 × 10⁵ 秒）；量子跟著 √N，只大 100 倍（約 2.5 × 10⁴ 秒），反而快了約 20 倍。所以不能說永遠不必考慮。
+- level: 難
+  scene: 兩個問題，量子每步 1 毫秒。甲：N = 10¹⁵，傳統約 6 天，量子約 7 小時。乙：N = 10⁹，傳統不到 1 秒，量子約 25 秒。假設能用的量子電腦，最多只能連續穩定跑 30 分鐘。
+  ask: 最誠實的建議是？
+  options:
+  - 甲現在就能改用量子；乙用傳統就好
+  - 甲乙都不必用量子；乙已證明量子慢
+  - 甲有潛力但要等更穩的機器；乙用傳統
+  answer: 2
+  vars:
+    t:
+      value: 1
+      unit: ms
+      from: T5
+    na:
+      value: 1000000000000000.0
+      from: 情境
+    da:
+      value: 6
+      from: 情境
+    ha:
+      value: 7
+      from: 情境
+    nb:
+      value: 1000000000.0
+      from: 情境
+    sb:
+      value: 25
+      from: 情境
+    m:
+      value: 30
+      from: 情境
+  distractors:
+    0: M4
+    1: M2
+  why: 甲：量子快了約 20 倍，但要連跑 7 小時不出錯，現在只撐 30 分鐘，要等誤差更正更成熟。乙：問題太小，平方加速追不上每一步的慢，用傳統就好。乙比較慢，不代表甲也不值得。
+misconceptions:
+- id: M1
+  text: 量子電腦一定比較快，什麼問題都該用。
+  seen_in: u8.dec.gaps[0].opts[1]
+- id: M2
+  text: 這次量子比較慢，量子電腦就永遠沒用。
+  seen_in: u8.dec.gaps[0].opts[2]
+- id: M3
+  text: 量子的步數少很多，就一定比較快。
+- id: M4
+  text: 數字上量子領先，就代表今天的機器可以直接上線。
+  seen_in: u8.proof[0].items.C
+- id: M5
+  text: 問題變大，傳統和量子的時間會變大一樣多倍。
+  seen_in: u8.fix.memo[2]
 status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'
+measures_other:
+  reading: 難的題要比較兩個問題和機器的條件，字數較多；其他題短，不用讀圖表。
+  calc: 不用計算；中的題要想到 √N 的倍數（10⁴ 倍 → 100 倍），可以心算。
+  background: 要知道量子時間跟著 √N、傳統跟著 N（先備 LP-QC-0901、LP-QC-0902）；難的題要知道長時間運算要靠誤差更正。

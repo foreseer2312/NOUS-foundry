@@ -16,10 +16,66 @@ starts: []
 backbone:
 - PR-02
 - WY-02
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 碼距 13 的表面碼，存資料的位元排成 13 × 13，共 169 顆。
+  ask: 整個表面碼要用掉幾個實體量子位元？
+  answer: 337
+  unit: 顆
+  vars:
+    d:
+      value: 13
+      from: 情境
+    a:
+      value: 169
+      from: 情境
+  calc: 2*a-1
+  why: 格子之間還穿插 d² − 1 = 168 顆檢查位元：169 + 168 = 337 顆，也就是 2 × 13² − 1。
+- level: 中
+  scene: 一台機器要放 20 顆邏輯量子位元，每一顆都用碼距 11 的表面碼。
+  ask: 這台機器總共得準備多少實體量子位元？
+  options:
+  - 2,420 顆
+  - 4,820 顆
+  - 9,660 顆
+  answer: 1
+  unit: 顆
+  vars:
+    L:
+      value: 20
+      from: 情境
+    d:
+      value: 11
+      from: 情境
+  calc: L*(2*d**2-1)
+  distractors:
+    0: M1
+    2: 算錯
+  why: 一顆要 2 × 11² − 1 = 241 顆，20 顆是 4,820 顆。2,420 只算了存資料的 121 顆；9,660 是把 2d² 算成 (2d)²。
+- level: 難
+  scene: 實驗室有 1,400 顆實體量子位元，全部拿來做碼距 9 的邏輯量子位元，每顆各用一組表面碼。
+  ask: 最多做得出幾顆邏輯量子位元？
+  answer: 8
+  unit: 顆
+  vars:
+    B:
+      value: 1400
+      from: 情境
+    d:
+      value: 9
+      from: 情境
+  calc: floor(B/(2*d**2-1))
+  why: 一顆要 2 × 9² − 1 = 161 顆；1,400 ÷ 161 ≈ 8.7，第 9 顆的位元不夠，所以最多 8 顆，不能四捨五入成 9。只除以 81 會得到 17 顆，漏了檢查位元。
+misconceptions:
+- id: M1
+  text: 碼距 d 就是 d × d 顆，只要算存資料的那些。
+  seen_in: u6.proof[0].items.D
 status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'
 note: 目標 B 寫了兩件事，第一版驗這一件；第二版也會用到它
+measures_other:
+  reading: 題目短，不用讀圖表。
+  calc: 一到三步（平方、乘 2 減 1、乘或除），只用四則運算。
+  background: 要記得碼距 d 的表面碼用 2d² − 1 顆（中、難的題沒有給）。

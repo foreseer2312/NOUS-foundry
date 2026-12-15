@@ -33,8 +33,101 @@ starts: []
 backbone:
 - PR-02
 - WY-01
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 製程紀錄寫：「這批電阻比目標低了 6%，所以 EJ 也比設計值低了約 6%。」
+  ask: 這句話有沒有問題？
+  options:
+  - 沒問題：EJ 跟著電阻一起變低
+  - 有問題：EJ 只會差一半的比例
+  - 有問題：電阻變低，EJ 會變大
+  answer: 2
+  vars:
+    p:
+      value: 6
+      unit: '%'
+      from: 情境
+  distractors:
+    0: M1
+    1: M3
+  why: EJ 和電阻成反比：電阻低 6%，EJ 反而高約 6%。「差一半」說的是頻率，不是 EJ。
+- level: 中
+  scene: f ≈ √(8 × EJ × EC) − EC，EC／h = 0.242 GHz。製程紀錄：「EJ／h ≈ 14.0 GHz，√(8 × EJ × EC) ≈ 5.21 GHz，超過規格上限 5.2。」
+  ask: 這顆的頻率和上限差幾 GHz？
+  answer: 0.232
+  unit: GHz
+  vars:
+    e:
+      value: 8
+      from: u1.num[1].t
+    EC:
+      value: 0.242
+      unit: GHz
+      from: F-QC-0028
+    EJ:
+      value: 14.0
+      unit: GHz
+      from: 情境
+    s:
+      value: 5.21
+      unit: GHz
+      from: 情境
+    fh:
+      value: 5.2
+      unit: GHz
+      from: 情境
+  calc: fh - (s - EC)
+  why: 紀錄的根號算對了（√(8 × 14.0 × 0.242) ≈ 5.21），但忘了再減 EC：頻率其實約 5.21 − 0.242 ≈ 4.97 GHz，比上限低約 0.23 GHz，沒有超出規格。
+- level: 難
+  scene: 製程檢討（EJ／h ≈ 133 ÷ Rn）：甲「平均 Rn = 7.8 kΩ，比目標 8.9 kΩ 低約 12%。」乙「所以 EJ／h 約 13.1 GHz，比設計值低。」丙「頻率會比設計值高約 7%。」
+  ask: 這三句裡，哪一句說錯了？
+  options:
+  - 甲
+  - 乙
+  - 丙
+  answer: 1
+  vars:
+    k:
+      value: 133
+      unit: GHz*kΩ
+      from: T1
+    R:
+      value: 7.8
+      unit: kΩ
+      from: 情境
+    R0:
+      value: 8.9
+      unit: kΩ
+      from: u2.params
+    p:
+      value: 12
+      unit: '%'
+      from: 情境
+    EJw:
+      value: 13.1
+      unit: GHz
+      from: 情境
+    q:
+      value: 7
+      unit: '%'
+      from: 情境
+  distractors:
+    0: 算錯
+    2: M2
+  why: 乙錯：133 ÷ 7.8 ≈ 17.1 GHz，比設計值（133 ÷ 8.9 ≈ 14.9 GHz）高；電阻低，EJ 反而大。13.1 是把 EJ 當成跟電阻同方向變。甲對：(8.9 − 7.8) ÷ 8.9 ≈ 12%。丙對：EJ 高約 14%，頻率約跟著 √EJ 走，高約 7%（約 5.50 對 5.14 GHz）。以為丙錯，是以為頻率要和電阻差一樣多。
+misconceptions:
+- id: M1
+  text: EJ 和電阻同方向變：電阻低，EJ 也低。
+  seen_in: u2.see[1].gaps[0].opts[1]
+- id: M2
+  text: 電阻差幾 %，頻率也差幾 %。
+  seen_in: u2.fix.memo[2]
+- id: M3
+  text: 「差一半」的規則也用在 EJ 上：電阻差 6%，EJ 只差 3%。
+measures_other:
+  reading: 題目約 50 到 120 字；要逐句核對紀錄，不用讀圖表。
+  calc: 一到四步：相減、除法、百分比；難題核對頻率時可用 √( 鍵。
+  background: 換算式都在題目裡；要知道頁面教的「電阻差 x%，頻率約差一半」；不需要題目以外的背景知識。
 status: 審核中
 drafted:
   by: Claude（Agent）

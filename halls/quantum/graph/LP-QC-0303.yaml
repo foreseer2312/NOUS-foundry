@@ -39,8 +39,74 @@ starts: []
 backbone:
 - PR-02
 - WY-01
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  ask: 對一顆接面做完雷射退火，這顆量子位元的頻率會往哪邊移？
+  options:
+  - 往下：電阻升高，EJ 變小
+  - 往上：電阻升高，頻率跟著升高
+  - 看雷射怎麼打，往上往下都行
+  answer: 0
+  distractors:
+    1: M2
+    2: M1
+  why: 雷射退火只會讓電阻升高；電阻高，EJ 小，頻率就往下移。它是單行道，沒辦法把頻率往上修。
+- level: 中
+  scene: 雷射退火最多能把一顆接面的電阻調高 6%，而且只能往上調。目標電阻是 8.9 kΩ。
+  ask: 做出來的電阻要落在幾 kΩ 寬的範圍內，才修得到目標？
+  answer: 0.504
+  unit: kΩ
+  vars:
+    p:
+      value: 6
+      unit: '%'
+      from: 情境
+    R0:
+      value: 8.9
+      unit: kΩ
+      from: u2.params
+  calc: R0 - R0 / (1 + p)
+  why: 只能往上修、最多乘 1.06：做出來的電阻要在 8.9 ÷ 1.06 ≈ 8.40 kΩ 到 8.9 kΩ 之間，寬約 0.50 kΩ。比 8.40 低修不到，比 8.9 高就救不回；下一批的目標要訂在這個範圍裡，略低於 8.9。
+- level: 難
+  scene: 這批量子位元的頻率，從 4.70 到 5.30 GHz 都有；規格是 4.8 到 5.2 GHz。
+  ask: 只靠雷射退火，哪一種處理說得通？
+  options:
+  - 偏低的用雷射修，偏高的救不了
+  - 兩邊都能用雷射修回規格內
+  - 偏高的用雷射修，偏低的救不了
+  answer: 2
+  vars:
+    f1:
+      value: 4.7
+      unit: GHz
+      from: 情境
+    f2:
+      value: 5.3
+      unit: GHz
+      from: 情境
+    lo:
+      value: 4.8
+      unit: GHz
+      from: 情境
+    hi:
+      value: 5.2
+      unit: GHz
+      from: 情境
+  distractors:
+    0: M2
+    1: M1
+  why: 頻率偏高代表電阻偏低，雷射把電阻調高，頻率就降回規格；頻率偏低代表電阻已經太高，雷射只會讓它更高、頻率更低，救不了。
+misconceptions:
+- id: M1
+  text: 雷射退火可以把電阻往上調，也可以往下調。
+  seen_in: u2.dec.gaps[0].opts[1]
+- id: M2
+  text: 電阻調高，頻率也會跟著升高。
+  seen_in: u2.see[1].gaps[0].opts[1]
+measures_other:
+  reading: 題目約 25 到 70 字，不用讀圖表。
+  calc: 中題兩步（百分比要換成乘 1.06），用不到特殊鍵；其他不用計算。
+  background: 要知道頁面教的雷射退火只能把電阻調高；不需要題目以外的背景知識。
 status: 審核中
 drafted:
   by: Claude（Agent）

@@ -33,8 +33,103 @@ starts: []
 backbone:
 - PR-04
 - WY-03
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 設計審查紀錄寫：「這顆的 EC／h 約 0.30 GHz，所以非簡諧性約 300 MHz。」
+  ask: 這句話站得住嗎？
+  options:
+  - 站得住：非簡諧性約等於 EC
+  - 站不住：非簡諧性約等於 EJ ÷ EC
+  - 站不住：GHz 換成 MHz 換錯了
+  answer: 0
+  vars:
+    EC:
+      value: 0.3
+      unit: GHz
+      from: 情境
+    an:
+      value: 300
+      unit: MHz
+      from: 情境
+  distractors:
+    1: M1
+    2: 算錯
+  why: 非簡諧性約等於 EC；0.30 GHz = 300 MHz（1 GHz = 1,000 MHz），兩者對得上。EJ ÷ EC 是沒有單位的比值，和非簡諧性是兩回事。
+- level: 中
+  scene: 審查紀錄寫：「EJ／h = 14 GHz，EC／h = 250 MHz，所以 EJ ÷ EC 約 0.056，遠低於 50。」
+  ask: 這個比值其實約是多少？
+  answer: 56
+  vars:
+    EJ:
+      value: 14
+      unit: GHz
+      from: 情境
+    EC:
+      value: 250
+      unit: MHz
+      from: 情境
+    wrong:
+      value: 0.056
+      from: 情境
+    s:
+      value: 50
+      from: 情境
+  calc: EJ / EC
+  why: 單位要先換成一樣：250 MHz = 0.25 GHz，14 ÷ 0.25 = 56，其實過得了 50。0.056 是直接拿 14 除以 250，GHz 和 MHz 沒有換。
+- level: 難
+  scene: 審查紀錄（EC／h ≈ 19.4 ÷ C）：甲「C = 97 fF，EC／h 約 200 MHz，非簡諧性也約 200 MHz。」乙「EJ／h = 12.5 GHz，EJ ÷ EC 約 6，不到 50。」丙「頻率約 4.27 GHz，1→2 約 4.07 GHz。」
+  ask: 這三句裡，哪一句有錯？
+  options:
+  - 甲
+  - 乙
+  - 丙
+  answer: 1
+  vars:
+    c:
+      value: 19.4
+      unit: GHz*fF
+      from: F-QC-0028
+    C:
+      value: 97
+      unit: fF
+      from: 情境
+    EC:
+      value: 200
+      unit: MHz
+      from: 情境
+    EJ:
+      value: 12.5
+      unit: GHz
+      from: 情境
+    r:
+      value: 6
+      from: 情境
+    s:
+      value: 50
+      from: 情境
+    f01:
+      value: 4.27
+      unit: GHz
+      from: 情境
+    f12:
+      value: 4.07
+      unit: GHz
+      from: 情境
+  distractors:
+    0: M1
+    2: M2
+  why: 乙錯：200 MHz 要先換成 0.2 GHz，12.5 ÷ 0.2 ≈ 62，過得了 50；6 是把 200 MHz 當成 2 GHz。甲對：19.4 ÷ 97 = 0.2 GHz = 200 MHz，非簡諧性約等於 EC。丙對：1→2 比 0→1 低一個非簡諧性，4.27 − 0.20 = 4.07 GHz。
+misconceptions:
+- id: M1
+  text: 非簡諧性就是 EJ ÷ EC 這個比值。
+  seen_in: u1.proof[0].items.D
+- id: M2
+  text: 1→2 的頻率比 0→1 還高。
+  seen_in: u1.fix.memo[2]
+measures_other:
+  reading: 題目約 55 到 145 字；難題要逐句核對紀錄，不用讀圖表。
+  calc: 一到三步：除法、相減、GHz 和 MHz 換算；用不到特殊鍵。
+  background: 要知道頁面教的非簡諧性約等於 EC、1→2 比 0→1 低；不需要題目以外的背景知識。
 status: 審核中
 drafted:
   by: Claude（Agent）

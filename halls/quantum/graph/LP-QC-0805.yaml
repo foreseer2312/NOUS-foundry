@@ -38,9 +38,98 @@ starts: []
 backbone:
 - PR-05
 - WY-03
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 一支程式在真機上全對的機率約 30%。
+  ask: 同一支程式多跑 5 倍的次數，每一次全對的機率會變成多少？
+  options:
+  - 約 50% 以上
+  - 約 30%
+  - 約 3%
+  answer: 1
+  unit: '%'
+  vars:
+    P:
+      value: 30
+      unit: '%'
+      from: 情境
+    k:
+      value: 5
+      from: 情境
+  calc: P
+  distractors:
+    0: M1
+    2: M2
+  why: 每一次中途出錯的機率沒有變，多跑只是把統計的起伏壓小，錯的結果還是佔多數。量子位元也不會因為多跑而磨損。
+- level: 中
+  scene: 編譯後 180 個雙位元閘，每個出錯 0.5%，全對約 41%。甲：重排位置，總閘數降到 100。乙：換到出錯 0.4% 的區域。丙：多跑兩倍的次數。
+  ask: 哪一招讓每一次全對的機率最高？
+  options:
+  - 乙，約 49%
+  - 甲，約 61%
+  - 丙，約 82%
+  answer: 1
+  unit: '%'
+  vars:
+    g:
+      value: 180
+      from: 情境
+    p:
+      value: 0.5
+      unit: '%'
+      from: 情境
+    P0:
+      value: 41
+      unit: '%'
+      from: 情境
+    g1:
+      value: 100
+      from: 情境
+    p2:
+      value: 0.4
+      unit: '%'
+      from: 情境
+  calc: exp(-g1*p)
+  distractors:
+    0: M3
+    2: M1
+  why: 甲：100 × 0.005 = 0.5，e^(−0.5) ≈ 61%。乙：180 × 0.004 = 0.72，e^(−0.72) ≈ 49%。丙：每一次的機率不變，還是 41%。這裡先減少閘數最有效。
+- level: 難
+  scene: 原本 96 個雙位元閘，每個出錯 0.5%。全對的機率要在 50% 以上；已知 e^(−0.69) ≈ 50%。
+  ask: 編譯器最多只能插入幾個 SWAP？
+  answer: 14
+  unit: 個
+  vars:
+    g:
+      value: 96
+      from: 情境
+    p:
+      value: 0.5
+      unit: '%'
+      from: 情境
+    P:
+      value: 50
+      unit: '%'
+      from: 情境
+    x:
+      value: 0.69
+      from: 情境
+  calc: floor((x/p-g)/3)
+  why: 閘數 × 0.005 不能超過 0.69，總閘數最多約 138 個；扣掉原本 96 個剩 42 個，每個 SWAP 算 3 個閘，最多 14 個 SWAP。
+misconceptions:
+- id: M1
+  text: 多跑幾次、取平均，就能把錯誤平均掉。
+  seen_in: u7.dec.gaps[0].opts[1]
+- id: M2
+  text: 跑越多次，量子位元會磨損，結果越差。
+  seen_in: u7.dec.gaps[1].opts[1]
+- id: M3
+  text: 換到錯誤率比較低的量子位元，一定是最有效的一招。
 status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'
+measures_other:
+  reading: 中的題要比較三招，字數較多；其他題短，不用讀圖表。
+  calc: 中要按 e^( 算兩次；難要除、減、除三步；易不用算。
+  background: 要會「全對 ≈ e^(−閘數 × 出錯機率)」和「一個 SWAP = 3 個閘」（先備），題目沒有再給。

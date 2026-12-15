@@ -33,9 +33,108 @@ starts: []
 backbone:
 - PR-04
 - WY-02
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 報告寫：「量子要 5 × 10⁵ 步，一步 20 μs，共 10⁷ 秒。」
+  ask: 這句話站得住嗎？
+  options:
+  - 站得住：5 × 10⁵ × 20 = 10⁷
+  - 站不住：應該約 10 秒
+  - 站不住：應該約 10⁴ 秒
+  answer: 1
+  unit: s
+  vars:
+    n:
+      value: 500000.0
+      from: 情境
+    t:
+      value: 20
+      unit: μs
+      from: 情境
+    claim:
+      value: 10000000.0
+      unit: s
+      from: 情境
+  calc: n*t
+  distractors:
+    0: M1
+    2: 算錯
+  why: 20 μs = 2 × 10⁻⁵ 秒：5 × 10⁵ × 2 × 10⁻⁵ = 10 秒。報告把 μs 當成秒；10⁴ 秒是把 μs 當成毫秒。
+- level: 中
+  scene: 報告寫：「N = 3 × 10¹⁵，傳統電腦平均試一半、每秒 10⁹ 次，約 1.5 × 10⁶ 秒，也就是約 1.5 年。」
+  ask: 傳統電腦實際大約要跑幾天？
+  answer: 17.4
+  unit: day
+  vars:
+    n:
+      value: 3000000000000000.0
+      from: 情境
+    cps:
+      value: 1000000000.0
+      unit: 1/s
+      from: 情境
+    ts:
+      value: 1500000.0
+      unit: s
+      from: 情境
+    y:
+      value: 1.5
+      from: 情境
+  calc: n/2/cps
+  why: 秒數對：1.5 × 10¹⁵ ÷ 10⁹ = 1.5 × 10⁶ 秒。一天 86,400 秒，1.5 × 10⁶ ÷ 86,400 ≈ 17 天，不是 1.5 年。
+- level: 難
+  scene: 報告（N = 2.5 × 10¹³，傳統每秒 10⁹ 次，量子每步 1 毫秒）：甲「傳統平均試一半，約 1.25 × 10⁴ 秒，約 3.5 小時。」乙「√N = 5 × 10⁶，乘 0.785 約 3.9 × 10⁶ 步。」丙「量子約 3.9 × 10⁶ 毫秒，約 65 小時。」
+  ask: 哪一句要重算？
+  options:
+  - 甲說的傳統時間
+  - 丙說的量子時間
+  - 乙說的步數
+  answer: 1
+  vars:
+    n:
+      value: 25000000000000.0
+      from: 情境
+    cps:
+      value: 1000000000.0
+      unit: 1/s
+      from: 情境
+    t:
+      value: 1
+      unit: ms
+      from: T5
+    tc:
+      value: 12500.0
+      unit: s
+      from: 情境
+    h1:
+      value: 3.5
+      from: 情境
+    sq:
+      value: 5000000.0
+      from: 情境
+    c:
+      value: 0.785
+      from: 情境
+    st:
+      value: 3900000.0
+      from: 情境
+    h2:
+      value: 65
+      from: 情境
+  distractors:
+    0: M2
+    2: 算錯
+  why: 甲：1.25 × 10⁴ ÷ 3,600 ≈ 3.5 小時，對。乙：√(25 × 10¹²) = 5 × 10⁶，乘 0.785 ≈ 3.9 × 10⁶，對。丙：3.9 × 10⁶ 毫秒 = 3,900 秒，約 65 分鐘，不是 65 小時。
+misconceptions:
+- id: M1
+  text: 時間的單位不用換：步數乘每步的數字，就是秒數。
+- id: M2
+  text: 秒、分、小時之間都是差 1,000 倍。
 status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'
+measures_other:
+  reading: 要讀一段報告裡的說法；難的題要對照三句，接近字數上限，不用讀圖表。
+  calc: 換單位一到三步（μs、毫秒、秒、小時、天），會用到 ×10^ 鍵；難的題還要驗開根號。
+  background: 要知道一小時、一天有幾秒；其他條件題目都有給。

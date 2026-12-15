@@ -42,10 +42,81 @@ starts:
 backbone:
 - PR-05
 - WY-03
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 一支程式有 160 個雙位元閘，每個閘出錯的機率 0.5%。
+  ask: 整支程式全對的機率，最接近哪一個？
+  options:
+  - 約 20%
+  - 約 45%
+  - 約 99.5%
+  answer: 1
+  unit: '%'
+  vars:
+    g:
+      value: 160
+      from: 情境
+    p:
+      value: 0.5
+      unit: '%'
+      from: 情境
+  calc: exp(-g*p)
+  distractors:
+    0: M1
+    2: M2
+  why: 160 × 0.005 = 0.8，全對 ≈ e^(−0.8) ≈ 45%。20% 是把錯直接相加（1 − 0.8）；99.5% 只看了一個閘。
+- level: 中
+  scene: 一支程式有 300 個單位元閘，每個出錯 0.1%；還有 90 個雙位元閘，每個出錯 1%。
+  ask: 跑一次，全部的閘都對的機率約幾 %？
+  answer: 30.1
+  unit: '%'
+  vars:
+    g1:
+      value: 300
+      from: 情境
+    p1:
+      value: 0.1
+      unit: '%'
+      from: 情境
+    g2:
+      value: 90
+      from: 情境
+    p2:
+      value: 1
+      unit: '%'
+      from: 情境
+  calc: exp(-(g1*p1+g2*p2))
+  why: 兩種閘都要全對，機率相乘：e^(−0.3) × e^(−0.9) = e^(−1.2) ≈ 30%。也可以先把 300 × 0.001 + 90 × 0.01 = 1.2 加起來再算。
+- level: 難
+  scene: 工程師說：「250 個閘，每個錯 0.4%，加起來錯 100%，所以一定會錯。」
+  ask: 實際上，跑一次中途至少錯一個閘的機率約幾 %？
+  answer: 63.2
+  unit: '%'
+  vars:
+    g:
+      value: 250
+      from: 情境
+    p:
+      value: 0.4
+      unit: '%'
+      from: 情境
+    claim:
+      value: 100
+      unit: '%'
+      from: 情境
+  calc: 1-exp(-g*p)
+  why: 全對 ≈ e^(−250 × 0.004) = e^(−1) ≈ 37%，所以至少錯一個約 1 − 37% = 63%，不是 100%。錯誤不能直接相加：每個閘都有 99.6% 會對。
+misconceptions:
+- id: M1
+  text: 錯誤率直接相加：閘數 × 錯誤率就是出錯的機率。
+- id: M2
+  text: 每個閘有 99.5% 會對，整支程式也差不多那麼準。
 status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'
 note: 目標 B 寫了兩件事，第一版驗這一件
+measures_other:
+  reading: 題目短；難的題要先看出別人的說法錯在哪，不用讀圖表。
+  calc: 兩到三步：把 % 換成小數、乘閘數、按 e^( 鍵；難的題還要用 1 去減。
+  background: 要會頁面教的估法：全對 ≈ e^(−閘數 × 出錯機率)，題目沒有給。

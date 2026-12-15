@@ -32,8 +32,82 @@ starts: []
 backbone:
 - PR-04
 - WY-03
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 電容 80 fF 時，EC／h 約 242 MHz。
+  ask: 電容改成 120 fF，EC／h 約變成多少？
+  options:
+  - 約 161 MHz
+  - 約 363 MHz
+  - 還是 242 MHz
+  answer: 0
+  unit: MHz
+  vars:
+    C0:
+      value: 80
+      unit: fF
+      from: u1.params
+    EC0:
+      value: 242
+      unit: MHz
+      from: u1.params
+    C:
+      value: 120
+      unit: fF
+      from: 情境
+    wrong:
+      value: 363
+      unit: MHz
+      from: 情境
+  calc: EC0 * C0 / C
+  distractors:
+    1: M1
+    2: M2
+  why: EC 和電容成反比：電容變 1.5 倍，EC 變成原來的 1 ÷ 1.5，242 ÷ 1.5 ≈ 161 MHz（用 19.4 ÷ 120 ≈ 0.162 GHz 也一樣）。363 是當成正比；EC 由電容決定，換電容一定會變。
+- level: 中
+  scene: 想讓一顆量子位元的 EC／h 做到 280 MHz。EC／h（GHz）≈ 19.4 ÷ C（fF）。
+  ask: 電容要做成約幾 fF？
+  answer: 69.3
+  unit: fF
+  vars:
+    EC:
+      value: 280
+      unit: MHz
+      from: 情境
+    c:
+      value: 19.4
+      unit: GHz*fF
+      from: F-QC-0028
+  calc: c / EC
+  why: 先把 280 MHz 換成 0.28 GHz，再倒過來算：C ≈ 19.4 ÷ 0.28 ≈ 69.3 fF。直接拿 19.4 ÷ 280 會差 1,000 倍。
+- level: 難
+  scene: 一顆量子位元的 EJ／h = 16 GHz，EC／h = 250 MHz。f ≈ √(8 × EJ × EC) − EC。
+  ask: 照這組參數，頻率約幾 GHz？
+  answer: 5.41
+  unit: GHz
+  vars:
+    EJ:
+      value: 16
+      unit: GHz
+      from: 情境
+    EC:
+      value: 250
+      unit: MHz
+      from: 情境
+    k:
+      value: 8
+      from: u1.num[1].t
+  calc: sqrt(k * EJ * EC) - EC
+  why: EC 先換成 0.25 GHz（單位要一致）：8 × 16 × 0.25 = 32，√32 ≈ 5.66，再減 0.25 ≈ 5.41 GHz。單位沒換會差很多；減 EC 這一步只差約 5%，但不能省。
+misconceptions:
+- id: M1
+  text: 電容越大，EC 也越大。
+- id: M2
+  text: EC 是接面的性質，換電容不會變。
+measures_other:
+  reading: 題目約 50 到 80 字，含一條算式，不用讀圖表。
+  calc: 一到五步；難題用到 √( 鍵；MHz 和 GHz 要先換成同一個單位。
+  background: 易題要知道 EC 和電容成反比（本學習點的內容）；算式都在題目裡，不需要題目以外的背景知識。
 status: 審核中
 drafted:
   by: Claude（Agent）

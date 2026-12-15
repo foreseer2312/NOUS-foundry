@@ -32,10 +32,75 @@ starts:
 backbone:
 - PR-05
 - WY-03
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  ask: 一支程式要每個閘都對，結果才對。閘的數量變多，全對的機率會？
+  options:
+  - 不變：每個閘出錯的機率沒有變
+  - 變高：錯誤多了會互相抵消
+  - 變低：每多一個閘，就多乘一次
+  answer: 2
+  distractors:
+    0: M1
+    1: M4
+  why: 全對要每個閘都對，機率是每個閘成功的機率連乘；乘的次數越多，結果越小。每個閘的錯誤率沒變，不代表整支程式的機率不變。
+- level: 中
+  scene: 一台原型機的雙位元閘，每個出錯的機率是 20%。
+  ask: 一支 4 個閘的程式，全對的機率大約是多少？
+  options:
+  - 約 41%
+  - 約 80%
+  - 約 20%
+  answer: 0
+  unit: '%'
+  vars:
+    p:
+      value: 20
+      unit: '%'
+      from: 情境
+    n:
+      value: 4
+      from: 情境
+  calc: (1-p)**n
+  distractors:
+    1: M1
+    2: M3
+  why: 每個閘成功 0.8，四個都對是 0.8 × 0.8 × 0.8 × 0.8 ≈ 0.41。80% 只看了一個閘；20% 是把四個 20% 的錯直接加成 80%。
+- level: 難
+  scene: 一支程式在真機上全對的機率約 70%。把同樣的閘序列接著再做兩次，閘數變成 3 倍，每個閘的錯誤率不變。
+  ask: 全對的機率大約變成多少？
+  options:
+  - 約 23%
+  - 約 10%
+  - 約 34%
+  answer: 2
+  unit: '%'
+  vars:
+    P:
+      value: 70
+      unit: '%'
+      from: 情境
+  calc: P**3
+  distractors:
+    0: M2
+    1: M3
+  why: 閘數變 3 倍，等於把原本的機率連乘三次：0.7 × 0.7 × 0.7 ≈ 0.34。不是除以 3（23%），也不是把 30% 的錯加成 90%（剩 10%）。
+misconceptions:
+- id: M1
+  text: 每個閘的錯誤率沒變，整支程式全對的機率也不會變。
+- id: M2
+  text: 閘數變成幾倍，全對的機率就除以幾。
+  seen_in: u7.see[0].gaps[0].opts[1]
+- id: M3
+  text: 每個閘的錯誤直接加起來，就是整支程式出錯的機率。
+- id: M4
+  text: 閘多了，錯誤會互相抵消。
 status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'
 note: 目標 A 寫了兩件事，第二版驗這一件
+measures_other:
+  reading: 題目短，不用讀圖表。
+  calc: 易不用算；中、難是三到四個小數連乘，只用乘法。
+  background: 要知道「都要發生，機率相乘」（高一機率），題目沒有再說明。

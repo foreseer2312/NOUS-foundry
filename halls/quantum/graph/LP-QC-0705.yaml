@@ -27,9 +27,82 @@ starts: []
 backbone:
 - PR-02
 - WY-02
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 實體錯誤率已經在門檻下面，但一顆邏輯量子位元還是要用掉上千顆實體量子位元。
+  ask: 想讓這個數字變小，研發該先往哪裡投？
+  options:
+  - 把晶片上的量子位元做得更多
+  - 把實體錯誤率再往下壓
+  - 先停下來，等完美的量子位元
+  answer: 1
+  distractors:
+    0: M1
+    2: M3
+  why: 錯誤率越低，每加一級碼距壓得越多，達標需要的碼距變小，每顆邏輯位元用的實體位元跟著變少。晶片做大只是多放幾顆，每顆的代價不變；完美的量子位元等不到。
+- level: 中
+  scene: 某晶片碼距每加 2，邏輯錯誤率除以 3。把實體錯誤率減半後，變成每加 2 除以 6。
+  ask: 碼距從 5 加到 11（加 3 次 2），減半後這一段壓低的倍數，是原本的幾倍？
+  answer: 8
+  unit: 倍
+  vars:
+    lam1:
+      value: 3
+      from: 情境
+    lam2:
+      value: 6
+      from: 情境
+    d0:
+      value: 5
+      from: 情境
+    d1:
+      value: 11
+      from: 情境
+    k:
+      value: 3
+      from: 情境
+  calc: (lam2/lam1)**k
+  why: 原本 3 × 3 × 3 = 27 倍，減半後 6 × 6 × 6 = 216 倍，216 ÷ 27 = 8 倍。錯誤率減半的好處每一級都再乘一次，不是只好 2 倍。
+- level: 難
+  scene: 表面碼的門檻約 1%。A 團隊的實體錯誤率 0.5%，B 團隊 1.5%。兩隊預算一樣，都只夠做一件事：把實體錯誤率減半，或把量子位元數量加倍。
+  ask: 兩隊各自該先做哪一件？
+  options:
+  - A 先把數量加倍，B 先把錯誤率減半
+  - 兩隊都先把錯誤率減半
+  - A 先把錯誤率減半，B 先把數量加倍
+  answer: 1
+  vars:
+    th:
+      value: 1
+      unit: '%'
+      from: F-QC-0016
+    pa:
+      value: 0.5
+      unit: '%'
+      from: 情境
+    pb:
+      value: 1.5
+      unit: '%'
+      from: 情境
+  distractors:
+    0: M1
+    2: M4
+  why: B 高於門檻，做大只會更糟，一定先降錯誤率。A 在門檻下，錯誤率減半，每一級碼距的除數都變大，好處層層放大；數量加倍，顆數跟著碼距的平方走，碼距只能變成約 1.4 倍，換到的級數少得多。所以兩隊都先減半。
+misconceptions:
+- id: M1
+  text: 量子位元越多一定越好，先把數量做大就對了。
+  seen_in: u6.proof[1].items.C
+- id: M3
+  text: 等實體量子位元做到不出錯，再來用就好。
+  seen_in: u6.dec.gaps[0].opts[2]
+- id: M4
+  text: 錯誤率太高的話，多用一些量子位元就補得回來。
+  seen_in: u6.see[1].gaps[0].opts[1]
 status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'
+measures_other:
+  reading: 題目短；難的題要比較兩隊的條件，不用讀圖表。
+  calc: 中的題要算兩次連乘再相除（約三步），只用四則運算；其他兩題不用計算。
+  background: 要知道門檻的意思（先備 LP-QC-0702）；不需要別的背景。

@@ -25,8 +25,86 @@ starts:
 backbone:
 - PR-04
 - WY-03
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 學長指著晶片說：「每一顆量子位元，都是一個小小的超導電路。」
+  ask: 超導量子位元的 0 和 1，指的是這個電路的什麼？
+  options:
+  - 電路最低的兩個能階
+  - 電路裡有沒有電流
+  - 電容上有沒有電荷
+  answer: 0
+  distractors:
+    1: M1
+    2: M1
+  why: 這個電路的能量只能一階一階地取，最低的兩階就當作 0 和 1。「有沒有電流、有沒有電荷」是把它想成一般電腦裡的開關。
+- level: 中
+  scene: 量子位元 A 的頻率是 4.8 GHz，B 的頻率是 6.0 GHz。
+  ask: B 的 0 和 1 兩階的能量差，是 A 的幾倍？
+  options:
+  - 0.8 倍
+  - 1.56 倍
+  - 1.25 倍
+  answer: 2
+  unit: 倍
+  vars:
+    fA:
+      value: 4.8
+      unit: GHz
+      from: 情境
+    fB:
+      value: 6.0
+      unit: GHz
+      from: 情境
+    wrong1:
+      value: 0.8
+      from: 情境
+    wrong2:
+      value: 1.56
+      from: 情境
+  calc: fB / fA
+  distractors:
+    0: M2
+    1: M3
+  why: 能階差 E = h × f，和頻率成正比：6.0 ÷ 4.8 = 1.25 倍。0.8 倍是當成反比；1.56 倍是多取了平方。
+- level: 難
+  scene: 晶片上有兩顆量子位元：A 的頻率是 4.6 GHz，B 的是 5.5 GHz。
+  ask: 對 A 送 5.5 GHz 的微波，A 會從 0 被推到 1 嗎？
+  options:
+  - 會：這個光子的能量更大，推得上去
+  - 不會：光子能量要剛好等於能階差
+  - 會：只要把微波的功率開得夠大
+  answer: 1
+  vars:
+    fA:
+      value: 4.6
+      unit: GHz
+      from: 情境
+    fB:
+      value: 5.5
+      unit: GHz
+      from: 情境
+  distractors:
+    0: M4
+    2: M5
+  why: A 的 0 和 1 相差 h × 4.6 GHz；5.5 GHz 的光子能量是 h × 5.5 GHz，對不上，A 吸收不了。不是能量越大越好推，功率開大也一樣：頻率不對就推不上去。這也是相鄰量子位元的頻率要錯開的原因。
+misconceptions:
+- id: M1
+  text: 量子位元的 0 和 1 就像開關：有電流（或電荷）是 1，沒有是 0。
+- id: M2
+  text: 頻率越高，能階差反而越小（E = h ÷ f）。
+  seen_in: u1.num[0].gaps[0].cards[1]
+- id: M3
+  text: 能階差和頻率的平方成正比。
+  seen_in: u1.num[0].gaps[0].cards[2]
+- id: M4
+  text: 光子的能量比能階差大也沒關係，能量越大越推得上去。
+- id: M5
+  text: 微波功率開得夠大，什麼頻率都推得動。
+measures_other:
+  reading: 題目約 55 到 75 字，不用讀圖表。
+  calc: 中題一步除法，用不到特殊鍵；其他不用計算。
+  background: 要知道 E = h × f（頁面的光子能量工具）；不需要題目以外的背景知識。
 status: 審核中
 drafted:
   by: Claude（Agent）

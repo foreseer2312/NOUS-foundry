@@ -44,8 +44,102 @@ starts:
 backbone:
 - PR-05
 - WY-02
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 新人筆記寫：「振幅 0.3 的那一項，量到的機率是 30%。」
+  ask: 這句話站得住嗎？
+  options:
+  - 站得住：振幅就是機率
+  - 站不住：應該是 9%
+  - 站不住：應該是 60%
+  answer: 1
+  unit: '%'
+  vars:
+    a:
+      value: 0.3
+      from: 情境
+    p:
+      value: 30
+      unit: '%'
+      from: 情境
+    wrong:
+      value: 60
+      unit: '%'
+      from: 情境
+  calc: a**2
+  distractors:
+    0: M1
+    2: 算錯
+  why: 機率是振幅的平方：0.3² = 0.09，也就是 9%。把振幅直接當機率是錯的；60% 是把平方算成乘以 2。
+- level: 中
+  scene: 新人筆記寫：「振幅 0.9 的那一項，機率是 81%；另一項的振幅是 0.1，機率 1%。」
+  ask: 另一項量到的機率，其實是百分之幾？
+  answer: 19
+  unit: '%'
+  vars:
+    a:
+      value: 0.9
+      from: 情境
+    p1:
+      value: 81
+      unit: '%'
+      from: 情境
+    b:
+      value: 0.1
+      from: 情境
+  calc: 1 - a**2
+  why: 兩項的機率加起來一定是 100%；81% + 1% 只有 82%，站不住。另一項是 100% − 81% = 19%（振幅約 0.44）。筆記錯在把「振幅加起來是 1」當成規則；要加起來是 1 的是振幅的平方。
+- level: 難
+  scene: 新人筆記：甲「10 個量子位元要 1,024 個數字。」乙「20 個要的數字，是 10 個的約一千倍。」丙「每個數字 16 bytes，25 個量子位元只要 800 bytes。」
+  ask: 這三句裡，哪一句是錯的？
+  options:
+  - 甲
+  - 乙
+  - 丙
+  answer: 2
+  vars:
+    n1:
+      value: 10
+      unit: 個
+      from: 情境
+    N1:
+      value: 1024
+      unit: 個
+      from: 情境
+    n2:
+      value: 20
+      unit: 個
+      from: u0.params
+    b:
+      value: 16
+      unit: bytes
+      from: u0.case.data[2][1]
+    n3:
+      value: 25
+      unit: 個
+      from: 情境
+    B:
+      value: 800
+      unit: bytes
+      from: 情境
+  distractors:
+    0: M2
+    1: M3
+  why: 丙錯：25 個量子位元要 2²⁵ ≈ 3.4 × 10⁷ 個數字，乘 16 bytes 約 5.4 × 10⁸ bytes（約 540 MB）；800 bytes 是把數字個數算成 2 × 25 = 50 個。甲、乙都對：2¹⁰ = 1,024，多 10 個就再乘約一千。以為甲錯，是把數字個數想成 2n；以為乙錯，是以為量子位元加倍、數字也只加倍。
+misconceptions:
+- id: M1
+  text: 振幅就是機率：振幅 0.3，機率就是 30%。
+  seen_in: u0.proof[0].items.D
+- id: M2
+  text: 每個量子位元各要兩個振幅，n 個量子位元一共只要 2n 個數字。
+  seen_in: u0.proof[1].items.A
+- id: M3
+  text: 量子位元的數量變成兩倍，要的數字也只變成兩倍。
+  seen_in: u0.fix.memo[2]
+measures_other:
+  reading: 題目約 40 到 105 字；難題要逐句核對一段筆記，不用讀圖表。
+  calc: 一到三步：平方、相減、2 的次方估算（2¹⁰ ≈ 10³）；可用 ×10^ 鍵。
+  background: 不需要題目以外的背景知識。
 status: 審核中
 drafted:
   by: Claude（Agent）

@@ -640,7 +640,8 @@ measures_other:
 ## 規則（程式會檢查）
 
 - **數字只能從事實卡帶入**：vars 的 from 寫事實卡代號（例：F-QC-0007，數字要在卡的 numbers 裡）、教學值（T1…，下方表格）、
-  頁面參數（例：u5.params），或「情境」（假設的情境數字，不是關於真實世界的說法）。真實世界的數據一律引卡，不要自己寫。
+  頁面參數（例：u5.params）、頁面原文的路徑（例：u0.case.data[2][1]，數字要在那一段裡），或「情境」（假設的情境數字，不是關於真實世界的說法）。
+  真實世界的數據一律引卡，不要自己寫。公式裡的常數（例：√(8·EJ·EC) 的 8）直接寫在 calc，不用列 vars；題目文字裡寫出來的數字才要列。
 - vars 的 value 照題目寫出來的樣子：題目寫「1%」就是 {{value: 1, unit: '%'}}；寫「80 μs」就是 {{value: 80, unit: μs}}。
 - **答案用程式算**：calc 用 vars 的名字；程式會換成題目的 unit 比對（相對差 2% 以內）。錯的選項的數字要和正解差 15% 以上。
 - **不提示**：題目裡不寫「提示」「公式是」「先算出」「記得用」；但條件要給足（只看這一題就算得出來）。
@@ -738,11 +739,17 @@ def calc_tools(expr: str, cfg: dict) -> set[str]:
     return out
 
 
-def _source_ok(v: dict, h, unit_cards: list) -> tuple[str, str] | None:
-    """變數的來源對不對：回傳（等級, 訊息）或 None。"""
-    from .text import close
+def _source_ok(v: dict, h, unit_cards: list, segs: dict | None = None) -> tuple[str, str] | None:
+    """變數的來源對不對：回傳（等級, 訊息）或 None。segs：頁面原文（路徑 → 文字）。"""
+    from .text import close, numbers
     src = str(v.get('from') or '')
     val = abs(float(v['value']))
+    if segs is not None and re.fullmatch(r'u\d+\.(?!params$)[\w.\[\]]+', src):
+        if src not in segs:
+            return 'block', f'頁面原文沒有 {src} 這一段'
+        if not any(close(val, x) for x in numbers(segs[src])):
+            return 'block', f'頁面原文 {src} 沒有 {v["value"]} 這個數字（原文：{_short(segs[src], 40)}）'
+        return None
     if re.fullmatch(r'F-[A-Z]+-\d{4}', src):
         c = h.cards.get(src)
         if not c:
@@ -763,7 +770,7 @@ def _source_ok(v: dict, h, unit_cards: list) -> tuple[str, str] | None:
             if hit:
                 return 'warn', f'情境數字 {v["value"]} 和事實卡 {hit[0]} 的數字一樣：是真實數據就改成引用那張卡'
         return None
-    return 'block', '來源要寫事實卡代號、教學值、頁面參數或「情境」'
+    return 'block', '來源要寫事實卡代號、教學值、頁面參數、頁面原文的路徑或「情境」'
 
 
 SOLVE_GUIDE = """\
@@ -871,6 +878,7 @@ def check_measures(hall: str, root: Path, nodes: dict, U: dict, cfg: dict) -> li
     mc = cfg.get('measure') or {}
     h = load_hall(hall, root)
     ctry = country('tw', root)
+    segs = {x['path']: x['text'] for x in _content(hall, _page_of(hall, root), root)['segments']}
     out = []
     for lid, n in nodes.items():
         items = n.get('measure') or []
@@ -911,7 +919,7 @@ def check_measures(hall: str, root: Path, nodes: dict, U: dict, cfg: dict) -> li
                 if not isinstance(v, dict) or 'value' not in v:
                     F('G11', 'block', f'變數 {name} 要寫 value 與 from')
                     continue
-                bad = _source_ok(v, h, unit_cards)
+                bad = _source_ok(v, h, unit_cards, segs)
                 if bad:
                     F('G11', bad[0], f'變數 {name}：{bad[1]}')
             vals = [abs(float(v['value'])) for v in vars_.values() if isinstance(v, dict) and 'value' in v]
@@ -992,7 +1000,7 @@ def check_measures(hall: str, root: Path, nodes: dict, U: dict, cfg: dict) -> li
                 else:
                     F('G13', 'info', f'題目字面像是用到 {tid}（程式比對字面）')
         for m in sorted(mids - used_m):
-            out.append(_f('G12', 'warn', lid, f'迷思 {m} 沒有對到任何誘答'))
+            out.append(_f('G12', 'info', lid, f'迷思 {m} 沒有對到任何誘答（填數字的題也會遇到，留著）'))
     return out
 
 

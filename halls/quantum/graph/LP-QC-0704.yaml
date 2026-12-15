@@ -36,10 +36,81 @@ starts:
 backbone:
 - PR-02
 - WY-02
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 某晶片的碼距每加 2，邏輯錯誤率就除以 2.5。
+  ask: 碼距從 9 連加 3 次 2，加到 15。邏輯錯誤率一共除以多少？
+  answer: 15.6
+  unit: 倍
+  vars:
+    lam:
+      value: 2.5
+      from: 情境
+    d0:
+      value: 9
+      from: 情境
+    k:
+      value: 3
+      from: 情境
+    d1:
+      value: 15
+      from: 情境
+  calc: lam**k
+  why: 每加一次就再除一次 2.5，是連乘：2.5 × 2.5 × 2.5 ≈ 15.6。不是 2.5 × 3 = 7.5。
+- level: 中
+  scene: Willow 晶片的碼距每加 2，邏輯錯誤率除以 2.14。現在的邏輯錯誤率是目標的 50 倍。
+  ask: 碼距最少還要再加幾次 2？
+  options:
+  - 5 次
+  - 6 次
+  - 約 23 次
+  answer: 1
+  unit: 次
+  vars:
+    lam:
+      value: 2.14
+      from: F-QC-0007
+    r:
+      value: 50
+      from: 情境
+  calc: ceiling(log(r)/log(lam))
+  distractors:
+    0: M2
+    2: M1
+  why: 2.14 連乘：5 次約 45 倍，還不到 50；6 次約 96 倍才超過。差一點也不夠；也不是 50 ÷ 2.14。
+- level: 難
+  scene: 某晶片碼距 5 時，每一輪邏輯錯誤率 0.6%；碼距每加 2，錯誤率除以 3。目標是每一輪低於 0.001%。
+  ask: 和現在比，碼距最少還要再加大多少？
+  answer: 12
+  vars:
+    d0:
+      value: 5
+      from: 情境
+    e0:
+      value: 0.6
+      unit: '%'
+      from: 情境
+    lam:
+      value: 3
+      from: 情境
+    tgt:
+      value: 0.001
+      unit: '%'
+      from: 情境
+  calc: 2*ceiling(log(e0/tgt)/log(lam))
+  why: 0.6% 要壓到 0.001%，差 600 倍。3 連乘：5 次 243 倍不夠，6 次 729 倍才超過。加 6 次 2，碼距要再加大 12（到 17）。
+misconceptions:
+- id: M1
+  text: 每加一次除以 λ，加 k 次就是除以 λ × k。
+  seen_in: u6.fix.memo[2]
+- id: M2
+  text: 連乘到接近目標就好，不一定要超過。
 status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'
 note: 目標 B 寫了兩件事，第二版驗這一件
+measures_other:
+  reading: 題目短，不用讀圖表。
+  calc: 易一步連乘；中、難要連乘到超過目標再數次數（可連乘，也可用 ln( 鍵），難還要先算出差幾倍、最後乘 2。
+  background: 要知道碼距每加 2 就再除一次（先備 LP-QC-0702），不需要別的背景。

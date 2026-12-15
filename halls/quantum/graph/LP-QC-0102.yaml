@@ -34,8 +34,78 @@ starts: []
 backbone:
 - PR-05
 - WY-02
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 中研院 2023 年做出的超導量子電腦，有 5 個量子位元。
+  ask: 描述這 5 個量子位元的狀態，一共要幾個數字（振幅）？
+  answer: 32
+  unit: 個
+  vars:
+    year:
+      value: 2023
+      unit: 年
+      from: F-QC-0001
+    n:
+      value: 5
+      unit: 個
+      from: F-QC-0001
+  calc: 2**n
+  why: 每多一個量子位元，0 和 1 的組合數就加倍：5 個有 2⁵ = 32 種組合，每一種各有一個振幅。
+- level: 中
+  scene: 實驗室的機器從 10 個量子位元升級到 20 個。
+  ask: 描述狀態要的數字，變成原來的幾倍？
+  options:
+  - 1,024 倍
+  - 2 倍
+  - 20 倍
+  answer: 0
+  unit: 倍
+  vars:
+    n1:
+      value: 10
+      unit: 個
+      from: 情境
+    n2:
+      value: 20
+      unit: 個
+      from: u0.params
+  calc: 2**(n2 - n1)
+  distractors:
+    1: M1
+    2: 算錯
+  why: 要的數字是 2ⁿ 個：多 10 個量子位元，就乘上 2¹⁰ = 1,024。2 倍是以為數字跟著量子位元數成正比；20 倍是把 2¹⁰ 算成 2 × 10。
+- level: 難
+  scene: 你的筆電有 16 GB 記憶體。模擬時，每個數字佔 16 bytes（1 GB = 10⁹ bytes）。
+  ask: 要存下 32 個量子位元的狀態，需要的記憶體約是筆電的幾倍？
+  answer: 4.29
+  unit: 倍
+  vars:
+    M:
+      value: 16
+      unit: GB
+      from: u0.case.data[3][1]
+    b:
+      value: 16
+      unit: bytes
+      from: u0.case.data[2][1]
+    GB1:
+      value: 1000000000
+      unit: bytes
+      from: 情境
+    n:
+      value: 32
+      unit: 個
+      from: 情境
+  calc: 2**n * b / M
+  why: 2³² = 4 × 2³⁰ ≈ 4.3 × 10⁹ 個數字，乘 16 bytes ≈ 6.9 × 10¹⁰ bytes ≈ 69 GB，約是 16 GB 的 4.3 倍。沒有次方鍵，用 2¹⁰ ≈ 10³ 估成 4 × 10⁹ 也可以（約 4 倍）。
+misconceptions:
+- id: M1
+  text: 量子位元的數量變成兩倍，要的數字也只變成兩倍。
+  seen_in: u0.fix.memo[2]
+measures_other:
+  reading: 題目約 40 到 85 字，不用讀圖表。
+  calc: 一到四步；2 的次方要拆成 2¹⁰ ≈ 10³ 來估（計算機沒有次方鍵），大數用 ×10^ 鍵。
+  background: 1 GB = 10⁹ bytes 題目有給；不需要題目以外的背景知識。
 status: 審核中
 drafted:
   by: Claude（Agent）

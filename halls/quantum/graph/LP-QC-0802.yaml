@@ -16,10 +16,80 @@ starts: []
 backbone:
 - PR-05
 - WY-03
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 晶片上的量子位元排成格子。程式要第 1 顆和第 5 顆做一個雙位元閘，但它們不相鄰。
+  ask: 編譯器會怎麼處理？
+  options:
+  - 直接做就好，不相鄰也能互動
+  - 多加幾個備份用的閘以防出錯
+  - 用 SWAP 把資料換到隔壁
+  answer: 2
+  vars:
+    q5:
+      value: 5
+      from: 情境
+  distractors:
+    0: M2
+    1: M1
+  why: 晶片上只有相鄰的量子位元能直接互動；不相鄰的，要先用 SWAP 把資料搬到隔壁。SWAP 是搬資料，不是備份。
+- level: 中
+  scene: 4 顆量子位元排成一排，只有相鄰的能直接互動：甲－乙－丙－丁。程式要甲和丁做一個雙位元閘。
+  ask: 最少要先做幾個 SWAP？
+  options:
+  - 1 個
+  - 2 個
+  - 3 個
+  answer: 1
+  unit: 個
+  vars:
+    n:
+      value: 4
+      from: 情境
+  calc: n-2
+  distractors:
+    0: M4
+    2: 算錯
+  why: 一個 SWAP 只能和隔壁換一格：甲換到乙（1 個）、再換到丙（2 個），就和丁相鄰了。換到丁的隔壁就夠，不必換到丁的位置。
+- level: 難
+  scene: 兩種排法跑同一支程式。甲：多插入 4 個 SWAP。乙：不插 SWAP，但程式要改寫，多出 9 個雙位元閘。
+  ask: 哪一種多出來的雙位元閘比較少？
+  options:
+  - 甲：只多了 4 個
+  - 一樣：SWAP 不算真的閘
+  - 乙：甲其實多了 12 個
+  answer: 2
+  unit: 個
+  vars:
+    s:
+      value: 4
+      from: 情境
+    g:
+      value: 9
+      from: 情境
+  calc: 3*s
+  distractors:
+    0: M3
+    1: M5
+  why: 一個 SWAP 要連做 3 個雙位元閘，4 個 SWAP 就是 12 個，比乙多出的 9 個還多。SWAP 也是由雙位元閘拼成的，一樣會出錯。
+misconceptions:
+- id: M1
+  text: SWAP 是編譯器多加的備份閘，用來防錯。
+  seen_in: u7.see[1].gaps[0].opts[1]
+- id: M2
+  text: 任兩顆量子位元都可以直接做雙位元閘，不必相鄰。
+- id: M3
+  text: 一個 SWAP 就算一個閘。
+- id: M4
+  text: 一個 SWAP 就能把資料換到任何位置。
+- id: M5
+  text: SWAP 只是搬資料，不算真的閘，也不會出錯。
 status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'
 note: 目標 A 寫了兩件事，第一版驗這一件
+measures_other:
+  reading: 題目短；中的題要看一排量子位元的位置，不用讀圖表。
+  calc: 中、難各一步（減法或乘 3），只用四則運算。
+  background: 不需要題目以外的背景知識。

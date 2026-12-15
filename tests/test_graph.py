@@ -278,6 +278,13 @@ def test_measure_tools_and_sources(sandbox):
           'vars': {'t': {'value': 40, 'unit': 'ns', 'from': 'F-QC-0001'}}, 'calc': '3*t', 'why': '三個加起來'}
     f = _measure_findings(sandbox, [it], lid)
     assert any(x['code'] == 'G11' and 'F-QC-0001' in x['msg'] and x['level'] == 'block' for x in f)
+    # 頁面原文當來源：數字要在那一段裡（u0 情境資料：每個數字佔 16 bytes）
+    for val, ok in ((16, True), (17, False)):
+        it = {'level': '易', 'ask': f'每個數字佔 {val} bytes，1,000 個數字佔幾 bytes？', 'unit': 'bytes', 'answer': val * 1000,
+              'vars': {'b': {'value': val, 'unit': 'bytes', 'from': 'u0.case.data[2][1]'}, 'n': {'value': 1000, 'from': '情境'}},
+              'calc': 'n*b', 'why': '相乘'}
+        f = _measure_findings(sandbox, [it], lid)
+        assert ok == (not any('u0.case.data[2][1]' in x['msg'] for x in f))
     U = graph.units('quantum', sandbox)
     n = graph.lps('quantum', sandbox)['LP-QC-0803']
     p = next(p for t in U[n['unit']]['targets'].values() for p in t['proofs'] if p['path'] in n['proof'])

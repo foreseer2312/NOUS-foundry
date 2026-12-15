@@ -28,9 +28,109 @@ starts: []
 backbone:
 - PR-02
 - WY-02
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 簡報寫：「碼距每加 2，錯誤率除以 2；碼距從 5 加到 11，錯誤率除以 6。」
+  ask: 這句話對嗎？
+  options:
+  - 對：加了 3 次，2 × 3 = 6
+  - 不對：加了 3 次，要除以 8
+  - 不對：加了 6，要除以 64
+  answer: 1
+  vars:
+    lam:
+      value: 2
+      from: 情境
+    d0:
+      value: 5
+      from: 情境
+    d1:
+      value: 11
+      from: 情境
+    claim:
+      value: 6
+      from: 情境
+  calc: lam**3
+  distractors:
+    0: M1
+    2: 算錯
+  why: 5 → 11 加了 3 次 2，每次再除以 2，是連乘：2 × 2 × 2 = 8。2 × 3 是把連除當成相加；把碼距多出的 6 當成次數，會得到 64。
+- level: 中
+  scene: 路線圖寫：「碼距 7 要 97 顆實體量子位元，所以碼距 21（三倍）要 291 顆。」
+  ask: 碼距 21 的表面碼，實際要幾顆實體量子位元？
+  answer: 881
+  unit: 顆
+  vars:
+    d0:
+      value: 7
+      from: 情境
+    n0:
+      value: 97
+      from: 情境
+    d:
+      value: 21
+      from: 情境
+    claim:
+      value: 291
+      from: 情境
+  calc: 2*d**2-1
+  why: 顆數跟著碼距的平方走，不是跟著碼距：2 × 21² − 1 = 881 顆，約是 97 顆的 9 倍，不是 3 倍。
+- level: 難
+  scene: 工作紀錄（碼距每加 2，錯誤率除以 2.5）：甲「碼距 9 時 0.5%，要壓到 0.01%，差 50 倍。」乙「2.5 的 4 次方約 39，不到 50，要加 5 次。」丙「所以碼距 19，要 361 顆實體位元。」
+  ask: 哪一句要退回重算？
+  options:
+  - 乙說的要加幾次
+  - 丙說的實體位元數
+  - 甲說的差幾倍
+  answer: 1
+  vars:
+    lam:
+      value: 2.5
+      from: 情境
+    d0:
+      value: 9
+      from: 情境
+    e0:
+      value: 0.5
+      unit: '%'
+      from: 情境
+    tgt:
+      value: 0.01
+      unit: '%'
+      from: 情境
+    r:
+      value: 50
+      from: 情境
+    k4:
+      value: 4
+      from: 情境
+    p4:
+      value: 39
+      from: 情境
+    k:
+      value: 5
+      from: 情境
+    d:
+      value: 19
+      from: 情境
+    claim:
+      value: 361
+      from: 情境
+  distractors:
+    0: M2
+    2: 算錯
+  why: 甲：0.5 ÷ 0.01 = 50，對。乙：2.5⁴ ≈ 39 不到 50，2.5⁵ ≈ 98 才夠，要加 5 次，對。丙：碼距 9 + 10 = 19 對，但 361 只算了存資料的 19 × 19；要 2 × 19² − 1 = 721 顆。
+misconceptions:
+- id: M1
+  text: 每加一次除以 λ，加 k 次就是除以 λ × k。
+  seen_in: u6.fix.memo[2]
+- id: M2
+  text: 連乘到接近目標就好，不一定要超過。
 status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'
+measures_other:
+  reading: 要讀一段紀錄或簡報裡的說法；難的題要對照三句，接近字數上限，不用讀圖表。
+  calc: 易一步連乘；中一次 2d² − 1；難要驗三步（相除、連乘、2d² − 1），只用四則運算。
+  background: 要記得 2d² − 1 和「每加 2 再除一次」，題目沒有給。

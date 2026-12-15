@@ -43,8 +43,76 @@ starts:
 backbone:
 - PR-02
 - WY-01
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 新設計要讓 EJ／h 做到 15.2 GHz。EJ／h（GHz）≈ 133 ÷ Rn（kΩ）。
+  ask: 室溫的接面電阻 Rn 要做成約幾 kΩ？
+  answer: 8.75
+  unit: kΩ
+  vars:
+    EJ:
+      value: 15.2
+      unit: GHz
+      from: 情境
+    k:
+      value: 133
+      unit: GHz*kΩ
+      from: T1
+  calc: k / EJ
+  why: EJ 和 Rn 成反比，倒過來算：Rn ≈ 133 ÷ 15.2 ≈ 8.75 kΩ。
+- level: 中
+  scene: 這一批的接面電阻，平均比目標高了 8%。
+  ask: 降溫之後，頻率大約會怎樣？
+  options:
+  - 低約 8%
+  - 低約 4%
+  - 幾乎不變
+  answer: 1
+  unit: '%'
+  vars:
+    p:
+      value: 8
+      unit: '%'
+      from: 情境
+  calc: 1 - 1/sqrt(1 + p)
+  distractors:
+    0: M1
+    2: M2
+  why: EJ 和電阻成反比，低約 7%；頻率大約跟著 √EJ 走，只低一半左右，約 4%。8% 的電阻偏差不是小事：5 GHz 的 4% 就是約 200 MHz。
+- level: 難
+  scene: 這批晶片的接面電阻平均 9.8 kΩ。EJ／h（GHz）≈ 133 ÷ Rn（kΩ），EC／h = 0.242 GHz，f ≈ √(8 × EJ × EC) − EC。
+  ask: 降溫後，這批的頻率約幾 GHz？
+  answer: 4.88
+  unit: GHz
+  vars:
+    R:
+      value: 9.8
+      unit: kΩ
+      from: 情境
+    k:
+      value: 133
+      unit: GHz*kΩ
+      from: T1
+    EC:
+      value: 0.242
+      unit: GHz
+      from: F-QC-0028
+    e:
+      value: 8
+      from: u1.num[1].t
+  calc: sqrt(e * k / R * EC) - EC
+  why: EJ／h ≈ 133 ÷ 9.8 ≈ 13.6 GHz；8 × 13.6 × 0.242 ≈ 26.3，√26.3 ≈ 5.13，減 0.242 ≈ 4.88 GHz，剛好還在規格 4.8 GHz 之上。
+misconceptions:
+- id: M1
+  text: 電阻高幾 %，頻率也低幾 %。
+  seen_in: u2.fix.memo[2]
+- id: M2
+  text: 電阻只差幾個百分比不要緊，頻率主要看電容。
+  seen_in: u2.proof[0].items.A
+measures_other:
+  reading: 題目約 35 到 100 字；難題含兩條算式，不用讀圖表。
+  calc: 一到六步；中、難題用到 √( 鍵。
+  background: 換算式與 EC 都在題目裡；不需要題目以外的背景知識。
 status: 審核中
 drafted:
   by: Claude（Agent）

@@ -49,9 +49,78 @@ starts: []
 backbone:
 - PR-05
 - WY-03
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 編譯報告寫：「這次插入 25 個 SWAP，所以總閘數多了 25 個。」
+  ask: 這句話站得住嗎？
+  options:
+  - 站得住：一個 SWAP 就是一個閘
+  - 站不住：應該多了 75 個
+  - 站不住：應該只多了約 8 個
+  answer: 1
+  unit: 個
+  vars:
+    s:
+      value: 25
+      from: 情境
+  calc: 3*s
+  distractors:
+    0: M1
+    2: 算錯
+  why: 一個 SWAP 要連做 3 個雙位元閘，25 個就是 75 個。約 8 個是把乘 3 做成除以 3。
+- level: 中
+  scene: 評估報告寫：「140 個閘，每個出錯 0.4%，e^(−140 × 0.4) 幾乎是 0，這支程式不可能跑對。」
+  ask: 實際上，全對的機率約是幾 %？
+  answer: 57.1
+  unit: '%'
+  vars:
+    g:
+      value: 140
+      from: 情境
+    p:
+      value: 0.4
+      unit: '%'
+      from: 情境
+  calc: exp(-g*p)
+  why: 0.4% 要寫成 0.004：140 × 0.004 = 0.56，e^(−0.56) ≈ 57%。報告把 0.4% 當成 0.4 代進去，才算出幾乎是 0。
+- level: 難
+  scene: 一支程式 140 個雙位元閘，每個出錯 0.5%，編譯後多了 20 個 SWAP。
+  ask: 報告裡下面哪一句說錯了？
+  options:
+  - 20 個 SWAP 多了 60 個閘，共 200 個。
+  - 200 × 0.5% = 1，全對約 37%。
+  - 跑 1,000 次，約有 370 次中途出錯。
+  answer: 2
+  unit: 次
+  vars:
+    g:
+      value: 140
+      from: 情境
+    p:
+      value: 0.5
+      unit: '%'
+      from: 情境
+    s:
+      value: 20
+      from: 情境
+    m:
+      value: 1000
+      from: 情境
+  calc: m*exp(-(g+3*s)*p)
+  distractors:
+    0: M1
+    1: M2
+  why: 前兩句都對：140 + 60 = 200 個，200 × 0.005 = 1，e^(−1) ≈ 37%。所以 1,000 次裡約 370 次全對、約 630 次中途出錯；第三句把兩個弄反了。
+misconceptions:
+- id: M1
+  text: 一個 SWAP 就算一個雙位元閘。
+- id: M2
+  text: 錯誤率直接相加：閘數 × 錯誤率加到 1，就是一定會錯。
 status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'
+measures_other:
+  reading: 要讀一段報告裡的說法；難的題要對照三句，不用讀圖表。
+  calc: 易一步乘 3；中兩步（% 換小數、按 e^( 鍵）；難要驗加總、e^( 與乘次數，約四步。
+  background: 要會「一個 SWAP = 3 個閘」和「全對 ≈ e^(−閘數 × 出錯機率)」，題目沒有給。
