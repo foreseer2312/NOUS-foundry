@@ -47,10 +47,10 @@ measure:
   scene: 一支程式有 160 個雙位元閘，每個閘出錯的機率 0.5%。
   ask: 整支程式全對的機率，最接近哪一個？
   options:
-  - 約 20%
   - 約 45%
+  - 約 20%
   - 約 99.5%
-  answer: 1
+  answer: 0
   unit: '%'
   vars:
     g:
@@ -62,7 +62,7 @@ measure:
       from: 情境
   calc: exp(-g*p)
   distractors:
-    0: M1
+    1: M1
     2: M2
   why: 160 × 0.005 = 0.8，全對 ≈ e^(−0.8) ≈ 45%。20% 是把錯直接相加（1 − 0.8）；99.5% 只看了一個閘。
 - level: 中

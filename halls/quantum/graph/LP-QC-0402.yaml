@@ -20,8 +20,71 @@ starts:
 backbone:
 - PR-01
 - WY-01
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  ask: 要讓控制線少帶一點熱進混合室，該選哪一種線？
+  options:
+  - 導熱差的細不鏽鋼線
+  - 電阻小的粗銅線
+  - 外面包厚保溫棉的銅線
+  answer: 0
+  distractors:
+    1: M2
+    2: M1
+  why: 熱會沿著金屬一路傳下來，導熱差、又細的線傳得少。銅的導熱很好；冷凍機裡是真空，包保溫棉擋不住沿著金屬傳的熱。
+- level: 中
+  scene: 一條控制線完全不送訊號，混合室還是多了 0.4 μW 的熱。
+  ask: 哪一個對策最對症？
+  options:
+  - 把送下去的微波功率調低
+  - 換導熱差的線材，每層夾緊
+  - 在線的外面多包一層保溫
+  answer: 1
+  vars:
+    q:
+      value: 0.4
+      unit: μW
+      from: 情境
+  distractors:
+    0: M3
+    2: M1
+  why: 沒送訊號還有熱，就是沿著金屬傳下來的熱：換導熱差的線，並在每一層夾緊（熱錨定），讓熱在上面幾層就被帶走。調低微波功率只管得到訊號變的熱；包保溫擋不住金屬裡的傳導。
+- level: 難
+  scene: 一條控制線，不送訊號時帶進混合室 0.2 μW；送脈衝時一共 0.5 μW。
+  ask: 改用導熱更差的線材後，送脈衝時，混合室最多能少掉多少熱？
+  options:
+  - 約 0.2 μW
+  - 約 0.5 μW，全部擋掉
+  - 一點也不會少掉
+  answer: 0
+  unit: μW
+  vars:
+    q_cond:
+      value: 0.2
+      unit: μW
+      from: 情境
+    q_all:
+      value: 0.5
+      unit: μW
+      from: T2
+  calc: q_cond
+  distractors:
+    1: M4
+    2: M3
+  why: 0.5 μW 有兩份：0.2 μW 是沿著金屬傳下來的，另外 0.3 μW 是脈衝被削弱時就地變的熱。換線材只減得了傳導那一份，最多少掉約 0.2 μW。
+misconceptions:
+- id: M1
+  text: 熱是從線外面的空氣滲進來的，包上保溫材料就擋得住。
+- id: M2
+  text: 電阻越小的粗銅線越不會發熱，帶進去的熱最少。
+- id: M3
+  text: 熱全部是訊號變的：不送訊號，線就不會帶熱進來。
+- id: M4
+  text: 熱全部是沿著金屬傳下來的：換一種線材，就能把熱全部擋掉。
+measures_other:
+  reading: 題目短，一兩句情境，不用讀圖表。
+  calc: 易、中題不用算；難題要把 0.5 μW 拆成兩份，一步減法。
+  background: 要知道熱有兩條路（沿金屬傳導、訊號被削弱就地變熱），這是頁面教的；選項已寫明哪種線導熱差，不需要材料的背景知識。
 status: 審核中
 drafted:
   by: Claude（Agent）

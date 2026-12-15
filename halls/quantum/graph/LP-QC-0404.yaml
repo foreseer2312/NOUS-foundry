@@ -27,8 +27,117 @@ starts: []
 backbone:
 - PR-01
 - WY-01
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  ask: 新裝 18 條線，每條帶進混合室 0.5 μW。混合室的熱負載會多出多少？
+  options:
+  - 36 μW
+  - 9 μW
+  - 18.5 μW
+  answer: 1
+  unit: μW
+  vars:
+    n:
+      value: 18
+      unit: 條
+      from: 情境
+    q:
+      value: 0.5
+      unit: μW
+      from: T2
+    w_div:
+      value: 36
+      unit: μW
+      from: 情境
+    w_add:
+      value: 18.5
+      unit: μW
+      from: 情境
+  calc: n*q
+  distractors:
+    0: 算錯
+    2: 算錯
+  why: 18 × 0.5 = 9 μW。36 μW 是把乘算成除（18 ÷ 0.5）；18.5 μW 是把條數和每條的熱直接相加。
+- level: 中
+  scene: 混合室原本的熱負載是 8 μW。新裝 10 條控制線，每條帶進 0.3 μW；再裝 4 條讀取線，每條帶進 0.5 μW。
+  ask: 現在的總熱負載是多少？
+  options:
+  - 5 μW
+  - 8.8 μW
+  - 13 μW
+  answer: 2
+  unit: μW
+  vars:
+    L0:
+      value: 8
+      unit: μW
+      from: 情境
+    n1:
+      value: 10
+      unit: 條
+      from: 情境
+    q1:
+      value: 0.3
+      unit: μW
+      from: 情境
+    n2:
+      value: 4
+      unit: 條
+      from: 情境
+    q2:
+      value: 0.5
+      unit: μW
+      from: T2
+    w_nobase:
+      value: 5
+      unit: μW
+      from: 情境
+    w_nocount:
+      value: 8.8
+      unit: μW
+      from: 情境
+  calc: L0 + n1*q1 + n2*q2
+  distractors:
+    0: M1
+    1: M2
+  why: 8 + 10 × 0.3 + 4 × 0.5 = 8 + 3 + 2 = 13 μW。5 μW 忘了原本就有的 8 μW；8.8 μW 是沒有乘上條數。
+- level: 難
+  scene: 混合室原本熱負載 9 μW，其中 4 條舊線各帶進 0.5 μW。今天拆掉這 4 條舊線，再新裝 16 條、每條帶進 250 nW 的線。
+  ask: 改完之後，混合室的熱負載變成幾 μW？
+  answer: 11
+  unit: μW
+  vars:
+    L0:
+      value: 9
+      unit: μW
+      from: 情境
+    m:
+      value: 4
+      unit: 條
+      from: 情境
+    q_old:
+      value: 0.5
+      unit: μW
+      from: T2
+    n:
+      value: 16
+      unit: 條
+      from: 情境
+    q_new:
+      value: 250
+      unit: nW
+      from: 情境
+  calc: L0 - m*q_old + n*q_new
+  why: 舊線的 4 × 0.5 = 2 μW 原本就算在 9 μW 裡，拆掉要減掉；新線 16 × 250 nW = 4,000 nW = 4 μW。9 − 2 + 4 = 11 μW。
+misconceptions:
+- id: M1
+  text: 總熱負載只算新加的線，原本就有的熱不用算進去。
+- id: M2
+  text: 每種線的熱加起來就好，不用乘上條數。
+measures_other:
+  reading: 題目兩三句，不用讀圖表；難題要看出舊線的熱已經算在原本的 9 μW 裡。
+  calc: 乘法和加減，一到四步；難題多一步 nW 換 μW；不用特殊的鍵。
+  background: 不需要題目以外的背景。
 status: 審核中
 drafted:
   by: Claude（Agent）

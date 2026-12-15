@@ -25,8 +25,87 @@ starts:
 backbone:
 - PR-05
 - WY-04
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  ask: 量子位元推到 1 之後，留在 1 的比例會怎麼隨時間變？
+  options:
+  - 每段時間都掉一樣多，直線往下
+  - 撐到 T1 前都不掉，時間到才掉光
+  - 一開始掉得快，後來越掉越慢
+  answer: 2
+  distractors:
+    0: M1
+    1: M2
+  why: 每一刻掉下來的機率固定，剩的越少，掉的也越少，所以是先快後慢的指數衰減。它不是直線，也沒有「到期」的那一刻。
+- level: 中
+  scene: 一顆量子位元的 T1 是 50 μs。
+  ask: 推到 1 之後等 100 μs，還留在 1 的機率約多少？
+  options:
+  - 約 25%
+  - 約 0%
+  - 約 14%
+  answer: 2
+  unit: '%'
+  vars:
+    T1:
+      value: 50
+      unit: μs
+      from: T6
+    t:
+      value: 100
+      unit: μs
+      from: 情境
+    w_half:
+      value: 25
+      unit: '%'
+      from: 情境
+  calc: exp(-t/T1)
+  distractors:
+    0: M3
+    1: M2
+  why: 100 μs 是兩個 T1：e^(−2) ≈ 0.37 × 0.37 ≈ 14%。25% 是把 T1 當成剩一半的時間；0% 是把 T1 當成到期時間。
+- level: 難
+  scene: 一顆 T1 = 100 μs 的量子位元，推到 1 後等了 100 μs，量到它還在 1。
+  ask: 從這一刻起再等 100 μs，它還在 1 的機率約多少？
+  options:
+  - 約 37%
+  - 約 14%
+  - 約 0%
+  answer: 0
+  unit: '%'
+  vars:
+    T1:
+      value: 100
+      unit: μs
+      from: T6
+    t:
+      value: 100
+      unit: μs
+      from: 情境
+    w_total:
+      value: 14
+      unit: '%'
+      from: 情境
+  calc: exp(-t/T1)
+  distractors:
+    1: M4
+    2: M2
+  why: 每一刻掉下來的機率固定，和它已經撐了多久無關；量到還在 1，就從這一刻重新算：再等一個 T1 剩約 37%。14% 是把前面撐過的時間也算進去；0% 是把 T1 當成到期時間。
+misconceptions:
+- id: M1
+  text: 留在 1 的比例是直線往下掉，每段時間掉一樣多。
+- id: M2
+  text: T1 是到期時間：撐到 T1 就全部掉回 0。
+  seen_in: u5.see[0].gaps[0].opts[2]
+- id: M3
+  text: T1 就是半衰期：每過一個 T1 剩一半。
+  seen_in: u5.see[0].gaps[0].opts[1]
+- id: M4
+  text: 撐得越久的量子位元越快掉，像電池快沒電一樣。
+measures_other:
+  reading: 題目一兩句，不用讀圖表；難題要讀懂「量到它還在 1」之後重新起算。
+  calc: 易題不用算；中、難題一步：用 e^( 鍵算 e^(−2)、e^(−1)，或用「每過一個 T1 乘約 37%」心算。
+  background: 不需要題目以外的背景。
 status: 審核中
 drafted:
   by: Claude（Agent）

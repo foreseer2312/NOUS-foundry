@@ -32,8 +32,90 @@ starts:
 backbone:
 - PR-04
 - WY-03
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  ask: 這份配線審查紀錄裡，哪一句說錯了？
+  options:
+  - 幾段串起來，dB 相加、倍數相乘
+  - dB 數變兩倍，剩下的功率就減半
+  - 每多十 dB，剩下的就再除以十
+  answer: 1
+  distractors:
+    0: M2
+    2: M3
+  why: dB 記的是 10 的次方：20 dB 剩百分之一，變兩倍成 40 dB，剩萬分之一，不是減半。另外兩句都對。
+- level: 中
+  scene: 審查紀錄寫：「4 K 層 20 dB、0.1 K 層 20 dB、混合室 30 dB，功率一共削成七十分之一。」
+  ask: 照 dB 的算法，一共削掉的倍數其實是 10 的幾次方？
+  answer: 7
+  unit: ''
+  vars:
+    Ta:
+      value: 4
+      unit: K
+      from: 情境
+    Tb:
+      value: 0.1
+      unit: K
+      from: 情境
+    A:
+      value: 20
+      from: F-QC-0013
+    B:
+      value: 30
+      from: 情境
+    base:
+      value: 10
+      from: 情境
+  calc: (2*A + B)/10
+  why: 20 + 20 + 30 = 70 dB；每 10 dB 是 10 倍，70 dB 是 10⁷ 倍，功率剩一千萬分之一。紀錄把 70 dB 當成 70 倍。
+- level: 難
+  scene: 只算從室溫帶下來的雜訊：室溫線上約 1,250 個雜訊光子，經過 4 K 層 20 dB、0.1 K 層 20 dB、混合室 10 dB。
+  ask: 審查時下了三個結論。哪一個有錯？
+  options:
+  - 前兩層合起來，雜訊已削成萬分之一
+  - 混合室那一顆，只會再削成十分之一
+  - 剩約 0.0125 個，再加 10 dB 就歸零
+  answer: 2
+  unit: 個
+  vars:
+    n:
+      value: 1250
+      unit: 個
+      from: F-QC-0028
+    A:
+      value: 20
+      from: F-QC-0013
+    B:
+      value: 10
+      from: 情境
+    Ta:
+      value: 4
+      unit: K
+      from: 情境
+    Tb:
+      value: 0.1
+      unit: K
+      from: 情境
+  calc: n/10**((2*A + B)/10)
+  distractors:
+    0: M1
+    1: M3
+  why: 20 + 20 + 10 = 50 dB = 10⁵ 倍，1,250 ÷ 10⁵ = 0.0125 個，數字對；但再加 10 dB 只是再除以 10，剩 0.00125 個，不會歸零。前兩句都對：40 dB = 10⁴ 倍，10 dB = 10 倍。
+misconceptions:
+- id: M1
+  text: dB 就是倍數：40 dB 就是 40 倍。
+  seen_in: u4.num[0].gaps[0].cards[1]
+- id: M2
+  text: 幾段串在一起，倍數也是相加。
+  seen_in: u4.start.o[0]
+- id: M3
+  text: 每多 10 dB，只是再少一點點，不是再除以 10。
+  seen_in: u4.fix.memo[2]
+measures_other:
+  reading: 要逐句核對兩三句說法；難題情境較長；不用讀圖表。
+  calc: 一兩步：dB 相加、換成 10 的次方；難題再相除，答案用 ×10^ 鍵輸入。
+  background: 不需要題目以外的背景。
 status: 審核中
 drafted:
   by: Claude（Agent）

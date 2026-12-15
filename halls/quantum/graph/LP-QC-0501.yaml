@@ -34,8 +34,82 @@ starts: []
 backbone:
 - PR-04
 - WY-03
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  ask: 衰減器削掉的那一部分訊號功率，最後跑去哪裡？
+  options:
+  - 被擋回去，送回室溫儀器
+  - 在衰減器那一層變成熱
+  - 就這樣消失，什麼都不剩
+  answer: 1
+  distractors:
+    0: M2
+    2: M3
+  why: 衰減器是一小段會吸收微波的電阻，吃掉的功率就在它那一層變成熱。它不是把訊號擋回去，能量也不會憑空消失。
+- level: 中
+  ask: 衰減器為什麼要分好幾層放，不全放在最冷的混合室？
+  options:
+  - 削掉的功率變成熱，混合室帶不走
+  - 衰減器到了最冷的地方會失去作用
+  - 分好幾層放，雜訊反而削得更乾淨
+  answer: 0
+  distractors:
+    1: M4
+    2: M5
+  why: 全放在混合室雜訊最低，但被吃掉的功率全在混合室變成熱，而混合室只帶得走十幾微瓦。分層放，是讓上面比較會散熱的層分擔發熱。衰減器在低溫照樣有效。
+- level: 難
+  scene: 5 GHz 時，300 K 的線上約有 1,250 個雜訊光子；4 K 以上時，雜訊光子數大約和溫度成正比。
+  ask: 如果衰減器全放在 4 K 層，下面都不放，晶片上的雜訊壓得到 0.01 個光子以下嗎？
+  options:
+  - 不行：4 K 那顆自己就約 17 個
+  - 可以：前面已削到約 0.01 個
+  - 可以：4 K 夠冷，雜訊幾乎是零
+  answer: 0
+  unit: 個
+  vars:
+    f:
+      value: 5
+      unit: GHz
+      from: u4.params
+    Th:
+      value: 300
+      unit: K
+      from: u4.params
+    n0:
+      value: 1250
+      unit: 個
+      from: F-QC-0028
+    T:
+      value: 4
+      unit: K
+      from: 情境
+    goal:
+      value: 0.01
+      unit: 個
+      from: 情境
+  calc: n0*T/Th
+  distractors:
+    1: M1
+    2: M6
+  why: 衰減器自己會發出它所在溫度的雜訊：1,250 × 4 ÷ 300 ≈ 17 個，比目標多上千倍。前面削得再乾淨，最後一顆加回來的雜訊還在；4 K 對 5 GHz 的光子來說還不夠冷。
+misconceptions:
+- id: M1
+  text: 衰減器只會擋掉雜訊，自己不會發出雜訊。
+- id: M2
+  text: 衰減器像一道牆，削掉的訊號會被擋回去。
+- id: M3
+  text: 被削掉的訊號就消失了，不會變成熱。
+- id: M4
+  text: 衰減器到了很冷的地方，就會失去作用。
+  seen_in: u4.see[1].gaps[0].opts[2]
+- id: M5
+  text: 分成越多層放，雜訊就削得越乾淨。
+- id: M6
+  text: 4 K 已經非常冷，熱雜訊幾乎是零。
+measures_other:
+  reading: 題目短；難題要讀懂「4 K 以上和溫度成正比」這個條件；不用讀圖表。
+  calc: 易、中題不用算；難題一步比例（1,250 × 4 ÷ 300），心算或用計算機。
+  background: 要知道衰減器會發出它所在溫度的雜訊、吃掉的功率變成熱（頁面教的）；三題都沒有用到 dB，也沒有用到光子能量 hf。
 status: 審核中
 drafted:
   by: Claude（Agent）

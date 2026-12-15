@@ -28,8 +28,67 @@ starts: []
 backbone:
 - PR-05
 - WY-04
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 有一顆量子位元，今天每個閘的出錯機率是放行規格的兩倍。值班的人沒處理，照常放行。
+  ask: 這樣做，最直接的後果是什麼？
+  options:
+  - 使用者拿到錯更多的結果卻不知道
+  - 這顆量子位元會被用到磨損壞掉
+  - 不會怎樣，它明天自己就會變好
+  answer: 0
+  distractors:
+    1: M2
+    2: M3
+  why: 放行規格守的是使用者拿到的結果；照常放行，錯誤加倍卻沒人知道。量子位元不會因為被使用而磨損；缺陷也許會飄走，但不能拿使用者的結果去賭。
+- level: 中
+  scene: 一顆量子位元被標記避開，每小時重量一次 T1。放行規格：每個閘因 T1 出錯低於 0.03%；閘時間 18 ns。
+  ask: 它的 T1 至少要回到幾 μs，才能重新放行？
+  answer: 60
+  unit: μs
+  vars:
+    spec:
+      value: 0.03
+      unit: '%'
+      from: 情境
+    tg:
+      value: 18
+      unit: ns
+      from: 情境
+  calc: tg/spec
+  why: 出錯機率 ≈ 閘時間 ÷ T1，要低於 0.03%：T1 要大於 18 ns ÷ 0.0003 = 60,000 ns = 60 μs。
+- level: 難
+  scene: 有一顆量子位元的 T1 掉了一半，超出規格。它可以調頻，調開後重新校正約兩小時。下午的實驗四小時後開始，要用到全部 20 顆。
+  ask: 現在該怎麼處置這一顆？
+  options:
+  - 標記避開，把工作改派給其他顆
+  - 照常放行，錯誤只多一點沒關係
+  - 立刻調開頻率，趕在實驗前校正好
+  answer: 2
+  vars:
+    n_qb:
+      value: 20
+      unit: 顆
+      from: 情境
+  distractors:
+    0: M4
+    1: M1
+  why: 實驗要用到全部 20 顆，避開它就跑不了；照常放行，使用者會拿到錯誤加倍的結果。它能調頻，校正兩小時趕得上四小時後的實驗。
+misconceptions:
+- id: M1
+  text: 只超出規格一點點，照常放行，使用者也不會在意。
+- id: M2
+  text: 一直用一顆變差的量子位元，會把它磨損、壞得更快。
+  seen_in: u5.see[1].gaps[0].opts[2]
+- id: M3
+  text: 量子位元變差，明天自己就會變好，不必處理。
+  seen_in: u5.dec.gaps[0].opts[1]
+- id: M4
+  text: 先標記、避開永遠是第一步，不管有沒有別的量子位元能接手。
+measures_other:
+  reading: 情境兩三句，要從中找出哪些條件不能讓步；不用讀圖表。
+  calc: 易、難題不用算；中題兩步（% 換成小數再相除，ns 換 μs）。
+  background: 要記得頁面上三個做法（標記避開、調開頻率、照常放行）各自的代價；中題要知道出錯機率約是「閘時間 ÷ T1」。
 status: 審核中
 drafted:
   by: Claude（Agent）

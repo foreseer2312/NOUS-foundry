@@ -26,8 +26,87 @@ starts: []
 backbone:
 - PR-05
 - WY-04
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 閘時間不變，T1 從 100 μs 掉到 50 μs。
+  ask: 每個閘因 T1 出錯的機率會怎樣？
+  options:
+  - 變成原來的兩倍
+  - 減成原來的一半
+  - 幾乎不會改變
+  answer: 0
+  vars:
+    T1y:
+      value: 100
+      unit: μs
+      from: T6
+    T1t:
+      value: 50
+      unit: μs
+      from: T6
+  distractors:
+    1: M1
+    2: M2
+  why: 每個閘出錯的機率約是「閘時間 ÷ T1」，T1 在分母：T1 減半，出錯的機率加倍。
+- level: 中
+  scene: 普林斯頓大學的團隊，把超導量子位元的 T1 最長做到 1.68 ms。
+  ask: 用這樣的量子位元做一個 20 ns 的閘，因 T1 出錯的機率約幾 %？
+  answer: 0.00119
+  unit: '%'
+  vars:
+    T1:
+      value: 1.68
+      unit: ms
+      from: F-QC-0012
+    tg:
+      value: 20
+      unit: ns
+      from: T4
+  calc: tg/T1
+  why: 1.68 ms = 1,680,000 ns；20 ÷ 1,680,000 ≈ 1.2 × 10⁻⁵，也就是約 0.0012%，比 T1 = 50 μs 時的 0.04% 小三十幾倍。
+- level: 難
+  scene: A 顆：T1 = 0.2 ms，閘時間 50 ns。B 顆：T1 = 40 μs，閘時間 10 ns。
+  ask: 哪一顆每個閘因 T1 出錯的機率比較低？
+  options:
+  - 兩顆差不多，一樣低
+  - A 比較低：T1 長很多
+  - B 比較低：閘快很多
+  answer: 0
+  vars:
+    TA:
+      value: 0.2
+      unit: ms
+      from: 情境
+    gA:
+      value: 50
+      unit: ns
+      from: 情境
+    TB:
+      value: 40
+      unit: μs
+      from: 情境
+    gB:
+      value: 10
+      unit: ns
+      from: 情境
+  distractors:
+    1: M3
+    2: M4
+  why: A：50 ns ÷ 200,000 ns = 0.025%；B：10 ns ÷ 40,000 ns = 0.025%，一樣。只看 T1 或只看閘時間，都會判斷錯。
+misconceptions:
+- id: M1
+  text: T1 減半，每個閘出錯的機率也跟著減半。
+  seen_in: u5.fix.memo[2]
+- id: M2
+  text: 閘時間沒變，每個閘出錯的機率就不會變。
+- id: M3
+  text: 出錯機率只看 T1：T1 越長的那顆一定越好。
+- id: M4
+  text: 出錯機率只看閘時間：閘越快的那顆一定越好。
+measures_other:
+  reading: 題目一兩句；難題要讀兩顆的數據，不用讀圖表。
+  calc: 中、難題兩三步：ms、μs 換成 ns，再相除、換成百分比；答案用 ×10^ 鍵輸入。
+  background: 要知道出錯機率約是「閘時間 ÷ T1」（頁面教的）；中題的 1.68 ms 引自事實卡，不需要其他背景。
 status: 審核中
 drafted:
   by: Claude（Agent）

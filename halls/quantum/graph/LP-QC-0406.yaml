@@ -33,8 +33,77 @@ starts: []
 backbone:
 - PR-01
 - WY-01
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  ask: 關於混合室的溫度，下面哪一句說錯了？
+  options:
+  - 溫度變成兩倍，熱負載也只變成兩倍
+  - 進來的熱越多，混合室停的溫度越高
+  - 溫度越高，冷凍機能帶走的熱越多
+  answer: 0
+  distractors:
+    1: M3
+    2: M2
+  why: 冷卻功率和 T² 成正比，溫度要變兩倍，熱負載得變四倍。另外兩句都對：熱越多，平衡點越高；溫度越高，帶得走的熱越多。
+- level: 中
+  scene: 交接筆記寫：「熱負載從 12 μW 加到 27 μW，所以混合室的溫度也會變成 2.25 倍。」
+  ask: 冷卻功率和 T² 成正比。混合室的溫度其實會變成原來的幾倍？
+  answer: 1.5
+  unit: 倍
+  vars:
+    L1:
+      value: 12
+      unit: μW
+      from: 情境
+    L2:
+      value: 27
+      unit: μW
+      from: 情境
+    r_claim:
+      value: 2.25
+      from: 情境
+  calc: sqrt(L2/L1)
+  why: 27 ÷ 12 = 2.25 是熱負載的倍數；溫度只跟著開根號：√2.25 = 1.5 倍。筆記把溫度當成和熱負載成正比。
+- level: 難
+  scene: 一台冷凍機 20 mK 時帶得走 16 μW，冷卻功率和 T² 成正比。拆了幾條線後，熱負載降到 4 μW。
+  ask: 交接筆記記了三句。哪一句說錯了？
+  options:
+  - 熱負載只剩四分之一，溫度卻只降到一半
+  - 降溫之後，冷凍機帶得走的熱也跟著變少
+  - 停在約 10 mK 時，冷卻功率比 16 μW 大
+  answer: 2
+  unit: mK
+  vars:
+    Ts:
+      value: 20
+      unit: mK
+      from: u3.params
+    P0:
+      value: 16
+      unit: μW
+      from: 情境
+    L:
+      value: 4
+      unit: μW
+      from: 情境
+  calc: Ts*sqrt(L/P0)
+  distractors:
+    0: M1
+    1: M2
+  why: 20 × √(4 ÷ 16) = 10 mK，溫度的數字對；但停住時冷卻功率剛好等於熱負載 4 μW，比 16 μW 小。前兩句都對：熱剩 1/4，溫度剩 √(1/4) = 1/2；越冷帶得走越少。
+misconceptions:
+- id: M1
+  text: 溫度和熱負載成正比：熱負載少一半，溫度也少一半。
+  seen_in: u3.fix.memo[2]
+- id: M2
+  text: 越冷，冷凍機越能帶走熱；冷卻能力不會隨溫度下降。
+- id: M3
+  text: 混合室的溫度是冷凍機設定好的，和進來的熱多少無關。
+  seen_in: u3.see[1].gaps[0].opts[1]
+measures_other:
+  reading: 要逐句核對兩三句說法；題目短，不用讀圖表。
+  calc: 易題不用算；中、難題一兩步（相除、開根號，用 √( 鍵）。
+  background: 易題要記得頁面教的 T² 關係；中、難題題目都寫了，不需要其他背景。
 status: 審核中
 drafted:
   by: Claude（Agent）

@@ -44,8 +44,106 @@ starts: []
 backbone:
 - PR-04
 - WY-03
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 總衰減越多，晶片上的雜訊就越低。
+  ask: 那為什麼不乾脆把總衰減加到 100 dB？
+  options:
+  - 混合室一定會多出很多的熱
+  - 室溫儀器得送出強得多的訊號
+  - 雜訊反而會比原本還要多
+  answer: 1
+  vars:
+    A:
+      value: 100
+      from: 情境
+  distractors:
+    0: M1
+    2: M2
+  why: 晶片要的脈衝功率是固定的；比 60 dB 多 40 dB，室溫就得多送 10⁴ 倍，儀器送不出來。多的衰減可以放在上層，混合室不一定更熱；多加衰減也不會讓雜訊變多。
+- level: 中
+  scene: 到晶片的脈衝要 0.25 nW；混合室每條線送脈衝時，發熱要低於 50 nW。甲：三層各 20 dB。乙：4 K 層 20、0.1 K 層 10、混合室 30 dB。
+  ask: 哪一種配法比較合適？
+  options:
+  - 甲：混合室的發熱壓得住
+  - 乙：最後一段多，雜訊更低
+  - 都行：兩種的總衰減一樣
+  answer: 0
+  vars:
+    P:
+      value: 0.25
+      unit: nW
+      from: u4.params
+    H:
+      value: 50
+      unit: nW
+      from: 情境
+    A:
+      value: 20
+      from: F-QC-0013
+    Ta:
+      value: 4
+      unit: K
+      from: 情境
+    Tb:
+      value: 0.1
+      unit: K
+      from: 情境
+    A_mid:
+      value: 10
+      from: 情境
+    A_mxc:
+      value: 30
+      from: 情境
+  distractors:
+    1: M3
+    2: M4
+  why: 混合室那顆吃掉的功率 ≈ 0.25 nW × 它的倍數。甲：20 dB → 約 25 nW，低於 50 nW；乙：30 dB → 約 250 nW，超過五倍。總衰減一樣，熱卻落在不同的層。
+- level: 難
+  scene: 每條線照 4 K、0.1 K、混合室各 20 dB 配，到晶片的脈衝 0.25 nW。19 μW 的冷卻功率裡，只能撥 1 μW 給這些線的脈衝發熱。
+  ask: 如果每條線都一直在送脈衝，最多能接幾條線？
+  answer: 40
+  unit: 條
+  vars:
+    Ta:
+      value: 4
+      unit: K
+      from: 情境
+    Tb:
+      value: 0.1
+      unit: K
+      from: 情境
+    A:
+      value: 20
+      from: F-QC-0013
+    P:
+      value: 0.25
+      unit: nW
+      from: u4.params
+    Pc:
+      value: 19
+      unit: μW
+      from: F-QC-0013
+    Bud:
+      value: 1
+      unit: μW
+      from: 情境
+  calc: floor(Bud/(P*(10**(A/10) - 1)))
+  why: 每條線進混合室那顆的功率是 0.25 × 100 = 25 nW，其中約 24.75 nW 變成熱。1 μW = 1,000 nW，1,000 ÷ 24.75 ≈ 40.4，最多接 40 條。
+misconceptions:
+- id: M1
+  text: 混合室的發熱看總衰減：總 dB 越多，混合室就越熱。
+- id: M2
+  text: 衰減器串越多，每顆都加雜訊，雜訊反而變多。
+- id: M3
+  text: 只要雜訊壓得低，最後一段衰減越多越好，不必管發熱。
+  seen_in: u4.dec.gaps[0].opts[1]
+- id: M4
+  text: 只要總 dB 一樣，三層怎麼分配都一樣。
+measures_other:
+  reading: 中、難題情境較長（要比較兩種配法、讀預算條件），不用讀圖表。
+  calc: 易題不用算；中題兩步（dB 換倍數、乘 0.25）；難題三四步，要 μW 換 nW、相除、取整數。
+  background: 要知道衰減器吃掉的功率就地變成熱、晶片要的功率固定（頁面教的）；不需要其他背景。
 status: 審核中
 drafted:
   by: Claude（Agent）

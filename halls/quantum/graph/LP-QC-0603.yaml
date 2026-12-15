@@ -37,8 +37,111 @@ starts:
 backbone:
 - PR-05
 - WY-04
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  ask: 推到 1 之後等 70 μs，剛好還有 37% 在 1。這顆的 T1 約幾 μs？
+  answer: 70
+  unit: μs
+  vars:
+    t:
+      value: 70
+      unit: μs
+      from: 情境
+    P:
+      value: 37
+      unit: '%'
+      from: 情境
+  calc: -t/ln(P)
+  why: 每過一個 T1 剩約 37%（1 ÷ e），所以剩 37% 的那個等待時間就是 T1：約 70 μs。
+- level: 中
+  scene: 一顆量子位元推到 1，等了 35 μs 之後，留在 1 的比例剛好掉到一半。
+  ask: 它的 T1 大約是多少？
+  options:
+  - 約 50 μs
+  - 約 35 μs
+  - 約 70 μs
+  answer: 0
+  unit: μs
+  vars:
+    t:
+      value: 35
+      unit: μs
+      from: 情境
+    P:
+      value: 0.5
+      from: 情境
+    w_lin:
+      value: 70
+      unit: μs
+      from: 情境
+  calc: -t/ln(P)
+  distractors:
+    1: M1
+    2: M2
+  why: 剩一半的時間約是 0.69 個 T1，所以 T1 ≈ 35 ÷ 0.69 ≈ 50 μs。35 μs 是把 T1 當成剩一半的時間；70 μs 是以為直線往下掉，兩倍時間就掉光。
+- level: 難
+  scene: A 顆：等 25 μs 剩 60%（ln 0.6 ≈ −0.51）。B 顆：等 60 μs 剩 40%（ln 0.4 ≈ −0.92）。
+  ask: 哪一顆的 T1 比較長？大約多少？
+  options:
+  - B 比較長，約 65 μs
+  - A 比較長，約 49 μs
+  - B 比較長，約 150 μs
+  answer: 0
+  unit: μs
+  vars:
+    tA:
+      value: 25
+      unit: μs
+      from: 情境
+    PA:
+      value: 60
+      unit: '%'
+      from: 情境
+    pA:
+      value: 0.6
+      from: 情境
+    lnA:
+      value: -0.51
+      from: 情境
+    tB:
+      value: 60
+      unit: μs
+      from: 情境
+    PB:
+      value: 40
+      unit: '%'
+      from: 情境
+    pB:
+      value: 0.4
+      from: 情境
+    lnB:
+      value: -0.92
+      from: 情境
+    w_A:
+      value: 49
+      unit: μs
+      from: 情境
+    w_noln:
+      value: 150
+      unit: μs
+      from: 情境
+  calc: -tB/ln(PB)
+  distractors:
+    1: M3
+    2: 算錯
+  why: A：25 ÷ 0.51 ≈ 49 μs；B：60 ÷ 0.92 ≈ 65 μs，B 比較長。A 剩得多，只是因為等得短；150 μs 是忘了取 ln，直接 60 ÷ 0.4。
+misconceptions:
+- id: M1
+  text: T1 就是剩一半的時間。
+  seen_in: u5.see[0].gaps[0].opts[1]
+- id: M2
+  text: 留在 1 的比例是直線往下掉，掉光的時間就是 T1。
+- id: M3
+  text: 剩下的比例越高，T1 就越長，不用管等了多久。
+measures_other:
+  reading: 題目一兩句，不用讀圖表；難題要分別讀兩顆的數據。
+  calc: 易題一步（認出 37%）；中題一步（除以 0.69）；難題兩次除法（ln 值題目已給）。
+  background: 要記得頁面教的「每過一個 T1 剩約 37%」「剩一半約是 0.69 個 T1」；題目沒有給公式。
 status: 審核中
 drafted:
   by: Claude（Agent）

@@ -27,8 +27,89 @@ starts: []
 backbone:
 - PR-05
 - WY-04
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 同一個等待時間，重複量了 1,000 次。
+  ask: 其中 820 次量到 1。還在 1 的機率約是多少？
+  options:
+  - 約 18%
+  - 約 100%
+  - 約 82%
+  answer: 2
+  unit: '%'
+  vars:
+    Ntot:
+      value: 1000
+      unit: 次
+      from: 情境
+    k:
+      value: 820
+      unit: 次
+      from: 情境
+    w_zero:
+      value: 18
+      unit: '%'
+      from: 情境
+    w_one:
+      value: 100
+      unit: '%'
+      from: 情境
+  calc: k/Ntot
+  distractors:
+    0: 算錯
+    1: M1
+  why: 機率是很多次裡量到 1 的比例：820 ÷ 1,000 = 82%。18% 算成了量到 0 的比例；100% 是以為只要量到過 1，就代表一定在 1。
+- level: 中
+  scene: 推到 1、等一段時間，只量一次，結果是 0。
+  ask: 有人據此說：「這顆的 T1 很短。」這樣判斷可以嗎？
+  options:
+  - 可以：掉下來了，代表撐不久
+  - 不行：再量一次，兩次一樣才算
+  - 不行：只量一次，看不出比例
+  answer: 2
+  distractors:
+    0: M1
+    1: M3
+  why: 每次量只會得到 0 或 1，掉下來可能只是這一次碰上了；要在同一個等待時間重複幾千次，比例才穩。兩次一樣也還是太少。
+- level: 難
+  scene: 同一個等待時間，第一輪量 10 次，有 7 次是 1；第二輪量 10 次，只有 5 次是 1。
+  ask: 兩輪差這麼多，最合理的解釋是？
+  options:
+  - 這幾秒內它的 T1 真的變短了
+  - 量太多次，把量子位元磨損了
+  - 每輪次數太少，比例本來就會跳
+  answer: 2
+  vars:
+    n:
+      value: 10
+      unit: 次
+      from: 情境
+    a:
+      value: 7
+      unit: 次
+      from: 情境
+    b:
+      value: 5
+      unit: 次
+      from: 情境
+  distractors:
+    0: M4
+    1: M2
+  why: 只量 10 次，就像丟 10 次硬幣，七次和五次都很常見；量幾千次，比例才穩。T1 確實會變，但要次數夠多才看得出來；量測也不會磨損量子位元。
+misconceptions:
+- id: M1
+  text: 量一次就知道機率：量到 1，就代表它百分之百還在 1。
+- id: M2
+  text: 量太多次，會把量子位元磨損。
+  seen_in: u5.see[1].gaps[0].opts[2]
+- id: M3
+  text: 量兩三次結果都一樣，就能確定，不必量幾千次。
+- id: M4
+  text: 量到的比例有起伏，就代表 T1 真的變了。
+measures_other:
+  reading: 題目一兩句，不用讀圖表。
+  calc: 易題一步除法（820 ÷ 1,000）；中、難題不用算。
+  background: 要知道每次量測只得到 0 或 1（先備 LP-QC-0101）；不需要其他背景。
 status: 審核中
 drafted:
   by: Claude（Agent）

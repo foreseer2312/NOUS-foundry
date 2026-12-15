@@ -33,8 +33,92 @@ starts: []
 backbone:
 - PR-01
 - WY-01
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 混合室停在 22 mK，規格是 20 mK 以下。
+  ask: 會議上有三個提議。哪一個真的能讓混合室降溫？
+  options:
+  - 把冷凍機的溫度設定調低
+  - 多接幾條金屬線幫它散熱
+  - 減少進到混合室的熱
+  answer: 2
+  vars:
+    T:
+      value: 22
+      unit: mK
+      from: 情境
+    Ts:
+      value: 20
+      unit: mK
+      from: u3.params
+  distractors:
+    0: M1
+    1: M2
+  why: 混合室停在「進來的熱 = 帶走的熱」的地方，要降溫就得減少進來的熱。溫度不是設定出來的；從較熱的層多接金屬線，只會多帶熱進來。
+- level: 中
+  scene: 加了 24 條新線，混合室停在 22.5 mK（規格 20 mK 以下）。拆掉一半新線，今天就能回到規格內。
+  ask: 下一版晶片只用得到其中一半，明天就要上機。先怎麼做？
+  options:
+  - 拆掉用不到的那一半新線
+  - 全部換線材，重做熱錨定
+  - 把衰減器移到上一層去
+  answer: 0
+  vars:
+    n:
+      value: 24
+      unit: 條
+      from: u3.params
+    T:
+      value: 22.5
+      unit: mK
+      from: u3.params
+    Ts:
+      value: 20
+      unit: mK
+      from: u3.params
+  distractors:
+    1: M4
+    2: M3
+  why: 用不到的線拆掉，等於沒有代價，今天就回到規格。換線材要回溫、拆裝、再降溫約一週，趕不上明天；衰減器上移會讓熱雜訊漏下來，相干時間變差。
+- level: 難
+  scene: 一台冷凍機 20 mK 時帶得走 19 μW。現在熱負載 23.3 μW，新線每條帶進 0.5 μW。
+  ask: 只靠拆新線，至少要拆幾條，混合室才回得到 20 mK 以下？
+  answer: 9
+  unit: 條
+  vars:
+    Ts:
+      value: 20
+      unit: mK
+      from: F-QC-0013
+    P0:
+      value: 19
+      unit: μW
+      from: F-QC-0013
+    L:
+      value: 23.3
+      unit: μW
+      from: 情境
+    q:
+      value: 0.5
+      unit: μW
+      from: T2
+  calc: ceiling((L - P0)/q)
+  why: 要回到 20 mK 以下，熱負載不能超過 20 mK 時帶得走的 19 μW：要少掉 23.3 − 19 = 4.3 μW。4.3 ÷ 0.5 = 8.6，條數只能往上取：至少 9 條（拆 8 條還剩 19.3 μW，不夠）。
+misconceptions:
+- id: M1
+  text: 冷凍機的溫度是設定出來的，把設定調低就降得下去。
+  seen_in: u3.see[1].gaps[0].opts[1]
+- id: M2
+  text: 金屬導熱好，多接幾條線能幫混合室散熱。
+- id: M3
+  text: 把衰減器移到上一層，只是少一點熱，沒有別的代價。
+  seen_in: u3.dec.gaps[0].opts[1]
+- id: M4
+  text: 換線材是最徹底的做法，不管時間多趕都該選它。
+measures_other:
+  reading: 題目兩三句，要從情境看出哪個條件不能讓步；不用讀圖表。
+  calc: 易、中題不用算；難題兩步（減法、除法），再無條件進位。
+  background: 中題要記得頁面上三個做法各自的代價（換線材約一週、衰減器上移傷相干時間、拆線少了可用的線），題目沒有重寫；難題要知道「回到 20 mK 以下 = 熱負載不超過 19 μW」。
 status: 審核中
 drafted:
   by: Claude（Agent）

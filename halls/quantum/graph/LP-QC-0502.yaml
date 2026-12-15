@@ -1,5 +1,5 @@
 id: LP-QC-0502
-name: 用 dB 算得出雜訊或功率被削到剩多少
+name: 算得出經過幾 dB 衰減後，雜訊或功率剩多少
 type: 能力指標
 hall: quantum
 unit: u4
@@ -32,9 +32,79 @@ starts:
 backbone:
 - PR-04
 - WY-03
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  ask: 一顆 20 dB 和一顆 10 dB 的衰減器串在一起，功率剩原來的多少？
+  options:
+  - 三十分之一
+  - 千分之一
+  - 一百一十分之一
+  answer: 1
+  vars:
+    A:
+      value: 20
+      from: F-QC-0013
+    B:
+      value: 10
+      from: 情境
+  distractors:
+    0: M1
+    2: M2
+  why: 20 + 10 = 30 dB，是 10 × 10 × 10 = 1,000 倍，功率剩千分之一。三十分之一是把 dB 當成倍數；一百一十分之一是把 100 倍和 10 倍相加。
+- level: 中
+  scene: 室溫的儀器送出 100 μW 的脈衝，一路經過總共 60 dB 的衰減。
+  ask: 到晶片時，脈衝功率剩幾 nW？
+  answer: 0.1
+  unit: nW
+  vars:
+    P:
+      value: 100
+      unit: μW
+      from: 情境
+    A:
+      value: 60
+      from: F-QC-0013
+  calc: P/10**(A/10)
+  why: 60 dB = 10⁶ 倍：100 μW ÷ 10⁶ = 10⁻⁴ μW；1 μW = 1,000 nW，所以是 0.1 nW。
+- level: 難
+  scene: 到晶片的脈衝是 0.25 nW。衰減器由上而下：4 K 層、0.1 K 層、混合室各 20 dB。
+  ask: 送脈衝時，0.1 K 層那顆衰減器吃掉約幾 nW？
+  answer: 2475
+  unit: nW
+  vars:
+    P:
+      value: 0.25
+      unit: nW
+      from: u4.params
+    A:
+      value: 20
+      from: F-QC-0013
+    Ta:
+      value: 4
+      unit: K
+      from: 情境
+    Tb:
+      value: 0.1
+      unit: K
+      from: 情境
+  calc: P*(10**(A/5) - 10**(A/10))
+  why: 往回推：混合室那顆的輸入是 0.25 × 100 = 25 nW，這就是 0.1 K 那顆送出來的；它的輸入再 100 倍，是 2,500 nW。吃掉的是 2,500 − 25 ≈ 2,475 nW（約 2.5 μW），就地變成熱。
+misconceptions:
+- id: M1
+  text: dB 就是倍數：20 dB 就是 20 倍。
+  seen_in: u4.num[0].gaps[0].cards[1]
+- id: M2
+  text: 幾段串在一起，倍數也是相加。
+  seen_in: u4.start.o[0]
+measures_other:
+  reading: 題目一兩句，不用讀圖表；難題要分清楚三顆衰減器的先後。
+  calc: 一到四步：dB 換成 10 的次方、相乘相除；中題要 μW 換 nW；答案用 ×10^ 鍵輸入。
+  background: 難題要知道衰減器吃掉的功率就地變成熱（頁面教的）；不需要其他背景。
 status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-15'
+renamed:
+- from: 用 dB 算得出雜訊或功率被削到剩多少
+  at: '2026-12-15'
+  why: G3：名稱要以做得到的事開頭（算得出…）

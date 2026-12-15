@@ -32,8 +32,78 @@ starts: []
 backbone:
 - PR-01
 - WY-01
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 冷卻功率和溫度的平方成正比。
+  ask: 熱負載變成原來的 9 倍，混合室的溫度會變成原來的幾倍？
+  options:
+  - 約 9 倍
+  - 約 81 倍
+  - 約 3 倍
+  answer: 2
+  unit: 倍
+  vars:
+    r:
+      value: 9
+      from: 情境
+    w_sq:
+      value: 81
+      from: 情境
+  calc: sqrt(r)
+  distractors:
+    0: M1
+    1: M2
+  why: 停住時冷卻功率要等於熱負載，冷卻功率要變 9 倍，溫度只要變 √9 = 3 倍。9 倍是當成溫度和熱負載成正比；81 倍是把 9 倍又平方了一次。
+- level: 中
+  scene: 這台冷凍機在 20 mK 時能帶走 19 μW，冷卻功率和 T² 成正比。
+  ask: 熱負載降到 9.5 μW 時，混合室的溫度會是幾 mK？
+  answer: 14.14
+  unit: mK
+  vars:
+    T0:
+      value: 20
+      unit: mK
+      from: F-QC-0013
+    P0:
+      value: 19
+      unit: μW
+      from: F-QC-0013
+    L:
+      value: 9.5
+      unit: μW
+      from: 情境
+  calc: T0*sqrt(L/P0)
+  why: 平衡時 19 × (T ÷ 20)² = 9.5，T = 20 × √(9.5 ÷ 19) = 20 × √0.5 ≈ 14.1 mK。熱負載少一半，溫度只降到約 0.7 倍，不是 10 mK。
+- level: 難
+  scene: 上週熱負載 10 μW 時，混合室停在 0.015 K。這週多接了線，熱負載變成 14.4 μW。冷卻功率和 T² 成正比。
+  ask: 這週混合室會停在幾 mK？
+  answer: 18
+  unit: mK
+  vars:
+    L1:
+      value: 10
+      unit: μW
+      from: 情境
+    Ta:
+      value: 0.015
+      unit: K
+      from: 情境
+    L2:
+      value: 14.4
+      unit: μW
+      from: 情境
+  calc: Ta*sqrt(L2/L1)
+  why: 上週的讀數本身就是一個平衡點：0.015 K = 15 mK。熱負載變 14.4 ÷ 10 = 1.44 倍，溫度變 √1.44 = 1.2 倍：15 × 1.2 = 18 mK。
+misconceptions:
+- id: M1
+  text: 溫度和熱負載成正比：熱負載變幾倍，溫度就變幾倍。
+  seen_in: u3.fix.memo[2]
+- id: M2
+  text: 冷卻功率跟著 T² 走，所以溫度要乘上熱負載倍數的平方。
+measures_other:
+  reading: 題目兩三句，不用讀圖表；難題要先看出上週的讀數就是一個平衡點。
+  calc: 兩三步：相除、開根號（√( 鍵）、相乘；難題多一步 K 換 mK。
+  background: 不需要題目以外的背景；「冷卻功率和 T² 成正比」三題都寫了。
 status: 審核中
 drafted:
   by: Claude（Agent）

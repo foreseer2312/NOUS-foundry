@@ -43,8 +43,101 @@ starts: []
 backbone:
 - PR-05
 - WY-04
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  ask: 這份校正筆記裡，哪一句說錯了？
+  options:
+  - 等半個 T1，剛好還剩一半沒掉下來
+  - 比例一開始掉得快，後來越來越慢
+  - T1 越短，每個閘就越容易出錯
+  answer: 0
+  distractors:
+    1: M1
+    2: M3
+  why: 等半個 T1 還剩 e^(−0.5) ≈ 61%，不是一半；剩一半要等約 0.69 個 T1。另外兩句都對。
+- level: 中
+  scene: 筆記寫：「昨天 T1 = 100 μs，每個閘出錯約 0.02%；今天 T1 掉到 40 μs，所以出錯降到約 0.008%。」閘時間沒變。
+  ask: 今天每個閘因 T1 出錯，其實約幾 %？
+  answer: 0.05
+  unit: '%'
+  vars:
+    T1y:
+      value: 100
+      unit: μs
+      from: T6
+    ey:
+      value: 0.02
+      unit: '%'
+      from: 情境
+    T1t:
+      value: 40
+      unit: μs
+      from: 情境
+    w_claim:
+      value: 0.008
+      unit: '%'
+      from: 情境
+  calc: ey*T1y/T1t
+  why: 出錯機率約是閘時間 ÷ T1，T1 在分母：T1 變成 0.4 倍，出錯變成 2.5 倍，0.02% × 2.5 = 0.05%。筆記把方向弄反了。
+- level: 難
+  scene: 這顆量子位元：T1 = 100 μs，閘時間 20 ns。
+  ask: 筆記裡記了三件事。哪一件記錯了？
+  options:
+  - 20 ns 的閘，因 T1 出錯約 0.02%
+  - 等 200 μs，還有約 14% 沒掉下來
+  - 等 40 μs 剩 67%，等 80 μs 剩 34%
+  answer: 2
+  unit: '%'
+  vars:
+    T1:
+      value: 100
+      unit: μs
+      from: T6
+    tg:
+      value: 20
+      unit: ns
+      from: T4
+    t:
+      value: 40
+      unit: μs
+      from: 情境
+    e_ok:
+      value: 0.02
+      unit: '%'
+      from: 情境
+    t2:
+      value: 200
+      unit: μs
+      from: 情境
+    p2:
+      value: 14
+      unit: '%'
+      from: 情境
+    t3:
+      value: 80
+      unit: μs
+      from: 情境
+    p3_claim:
+      value: 34
+      unit: '%'
+      from: 情境
+  calc: exp(-t/T1)
+  distractors:
+    0: 算錯
+    1: M2
+  why: 等 40 μs 剩 e^(−0.4) ≈ 67% 對；但等 80 μs 是 e^(−0.8) ≈ 45%，不是 34%：指數衰減每段時間乘上同一個比例，不是減掉一樣多。另外兩句都對：20 ÷ 100,000 = 0.02%；200 μs 是兩個 T1，e^(−2) ≈ 14%。
+misconceptions:
+- id: M1
+  text: 留在 1 的比例是直線往下掉，每段時間掉一樣多。
+- id: M2
+  text: T1 是到期時間，等兩三個 T1 就全部掉光了。
+  seen_in: u5.see[0].gaps[0].opts[2]
+- id: M3
+  text: 每個閘出錯的機率只看閘時間，和 T1 無關。
+measures_other:
+  reading: 要逐句核對筆記裡的說法；題目兩三句，不用讀圖表。
+  calc: 中題兩步比例；難題要用 e^( 鍵算兩三個值，並把 ns、μs 換成同一個單位。
+  background: 要記得頁面教的「留在 1 的機率 = e^(−t ÷ T1)」和「出錯約是閘時間 ÷ T1」；不需要其他背景。
 status: 審核中
 drafted:
   by: Claude（Agent）

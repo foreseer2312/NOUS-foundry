@@ -993,6 +993,8 @@ def check_measures(hall: str, root: Path, nodes: dict, U: dict, cfg: dict) -> li
             if lim and len(text) > lim:
                 F('G13', 'warn', f'情境＋題目 {len(text)} 字，超過{it.get("level")}的上限 {lim}：可能主要在考閱讀')
             by_calc = calc_tools(it.get('calc', ''), cfg)
+            if 'TL-0007' in linked and not re.search(r'\b(u|n|m|k|M|G)\w*\s*\*\s*10\s*\*\*\s*-?\d', it.get('calc', '')):
+                by_calc.discard('TL-0001')          # dB 換成倍數就是 10 的次方：頁面教 dB 時一起教
             by_text = detect_tools(text + ' ' + ' '.join(opts), cfg)
             for tid in sorted((by_calc | by_text) - linked):
                 high = above_floor(tid, ctry)

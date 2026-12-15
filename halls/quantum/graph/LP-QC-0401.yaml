@@ -21,8 +21,92 @@ starts:
 backbone:
 - PR-01
 - WY-01
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  ask: 稀釋冷凍機一層比一層冷。哪一層能帶走的熱最多？
+  options:
+  - 最下面、最冷的混合室
+  - 最上面、最熱的那一層
+  - 每一層都差不多一樣多
+  answer: 1
+  distractors:
+    0: M3
+    2: M1
+  why: 越冷的地方，要把熱抽走越吃力，所以越往下層帶得走的熱越少，最上面、最熱的那層帶得最多；混合室的冷卻功率還會隨溫度平方往下掉。以為最冷的最會吸熱，或每層都一樣，都忽略了「越冷越吃力」。
+- level: 中
+  scene: 這台稀釋冷凍機的混合室，20 mK 時能帶走 19 μW 的熱。
+  ask: 混合室在 40 mK 時，大約能帶走多少熱？
+  options:
+  - 約 38 μW
+  - 約 76 μW
+  - 約 19 μW
+  answer: 1
+  unit: μW
+  vars:
+    P0:
+      value: 19
+      unit: μW
+      from: F-QC-0013
+    T0:
+      value: 20
+      unit: mK
+      from: F-QC-0013
+    T:
+      value: 40
+      unit: mK
+      from: 情境
+    w_lin:
+      value: 38
+      unit: μW
+      from: 情境
+  calc: P0*(T/T0)**2
+  distractors:
+    0: M2
+    2: M1
+  why: 溫度變 2 倍，冷卻功率變 2² = 4 倍：19 × 4 = 76 μW。38 μW 是當成和溫度成正比；19 μW 是以為冷卻功率不隨溫度變。
+- level: 難
+  scene: 規格書寫：混合室在 100 mK 時，冷卻功率約 475 μW。
+  ask: 有人說：「熱負載只要低於 475 μW，混合室就能維持在 20 mK。」這句話對嗎？
+  options:
+  - 不對：降到那裡只剩約 19 μW
+  - 不對：降到那裡只剩約 95 μW
+  - 對：冷卻功率不會隨溫度改變
+  answer: 0
+  unit: μW
+  vars:
+    P100:
+      value: 475
+      unit: μW
+      from: u3.params
+    T100:
+      value: 100
+      unit: mK
+      from: 情境
+    T0:
+      value: 20
+      unit: mK
+      from: F-QC-0013
+    w_lin:
+      value: 95
+      unit: μW
+      from: 情境
+  calc: P100*(T0/T100)**2
+  distractors:
+    1: M2
+    2: M1
+  why: 20 mK 是 100 mK 的五分之一，冷卻功率剩 (1/5)² = 1/25：475 ÷ 25 = 19 μW，遠低於 475 μW。95 μW 是只除以 5，當成和溫度成正比。
+misconceptions:
+- id: M1
+  text: 冷凍機每一層的冷卻能力都差不多，溫度高低都帶得走一樣多的熱。
+  seen_in: u3.see[0].gaps[0].opts[2]
+- id: M2
+  text: 冷卻功率和溫度成正比：溫度降一半，帶得走的熱也只少一半。
+- id: M3
+  text: 越冷的地方越會吸熱，所以最冷的那一層最能帶走熱。
+measures_other:
+  reading: 題目一兩句，不用讀圖表。
+  calc: 易題不用算；中、難題一兩步心算（乘 4、除以 25），不用特殊的鍵。
+  background: 要記得頁面教的「冷卻功率大約和溫度平方成正比」，題目沒有寫出來（這正是要量的）；不需要其他背景。
 status: 審核中
 drafted:
   by: Claude（Agent）
