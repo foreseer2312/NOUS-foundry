@@ -47,7 +47,7 @@ backbone:
 measure:
 - level: 易
   scene: 總衰減越多，晶片上的雜訊就越低。
-  ask: 那為什麼不乾脆把總衰減加到 100 dB？
+  ask: 那為什麼不乾脆把總衰減加到 100 dB，多出來的都放在 4 K 層？
   options:
   - 混合室一定會多出很多的熱
   - 室溫儀器得送出強得多的訊號
@@ -56,6 +56,10 @@ measure:
   vars:
     A:
       value: 100
+      from: 情境
+    Tl:
+      value: 4
+      unit: K
       from: 情境
   distractors:
     0: M1

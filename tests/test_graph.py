@@ -317,3 +317,16 @@ def test_blind_solve_packet_and_compare(sandbox):
     assert [x['id'] for x in r['issues']] == ['LP-QC-0803.m1']
     r = graph.solve_compare('quantum', {'LP-QC-0803.m0': {'answer': 0.25}}, sandbox)  # 寫成小數、單位沒寫：差太多
     assert any(x['id'] == 'LP-QC-0803.m0' for x in r['mismatch'])
+
+
+def test_reviewed_warning_is_kept_as_info(sandbox):
+    """看過、接受的提醒（accept）降為 info，理由留在訊息裡。"""
+    import copy
+    it = copy.deepcopy(GOOD_MEASURE[0])
+    it['scene'] = '實驗室裡，學長正在檢查一支程式的閘數，順手在白板上寫下每一個閘出錯的機率，想估一估整支程式全部都對的機率會是多少。'  # 超過易的字數上限
+    f = _measure_findings(sandbox, [it, *copy.deepcopy(GOOD_MEASURE[1:])])
+    assert any(x['code'] == 'G13' and x['level'] == 'warn' for x in f)
+    it['accept'] = {'G13': '情境要兩句才完整'}
+    f = _measure_findings(sandbox, [it, *copy.deepcopy(GOOD_MEASURE[1:])])
+    assert not any(x['code'] == 'G13' and x['level'] == 'warn' for x in f)
+    assert any(x['code'] == 'G13' and '已確認：情境要兩句才完整' in x['msg'] for x in f)

@@ -77,7 +77,7 @@ measure:
   calc: EJ / EC
   why: 單位要先換成一樣：250 MHz = 0.25 GHz，14 ÷ 0.25 = 56，其實過得了 50。0.056 是直接拿 14 除以 250，GHz 和 MHz 沒有換。
 - level: 難
-  scene: 審查紀錄（EC／h ≈ 19.4 ÷ C）：甲「C = 97 fF，EC／h 約 200 MHz，非簡諧性也約 200 MHz。」乙「EJ／h = 12.5 GHz，EJ ÷ EC 約 6，不到 50。」丙「頻率約 4.27 GHz，1→2 約 4.07 GHz。」
+  scene: 同一顆的審查紀錄（EC／h ≈ 19.4 ÷ C）：甲「C = 97 fF，EC／h 約 200 MHz，非簡諧性也約 200 MHz。」乙「EJ／h = 12.5 GHz，EJ ÷ EC 約 6，不到 50。」丙「頻率約 4.27 GHz，1→2 約 4.07 GHz。」
   ask: 這三句裡，哪一句有錯？
   options:
   - 甲

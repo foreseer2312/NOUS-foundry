@@ -714,7 +714,7 @@ def spec_packet(hall: str, u: str, root: Path = ROOT) -> str:
 def unit_of(u: str | None) -> str | None:
     """題目寫的單位 → Pint 的單位；個、顆、次這類量詞與空白都是無因次。"""
     u = (u or '').strip()
-    if not u or re.fullmatch(r'[個顆次步道條層倍輪人台]+', u):
+    if not u or re.fullmatch(r'[個顆次步道條層倍輪人台]+|無|none|-', u):
         return None
     for zh, en in (('毫秒', 'ms'), ('微秒', 'us'), ('奈秒', 'ns'), ('秒', 's'), ('分鐘', 'min'), ('小時', 'hour'),
                    ('天', 'day'), ('年', 'year')):
@@ -896,7 +896,12 @@ def check_measures(hall: str, root: Path, nodes: dict, U: dict, cfg: dict) -> li
         asks = []
         for k, it in enumerate(items):
             w = f'{lid}.measure[{k}]（{it.get("level", "?")}）'
-            F = lambda code, level, msg: out.append(_f(code, level, w, msg))
+            acc = it.get('accept') or {}       # 看過、接受的提醒：{代碼: 理由}，降為 info
+
+            def F(code, level, msg, w=w, acc=acc):
+                if level == 'warn' and acc.get(code):
+                    level, msg = 'info', f'{msg}（已確認：{acc[code]}）'
+                out.append(_f(code, level, w, msg))
             opts = it.get('options') or []
             text = f'{it.get("scene", "")} {it.get("ask", "")}'.strip()
             if not it.get('ask'):
