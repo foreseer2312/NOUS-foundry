@@ -244,7 +244,8 @@ python -m foundry graph solve --hall quantum --file graph/runs/quantum/solve/ans
 - **規則庫** `rules/graph_rules.yaml`：候選 → 暫定（模擬或內部同意）→ 確認（外部專家同意）；退回的附改寫意見。
   候選規則蓋得到的邊不另外出卡，歸到那張規則卡。答過「沒有」的邊記在節點的 `rejected`，下次比對不再送審。
 - 不同意見照內容線的模擬流程走（`sim/<批次>/`：Claude、Gemini 盲答 → panel → 內部裁決），標暫定，等外部專家。
-- `graph check` 還沒接 CI：45 個學習點都還沒有量測題與迷思，G3 每個都擋；補齊後再接。
+- `graph check` 已接 CI（量子館）：45 個學習點的量測題、迷思、量到別的能力檢查補齊後，G3、G11–G13 沒有 block。
+- **出貨規格怎麼補**：`graph spec` 出起草包 → A3（agent）照包寫 `measure`、`misconceptions`、`measures_other`，跑 `graph check` 修到沒有 block → `graph solve` 出盲解包，另一家模型看不到正解自己解 → `graph solve --file` 對答案，對不上或說題目有問題的回頭改。起草時發現的邊（例：該連沒連的工具）不直接改，記在 `halls/<館>/graph/proposals.yaml`，下一批判準卡出卡。
 
 量子館試點（2026-12-15，步驟 1–5；步驟 6 接學習引擎、7 重跑 sim100 在 Fab）：
 

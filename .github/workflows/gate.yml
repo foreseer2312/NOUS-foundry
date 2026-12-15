@@ -21,6 +21,8 @@ jobs:
         run: pytest -q
       - name: 必過關卡
         run: python -m foundry gate --json dist/gate.json
+      - name: 知識圖譜程式檢查（量子館；有 block 就失敗）
+        run: python -m foundry graph check --hall quantum --json dist/graph-check-quantum.json
       - name: 風險分流與報告
         if: always()
         run: |
