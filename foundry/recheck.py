@@ -277,6 +277,22 @@ def ask_gemini(prompt: str, cfg: dict, transport=None) -> dict:
     return _parse_json(text)
 
 
+def stand_in(root: Path = ROOT) -> dict | None:
+    """Gemini 暫停、由別的模型代答的設定（rules/recheck.yaml 的 stand_in）；沒開就回 None。"""
+    s = load_rules('recheck', root).get('stand_in') or {}
+    return s if s.get('active') else None
+
+
+def provider_for(asked: str | None, default: str = 'gemini', root: Path = ROOT, say=print) -> str:
+    """要叫 Gemini、但代答開著 → 改成 manual（匯出代答包）。"""
+    p = asked or default
+    s = stand_in(root)
+    if p == 'gemini' and s:
+        say(f'Gemini 暫停（{s.get("why", "")}）：改匯出代答包，由 {s.get("by", "claude")} 工作階段填答後匯入')
+        return 'manual'
+    return p
+
+
 def run(h: Hall, pk: list[dict], provider: str | None = None, out_dir: Path | None = None, transport=None) -> Path:
     """送出並存檔。manual：只匯出，等人填 response 欄位。"""
     cfg = load_rules('recheck')
@@ -289,6 +305,8 @@ def run(h: Hall, pk: list[dict], provider: str | None = None, out_dir: Path | No
     rows, quota = [], False
     for p in pk[: cfg.get('max_packets', 80)]:
         row = dict(p, provider=provider, model=cfg.get(provider, {}).get('model', ''))
+        if provider == 'manual' and stand_in():
+            row['stand_in'] = stand_in()['by']           # 代 Gemini 答的：Gemini 恢復後重做
         if _key(row) in old:
             row = old.pop(_key(row))
         elif provider == 'gemini':

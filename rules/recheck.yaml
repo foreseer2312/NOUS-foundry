@@ -1,6 +1,14 @@
 # 獨立重查（第 2 環節）：交給「不是起草那一家」的模型。起草用的是 Claude，所以預設用 Gemini。
 # 金鑰放在環境變數（GitHub Actions 的 secrets），不要寫進這個檔。
 provider: gemini
+# Gemini 暫停時由誰代答。active: true 時，所有要叫 Gemini 的指令（獨立重查、A3 審查、模擬專家 B、圖譜重建）
+# 改成匯出代答包，由另一個 Claude 工作階段填答；結果標 stand_in，Gemini 恢復後可以只重做這些。
+# 代答和起草是同一家模型，「另一家」的獨立性變弱：兩邊一致只當暫定，不當成跨家一致。
+stand_in:
+  active: true
+  by: claude
+  since: '2026-12-15'
+  why: Gemini 預付額度用完（HTTP 402），使用者決定暫時交給 Claude
 gemini:
   model: gemini-3.8-flash        # 2026-12-12 改用：金鑰的專案已開付費。先前免費層級試過 2.5 Pro（不開放新使用者）、hydrogen（每天只有 20 次）
   key_env: GEMINI_API_KEY

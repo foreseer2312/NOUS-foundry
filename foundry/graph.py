@@ -671,12 +671,20 @@ def rebuild(hall: str, root: Path = ROOT, transport=None, only: list[str] | None
     out = out or root / 'graph' / 'runs' / hall / f'rebuild-{today}.json'
     data = json.loads(out.read_text(encoding='utf-8')) if out.exists() else {'hall': hall, 'model': cfg['gemini']['model'], 'units': {}}
     nodes = lps(hall, root)
+    manual = transport is None and recheck.provider_for('gemini', root=root, say=lambda m: None) == 'manual'
+    if manual:                 # Gemini 暫停：匯出代答包（每單元一份 prompt），由另一個 Claude 工作階段填 lps
+        data.update(model=f'{recheck.stand_in(root)["by"]}（代 Gemini）', stand_in=recheck.stand_in(root)['by'])
     for u in units(hall, root):
         if only and u not in only:
             continue
         if data['units'].get(u, {}).get('lps'):
             continue
         prompt = rebuild_prompt(hall, u, root)
+        if manual:
+            data['units'][u] = {'prompt': prompt, 'lps': {}, 'todo': '照 prompt 回 JSON，寫進 lps（{學習點代號: {prereqs, tools, starts}}）'}
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+            continue
         try:
             r = recheck.ask_gemini(prompt, cfg, transport)
             want = {k for k, n in nodes.items() if n['unit'] == u}
@@ -1003,7 +1011,7 @@ def panel(hall: str, bids: list[str], root: Path = ROOT, at: str = '') -> dict:
         b = expert.load_batch(bid, root)
         d = simulate.sim_dir(bid, root)
         A = json.loads((d / 'claude.json').read_text(encoding='utf-8'))
-        B = json.loads((d / 'gemini.json').read_text(encoding='utf-8'))
+        B = simulate.load_b(d, b['cards'])         # Gemini 沒答到的用代答補
         for c in b['cards']:
             out['cards'] += 1
             a = simulate.to_page(c, (A.get('answers') or {}).get(c['id']))
@@ -1018,7 +1026,7 @@ def panel(hall: str, bids: list[str], root: Path = ROOT, at: str = '') -> dict:
                 lab = lambda v: next((o['label'] for o in c.get('options', []) if o['key'] == v), v or '沒答')
                 out['notes'][(bid, c['id'])] = (
                     f'・模擬專家 A（Claude）選「{lab(va)}」：{(a or {}).get("r", "")}\n'
-                    f'・模擬專家 B（Gemini）選「{lab(vb)}」：{(g or {}).get("r", "")}')
+                    f'・{simulate.b_label(B, c["id"])}選「{lab(vb)}」：{(g or {}).get("r", "") or ("沒答到" if not vb else "")}')
     out['notes'] = {expert.page_id(b, i, out['internal']): v for (b, i), v in out['notes'].items()}   # 和作答頁的卡代號一致
     return out
 

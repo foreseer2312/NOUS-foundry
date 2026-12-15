@@ -135,7 +135,7 @@ def cmd_recheck(args):
         return
     units = triage.run(h, _gate(h))
     pk = recheck.packets(h, units, today().isoformat(), blind_all=args.blind_all)
-    p = recheck.run(h, pk, args.provider)
+    p = recheck.run(h, pk, recheck.provider_for(args.provider, recheck.load_rules('recheck').get('provider', 'manual')))
     rows = recheck.load_results(p)
     ok = sum(1 for r in rows if r.get('response'))
     quota = sum(1 for r in rows if r.get('error') == recheck.QUOTA_MSG)
@@ -256,6 +256,12 @@ def cmd_expert(args):
                 d = simulate.export(b)
                 print(f'{bid}：{len(b["cards"])} 張 → {d.relative_to(ROOT)}/packet.md（給 Claude 的模擬專家）、packet.json')
             else:
+                from . import recheck
+                if recheck.provider_for('gemini') == 'manual':
+                    d = simulate.export(b)
+                    print(f'{bid}：模擬專家 B 改由另一個 Claude 工作階段盲答 {d.relative_to(ROOT)}/packet.md'
+                          f'（不能看 claude.json），寫到 {d.relative_to(ROOT)}/standin.json；panel 會拿它補 Gemini 沒答到的卡')
+                    continue
                 p = simulate.ask_gemini(b)
                 res = json.loads(p.read_text(encoding='utf-8'))
                 print(f'{bid}：Gemini 答了 {len(res["answers"])} 張、失敗 {len(res["errors"])} 張 → {p.relative_to(ROOT)}')
@@ -326,7 +332,8 @@ def cmd_quality(args):
         return
     if args.action == 'review':
         h = load_hall(args.hall)
-        prov = args.provider or std.get('reviewer', {}).get('provider', 'gemini')
+        from . import recheck
+        prov = recheck.provider_for(args.provider, std.get('reviewer', {}).get('provider', 'gemini'))
         if args.retry:
             p = Path(args.retry)
             n, left = quality.retry(p)
@@ -397,6 +404,8 @@ def cmd_graph(args):
                 print(f'  [{x["code"]} {x["level"]}] {x["where"]}：{x["msg"]}')
         return 1 if any(x['level'] == 'block' for x in f) else 0
     elif a == 'rebuild':
+        from . import recheck
+        recheck.provider_for('gemini')          # 代答開著就先說一聲
         print(graph.rebuild(h, ROOT))
     elif a == 'snapshot':
         print(graph.snapshot(h, ROOT))

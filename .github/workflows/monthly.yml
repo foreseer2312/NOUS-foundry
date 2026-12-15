@@ -1,5 +1,7 @@
 # 定期更新：每月 1 日排出到期的卡、查 arXiv，各館開一張待辦。
 # 選擇性：設了 GEMINI_API_KEY 的話，把送審的項目交給 Gemini 獨立重查，結果存成工作產物。
+# Gemini 暫停時（rules/recheck.yaml 的 stand_in.active）：重查與 A3 審查不叫 Gemini，改匯出代答包（工作產物），
+# 由 Claude 工作階段填答後匯入；這兩步不會失敗，也不會把沒審的單元記成審過。
 name: monthly
 on:
   schedule:

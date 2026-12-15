@@ -279,6 +279,14 @@ python -m foundry graph report graph-001 graph-002 --hall quantum --json graph/r
   不上網會出錯：同一題問 Willow 碼距 7 用幾顆，不上網答 97（理論值），上網讀論文答 101（含 4 顆洩漏消除位元），後者才對。
   免費層級每個模型每天只有 20 次、也不能上網；遇到每日額度用完，程式直接停，沒送的包隔天用 `foundry recheck <館> --retry <結果檔>` 補。
   付費專案用的是預付額度：用完會回 HTTP 402（prepayment credits are depleted），要到 AI Studio 的專案帳務加值；加值後重跑同一個指令，只補沒答到的。
+- **Gemini 暫停時由 Claude 代答**（2026-12-15 起，預付額度用完）：`rules/recheck.yaml` 的 `stand_in.active: true` 時，
+  要叫 Gemini 的指令都改成匯出代答包，由另一個 Claude 工作階段填答再匯入：
+  獨立重查 `foundry recheck <館>`（→ `recheck/<館>/<日期>-manual.jsonl`，填 `response` 後 `--judge`）、
+  A3 審查 `foundry quality review <館>`（→ 填 `response` 後 `quality import`）、
+  模擬專家 B `foundry expert sim gemini <批次>`（盲答 `packet.md`，寫到 `sim/<批次>/standin.json`；panel 只拿它補 Gemini 沒答到的卡）、
+  圖譜重建 `foundry graph rebuild`（每單元的 prompt 寫進重建檔，代答填 `lps`）。
+  代答的結果都標 `stand_in`，作答頁標「模擬專家 B（claude（代 Gemini））」，一致率另記 `sim:claude-b`。
+  代答和起草是同一家模型，「另一家」的獨立性變弱：兩邊一致仍只算暫定。加值後把 `active` 改成 false，再重跑標了 `stand_in` 的部分。
 - **Gemini 金鑰放哪裡**（不要寫進 repo）：
   - GitHub 月排程：repo 的 Settings → Secrets and variables → Actions，新增 `GEMINI_API_KEY`。
   - Claude 雲端環境：環境設定的「網路密鑰」（Network secrets）存一筆，主機 `generativelanguage.googleapis.com`、標頭 `x-goog-api-key`、不加前綴；

@@ -435,6 +435,8 @@ def run(h: Hall, provider: str = 'gemini', only: list[str] | None = None, out_di
     rows, quota = [], False
     for p in pk:
         row = dict(p, provider=provider, model=cfg['gemini']['model'] if provider == 'gemini' else '')
+        if provider == 'manual' and recheck.stand_in(root):
+            row['stand_in'] = recheck.stand_in(root)['by']
         if recheck._key(row) in old:
             row = old.pop(recheck._key(row))
         elif provider == 'gemini':

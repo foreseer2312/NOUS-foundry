@@ -288,6 +288,28 @@ def _agrees_pipeline(c: dict, v, pipe) -> bool:
     return v == pipe
 
 
+def load_b(d: Path, cards: list[dict] | None = None) -> dict:
+    """模擬專家 B 的答案：gemini.json；Gemini 沒答到（或答案讀不進來）的卡，用代答 standin.json 補。
+    回傳同一個格式，另加 source：每張卡是誰答的（Gemini 或代答的模型）。"""
+    g = json.loads((d / 'gemini.json').read_text(encoding='utf-8')) if (d / 'gemini.json').exists() else {'answers': {}}
+    s = json.loads((d / 'standin.json').read_text(encoding='utf-8')) if (d / 'standin.json').exists() else {'answers': {}}
+    by_id = {c['id']: c for c in cards or []}
+    ok = lambda cid, a: a and (cid not in by_id or to_page(by_id[cid], a))
+    out = dict(g, answers={}, source={})
+    for cid in set(g.get('answers') or {}) | set(s.get('answers') or {}):
+        ga, sa = (g.get('answers') or {}).get(cid), (s.get('answers') or {}).get(cid)
+        if ok(cid, ga):
+            out['answers'][cid], out['source'][cid] = ga, 'Gemini'
+        elif ok(cid, sa):
+            out['answers'][cid], out['source'][cid] = sa, s.get('model', 'Claude（代 Gemini）')
+    return out
+
+
+def b_label(B: dict, cid: str, default: str = '模擬專家 B（Gemini）') -> str:
+    src = (B.get('source') or {}).get(cid)
+    return default if src in (None, 'Gemini') else f'模擬專家 B（{src}）'
+
+
 def compare(b: dict, A: dict, B: dict) -> list[dict]:
     """每張卡：A、B 的答案、產線的建議、是不是三方一致。"""
     cards = {c['id']: c for c in b['cards']}
@@ -347,7 +369,7 @@ def panel(bids: list[str], root: Path = ROOT, at: str = '') -> dict:
         b = expert.load_batch(bid, root)
         d = sim_dir(bid, root)
         A = json.loads((d / 'claude.json').read_text(encoding='utf-8'))
-        B = json.loads((d / 'gemini.json').read_text(encoding='utf-8'))
+        B = load_b(d, b['cards'])
         rows = compare(b, A, B)
         cards = {c['id']: c for c in b['cards']}
         for r in rows:
@@ -359,7 +381,12 @@ def panel(bids: list[str], root: Path = ROOT, at: str = '') -> dict:
         page = lambda R: {'ans': {c['id']: to_page(c, (R.get('answers') or {}).get(c['id'])) for c in b['cards']
                                   if to_page(c, (R.get('answers') or {}).get(c['id']))}}
         ra = expert.import_answers(b, page(A), by_a, at, root, tier='sim', apply=False)
-        rb = expert.import_answers(b, page(B), by_b, at, root, tier='sim', apply=False)
+        src = B.get('source') or {}
+        part = lambda gem: {'answers': {k: v for k, v in B['answers'].items() if (src.get(k, 'Gemini') == 'Gemini') == gem}}
+        rb = expert.import_answers(b, page(part(True)), by_b, at, root, tier='sim', apply=False)
+        if part(False)['answers']:                  # 代 Gemini 答的另記一個名字，一致率不混在 Gemini 裡
+            rs = expert.import_answers(b, page(part(False)), cfg.get('B_stand_in', 'sim:claude-b'), at, root, tier='sim', apply=False)
+            rb = dict(rb, answered=rb['answered'] + rs['answered'])
         agreed = {r['id'] for r in rows if r['consensus']}
         doc = page(A)
         doc['ans'] = {k: dict(v, r=f'A：{(A["answers"][k]).get("reason", "")}｜B：{(B["answers"][k]).get("reason", "")}')
@@ -375,7 +402,7 @@ def panel(bids: list[str], root: Path = ROOT, at: str = '') -> dict:
             else:
                 include.setdefault(c.get('origin') or bid, []).append(c['id'])
             notes[c['id']] = (f'{r["status"]}\n'
-                              f'・{cfg.get("A", {}).get("label", "A")}{r["A_says"]}\n・{cfg.get("B", {}).get("label", "B")}{r["B_says"]}')
+                              f'・{cfg.get("A", {}).get("label", "A")}{r["A_says"]}\n・{b_label(B, c["id"], cfg.get("B", {}).get("label", "B"))}{r["B_says"]}')
         (d / 'panel.json').write_text(json.dumps(rows, ensure_ascii=False, indent=1, default=list), encoding='utf-8')
         out['batches'][bid] = {'cards': len(rows), 'consensus': len(agreed), 'A_answered': len(ra['answered']),
                                'B_answered': len(rb['answered']), 'applied': {k: rp[k] for k in ('precedents', 'rules', 'decided', 'changes', 'problems')},
