@@ -2,10 +2,10 @@
  "page": "quantum_v3",
  "source": "sources/prototypes/quantum_v3.html",
  "artifact": "cf489065-a195-4ca7-babb-47555911b543#qc/index.html",
- "sha256": "8b4e439a3b2cdc95c26226881c8e0ef408f538314857694c3b908164fdd04fe4",
+ "sha256": "1b35faca2c04c46beeea0d1924fdfe0e9eefd16335af6366df7e7d59b8877435",
  "counts": {
-  "segments": 2324,
-  "items": 234
+  "segments": 2543,
+  "items": 261
  },
  "segments": [
   {
@@ -7137,6 +7137,882 @@
    "text": "由 3p² < p 推出門檻，並說明量子版本為什麼更難。"
   },
   {
+   "path": "u6.frontier.r2.dare",
+   "text": "你剛才算出了門檻在哪裡。做量子電腦的人沒有停在這裡：零件過了門檻，就用數量換可靠。"
+  },
+  {
+   "path": "u6.frontier.r2.q",
+   "text": "三種品質的量子位元，哪一條路做得出可靠的邏輯量子位元、又最划算？"
+  },
+  {
+   "path": "u6.frontier.r2.steps[0].t",
+   "text": "案件。要做一顆邏輯量子位元，每一輪的出錯率要壓到百萬分之一以下。零件過了門檻之後，表面碼的規則是：碼距 d 每加 2，出錯率就除以 Λ；零件越好，Λ 越大。寫成算式：出錯率 ≈ 0.03 ÷ Λᵏ，k ＝（d ＋ 1）÷ 2。要壓到百萬分之一，Λᵏ 至少要 30,000。 路線Λk 至少要 甲 現在的零件2？ 乙 好一倍的零件4？ 丙 頂尖的零件105（10⁵ ≥ 30,000） 可以用：2¹⁰ = 1,024；4⁵ = 1,024。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[0].gaps[0].ask",
+   "text": "路線甲（Λ = 2）：2ᵏ 至少要 30,000，k 最小是多少？"
+  },
+  {
+   "path": "u6.frontier.r2.steps[0].gaps[0].why",
+   "text": "2¹⁵ = 32,768，夠了；2¹⁴ = 16,384，還不夠。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[0].gaps[1].ask",
+   "text": "路線乙（Λ = 4）：4ᵏ 至少要 30,000，k 最小是多少？"
+  },
+  {
+   "path": "u6.frontier.r2.steps[0].gaps[1].why",
+   "text": "4⁸ = 65,536，夠了；4⁷ = 16,384，還不夠。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].t",
+   "text": "k 換回碼距：d ＝ 2k − 1。碼距 d 的表面碼，一顆邏輯量子位元要用 2d² − 1 顆實體量子位元。路線丙：k = 5，d = 9，2 × 9² − 1 = 161 顆。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[0].ask",
+   "text": "路線甲（k = 15）：一顆邏輯量子位元要幾顆實體量子位元？"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[0].unit",
+   "text": "顆"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[0].why",
+   "text": "d = 2 × 15 − 1 = 29；2 × 29² − 1 = 1,681 顆。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[1].ask",
+   "text": "路線乙（k = 8）：一顆邏輯量子位元要幾顆實體量子位元？"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[1].unit",
+   "text": "顆"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[1].why",
+   "text": "d = 2 × 8 − 1 = 15；2 × 15² − 1 = 449 顆。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[2].ask",
+   "text": "零件好一倍（Λ 從 2 變成 4），需要的實體量子位元大約剩下多少？"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[2].opts[0]",
+   "text": "大約二分之一"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[2].opts[1]",
+   "text": "大約四分之一"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[2].opts[2]",
+   "text": "大約十分之一"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[2].why",
+   "text": "1,681 顆變成 449 顆，大約四分之一。Λ 變成平方，k 就少一半；碼距少一半，顆數和碼距的平方成正比，所以剩四分之一左右。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].t",
+   "text": "最後算錢。零件做得越好，每一顆越貴。這個案件的報價：每顆實體量子位元的成本，甲是 1 個單位，乙是 3，丙是 12。一顆邏輯量子位元的成本 ＝ 實體顆數 × 每顆成本。路線甲：1,681 × 1 = 1,681。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].gaps[0].ask",
+   "text": "路線乙：一顆邏輯量子位元的成本約幾個單位？"
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].gaps[0].unit",
+   "text": "單位"
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].gaps[0].why",
+   "text": "449 × 3 = 1,347。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].gaps[1].ask",
+   "text": "三條路裡，哪一條做一顆邏輯量子位元的成本最低？"
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].gaps[1].opts[0]",
+   "text": "路線甲"
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].gaps[1].opts[1]",
+   "text": "路線乙"
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].gaps[1].opts[2]",
+   "text": "路線丙"
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].gaps[1].why",
+   "text": "甲 1,681、乙 1,347、丙 1,932（161 × 12）。最好的零件不一定最划算，最便宜的零件也不一定最省：要看得堆幾顆。"
+  },
+  {
+   "path": "u6.frontier.r2.done",
+   "text": "你繞過了這道牆：零件不必完美，只要好過門檻，就能用數量換可靠；零件每好一點，要堆的數量就少一大截。"
+  },
+  {
+   "path": "u6.frontier.r2.real",
+   "text": "Λ 的整數值和每顆成本是這個案件的設定值，不是任何公司的實際數字。真實世界：2024 年 Google 在 Willow 晶片上量到 Λ = 2.14，碼距 7 用了 101 顆量子位元，每一輪的出錯率是 0.143%（0.03 ÷ 2.14⁴ ≈ 0.143%，和這裡的算式相符）。照這個 Λ，要壓到百萬分之一，一顆邏輯量子位元就要上千顆實體量子位元。"
+  },
+  {
+   "path": "u6.frontier.r2.does[0]",
+   "text": "算出每一輪出錯率要壓到百萬分之一時，三種零件各要多大的碼距。"
+  },
+  {
+   "path": "u6.frontier.r2.does[1]",
+   "text": "算出一顆邏輯量子位元要幾顆實體量子位元，和它的成本。"
+  },
+  {
+   "path": "u6.frontier.r2.does[2]",
+   "text": "判斷這個案件最划算的是路線乙（Λ = 4）。"
+  },
+  {
+   "path": "u6.frontier.r2.dare@v1",
+   "text": "你剛才算出了門檻在哪裡。做量子電腦的人沒有停在這裡：零件過了門檻，就用數量換可靠。"
+  },
+  {
+   "path": "u6.frontier.r2.q@v1",
+   "text": "三種品質的量子位元，哪一條路做得出可靠的邏輯量子位元、又最划算？"
+  },
+  {
+   "path": "u6.frontier.r2.steps[0].t@v1",
+   "text": "案件。要做一顆邏輯量子位元，每一輪的出錯率要壓到萬分之一以下。零件過了門檻之後，表面碼的規則是：碼距 d 每加 2，出錯率就除以 Λ；零件越好，Λ 越大。寫成算式：出錯率 ≈ 0.03 ÷ Λᵏ，k ＝（d ＋ 1）÷ 2。要壓到萬分之一，Λᵏ 至少要 300。 路線Λk 至少要 甲 現在的零件2？ 乙 好一倍的零件4？ 丙 頂尖的零件103（10³ ≥ 300） 可以用：2¹⁰ = 1,024；4⁵ = 1,024。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[0].gaps[0].ask@v1",
+   "text": "路線甲（Λ = 2）：2ᵏ 至少要 300，k 最小是多少？"
+  },
+  {
+   "path": "u6.frontier.r2.steps[0].gaps[0].why@v1",
+   "text": "2⁹ = 512，夠了；2⁸ = 256，還不夠。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[0].gaps[1].ask@v1",
+   "text": "路線乙（Λ = 4）：4ᵏ 至少要 300，k 最小是多少？"
+  },
+  {
+   "path": "u6.frontier.r2.steps[0].gaps[1].why@v1",
+   "text": "4⁵ = 1,024，夠了；4⁴ = 256，還不夠。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].t@v1",
+   "text": "k 換回碼距：d ＝ 2k − 1。碼距 d 的表面碼，一顆邏輯量子位元要用 2d² − 1 顆實體量子位元。路線丙：k = 3，d = 5，2 × 5² − 1 = 49 顆。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[0].ask@v1",
+   "text": "路線甲（k = 9）：一顆邏輯量子位元要幾顆實體量子位元？"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[0].unit@v1",
+   "text": "顆"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[0].why@v1",
+   "text": "d = 2 × 9 − 1 = 17；2 × 17² − 1 = 577 顆。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[1].ask@v1",
+   "text": "路線乙（k = 5）：一顆邏輯量子位元要幾顆實體量子位元？"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[1].unit@v1",
+   "text": "顆"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[1].why@v1",
+   "text": "d = 2 × 5 − 1 = 9；2 × 9² − 1 = 161 顆。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[2].ask@v1",
+   "text": "零件好一倍（Λ 從 2 變成 4），需要的實體量子位元大約剩下多少？"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[2].opts[0]@v1",
+   "text": "大約二分之一"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[2].opts[1]@v1",
+   "text": "大約四分之一"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[2].opts[2]@v1",
+   "text": "大約十分之一"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[2].why@v1",
+   "text": "577 顆變成 161 顆，大約四分之一。Λ 變成平方，k 就少一半；碼距少一半，顆數和碼距的平方成正比，所以剩四分之一左右。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].t@v1",
+   "text": "最後算錢。零件做得越好，每一顆越貴。這個案件的報價：每顆實體量子位元的成本，甲是 1 個單位，乙是 5，丙是 10。一顆邏輯量子位元的成本 ＝ 實體顆數 × 每顆成本。路線甲：577 × 1 = 577。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].gaps[0].ask@v1",
+   "text": "路線乙：一顆邏輯量子位元的成本約幾個單位？"
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].gaps[0].unit@v1",
+   "text": "單位"
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].gaps[0].why@v1",
+   "text": "161 × 5 = 805。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].gaps[1].ask@v1",
+   "text": "三條路裡，哪一條做一顆邏輯量子位元的成本最低？"
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].gaps[1].opts[0]@v1",
+   "text": "路線甲"
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].gaps[1].opts[1]@v1",
+   "text": "路線乙"
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].gaps[1].opts[2]@v1",
+   "text": "路線丙"
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].gaps[1].why@v1",
+   "text": "甲 577、乙 805、丙 490（49 × 10）。最好的零件不一定最划算，最便宜的零件也不一定最省：要看得堆幾顆。"
+  },
+  {
+   "path": "u6.frontier.r2.done@v1",
+   "text": "你繞過了這道牆：零件不必完美，只要好過門檻，就能用數量換可靠；零件每好一點，要堆的數量就少一大截。"
+  },
+  {
+   "path": "u6.frontier.r2.real@v1",
+   "text": "Λ 的整數值和每顆成本是這個案件的設定值，不是任何公司的實際數字。真實世界：2024 年 Google 在 Willow 晶片上量到 Λ = 2.14，碼距 7 用了 101 顆量子位元，每一輪的出錯率是 0.143%（0.03 ÷ 2.14⁴ ≈ 0.143%，和這裡的算式相符）。照這個 Λ，要壓到百萬分之一，一顆邏輯量子位元就要上千顆實體量子位元。"
+  },
+  {
+   "path": "u6.frontier.r2.does[0]@v1",
+   "text": "算出每一輪出錯率要壓到萬分之一時，三種零件各要多大的碼距。"
+  },
+  {
+   "path": "u6.frontier.r2.does[1]@v1",
+   "text": "算出一顆邏輯量子位元要幾顆實體量子位元，和它的成本。"
+  },
+  {
+   "path": "u6.frontier.r2.does[2]@v1",
+   "text": "判斷這個案件最划算的是路線丙（Λ = 10）。"
+  },
+  {
+   "path": "u6.frontier.r2.dare@v2",
+   "text": "你剛才算出了門檻在哪裡。做量子電腦的人沒有停在這裡：零件過了門檻，就用數量換可靠。"
+  },
+  {
+   "path": "u6.frontier.r2.q@v2",
+   "text": "三種品質的量子位元，哪一條路做得出可靠的邏輯量子位元、又最划算？"
+  },
+  {
+   "path": "u6.frontier.r2.steps[0].t@v2",
+   "text": "案件。要做一顆邏輯量子位元，每一輪的出錯率要壓到十億分之一以下。零件過了門檻之後，表面碼的規則是：碼距 d 每加 2，出錯率就除以 Λ；零件越好，Λ 越大。寫成算式：出錯率 ≈ 0.03 ÷ Λᵏ，k ＝（d ＋ 1）÷ 2。要壓到十億分之一，Λᵏ 至少要 30,000,000。 路線Λk 至少要 甲 現在的零件2？ 乙 好一倍的零件4？ 丙 頂尖的零件108（10⁸ ≥ 30,000,000） 可以用：2¹⁰ = 1,024；4⁵ = 1,024。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[0].gaps[0].ask@v2",
+   "text": "路線甲（Λ = 2）：2ᵏ 至少要 30,000,000，k 最小是多少？"
+  },
+  {
+   "path": "u6.frontier.r2.steps[0].gaps[0].why@v2",
+   "text": "2²⁵ = 33,554,432，夠了；2²⁴ = 16,777,216，還不夠。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[0].gaps[1].ask@v2",
+   "text": "路線乙（Λ = 4）：4ᵏ 至少要 30,000,000，k 最小是多少？"
+  },
+  {
+   "path": "u6.frontier.r2.steps[0].gaps[1].why@v2",
+   "text": "4¹³ = 67,108,864，夠了；4¹² = 16,777,216，還不夠。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].t@v2",
+   "text": "k 換回碼距：d ＝ 2k − 1。碼距 d 的表面碼，一顆邏輯量子位元要用 2d² − 1 顆實體量子位元。路線丙：k = 8，d = 15，2 × 15² − 1 = 449 顆。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[0].ask@v2",
+   "text": "路線甲（k = 25）：一顆邏輯量子位元要幾顆實體量子位元？"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[0].unit@v2",
+   "text": "顆"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[0].why@v2",
+   "text": "d = 2 × 25 − 1 = 49；2 × 49² − 1 = 4,801 顆。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[1].ask@v2",
+   "text": "路線乙（k = 13）：一顆邏輯量子位元要幾顆實體量子位元？"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[1].unit@v2",
+   "text": "顆"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[1].why@v2",
+   "text": "d = 2 × 13 − 1 = 25；2 × 25² − 1 = 1,249 顆。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[2].ask@v2",
+   "text": "零件好一倍（Λ 從 2 變成 4），需要的實體量子位元大約剩下多少？"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[2].opts[0]@v2",
+   "text": "大約二分之一"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[2].opts[1]@v2",
+   "text": "大約四分之一"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[2].opts[2]@v2",
+   "text": "大約十分之一"
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[2].why@v2",
+   "text": "4,801 顆變成 1,249 顆，大約四分之一。Λ 變成平方，k 就少一半；碼距少一半，顆數和碼距的平方成正比，所以剩四分之一左右。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].t@v2",
+   "text": "最後算錢。零件做得越好，每一顆越貴。這個案件的報價：每顆實體量子位元的成本，甲是 1 個單位，乙是 4.5，丙是 12。一顆邏輯量子位元的成本 ＝ 實體顆數 × 每顆成本。路線甲：4,801 × 1 = 4,801。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].gaps[0].ask@v2",
+   "text": "路線乙：一顆邏輯量子位元的成本約幾個單位？"
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].gaps[0].unit@v2",
+   "text": "單位"
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].gaps[0].why@v2",
+   "text": "1,249 × 4.5 = 5,621。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].gaps[1].ask@v2",
+   "text": "三條路裡，哪一條做一顆邏輯量子位元的成本最低？"
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].gaps[1].opts[0]@v2",
+   "text": "路線甲"
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].gaps[1].opts[1]@v2",
+   "text": "路線乙"
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].gaps[1].opts[2]@v2",
+   "text": "路線丙"
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].gaps[1].why@v2",
+   "text": "甲 4,801、乙 5,621、丙 5,388（449 × 12）。最好的零件不一定最划算，最便宜的零件也不一定最省：要看得堆幾顆。"
+  },
+  {
+   "path": "u6.frontier.r2.done@v2",
+   "text": "你繞過了這道牆：零件不必完美，只要好過門檻，就能用數量換可靠；零件每好一點，要堆的數量就少一大截。"
+  },
+  {
+   "path": "u6.frontier.r2.real@v2",
+   "text": "Λ 的整數值和每顆成本是這個案件的設定值，不是任何公司的實際數字。真實世界：2024 年 Google 在 Willow 晶片上量到 Λ = 2.14，碼距 7 用了 101 顆量子位元，每一輪的出錯率是 0.143%（0.03 ÷ 2.14⁴ ≈ 0.143%，和這裡的算式相符）。照這個 Λ，要壓到百萬分之一，一顆邏輯量子位元就要上千顆實體量子位元。"
+  },
+  {
+   "path": "u6.frontier.r2.does[0]@v2",
+   "text": "算出每一輪出錯率要壓到十億分之一時，三種零件各要多大的碼距。"
+  },
+  {
+   "path": "u6.frontier.r2.does[1]@v2",
+   "text": "算出一顆邏輯量子位元要幾顆實體量子位元，和它的成本。"
+  },
+  {
+   "path": "u6.frontier.r2.does[2]@v2",
+   "text": "判斷這個案件最划算的是路線甲（Λ = 2）。"
+  },
+  {
+   "path": "u6.frontier.r3.q",
+   "text": "下一代容錯量子電腦，該改押更省的新編碼嗎？"
+  },
+  {
+   "path": "u6.frontier.r3.bg",
+   "text": "到 2026 年：表面碼已經在實驗上跨過門檻（Google，2024 年）。IBM 則把路線圖押在一種更省量子位元的新編碼（qLDPC 碼），目標 2029 年做出 200 顆邏輯量子位元的機器。新編碼在硬體上，目前只做過碼距很小的版本。哪一條路先走到，還沒有人知道。"
+  },
+  {
+   "path": "u6.frontier.r3.bins[0]",
+   "text": "改押的理由"
+  },
+  {
+   "path": "u6.frontier.r3.bins[1]",
+   "text": "代價或反對"
+  },
+  {
+   "path": "u6.frontier.r3.bins[2]",
+   "text": "站不住腳"
+  },
+  {
+   "path": "u6.frontier.r3.pick",
+   "text": "IBM 的新編碼用 288 顆實體量子位元，保護 12 顆邏輯量子位元。表面碼要用多大的碼距，保護力才追得上？兩種碼沒有公認的換算，所以由你假設一個碼距，再用它算。"
+  },
+  {
+   "path": "u6.frontier.r3.k1[0][1]",
+   "text": "樂觀"
+  },
+  {
+   "path": "u6.frontier.r3.k1[1][1]",
+   "text": "中間"
+  },
+  {
+   "path": "u6.frontier.r3.k1[2][1]",
+   "text": "保守"
+  },
+  {
+   "path": "u6.frontier.r3.est[0].gaps[0].ask",
+   "text": "用你選的碼距 d = 9，表面碼保護 12 顆邏輯量子位元，一共要幾顆實體量子位元？（一顆邏輯量子位元要 2d² − 1 顆）"
+  },
+  {
+   "path": "u6.frontier.r3.est[0].gaps[0].unit",
+   "text": "顆"
+  },
+  {
+   "path": "u6.frontier.r3.est[0].gaps[0].why",
+   "text": "12 × (2 × 9² − 1) = 12 × 161 = 1,932 顆。"
+  },
+  {
+   "path": "u6.frontier.r3.est[0].gaps[1].ask",
+   "text": "新編碼只用 288 顆。表面碼要用的顆數，大約是它的幾倍？"
+  },
+  {
+   "path": "u6.frontier.r3.est[0].gaps[1].unit",
+   "text": "倍"
+  },
+  {
+   "path": "u6.frontier.r3.est[0].gaps[1].why",
+   "text": "1,932 ÷ 288 ≈ 6.7 倍。IBM 自己的估計是十倍左右。"
+  },
+  {
+   "path": "u6.frontier.r3.cards[0].t",
+   "text": "保護 12 顆邏輯量子位元，IBM 的新編碼用 288 顆實體量子位元；照 IBM 的估計，表面碼要多十倍左右。"
+  },
+  {
+   "path": "u6.frontier.r3.cards[0].src",
+   "text": "IBM，Nature 2024；你剛剛估算過"
+  },
+  {
+   "path": "u6.frontier.r3.cards[1].t",
+   "text": "量子位元越少，要拉進冷凍機的線、要校正的元件也越少。"
+  },
+  {
+   "path": "u6.frontier.r3.cards[1].src",
+   "text": "低溫、微波控制、量測與校正三個單元"
+  },
+  {
+   "path": "u6.frontier.r3.cards[2].t",
+   "text": "新編碼要每顆量子位元連 6 顆，有些連線還要跨到晶片上的遠處；表面碼只連相鄰的 4 顆。"
+  },
+  {
+   "path": "u6.frontier.r3.cards[2].src",
+   "text": "IBM，Nature 2024"
+  },
+  {
+   "path": "u6.frontier.r3.cards[3].t",
+   "text": "到 2026 年，「碼距加大、出錯率跟著降」的完整示範是在表面碼上做的；新編碼在硬體上只做過碼距很小的版本。"
+  },
+  {
+   "path": "u6.frontier.r3.cards[3].src",
+   "text": "Google，Nature 2024；2026 年 11 月的媒體整理"
+  },
+  {
+   "path": "u6.frontier.r3.cards[4].t",
+   "text": "新編碼適合保存資料；要在上面做運算，得另外接一個邏輯處理單元，設計更複雜。"
+  },
+  {
+   "path": "u6.frontier.r3.cards[4].src",
+   "text": "IBM 2025 年公布的架構"
+  },
+  {
+   "path": "u6.frontier.r3.cards[5].t",
+   "text": "新編碼不用量「一不一致」，所以才省得下量子位元。"
+  },
+  {
+   "path": "u6.frontier.r3.cards[5].src",
+   "text": "任何量子誤差更正都要量。省，是因為同一批量子位元一次保護 12 顆邏輯量子位元"
+  },
+  {
+   "path": "u6.frontier.r3.cards[6].t",
+   "text": "量子位元省十倍，出錯率也就跟著低十倍。"
+  },
+  {
+   "path": "u6.frontier.r3.cards[6].src",
+   "text": "省的是數量。出錯率看的是碼距和零件品質"
+  },
+  {
+   "path": "u6.frontier.r3.faces.A",
+   "text": "省多少量子位元"
+  },
+  {
+   "path": "u6.frontier.r3.faces.B",
+   "text": "硬體做不做得出來"
+  },
+  {
+   "path": "u6.frontier.r3.faces.C",
+   "text": "實驗證據"
+  },
+  {
+   "path": "u6.frontier.r3.stances[0]",
+   "text": "該改押更省的碼"
+  },
+  {
+   "path": "u6.frontier.r3.stances[1]",
+   "text": "該繼續押表面碼"
+  },
+  {
+   "path": "u6.frontier.r3.stances[2]",
+   "text": "要看硬體再決定"
+  },
+  {
+   "path": "u6.frontier.r3.fin.est",
+   "text": "表面碼取碼距 9，12 顆邏輯量子位元約要 1,932 顆實體量子位元，約是新編碼的 6.7 倍"
+  },
+  {
+   "path": "u6.frontier.r3.move",
+   "text": "每個月，知識庫會更新這道牆的現況。哪一天新編碼在硬體上量到夠低的出錯率，或表面碼先做到上百顆邏輯量子位元，你會收到消息，也會有新的題目。"
+  },
+  {
+   "path": "u6.frontier.r3.does[0]",
+   "text": "估出表面碼（碼距 9）保護 12 顆邏輯量子位元約要 1,932 顆實體量子位元，約是新編碼的 6.7 倍。"
+  },
+  {
+   "path": "u6.frontier.r3.does[1]",
+   "text": "把七張證據卡分成理由、代價、站不住腳三類，全部分對。"
+  },
+  {
+   "path": "u6.frontier.r3.does[2]",
+   "text": "提出自己的立場「（學生選的立場）」，並用三個面向的證據支持。"
+  },
+  {
+   "path": "u6.frontier.r3.q@v1",
+   "text": "下一代容錯量子電腦，該改押更省的新編碼嗎？"
+  },
+  {
+   "path": "u6.frontier.r3.bg@v1",
+   "text": "到 2026 年：表面碼已經在實驗上跨過門檻（Google，2024 年）。IBM 則把路線圖押在一種更省量子位元的新編碼（qLDPC 碼），目標 2029 年做出 200 顆邏輯量子位元的機器。新編碼在硬體上，目前只做過碼距很小的版本。哪一條路先走到，還沒有人知道。"
+  },
+  {
+   "path": "u6.frontier.r3.bins[0]@v1",
+   "text": "改押的理由"
+  },
+  {
+   "path": "u6.frontier.r3.bins[1]@v1",
+   "text": "代價或反對"
+  },
+  {
+   "path": "u6.frontier.r3.bins[2]@v1",
+   "text": "站不住腳"
+  },
+  {
+   "path": "u6.frontier.r3.pick@v1",
+   "text": "IBM 的新編碼用 288 顆實體量子位元，保護 12 顆邏輯量子位元。表面碼要用多大的碼距，保護力才追得上？兩種碼沒有公認的換算，所以由你假設一個碼距，再用它算。"
+  },
+  {
+   "path": "u6.frontier.r3.k1[0][1]@v1",
+   "text": "樂觀"
+  },
+  {
+   "path": "u6.frontier.r3.k1[1][1]@v1",
+   "text": "中間"
+  },
+  {
+   "path": "u6.frontier.r3.k1[2][1]@v1",
+   "text": "保守"
+  },
+  {
+   "path": "u6.frontier.r3.est[0].gaps[0].ask@v1",
+   "text": "用你選的碼距 d = 11，表面碼保護 12 顆邏輯量子位元，一共要幾顆實體量子位元？（一顆邏輯量子位元要 2d² − 1 顆）"
+  },
+  {
+   "path": "u6.frontier.r3.est[0].gaps[0].unit@v1",
+   "text": "顆"
+  },
+  {
+   "path": "u6.frontier.r3.est[0].gaps[0].why@v1",
+   "text": "12 × (2 × 11² − 1) = 12 × 241 = 2,892 顆。"
+  },
+  {
+   "path": "u6.frontier.r3.est[0].gaps[1].ask@v1",
+   "text": "新編碼只用 288 顆。表面碼要用的顆數，大約是它的幾倍？"
+  },
+  {
+   "path": "u6.frontier.r3.est[0].gaps[1].unit@v1",
+   "text": "倍"
+  },
+  {
+   "path": "u6.frontier.r3.est[0].gaps[1].why@v1",
+   "text": "2,892 ÷ 288 ≈ 10 倍。IBM 自己的估計是十倍左右。"
+  },
+  {
+   "path": "u6.frontier.r3.cards[0].t@v1",
+   "text": "保護 12 顆邏輯量子位元，IBM 的新編碼用 288 顆實體量子位元；照 IBM 的估計，表面碼要多十倍左右。"
+  },
+  {
+   "path": "u6.frontier.r3.cards[0].src@v1",
+   "text": "IBM，Nature 2024；你剛剛估算過"
+  },
+  {
+   "path": "u6.frontier.r3.cards[1].t@v1",
+   "text": "量子位元越少，要拉進冷凍機的線、要校正的元件也越少。"
+  },
+  {
+   "path": "u6.frontier.r3.cards[1].src@v1",
+   "text": "低溫、微波控制、量測與校正三個單元"
+  },
+  {
+   "path": "u6.frontier.r3.cards[2].t@v1",
+   "text": "新編碼要每顆量子位元連 6 顆，有些連線還要跨到晶片上的遠處；表面碼只連相鄰的 4 顆。"
+  },
+  {
+   "path": "u6.frontier.r3.cards[2].src@v1",
+   "text": "IBM，Nature 2024"
+  },
+  {
+   "path": "u6.frontier.r3.cards[3].t@v1",
+   "text": "到 2026 年，「碼距加大、出錯率跟著降」的完整示範是在表面碼上做的；新編碼在硬體上只做過碼距很小的版本。"
+  },
+  {
+   "path": "u6.frontier.r3.cards[3].src@v1",
+   "text": "Google，Nature 2024；2026 年 11 月的媒體整理"
+  },
+  {
+   "path": "u6.frontier.r3.cards[4].t@v1",
+   "text": "新編碼適合保存資料；要在上面做運算，得另外接一個邏輯處理單元，設計更複雜。"
+  },
+  {
+   "path": "u6.frontier.r3.cards[4].src@v1",
+   "text": "IBM 2025 年公布的架構"
+  },
+  {
+   "path": "u6.frontier.r3.cards[5].t@v1",
+   "text": "新編碼不用量「一不一致」，所以才省得下量子位元。"
+  },
+  {
+   "path": "u6.frontier.r3.cards[5].src@v1",
+   "text": "任何量子誤差更正都要量。省，是因為同一批量子位元一次保護 12 顆邏輯量子位元"
+  },
+  {
+   "path": "u6.frontier.r3.cards[6].t@v1",
+   "text": "量子位元省十倍，出錯率也就跟著低十倍。"
+  },
+  {
+   "path": "u6.frontier.r3.cards[6].src@v1",
+   "text": "省的是數量。出錯率看的是碼距和零件品質"
+  },
+  {
+   "path": "u6.frontier.r3.faces.A@v1",
+   "text": "省多少量子位元"
+  },
+  {
+   "path": "u6.frontier.r3.faces.B@v1",
+   "text": "硬體做不做得出來"
+  },
+  {
+   "path": "u6.frontier.r3.faces.C@v1",
+   "text": "實驗證據"
+  },
+  {
+   "path": "u6.frontier.r3.stances[0]@v1",
+   "text": "該改押更省的碼"
+  },
+  {
+   "path": "u6.frontier.r3.stances[1]@v1",
+   "text": "該繼續押表面碼"
+  },
+  {
+   "path": "u6.frontier.r3.stances[2]@v1",
+   "text": "要看硬體再決定"
+  },
+  {
+   "path": "u6.frontier.r3.fin.est@v1",
+   "text": "表面碼取碼距 11，12 顆邏輯量子位元約要 2,892 顆實體量子位元，約是新編碼的 10 倍"
+  },
+  {
+   "path": "u6.frontier.r3.move@v1",
+   "text": "每個月，知識庫會更新這道牆的現況。哪一天新編碼在硬體上量到夠低的出錯率，或表面碼先做到上百顆邏輯量子位元，你會收到消息，也會有新的題目。"
+  },
+  {
+   "path": "u6.frontier.r3.does[0]@v1",
+   "text": "估出表面碼（碼距 11）保護 12 顆邏輯量子位元約要 2,892 顆實體量子位元，約是新編碼的 10 倍。"
+  },
+  {
+   "path": "u6.frontier.r3.does[1]@v1",
+   "text": "把七張證據卡分成理由、代價、站不住腳三類，全部分對。"
+  },
+  {
+   "path": "u6.frontier.r3.does[2]@v1",
+   "text": "提出自己的立場「（學生選的立場）」，並用三個面向的證據支持。"
+  },
+  {
+   "path": "u6.frontier.r3.q@v2",
+   "text": "下一代容錯量子電腦，該改押更省的新編碼嗎？"
+  },
+  {
+   "path": "u6.frontier.r3.bg@v2",
+   "text": "到 2026 年：表面碼已經在實驗上跨過門檻（Google，2024 年）。IBM 則把路線圖押在一種更省量子位元的新編碼（qLDPC 碼），目標 2029 年做出 200 顆邏輯量子位元的機器。新編碼在硬體上，目前只做過碼距很小的版本。哪一條路先走到，還沒有人知道。"
+  },
+  {
+   "path": "u6.frontier.r3.bins[0]@v2",
+   "text": "改押的理由"
+  },
+  {
+   "path": "u6.frontier.r3.bins[1]@v2",
+   "text": "代價或反對"
+  },
+  {
+   "path": "u6.frontier.r3.bins[2]@v2",
+   "text": "站不住腳"
+  },
+  {
+   "path": "u6.frontier.r3.pick@v2",
+   "text": "IBM 的新編碼用 288 顆實體量子位元，保護 12 顆邏輯量子位元。表面碼要用多大的碼距，保護力才追得上？兩種碼沒有公認的換算，所以由你假設一個碼距，再用它算。"
+  },
+  {
+   "path": "u6.frontier.r3.k1[0][1]@v2",
+   "text": "樂觀"
+  },
+  {
+   "path": "u6.frontier.r3.k1[1][1]@v2",
+   "text": "中間"
+  },
+  {
+   "path": "u6.frontier.r3.k1[2][1]@v2",
+   "text": "保守"
+  },
+  {
+   "path": "u6.frontier.r3.est[0].gaps[0].ask@v2",
+   "text": "用你選的碼距 d = 13，表面碼保護 12 顆邏輯量子位元，一共要幾顆實體量子位元？（一顆邏輯量子位元要 2d² − 1 顆）"
+  },
+  {
+   "path": "u6.frontier.r3.est[0].gaps[0].unit@v2",
+   "text": "顆"
+  },
+  {
+   "path": "u6.frontier.r3.est[0].gaps[0].why@v2",
+   "text": "12 × (2 × 13² − 1) = 12 × 337 = 4,044 顆。"
+  },
+  {
+   "path": "u6.frontier.r3.est[0].gaps[1].ask@v2",
+   "text": "新編碼只用 288 顆。表面碼要用的顆數，大約是它的幾倍？"
+  },
+  {
+   "path": "u6.frontier.r3.est[0].gaps[1].unit@v2",
+   "text": "倍"
+  },
+  {
+   "path": "u6.frontier.r3.est[0].gaps[1].why@v2",
+   "text": "4,044 ÷ 288 ≈ 14 倍。IBM 自己的估計是十倍左右。"
+  },
+  {
+   "path": "u6.frontier.r3.cards[0].t@v2",
+   "text": "保護 12 顆邏輯量子位元，IBM 的新編碼用 288 顆實體量子位元；照 IBM 的估計，表面碼要多十倍左右。"
+  },
+  {
+   "path": "u6.frontier.r3.cards[0].src@v2",
+   "text": "IBM，Nature 2024；你剛剛估算過"
+  },
+  {
+   "path": "u6.frontier.r3.cards[1].t@v2",
+   "text": "量子位元越少，要拉進冷凍機的線、要校正的元件也越少。"
+  },
+  {
+   "path": "u6.frontier.r3.cards[1].src@v2",
+   "text": "低溫、微波控制、量測與校正三個單元"
+  },
+  {
+   "path": "u6.frontier.r3.cards[2].t@v2",
+   "text": "新編碼要每顆量子位元連 6 顆，有些連線還要跨到晶片上的遠處；表面碼只連相鄰的 4 顆。"
+  },
+  {
+   "path": "u6.frontier.r3.cards[2].src@v2",
+   "text": "IBM，Nature 2024"
+  },
+  {
+   "path": "u6.frontier.r3.cards[3].t@v2",
+   "text": "到 2026 年，「碼距加大、出錯率跟著降」的完整示範是在表面碼上做的；新編碼在硬體上只做過碼距很小的版本。"
+  },
+  {
+   "path": "u6.frontier.r3.cards[3].src@v2",
+   "text": "Google，Nature 2024；2026 年 11 月的媒體整理"
+  },
+  {
+   "path": "u6.frontier.r3.cards[4].t@v2",
+   "text": "新編碼適合保存資料；要在上面做運算，得另外接一個邏輯處理單元，設計更複雜。"
+  },
+  {
+   "path": "u6.frontier.r3.cards[4].src@v2",
+   "text": "IBM 2025 年公布的架構"
+  },
+  {
+   "path": "u6.frontier.r3.cards[5].t@v2",
+   "text": "新編碼不用量「一不一致」，所以才省得下量子位元。"
+  },
+  {
+   "path": "u6.frontier.r3.cards[5].src@v2",
+   "text": "任何量子誤差更正都要量。省，是因為同一批量子位元一次保護 12 顆邏輯量子位元"
+  },
+  {
+   "path": "u6.frontier.r3.cards[6].t@v2",
+   "text": "量子位元省十倍，出錯率也就跟著低十倍。"
+  },
+  {
+   "path": "u6.frontier.r3.cards[6].src@v2",
+   "text": "省的是數量。出錯率看的是碼距和零件品質"
+  },
+  {
+   "path": "u6.frontier.r3.faces.A@v2",
+   "text": "省多少量子位元"
+  },
+  {
+   "path": "u6.frontier.r3.faces.B@v2",
+   "text": "硬體做不做得出來"
+  },
+  {
+   "path": "u6.frontier.r3.faces.C@v2",
+   "text": "實驗證據"
+  },
+  {
+   "path": "u6.frontier.r3.stances[0]@v2",
+   "text": "該改押更省的碼"
+  },
+  {
+   "path": "u6.frontier.r3.stances[1]@v2",
+   "text": "該繼續押表面碼"
+  },
+  {
+   "path": "u6.frontier.r3.stances[2]@v2",
+   "text": "要看硬體再決定"
+  },
+  {
+   "path": "u6.frontier.r3.fin.est@v2",
+   "text": "表面碼取碼距 13，12 顆邏輯量子位元約要 4,044 顆實體量子位元，約是新編碼的 14 倍"
+  },
+  {
+   "path": "u6.frontier.r3.move@v2",
+   "text": "每個月，知識庫會更新這道牆的現況。哪一天新編碼在硬體上量到夠低的出錯率，或表面碼先做到上百顆邏輯量子位元，你會收到消息，也會有新的題目。"
+  },
+  {
+   "path": "u6.frontier.r3.does[0]@v2",
+   "text": "估出表面碼（碼距 13）保護 12 顆邏輯量子位元約要 4,044 顆實體量子位元，約是新編碼的 14 倍。"
+  },
+  {
+   "path": "u6.frontier.r3.does[1]@v2",
+   "text": "把七張證據卡分成理由、代價、站不住腳三類，全部分對。"
+  },
+  {
+   "path": "u6.frontier.r3.does[2]@v2",
+   "text": "提出自己的立場「（學生選的立場）」，並用三個面向的證據支持。"
+  },
+  {
    "path": "u7.title",
    "text": "量子編譯工程師"
   },
@@ -11382,6 +12258,294 @@
    "why": "量子資料不能複製，直接量又會破壞疊加，所以不能像馮紐曼那樣抄三份再比對，只能量「彼此一不一致」。量子零件的出錯機率並不是零；量子電腦一樣需要可靠的結果。"
   },
   {
+   "path": "u6.frontier.r2.steps[0].gaps[0]",
+   "type": "G2",
+   "stem": "路線甲（Λ = 2）：2ᵏ 至少要 30,000，k 最小是多少？",
+   "options": [],
+   "answer": 15,
+   "unit": "",
+   "why": "2¹⁵ = 32,768，夠了；2¹⁴ = 16,384，還不夠。",
+   "tol": 0.01
+  },
+  {
+   "path": "u6.frontier.r2.steps[0].gaps[1]",
+   "type": "G2",
+   "stem": "路線乙（Λ = 4）：4ᵏ 至少要 30,000，k 最小是多少？",
+   "options": [],
+   "answer": 8,
+   "unit": "",
+   "why": "4⁸ = 65,536，夠了；4⁷ = 16,384，還不夠。",
+   "tol": 0.01
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[0]",
+   "type": "G2",
+   "stem": "路線甲（k = 15）：一顆邏輯量子位元要幾顆實體量子位元？",
+   "options": [],
+   "answer": 1681,
+   "unit": "顆",
+   "why": "d = 2 × 15 − 1 = 29；2 × 29² − 1 = 1,681 顆。",
+   "tol": 0.005
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[1]",
+   "type": "G2",
+   "stem": "路線乙（k = 8）：一顆邏輯量子位元要幾顆實體量子位元？",
+   "options": [],
+   "answer": 449,
+   "unit": "顆",
+   "why": "d = 2 × 8 − 1 = 15；2 × 15² − 1 = 449 顆。",
+   "tol": 0.005
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[2]",
+   "type": "G4",
+   "stem": "零件好一倍（Λ 從 2 變成 4），需要的實體量子位元大約剩下多少？",
+   "options": [
+    "大約二分之一",
+    "大約四分之一",
+    "大約十分之一"
+   ],
+   "answer": 1,
+   "unit": "",
+   "why": "1,681 顆變成 449 顆，大約四分之一。Λ 變成平方，k 就少一半；碼距少一半，顆數和碼距的平方成正比，所以剩四分之一左右。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].gaps[0]",
+   "type": "G2",
+   "stem": "路線乙：一顆邏輯量子位元的成本約幾個單位？",
+   "options": [],
+   "answer": 1347,
+   "unit": "單位",
+   "why": "449 × 3 = 1,347。",
+   "tol": 0.01
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].gaps[1]",
+   "type": "G4",
+   "stem": "三條路裡，哪一條做一顆邏輯量子位元的成本最低？",
+   "options": [
+    "路線甲",
+    "路線乙",
+    "路線丙"
+   ],
+   "answer": 1,
+   "unit": "",
+   "why": "甲 1,681、乙 1,347、丙 1,932（161 × 12）。最好的零件不一定最划算，最便宜的零件也不一定最省：要看得堆幾顆。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[0].gaps[0]@v1",
+   "type": "G2",
+   "stem": "路線甲（Λ = 2）：2ᵏ 至少要 300，k 最小是多少？",
+   "options": [],
+   "answer": 9,
+   "unit": "",
+   "why": "2⁹ = 512，夠了；2⁸ = 256，還不夠。",
+   "tol": 0.01
+  },
+  {
+   "path": "u6.frontier.r2.steps[0].gaps[1]@v1",
+   "type": "G2",
+   "stem": "路線乙（Λ = 4）：4ᵏ 至少要 300，k 最小是多少？",
+   "options": [],
+   "answer": 5,
+   "unit": "",
+   "why": "4⁵ = 1,024，夠了；4⁴ = 256，還不夠。",
+   "tol": 0.01
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[0]@v1",
+   "type": "G2",
+   "stem": "路線甲（k = 9）：一顆邏輯量子位元要幾顆實體量子位元？",
+   "options": [],
+   "answer": 577,
+   "unit": "顆",
+   "why": "d = 2 × 9 − 1 = 17；2 × 17² − 1 = 577 顆。",
+   "tol": 0.005
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[1]@v1",
+   "type": "G2",
+   "stem": "路線乙（k = 5）：一顆邏輯量子位元要幾顆實體量子位元？",
+   "options": [],
+   "answer": 161,
+   "unit": "顆",
+   "why": "d = 2 × 5 − 1 = 9；2 × 9² − 1 = 161 顆。",
+   "tol": 0.005
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[2]@v1",
+   "type": "G4",
+   "stem": "零件好一倍（Λ 從 2 變成 4），需要的實體量子位元大約剩下多少？",
+   "options": [
+    "大約二分之一",
+    "大約四分之一",
+    "大約十分之一"
+   ],
+   "answer": 1,
+   "unit": "",
+   "why": "577 顆變成 161 顆，大約四分之一。Λ 變成平方，k 就少一半；碼距少一半，顆數和碼距的平方成正比，所以剩四分之一左右。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].gaps[0]@v1",
+   "type": "G2",
+   "stem": "路線乙：一顆邏輯量子位元的成本約幾個單位？",
+   "options": [],
+   "answer": 805,
+   "unit": "單位",
+   "why": "161 × 5 = 805。",
+   "tol": 0.01
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].gaps[1]@v1",
+   "type": "G4",
+   "stem": "三條路裡，哪一條做一顆邏輯量子位元的成本最低？",
+   "options": [
+    "路線甲",
+    "路線乙",
+    "路線丙"
+   ],
+   "answer": 2,
+   "unit": "",
+   "why": "甲 577、乙 805、丙 490（49 × 10）。最好的零件不一定最划算，最便宜的零件也不一定最省：要看得堆幾顆。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[0].gaps[0]@v2",
+   "type": "G2",
+   "stem": "路線甲（Λ = 2）：2ᵏ 至少要 30,000,000，k 最小是多少？",
+   "options": [],
+   "answer": 25,
+   "unit": "",
+   "why": "2²⁵ = 33,554,432，夠了；2²⁴ = 16,777,216，還不夠。",
+   "tol": 0.01
+  },
+  {
+   "path": "u6.frontier.r2.steps[0].gaps[1]@v2",
+   "type": "G2",
+   "stem": "路線乙（Λ = 4）：4ᵏ 至少要 30,000,000，k 最小是多少？",
+   "options": [],
+   "answer": 13,
+   "unit": "",
+   "why": "4¹³ = 67,108,864，夠了；4¹² = 16,777,216，還不夠。",
+   "tol": 0.01
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[0]@v2",
+   "type": "G2",
+   "stem": "路線甲（k = 25）：一顆邏輯量子位元要幾顆實體量子位元？",
+   "options": [],
+   "answer": 4801,
+   "unit": "顆",
+   "why": "d = 2 × 25 − 1 = 49；2 × 49² − 1 = 4,801 顆。",
+   "tol": 0.005
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[1]@v2",
+   "type": "G2",
+   "stem": "路線乙（k = 13）：一顆邏輯量子位元要幾顆實體量子位元？",
+   "options": [],
+   "answer": 1249,
+   "unit": "顆",
+   "why": "d = 2 × 13 − 1 = 25；2 × 25² − 1 = 1,249 顆。",
+   "tol": 0.005
+  },
+  {
+   "path": "u6.frontier.r2.steps[1].gaps[2]@v2",
+   "type": "G4",
+   "stem": "零件好一倍（Λ 從 2 變成 4），需要的實體量子位元大約剩下多少？",
+   "options": [
+    "大約二分之一",
+    "大約四分之一",
+    "大約十分之一"
+   ],
+   "answer": 1,
+   "unit": "",
+   "why": "4,801 顆變成 1,249 顆，大約四分之一。Λ 變成平方，k 就少一半；碼距少一半，顆數和碼距的平方成正比，所以剩四分之一左右。"
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].gaps[0]@v2",
+   "type": "G2",
+   "stem": "路線乙：一顆邏輯量子位元的成本約幾個單位？",
+   "options": [],
+   "answer": 5620.5,
+   "unit": "單位",
+   "why": "1,249 × 4.5 = 5,621。",
+   "tol": 0.01
+  },
+  {
+   "path": "u6.frontier.r2.steps[2].gaps[1]@v2",
+   "type": "G4",
+   "stem": "三條路裡，哪一條做一顆邏輯量子位元的成本最低？",
+   "options": [
+    "路線甲",
+    "路線乙",
+    "路線丙"
+   ],
+   "answer": 0,
+   "unit": "",
+   "why": "甲 4,801、乙 5,621、丙 5,388（449 × 12）。最好的零件不一定最划算，最便宜的零件也不一定最省：要看得堆幾顆。"
+  },
+  {
+   "path": "u6.frontier.r3.est[0].gaps[0]",
+   "type": "G2",
+   "stem": "用你選的碼距 d = 9，表面碼保護 12 顆邏輯量子位元，一共要幾顆實體量子位元？（一顆邏輯量子位元要 2d² − 1 顆）",
+   "options": [],
+   "answer": 1932,
+   "unit": "顆",
+   "why": "12 × (2 × 9² − 1) = 12 × 161 = 1,932 顆。",
+   "tol": 0.01
+  },
+  {
+   "path": "u6.frontier.r3.est[0].gaps[1]",
+   "type": "G2",
+   "stem": "新編碼只用 288 顆。表面碼要用的顆數，大約是它的幾倍？",
+   "options": [],
+   "answer": 6.708333333333333,
+   "unit": "倍",
+   "why": "1,932 ÷ 288 ≈ 6.7 倍。IBM 自己的估計是十倍左右。",
+   "tol": 0.06
+  },
+  {
+   "path": "u6.frontier.r3.est[0].gaps[0]@v1",
+   "type": "G2",
+   "stem": "用你選的碼距 d = 11，表面碼保護 12 顆邏輯量子位元，一共要幾顆實體量子位元？（一顆邏輯量子位元要 2d² − 1 顆）",
+   "options": [],
+   "answer": 2892,
+   "unit": "顆",
+   "why": "12 × (2 × 11² − 1) = 12 × 241 = 2,892 顆。",
+   "tol": 0.01
+  },
+  {
+   "path": "u6.frontier.r3.est[0].gaps[1]@v1",
+   "type": "G2",
+   "stem": "新編碼只用 288 顆。表面碼要用的顆數，大約是它的幾倍？",
+   "options": [],
+   "answer": 10.041666666666666,
+   "unit": "倍",
+   "why": "2,892 ÷ 288 ≈ 10 倍。IBM 自己的估計是十倍左右。",
+   "tol": 0.06
+  },
+  {
+   "path": "u6.frontier.r3.est[0].gaps[0]@v2",
+   "type": "G2",
+   "stem": "用你選的碼距 d = 13，表面碼保護 12 顆邏輯量子位元，一共要幾顆實體量子位元？（一顆邏輯量子位元要 2d² − 1 顆）",
+   "options": [],
+   "answer": 4044,
+   "unit": "顆",
+   "why": "12 × (2 × 13² − 1) = 12 × 337 = 4,044 顆。",
+   "tol": 0.01
+  },
+  {
+   "path": "u6.frontier.r3.est[0].gaps[1]@v2",
+   "type": "G2",
+   "stem": "新編碼只用 288 顆。表面碼要用的顆數，大約是它的幾倍？",
+   "options": [],
+   "answer": 14.041666666666666,
+   "unit": "倍",
+   "why": "4,044 ÷ 288 ≈ 14 倍。IBM 自己的估計是十倍左右。",
+   "tol": 0.06
+  },
+  {
    "path": "u7.guess",
    "type": "",
    "stem": "每個閘有 99.5% 的機會做對。連做 200 個閘，全部都對的機率大約是？",
@@ -12673,6 +13837,132 @@
     "nq": 1457,
     "n0": 97,
     "ed": 7.099018435084434e-07
+   }
+  },
+  {
+   "unit": "u6",
+   "set": "frontier.r2@v0",
+   "input": {
+    "tgt": "百萬分之一",
+    "N": 30000,
+    "cost": {
+     "a": 1,
+     "b": 3,
+     "c": 12
+    }
+   },
+   "values": {
+    "N": 30000,
+    "k.a": 15,
+    "k.b": 8,
+    "k.c": 5,
+    "d.a": 29,
+    "d.b": 15,
+    "d.c": 9,
+    "q.a": 1681,
+    "q.b": 449,
+    "q.c": 161,
+    "c.a": 1681,
+    "c.b": 1347,
+    "c.c": 1932,
+    "cost.a": 1,
+    "cost.b": 3,
+    "cost.c": 12
+   }
+  },
+  {
+   "unit": "u6",
+   "set": "frontier.r2@v1",
+   "input": {
+    "tgt": "萬分之一",
+    "N": 300,
+    "cost": {
+     "a": 1,
+     "b": 5,
+     "c": 10
+    }
+   },
+   "values": {
+    "N": 300,
+    "k.a": 9,
+    "k.b": 5,
+    "k.c": 3,
+    "d.a": 17,
+    "d.b": 9,
+    "d.c": 5,
+    "q.a": 577,
+    "q.b": 161,
+    "q.c": 49,
+    "c.a": 577,
+    "c.b": 805,
+    "c.c": 490,
+    "cost.a": 1,
+    "cost.b": 5,
+    "cost.c": 10
+   }
+  },
+  {
+   "unit": "u6",
+   "set": "frontier.r2@v2",
+   "input": {
+    "tgt": "十億分之一",
+    "N": 30000000,
+    "cost": {
+     "a": 1,
+     "b": 4.5,
+     "c": 12
+    }
+   },
+   "values": {
+    "N": 30000000,
+    "k.a": 25,
+    "k.b": 13,
+    "k.c": 8,
+    "d.a": 49,
+    "d.b": 25,
+    "d.c": 15,
+    "q.a": 4801,
+    "q.b": 1249,
+    "q.c": 449,
+    "c.a": 4801,
+    "c.b": 5620.5,
+    "c.c": 5388,
+    "cost.a": 1,
+    "cost.b": 4.5,
+    "cost.c": 12
+   }
+  },
+  {
+   "unit": "u6",
+   "set": "frontier.r3@v0",
+   "input": {
+    "k1": 9
+   },
+   "values": {
+    "k1": 9,
+    "R": 1932
+   }
+  },
+  {
+   "unit": "u6",
+   "set": "frontier.r3@v1",
+   "input": {
+    "k1": 11
+   },
+   "values": {
+    "k1": 11,
+    "R": 2892
+   }
+  },
+  {
+   "unit": "u6",
+   "set": "frontier.r3@v2",
+   "input": {
+    "k1": 13
+   },
+   "values": {
+    "k1": 13,
+    "R": 4044
    }
   },
   {

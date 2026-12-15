@@ -146,6 +146,14 @@ textarea{width:100%;font-family:inherit;font-size:16px;border:1.5px solid var(--
 /* 序章入口：十關、偏好卡、每日一猜、方向卡 */
 .p10 i{width:22px;height:7px}
 .linkb{border:none;background:none;color:var(--muted);font-size:14px;text-decoration:underline;padding:8px 0;min-height:40px;width:100%}
+.wallc{background:#12161C;border:1px solid #5B4A22;border-radius:16px;padding:16px;margin:12px 0;color:#F2F4F7;overflow:hidden}
+.wallc b{color:#E3C57E;font-size:16.5px}.wallc p{margin:6px 0 0;font-size:14.5px;line-height:1.65;color:#C6CEDA}.wallc p b{color:#F2F4F7;font-size:inherit}
+.wallc ul{margin:8px 0 0;padding-left:20px;font-size:14.5px;line-height:1.7;color:#C6CEDA}.wallc li b{color:#F2F4F7;font-size:inherit}
+.wallc img{display:block;width:calc(100% + 32px);margin:-16px -16px 12px;aspect-ratio:16/9;object-fit:cover}
+.wallc .btn{margin:14px 0 0}.btn.gold{background:#C9A65A;color:#15181D}
+.mcalc{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:8px 12px;margin:12px 0 0}
+.mcalc input{flex:1;min-width:0;border:0;background:transparent;font-size:15px;min-height:36px;outline:none}.mcalc b{white-space:nowrap;color:var(--teal)}
+.opt.bad{border-color:var(--red);background:var(--red-bg)}
 .todo{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0;color:var(--ink);font-size:15px;min-height:48px}
 .todo b{font-size:14.5px;color:var(--blue)}
 .todo.first{border:2px solid var(--amber);background:#fffaf0}
@@ -169,7 +177,7 @@ textarea{width:100%;font-family:inherit;font-size:16px;border:1.5px solid var(--
 /* ================= 資料 ================= */
 const KEY = 'nous.v3.entry';
 const HIDS = ['semi', 'ai', 'qc', 'space', 'robot'];
-const IMGS = { op: 'img/op_hero.webp', p1: 'img/CS04.webp', semi: 'img/W0.webp' };
+const IMGS = { op: 'img/op_hero.webp', p1: 'img/CS04.webp', semi: 'img/W0.webp', mw: 'img/mwall.webp' };
 ['p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10'].forEach(k => { IMGS[k] = 'img/' + k + '.webp'; });
 HIDS.forEach(h => { IMGS['k_' + h] = 'img/k_' + h + '.webp'; });
 const IMG = k => IMGS[k] || '';
@@ -205,13 +213,13 @@ const LOC = LOCALE.tw;
 const HALLS = {
   semi: { name: '半導體館', short: '半導體', atom: 'Si', guide: '阿矽', color: '#2f6fb3', img: 'semi', open: true, src: 'fab/index.html', key: /^nousfab\.v\d+\.ch1$/,
     apps: ['手機與電腦的處理器', 'AI 伺服器晶片', '車用晶片'], sci: { name: '基爾比', line: '1958 年在德州儀器做出第一個積體電路，2000 年獲諾貝爾物理獎。' },
-    jobs: ['數位與類比 IC 設計工程師', '元件、微影、製程整合、設備工程師', '封裝與測試工程師'], legend: '八道極限挑戰：波茲曼暴政、蘭道爾極限、瑞利繞射極限……' },
+    jobs: ['數位與類比 IC 設計工程師', '元件、微影、製程整合、設備工程師', '封裝與測試工程師'], legend: '八道牆：波茲曼暴政、蘭道爾極限、瑞利繞射極限……每一道都是人類還在推的極限。瑞利繞射極限已經開放三輪：碰到牆、繞過牆，最後是隱藏關。' },
   ai: { name: 'AI 館', short: 'AI', atom: 'C', guide: '阿碳', color: '#1d8a7c', img: 'p8',
     apps: ['語言模型與聊天助理', '醫療影像判讀', '自動駕駛'], sci: { name: '圖靈', line: '1936 年提出「圖靈機」，替「計算」下了定義；1950 年問了一句：機器能思考嗎？' },
     jobs: ['機器學習工程師：讓模型預測得更準', '資料科學家：判讀模型是真的學會還是背答案', 'AI 應用工程師：把模型做進產品'], legend: '維度詛咒（理查・貝爾曼）：特徵每多一個，資料要多幾倍才夠？' },
   qc: { name: '量子館', short: '量子', atom: 'Al', guide: '阿鋁', color: '#6a52c9', img: 'p3', open: true, src: 'qc/index.html', key: /^nousqc\.v\d+\.ch1$/,
     apps: ['材料與藥物的模擬', '密碼與資訊安全', '排程與路線最佳化'], sci: { name: '費曼', line: '1981 年提出：要模擬量子世界，最好用一台照量子規則運作的電腦。' },
-    jobs: ['量子位元設計工程師、量子晶片製程工程師', '低溫工程師、微波控制工程師、量測與校正工程師', '量子誤差更正、量子編譯、量子演算法工程師'], legend: '八道極限挑戰：薛丁格的貓、絕對零度的代價、貝爾不等式、費曼的量子夢……' },
+    jobs: ['量子位元設計工程師、量子晶片製程工程師', '低溫工程師、微波控制工程師、量測與校正工程師', '量子誤差更正、量子編譯、量子演算法工程師'], legend: '八道牆：薛丁格的貓、絕對零度的代價、貝爾不等式……每一道都是人類還在推的極限。馮紐曼的難題已經開放三輪：碰到牆、繞過牆，最後是隱藏關。' },
   space: { name: '太空館', short: '太空', atom: 'H', guide: '阿氫', color: '#c0492f', img: 'p4',
     apps: ['低軌衛星通訊', '氣象與防災遙測', '定位與導航'], sci: { name: '齊奧爾科夫斯基', line: '1903 年發表火箭方程式，算出火箭要噴多快、燒掉多少燃料，才飛得上太空。' },
     jobs: ['衛星系統工程師：規劃軌道、電力與通訊', '射頻工程師：設計天線，讓訊號不怕雨', '衛星資料工程師：把影像與訊號變成可用的資料'], legend: '火箭方程式的暴政（康斯坦丁・齊奧爾科夫斯基）：多送一公斤上軌道，要多燒多少燃料？' },
@@ -517,7 +525,7 @@ function intro() {
     <div class="istage">${img('op', '深夜書桌上的五件科學小物')}</div>
     <div class="itext"><p style="animation-delay:.2s">晚上十點。你在查明年要選哪一組、哪個系。</p><p style="animation-delay:1s">AI、半導體、量子、太空、機器人，大家都說是下一個十年。哪一個是你的？</p></div>
     <div class="halls5">${HIDS.map((h, i) => `<div style="animation-delay:${1.6 + i * 0.15}s">${hallOrb(h, 44)}<br>${HALLS[h].short}</div>`).join('')}</div>
-    ${say('我是阿光，一顆光子。陪我走十個你聽過、卻說不出原因的現象，每關一、兩分鐘。走完，你會拿到一張偏好卡：你的好奇心指向哪裡。')}
+    ${say('我是阿光，一顆光子。陪我走十個你聽過、卻說不出原因的現象，每關一、兩分鐘。走完，你會拿到一張偏好卡：你的好奇心指向哪裡。最後，我會帶你去碰一道牆。')}
     <div class="ifoot inext" style="animation-delay:2.4s"><p class="muted" style="margin:0 0 4px">先讓我認識你一下，你現在是？</p>
       <button class="btn" data-a="group" data-g="hs">${LOC.groups.hs}</button><button class="btn sec" data-a="group" data-g="u">${LOC.groups.u}</button>
       <button class="linkb" data-a="visit">先玩今天的一猜，不用開始也可以</button></div></div>`;
@@ -895,6 +903,7 @@ function pcardView() {
   h += `</div>`;
   h += `<div class="sec-h">依據</div><div class="card">${show.slice(0, 2).flatMap(x => evidence(x, sc)).map(e => `<p style="margin:4px 0">・${e}</p>`).join('')}<p class="muted" style="margin:8px 0 0">這張卡看的是你怎麼探索：選了什麼、想多知道什麼、感覺如何。它是興趣的線索，不是能力的判定；每日一猜會繼續累積，方向還會變。</p></div>`;
   show.forEach(x => { h += `<div class="card">${show.length > 1 ? `<div class="hrow">${hallOrb(x, 36)}<b>${HALLS[x].name}</b></div>` : ''}${hallBlock(x, wide)}${wide ? `<button class="btn sec" data-a="hall" data-h="${x}">看看${HALLS[x].name}</button>` : ''}</div>`; });
+  if (!nc) h += wallTeaser();
   h += say(wide ? '你對好幾個領域都好奇，這也是一種方向。先多看看，每日一猜會幫你慢慢收斂。' : `要去${HALLS[top].name}看看，還是再探索？兩個都可以，之後也隨時能換。`, wide ? null : hallOrb(top));
   if (wide) h += `<button class="btn" data-a="halls">再探索五館</button>`;
   else { show.forEach((x, i) => { h += `<button class="btn ${i ? 'sec' : ''}" data-a="hall" data-h="${x}">去${HALLS[x].name}</button>`; }); h += `<button class="btn sec" data-a="halls">再探索五館</button>`; }
@@ -960,6 +969,7 @@ function todo() {
   const out = [], n = nDone(), due = dueProofs(), dl = dailyList();
   if (due.length) out.push({ a: 'proof', t: `昨天動手算的 ${due.length} 題，今天換個情境驗收，不給提示。通過的領域會蓋上「做得來」。`, b: '去驗收' });
   if (dl.length) { const x = dl.find(y => y.k === 0) || dl[0]; out.push({ a: 'gdaily', k: x.k, t: x.k ? `${x.k === 1 ? '昨天' : '前天'}的現象還沒猜，要補一下嗎？` : '今天的現象來了，憑直覺猜一下就好，不到一分鐘。', b: KLAB[x.k] }); }
+  if (n >= 10 && !(S.mw && S.mw.best)) out.unshift({ a: 'mwall', t: '十關走完了。阿光有一道自己過不去的牆，想讓你試試：兩分鐘，不給提示。', b: '碰一道牆' });
   const nc = S.cards.find(x => !x.seen); if (nc) out.push({ a: 'pcard', h: nc.h, t: `你對${HALLS[nc.h].short}是真的有興趣，多了一張新的偏好卡。`, b: '看新的偏好卡' });
   if (S.tryout && !S.tryout.done) out.push({ a: 'tryout', t: `最近的每日一猜裡，你對${HALLS[S.tryout.h].short}的現象特別有感。加碼一題，看看是不是真的喜歡？`, b: '加碼一題' });
   if (S.dir && !S.dir.seen) out.push({ a: 'dir', t: '你的方向卡出來了：興趣穩定，也通過了驗收。', b: '看方向卡' });
@@ -969,7 +979,7 @@ function todo() {
     else if (!due.length) out.push({ a: 'dir', t: lead + '隔天的驗收通過，方向卡就出來了。', b: '看看條件' }); }
   if (n < 10) out.push({ a: 'cont', t: n ? `十關還差 ${10 - n} 關，要從第 ${n + 1} 關接著做嗎？` : '十個現象，每關一、兩分鐘。走完就拿到你的偏好卡。', b: n ? '接著做' : '開始第一關' });
   else if (S.card && cardHalls().length && calcTodo().length && !due.length) out.push({ a: 'calc', t: `偏好卡上的領域還有 ${calcTodo().length} 題動手算。做完，明天驗收就能蓋章。`, b: '動手算' });
-  HIDS.forEach(h => { const fs = hallStats(h); if (fs && fs.st) out.push({ a: 'hall', h, t: `你在${HALLS[h].name}：開始 ${fs.st} 個單元，真的會 ${fs.sure} 個，徽章 ${fs.medal} 枚。${fs.st > fs.sure ? '把正在學的單元做到「真的會」，就能挑戰它的極限關，拿到徽章。' : '下一個單元等你開始。'}`, b: `回${HALLS[h].name}` }); });
+  HIDS.forEach(h => { const fs = hallStats(h); if (fs && fs.st) out.push({ a: 'hall', h, t: `你在${HALLS[h].name}：開始 ${fs.st} 個單元，真的會 ${fs.sure} 個，徽章 ${fs.medal} 枚。${fs.st > fs.sure ? '做完一個單元的工作，就能去碰那一行的牆；靠自己碰到，徽章會多一圈金環。' : '下一個單元等你開始。'}`, b: `回${HALLS[h].name}` }); });
   return out;
 }
 function hub() {
@@ -985,10 +995,94 @@ function hub() {
     h += `<button class="elchip" data-a="pcard" data-h=""><span class="mini" style="${R.kind === 'wide' ? '' : 'border-color:' + HALLS[R.rank[0]].color + ';color:' + HALLS[R.rank[0]].color}">${R.kind === 'wide' ? 'γ' : HALLS[R.rank[0]].atom}</span><span>偏好卡「${typeName()}」<br><span class="muted">${cardHalls().slice(0, R.kind === 'dual' ? 2 : 1).map(x => HALLS[x].short + '：' + can(x).t).join('　') || '好幾個領域都亮'}</span></span></button>`;
     S.cards.forEach(c => { h += `<button class="elchip" data-a="pcard" data-h="${c.h}"><span class="mini" style="border-color:${HALLS[c.h].color};color:${HALLS[c.h].color}">${HALLS[c.h].atom}</span><span>新出線的偏好卡：${HALLS[c.h].short}${c.seen ? '' : '　<span class="tag" style="background:var(--amber-bg);color:var(--amber)">新</span>'}<br><span class="muted">第 ${c.day + 1} 天，每日一猜累積出來的</span></span></button>`; });
     h += `<button class="elchip" data-a="dir"><span class="mini">${S.dir ? HALLS[S.dir.h].atom : '?'}</span><span>${S.dir ? `方向卡：${HALLS[S.dir.h].short}` : '方向卡：還沒出來'}<br><span class="muted">${S.dir ? '興趣穩定，也通過了驗收' : '看看要達成哪些條件'}</span></span></button>`;
+    h += `<button class="elchip" data-a="mwall"><span class="mini" style="border-color:#b8923f;color:#8a6a1c">▥</span><span>阿光的牆<br><span class="muted">${mwLine()}${S.mw && S.mw.best === 'solo' ? '。完整的牆在半導體館' : ''}</span></span></button>`;
   } else h += `<p class="muted">走完十關，第一張偏好卡就會出現在這裡。</p>`;
   h += `<button class="btn sec" data-a="halls">五館${R ? '' : '（走完十關會依你的線索排序）'}</button>`;
   h += `<div class="dev"><span class="muted">內測工具</span><br><button data-a="day">模擬過一天</button><button data-a="auto">自動走完十關（測試）</button><button data-a="gauto">自動猜完今天（測試）</button><button data-a="swap">切換身分</button><button data-a="replay">重看開場</button><button data-a="reset">重設</button></div></div>`;
   app.innerHTML = h;
+}
+
+/* ================= 阿光的牆：序章的第一道牆 =================
+   十關走完、偏好卡出來之後才出現，不影響興趣的推論。
+   靠自己＝三格都第一次就對、沒有打開工具。可以換一組數字再試，次數不限。 */
+const MW = [{ lam: 193, n1: 1, n2: 1.35, T: 12, B: 1.6 }, { lam: 193, n1: 0.93, n2: 1.2, T: 14, B: 1.5 }];
+let mw = null;
+const mwSteps = v => [
+  { type: 'num', unit: 'nm', ans: v.lam / (4 * v.n1),
+    q: v.n1 === 1 ? `在空氣中，NA 最大只到 1。我（${v.lam} nm）最細能印幾 nm 的線？` : `不加水的鏡頭，NA 最高做到 ${v.n1}。我（${v.lam} nm）最細能印幾 nm 的線？`,
+    tool: `${v.lam} ÷（4 × ${v.n1}）。先算括號裡的。`, why: `${v.lam} ÷（4 × ${v.n1}）≈ ${(v.lam / (4 * v.n1)).toFixed(1)} nm。` },
+  { type: 'num', unit: 'nm', ans: v.lam / (4 * v.n2),
+    q: `工程師想了一招：在鏡頭和晶圓之間加一層水，NA 提高到 ${v.n2}。現在最細能印幾 nm？`,
+    tool: `分母變成 4 × ${v.n2} ＝ ${(4 * v.n2).toFixed(1)}。`, why: `${v.lam} ÷ ${(4 * v.n2).toFixed(1)} ≈ ${(v.lam / (4 * v.n2)).toFixed(1)} nm。比我自己的波長細了五倍。` },
+  { type: 'choice', ans: 2,
+    q: `下一代晶片要 ${v.T} nm 的線。下面三條路，照這條規則，哪一條走得通？`,
+    opts: ['把光調亮十倍，其他都不變', `換一種液體，NA 提高到 ${v.B}`, '換成 13.5 nm 的光，NA 0.33'],
+    tool: `規則裡只有波長和 NA。把每個選項的數字代進去，看誰小於 ${v.T} nm；規則裡沒有的量，改了也沒用。`,
+    why: `調亮沒有用，規則裡沒有亮度。NA ${v.B}：${v.lam} ÷ ${(4 * v.B).toFixed(1)} ≈ ${(v.lam / (4 * v.B)).toFixed(0)} nm，不夠。13.5 nm 的光：13.5 ÷ 1.32 ≈ 10.2 nm，夠了。` }
+];
+function mwOpen(again) { mw = { v: ((S.mw && S.mw.tries) || 0) % MW.length, i: 0, res: [], phase: again ? 'q' : 'intro', tool: false, t0: Date.now() }; ev(again ? 'mwall_retry' : 'mwall_open', { v: mw.v }); go('mwall'); }
+function mwCalc(s) { s = String(s).replace(/[×xX＊]/g, '*').replace(/[÷／]/g, '/').replace(/[（]/g, '(').replace(/[）]/g, ')').replace(/\s/g, ''); if (!s || !/^[0-9.+\-*/()]+$/.test(s)) return ''; try { const r = Function('"use strict";return (' + s + ')')(); return isFinite(r) ? '＝ ' + (+r.toFixed(2)) : ''; } catch (e) { return ''; } }
+function mwView() {
+  if (!mw) mw = { v: ((S.mw && S.mw.tries) || 0) % MW.length, i: 0, res: [], phase: 'intro', tool: false, t0: Date.now() };
+  const v = MW[mw.v], st = mwSteps(v), best = S.mw && S.mw.best;
+  let h = `<div class="top"><button class="back" data-a="hub" aria-label="回主頁">‹</button><span class="ttl">阿光的牆</span><span class="chip">波</span></div><div class="pad">`;
+  if (mw.phase === 'intro') {
+    h += `<div class="hero">${img('mw', '一顆光子停在一道刻滿細線的巨牆前')}</div>
+      ${say('十關走完了。最後帶你去一個地方：我自己過不去的地方。')}
+      <div class="card"><p style="margin:0">晶片上的線，是用光印出來的。可是光有一個脾氣：線太細，它就印不出來。這不是機器不夠好，是物理定律。</p></div>
+      <div class="wallc"><b>規則很簡單</b><ul><li>三格，大約兩分鐘。<b>不給提示。</b></li><li>三格都第一次就對，這道牆就是你<b>靠自己</b>解開的。</li><li>卡住可以打開工具，一樣解得開，但那就不算靠自己。</li><li>沒解開也不扣任何東西，隨時可以換一組數字再來。</li></ul></div>
+      <button class="btn" data-a="mwgo">走到牆前面</button><button class="btn sec" data-a="hub">先不要，回主頁</button>`;
+    app.innerHTML = h + '</div>'; return;
+  }
+  h += `<div class="gprog p10" aria-label="第 ${Math.min(mw.i + 1, 3)}／3 格">${[0, 1, 2].map(i => `<i class="${mw.res[i] && mw.res[i].done ? 'ok' : i === mw.i ? 'cur' : ''}"></i>`).join('')}</div>
+    <div class="fbox">最細能印的線寬 ＝ 波長 ÷（4 × NA）</div><p class="muted" style="margin:-4px 0 8px">NA 是鏡頭收光的能力：數字越大，越斜的光也收得進來。</p>`;
+  st.forEach((s, i) => {
+    if (i > mw.i) return;
+    const r = mw.res[i] || {}, closed = !!r.done;
+    h += `<div class="card step"><p class="q">${i + 1}．${s.q}</p>`;
+    if (s.type === 'num') h += `<div class="numrow"><input id="mwn${i}" inputmode="decimal" placeholder="你的答案" ${closed ? 'disabled' : ''} value="${r.v != null ? esc(r.v) : ''}"><span>nm</span></div>${closed ? '' : `<button class="btn" data-a="mwnum" data-i="${i}">送出</button>`}`;
+    else h += `<div class="opts">${s.opts.map((o, k) => `<button class="opt ${closed && k === s.ans ? 'ok' : ''} ${r.v === k && k !== s.ans ? 'bad' : ''}" data-a="mwans" data-i="${i}" data-k="${k}" ${closed || (r.v === k && k !== s.ans) ? 'disabled' : ''}>${o}</button>`).join('')}</div>`;
+    if (!closed && r.tries === 1) h += `<div class="msg bad">還差一點。再試一次。</div>`;
+    if (!closed && i === mw.i) h += r.tool ? `<div class="msg info">${s.tool}</div>` : `<button class="linkb" data-a="mwtool" data-i="${i}">卡住了，打開工具（這次就不算靠自己）</button>`;
+    if (closed) h += `<div class="msg ${r.ok ? 'ok' : 'bad'}">${r.ok ? (r.first ? '對，第一次就做到。' : '對了。') : '這一格的答案是' + (s.type === 'num' ? `約 ${(+s.ans.toFixed(1))} nm` : `「${s.opts[s.ans]}」`) + '。'}${s.why}</div>`;
+    h += `</div>`;
+  });
+  if (mw.phase === 'q') h += `<div class="mcalc"><input id="mcx" inputmode="text" autocomplete="off" placeholder="計算機：例如 193÷(4×1.35)"><b id="mcy"></b></div><p class="muted" style="text-align:center;margin:4px 0 0">用計算機不算打開工具。</p>`;
+  if (mw.phase === 'done') {
+    const solo = mw.res.every(r => r.first), all = mw.res.every(r => r.ok);
+    h += `<div id="mwend">`;
+    if (solo) h += `<div class="msg ok"><b>你靠自己解開了。</b>三格都第一次就對，沒有打開工具。</div>`;
+    else if (all) h += `<div class="msg info"><b>解開了。</b>不過${mw.res.some(r => r.tool) ? '這次打開了工具' : '有一格第二次才對'}，還不算靠自己。</div>`;
+    else h += `<div class="msg info"><b>這次沒有全部解開。</b>牆不會跑，你也沒有少掉任何東西。</div>`;
+    h += `<div class="card"><p style="margin:0"><b>你剛剛算的，是一道真的牆。</b>它叫瑞利繞射極限。193 nm 的光，最細只能印到三十幾奈米；晶圓廠的工程師每天都在跟它打交道。2019 年前後，他們真的換成了 13.5 nm 的光。</p></div>`;
+    if (!solo) h += `<button class="btn" data-a="mwagain">換一組數字，再試一次靠自己</button>`;
+    h += `<div class="wallc dare">${img('mw', '')}<b>${solo ? '還有更難的，要挑戰嗎？' : '這只是入口。'}</b><p>完整的這道牆在半導體館，一共三輪：<br>① <b>碰到牆</b>：靠自己把極限推到底。<br>② <b>繞過牆</b>：工程師怎麼繞過去，不給提示。<br>③ <b>隱藏關 🔒</b>：最後一輪的問題，科學家還沒有答案。</p><p>五館的每一種工作盡頭，都有一道這樣的牆。靠自己碰到它，徽章會多一圈金環。</p>
+      <button class="btn gold" data-a="hall" data-h="semi">去看這道牆的全貌</button></div>
+      <button class="btn sec" data-a="hub">回主頁</button></div>`;
+  }
+  app.innerHTML = h + '</div>';
+  const cx = document.getElementById('mcx'); if (cx) cx.oninput = () => { document.getElementById('mcy').textContent = mwCalc(cx.value); };
+  if (mw.phase === 'done' && !mw.scrolled) { mw.scrolled = true; setTimeout(() => { const e = document.getElementById('mwend'); if (e) e.scrollIntoView({ behavior: 'smooth' }); }, 60); }
+}
+function mwAnswer(i, ok, raw) {
+  const r = mw.res[i] || (mw.res[i] = { tries: 0 }); r.tries++; r.v = raw;
+  if (r.tries === 1) r.first = ok && !r.tool;
+  if (ok || r.tries >= 2) { r.done = true; r.ok = ok; }
+  sfx(ok ? 'X03' : 'X05', .3); ev('mwall_gap', { i, ok, tries: r.tries, tool: !!r.tool });
+  if (r.done) { if (i < 2) mw.i = i + 1; else mwFinish(); }
+  const y = window.scrollY; mwView(); if (!(r.done && i === 2)) window.scrollTo(0, y + (r.done ? 120 : 0));
+}
+function mwFinish() {
+  const solo = mw.res.every(r => r.first), all = mw.res.every(r => r.ok), m = S.mw || (S.mw = { tries: 0, best: null });
+  m.tries++; m.best = solo ? 'solo' : m.best === 'solo' ? 'solo' : all ? 'pass' : (m.best || 'seen'); m.day = S.day;
+  mw.phase = 'done'; if (solo) sfx('fanfare', .4);
+  ev('mwall_done', { v: mw.v, solo, all, tool: mw.res.some(r => r.tool), sec: Math.round((Date.now() - mw.t0) / 1000), n: m.tries }); save();
+}
+const mwLine = () => { const b = S.mw && S.mw.best; return b === 'solo' ? '靠自己解開了' : b === 'pass' ? '解開了，還沒靠自己' : b === 'seen' ? '碰過了，還沒解開' : '還沒碰'; };
+function wallTeaser() {
+  const b = S.mw && S.mw.best;
+  return `<div class="wallc dare">${img('mw', '一顆光子停在一道刻滿細線的巨牆前')}<b>${b ? '阿光的牆：' + mwLine() : '最後一件事：阿光的牆'}</b><p>${b === 'solo' ? '完整的這道牆在半導體館，後面還有兩輪，最後一輪是隱藏關。' : b ? '換一組數字，再試一次靠自己？' : '有一個地方，連光也過不去。兩分鐘，不給提示。你靠自己解得開嗎？'}</p>
+    <button class="btn gold" data-a="${b === 'solo' ? 'hall' : 'mwall'}" ${b === 'solo' ? 'data-h="semi"' : ''}>${b === 'solo' ? '去看這道牆的全貌' : b ? '再試一次' : '碰一道牆'}</button></div>`;
 }
 
 /* ================= 五館 ================= */
@@ -1005,7 +1099,7 @@ function hallView() {
     <div class="hero">${img('k_' + h, H.name)}</div>
     ${say(`我是${H.guide}。${H.open ? '這一館已經開放了。我們從新人的第一天開始，慢慢找出你想當哪一種工程師。' : '這一館還在準備中，先帶你看看裡面會做些什麼。'}`, hallOrb(h))}
     <div class="card">${hallBlock(h)}</div>
-    <div class="card"><b>極限挑戰</b><p>${H.legend}</p></div>
+    <div class="card"><b>這一館的牆</b><p>${H.legend}</p>${h === 'semi' && S.mw && S.mw.best ? `<p class="muted" style="margin:0">你在序章碰過的「阿光的牆」，就是瑞利繞射極限的入口。走進館裡，在「製程工程師（微影）」單元的盡頭。</p>` : ''}</div>
     <div class="card"><b>${hs ? '對應的科系' : '工作生活'}</b><p>${hs ? H.hs : H.uj + '。' + H.life}</p></div>
     ${fs && fs.st ? `<p class="muted">你在${H.name}：已開始 ${fs.st} 個單元，真的會 ${fs.sure} 個，徽章 ${fs.medal} 枚。</p>` : ''}
     ${H.open ? `<button class="btn" data-a="fab">走進${H.name}</button>` : `<button class="btn sec" disabled>即將開放</button>`}
@@ -1045,7 +1139,7 @@ function render() {
   if (view === 'guessq' && gmode === 'visit') { guessView(); bgm('theme'); musPaint(); return; }
   if (view === 'vdone') { visitDoneView(); bgm('theme'); musPaint(); return; }
   if (view === 'intro' || !S.group) { view = 'intro'; intro(); bgm('theme'); musPaint(); return; }
-  ({ hub, probe, fork: forkView, mid: midView, pcard: pcardView, calc: calcView, proof: proofView, guessq: guessView, tryq: tryView, gdone: gdoneView, dir: dirView, halls, hall: hallView, fab: fabView }[view] || hub)();
+  ({ hub, probe, fork: forkView, mid: midView, pcard: pcardView, calc: calcView, proof: proofView, guessq: guessView, tryq: tryView, gdone: gdoneView, dir: dirView, halls, hall: hallView, fab: fabView, mwall: mwView }[view] || hub)();
   bgm(trackOf()); musPaint();
 }
 function autoRun() {
@@ -1109,6 +1203,12 @@ app.addEventListener('click', e => {
     case 'tfeel': { const T = S.tryout; if (!T) break; T.a.feel = +b.dataset.v; const other = S.card ? (cardHalls()[0] || S.card.rank[0]) : null; if (T.a.feel === 1 && T.a.ext && other && other !== T.h) { save(); tryView(); } else { if (!other || other === T.h) T.a.fork = T.h; tryEnd(); } break; }
     case 'tfork': { const T = S.tryout; if (!T || T.done) break; T.a.fork = b.dataset.h; tryEnd(); break; }
     case 'pcard': cardH = b.dataset.h || null; go('pcard'); break;
+    case 'mwall': mw = null; mwOpen(false); break;
+    case 'mwgo': mw.phase = 'q'; mw.t0 = Date.now(); ev('mwall_start', { v: mw.v }); window.scrollTo(0, 0); mwView(); break;
+    case 'mwagain': mw = null; mwOpen(true); break;
+    case 'mwtool': { const i = +b.dataset.i, r = mw.res[i] || (mw.res[i] = { tries: 0 }); r.tool = true; ev('mwall_tool', { i }); const y = window.scrollY; mwView(); window.scrollTo(0, y); break; }
+    case 'mwnum': { const i = +b.dataset.i, el = document.getElementById('mwn' + i), v = el.value; if (!v.trim()) return; const a = mwSteps(MW[mw.v])[i].ans; mwAnswer(i, Math.abs(parseNum(v) - a) <= a * 0.05, v); break; }
+    case 'mwans': { const i = +b.dataset.i, k = +b.dataset.k; mwAnswer(i, k === mwSteps(MW[mw.v])[i].ans, k); break; }
     case 'dir': go('dir'); break;
     case 'notify': { const v = b.dataset.v; S.notify = v === '先不用' ? 'off' : v; ev('notify', { v: S.notify }); save(); pcardView(); break; }
     case 'notifyx': S.notify = null; save(); pcardView(); break;

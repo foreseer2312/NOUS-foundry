@@ -2,10 +2,10 @@
  "page": "semi_v3",
  "source": "sources/prototypes/semi_v3.html",
  "artifact": "cf489065-a195-4ca7-babb-47555911b543#fab/index.html",
- "sha256": "7b7ae043594685840c9facedda4018947b4ec2bca073347cbc9c0752894c0b8f",
+ "sha256": "ebd31e76f529cd9ef270d0efb16b58d2da11b8be143635366738a7cf8baf1e8f",
  "counts": {
-  "segments": 2395,
-  "items": 239
+  "segments": 2614,
+  "items": 266
  },
  "segments": [
   {
@@ -5519,6 +5519,882 @@
   {
    "path": "u4.frontier.does[2]@v1",
    "text": "判斷業界沒有打破繞射極限，而是把它逼到底。"
+  },
+  {
+   "path": "u4.frontier.r2.dare",
+   "text": "你剛才算出了極限在哪裡。晶圓廠沒有停在這裡：他們繞過去了。"
+  },
+  {
+   "path": "u4.frontier.r2.q",
+   "text": "同一層線路，三種曝光機，哪一條路繞得過去、又最划算？"
+  },
+  {
+   "path": "u4.frontier.r2.steps[0].t",
+   "text": "案件。下一代產品有一層金屬線，半間距要做到 12 nm。產線上有三種曝光機，先算每一台單次曝光能印多細：R = k₁ × λ ÷ NA。 路線λ（nm）NAk₁單次（nm） 甲 浸潤式1931.350.27約 38.6 乙 EUV13.50.330.32？ 丙 高 NA EUV13.50.550.32？"
+  },
+  {
+   "path": "u4.frontier.r2.steps[0].gaps[0].ask",
+   "text": "路線乙（EUV，NA 0.33）單次曝光的半間距約幾 nm？"
+  },
+  {
+   "path": "u4.frontier.r2.steps[0].gaps[0].unit",
+   "text": "nm"
+  },
+  {
+   "path": "u4.frontier.r2.steps[0].gaps[0].why",
+   "text": "0.32 × 13.5 ÷ 0.33 ≈ 13.1 nm。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[0].gaps[1].ask",
+   "text": "路線丙（高 NA EUV，NA 0.55）單次曝光的半間距約幾 nm？"
+  },
+  {
+   "path": "u4.frontier.r2.steps[0].gaps[1].unit",
+   "text": "nm"
+  },
+  {
+   "path": "u4.frontier.r2.steps[0].gaps[1].why",
+   "text": "0.32 × 13.5 ÷ 0.55 ≈ 7.85 nm。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].t",
+   "text": "一次印不出來，就把這一層的線拆成 n 張光罩輪流曝：每張只印 n 分之一的密度，合起來的半間距是單次的 1／n。你在第一輪算過 n = 2 的情形。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].gaps[0].ask",
+   "text": "要做到 12 nm，路線甲（浸潤式）至少要拆成幾張光罩？"
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].gaps[0].unit",
+   "text": "張"
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].gaps[0].why",
+   "text": "38.6 ÷ 4 ≈ 9.7 nm，夠細了；只拆 3 張是 12.9 nm，還不夠。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].gaps[1].ask",
+   "text": "同樣要做到 12 nm，路線乙和路線丙各要幾張光罩？"
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].gaps[1].opts[0]",
+   "text": "乙 1 張、丙 1 張"
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].gaps[1].opts[1]",
+   "text": "乙 2 張、丙 1 張"
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].gaps[1].opts[2]",
+   "text": "乙 2 張、丙 2 張"
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].gaps[1].why",
+   "text": "乙單次約 13.1 nm，不夠細，拆 2 張是 6.5 nm；丙單次約 7.9 nm，一張就夠。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[2].t",
+   "text": "每多曝一次，就多一次對不準的機會。這個案件的設定：每曝一次，這一層的良率是 97%；曝 n 次，良率是 0.97 的 n 次方。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[2].gaps[0].ask",
+   "text": "路線甲要曝 4 次。這一層的良率約百分之幾？"
+  },
+  {
+   "path": "u4.frontier.r2.steps[2].gaps[0].unit",
+   "text": "%"
+  },
+  {
+   "path": "u4.frontier.r2.steps[2].gaps[0].why",
+   "text": "0.97⁴ ≈ 0.885，約 88.5%。曝越多次，良率打越多次折。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].t",
+   "text": "最後算錢。案件的設定：曝一次的成本，浸潤式是 1 個單位，EUV 是 2.2，高 NA EUV 是 4。壞掉的晶圓也花了錢，所以每片好晶圓的成本 ＝ 曝光次數 × 每次成本 ÷ 良率。三條路都要自己算過，才比得出來。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].gaps[0].ask",
+   "text": "路線甲，每片好晶圓的成本約幾個單位？"
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].gaps[0].unit",
+   "text": "單位"
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].gaps[0].why",
+   "text": "4 × 1 ÷ 0.885 ≈ 4.52。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].gaps[1].ask",
+   "text": "三條路裡，哪一條每片好晶圓的成本最低？"
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].gaps[1].opts[0]",
+   "text": "路線甲"
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].gaps[1].opts[1]",
+   "text": "路線乙"
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].gaps[1].opts[2]",
+   "text": "路線丙"
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].gaps[1].why",
+   "text": "甲 4.52、乙 4.68（2 × 2.2 ÷ 0.941）、丙 4.12（1 × 4 ÷ 0.97）。最貴的機台不一定最貴，最便宜的機台也不一定最省：要看得曝幾次。"
+  },
+  {
+   "path": "u4.frontier.r2.done",
+   "text": "你繞過了這道牆：同一條繞射公式沒有變，變的是波長、鏡頭，和把圖案拆開的次數。"
+  },
+  {
+   "path": "u4.frontier.r2.real",
+   "text": "成本和良率是這個案件的設定值，不是任何公司的實際數字。真實世界裡三條路都有人走：2026 年 7 月，ASML 宣布英特爾已經用高 NA 量產處理器的部分層；依 2026 年 2 月日經的報導，預計最早採用的是英特爾、三星和 SK 海力士，不是每一家都急著換。"
+  },
+  {
+   "path": "u4.frontier.r2.does[0]",
+   "text": "算出半間距 12 nm 的一層，三種曝光機各要曝幾次。"
+  },
+  {
+   "path": "u4.frontier.r2.does[1]",
+   "text": "算出多次曝光後的良率，和每片好晶圓的成本。"
+  },
+  {
+   "path": "u4.frontier.r2.does[2]",
+   "text": "判斷這一層最划算的是高 NA EUV。"
+  },
+  {
+   "path": "u4.frontier.r2.dare@v1",
+   "text": "你剛才算出了極限在哪裡。晶圓廠沒有停在這裡：他們繞過去了。"
+  },
+  {
+   "path": "u4.frontier.r2.q@v1",
+   "text": "同一層線路，三種曝光機，哪一條路繞得過去、又最划算？"
+  },
+  {
+   "path": "u4.frontier.r2.steps[0].t@v1",
+   "text": "案件。下一代產品有一層金屬線，半間距要做到 20 nm。產線上有三種曝光機，先算每一台單次曝光能印多細：R = k₁ × λ ÷ NA。 路線λ（nm）NAk₁單次（nm） 甲 浸潤式1931.350.27約 38.6 乙 EUV13.50.330.32？ 丙 高 NA EUV13.50.550.32？"
+  },
+  {
+   "path": "u4.frontier.r2.steps[0].gaps[0].ask@v1",
+   "text": "路線乙（EUV，NA 0.33）單次曝光的半間距約幾 nm？"
+  },
+  {
+   "path": "u4.frontier.r2.steps[0].gaps[0].unit@v1",
+   "text": "nm"
+  },
+  {
+   "path": "u4.frontier.r2.steps[0].gaps[0].why@v1",
+   "text": "0.32 × 13.5 ÷ 0.33 ≈ 13.1 nm。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[0].gaps[1].ask@v1",
+   "text": "路線丙（高 NA EUV，NA 0.55）單次曝光的半間距約幾 nm？"
+  },
+  {
+   "path": "u4.frontier.r2.steps[0].gaps[1].unit@v1",
+   "text": "nm"
+  },
+  {
+   "path": "u4.frontier.r2.steps[0].gaps[1].why@v1",
+   "text": "0.32 × 13.5 ÷ 0.55 ≈ 7.85 nm。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].t@v1",
+   "text": "一次印不出來，就把這一層的線拆成 n 張光罩輪流曝：每張只印 n 分之一的密度，合起來的半間距是單次的 1／n。你在第一輪算過 n = 2 的情形。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].gaps[0].ask@v1",
+   "text": "要做到 20 nm，路線甲（浸潤式）至少要拆成幾張光罩？"
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].gaps[0].unit@v1",
+   "text": "張"
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].gaps[0].why@v1",
+   "text": "38.6 ÷ 2 ≈ 19.3 nm，夠細了；只拆 1 張是 38.6 nm，還不夠。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].gaps[1].ask@v1",
+   "text": "同樣要做到 20 nm，路線乙和路線丙各要幾張光罩？"
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].gaps[1].opts[0]@v1",
+   "text": "乙 1 張、丙 1 張"
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].gaps[1].opts[1]@v1",
+   "text": "乙 2 張、丙 1 張"
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].gaps[1].opts[2]@v1",
+   "text": "乙 2 張、丙 2 張"
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].gaps[1].why@v1",
+   "text": "乙單次約 13.1 nm，一張就夠；丙單次約 7.9 nm，一張就夠。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[2].t@v1",
+   "text": "每多曝一次，就多一次對不準的機會。這個案件的設定：每曝一次，這一層的良率是 97%；曝 n 次，良率是 0.97 的 n 次方。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[2].gaps[0].ask@v1",
+   "text": "路線甲要曝 2 次。這一層的良率約百分之幾？"
+  },
+  {
+   "path": "u4.frontier.r2.steps[2].gaps[0].unit@v1",
+   "text": "%"
+  },
+  {
+   "path": "u4.frontier.r2.steps[2].gaps[0].why@v1",
+   "text": "0.97² ≈ 0.941，約 94.1%。曝越多次，良率打越多次折。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].t@v1",
+   "text": "最後算錢。案件的設定：曝一次的成本，浸潤式是 1 個單位，EUV 是 2.2，高 NA EUV 是 4。壞掉的晶圓也花了錢，所以每片好晶圓的成本 ＝ 曝光次數 × 每次成本 ÷ 良率。三條路都要自己算過，才比得出來。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].gaps[0].ask@v1",
+   "text": "路線甲，每片好晶圓的成本約幾個單位？"
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].gaps[0].unit@v1",
+   "text": "單位"
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].gaps[0].why@v1",
+   "text": "2 × 1 ÷ 0.941 ≈ 2.13。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].gaps[1].ask@v1",
+   "text": "三條路裡，哪一條每片好晶圓的成本最低？"
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].gaps[1].opts[0]@v1",
+   "text": "路線甲"
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].gaps[1].opts[1]@v1",
+   "text": "路線乙"
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].gaps[1].opts[2]@v1",
+   "text": "路線丙"
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].gaps[1].why@v1",
+   "text": "甲 2.13、乙 2.27（1 × 2.2 ÷ 0.97）、丙 4.12（1 × 4 ÷ 0.97）。最貴的機台不一定最貴，最便宜的機台也不一定最省：要看得曝幾次。"
+  },
+  {
+   "path": "u4.frontier.r2.done@v1",
+   "text": "你繞過了這道牆：同一條繞射公式沒有變，變的是波長、鏡頭，和把圖案拆開的次數。"
+  },
+  {
+   "path": "u4.frontier.r2.real@v1",
+   "text": "成本和良率是這個案件的設定值，不是任何公司的實際數字。真實世界裡三條路都有人走：2026 年 7 月，ASML 宣布英特爾已經用高 NA 量產處理器的部分層；依 2026 年 2 月日經的報導，預計最早採用的是英特爾、三星和 SK 海力士，不是每一家都急著換。"
+  },
+  {
+   "path": "u4.frontier.r2.does[0]@v1",
+   "text": "算出半間距 20 nm 的一層，三種曝光機各要曝幾次。"
+  },
+  {
+   "path": "u4.frontier.r2.does[1]@v1",
+   "text": "算出多次曝光後的良率，和每片好晶圓的成本。"
+  },
+  {
+   "path": "u4.frontier.r2.does[2]@v1",
+   "text": "判斷這一層最划算的是浸潤式。"
+  },
+  {
+   "path": "u4.frontier.r2.dare@v2",
+   "text": "你剛才算出了極限在哪裡。晶圓廠沒有停在這裡：他們繞過去了。"
+  },
+  {
+   "path": "u4.frontier.r2.q@v2",
+   "text": "同一層線路，三種曝光機，哪一條路繞得過去、又最划算？"
+  },
+  {
+   "path": "u4.frontier.r2.steps[0].t@v2",
+   "text": "案件。下一代產品有一層金屬線，半間距要做到 7 nm。產線上有三種曝光機，先算每一台單次曝光能印多細：R = k₁ × λ ÷ NA。 路線λ（nm）NAk₁單次（nm） 甲 浸潤式1931.350.27約 38.6 乙 EUV13.50.330.32？ 丙 高 NA EUV13.50.550.32？"
+  },
+  {
+   "path": "u4.frontier.r2.steps[0].gaps[0].ask@v2",
+   "text": "路線乙（EUV，NA 0.33）單次曝光的半間距約幾 nm？"
+  },
+  {
+   "path": "u4.frontier.r2.steps[0].gaps[0].unit@v2",
+   "text": "nm"
+  },
+  {
+   "path": "u4.frontier.r2.steps[0].gaps[0].why@v2",
+   "text": "0.32 × 13.5 ÷ 0.33 ≈ 13.1 nm。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[0].gaps[1].ask@v2",
+   "text": "路線丙（高 NA EUV，NA 0.55）單次曝光的半間距約幾 nm？"
+  },
+  {
+   "path": "u4.frontier.r2.steps[0].gaps[1].unit@v2",
+   "text": "nm"
+  },
+  {
+   "path": "u4.frontier.r2.steps[0].gaps[1].why@v2",
+   "text": "0.32 × 13.5 ÷ 0.55 ≈ 7.85 nm。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].t@v2",
+   "text": "一次印不出來，就把這一層的線拆成 n 張光罩輪流曝：每張只印 n 分之一的密度，合起來的半間距是單次的 1／n。你在第一輪算過 n = 2 的情形。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].gaps[0].ask@v2",
+   "text": "要做到 7 nm，路線甲（浸潤式）至少要拆成幾張光罩？"
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].gaps[0].unit@v2",
+   "text": "張"
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].gaps[0].why@v2",
+   "text": "38.6 ÷ 6 ≈ 6.4 nm，夠細了；只拆 5 張是 7.7 nm，還不夠。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].gaps[1].ask@v2",
+   "text": "同樣要做到 7 nm，路線乙和路線丙各要幾張光罩？"
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].gaps[1].opts[0]@v2",
+   "text": "乙 1 張、丙 1 張"
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].gaps[1].opts[1]@v2",
+   "text": "乙 2 張、丙 1 張"
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].gaps[1].opts[2]@v2",
+   "text": "乙 2 張、丙 2 張"
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].gaps[1].why@v2",
+   "text": "乙單次約 13.1 nm，不夠細，拆 2 張是 6.5 nm；丙單次約 7.9 nm，不夠細，拆 2 張是 3.9 nm。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[2].t@v2",
+   "text": "每多曝一次，就多一次對不準的機會。這個案件的設定：每曝一次，這一層的良率是 97%；曝 n 次，良率是 0.97 的 n 次方。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[2].gaps[0].ask@v2",
+   "text": "路線甲要曝 6 次。這一層的良率約百分之幾？"
+  },
+  {
+   "path": "u4.frontier.r2.steps[2].gaps[0].unit@v2",
+   "text": "%"
+  },
+  {
+   "path": "u4.frontier.r2.steps[2].gaps[0].why@v2",
+   "text": "0.97⁶ ≈ 0.833，約 83.3%。曝越多次，良率打越多次折。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].t@v2",
+   "text": "最後算錢。案件的設定：曝一次的成本，浸潤式是 1 個單位，EUV 是 2.2，高 NA EUV 是 4。壞掉的晶圓也花了錢，所以每片好晶圓的成本 ＝ 曝光次數 × 每次成本 ÷ 良率。三條路都要自己算過，才比得出來。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].gaps[0].ask@v2",
+   "text": "路線甲，每片好晶圓的成本約幾個單位？"
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].gaps[0].unit@v2",
+   "text": "單位"
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].gaps[0].why@v2",
+   "text": "6 × 1 ÷ 0.833 ≈ 7.2。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].gaps[1].ask@v2",
+   "text": "三條路裡，哪一條每片好晶圓的成本最低？"
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].gaps[1].opts[0]@v2",
+   "text": "路線甲"
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].gaps[1].opts[1]@v2",
+   "text": "路線乙"
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].gaps[1].opts[2]@v2",
+   "text": "路線丙"
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].gaps[1].why@v2",
+   "text": "甲 7.2、乙 4.68（2 × 2.2 ÷ 0.941）、丙 8.5（2 × 4 ÷ 0.941）。最貴的機台不一定最貴，最便宜的機台也不一定最省：要看得曝幾次。"
+  },
+  {
+   "path": "u4.frontier.r2.done@v2",
+   "text": "你繞過了這道牆：同一條繞射公式沒有變，變的是波長、鏡頭，和把圖案拆開的次數。"
+  },
+  {
+   "path": "u4.frontier.r2.real@v2",
+   "text": "成本和良率是這個案件的設定值，不是任何公司的實際數字。真實世界裡三條路都有人走：2026 年 7 月，ASML 宣布英特爾已經用高 NA 量產處理器的部分層；依 2026 年 2 月日經的報導，預計最早採用的是英特爾、三星和 SK 海力士，不是每一家都急著換。"
+  },
+  {
+   "path": "u4.frontier.r2.does[0]@v2",
+   "text": "算出半間距 7 nm 的一層，三種曝光機各要曝幾次。"
+  },
+  {
+   "path": "u4.frontier.r2.does[1]@v2",
+   "text": "算出多次曝光後的良率，和每片好晶圓的成本。"
+  },
+  {
+   "path": "u4.frontier.r2.does[2]@v2",
+   "text": "判斷這一層最划算的是EUV。"
+  },
+  {
+   "path": "u4.frontier.r3.q",
+   "text": "NA 從 0.55 再推到 0.75，值不值得？"
+  },
+  {
+   "path": "u4.frontier.r3.bg",
+   "text": "到 2026 年：NA 0.55 的曝光機已經用在量產（2026 年 7 月，ASML 宣布英特爾用它生產處理器的部分層）。更大的 NA 0.75，ASML 說正在開發，導入時間是 2030 年以後，還沒有決定。做不做、什麼時候做，產業裡還在爭論。"
+  },
+  {
+   "path": "u4.frontier.r3.pick",
+   "text": "解析度公式 R = k₁ × λ ÷ NA 裡，k₁ 代表製程功力。沒有人知道 NA 0.75 的機台實際能做到多少，所以由你假設一個，再用它算。"
+  },
+  {
+   "path": "u4.frontier.r3.k1[0][1]",
+   "text": "理論下限"
+  },
+  {
+   "path": "u4.frontier.r3.k1[1][1]",
+   "text": "製程功力很強"
+  },
+  {
+   "path": "u4.frontier.r3.k1[2][1]",
+   "text": "保守估計"
+  },
+  {
+   "path": "u4.frontier.r3.fin.est",
+   "text": "NA 0.75 單次曝光約 4.5 nm（k₁ 取 0.25），景深約剩 54%"
+  },
+  {
+   "path": "u4.frontier.r3.move",
+   "text": "每個月，知識庫會更新這道牆的現況。哪一天 NA 0.75 真的做出來，或有人找到別的路，你會收到消息，也會有新的題目。"
+  },
+  {
+   "path": "u4.frontier.r3.est[0].gaps[0].ask",
+   "text": "用你選的 k₁ = 0.25，NA 0.75 的 EUV（λ = 13.5 nm）單次曝光，半間距約幾 nm？"
+  },
+  {
+   "path": "u4.frontier.r3.est[0].gaps[0].unit",
+   "text": "nm"
+  },
+  {
+   "path": "u4.frontier.r3.est[0].gaps[0].why",
+   "text": "0.25 × 13.5 ÷ 0.75 = 4.5 nm。NA 0.55 的官方規格是 8 nm。"
+  },
+  {
+   "path": "u4.frontier.r3.est[0].gaps[1].ask",
+   "text": "對焦能容忍的深度（景深）和 λ ÷ NA² 成正比。波長不變，NA 從 0.55 變成 0.75，景深剩下原來的百分之幾？"
+  },
+  {
+   "path": "u4.frontier.r3.est[0].gaps[1].unit",
+   "text": "%"
+  },
+  {
+   "path": "u4.frontier.r3.est[0].gaps[1].why",
+   "text": "(0.55 ÷ 0.75)² ≈ 0.54，剩下約 54%。線印得更細，能容忍的對焦誤差也少了將近一半。"
+  },
+  {
+   "path": "u4.frontier.r3.cards[0].t",
+   "text": "照同一條公式，NA 從 0.55 提高到 0.75，單次曝光能印的線可以再細四分之一左右。"
+  },
+  {
+   "path": "u4.frontier.r3.cards[0].src",
+   "text": "公式 R = k₁ × λ ÷ NA：0.55 ÷ 0.75 ≈ 0.73"
+  },
+  {
+   "path": "u4.frontier.r3.cards[1].t",
+   "text": "一次曝光印得出來，就不用拆成兩張光罩：少一次對準，良率少打一次折。"
+  },
+  {
+   "path": "u4.frontier.r3.cards[1].src",
+   "text": "第二輪你算過的道理"
+  },
+  {
+   "path": "u4.frontier.r3.cards[2].t",
+   "text": "景深和 NA² 成反比。NA 0.75 的景深只剩 0.55 的一半多一點，光阻要更薄，晶圓要更平。"
+  },
+  {
+   "path": "u4.frontier.r3.cards[2].src",
+   "text": "光學原理；你剛剛估算過"
+  },
+  {
+   "path": "u4.frontier.r3.cards[3].t",
+   "text": "NA 0.55 的機台一台約 4 億美元（2026 年的報導），約是前一代的兩倍。NA 再提高，光學系統要大改，成本更高。"
+  },
+  {
+   "path": "u4.frontier.r3.cards[3].src",
+   "text": "2026 年媒體報導的價格，不是官方定價"
+  },
+  {
+   "path": "u4.frontier.r3.cards[4].t",
+   "text": "用 NA 0.55 的機台拆成兩次曝光，也印得出一樣細的線，不一定要換新機台。"
+  },
+  {
+   "path": "u4.frontier.r3.cards[4].src",
+   "text": "第一輪、第二輪的多重曝光"
+  },
+  {
+   "path": "u4.frontier.r3.cards[5].t",
+   "text": "把光源的功率加倍，解析度就能和提高 NA 一樣好，便宜得多。"
+  },
+  {
+   "path": "u4.frontier.r3.cards[5].src",
+   "text": "公式裡沒有亮度。光再亮，λ 和 NA 沒變，極限就不會動"
+  },
+  {
+   "path": "u4.frontier.r3.cards[6].t",
+   "text": "NA 越大，景深越深，製程反而比較好做，所以應該盡快推到 0.75。"
+  },
+  {
+   "path": "u4.frontier.r3.cards[6].src",
+   "text": "方向反了：NA 越大，景深越淺"
+  },
+  {
+   "path": "u4.frontier.r3.faces.A",
+   "text": "解析度與光罩數"
+  },
+  {
+   "path": "u4.frontier.r3.faces.B",
+   "text": "景深與製程"
+  },
+  {
+   "path": "u4.frontier.r3.faces.C",
+   "text": "成本與替代方案"
+  },
+  {
+   "path": "u4.frontier.r3.stances[0]",
+   "text": "值得，該往前推"
+  },
+  {
+   "path": "u4.frontier.r3.stances[1]",
+   "text": "現在還不值得推"
+  },
+  {
+   "path": "u4.frontier.r3.stances[2]",
+   "text": "要看條件再決定"
+  },
+  {
+   "path": "u4.frontier.r3.does[0]",
+   "text": "估出 NA 0.75 單次曝光約 4.5 nm（k₁ 取 0.25），景深約剩 54%。"
+  },
+  {
+   "path": "u4.frontier.r3.does[1]",
+   "text": "把七張證據卡分成理由、代價、站不住腳三類，全部分對。"
+  },
+  {
+   "path": "u4.frontier.r3.does[2]",
+   "text": "提出自己的立場「（學生選的立場）」，並用三個面向的證據支持。"
+  },
+  {
+   "path": "u4.frontier.r3.q@v1",
+   "text": "NA 從 0.55 再推到 0.75，值不值得？"
+  },
+  {
+   "path": "u4.frontier.r3.bg@v1",
+   "text": "到 2026 年：NA 0.55 的曝光機已經用在量產（2026 年 7 月，ASML 宣布英特爾用它生產處理器的部分層）。更大的 NA 0.75，ASML 說正在開發，導入時間是 2030 年以後，還沒有決定。做不做、什麼時候做，產業裡還在爭論。"
+  },
+  {
+   "path": "u4.frontier.r3.pick@v1",
+   "text": "解析度公式 R = k₁ × λ ÷ NA 裡，k₁ 代表製程功力。沒有人知道 NA 0.75 的機台實際能做到多少，所以由你假設一個，再用它算。"
+  },
+  {
+   "path": "u4.frontier.r3.k1[0][1]@v1",
+   "text": "理論下限"
+  },
+  {
+   "path": "u4.frontier.r3.k1[1][1]@v1",
+   "text": "製程功力很強"
+  },
+  {
+   "path": "u4.frontier.r3.k1[2][1]@v1",
+   "text": "保守估計"
+  },
+  {
+   "path": "u4.frontier.r3.fin.est@v1",
+   "text": "NA 0.75 單次曝光約 5.4 nm（k₁ 取 0.3），景深約剩 54%"
+  },
+  {
+   "path": "u4.frontier.r3.move@v1",
+   "text": "每個月，知識庫會更新這道牆的現況。哪一天 NA 0.75 真的做出來，或有人找到別的路，你會收到消息，也會有新的題目。"
+  },
+  {
+   "path": "u4.frontier.r3.est[0].gaps[0].ask@v1",
+   "text": "用你選的 k₁ = 0.3，NA 0.75 的 EUV（λ = 13.5 nm）單次曝光，半間距約幾 nm？"
+  },
+  {
+   "path": "u4.frontier.r3.est[0].gaps[0].unit@v1",
+   "text": "nm"
+  },
+  {
+   "path": "u4.frontier.r3.est[0].gaps[0].why@v1",
+   "text": "0.3 × 13.5 ÷ 0.75 = 5.4 nm。NA 0.55 的官方規格是 8 nm。"
+  },
+  {
+   "path": "u4.frontier.r3.est[0].gaps[1].ask@v1",
+   "text": "對焦能容忍的深度（景深）和 λ ÷ NA² 成正比。波長不變，NA 從 0.55 變成 0.75，景深剩下原來的百分之幾？"
+  },
+  {
+   "path": "u4.frontier.r3.est[0].gaps[1].unit@v1",
+   "text": "%"
+  },
+  {
+   "path": "u4.frontier.r3.est[0].gaps[1].why@v1",
+   "text": "(0.55 ÷ 0.75)² ≈ 0.54，剩下約 54%。線印得更細，能容忍的對焦誤差也少了將近一半。"
+  },
+  {
+   "path": "u4.frontier.r3.cards[0].t@v1",
+   "text": "照同一條公式，NA 從 0.55 提高到 0.75，單次曝光能印的線可以再細四分之一左右。"
+  },
+  {
+   "path": "u4.frontier.r3.cards[0].src@v1",
+   "text": "公式 R = k₁ × λ ÷ NA：0.55 ÷ 0.75 ≈ 0.73"
+  },
+  {
+   "path": "u4.frontier.r3.cards[1].t@v1",
+   "text": "一次曝光印得出來，就不用拆成兩張光罩：少一次對準，良率少打一次折。"
+  },
+  {
+   "path": "u4.frontier.r3.cards[1].src@v1",
+   "text": "第二輪你算過的道理"
+  },
+  {
+   "path": "u4.frontier.r3.cards[2].t@v1",
+   "text": "景深和 NA² 成反比。NA 0.75 的景深只剩 0.55 的一半多一點，光阻要更薄，晶圓要更平。"
+  },
+  {
+   "path": "u4.frontier.r3.cards[2].src@v1",
+   "text": "光學原理；你剛剛估算過"
+  },
+  {
+   "path": "u4.frontier.r3.cards[3].t@v1",
+   "text": "NA 0.55 的機台一台約 4 億美元（2026 年的報導），約是前一代的兩倍。NA 再提高，光學系統要大改，成本更高。"
+  },
+  {
+   "path": "u4.frontier.r3.cards[3].src@v1",
+   "text": "2026 年媒體報導的價格，不是官方定價"
+  },
+  {
+   "path": "u4.frontier.r3.cards[4].t@v1",
+   "text": "用 NA 0.55 的機台拆成兩次曝光，也印得出一樣細的線，不一定要換新機台。"
+  },
+  {
+   "path": "u4.frontier.r3.cards[4].src@v1",
+   "text": "第一輪、第二輪的多重曝光"
+  },
+  {
+   "path": "u4.frontier.r3.cards[5].t@v1",
+   "text": "把光源的功率加倍，解析度就能和提高 NA 一樣好，便宜得多。"
+  },
+  {
+   "path": "u4.frontier.r3.cards[5].src@v1",
+   "text": "公式裡沒有亮度。光再亮，λ 和 NA 沒變，極限就不會動"
+  },
+  {
+   "path": "u4.frontier.r3.cards[6].t@v1",
+   "text": "NA 越大，景深越深，製程反而比較好做，所以應該盡快推到 0.75。"
+  },
+  {
+   "path": "u4.frontier.r3.cards[6].src@v1",
+   "text": "方向反了：NA 越大，景深越淺"
+  },
+  {
+   "path": "u4.frontier.r3.faces.A@v1",
+   "text": "解析度與光罩數"
+  },
+  {
+   "path": "u4.frontier.r3.faces.B@v1",
+   "text": "景深與製程"
+  },
+  {
+   "path": "u4.frontier.r3.faces.C@v1",
+   "text": "成本與替代方案"
+  },
+  {
+   "path": "u4.frontier.r3.stances[0]@v1",
+   "text": "值得，該往前推"
+  },
+  {
+   "path": "u4.frontier.r3.stances[1]@v1",
+   "text": "現在還不值得推"
+  },
+  {
+   "path": "u4.frontier.r3.stances[2]@v1",
+   "text": "要看條件再決定"
+  },
+  {
+   "path": "u4.frontier.r3.does[0]@v1",
+   "text": "估出 NA 0.75 單次曝光約 5.4 nm（k₁ 取 0.3），景深約剩 54%。"
+  },
+  {
+   "path": "u4.frontier.r3.does[1]@v1",
+   "text": "把七張證據卡分成理由、代價、站不住腳三類，全部分對。"
+  },
+  {
+   "path": "u4.frontier.r3.does[2]@v1",
+   "text": "提出自己的立場「（學生選的立場）」，並用三個面向的證據支持。"
+  },
+  {
+   "path": "u4.frontier.r3.q@v2",
+   "text": "NA 從 0.55 再推到 0.75，值不值得？"
+  },
+  {
+   "path": "u4.frontier.r3.bg@v2",
+   "text": "到 2026 年：NA 0.55 的曝光機已經用在量產（2026 年 7 月，ASML 宣布英特爾用它生產處理器的部分層）。更大的 NA 0.75，ASML 說正在開發，導入時間是 2030 年以後，還沒有決定。做不做、什麼時候做，產業裡還在爭論。"
+  },
+  {
+   "path": "u4.frontier.r3.pick@v2",
+   "text": "解析度公式 R = k₁ × λ ÷ NA 裡，k₁ 代表製程功力。沒有人知道 NA 0.75 的機台實際能做到多少，所以由你假設一個，再用它算。"
+  },
+  {
+   "path": "u4.frontier.r3.k1[0][1]@v2",
+   "text": "理論下限"
+  },
+  {
+   "path": "u4.frontier.r3.k1[1][1]@v2",
+   "text": "製程功力很強"
+  },
+  {
+   "path": "u4.frontier.r3.k1[2][1]@v2",
+   "text": "保守估計"
+  },
+  {
+   "path": "u4.frontier.r3.fin.est@v2",
+   "text": "NA 0.75 單次曝光約 6.3 nm（k₁ 取 0.35），景深約剩 54%"
+  },
+  {
+   "path": "u4.frontier.r3.move@v2",
+   "text": "每個月，知識庫會更新這道牆的現況。哪一天 NA 0.75 真的做出來，或有人找到別的路，你會收到消息，也會有新的題目。"
+  },
+  {
+   "path": "u4.frontier.r3.est[0].gaps[0].ask@v2",
+   "text": "用你選的 k₁ = 0.35，NA 0.75 的 EUV（λ = 13.5 nm）單次曝光，半間距約幾 nm？"
+  },
+  {
+   "path": "u4.frontier.r3.est[0].gaps[0].unit@v2",
+   "text": "nm"
+  },
+  {
+   "path": "u4.frontier.r3.est[0].gaps[0].why@v2",
+   "text": "0.35 × 13.5 ÷ 0.75 = 6.3 nm。NA 0.55 的官方規格是 8 nm。"
+  },
+  {
+   "path": "u4.frontier.r3.est[0].gaps[1].ask@v2",
+   "text": "對焦能容忍的深度（景深）和 λ ÷ NA² 成正比。波長不變，NA 從 0.55 變成 0.75，景深剩下原來的百分之幾？"
+  },
+  {
+   "path": "u4.frontier.r3.est[0].gaps[1].unit@v2",
+   "text": "%"
+  },
+  {
+   "path": "u4.frontier.r3.est[0].gaps[1].why@v2",
+   "text": "(0.55 ÷ 0.75)² ≈ 0.54，剩下約 54%。線印得更細，能容忍的對焦誤差也少了將近一半。"
+  },
+  {
+   "path": "u4.frontier.r3.cards[0].t@v2",
+   "text": "照同一條公式，NA 從 0.55 提高到 0.75，單次曝光能印的線可以再細四分之一左右。"
+  },
+  {
+   "path": "u4.frontier.r3.cards[0].src@v2",
+   "text": "公式 R = k₁ × λ ÷ NA：0.55 ÷ 0.75 ≈ 0.73"
+  },
+  {
+   "path": "u4.frontier.r3.cards[1].t@v2",
+   "text": "一次曝光印得出來，就不用拆成兩張光罩：少一次對準，良率少打一次折。"
+  },
+  {
+   "path": "u4.frontier.r3.cards[1].src@v2",
+   "text": "第二輪你算過的道理"
+  },
+  {
+   "path": "u4.frontier.r3.cards[2].t@v2",
+   "text": "景深和 NA² 成反比。NA 0.75 的景深只剩 0.55 的一半多一點，光阻要更薄，晶圓要更平。"
+  },
+  {
+   "path": "u4.frontier.r3.cards[2].src@v2",
+   "text": "光學原理；你剛剛估算過"
+  },
+  {
+   "path": "u4.frontier.r3.cards[3].t@v2",
+   "text": "NA 0.55 的機台一台約 4 億美元（2026 年的報導），約是前一代的兩倍。NA 再提高，光學系統要大改，成本更高。"
+  },
+  {
+   "path": "u4.frontier.r3.cards[3].src@v2",
+   "text": "2026 年媒體報導的價格，不是官方定價"
+  },
+  {
+   "path": "u4.frontier.r3.cards[4].t@v2",
+   "text": "用 NA 0.55 的機台拆成兩次曝光，也印得出一樣細的線，不一定要換新機台。"
+  },
+  {
+   "path": "u4.frontier.r3.cards[4].src@v2",
+   "text": "第一輪、第二輪的多重曝光"
+  },
+  {
+   "path": "u4.frontier.r3.cards[5].t@v2",
+   "text": "把光源的功率加倍，解析度就能和提高 NA 一樣好，便宜得多。"
+  },
+  {
+   "path": "u4.frontier.r3.cards[5].src@v2",
+   "text": "公式裡沒有亮度。光再亮，λ 和 NA 沒變，極限就不會動"
+  },
+  {
+   "path": "u4.frontier.r3.cards[6].t@v2",
+   "text": "NA 越大，景深越深，製程反而比較好做，所以應該盡快推到 0.75。"
+  },
+  {
+   "path": "u4.frontier.r3.cards[6].src@v2",
+   "text": "方向反了：NA 越大，景深越淺"
+  },
+  {
+   "path": "u4.frontier.r3.faces.A@v2",
+   "text": "解析度與光罩數"
+  },
+  {
+   "path": "u4.frontier.r3.faces.B@v2",
+   "text": "景深與製程"
+  },
+  {
+   "path": "u4.frontier.r3.faces.C@v2",
+   "text": "成本與替代方案"
+  },
+  {
+   "path": "u4.frontier.r3.stances[0]@v2",
+   "text": "值得，該往前推"
+  },
+  {
+   "path": "u4.frontier.r3.stances[1]@v2",
+   "text": "現在還不值得推"
+  },
+  {
+   "path": "u4.frontier.r3.stances[2]@v2",
+   "text": "要看條件再決定"
+  },
+  {
+   "path": "u4.frontier.r3.does[0]@v2",
+   "text": "估出 NA 0.75 單次曝光約 6.3 nm（k₁ 取 0.35），景深約剩 54%。"
+  },
+  {
+   "path": "u4.frontier.r3.does[1]@v2",
+   "text": "把七張證據卡分成理由、代價、站不住腳三類，全部分對。"
+  },
+  {
+   "path": "u4.frontier.r3.does[2]@v2",
+   "text": "提出自己的立場「（學生選的立場）」，並用三個面向的證據支持。"
   },
   {
    "path": "u5.title",
@@ -11219,6 +12095,294 @@
    "why": "斜射照明、光罩修正和雙重圖案化，每一次曝光都還守著 k₁ = 0.25 的下限，解析度仍由 λ 和 NA 決定。極限沒有算錯，也沒有被打破，而是被用到了最滿；要再細，就得換更短的波長或更大的 NA。"
   },
   {
+   "path": "u4.frontier.r2.steps[0].gaps[0]",
+   "type": "G2",
+   "stem": "路線乙（EUV，NA 0.33）單次曝光的半間距約幾 nm？",
+   "options": [],
+   "answer": 13.090909090909092,
+   "unit": "nm",
+   "why": "0.32 × 13.5 ÷ 0.33 ≈ 13.1 nm。",
+   "tol": 0.04
+  },
+  {
+   "path": "u4.frontier.r2.steps[0].gaps[1]",
+   "type": "G2",
+   "stem": "路線丙（高 NA EUV，NA 0.55）單次曝光的半間距約幾 nm？",
+   "options": [],
+   "answer": 7.8545454545454545,
+   "unit": "nm",
+   "why": "0.32 × 13.5 ÷ 0.55 ≈ 7.85 nm。",
+   "tol": 0.04
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].gaps[0]",
+   "type": "G2",
+   "stem": "要做到 12 nm，路線甲（浸潤式）至少要拆成幾張光罩？",
+   "options": [],
+   "answer": 4,
+   "unit": "張",
+   "why": "38.6 ÷ 4 ≈ 9.7 nm，夠細了；只拆 3 張是 12.9 nm，還不夠。",
+   "tol": 0.01
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].gaps[1]",
+   "type": "G4",
+   "stem": "同樣要做到 12 nm，路線乙和路線丙各要幾張光罩？",
+   "options": [
+    "乙 1 張、丙 1 張",
+    "乙 2 張、丙 1 張",
+    "乙 2 張、丙 2 張"
+   ],
+   "answer": 1,
+   "unit": "",
+   "why": "乙單次約 13.1 nm，不夠細，拆 2 張是 6.5 nm；丙單次約 7.9 nm，一張就夠。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[2].gaps[0]",
+   "type": "G2",
+   "stem": "路線甲要曝 4 次。這一層的良率約百分之幾？",
+   "options": [],
+   "answer": 88.529281,
+   "unit": "%",
+   "why": "0.97⁴ ≈ 0.885，約 88.5%。曝越多次，良率打越多次折。",
+   "tol": 0.012
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].gaps[0]",
+   "type": "G2",
+   "stem": "路線甲，每片好晶圓的成本約幾個單位？",
+   "options": [],
+   "answer": 4.518279099092649,
+   "unit": "單位",
+   "why": "4 × 1 ÷ 0.885 ≈ 4.52。",
+   "tol": 0.03
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].gaps[1]",
+   "type": "G4",
+   "stem": "三條路裡，哪一條每片好晶圓的成本最低？",
+   "options": [
+    "路線甲",
+    "路線乙",
+    "路線丙"
+   ],
+   "answer": 2,
+   "unit": "",
+   "why": "甲 4.52、乙 4.68（2 × 2.2 ÷ 0.941）、丙 4.12（1 × 4 ÷ 0.97）。最貴的機台不一定最貴，最便宜的機台也不一定最省：要看得曝幾次。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[0].gaps[0]@v1",
+   "type": "G2",
+   "stem": "路線乙（EUV，NA 0.33）單次曝光的半間距約幾 nm？",
+   "options": [],
+   "answer": 13.090909090909092,
+   "unit": "nm",
+   "why": "0.32 × 13.5 ÷ 0.33 ≈ 13.1 nm。",
+   "tol": 0.04
+  },
+  {
+   "path": "u4.frontier.r2.steps[0].gaps[1]@v1",
+   "type": "G2",
+   "stem": "路線丙（高 NA EUV，NA 0.55）單次曝光的半間距約幾 nm？",
+   "options": [],
+   "answer": 7.8545454545454545,
+   "unit": "nm",
+   "why": "0.32 × 13.5 ÷ 0.55 ≈ 7.85 nm。",
+   "tol": 0.04
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].gaps[0]@v1",
+   "type": "G2",
+   "stem": "要做到 20 nm，路線甲（浸潤式）至少要拆成幾張光罩？",
+   "options": [],
+   "answer": 2,
+   "unit": "張",
+   "why": "38.6 ÷ 2 ≈ 19.3 nm，夠細了；只拆 1 張是 38.6 nm，還不夠。",
+   "tol": 0.01
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].gaps[1]@v1",
+   "type": "G4",
+   "stem": "同樣要做到 20 nm，路線乙和路線丙各要幾張光罩？",
+   "options": [
+    "乙 1 張、丙 1 張",
+    "乙 2 張、丙 1 張",
+    "乙 2 張、丙 2 張"
+   ],
+   "answer": 0,
+   "unit": "",
+   "why": "乙單次約 13.1 nm，一張就夠；丙單次約 7.9 nm，一張就夠。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[2].gaps[0]@v1",
+   "type": "G2",
+   "stem": "路線甲要曝 2 次。這一層的良率約百分之幾？",
+   "options": [],
+   "answer": 94.08999999999999,
+   "unit": "%",
+   "why": "0.97² ≈ 0.941，約 94.1%。曝越多次，良率打越多次折。",
+   "tol": 0.012
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].gaps[0]@v1",
+   "type": "G2",
+   "stem": "路線甲，每片好晶圓的成本約幾個單位？",
+   "options": [],
+   "answer": 2.125624402168137,
+   "unit": "單位",
+   "why": "2 × 1 ÷ 0.941 ≈ 2.13。",
+   "tol": 0.03
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].gaps[1]@v1",
+   "type": "G4",
+   "stem": "三條路裡，哪一條每片好晶圓的成本最低？",
+   "options": [
+    "路線甲",
+    "路線乙",
+    "路線丙"
+   ],
+   "answer": 0,
+   "unit": "",
+   "why": "甲 2.13、乙 2.27（1 × 2.2 ÷ 0.97）、丙 4.12（1 × 4 ÷ 0.97）。最貴的機台不一定最貴，最便宜的機台也不一定最省：要看得曝幾次。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[0].gaps[0]@v2",
+   "type": "G2",
+   "stem": "路線乙（EUV，NA 0.33）單次曝光的半間距約幾 nm？",
+   "options": [],
+   "answer": 13.090909090909092,
+   "unit": "nm",
+   "why": "0.32 × 13.5 ÷ 0.33 ≈ 13.1 nm。",
+   "tol": 0.04
+  },
+  {
+   "path": "u4.frontier.r2.steps[0].gaps[1]@v2",
+   "type": "G2",
+   "stem": "路線丙（高 NA EUV，NA 0.55）單次曝光的半間距約幾 nm？",
+   "options": [],
+   "answer": 7.8545454545454545,
+   "unit": "nm",
+   "why": "0.32 × 13.5 ÷ 0.55 ≈ 7.85 nm。",
+   "tol": 0.04
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].gaps[0]@v2",
+   "type": "G2",
+   "stem": "要做到 7 nm，路線甲（浸潤式）至少要拆成幾張光罩？",
+   "options": [],
+   "answer": 6,
+   "unit": "張",
+   "why": "38.6 ÷ 6 ≈ 6.4 nm，夠細了；只拆 5 張是 7.7 nm，還不夠。",
+   "tol": 0.01
+  },
+  {
+   "path": "u4.frontier.r2.steps[1].gaps[1]@v2",
+   "type": "G4",
+   "stem": "同樣要做到 7 nm，路線乙和路線丙各要幾張光罩？",
+   "options": [
+    "乙 1 張、丙 1 張",
+    "乙 2 張、丙 1 張",
+    "乙 2 張、丙 2 張"
+   ],
+   "answer": 2,
+   "unit": "",
+   "why": "乙單次約 13.1 nm，不夠細，拆 2 張是 6.5 nm；丙單次約 7.9 nm，不夠細，拆 2 張是 3.9 nm。"
+  },
+  {
+   "path": "u4.frontier.r2.steps[2].gaps[0]@v2",
+   "type": "G2",
+   "stem": "路線甲要曝 6 次。這一層的良率約百分之幾？",
+   "options": [],
+   "answer": 83.29720049289998,
+   "unit": "%",
+   "why": "0.97⁶ ≈ 0.833，約 83.3%。曝越多次，良率打越多次折。",
+   "tol": 0.012
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].gaps[0]@v2",
+   "type": "G2",
+   "stem": "路線甲，每片好晶圓的成本約幾個單位？",
+   "options": [],
+   "answer": 7.2031232316282034,
+   "unit": "單位",
+   "why": "6 × 1 ÷ 0.833 ≈ 7.2。",
+   "tol": 0.03
+  },
+  {
+   "path": "u4.frontier.r2.steps[3].gaps[1]@v2",
+   "type": "G4",
+   "stem": "三條路裡，哪一條每片好晶圓的成本最低？",
+   "options": [
+    "路線甲",
+    "路線乙",
+    "路線丙"
+   ],
+   "answer": 1,
+   "unit": "",
+   "why": "甲 7.2、乙 4.68（2 × 2.2 ÷ 0.941）、丙 8.5（2 × 4 ÷ 0.941）。最貴的機台不一定最貴，最便宜的機台也不一定最省：要看得曝幾次。"
+  },
+  {
+   "path": "u4.frontier.r3.est[0].gaps[0]",
+   "type": "G2",
+   "stem": "用你選的 k₁ = 0.25，NA 0.75 的 EUV（λ = 13.5 nm）單次曝光，半間距約幾 nm？",
+   "options": [],
+   "answer": 4.5,
+   "unit": "nm",
+   "why": "0.25 × 13.5 ÷ 0.75 = 4.5 nm。NA 0.55 的官方規格是 8 nm。",
+   "tol": 0.04
+  },
+  {
+   "path": "u4.frontier.r3.est[0].gaps[1]",
+   "type": "G2",
+   "stem": "對焦能容忍的深度（景深）和 λ ÷ NA² 成正比。波長不變，NA 從 0.55 變成 0.75，景深剩下原來的百分之幾？",
+   "options": [],
+   "answer": 53.77777777777779,
+   "unit": "%",
+   "why": "(0.55 ÷ 0.75)² ≈ 0.54，剩下約 54%。線印得更細，能容忍的對焦誤差也少了將近一半。",
+   "tol": 0.06
+  },
+  {
+   "path": "u4.frontier.r3.est[0].gaps[0]@v1",
+   "type": "G2",
+   "stem": "用你選的 k₁ = 0.3，NA 0.75 的 EUV（λ = 13.5 nm）單次曝光，半間距約幾 nm？",
+   "options": [],
+   "answer": 5.3999999999999995,
+   "unit": "nm",
+   "why": "0.3 × 13.5 ÷ 0.75 = 5.4 nm。NA 0.55 的官方規格是 8 nm。",
+   "tol": 0.04
+  },
+  {
+   "path": "u4.frontier.r3.est[0].gaps[1]@v1",
+   "type": "G2",
+   "stem": "對焦能容忍的深度（景深）和 λ ÷ NA² 成正比。波長不變，NA 從 0.55 變成 0.75，景深剩下原來的百分之幾？",
+   "options": [],
+   "answer": 53.77777777777779,
+   "unit": "%",
+   "why": "(0.55 ÷ 0.75)² ≈ 0.54，剩下約 54%。線印得更細，能容忍的對焦誤差也少了將近一半。",
+   "tol": 0.06
+  },
+  {
+   "path": "u4.frontier.r3.est[0].gaps[0]@v2",
+   "type": "G2",
+   "stem": "用你選的 k₁ = 0.35，NA 0.75 的 EUV（λ = 13.5 nm）單次曝光，半間距約幾 nm？",
+   "options": [],
+   "answer": 6.3,
+   "unit": "nm",
+   "why": "0.35 × 13.5 ÷ 0.75 = 6.3 nm。NA 0.55 的官方規格是 8 nm。",
+   "tol": 0.04
+  },
+  {
+   "path": "u4.frontier.r3.est[0].gaps[1]@v2",
+   "type": "G2",
+   "stem": "對焦能容忍的深度（景深）和 λ ÷ NA² 成正比。波長不變，NA 從 0.55 變成 0.75，景深剩下原來的百分之幾？",
+   "options": [],
+   "answer": 53.77777777777779,
+   "unit": "%",
+   "why": "(0.55 ÷ 0.75)² ≈ 0.54，剩下約 54%。線印得更細，能容忍的對焦誤差也少了將近一半。",
+   "tol": 0.06
+  },
+  {
    "path": "u5.guess",
    "type": "",
    "stem": "要讓矽導電到規格要求的程度，大約每幾個矽原子放一個磷？",
@@ -12934,6 +14098,105 @@
     "R": 62.258064516129025,
     "hp": 51.88172043010752,
     "dp": 25.94086021505376
+   }
+  },
+  {
+   "unit": "u4",
+   "set": "frontier.r2@v0",
+   "input": {
+    "T": 12
+   },
+   "values": {
+    "T": 12,
+    "R.imm": 38.6,
+    "R.euv": 13.090909090909092,
+    "R.hna": 7.8545454545454545,
+    "n.imm": 4,
+    "n.euv": 2,
+    "n.hna": 1,
+    "y.imm": 88.529281,
+    "y.euv": 94.08999999999999,
+    "y.hna": 97,
+    "c.imm": 4.518279099092649,
+    "c.euv": 4.676373684769902,
+    "c.hna": 4.123711340206186
+   }
+  },
+  {
+   "unit": "u4",
+   "set": "frontier.r2@v1",
+   "input": {
+    "T": 20
+   },
+   "values": {
+    "T": 20,
+    "R.imm": 38.6,
+    "R.euv": 13.090909090909092,
+    "R.hna": 7.8545454545454545,
+    "n.imm": 2,
+    "n.euv": 1,
+    "n.hna": 1,
+    "y.imm": 94.08999999999999,
+    "y.euv": 97,
+    "y.hna": 97,
+    "c.imm": 2.125624402168137,
+    "c.euv": 2.2680412371134024,
+    "c.hna": 4.123711340206186
+   }
+  },
+  {
+   "unit": "u4",
+   "set": "frontier.r2@v2",
+   "input": {
+    "T": 7
+   },
+   "values": {
+    "T": 7,
+    "R.imm": 38.6,
+    "R.euv": 13.090909090909092,
+    "R.hna": 7.8545454545454545,
+    "n.imm": 6,
+    "n.euv": 2,
+    "n.hna": 2,
+    "y.imm": 83.29720049289998,
+    "y.euv": 94.08999999999999,
+    "y.hna": 94.08999999999999,
+    "c.imm": 7.2031232316282034,
+    "c.euv": 4.676373684769902,
+    "c.hna": 8.502497608672549
+   }
+  },
+  {
+   "unit": "u4",
+   "set": "frontier.r3@v0",
+   "input": {
+    "k1": 0.25
+   },
+   "values": {
+    "k1": 0.25,
+    "R": 4.5
+   }
+  },
+  {
+   "unit": "u4",
+   "set": "frontier.r3@v1",
+   "input": {
+    "k1": 0.3
+   },
+   "values": {
+    "k1": 0.3,
+    "R": 5.3999999999999995
+   }
+  },
+  {
+   "unit": "u4",
+   "set": "frontier.r3@v2",
+   "input": {
+    "k1": 0.35
+   },
+   "values": {
+    "k1": 0.35,
+    "R": 6.3
    }
   },
   {

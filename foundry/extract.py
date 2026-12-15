@@ -1,6 +1,6 @@
 """從原型頁面擷取內容（Playwright）：每一段文字、每一題、每組參數，存成 halls/<館>/content/<頁>.json。
 
-頁面裡的 UNITS 或 G 由 extract.js 攤平；G 包在區塊裡讀不到時，改讀原始碼裡的陣列字面值。
+頁面裡的 UNITS、G、MW 由 extract.js 攤平；包在區塊裡讀不到時，改讀原始碼裡的字面值（G、MW、mwSteps）。
 """
 from __future__ import annotations
 
@@ -15,11 +15,22 @@ HERE = Path(__file__).resolve().parent
 def _literal(src: str, name: str) -> str | None:
     """找出 `const NAME = [ ... ];` 的字面值（會跳過字串內的括號）。"""
     m = re.search(r'\bconst\s+' + re.escape(name) + r'\s*=\s*', src)
-    if not m:
+    if not m or src[m.end()] not in '[{':
         return None
-    i = m.end()
-    if src[i] not in '[{':
+    return _balanced(src, m.end())
+
+
+def _arrow(src: str, name: str) -> str | None:
+    """找出 `const NAME = v => [ ... ];` 這種回傳字面值的箭頭函式，回傳 `v => [ ... ]`。"""
+    m = re.search(r'\bconst\s+' + re.escape(name) + r'\s*=\s*(\w+|\([^)]*\))\s*=>\s*', src)
+    if not m or src[m.end()] not in '[{(':
         return None
+    body = _balanced(src, m.end())
+    return f'{m.group(1)} => {body}' if body else None
+
+
+def _balanced(src: str, i: int) -> str | None:
+    """從 src[i] 的左括號開始，取到對應的右括號為止。"""
     depth, q, esc = 0, None, False
     for j in range(i, len(src)):
         c = src[j]
@@ -48,11 +59,12 @@ def extract_page(html: Path) -> dict:
     import tempfile
     src = html.read_text(encoding='utf-8')
     args = ['node', str(HERE / 'extract_runner.js'), str(html)]
-    lit = _literal(src, 'G')
+    # 開場頁的程式整段包在區塊裡，頁面外讀不到：每日一猜 G、阿光的牆 MW 與 mwSteps 改從原始碼取出
+    lits = {k: v for k, v in (('G', _literal(src, 'G')), ('MW', _literal(src, 'MW')), ('mwSteps', _arrow(src, 'mwSteps'))) if v}
     tmp = None
-    if lit:
-        tmp = tempfile.NamedTemporaryFile('w', suffix='.js', delete=False, encoding='utf-8')
-        tmp.write(lit); tmp.close()
+    if lits:
+        tmp = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8')
+        json.dump(lits, tmp, ensure_ascii=False); tmp.close()
         args.append(tmp.name)
     try:
         res = subprocess.run(args, capture_output=True, text=True, check=True)
@@ -65,10 +77,10 @@ def extract_page(html: Path) -> dict:
 
 
 def split_by_hall(out: dict, page: str, halls: dict[str, str]) -> dict[str, dict]:
-    """開場頁的每日一猜一題一館；hall 代號（semi、qc…）對應到 repo 的館名。"""
+    """開場頁的每日一猜一題一館、阿光的牆歸半導體館；hall 代號（semi、qc…）對應到 repo 的館名。"""
     res: dict[str, dict] = {}
-    for kind in ('segments', 'items'):
-        for r in out[kind]:
+    for kind in ('segments', 'items', 'params'):
+        for r in out.get(kind, []):
             h = halls.get(r.get('hall', ''), '')
             if not h:
                 continue

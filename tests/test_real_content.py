@@ -3,10 +3,25 @@ from foundry import triage
 
 
 def test_extracted_counts_match_trial(halls):
-    # 試跑：半導體 199 題、量子 194 題（不含極限挑戰變體）
+    # 試跑：半導體 199 題、量子 194 題（不含極限挑戰變體，也不含 12-15 才加的牆第二輪、隱藏關）
     for key, page, n in (('semi', 'semi_v3', 199), ('quantum', 'quantum_v3', 194)):
-        items = [i for i in halls[key].items if i.page == page and '@v' not in i.path]
+        items = [i for i in halls[key].items if i.page == page and '@v' not in i.path and '.frontier.r' not in i.path]
         assert len(items) == n
+
+
+def test_wall_rounds_are_extracted(halls):
+    # 12-15 版的牆：第二輪三組案件 × 7 格、隱藏關三種假設 × 2 格；答案照案件算，不是單元的參數
+    for key, uid in (('semi', 'u4'), ('quantum', 'u6')):
+        r2 = [i for i in halls[key].items if i.path.startswith(f'{uid}.frontier.r2.')]
+        r3 = [i for i in halls[key].items if i.path.startswith(f'{uid}.frontier.r3.')]
+        assert (len(r2), len(r3)) == (21, 6)
+    best = {i.path: i.answer for i in halls['semi'].items if i.path.startswith('u4.frontier.r2.steps[3].gaps[1]')}
+    assert best == {'u4.frontier.r2.steps[3].gaps[1]': 2, 'u4.frontier.r2.steps[3].gaps[1]@v1': 0, 'u4.frontier.r2.steps[3].gaps[1]@v2': 1}
+    best = {i.path: i.answer for i in halls['quantum'].items if i.path.startswith('u6.frontier.r2.steps[2].gaps[1]')}
+    assert best == {'u6.frontier.r2.steps[2].gaps[1]': 1, 'u6.frontier.r2.steps[2].gaps[1]@v1': 2, 'u6.frontier.r2.steps[2].gaps[1]@v2': 0}
+    # 開場頁的阿光的牆歸半導體館：兩組數字 × 三格
+    mw = [i for i in halls['semi'].items if i.page == 'v3_opening' and i.path.startswith('mwall.')]
+    assert len(mw) == 6 and not [i for i in halls['quantum'].items if i.path.startswith('mwall.')]
 
 
 def test_no_blocks_on_current_content(gate_results):

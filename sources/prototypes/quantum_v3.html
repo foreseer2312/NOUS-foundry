@@ -271,6 +271,64 @@ textarea{width:100%;font-family:var(--font);font-size:15px;border:1.5px solid va
 .chu{border-top:1px solid #2A313B;margin-top:12px;padding-top:10px;font-size:13.5px;line-height:1.6;color:#E3C57E}
 .btn.gold{background:#C9A65A;color:#15181D;margin-bottom:0}
 .btn.gold:disabled{opacity:.6}
+/* 牆的三輪 */
+.medal.g2{margin:5px}.medal.g3{margin:10px}
+.medal.gold.g2{box-shadow:0 0 0 3px #12161C,0 0 0 6px #C9A65A,0 0 0 8px #12161C,0 0 0 11px #C9A65A}
+.medal.gold.g3{box-shadow:0 0 0 3px #12161C,0 0 0 6px #C9A65A,0 0 0 8px #12161C,0 0 0 11px #C9A65A,0 0 0 13px #12161C,0 0 0 16px #E3C57E}
+.card .medal.gold.g2{box-shadow:0 0 0 2px #fff,0 0 0 5px #C9A65A,0 0 0 7px #fff,0 0 0 10px #C9A65A}
+.card .medal.gold.g3{box-shadow:0 0 0 2px #fff,0 0 0 5px #C9A65A,0 0 0 7px #fff,0 0 0 10px #C9A65A,0 0 0 12px #fff,0 0 0 15px #B8923F}
+.chchip .medal.gold.g2,.wstrip .medal.gold.g2{box-shadow:0 0 0 2px #12161C,0 0 0 4px #C9A65A,0 0 0 6px #12161C,0 0 0 8px #C9A65A}
+.chchip .medal.gold.g3,.wstrip .medal.gold.g3{box-shadow:0 0 0 2px #12161C,0 0 0 4px #C9A65A,0 0 0 6px #12161C,0 0 0 8px #C9A65A,0 0 0 10px #12161C,0 0 0 12px #E3C57E}
+.wstrip .medal.gold{box-shadow:0 0 0 2px #12161C,0 0 0 4px #C9A65A}
+.medal.gold.paper.g2{box-shadow:0 0 0 4px #F6F3EA,0 0 0 8px #A58440,0 0 0 11px #F6F3EA,0 0 0 15px #A58440}
+.medal.gold.paper.g3{box-shadow:0 0 0 4px #F6F3EA,0 0 0 8px #A58440,0 0 0 11px #F6F3EA,0 0 0 15px #A58440,0 0 0 18px #F6F3EA,0 0 0 22px #A58440}
+.medal.gold.paper.big.g2{box-shadow:0 0 0 6px #F6F3EA,0 0 0 11px #A58440,0 0 0 16px #F6F3EA,0 0 0 21px #A58440}
+.medal.gold.paper.big.g3{box-shadow:0 0 0 6px #F6F3EA,0 0 0 11px #A58440,0 0 0 16px #F6F3EA,0 0 0 21px #A58440,0 0 0 26px #F6F3EA,0 0 0 31px #A58440}
+.rdots{display:inline-flex;gap:4px;vertical-align:middle;flex:none}
+.rdots i{width:11px;height:11px;border-radius:50%;border:2px solid #6B5A2E;box-sizing:border-box;display:block}
+.rdots i.on{border-color:#C9A65A;background:radial-gradient(circle,#12161C 0 35%,#C9A65A 40%)}
+.card .rdots i{border-color:#D9CBA3}.card .rdots i.on{border-color:#B8923F;background:radial-gradient(circle,#fff 0 35%,#C9A65A 40%)}
+.chchip .rdots{margin-left:auto;flex-direction:row;gap:4px}
+.wallp{overflow:hidden}
+.wallimg{display:block;width:calc(100% + 32px);margin:-16px -16px 12px;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid #5B4A22}
+.rounds{margin-top:14px;border-top:1px solid #2A313B}
+.rrow{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid #2A313B}
+.rrow .rno{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid #5B4A22;color:#9AA5B4;font:700 13px/23px ui-monospace,Menlo,monospace;text-align:center}
+.rrow b{font-size:15.5px;color:#F2F4F7}.rrow i{font-style:normal;font-size:12.5px;color:#9AA5B4;margin-left:8px}
+.rrow em{display:block;font-style:normal;font-size:13px;line-height:1.55;color:#B4BDC9;margin-top:2px}
+.rrow>div{flex:1;min-width:0}.rrow .rst{flex:none;font-size:17px;color:#C9A65A;min-width:20px;text-align:right}
+.rrow.on .rno{background:#C9A65A;border-color:#C9A65A;color:#12161C}.rrow.on em{color:#E3C57E}
+.rrow.half .rno{border-color:#C9A65A;color:#C9A65A}
+.rrow.open .rno{border-color:#F2F4F7;color:#F2F4F7}.rrow.open em{color:#F2F4F7}
+.rrow.lock b{color:#8A94A2}.rrow.lock em{color:#7F8A99}
+.rtag{display:inline-block;font:500 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;padding:1px 7px;border-radius:9px;border:1px solid #5B4A22;color:#C9A65A;margin-left:6px;vertical-align:1px}
+.chwait{text-align:center;color:#E3C57E!important;margin-top:14px!important}
+.wallp .btn{margin-top:14px}
+.chu.dare{color:#F2F4F7;font-size:14.5px}.chu.dare b{color:#E3C57E;font-size:16px}
+.chu.moved{color:#12161C;background:#E3C57E;border-radius:10px;padding:8px 12px;border-top:0}
+.wnow ul{margin:4px 0 0;padding-left:18px}.wnow li{margin:3px 0;font-size:14px}
+.wstrip{display:block;width:100%;text-align:left;cursor:pointer}
+.wsrow{display:flex;flex-wrap:wrap;gap:9px 10px;margin:12px 2px 10px}.wsrow .medal.g2,.wsrow .medal.g3{margin:0 6px}
+.t.r2t th,.t.r2t td{padding:6px 5px;font-size:13px;white-space:nowrap}
+.k1row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.k1row button{border:1.5px solid var(--line,#d9dee5);border-radius:12px;background:#fff;padding:10px 4px;display:flex;flex-direction:column;gap:2px;align-items:center}
+.k1row button b{font-size:18px}.k1row button span{font-size:12px;color:var(--muted,#6b7480)}
+.k1row button.sel{border-color:#B8923F;background:#FBF4E2}.k1row button:disabled:not(.sel){opacity:.45}
+.ecard p{margin:0 0 10px;line-height:1.6}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.seg.col{grid-template-columns:1fr;margin-top:8px}
+.seg button{border:1.5px solid var(--line,#d9dee5);border-radius:10px;background:#fff;padding:8px 2px;font-size:13.5px}
+.seg button.sel{border-color:#12161C;background:#12161C;color:#fff}
+.ecard.b0{border-left:4px solid #2f8f6b}.ecard.b1{border-left:4px solid #c7771a}.ecard.b2{border-left:4px solid #9aa3ad;opacity:.8}
+.esrc{font-size:12.5px;color:var(--muted,#6b7480)}
+.epick{display:block;width:100%;text-align:left;border:1.5px solid var(--line,#d9dee5);border-radius:12px;background:#fff;padding:10px 12px;margin:0 0 8px;font-size:14px;line-height:1.55}
+.epick .rtag{margin:0 0 4px;display:table;border-color:#D9CBA3;color:#8a6a1c}
+.epick.sel{border-color:#B8923F;background:#FBF4E2}
+textarea.cinput{width:100%;box-sizing:border-box;font:inherit;line-height:1.6;resize:vertical}
+.crs1{display:flex;gap:34px;align-items:center;margin:26px 40px 0 60px}
+.crs1 b{font:900 30px 'Noto Serif TC','Songti TC',serif}.crs1 i{font:400 15px ui-monospace,monospace;color:#5A6068;font-style:normal;margin-left:14px}
+.crs1 p{margin:7px 0 0;font-size:17px;line-height:1.5}.crs1 p span{display:inline-block;width:52px;color:#7A5F22;font-size:14px}
+
+
 .chbar{height:6px;border-radius:3px;background:#2A313B;margin-top:12px}.chbar i{display:block;height:6px;border-radius:3px;background:#C9A65A}
 .heroc{display:flex;gap:14px;align-items:center;border-top:1px solid #2A313B;margin-top:14px;padding-top:14px}
 .heroc img{width:112px;height:112px;border-radius:12px;object-fit:cover;flex:none;border:1px solid #5B4A22}
@@ -1834,12 +1892,13 @@ function mapView() {
       : say(!open ? '所有人都從單元 1 開始：先認識量子位元，弄清楚它和一般的位元差在哪。做完之後，八種工程師的工作全部開放，順序由你決定。'
         : nEng ? `做過的單元，隔天回來驗收。卡片上標著每一件事做到的程度：${RUB[2][0]} 是今天做到；${RUB[3][0]} 是隔天換一個情境還做得到，那才算真的會。其他工作順序不限。`
         : '八種工程師的工作都開放了。每張卡片寫著那位工程師今天遇到的問題，和問題的類型。挑你最想了解、最想體驗的那一種開始。')}
+    ${wallStrip()}
     ${orientEntry()}
     <div class="path">${nodes}
       <div class="node ${nc >= GATE ? '' : 'lock'} final" data-n="★"><div class="nt">章末任務　一台量子電腦的誕生 <span class="tag ${nc >= GATE ? 'tg-proved' : 'tg-lock'}">${nc >= GATE ? '已開放' : `🔒 已通過 ${nc}／${GATE}`}</span></div><div class="nq">同一台量子電腦，從晶片、低溫與控制到軟體，由你把八種工程師的工作串起來，找出它最大的瓶頸在哪一關。</div><div class="ns">${nc >= GATE ? `你已通過 ${nc} 個單元，章末任務開放了。內容製作中。` : `通過任 ${GATE} 個單元就開放。通過的意思是：那個單元的每一件事都達到「真的會」。`}</div></div>
     </div>
     <p style="text-align:center;margin:14px 0 0"><button class="linkbtn" onclick="introReplay()">重看開場</button></p>
-    <div class="devbar">內測工具：<button onclick="devDay(1)">＋1 天</button><button onclick="devDay(7)">＋7 天</button><button onclick="devDay(30)">＋30 天</button><button onclick="devGroup()">切換身分</button><button onclick="devReset()">重來</button><br>第 ${S.day} 天・${LOC.short[S.group]}</div>
+    <div class="devbar">內測工具：<button onclick="devDay(1)">＋1 天</button><button onclick="devDay(7)">＋7 天</button><button onclick="devDay(30)">＋30 天</button><button onclick="devGroup()">切換身分</button><button onclick="devWall()">模擬牆動了</button><button onclick="devReset()">重來</button><br>第 ${S.day} 天・${LOC.short[S.group]}</div>
   </div>`;
 }
 function devDay(n) { S.day += n; ev('dev_day', { n }); save(); toast(`現在是第 ${S.day} 天`); render(); }
@@ -1879,13 +1938,13 @@ function leaveUnit() {
 }
 function findGap(id) {
   if (id[0] === 'P') return cur.items.find(x => x.tg === id.slice(2)).g;
-  if (id[0] === 'F') { const [si, gi] = id.slice(1).split('-').map(Number); return UNITS[cur.uid].frontier.steps[si].gaps[gi]; }
+  if (id[0] === 'F') { const [si, gi] = id.slice(1).split('-').map(Number), F = UNITS[cur.uid].frontier; return (cur.round === 2 ? F.r2.steps : cur.round === 3 ? F.r3.est : F.steps)[si].gaps[gi]; }
   const [bi, gi] = id.split('-').map(Number); return cur.flow[bi].gaps[gi];
 }
-const hintsOK = () => cur.mode === 'learn' || cur.mode === 'frontier';
+const hintsOK = () => cur.mode === 'learn' || (cur.mode === 'frontier' && !cur.round);
 function unitView() {
   const U = UNITS[cur.uid];
-  if (cur.mode === 'frontier') return frontierView(U);
+  if (cur.mode === 'frontier') return cur.round === 2 ? r2View(U) : cur.round === 3 ? r3View(U) : frontierView(U);
   if (cur.phase === 'proof' || cur.phase === 'pend') return proofView(U);
   return caseView(U);
 }
@@ -2044,7 +2103,7 @@ function submitGap(id, box) {
     if (isNaN(m) || (eEl && isNaN(e))) return toast(eEl ? '填入數字和次方' : '先填一個數字');
     r.inM = mEl.value; if (eEl) r.inE = eEl.value;
     const v = m * Math.pow(10, e || 0), a = val(g.ans, p);
-    ok = near(v, a, g.tol || 0.1) || (g.unit === '%' && Math.abs(v) <= 1 && Math.abs(a) > Math.abs(v) && near(v * 100, a, 0.1)) || (mp && g.unit !== '%' && near(v / 100, a, 0.1));
+    ok = near(v, a, g.tol || 0.1) || (g.unit === '%' && Math.abs(v) <= 1 && Math.abs(a) > Math.abs(v) && near(v * 100, a, g.tol || 0.1)) || (mp && g.unit !== '%' && near(v / 100, a, 0.1));
     shown = (g.sci ? sci(a) : (Math.abs(a) < 1 ? fx(a, 4) : fx(a, a < 20 ? 2 : 1))) + ' ' + (g.unit || '');
   } else if (g.type === 'G3') {
     if (r.pick === undefined) return toast('先選一個');
@@ -2186,27 +2245,31 @@ const today = () => { const d = new Date(), z = n => String(n).padStart(2, '0');
 const chF = u => { const f = u.frontier; if (!f || typeof f !== 'object') return null; if (f.best === undefined && f.n) { f.best = f.firsts === f.n ? 'gold' : 'pass'; f.tries = 1; f.cert = { at: today(), try: 1, hinted: f.best !== 'gold', does: [] }; } return f; };
 const chPass = u => { const f = chF(u); return !!f && (f.best === 'pass' || f.best === 'gold'); };
 const chGold = u => { const f = chF(u); return !!f && f.best === 'gold'; };
-const chSt = u => chGold(u) ? 'gold' : chPass(u) ? 'pass' : 'off';
+const r2Done = u => { const f = chF(u); return !!(f && f.r2 && f.r2.done); };
+const r3Done = u => { const f = chF(u); return !!(f && f.r3 && f.r3.done); };
+const rings = u => (chGold(u) ? 1 : 0) + (r2Done(u) ? 1 : 0) + (r3Done(u) ? 1 : 0);
+const RINGLAB = ['通過', '靠自己通過', '繞過牆', '站上前沿'];
+const chSt = u => chGold(u) ? 'gold' + (r3Done(u) ? ' g3' : r2Done(u) ? ' g2' : '') : chPass(u) ? 'pass' : 'off';
 const CHIDS = () => UIDS.filter(id => UNITS[id].frontier);
 const medal = (id, sz, st) => `<img class="medal ${st}" src="${IMG('medal_' + id)}" alt="${id === 'rs' ? '新銳科學家' : UNITS[id].frontier.name}徽章" style="width:${sz}px;height:${sz}px">`;
 function chState(uid) {
   const U = UNITS[uid], u = S.units[uid], f = chF(u) || { tries: 0 };
   if (!U.frontier) return null;
-  if (!u.started) return { can: false, why: '做完今天的工作就能挑戰' };
-  if (chGold(u)) return { can: false, why: '已經無提示通過' };
-  if (f.tries && S.day <= f.day) return { can: false, why: chPass(u) ? (f.tries < CHV ? '明天可以再挑戰一次，爭取無提示' : '已經通過') : '明天可以再挑戰，數字會換一組' };
-  if (chPass(u) && f.tries >= CHV) return { can: false, why: '已經通過' };
+  if (!u.started) return { can: false, why: '做完今天的工作，第一輪就打開' };
+  if (chGold(u)) return { can: false, why: '第一輪已經靠自己通過' };
+  if (f.tries && S.day <= f.day) return { can: false, why: chPass(u) ? '明天可以再挑戰一次，爭取靠自己通過' : '明天可以再挑戰，數字會換一組' };
   return { can: true, again: !!f.tries };
 }
 function rising() {
-  const g = CHIDS().filter(id => chGold(S.units[id])), ok = g.filter(id => tgMin(S.units[id]) >= 3);
-  if (ok.length >= 3 && !S.rising) { S.rising = { at: today() }; save(); }
+  const g = CHIDS().filter(id => chGold(S.units[id])), ok = CHIDS().filter(id => r3Done(S.units[id]));
+  if (ok.length && !S.rising) { S.rising = { at: S.units[ok[0]].frontier.r3.done.at }; save(); }
+  if (!ok.length && S.rising) { delete S.rising; save(); }
   return { g, ok };
 }
 function chChip(uid) {
-  const U = UNITS[uid], u = S.units[uid], st = chState(uid);
-  const line = chGold(u) ? '無提示通過' : chPass(u) ? '通過' + (st.can ? '；可以再挑戰一次，爭取無提示' : '') : st.can ? '可以挑戰了' : st.why;
-  return `<button class="chchip" onclick="event.stopPropagation();openFrontier('${uid}')">${medal(uid, 42, chSt(u) === 'off' ? 'dim' : chSt(u))}<span><b>極限挑戰　${U.frontier.name}</b><i>${line}</i></span></button>`;
+  const U = UNITS[uid], u = S.units[uid], st = chState(uid), s2 = r2State(uid), s3 = r3State(uid);
+  const line = wallMoved(uid) ? '這道牆有新消息' : s3.done ? '三圈金環：站上前沿' : s3.can ? '隱藏關打開了' : s2.done ? '繞過了。' + s3.why : s2.can ? '第二輪打開了：繞過牆' : chGold(u) ? '靠自己通過' + (s2.soon ? '' : '。' + s2.why) : chPass(u) ? '通過。' + (st.can ? '再挑戰一次，爭取靠自己' : st.why) : st.can ? '可以挑戰了' : st.why;
+  return `<button class="chchip" onclick="event.stopPropagation();openFrontier('${uid}')">${medal(uid, 42, chSt(u) === 'off' ? 'dim' : chSt(u))}<span><b>牆　${U.frontier.name}</b><i>${line}</i></span>${U.frontier.r2 ? ringDots(u) : ''}</button>`;
 }
 function stageStrip(uid) {
   const u = S.units[uid], m = u.started ? tgMin(u) : 0;
@@ -2215,13 +2278,15 @@ function stageStrip(uid) {
 }
 function chPreview(U, u) {
   const F = U.frontier, uid = cur.uid;
-  return `<div class="chp"><div class="chk">這個單元的極限挑戰</div><div class="chrow">${medal(uid, 84, chSt(u) === 'off' ? 'pre' : chSt(u))}<div><div class="chn">${F.name}</div><p>${F.q}</p><p class="chh">出題的人：${F.hero.name}（${F.hero.en}）</p></div></div>
-    <div class="chu">${chPass(u) ? '你已經通過這道挑戰。' : '做完今天的工作就能挑戰。通過可得徽章與通關證明。'}</div></div>${stageStrip(uid)}`;
+  return `<div class="chp"><div class="chk">這個單元盡頭的牆${F.r2 ? '　' + ringDots(u) : ''}</div><div class="chrow">${medal(uid, 84, chSt(u) === 'off' ? 'pre' : chSt(u))}<div><div class="chn">${F.name}</div><p>${F.q}</p><p class="chh">出題的人：${F.hero.name}（${F.hero.en}）</p></div></div>
+    <div class="chu">${chPass(u) ? '你已經碰過這道牆。' : F.r2 ? '這道牆有三輪：碰到牆、繞過牆，最後是科學家還沒有答案的隱藏關。做完今天的工作，第一輪就打開。' : '做完今天的工作就能挑戰。通過可得徽章與通關證明；靠自己通過，徽章多一圈金環。'}</div>
+    <button class="btn gold" onclick="openFrontier('${uid}')">先看看這道牆</button></div>${stageStrip(uid)}`;
 }
 function chCTA(U, u) {
   const F = U.frontier, uid = cur.uid, st = chState(uid);
-  return `<div class="chp"><div class="chk">${chPass(u) ? '極限挑戰' : '極限挑戰開放了'}</div><div class="chrow">${medal(uid, 84, chSt(u) === 'off' ? 'pre' : chSt(u))}<div><div class="chn">${F.name}</div><p>${F.q}</p><p class="chh">出題的人：${F.hero.name}（${F.hero.en}）</p></div></div>
-    <button class="btn gold" onclick="openFrontier('${uid}')">${st.can ? (st.again ? '再挑戰一次' : '挑戰' + F.name) : chPass(u) ? '看挑戰與通關證明' : st.why}</button></div>`;
+  return `<div class="chp"><div class="chk">${chPass(u) ? '這個單元盡頭的牆' : '牆打開了'}</div><div class="chrow">${medal(uid, 84, chSt(u) === 'off' ? 'pre' : chSt(u))}<div><div class="chn">${F.name}</div><p>${F.q}</p><p class="chh">出題的人：${F.hero.name}（${F.hero.en}）</p></div></div>
+    ${chPass(u) ? '' : `<div class="chu dare">今天的工作你做完了。再往前一步，是這一行真正的極限：<b>不看提示，你算得出這道牆在哪裡嗎？</b></div>`}
+    <button class="btn gold" onclick="openFrontier('${uid}')">${st.can ? (st.again ? '再挑戰一次' : '去碰這道牆') : '看這道牆'}</button></div>`;
 }
 function heroCard(uid) {
   const H = UNITS[uid].frontier.hero;
@@ -2232,26 +2297,15 @@ const chP = (U, cv) => ({ ...U.params({ ...(U.sets.frontier || U.sets.learn), ..
 function openFrontier(uid) {
   const U = UNITS[uid], u = S.units[uid], st = chState(uid);
   if (!st) return;
-  if (!u.started) return toast(st.why);
   const f = chF(u) || { tries: 0 }, vs = U.frontier.vars || [{}];
   cur = { uid, mode: 'frontier', p: chP(U, vs[(st.can ? (f.tries || 0) : Math.max(0, (f.tries || 1) - 1)) % vs.length]), phase: 'fintro', lshown: 0, res: {} };
   ev('frontier_open', { uid }); view = 'unit'; window.scrollTo(0, 0); render();
 }
-function startFrontier() { cur.phase = 'frontier'; ev('frontier_start', { uid: cur.uid }); render(); window.scrollTo(0, 0); }
+function startFrontier() { if (!chState(cur.uid).can) return toast(chState(cur.uid).why); cur.phase = 'frontier'; ev('frontier_start', { uid: cur.uid }); render(); window.scrollTo(0, 0); }
 function frontierView(U) {
   const F = U.frontier, p = cur.p, n = F.steps.length, uid = cur.uid, u = S.units[uid], f = chF(u) || { tries: 0 };
   let h = head(`極限挑戰：${F.name}`, '極限挑戰') + '<div class="pad">';
-  if (cur.phase === 'fintro') {
-    const st = chState(uid);
-    h += `<div class="chp"><div class="chrow">${medal(uid, 96, chSt(u) === 'off' ? 'pre' : chSt(u))}<div><div class="chk">${U.title}的極限挑戰</div><div class="chn big">${F.name}</div><p>${F.q}</p></div></div>
-      ${heroCard(uid)}</div>
-      <div class="card"><b>這道牆是什麼</b><p style="margin:4px 0 0">${F.hook}</p></div>
-      <div class="card"><b>規則</b><ul style="margin:6px 0 0;padding-left:20px"><li>共 ${n} 步，可以看提示，每格可以試兩次。</li><li><b>通過</b>：每一步最後都答對，得到徽章與通關證明。</li><li><b>無提示通過</b>：每一步第一次就對，全程不看提示。徽章加一圈金環。</li><li>爭取無提示最多 ${CHV} 次，第二次在隔天，數字會換一組。</li><li>挑戰另外記，不影響「真的會」。</li></ul></div>
-      ${chPass(u) ? `<button class="btn gold" onclick="openCert('${uid}')">看通關證明</button>` : ''}
-      ${st.can ? `<button class="btn" id="chstart" onclick="startFrontier()">${st.again ? '再挑戰一次' : '開始挑戰'}</button>` : `<p class="muted" style="text-align:center">${st.why}</p>`}
-      <button class="btn sec" onclick="cur=null;go('map')">回章地圖</button>`;
-    app.innerHTML = h + '</div>'; return;
-  }
+  if (cur.phase === 'fintro') { app.innerHTML = h + wallHub(uid) + '</div>'; return; }
   h += `<div class="sec-h">第 ${Math.min(cur.lshown + 1, n)} 步／共 ${n} 步</div><div class="prog lgp"><i style="width:${Math.round((cur.lshown + 1) / n * 100)}%"></i></div><div class="steps">`;
   for (let si = 0; si <= cur.lshown; si++) {
     const st = F.steps[si], gs = st.gaps || [];
@@ -2267,12 +2321,13 @@ function frontierView(U) {
   h += '</div>';
   const st = F.steps[cur.lshown], stepDone = (st.gaps || []).every((g, gi) => cur.res[`F${cur.lshown}-${gi}`]?.done);
   if (cur.phase === 'fdone') {
-    const R = cur.result;
-    h += `<div id="endsec"><div class="chp"><div class="chrow">${medal(uid, 104, R === 'fail' ? 'off' : chSt(u))}<div><div class="chk">${R === 'gold' ? '無提示通過' : R === 'pass' ? '通過' : '這次沒有通過'}</div><div class="chn big">${F.name}</div><p>${R === 'fail' ? '有幾步最後沒有答對。明天可以再挑戰，數字會換一組。' : F.done}</p></div></div>
-      ${R === 'pass' ? `<div class="chu">${f.tries < CHV ? '這次看了提示，或有一步第二次才對。明天可以再挑戰一次：每一步第一次就對、全程不看提示，徽章會加上金環。' : '爭取無提示的兩次機會用完了，徽章維持「通過」。'}</div>` : ''}
-      ${cur.newRising ? '<div class="chu">你已經無提示通過三道挑戰，而且那三個單元都「真的會」：取得新銳科學家證明。到研究日誌可以看。</div>' : ''}
-      ${R !== 'fail' ? `<button class="btn gold" onclick="openCert('${uid}')">看通關證明</button>` : ''}</div>
-      ${U.research ? `<div class="sec-h">研究者還在問</div><div class="research">${U.research}</div>` : ''}
+    const R = cur.result, s2 = r2State(uid);
+    h += `<div id="endsec"><div class="chp wallp">${F.r2 && R !== 'fail' ? `<img class="wallimg" src="${IMG('wall_r1')}" alt="">` : ''}<div class="chrow">${medal(uid, 104, R === 'fail' ? 'off' : chSt(u))}<div><div class="chk">${R === 'gold' ? '第一圈金環　靠自己通過' : R === 'pass' ? '通過' : '這次沒有通過'}</div><div class="chn big">${R === 'gold' ? '你靠自己碰到了這道牆' : F.name}</div><p>${R === 'fail' ? '有幾步最後沒有答對。牆不會跑：明天數字換一組，再來。' : F.done}</p></div></div>
+      ${R === 'pass' ? `<div class="chu">這次看了提示，或有一步第二次才對：拿到徽章，還沒有金環。明天數字會換一組，每一步第一次就對、全程不看提示，就是靠自己。${F.r2 ? '第二輪要靠自己通過才會打開。' : ''}</div>` : ''}
+      ${R === 'gold' && F.r2 ? `<div class="chu dare"><b>還有更難的，要挑戰嗎？</b><br>${F.r2.dare}第二輪不給提示，每一格只有一次機會。${s2.can ? '' : '<br>' + s2.why + '。'}</div>${s2.can ? `<button class="btn gold" onclick="openR2('${uid}')">挑戰第二輪：繞過牆</button>` : ''}` : ''}
+      ${R !== 'fail' ? `<button class="btn ${R === 'gold' && s2.can ? 'sec' : 'gold'}" onclick="openCert('${uid}')">看這道牆的證明</button>` : ''}
+      <button class="btn sec" onclick="openFrontier('${uid}')">回到這道牆</button></div>
+      ${U.research ? `<div class="sec-h">研究者還在問</div><div class="research">${U.research}${F.r3 ? '<br><b>隱藏關會讓你親自回答其中一個問題。</b>' : ''}</div>` : ''}
       ${U.field ? `<div class="sec-h">現場在哪裡</div><div class="card">${U.field}</div>` : ''}
       <button class="btn sec" onclick="cur=null;go('map')">回章地圖</button></div>`;
   } else if (cur.lshown < n - 1) h += `<button class="btn" id="nextbtn" onclick="nextFrontier()" ${stepDone ? '' : 'disabled'}>${stepDone ? '下一步' : '先做完這一格'}</button>`;
@@ -2283,9 +2338,9 @@ function frontierView(U) {
 function nextFrontier() { cur.lshown++; ev('frontier_step', { uid: cur.uid, s: cur.lshown }); render(); scrollLast('.lgstep'); }
 function finishFrontier() {
   const U = UNITS[cur.uid], u = S.units[cur.uid], all = Object.values(cur.res), f = chF(u) || { tries: 0 }, had = !!S.rising;
-  const ok = all.every(r => r.okFinal), gold = ok && all.every(r => r.first) && (f.tries || 0) < CHV;
+  const ok = all.every(r => r.okFinal), gold = ok && all.every(r => r.first);
   const tries = (f.tries || 0) + 1, better = gold ? f.best !== 'gold' : ok && !f.best;
-  u.frontier = { ...f, tries, day: S.day, best: gold ? 'gold' : ok ? (f.best || 'pass') : (f.best || null), firsts: all.filter(r => r.first).length, n: all.length,
+  u.frontier = { ...f, tries, day: S.day, best: gold ? 'gold' : ok ? (f.best || 'pass') : (f.best || null), firsts: all.filter(r => r.first).length, n: all.length, seenVer: f.seenVer || (WALLNOW[cur.uid] ? WALLNOW[cur.uid].ver + (S.wallSim || 0) : 0), ...(gold && f.best !== 'gold' ? { goldTry: tries } : {}),
     ...(better ? { cert: { at: today(), try: tries, hinted: all.some(r => r.hinted), does: U.frontier.does(cur.p) } } : {}) };
   cur.result = gold ? 'gold' : ok ? 'pass' : 'fail'; cur.phase = 'fdone';
   rising(); cur.newRising = !had && !!S.rising;
@@ -2294,12 +2349,297 @@ function finishFrontier() {
 }
 function chJournal() {
   const ids = CHIDS(), r = rising(), got = ids.filter(id => chPass(S.units[id])), rest = ids.filter(id => !chPass(S.units[id]));
-  return `<div class="sec-h">通關證明　<span class="muted" style="font-weight:500">極限挑戰 ${got.length}／${ids.length}・無提示 ${r.g.length}</span></div>
-    ${got.map(id => { const u = S.units[id], g = chGold(u); return `<div class="card crow">${medal(id, 58, chSt(u))}<div class="cmid"><b>${UNITS[id].frontier.name}</b><div><span class="tag ${g ? 'tg-gold' : 'tg-wait'}">${g ? '無提示通過' : '通過'}</span> <span class="muted">${u.frontier.cert.at}</span></div></div><button class="mini" onclick="openCert('${id}')">證明書</button></div>`; }).join('') || '<div class="card muted">還沒有通過的極限挑戰。做完任何一個工程師單元的工作，就能挑戰那個領域的極限。</div>'}
-    ${rest.length ? `<div class="card"><div class="muted">還沒通過的 ${rest.length} 道</div><div class="mrow">${rest.map(id => medal(id, 44, 'off')).join('')}</div></div>` : ''}
-    <div class="chp"><div class="chrow">${medal('rs', 84, S.rising ? 'pass' : 'pre dim')}<div><div class="chk">額外證明</div><div class="chn">新銳科學家</div><p>無提示通過三道以上，而且那三個單元都「真的會」。目前 ${Math.min(3, r.ok.length)}／3${r.g.length > r.ok.length ? `；另有 ${r.g.length - r.ok.length} 道在等單元驗收通過` : ''}。</p></div></div>
-    ${S.rising ? `<button class="btn gold" onclick="openCert('rs')">看新銳科學家證明</button>` : `<div class="chbar"><i style="width:${Math.min(100, r.ok.length / 3 * 100)}%"></i></div>`}</div>`;
+  const top = Math.max(0, ...wallOpenIds().map(id => rings(S.units[id])));
+  return `<div class="sec-h">牆與金環　<span class="muted" style="font-weight:500">碰到 ${got.length}／${ids.length}・靠自己 ${r.g.length}・站上前沿 ${r.ok.length}</span></div>
+    ${got.map(id => { const u = S.units[id], g = chGold(u); return `<div class="card crow">${medal(id, 58, chSt(u))}<div class="cmid"><b>${UNITS[id].frontier.name}</b><div><span class="tag ${g ? 'tg-gold' : 'tg-wait'}">${RINGLAB[rings(u)]}</span> ${UNITS[id].frontier.r2 ? ringDots(u) : ''} <span class="muted">${u.frontier.cert.at}</span></div></div><button class="mini" onclick="openCert('${id}')">證明</button></div>`; }).join('') || '<div class="card muted">還沒有碰到任何一道牆。做完任何一個工程師單元的工作，那個領域的牆就會打開。</div>'}
+    ${rest.length ? `<div class="card"><div class="muted">還沒碰到的 ${rest.length} 道</div><div class="mrow">${rest.map(id => medal(id, 44, 'off')).join('')}</div></div>` : ''}
+    <div class="chp"><div class="chrow">${medal('rs', 84, S.rising ? 'pass' : 'pre dim')}<div><div class="chk">最高的證明</div><div class="chn">新銳科學家</div><p>完成任何一道牆的隱藏關：靠自己碰到牆、繞過牆，再對一個還沒有答案的問題，提出自己的估算和論證。目前開放隱藏關的牆：${wallOpenIds().map(id => UNITS[id].frontier.name).join('、')}。</p></div></div>
+    ${S.rising ? `<button class="btn gold" onclick="openCert('rs')">看新銳科學家證明</button>` : `<div class="chbar"><i style="width:${Math.round(top / 3 * 100)}%"></i></div><p class="chh" style="margin-top:6px">最接近的一道牆：金環 ${top}／3</p>`}</div>`;
 }
+/* ===== 牆的三輪：碰到牆、繞過牆、站上前沿（隱藏關） =====
+   第一圈金環：第一輪靠自己（每一步第一次就對、全程不看提示）
+   第二圈金環：第二輪繞過牆（不給提示，每一格只有一次機會）
+   第三圈金環：隱藏關站上前沿（估算自洽、證據分對、論證三個面向都談到）
+   評分規則凍結在程式裡，不即時生成。 */
+const RN = ['', '碰到牆', '繞過牆', '站上前沿'];
+const RSUB = ['', '靠自己算出這道極限', '工程師怎麼繞過去', '科學家還沒有答案'];
+const wallOpenIds = () => CHIDS().filter(id => UNITS[id].frontier.r2);
+/* 牆的現況：取自知識庫的事實卡，每月 1 日更新；ver 變了才提醒碰過這道牆的人。各館的資料在後面 */
+const WALLNOW = {};
+const BIN = ['推進的理由', '代價或反對', '站不住腳'];
+function r2State(uid) {
+  const U = UNITS[uid], u = S.units[uid], F = U.frontier, f = chF(u) || {}, r = f.r2 || {};
+  if (!F.r2) return { soon: true, why: '這道牆的第二輪還在準備' };
+  if (r.done) return { done: true, why: '已經繞過這道牆' };
+  if (!chGold(u)) return { lock: true, why: '先靠自己通過第一輪' };
+  if (tgMin(u) < 3) return { lock: true, why: '這個單元隔天驗收通過（真的會），第二輪就打開' };
+  if (r.tries && S.day <= r.day) return { wait: true, why: '明天可以再挑戰，數字會換一組' };
+  return { can: true, again: !!r.tries };
+}
+function r3State(uid) {
+  const U = UNITS[uid], u = S.units[uid], F = U.frontier, f = chF(u) || {}, r = f.r3 || {};
+  if (!F.r3) return { soon: true, why: '這道牆的隱藏關還在準備' };
+  if (r.done) return { done: true, why: '你已經站上前沿' };
+  if (!r2Done(u)) return { lock: true, why: '繞過這道牆之後才會打開' };
+  if (r.tries && S.day <= r.day) return { wait: true, why: '明天可以再試一次' };
+  return { can: true, again: !!r.tries };
+}
+/* 環的小圖示：三格，亮的是拿到的金環 */
+const ringDots = u => `<span class="rdots" aria-label="金環 ${rings(u)}／3">${[1, 2, 3].map(i => `<i class="${i <= rings(u) ? 'on' : ''}"></i>`).join('')}</span>`;
+function entryMW() { try { const e = JSON.parse(localStorage.getItem('nous.v3.entry') || '{}'); return e.mw || null; } catch (e) { return null; } }
+function wallNowHTML(uid) {
+  const W = WALLNOW[uid]; if (!W) return '';
+  return `<div class="card wnow"><b>這道牆現在在哪裡</b>　<span class="muted">知識庫 ${W.at}</span><p style="margin:6px 0">${W.line}</p>
+    <ul>${W.news.map(([a, t]) => `<li><b>${a}</b>　${t}</li>`).join('')}</ul><p class="muted" style="margin:6px 0 0">每月 1 日更新。牆真的被推動了，才會通知碰過它的人。</p></div>`;
+}
+function wallMoved(uid) { const W = WALLNOW[uid], f = chF(S.units[uid]); return !!(W && f && f.tries && (f.seenVer || 0) < W.ver + (S.wallSim || 0)); }
+function wallSeen(uid) { const W = WALLNOW[uid], u = S.units[uid], f = chF(u); if (W && f && (f.seenVer || 0) < W.ver + (S.wallSim || 0)) { f.seenVer = W.ver + (S.wallSim || 0); save(); } }
+function devWall() { S.wallSim = (S.wallSim || 0) + 1; save(); toast('模擬：知識庫更新，' + wallOpenIds().map(id => UNITS[id].frontier.name).join('、') + '有新消息'); render(); }
+/* 牆的總覽：三輪的狀態與下一步 */
+function roundsHTML(uid) {
+  const U = UNITS[uid], u = S.units[uid], F = U.frontier, f = chF(u) || {}, s1 = chState(uid), s2 = r2State(uid), s3 = r3State(uid);
+  const row = (n, st, line, cls) => `<div class="rrow ${cls}"><span class="rno">${n}</span><div><b>${RN[n]}</b>${n === 3 ? ' <span class="rtag">隱藏關</span>' : ''}<i>${RSUB[n]}</i><em>${line}</em></div><span class="rst">${st}</span></div>`;
+  const l1 = chGold(u) ? `靠自己通過（第 ${f.goldTry || (f.cert && f.cert.try) || 1} 次挑戰）` : chPass(u) ? '通過了，用過提示或有一步第二次才對。靠自己再來一次，才有金環' : s1.can ? '可以挑戰了' : s1.why;
+  const l2 = s2.done ? `繞過了（${f.r2.done.at}）` : s2.can ? (s2.again ? '可以再挑戰，數字換了一組' : '打開了。不給提示，每一格只有一次機會') : s2.why;
+  const l3 = s3.done ? `站上前沿（${f.r3.done.at}）` : s3.can ? '打開了。這一關沒有標準答案' : s3.why;
+  return `<div class="rounds">${row(1, chGold(u) ? '◎' : chPass(u) ? '○' : '', l1, chGold(u) ? 'on' : chPass(u) ? 'half' : s1.can ? 'open' : '')}
+    ${row(2, s2.done ? '◎' : s2.can ? '' : s2.soon ? '' : '🔒', l2, s2.done ? 'on' : s2.can ? 'open' : 'lock')}
+    ${row(3, s3.done ? '◎' : s3.can ? '' : s3.soon ? '' : '🔒', l3, s3.done ? 'on' : s3.can ? 'open' : 'lock')}</div>`;
+}
+function wallHub(uid) {
+  const U = UNITS[uid], u = S.units[uid], F = U.frontier, n = F.steps.length, st = chState(uid), s2 = r2State(uid), s3 = r3State(uid), mw = F.mw ? entryMW() : null;
+  const stage = r2Done(u) ? 3 : chGold(u) ? 2 : 1, moved = wallMoved(uid);
+  wallSeen(uid);
+  const cta = s3.can ? `<button class="btn gold" id="chstart" onclick="openR3('${uid}')">${s3.again ? '再走一次隱藏關' : '走進隱藏關：站上前沿'}</button>`
+    : s2.can ? `<button class="btn gold" id="chstart" onclick="openR2('${uid}')">${s2.again ? '再挑戰第二輪' : '挑戰第二輪：繞過牆'}</button>`
+    : st.can ? `<button class="btn gold" id="chstart" onclick="startFrontier()">${st.again ? (chPass(u) ? '再挑戰一次，這次靠自己' : '再挑戰一次') : '開始第一輪：碰到牆'}</button>`
+    : `<p class="chwait">${s3.done ? '三圈金環都拿到了。這道牆，你走到了今天人類走到的地方。' : s2.wait || s3.wait ? (s3.wait ? s3.why : s2.why) : chGold(u) && s2.lock ? s2.why + '。' : st.why}</p>`;
+  return `<div class="chp wallp">${F.r2 ? `<img class="wallimg" src="${IMG('wall_r' + stage)}" alt="">` : ''}
+      <div class="chrow">${medal(uid, 92, chSt(u) === 'off' ? 'pre' : chSt(u))}<div><div class="chk">${U.title}的牆　${ringDots(u)}</div><div class="chn big">${F.name}</div><p>${F.q}</p></div></div>
+      ${moved ? `<div class="chu moved">這道牆有新消息：往下看「這道牆現在在哪裡」。</div>` : ''}
+      ${mw && mw.best ? `<div class="chu">你在序章碰過這道牆的入口${mw.best === 'solo' ? '，而且是靠自己解開的' : ''}。這裡是它的全貌。</div>` : ''}
+      ${roundsHTML(uid)}${cta}</div>
+    <div class="chp">${heroCard(uid)}</div>
+    <div class="card"><b>這道牆是什麼</b><p style="margin:4px 0 0">${F.hook}</p></div>
+    ${wallNowHTML(uid)}
+    <div class="card"><b>金環怎麼來</b><ul style="margin:6px 0 0;padding-left:20px">
+      <li><b>徽章</b>：第一輪通過。共 ${n} 步，可以看提示，每格可以試兩次。</li>
+      <li><b>第一圈金環：靠自己</b>。第一輪每一步第一次就對，全程不看提示。</li>
+      <li><b>第二圈金環：繞過牆</b>。${F.r2 ? '不給提示，每一格只有一次機會，全部做對。' : '這道牆還在準備。'}</li>
+      <li><b>第三圈金環：站上前沿</b>。${F.r3 ? '隱藏關。題目還沒有標準答案，看的是你的估算和論證。' : '這道牆還在準備。'}</li>
+      <li>次數不限。每一輪一天挑戰一次，隔天數字會換一組。中斷多久都不扣。</li>
+      <li>挑戰另外記，不影響「真的會」。</li></ul></div>
+    ${chPass(u) ? `<button class="btn sec" onclick="openCert('${uid}')">看這道牆的證明</button>` : ''}
+    <button class="btn sec" onclick="cur=null;go('map')">回章地圖</button>`;
+}
+
+/* ---------- 第二輪：繞過牆 ---------- */
+function openR2(uid) {
+  const U = UNITS[uid], u = S.units[uid], st = r2State(uid), f = chF(u);
+  if (!st.can) return toast(st.why);
+  const vs = U.frontier.r2.vars, cv = vs[((f.r2 && f.r2.tries) || 0) % vs.length];
+  cur = { uid, mode: 'frontier', round: 2, p: U.frontier.r2.P(cv), phase: 'r2', lshown: 0, res: {} };
+  ev('wall_r2_open', { uid }); view = 'unit'; window.scrollTo(0, 0); render();
+}
+function r2View(U) {
+  const F = U.frontier, R = F.r2, p = cur.p, n = R.steps.length, uid = cur.uid, u = S.units[uid], f = chF(u);
+  let h = head(`${F.name}・第二輪`, '繞過牆') + '<div class="pad">';
+  if (cur.lshown === 0 && !Object.values(cur.res).some(r => r.done)) h += `<div class="chp wallp"><img class="wallimg" src="${IMG('wall_r2')}" alt=""><div class="chk">第二輪　繞過牆</div><div class="chn">${R.q}</div>
+    <p>不給提示。每一格只有一次機會，全部做對，徽章才會多第二圈金環。算式裡要用的數字，題目都會給；右下角有計算機。</p></div>`;
+  h += `<div class="sec-h">第 ${Math.min(cur.lshown + 1, n)} 步／共 ${n} 步</div><div class="prog lgp"><i style="width:${Math.round((cur.lshown + 1) / n * 100)}%"></i></div><div class="steps">`;
+  for (let si = 0; si <= cur.lshown; si++) {
+    const st = R.steps[si], gs = st.gaps, fo = gs.findIndex((g, gi) => !cur.res[`F${si}-${gi}`]?.done);
+    h += `<div class="step lgstep">${st.t(p)}`;
+    gs.forEach((g, gi) => { if (fo >= 0 && gi > fo) return; h += gapHTML(`F${si}-${gi}`, g, p); });
+    h += '</div>';
+  }
+  h += '</div>';
+  const stepDone = R.steps[cur.lshown].gaps.every((g, gi) => cur.res[`F${cur.lshown}-${gi}`]?.done);
+  if (cur.phase === 'r2done') {
+    const ok = cur.result === 'ok', s3 = r3State(uid);
+    h += `<div id="endsec"><div class="chp wallp"><div class="chrow">${medal(uid, 104, chSt(u))}<div><div class="chk">${ok ? '第二圈金環' : '這次沒有繞過去'}</div><div class="chn big">${ok ? '你繞過了這道牆' : F.name}</div>
+      <p>${ok ? R.done : `有 ${cur.miss} 格沒有第一次做對。這一輪不給提示，所以要全部做對才算。牆不會跑：明天數字換一組，再來。`}</p></div></div>
+      ${ok ? `<div class="chu dare"><b>還有最後一關，而且沒有人知道答案。</b><br>牆的另一邊，科學家還在爭論一個問題：${F.r3 ? F.r3.q : ''}　這一關不考你背了什麼，看你怎麼估、怎麼論證。</div>
+        ${s3.can ? `<button class="btn gold" onclick="openR3('${uid}')">走進隱藏關：站上前沿</button>` : ''}` : ''}
+      <button class="btn ${ok ? 'sec' : 'gold'}" onclick="openFrontier('${uid}')">回到這道牆</button></div>
+      <div class="card"><b>真實世界怎麼走</b><p style="margin:4px 0 0">${R.real}</p></div></div>`;
+  } else if (cur.lshown < n - 1) h += `<button class="btn" id="nextbtn" onclick="cur.lshown++;render();scrollLast('.lgstep')" ${stepDone ? '' : 'disabled'}>${stepDone ? '下一步' : '先做完這一格'}</button>`;
+  else h += `<button class="btn teal" id="finbtn" onclick="finishR2()" ${stepDone ? '' : 'disabled'}>${stepDone ? '完成第二輪' : '先做完這一格'}</button>`;
+  app.innerHTML = h + '</div>';
+  bindInputs();
+}
+function finishR2() {
+  const U = UNITS[cur.uid], u = S.units[cur.uid], f = chF(u), all = Object.values(cur.res), ok = all.every(r => r.okFinal), tries = ((f.r2 && f.r2.tries) || 0) + 1;
+  f.r2 = { tries, day: S.day, ...(ok ? { done: { at: today(), try: tries, does: U.frontier.r2.does(cur.p) } } : {}) };
+  cur.result = ok ? 'ok' : 'fail'; cur.miss = all.filter(r => !r.okFinal).length; cur.phase = 'r2done';
+  sfx(ok ? 'fanfare' : 'X05', .4); ev('wall_r2_done', { uid: cur.uid, ok, tries, miss: cur.miss }); save(); render();
+  setTimeout(() => { const e = $('#endsec'); if (e) e.scrollIntoView({ behavior: 'smooth' }); }, 60);
+}
+
+/* ---------- 隱藏關：站上前沿 ---------- */
+function openR3(uid) {
+  const st = r3State(uid); if (!st.can) return toast(st.why);
+  cur = { uid, mode: 'frontier', round: 3, p: { k1: null }, phase: 'r3a', res: {}, cls: {}, clsTry: 0, picks: [], stance: null, text: '', order: shuffle(UNITS[uid].frontier.r3.cards.map(c => c.id)) };
+  ev('wall_r3_open', { uid }); view = 'unit'; window.scrollTo(0, 0); render();
+}
+function r3View(U) {
+  const F = U.frontier, R = F.r3, uid = cur.uid, u = S.units[uid], p = cur.p, card = id => R.cards.find(c => c.id === id), bins = R.bins || BIN, fn = Object.values(R.faces);
+  let h = head(`${F.name}・隱藏關`, '站上前沿') + '<div class="pad">';
+  h += `<div class="chp wallp"><img class="wallimg" src="${IMG('wall_r3')}" alt=""><div class="chk">隱藏關　站上前沿</div><div class="chn">${R.q}</div>
+    <p>這一題沒有標準答案。看的是三件事：估算合不合理、證據分不分得清、論證有沒有談到每一個面向。不給提示。</p></div>
+    <div class="card"><b>現況</b><p style="margin:4px 0 0">${R.bg}</p></div>`;
+  /* 一、估算 */
+  h += `<div class="sec-h">一、先估算</div><div class="card"><p style="margin:0 0 8px">${R.pick}</p>
+    <div class="k1row">${R.k1.map(([v, t]) => `<button class="${p.k1 === v ? 'sel' : ''}" ${p.k1 ? 'disabled' : ''} onclick="r3k1(${v})"><b>${v}</b><span>${t}</span></button>`).join('')}</div></div>`;
+  const eg = R.est[0].gaps, e0 = cur.res['F0-0'], e1 = cur.res['F0-1'];
+  if (p.k1) { h += `<div class="steps"><div class="step lgstep">${gapHTML('F0-0', eg[0], p)}${e0 && e0.done ? gapHTML('F0-1', eg[1], p) : ''}</div></div>`; }
+  const estDone = e0 && e0.done && e1 && e1.done, estOK = estDone && e0.okFinal && e1.okFinal;
+  if (estDone && !estOK && cur.phase !== 'r3fail') { cur.phase = 'r3fail'; cur.failWhy = '估算有一格沒有做對'; r3Fail(); }
+  /* 二、分證據 */
+  if (estOK) {
+    const locked = cur.phase === 'r3c' || cur.phase === 'r3done';
+    h += `<div class="sec-h">二、分清楚證據</div><p class="muted" style="margin:0 0 6px">下面七句話，有的是${bins[0]}，有的是${bins[1]}，有的根本站不住腳。每一句放到一類。</p>`;
+    cur.order.forEach(id => { const c = card(id), v = cur.cls[id];
+      h += `<div class="card ecard ${locked ? 'b' + c.bin : ''}"><p>${c.t}</p>${locked ? `<div class="esrc">${bins[c.bin]}　·　${c.src}</div>` : `<div class="seg">${bins.map((b, i) => `<button class="${v === i ? 'sel' : ''}" onclick="r3cls('${id}',${i})">${b}</button>`).join('')}</div>`}</div>`; });
+    if (!locked && cur.phase !== 'r3fail') h += `${cur.clsTry === 1 ? `<div class="fb bad">有 ${cur.clsWrong} 句放的位置不對。哪幾句不會告訴你：再想一次，可以調整一次。</div>` : ''}<button class="btn" id="clsbtn" onclick="r3clsSubmit()" ${Object.keys(cur.cls).length < R.cards.length ? 'disabled' : ''}>${Object.keys(cur.cls).length < R.cards.length ? '七句都要分類' : '送出分類'}</button>`;
+  }
+  /* 三、論證 */
+  if (cur.phase === 'r3c' || cur.phase === 'r3done') {
+    const done = cur.phase === 'r3done', good = R.cards.filter(c => c.bin < 2);
+    h += `<div class="sec-h">三、提出你的論證</div><div class="card"><b>你的立場</b><div class="seg col">${R.stances.map((s, i) => `<button class="${cur.stance === i ? 'sel' : ''}" ${done ? 'disabled' : ''} onclick="r3stance(${i})">${s}</button>`).join('')}</div></div>
+      <div class="card"><b>挑出你要用的證據</b><p class="muted" style="margin:2px 0 8px">至少三張。好的論證不會只挑對自己有利的，三個面向都要談到：${fn.join('、')}。</p>
+      ${good.map(c => `<button class="epick ${cur.picks.includes(c.id) ? 'sel' : ''}" ${done ? 'disabled' : ''} onclick="r3pick('${c.id}')"><span class="rtag">${R.faces[c.face]}</span>${c.t}</button>`).join('')}</div>
+      <div class="card"><b>用你自己的話，寫下結論</b><p class="muted" style="margin:2px 0 8px">至少 20 個字。這段話會印在你的證明上。</p>
+      <textarea id="r3text" class="cinput" rows="4" maxlength="160" ${done ? 'disabled' : ''} placeholder="例：我認為……，因為……；但前提是……">${esc(cur.text)}</textarea></div>
+      ${done ? '' : `<button class="btn teal" id="r3fin" onclick="finishR3()">交出論證</button>`}`;
+  }
+  if (cur.phase === 'r3fail') h += `<div id="endsec"><div class="chp wallp"><div class="chk">這次沒有站上去</div><div class="chn">${cur.failWhy}</div><p>前沿不好站，科學家也常常要重來。明天可以再試一次。</p>
+    <button class="btn gold" onclick="openFrontier('${uid}')">回到這道牆</button></div></div>`;
+  if (cur.phase === 'r3done') h += `<div id="endsec"><div class="chp wallp"><div class="chrow">${medal(uid, 104, chSt(u))}<div><div class="chk">第三圈金環</div><div class="chn big">你站上了前沿</div>
+    <p>這個問題，今天沒有人能說你對或錯。但你的估算站得住，證據分得清，論證談到了每一個面向。科學家做的，就是這件事。</p></div></div>
+    ${cur.newRising ? `<div class="chu dare">你取得了<b>新銳科學家證明</b>：上面會印著你的立場和你寫的結論。</div><button class="btn gold" onclick="openCert('rs')">看新銳科學家證明</button>` : ''}
+    <button class="btn ${cur.newRising ? 'sec' : 'gold'}" onclick="openFrontier('${uid}')">回到這道牆</button></div>
+    <div class="card"><b>這道牆還會動</b><p style="margin:4px 0 0">${R.move}</p></div></div>`;
+  app.innerHTML = h + '</div>';
+  bindInputs();
+  const ta = $('#r3text'); if (ta) ta.oninput = () => { cur.text = ta.value; };
+  if (cur.phase === 'r3fail' || cur.phase === 'r3done') setTimeout(() => { const e = $('#endsec'); if (e && !cur.scrolled) { cur.scrolled = true; e.scrollIntoView({ behavior: 'smooth' }); } }, 60);
+}
+function keepY(fn) { const y = window.scrollY; fn(); render(); window.scrollTo(0, y); }
+function r3k1(v) { keepY(() => { cur.p.k1 = v; ev('wall_r3_k1', { uid: cur.uid, k1: v }); }); }
+function r3cls(id, i) { keepY(() => { cur.cls[id] = i; }); }
+function r3stance(i) { keepY(() => { cur.stance = i; }); }
+function r3pick(id) { keepY(() => { cur.picks = cur.picks.includes(id) ? cur.picks.filter(x => x !== id) : cur.picks.concat(id); }); }
+function r3Fail() {
+  const u = S.units[cur.uid], f = chF(u), tries = ((f.r3 && f.r3.tries) || 0) + 1;
+  f.r3 = { tries, day: S.day }; sfx('X05', .4); ev('wall_r3_done', { uid: cur.uid, ok: false, why: cur.failWhy, tries }); save();
+}
+function r3clsSubmit() {
+  const R = UNITS[cur.uid].frontier.r3, wrong = R.cards.filter(c => cur.cls[c.id] !== c.bin).length;
+  cur.clsTry++; cur.clsWrong = wrong; ev('wall_r3_cls', { uid: cur.uid, wrong, n: cur.clsTry });
+  if (!wrong) { cur.phase = 'r3c'; sfx('X04', .35); }
+  else if (cur.clsTry >= 2 || wrong > 2) { cur.phase = 'r3fail'; cur.failWhy = `證據有 ${wrong} 句沒有分對`; r3Fail(); }
+  else sfx('X05', .35);
+  keepY(() => {});
+}
+function finishR3() {
+  const U = UNITS[cur.uid], R = U.frontier.r3, u = S.units[cur.uid], f = chF(u), had = !!S.rising;
+  if (cur.stance == null) return toast('先選你的立場');
+  if (cur.picks.length < 3) return toast('至少挑三張證據');
+  const faces = new Set(cur.picks.map(id => R.cards.find(c => c.id === id).face)), lack = Object.keys(R.faces).filter(k => !faces.has(k));
+  if (lack.length) return toast(`還沒談到：${lack.map(k => R.faces[k]).join('、')}`);
+  const text = cur.text.trim(); if ([...text].length < 20) return toast('結論至少寫 20 個字');
+  const tries = ((f.r3 && f.r3.tries) || 0) + 1, d = { at: today(), try: tries, k1: cur.p.k1, ...R.fin(cur.p), stance: R.stances[cur.stance], picks: cur.picks.slice(), say: text };
+  d.does = R.does(d); f.r3 = { tries, day: S.day, done: d };
+  rising(); cur.newRising = !had && !!S.rising; cur.phase = 'r3done';
+  sfx('fanfare', .4); ev('wall_r3_done', { uid: cur.uid, ok: true, tries, stance: cur.stance, picks: cur.picks }); save(); render();
+}
+/* 章地圖最上面：這一館的八道牆 */
+function wallStrip() {
+  const ids = CHIDS(), r = ids.reduce((a, id) => a + rings(S.units[id]), 0), w = wallOpenIds()[0], s3 = w ? r3State(w) : null;
+  const act = opened() ? `openFrontier('${w}')` : `toast('先完成單元 1，八種工程師的工作就會開放')`;
+  return `<div class="chp wstrip" role="button" tabindex="0" onclick="${act}"><div class="chk">這一館的八道牆</div>
+    <div class="wsrow">${ids.map(id => medal(id, 30, chSt(S.units[id]) === 'off' ? 'dim' : chSt(S.units[id]))).join('')}</div>
+    <p>每一種工程師的工作盡頭，都有一道人類還在推的極限。靠自己碰到它，徽章會多一圈金環。${r ? `你有 ${r} 圈金環。` : ''}</p>
+    ${w ? `<div class="chu">${s3.done ? '你已經站上一道牆的前沿。' : `<b>隱藏關 🔒</b>　${UNITS[w].frontier.name}的最後一輪，問的是科學家還沒有答案的問題。靠自己碰到牆、繞過牆，才進得去。`}</div>` : ''}</div>`;
+}
+/* ---------- 量子館的牆：馮紐曼的難題 ---------- */
+WALLNOW.u6 = { ver: 1, at: '2026 年 12 月',
+    line: '到 2026 年，表面碼已經在實驗上跨過門檻；更省量子位元的新編碼，在硬體上只做過碼距很小的版本。',
+    news: [['2024 年', 'Google 發表：表面碼的碼距從 3 加到 7，出錯率每加一級就降到一半以下（Λ = 2.14）。'],
+      ['2025 年 6 月', 'IBM 公布路線圖：改用更省量子位元的新編碼，目標 2029 年做出 200 顆邏輯量子位元的機器。'],
+      ['2026 年 11 月', 'IBM 更新路線圖，2029 年的目標不變。']] };
+const R2Q = { a: ['甲', 2], b: ['乙', 4], c: ['丙', 10] };
+function r2P(cv) {
+  const N = cv.N, k = {}, d = {}, q = {}, c = {};
+  for (const x in R2Q) { const L = R2Q[x][1]; let n = 1; while (Math.pow(L, n) < N - 1e-9) n++; k[x] = n; d[x] = 2 * n - 1; q[x] = 2 * d[x] * d[x] - 1; c[x] = q[x] * cv.cost[x]; }
+  const best = Object.keys(c).sort((a, b) => c[a] - c[b])[0];
+  return { cv, N, tgt: cv.tgt, k, d, q, c, cost: cv.cost, best };
+}
+const nf = v => Math.round(v).toLocaleString('en-US');
+UNITS.u6.frontier.r2 = {
+  P: r2P,
+  dare: '你剛才算出了門檻在哪裡。做量子電腦的人沒有停在這裡：零件過了門檻，就用數量換可靠。',
+  q: '三種品質的量子位元，哪一條路做得出可靠的邏輯量子位元、又最划算？',
+  vars: [{ tgt: '百萬分之一', N: 30000, cost: { a: 1, b: 3, c: 12 } }, { tgt: '萬分之一', N: 300, cost: { a: 1, b: 5, c: 10 } }, { tgt: '十億分之一', N: 30000000, cost: { a: 1, b: 4.5, c: 12 } }],
+  steps: [
+    { t: p => `<b>案件。</b>要做一顆邏輯量子位元，每一輪的出錯率要壓到<b>${p.tgt}</b>以下。零件過了門檻之後，表面碼的規則是：碼距 d 每加 2，出錯率就除以 Λ；零件越好，Λ 越大。寫成算式：<b>出錯率 ≈ 0.03 ÷ Λᵏ</b>，k ＝（d ＋ 1）÷ 2。要壓到${p.tgt}，Λᵏ 至少要 <b>${nf(p.N)}</b>。
+        <table class="t r2t"><tr><th>路線</th><th>Λ</th><th>k 至少要</th></tr>
+        <tr><td>甲　現在的零件</td><td>2</td><td>？</td></tr>
+        <tr><td>乙　好一倍的零件</td><td>4</td><td>？</td></tr>
+        <tr><td>丙　頂尖的零件</td><td>10</td><td>${p.k.c}（10${sup(p.k.c)} ≥ ${nf(p.N)}）</td></tr></table>
+        可以用：2¹⁰ = 1,024；4⁵ = 1,024。`,
+      gaps: [
+        { type: 'G2', ask: p => `路線甲（Λ = 2）：2ᵏ 至少要 ${nf(p.N)}，k 最小是多少？`, ans: p => p.k.a, unit: '', tol: 0.01,
+          why: p => `2${sup(p.k.a)} = ${nf(Math.pow(2, p.k.a))}，夠了；2${sup(p.k.a - 1)} = ${nf(Math.pow(2, p.k.a - 1))}，還不夠。` },
+        { type: 'G2', ask: p => `路線乙（Λ = 4）：4ᵏ 至少要 ${nf(p.N)}，k 最小是多少？`, ans: p => p.k.b, unit: '', tol: 0.01,
+          why: p => `4${sup(p.k.b)} = ${nf(Math.pow(4, p.k.b))}，夠了；4${sup(p.k.b - 1)} = ${nf(Math.pow(4, p.k.b - 1))}，還不夠。` }] },
+    { t: p => `k 換回碼距：d ＝ 2k − 1。碼距 d 的表面碼，一顆邏輯量子位元要用 <b>2d² − 1</b> 顆實體量子位元。路線丙：k = ${p.k.c}，d = ${p.d.c}，2 × ${p.d.c}² − 1 = ${nf(p.q.c)} 顆。`,
+      gaps: [
+        { type: 'G2', ask: p => `路線甲（k = ${p.k.a}）：一顆邏輯量子位元要幾顆實體量子位元？`, ans: p => p.q.a, unit: '顆', tol: 0.005,
+          why: p => `d = 2 × ${p.k.a} − 1 = ${p.d.a}；2 × ${p.d.a}² − 1 = ${nf(p.q.a)} 顆。` },
+        { type: 'G2', ask: p => `路線乙（k = ${p.k.b}）：一顆邏輯量子位元要幾顆實體量子位元？`, ans: p => p.q.b, unit: '顆', tol: 0.005,
+          why: p => `d = 2 × ${p.k.b} − 1 = ${p.d.b}；2 × ${p.d.b}² − 1 = ${nf(p.q.b)} 顆。` },
+        { type: 'G4', ask: () => '零件好一倍（Λ 從 2 變成 4），需要的實體量子位元大約剩下多少？', opts: ['大約二分之一', '大約四分之一', '大約十分之一'], a: 1,
+          why: p => `${nf(p.q.a)} 顆變成 ${nf(p.q.b)} 顆，大約四分之一。Λ 變成平方，k 就少一半；碼距少一半，顆數和碼距的平方成正比，所以剩四分之一左右。` }] },
+    { t: p => `最後算錢。零件做得越好，每一顆越貴。這個案件的報價：每顆實體量子位元的成本，甲是 1 個單位，乙是 ${p.cost.b}，丙是 ${p.cost.c}。<b>一顆邏輯量子位元的成本 ＝ 實體顆數 × 每顆成本</b>。路線甲：${nf(p.q.a)} × 1 = ${nf(p.c.a)}。`,
+      gaps: [
+        { type: 'G2', ask: p => `路線乙：一顆邏輯量子位元的成本約幾個單位？`, ans: p => p.c.b, unit: '單位', tol: 0.01,
+          why: p => `${nf(p.q.b)} × ${p.cost.b} = ${nf(p.c.b)}。` },
+        { type: 'G4', ask: () => '三條路裡，哪一條做一顆邏輯量子位元的成本最低？', opts: ['路線甲', '路線乙', '路線丙'], a: p => ['a', 'b', 'c'].indexOf(p.best),
+          why: p => `甲 ${nf(p.c.a)}、乙 ${nf(p.c.b)}、丙 ${nf(p.c.c)}（${nf(p.q.c)} × ${p.cost.c}）。最好的零件不一定最划算，最便宜的零件也不一定最省：要看得堆幾顆。` }] }
+  ],
+  done: '你繞過了這道牆：零件不必完美，只要好過門檻，就能用數量換可靠；零件每好一點，要堆的數量就少一大截。',
+  real: 'Λ 的整數值和每顆成本是這個案件的設定值，不是任何公司的實際數字。真實世界：2024 年 Google 在 Willow 晶片上量到 Λ = 2.14，碼距 7 用了 101 顆量子位元，每一輪的出錯率是 0.143%（0.03 ÷ 2.14⁴ ≈ 0.143%，和這裡的算式相符）。照這個 Λ，要壓到百萬分之一，一顆邏輯量子位元就要上千顆實體量子位元。',
+  does: p => [`算出每一輪出錯率要壓到${p.tgt}時，三種零件各要多大的碼距。`, '算出一顆邏輯量子位元要幾顆實體量子位元，和它的成本。', `判斷這個案件最划算的是路線${R2Q[p.best][0]}（Λ = ${R2Q[p.best][1]}）。`]
+};
+UNITS.u6.frontier.r3 = {
+  q: '下一代容錯量子電腦，該改押更省的新編碼嗎？',
+  bg: '到 2026 年：表面碼已經在實驗上跨過門檻（Google，2024 年）。IBM 則把路線圖押在一種更省量子位元的新編碼（qLDPC 碼），目標 2029 年做出 200 顆邏輯量子位元的機器。新編碼在硬體上，目前只做過碼距很小的版本。哪一條路先走到，還沒有人知道。',
+  bins: ['改押的理由', '代價或反對', '站不住腳'],
+  pick: 'IBM 的新編碼用 288 顆實體量子位元，保護 12 顆邏輯量子位元。表面碼要用多大的碼距，保護力才追得上？兩種碼沒有公認的換算，所以由你假設一個碼距，再用它算。',
+  k1: [[9, '樂觀'], [11, '中間'], [13, '保守']],
+  est: [{ gaps: [
+    { type: 'G2', ask: p => `用你選的碼距 d = ${p.k1}，表面碼保護 12 顆邏輯量子位元，一共要幾顆實體量子位元？（一顆邏輯量子位元要 2d² − 1 顆）`, ans: p => 12 * (2 * p.k1 * p.k1 - 1), unit: '顆', tol: 0.01,
+      why: p => `12 × (2 × ${p.k1}² − 1) = 12 × ${2 * p.k1 * p.k1 - 1} = ${nf(12 * (2 * p.k1 * p.k1 - 1))} 顆。` },
+    { type: 'G2', ask: () => '新編碼只用 288 顆。表面碼要用的顆數，大約是它的幾倍？', ans: p => 12 * (2 * p.k1 * p.k1 - 1) / 288, unit: '倍', tol: 0.06,
+      why: p => `${nf(12 * (2 * p.k1 * p.k1 - 1))} ÷ 288 ≈ ${fx(12 * (2 * p.k1 * p.k1 - 1) / 288, 1)} 倍。IBM 自己的估計是十倍左右。` }] }],
+  cards: [
+    { id: 'e1', bin: 0, face: 'A', t: '保護 12 顆邏輯量子位元，IBM 的新編碼用 288 顆實體量子位元；照 IBM 的估計，表面碼要多十倍左右。', src: 'IBM，Nature 2024；你剛剛估算過' },
+    { id: 'e2', bin: 0, face: 'A', t: '量子位元越少，要拉進冷凍機的線、要校正的元件也越少。', src: '低溫、微波控制、量測與校正三個單元' },
+    { id: 'e3', bin: 1, face: 'B', t: '新編碼要每顆量子位元連 6 顆，有些連線還要跨到晶片上的遠處；表面碼只連相鄰的 4 顆。', src: 'IBM，Nature 2024' },
+    { id: 'e4', bin: 1, face: 'C', t: '到 2026 年，「碼距加大、出錯率跟著降」的完整示範是在表面碼上做的；新編碼在硬體上只做過碼距很小的版本。', src: 'Google，Nature 2024；2026 年 11 月的媒體整理' },
+    { id: 'e5', bin: 1, face: 'B', t: '新編碼適合保存資料；要在上面做運算，得另外接一個邏輯處理單元，設計更複雜。', src: 'IBM 2025 年公布的架構' },
+    { id: 'x1', bin: 2, t: '新編碼不用量「一不一致」，所以才省得下量子位元。', src: '任何量子誤差更正都要量。省，是因為同一批量子位元一次保護 12 顆邏輯量子位元' },
+    { id: 'x2', bin: 2, t: '量子位元省十倍，出錯率也就跟著低十倍。', src: '省的是數量。出錯率看的是碼距和零件品質' }
+  ],
+  faces: { A: '省多少量子位元', B: '硬體做不做得出來', C: '實驗證據' },
+  stances: ['該改押更省的碼', '該繼續押表面碼', '要看硬體再決定'],
+  fin: p => { const R = 12 * (2 * p.k1 * p.k1 - 1); return { R, est: `表面碼取碼距 ${p.k1}，12 顆邏輯量子位元約要 ${nf(R)} 顆實體量子位元，約是新編碼的 ${fx(R / 288, 1)} 倍` }; },
+  move: '每個月，知識庫會更新這道牆的現況。哪一天新編碼在硬體上量到夠低的出錯率，或表面碼先做到上百顆邏輯量子位元，你會收到消息，也會有新的題目。',
+  does: d => [`估出表面碼（碼距 ${d.k1}）保護 12 顆邏輯量子位元約要 ${nf(d.R)} 顆實體量子位元，約是新編碼的 ${fx(d.R / 288, 1)} 倍。`, '把七張證據卡分成理由、代價、站不住腳三類，全部分對。', `提出自己的立場「${d.stance}」，並用三個面向的證據支持。`]
+};
+
 /* ---- 證明書 ---- */
 let certId = null;
 function openCert(id) { certId = id; cur = null; view = 'cert'; window.scrollTo(0, 0); render(); }
@@ -2307,25 +2647,28 @@ function certData(id) {
   if (!S.sid) { S.sid = Math.random().toString(36).slice(2, 6).toUpperCase(); save(); }
   const who = LOC.short[S.group], rid = (tag, at) => `NQ1-${tag}-${at.replace(/-/g, '')}-${S.sid}`;
   if (id === 'rs') { const r = rising(); return { rs: true, title: '新銳科學家證明', name: S.name || '', who, at: S.rising.at, rid: rid('RS', S.rising.at),
-    items: r.ok.map(x => ({ id: x, n: UNITS[x].frontier.name, role: UNITS[x].title.replace(/（.*?）/, ''), at: S.units[x].frontier.cert.at })) }; }
+    items: r.ok.map(x => { const d = S.units[x].frontier.r3.done; return { id: x, n: UNITS[x].frontier.name, role: UNITS[x].title.replace(/（.*?）/, ''), at: d.at, q: UNITS[x].frontier.r3.q, stance: d.stance, say: d.say, est: d.est }; }) }; }
   const U = UNITS[id], u = S.units[id], c = u.frontier.cert, m = tgMin(u);
-  return { id, title: '極限挑戰通關證明', name: S.name || '', who, ch: U.frontier.name, role: U.title + '單元', gold: chGold(u), does: c.does || [], said: u.said && u.said.text ? u.said.text : '',
-    at: c.at, tr: `第 ${c.try} 次`, hint: c.hinted ? '有使用' : '未使用', lvl: m >= 3 ? `${RUB[m][1]}（隔天驗收通過）` : RUB[m][1], rid: rid('U' + U.n, c.at) };
+  const f = u.frontier, rg = rings(u), d1 = c.does || [];
+  const does = rg >= 3 ? [d1[d1.length - 1], f.r2.done.does[2], f.r3.done.does[0], f.r3.done.does[2]] : rg === 2 ? d1.slice(0, 3).concat(f.r2.done.does[2]) : d1;
+  const lvd = ['每一步最後都答對', '每一步第一次就答對，全程沒有使用提示', '靠自己碰到牆，並在沒有提示下繞過它', '碰到牆、繞過牆，並在前沿提出自己的論證'][rg];
+  return { id, title: '極限挑戰通關證明', name: S.name || '', who, ch: U.frontier.name, role: U.title + '單元', gold: chGold(u), rings: rg, lv: RINGLAB[rg], lvd, does, said: u.said && u.said.text ? u.said.text : '',
+    at: rg >= 3 ? f.r3.done.at : rg === 2 ? f.r2.done.at : c.at, tr: `第 ${f.goldTry || c.try} 次`, hint: rg ? '未使用' : (c.hinted ? '有使用' : '未使用'), lvl: m >= 3 ? `${RUB[m][1]}（隔天驗收通過）` : RUB[m][1], rid: rid('U' + U.n, c.at) };
 }
 const dateZh = s => { const [y, m, d] = s.split('-').map(Number); return `${y} 年 ${m} 月 ${d} 日`; };
 function certHTML(d) {
   const fact = (a, b) => `<div><span>${a}</span><b>${b}</b></div>`;
-  const foot = `<div class="cfacts">${d.rs ? fact('取得日期', dateZh(d.at)) + fact('無提示通過', d.items.length + ' 道') + fact('這些單元的程度', '都是「真的會」') + fact('對象', d.who)
-    : fact('通過日期', dateZh(d.at)) + fact('挑戰次數', d.tr) + fact('提示', d.hint) + fact('單元程度', d.lvl)}</div>
+  const foot = `<div class="cfacts">${d.rs ? fact('取得日期', dateZh(d.at)) + fact('站上前沿', d.items.length + ' 道牆') + fact('估算與證據', '系統檢核通過') + fact('對象', d.who)
+    : fact(d.rings > 1 ? '取得日期' : '通過日期', dateZh(d.at)) + fact('第一輪', d.rings ? '靠自己，' + d.tr + '挑戰' : d.tr + '挑戰') + fact('金環', d.rings + '／3') + fact('單元程度', d.lvl)}</div>
     <div class="cfoot"><span>本證明記錄持有人在 ${LOC.cert.brand} 完成的學習表現，不是學歷或專業證照。內測版尚未提供線上查驗。</span><i>紀錄編號　${d.rid}</i></div>`;
   const nm = `<div class="cname"><span>持有人</span><b class="cn">${d.name || '（請填上姓名）'}</b></div>`;
   if (d.rs) return `<div class="cert"><div class="cin"><div class="cin2">
     <div class="ctop c">${medal('rs', 190, 'pass')}<div class="cmain"><div class="ceye">NOUS QUANTUM · 第一章 · 工程師的一天</div><h1>新銳科學家證明</h1>${nm}
-      <p class="cstmt">在不使用提示、每一步第一次就答對的條件下，通過下列 ${d.items.length} 道${LOC.cert.field}領域的極限挑戰。</p></div></div>
-    <div class="cmeds n${Math.min(4, d.items.length)}">${d.items.slice(0, 8).map(x => `<div>${medal(x.id, d.items.length > 4 ? 70 : 100, 'gold paper')}<b>${x.n}</b><i>${x.role} · ${x.at}</i></div>`).join('')}</div>
+      <p class="cstmt">靠自己碰到牆、繞過牆，並對一個還沒有標準答案的前沿問題，提出有估算、有證據的論證。</p></div></div>
+    ${d.items.slice(0, 1).map(x => `<div class="crs1">${medal(x.id, 92, 'gold g3 paper')}<div><b>${x.n}</b><i>${x.role} · ${x.at}</i><p><span>問題</span>${x.q}</p><p><span>立場</span>${x.stance}</p><p class="crsay"><span>結論</span>${esc(x.say).slice(0, 160)}</p><p><span>估算</span>${x.est}</p></div></div>`).join('')}
     <div>${foot}</div></div></div></div>`;
   return `<div class="cert"><div class="cin"><div class="cin2">
-    <div class="ctop"><div class="cside">${medal(d.id, 216, d.gold ? 'gold paper big' : 'pass')}<div class="clv ${d.gold ? 'g' : ''}">${d.gold ? '無提示通過' : '通過'}</div><div class="clvd">${d.gold ? '每一步第一次就答對<br>全程沒有使用提示' : '每一步最後都答對'}</div></div>
+    <div class="ctop"><div class="cside">${medal(d.id, 216 - 12 * Math.max(0, d.rings - 1), d.gold ? 'gold paper big' + (d.rings > 1 ? ' g' + d.rings : '') : 'pass')}<div class="clv ${d.gold ? 'g' : ''}">${d.lv}</div><div class="clvd">${d.lvd.replace('，', '<br>')}</div></div>
       <div class="cmain"><div class="ceye">NOUS QUANTUM · 第一章 · 工程師的一天</div><h1>極限挑戰通關證明</h1>${nm}
         <div class="cch"><span>通過挑戰</span><b>${d.ch}</b><i>${d.role}</i></div>
         <div class="cdo"><span>在這道挑戰裡做到的事</span>${d.does.map((t, i) => `<p>${'一二三四'[i]}、${t}</p>`).join('')}</div>
@@ -2352,10 +2695,10 @@ async function certCanvas() {
   const img = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
   const T = (t, px, py, font, col, al) => { x.font = font; x.fillStyle = col; x.textAlign = al || 'left'; x.fillText(t, px, py); };
   const wrap = (t, px, py, mw, lh, font, col) => { x.font = font; x.fillStyle = col; x.textAlign = 'left'; let line = ''; for (const ch of t) { if (x.measureText(line + ch).width > mw) { x.fillText(line, px, py); py += lh; line = ch; } else line += ch; } x.fillText(line, px, py); return py + lh; };
-  const med = async (id, cx, cy, r, ring) => { const im = await img(IMG('medal_' + id)); if (ring) { x.beginPath(); x.arc(cx, cy, r + 16, 0, 7); x.fillStyle = GOLD; x.fill(); x.beginPath(); x.arc(cx, cy, r + 8, 0, 7); x.fillStyle = '#F6F3EA'; x.fill(); } if (im) x.drawImage(im, cx - r, cy - r, 2 * r, 2 * r); };
+  const med = async (id, cx, cy, r, ring) => { const im = await img(IMG('medal_' + id)); for (let i = (ring === true ? 1 : +ring || 0); i >= 1; i--) { x.beginPath(); x.arc(cx, cy, r + 16 * i, 0, 7); x.fillStyle = GOLD; x.fill(); x.beginPath(); x.arc(cx, cy, r + 16 * i - 8, 0, 7); x.fillStyle = '#F6F3EA'; x.fill(); } if (im) x.drawImage(im, cx - r, cy - r, 2 * r, 2 * r); };
   await document.fonts.ready;
   x.fillStyle = '#F6F3EA'; x.fillRect(0, 0, W, H); x.strokeStyle = GOLD; x.lineWidth = 2; x.strokeRect(56, 56, W - 112, H - 112); x.strokeStyle = INK; x.lineWidth = 4; x.strokeRect(70, 70, W - 140, H - 140);
-  const fy = H - 250, facts = d.rs ? [['取得日期', dateZh(d.at)], ['無提示通過', d.items.length + ' 道'], ['這些單元的程度', '都是「真的會」'], ['對象', d.who]] : [['通過日期', dateZh(d.at)], ['挑戰次數', d.tr], ['提示', d.hint], ['單元程度', d.lvl]];
+  const fy = H - 250, facts = d.rs ? [['取得日期', dateZh(d.at)], ['站上前沿', d.items.length + ' 道牆'], ['估算與證據', '系統檢核通過'], ['對象', d.who]] : [[d.rings > 1 ? '取得日期' : '通過日期', dateZh(d.at)], ['第一輪', d.rings ? '靠自己，' + d.tr + '挑戰' : d.tr + '挑戰'], ['金環', d.rings + '／3'], ['單元程度', d.lvl]];
   facts.forEach(([a, b], i) => { const fx0 = 160 + i * 490; T(a, fx0, fy, `500 24px ${SANS}`, MUT); T(b, fx0, fy + 44, `700 30px ${SANS}`, INK); });
   x.strokeStyle = GOLD; x.lineWidth = 2; x.beginPath(); x.moveTo(160, fy + 86); x.lineTo(W - 160, fy + 86); x.stroke();
   T(`本證明記錄持有人在 ${LOC.cert.brand} 完成的學習表現，不是學歷或專業證照。內測版尚未提供線上查驗。`, 160, fy + 132, `400 24px ${SANS}`, MUT); T('紀錄編號　' + d.rid, W - 160, fy + 132, `400 24px ui-monospace,monospace`, MUT, 'right');
@@ -2364,12 +2707,14 @@ async function certCanvas() {
     await med('rs', 350, 380, 190, false); const mx = 600;
     T('NOUS QUANTUM · 第一章 · 工程師的一天', mx, 220, `500 25px ui-monospace,monospace`, GTX); T('新銳科學家證明', mx, 340, `900 104px ${SERIF}`, INK);
     T('持有人', mx, 440, `500 26px ${SANS}`, MUT); T(name, mx + 110, 444, `700 60px ${SERIF}`, INK);
-    wrap(`在不使用提示、每一步第一次就答對的條件下，通過下列 ${d.items.length} 道${LOC.cert.field}領域的極限挑戰。`, mx, 530, W - mx - 170, 52, `400 32px ${SANS}`, INK);
-    const its = d.items.slice(0, 4), gap = (W - 320) / its.length;
+    wrap('靠自己碰到牆、繞過牆，並對一個還沒有標準答案的前沿問題，提出有估算、有證據的論證。', mx, 530, W - mx - 170, 52, `400 32px ${SANS}`, INK);
+    if (d.items.length) { const it = d.items[0], tx = 480, tw = W - tx - 170; await med(it.id, 290, 860, 92, 3); T(it.n, tx, 760, `700 40px ${SERIF}`, INK); x.font = `700 40px ${SERIF}`; T(`${it.role} · ${it.at}`, tx + x.measureText(it.n).width + 24, 758, `400 23px ui-monospace,monospace`, MUT);
+      let y = 822; y = wrap('問題　' + it.q, tx, y, tw, 48, `400 32px ${SANS}`, INK); y = wrap('立場　' + it.stance, tx, y, tw, 48, `700 32px ${SANS}`, INK); y = wrap('結論　' + it.say.slice(0, 160), tx, y, tw, 48, `400 32px ${SANS}`, INK); wrap('估算　' + it.est, tx, y + 4, tw, 44, `400 28px ${SANS}`, MUT); }
+    const its = [], gap = 1;
     for (let i = 0; i < its.length; i++) { const cx = 160 + gap * (i + .5); await med(its[i].id, cx, 800, 100, true); T(its[i].n, cx, 970, `700 34px ${SERIF}`, INK, 'center'); T(`${its[i].role} · ${its[i].at}`, cx, 1012, `400 23px ui-monospace,monospace`, MUT, 'center'); }
   } else {
-    await med(d.id, 400, 400, 216, d.gold); T(d.gold ? '無提示通過' : '通過', 400, 720, `700 34px ${SANS}`, d.gold ? GTX : INK, 'center');
-    T(d.gold ? '每一步第一次就答對，全程沒有使用提示' : '每一步最後都答對', 400, 770, `400 24px ${SANS}`, MUT, 'center');
+    await med(d.id, 400, 400, 216 - 14 * Math.max(0, d.rings - 1), d.rings); T(d.lv, 400, 730, `700 34px ${SANS}`, d.gold ? GTX : INK, 'center');
+    T(d.lvd, 400, 780, `400 24px ${SANS}`, MUT, 'center');
     const mx = 730, mw = W - mx - 170; T('NOUS QUANTUM · 第一章 · 工程師的一天', mx, 200, `500 25px ui-monospace,monospace`, GTX); T('極限挑戰通關證明', mx, 312, `900 92px ${SERIF}`, INK);
     T('持有人', mx, 400, `500 26px ${SANS}`, MUT); T(name, mx + 110, 404, `700 58px ${SERIF}`, INK); x.strokeStyle = '#CFC8B6'; x.lineWidth = 2; x.beginPath(); x.moveTo(mx, 432); x.lineTo(W - 170, 432); x.stroke();
     T('通過挑戰', mx, 508, `500 26px ${SANS}`, MUT); T(d.ch, mx + 140, 514, `900 62px ${SERIF}`, INK); x.font = `900 62px ${SERIF}`; const cw = x.measureText(d.ch).width; T(d.role, mx + 164 + cw, 510, `500 27px ${SANS}`, MUT);
@@ -2538,7 +2883,7 @@ function journal() {
     return `<div class="card"><div class="nt"><b>${U.title}</b> <span class="tag ${sc}">${sl}</span></div><p class="muted" style="margin:2px 0 6px">${U.case.t}</p>
       ${needTG().map(x => `<div class="trow"><span class="tgk">${TG[x]}</span><span class="tgt">${U.targets[x]}</span><span class="tgs l${u.tg[x]}">${RUB[u.tg[x]][0]} ${RUB[u.tg[x]][1]}</span></div>`).join('')}
       ${u.numbers ? `<ul>${u.numbers.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}
-      ${u.pick ? `<p class="muted" style="margin:2px 0">最想再多做：${PICKS[u.pick]}</p>` : ''}${chPass(u) ? `<p class="muted" style="margin:2px 0">極限挑戰「${U.frontier.name}」：${chGold(u) ? '無提示通過' : '通過'}</p>` : ''}
+      ${u.pick ? `<p class="muted" style="margin:2px 0">最想再多做：${PICKS[u.pick]}</p>` : ''}${chPass(u) ? `<p class="muted" style="margin:2px 0">極限挑戰「${U.frontier.name}」：${RINGLAB[rings(u)]}</p>` : ''}
       ${(u.self || []).map(x => `<div class="selfx">✎ ${esc(x.text)}</div>`).join('')}${u.said ? `<div class="selfx">✎ 我的回報：${esc(u.said.text)}</div>` : ''}</div>`;
   }).join('');
   app.innerHTML = `<div class="top"><div class="ttl">研究日誌</div></div><div class="pad">
@@ -2594,7 +2939,7 @@ function orientView() {
   const done = UIDS.filter(id => id !== 'u0' && S.units[id].started), LK = { 2: '想再多做', 1: '還好', 0: '不太想' };
   const sc = id => { const u = S.units[id]; return needTG().reduce((a, x) => a + u.tg[x], 0) / needTG().length + ({ 2: 1.5, 1: 0.5, 0: -1 }[u.like] || 0) + (chPass(u) ? 1 : 0) + (u.said ? 0.5 : 0) + Math.min(1, (u.hands || 0) / 6); };
   const rows = done.map(id => { const U = UNITS[id], u = S.units[id];
-    const extra = [u.pick ? '最想多做：' + PICKS[u.pick] : '', chPass(u) ? '極限挑戰：' + (chGold(u) ? '無提示通過' : '通過') : '', u.said ? '自己回報了結論' : '', (u.hands || 0) >= 3 ? `動手調圖 ${u.hands} 次` : ''].filter(Boolean).join('<br>') || '—';
+    const extra = [u.pick ? '最想多做：' + PICKS[u.pick] : '', chPass(u) ? '牆：' + RINGLAB[rings(u)] : '', u.said ? '自己回報了結論' : '', (u.hands || 0) >= 3 ? `動手調圖 ${u.hands} 次` : ''].filter(Boolean).join('<br>') || '—';
     return `<tr><td><b>${U.role.name}</b><br><span class="muted">${U.cat}</span></td><td>${needTG().map(x => `${RUB[u.tg[x]][0]} ${TG[x]}${(u.attAll || u.att || {})[x] > 1 && u.tg[x] >= 3 ? `（第 ${(u.attAll || u.att)[x]} 次才過${u.relearn ? '，重做過一次' : ''}）` : ''}`).join('<br>')}</td><td>${u.like == null ? '—' : LK[u.like]}</td><td>${extra}</td></tr>`; }).join('');
   const paths = done.slice().sort((a, b) => sc(b) - sc(a)).slice(0, 2).map(id => `<div class="path2 card" style="border-left-width:5px">${roleCard(UNITS[id], true)}</div>`).join('');
   app.innerHTML = `<div class="top"><button class="back" onclick="go('map')" aria-label="返回">‹</button><div class="ttl">🧭 我的方向卡</div></div><div class="pad">

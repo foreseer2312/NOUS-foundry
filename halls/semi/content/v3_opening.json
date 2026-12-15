@@ -2,10 +2,10 @@
  "page": "v3_opening",
  "source": "sources/prototypes/v3_opening.html",
  "artifact": "cf489065-a195-4ca7-babb-47555911b543#index.html",
- "sha256": "f463e8d54222f278469be0179cfd870a879d8c7e357bb2eadaed2ec68cddcc82",
+ "sha256": "413a231664f3554daea9ea92ad00175694b81796c0f40ca6c05301ee5ca898b5",
  "counts": {
-  "segments": 72,
-  "items": 12
+  "segments": 96,
+  "items": 18
  },
  "segments": [
   {
@@ -367,6 +367,126 @@
    "path": "g24.o[2]",
    "hall": "semi",
    "text": "超過 300 層"
+  },
+  {
+   "path": "mwall.steps[0].q",
+   "hall": "semi",
+   "text": "在空氣中，NA 最大只到 1。我（193 nm）最細能印幾 nm 的線？"
+  },
+  {
+   "path": "mwall.steps[0].tool",
+   "hall": "semi",
+   "text": "193 ÷（4 × 1）。先算括號裡的。"
+  },
+  {
+   "path": "mwall.steps[0].why",
+   "hall": "semi",
+   "text": "193 ÷（4 × 1）≈ 48.3 nm。"
+  },
+  {
+   "path": "mwall.steps[1].q",
+   "hall": "semi",
+   "text": "工程師想了一招：在鏡頭和晶圓之間加一層水，NA 提高到 1.35。現在最細能印幾 nm？"
+  },
+  {
+   "path": "mwall.steps[1].tool",
+   "hall": "semi",
+   "text": "分母變成 4 × 1.35 ＝ 5.4。"
+  },
+  {
+   "path": "mwall.steps[1].why",
+   "hall": "semi",
+   "text": "193 ÷ 5.4 ≈ 35.7 nm。比我自己的波長細了五倍。"
+  },
+  {
+   "path": "mwall.steps[2].q",
+   "hall": "semi",
+   "text": "下一代晶片要 12 nm 的線。下面三條路，照這條規則，哪一條走得通？"
+  },
+  {
+   "path": "mwall.steps[2].tool",
+   "hall": "semi",
+   "text": "規則裡只有波長和 NA。把每個選項的數字代進去，看誰小於 12 nm；規則裡沒有的量，改了也沒用。"
+  },
+  {
+   "path": "mwall.steps[2].why",
+   "hall": "semi",
+   "text": "調亮沒有用，規則裡沒有亮度。NA 1.6：193 ÷ 6.4 ≈ 30 nm，不夠。13.5 nm 的光：13.5 ÷ 1.32 ≈ 10.2 nm，夠了。"
+  },
+  {
+   "path": "mwall.steps[2].opts[0]",
+   "hall": "semi",
+   "text": "把光調亮十倍，其他都不變"
+  },
+  {
+   "path": "mwall.steps[2].opts[1]",
+   "hall": "semi",
+   "text": "換一種液體，NA 提高到 1.6"
+  },
+  {
+   "path": "mwall.steps[2].opts[2]",
+   "hall": "semi",
+   "text": "換成 13.5 nm 的光，NA 0.33"
+  },
+  {
+   "path": "mwall.steps[0].q@v1",
+   "hall": "semi",
+   "text": "不加水的鏡頭，NA 最高做到 0.93。我（193 nm）最細能印幾 nm 的線？"
+  },
+  {
+   "path": "mwall.steps[0].tool@v1",
+   "hall": "semi",
+   "text": "193 ÷（4 × 0.93）。先算括號裡的。"
+  },
+  {
+   "path": "mwall.steps[0].why@v1",
+   "hall": "semi",
+   "text": "193 ÷（4 × 0.93）≈ 51.9 nm。"
+  },
+  {
+   "path": "mwall.steps[1].q@v1",
+   "hall": "semi",
+   "text": "工程師想了一招：在鏡頭和晶圓之間加一層水，NA 提高到 1.2。現在最細能印幾 nm？"
+  },
+  {
+   "path": "mwall.steps[1].tool@v1",
+   "hall": "semi",
+   "text": "分母變成 4 × 1.2 ＝ 4.8。"
+  },
+  {
+   "path": "mwall.steps[1].why@v1",
+   "hall": "semi",
+   "text": "193 ÷ 4.8 ≈ 40.2 nm。比我自己的波長細了五倍。"
+  },
+  {
+   "path": "mwall.steps[2].q@v1",
+   "hall": "semi",
+   "text": "下一代晶片要 14 nm 的線。下面三條路，照這條規則，哪一條走得通？"
+  },
+  {
+   "path": "mwall.steps[2].tool@v1",
+   "hall": "semi",
+   "text": "規則裡只有波長和 NA。把每個選項的數字代進去，看誰小於 14 nm；規則裡沒有的量，改了也沒用。"
+  },
+  {
+   "path": "mwall.steps[2].why@v1",
+   "hall": "semi",
+   "text": "調亮沒有用，規則裡沒有亮度。NA 1.5：193 ÷ 6.0 ≈ 32 nm，不夠。13.5 nm 的光：13.5 ÷ 1.32 ≈ 10.2 nm，夠了。"
+  },
+  {
+   "path": "mwall.steps[2].opts[0]@v1",
+   "hall": "semi",
+   "text": "把光調亮十倍，其他都不變"
+  },
+  {
+   "path": "mwall.steps[2].opts[1]@v1",
+   "hall": "semi",
+   "text": "換一種液體，NA 提高到 1.5"
+  },
+  {
+   "path": "mwall.steps[2].opts[2]@v1",
+   "hall": "semi",
+   "text": "換成 13.5 nm 的光，NA 0.33"
   }
  ],
  "items": [
@@ -537,7 +657,118 @@
    "answer": 2,
    "why": "2024 年底，SK 海力士開始量產 321 層的快閃記憶體，是第一個超過 300 層的；2026 年，三星發表了超過 400 層的版本。往上疊，同樣的面積就能存更多資料。",
    "more": "這像蓋摩天大樓：地不夠，就往上蓋。難的是要在幾百層裡挖出又深又直的孔。"
+  },
+  {
+   "path": "mwall.steps[0]",
+   "hall": "semi",
+   "type": "G2",
+   "stem": "在空氣中，NA 最大只到 1。我（193 nm）最細能印幾 nm 的線？",
+   "options": [],
+   "answer": 48.25,
+   "unit": "nm",
+   "why": "193 ÷（4 × 1）≈ 48.3 nm。",
+   "tol": 0.05
+  },
+  {
+   "path": "mwall.steps[1]",
+   "hall": "semi",
+   "type": "G2",
+   "stem": "工程師想了一招：在鏡頭和晶圓之間加一層水，NA 提高到 1.35。現在最細能印幾 nm？",
+   "options": [],
+   "answer": 35.74074074074074,
+   "unit": "nm",
+   "why": "193 ÷ 5.4 ≈ 35.7 nm。比我自己的波長細了五倍。",
+   "tol": 0.05
+  },
+  {
+   "path": "mwall.steps[2]",
+   "hall": "semi",
+   "type": "G4",
+   "stem": "下一代晶片要 12 nm 的線。下面三條路，照這條規則，哪一條走得通？",
+   "options": [
+    "把光調亮十倍，其他都不變",
+    "換一種液體，NA 提高到 1.6",
+    "換成 13.5 nm 的光，NA 0.33"
+   ],
+   "answer": 2,
+   "unit": "",
+   "why": "調亮沒有用，規則裡沒有亮度。NA 1.6：193 ÷ 6.4 ≈ 30 nm，不夠。13.5 nm 的光：13.5 ÷ 1.32 ≈ 10.2 nm，夠了。"
+  },
+  {
+   "path": "mwall.steps[0]@v1",
+   "hall": "semi",
+   "type": "G2",
+   "stem": "不加水的鏡頭，NA 最高做到 0.93。我（193 nm）最細能印幾 nm 的線？",
+   "options": [],
+   "answer": 51.88172043010752,
+   "unit": "nm",
+   "why": "193 ÷（4 × 0.93）≈ 51.9 nm。",
+   "tol": 0.05
+  },
+  {
+   "path": "mwall.steps[1]@v1",
+   "hall": "semi",
+   "type": "G2",
+   "stem": "工程師想了一招：在鏡頭和晶圓之間加一層水，NA 提高到 1.2。現在最細能印幾 nm？",
+   "options": [],
+   "answer": 40.208333333333336,
+   "unit": "nm",
+   "why": "193 ÷ 4.8 ≈ 40.2 nm。比我自己的波長細了五倍。",
+   "tol": 0.05
+  },
+  {
+   "path": "mwall.steps[2]@v1",
+   "hall": "semi",
+   "type": "G4",
+   "stem": "下一代晶片要 14 nm 的線。下面三條路，照這條規則，哪一條走得通？",
+   "options": [
+    "把光調亮十倍，其他都不變",
+    "換一種液體，NA 提高到 1.5",
+    "換成 13.5 nm 的光，NA 0.33"
+   ],
+   "answer": 2,
+   "unit": "",
+   "why": "調亮沒有用，規則裡沒有亮度。NA 1.5：193 ÷ 6.0 ≈ 32 nm，不夠。13.5 nm 的光：13.5 ÷ 1.32 ≈ 10.2 nm，夠了。"
   }
  ],
- "params": []
+ "params": [
+  {
+   "unit": "mwall",
+   "set": "mwall@v0",
+   "hall": "semi",
+   "input": {
+    "lam": 193,
+    "n1": 1,
+    "n2": 1.35,
+    "T": 12,
+    "B": 1.6
+   },
+   "values": {
+    "lam": 193,
+    "n1": 1,
+    "n2": 1.35,
+    "T": 12,
+    "B": 1.6
+   }
+  },
+  {
+   "unit": "mwall",
+   "set": "mwall@v1",
+   "hall": "semi",
+   "input": {
+    "lam": 193,
+    "n1": 0.93,
+    "n2": 1.2,
+    "T": 14,
+    "B": 1.5
+   },
+   "values": {
+    "lam": 193,
+    "n1": 0.93,
+    "n2": 1.2,
+    "T": 14,
+    "B": 1.5
+   }
+  }
+ ]
 }

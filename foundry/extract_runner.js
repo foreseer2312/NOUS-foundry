@@ -1,4 +1,4 @@
-// node foundry/extract_runner.js <page.html> [G 字面值檔]：載入原型頁面，執行 extract.js，JSON 印到 stdout。
+// node foundry/extract_runner.js <page.html> [字面值檔：{ 名稱: 原始碼 } 的 JSON]：載入原型頁面，執行 extract.js，JSON 印到 stdout。
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
@@ -14,8 +14,8 @@ const path = require('path');
   await p.waitForTimeout(500);
   let out = await p.evaluate(js);
   if (!out.kind && literalFile) {
-    const lit = fs.readFileSync(literalFile, 'utf8');
-    await p.evaluate(L => { window.G = (0, eval)('(' + L + ')'); }, lit);
+    const lits = JSON.parse(fs.readFileSync(literalFile, 'utf8'));   // { 名稱: 原始碼字面值 }
+    await p.evaluate(L => { for (const [k, v] of Object.entries(L)) window[k] = (0, eval)('(' + v + ')'); }, lits);
     out = await p.evaluate(js);
   }
   out.page_errors = pageErrors;
