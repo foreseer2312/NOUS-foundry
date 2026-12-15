@@ -1,0 +1,15 @@
+id: CR-QC-0013
+hall: quantum
+page: quantum_v3
+status: applied
+opened: '2026-12-15'
+reason: 內部（Claude（代敬欽・嚴格））決策卡 quantum/R2：照建議的方向改。卡諾在 1824 年沒有算出 (Th − Tc) ÷ Tc：BibNum 導讀「À cette époque il n'existait pas encore de relation mathématique entre la puissance mécanique maximale théorique et la différence de température」。建議改寫裡「克勞修斯等人於 1850 年代」沒有出處，不寫進頁面
+source: decision:quantum/R2@quantum_v3
+cards: []
+edits:
+- old: 最少要花多少，卡諾在 1824 年就算過：
+  new: 最少要花多少，源頭是卡諾 1824 年的理想循環（當時還寫不出公式）；用絕對溫度寫成的現代寫法是：
+tier: internal
+applied: '2026-12-15'
+sha_before: b08771f1e1c0
+sha_after: 41511233423a

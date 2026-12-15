@@ -1,0 +1,19 @@
+id: CR-QC-0012
+hall: quantum
+page: quantum_v3
+status: applied
+opened: '2026-12-15'
+reason: 內部（Claude（代敬欽・嚴格））決策卡 quantum/R14：quantum_v3:u8.research：獨立重查和原文不一致
+source: decision:quantum/R14@quantum_v3
+cards: []
+edits:
+- old: 2019 年 Google 研究者的估計是：破解 2048 位元的 RSA 加密，要 2,000 萬個有雜訊的量子位元；2025 年同一位研究者的新估計降到不到 100 萬個。2026 年又有預印本宣稱，換一種編碼可以不到 10 萬個。演算法和誤差更正的進步，讓這條線一直在移動。
+  new: 2019 年 Google 研究員 Craig Gidney 等人的估計是：破解 2048 位元的 RSA 加密，要 2,000 萬個有雜訊的量子位元；2025 年 Gidney 的新估計（預印本）降到不到 100 萬個。2026 年 Iceberg Quantum 團隊又有預印本宣稱，換用 qLDPC 編碼可以不到 10 萬個。演算法和誤差更正的進步，讓這條線一直在移動。
+tier: internal
+amended:
+  by: Claude（代敬欽・嚴格）
+  at: '2026-12-15'
+  why: 照代答理由：Gidney 2025 也還是預印本（arXiv:2505.15917 沒有期刊出處，2026-12-15 查）；編碼名稱照事實卡 F-QC-0029 寫 qLDPC
+applied: '2026-12-15'
+sha_before: e0e896cc2c48
+sha_after: b08771f1e1c0

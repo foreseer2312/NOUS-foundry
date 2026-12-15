@@ -1,0 +1,15 @@
+id: CR-QC-0011
+hall: quantum
+page: quantum_v3
+status: applied
+opened: '2026-12-15'
+reason: 內部（Claude（代敬欽・嚴格））決策卡 quantum/R12：quantum_v3:u4.research：獨立重查和原文不一致
+source: decision:quantum/R12@quantum_v3
+cards: []
+edits:
+- old: 每個量子位元都要好幾條線。有沒有辦法讓很多個量子位元共用一條線、或把控制電路直接搬進冰箱裡？
+  new: 以超導等固態系統來說，每個量子位元通常都要好幾條線。有沒有辦法讓很多個量子位元共用一條線、或把控制電路直接搬進冰箱裡？
+tier: internal
+applied: '2026-12-15'
+sha_before: 714b278159b6
+sha_after: e0e896cc2c48

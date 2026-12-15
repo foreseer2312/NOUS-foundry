@@ -13,9 +13,15 @@ floor: 高一
 prereqs:
 - to: LP-QC-0101
   strength: 硬
-  why: 要知道量測會讓狀態落定，所以不能偷看
-  source: 起草
-  conf: 低
+  why: 同意 A。正解後半「量了又會毀掉」就是 LP-QC-0101 的「量測讓狀態落定」；學習點後半「只能量一不一致」也是因為不能偷看才成立。LP-QC-0701 的中題（每顆都量一遍為什麼不行）直接考它，measures_other 也寫明「要知道量測會讓疊加落定（先備 LP-QC-0101），題目沒有再說明」。單元 7 的頁面只用一句帶過，沒有重教。B 說不可複製就足以作答，但正解兩半都要成立；靠刪掉荒謬選項猜對，不算會。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-001
+    card: e12
+    by: Claude（代敬欽・嚴格）
+    tier: internal
+    at: '2026-12-15'
 tools: []
 starts: []
 backbone:

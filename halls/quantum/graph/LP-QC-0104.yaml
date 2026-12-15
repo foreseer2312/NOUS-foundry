@@ -39,8 +39,11 @@ starts:
 - to: ST-0001
   why: 機率 0.36 是 36%
   source: 規則 GR-02
-  conf: 暫定
+  conf: 規則退回
   ruled_at: '2026-12-15'
+  returned:
+    rule: GR-02
+    next: GR-09
 backbone:
 - PR-05
 - WY-02

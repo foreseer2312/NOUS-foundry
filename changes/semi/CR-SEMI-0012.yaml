@@ -1,0 +1,15 @@
+id: CR-SEMI-0012
+hall: semi
+page: semi_v2
+status: applied
+opened: '2026-12-15'
+reason: 內部（Claude（代敬欽・嚴格））判準卡 calib-001/c10 第 3 句：0：F-SEMI-0027 的原句只撐得住『1822 年出版』（originally published in French in 1822），傅立葉 1807 年的手稿就已提出，『1822 年寫下』對不上，改成「1822 年，傅立葉在《熱的解析理論》中發表熱傳導定律」（B 漏了這句）。1：卜瓦松 1837 年的書確實寫出這個分布（F-SEMI-0028），句子沒說『第一個』，P(0) = e^(−平均次數) 也對；但不可再加『最早』，因為棣美弗 1711 年已有類似結果。2：Bérut 等原文用 experimentally show、establish、Experimental verification，沒有 prove；這條規則就是為了擋『證明』，A 放過太鬆，改成『量到』或『實驗證實』。3：同一篇摘要寫 the erasure principle has not been verified experimentally so far，『第一次』有來源；請把這句補進 F-SEMI-0019，當作『第一次』的原句。
+source: expert:calib-001/c10#3@semi_v2
+cards: []
+edits:
+- old: 證明抹除越慢
+  new: 量到抹除越慢
+tier: internal
+applied: '2026-12-15'
+sha_before: 9b0f588744f4
+sha_after: d2830e1887c1

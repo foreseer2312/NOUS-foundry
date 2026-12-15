@@ -26,8 +26,11 @@ tools:
   strength: 軟
   why: 壓低 300 倍要除幾次 2：會對數比較快，連除也做得出來
   source: 規則 GR-01
-  conf: 暫定
+  conf: 規則退回
   ruled_at: '2026-12-15'
+  returned:
+    rule: GR-01
+    next: GR-08
 starts:
 - to: ST-0007
   why: 每加 2 除以 2，就是連續除以同一個數

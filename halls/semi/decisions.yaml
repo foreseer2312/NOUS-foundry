@@ -14,7 +14,14 @@
   covers: []
   cards:
   - F-SEMI-0015
-  status: pending
+  status: decided
+  decided:
+    choice: '2'
+    by: Claude（代敬欽・嚴格）
+    at: '2026-12-15'
+    seconds: null
+    note: 重查的兩點都是打包造成的誤判。穿隧題在 u3.frontier.steps[1]，題目已給『能障 0.5 eV、κ ≈ 3.6 nm⁻¹』（重算 κ = 3.62 nm⁻¹、e^7.2 ≈ 1,339），不缺參數，也不是混進來的；59.5 在 u3.num[0] 有完整推導（kT/q · ln10 = 59.53 mV/dec），kT ln2 = 2.871 × 10⁻²¹ J 也對。照建議改，會刪掉一題正確的題目。但兩位都漏了：這張卡本身沒有原句、網址、下次查核日（gate 已標 I3、I4）；used_in 寫整段 u1.frontier、u3.frontier 太粗，重查才會看到穿隧題。要另開單補 Landauer 1961 的原句與 59.5 的出處，並把 used_in 收斂到實際用到的段落。A 說『副本備註已寫出 59.5 的由來』，但 repo 裡的卡沒有備註。
+    tier: internal
   origin: recheck
   source: F-SEMI-0015
 - id: R2
@@ -79,7 +86,14 @@
   covers:
   - teaching:S2
   cards: []
-  status: pending
+  status: decided
+  decided:
+    choice: '2'
+    by: Claude（代敬欽・嚴格）
+    at: '2026-12-15'
+    seconds: null
+    note: 看過 u5 上下文：這題算的是 1 × 10¹⁶／cm³ 摻雜層的電阻率與片電阻，用的是塊材遷移率，不是反轉層。用 Masetti／Caughey–Thomas 經驗式重算，5 × 10¹⁵、1 × 10¹⁶、2 × 10¹⁶ 時約 1,260、1,180、1,070 cm²/V·s；1,200 和三個情境的差都在 1.12 倍以內，遠低於 3 倍門檻，頁面也標了『教學值』。但 teaching.yaml 的 S2 沒有登記參考範圍（檔頭規定要登記出處＋數字），要另開單補上（Masetti 1983 或 Sze 教科書的圖）。B 去找『1200 這個值的第一手出處』是找錯對象，教學值要的是對照範圍。
+    tier: internal
   origin: recheck
   source: semi:teaching:S2
 - id: R5
@@ -190,7 +204,14 @@
   covers:
   - u3.research
   cards: []
-  status: pending
+  status: decided
+  decided:
+    choice: '1'
+    by: Claude（代敬欽・嚴格）
+    at: '2026-12-15'
+    seconds: null
+    note: 原句『構想在 2008 年提出』『2017 年已有二維材料元件量到』沒寫是誰提出、哪個團隊量到，前沿宣稱要寫出歸屬。建議補的都對得上：Salahuddin 與 Datta 2008（Nano Lett. 8, 405）；2017 年 Duke（McGuire 等，Nano Lett. 17, 4801）與 Purdue 的 MoS₂ 負電容元件。B 說這是寫法偏好，太鬆。開變更單時要修一處：『利用負電容突破電晶體物理極限』是誇大，改成『讓擺幅低於傳統電晶體 60 mV/dec 的熱極限』。c7 的『可以』（模擬專家暫定）只查了對錯、沒查歸屬，判例要一併更新。
+    tier: internal
   origin: recheck
   source: semi_v3:u3.research
   change:

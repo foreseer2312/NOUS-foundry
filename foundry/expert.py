@@ -577,10 +577,10 @@ def _page_file(page: str, root: Path) -> Path | None:
 
 def _propose(c: dict, edits: list[dict], why: str, source: str, root: Path, report: dict, tier: str = 'expert') -> None:
     hall = c.get('hall')
-    have = {ch.data.get('source') for ch in changes.load_all(hall, root)}
+    have = {(ch.data.get('source'), e['old'], e['new']) for ch in changes.load_all(hall, root) for e in ch.data.get('edits') or []}
     for e in edits:
         src = f'{source}@{e["page"]}'
-        if src in have:
+        if (src, e['old'], e['new']) in have:              # 同一張卡、同一個改法才算重複；改法不同（例：外部專家選了別的）要另外處理
             report['changes'].append(f'{src}（已有變更單）')
             continue
         pf = _page_file(e['page'], root)

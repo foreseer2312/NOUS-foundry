@@ -61,3 +61,13 @@ def test_triage_matches_trial_shape(halls, gate_results):
     assert by_id['F-QC-0013'].route == 'C'
     # 已經決定的 H3 不再擋 u8（u8 若還有別張待決定的卡，例如獨立重查建的 R 卡，照擋）
     assert by_id['quantum_v3:u8.research'].decision != 'H3'
+
+
+def test_time_word_today_only_in_research_and_as_of_stamp(gate_results):
+    """「今天」只在研究者還在問、挑戰開場算時效詞（案件的「今天的工作」是敘事框架）；
+    「截至 2026 年」連到的卡 2026 年查過，就不算沒有事實卡的年份。"""
+    q, s = gate_results['quantum'], gate_results['semi']
+    c2 = [f for f in s.findings if f.code == 'C2' and '今天' in f.msg]
+    assert c2 and all('frontier.hook' in f.target for f in c2)
+    assert not [f for r in (q, s) for f in r.findings if f.code == 'C2' and '今天' in f.msg and ('.case.' in f.target or '.close' in f.target)]
+    assert not [f for f in q.findings if f.code == 'C9' and f.target.endswith('u1.research')]

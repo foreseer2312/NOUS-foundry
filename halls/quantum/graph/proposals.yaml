@@ -6,12 +6,17 @@ items:
   now: 軟
   want: 硬
   why: 0301 要判斷「電阻一樣、電容不同，頻率一不一樣」，要知道頻率也受 EC 影響（0203 的式子）；頁面 u2 有教
-  status: 已出卡
+  status: 已判
   views:
     硬: 0301 要判斷「電阻一樣、電容不同，頻率一不一樣」，要知道頻率也受 EC 影響（0203 的式子）
   card:
     batch: graph-003
     id: e1
+  decided:
+    value: 軟
+    by: sim:panel
+    tier: sim
+    at: '2026-12-15'
 - id: p2
   from: LP-QC-0704
   to: TL-0001
@@ -32,10 +37,15 @@ items:
   now: 無
   want: 軟
   why: 判斷「N 大 10⁴ 倍，量子只慢 100 倍」要用到開根號；驗收題直接給了時間，所以不是硬
-  status: 已出卡
+  status: 已判
   card:
     batch: graph-003
     id: e3
+  decided:
+    value: 軟
+    by: sim:panel
+    tier: sim
+    at: '2026-12-15'
 - id: p4
   from: LP-QC-0503
   to: TL-0001
@@ -68,12 +78,17 @@ items:
   now: 軟
   want: 硬
   why: 0605 的處置判斷要先算出「閘時間 ÷ T1」的出錯機率（0604）；驗收題直接給了機率，所以現在是軟。或改連 TL-0001 軟（% 換小數、ns 換 μs）
-  status: 已出卡
+  status: 已判
   views:
     硬: 0605 的處置判斷要先知道「閘時間 ÷ T1」的出錯機率（0604）；不會估就判斷不了該怎麼處置
   card:
     batch: graph-003
     id: e6
+  decided:
+    value: 軟
+    by: sim:panel
+    tier: sim
+    at: '2026-12-15'
 - id: p7
   from: LP-QC-0605
   to: TL-0001

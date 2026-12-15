@@ -1212,6 +1212,11 @@ def _recompute(du: dict, paths: list[str]) -> bool:
     return False
 
 
+def _ctry(cfg: dict | None, root: Path = ROOT) -> dict:
+    """規則判地板用的國家設定（試點只有台灣）。"""
+    return country('tw', root)
+
+
 def apply_rules(row: dict, rules: dict, nodes: dict | None = None, U: dict | None = None, cfg: dict | None = None,
                 statuses: tuple = RULE_LIVE) -> tuple[dict, str] | None:
     """規則庫裡符合這條邊的規則 → (規則, 規則給的結果)。只用狀態在 statuses 裡的規則。"""
@@ -1232,13 +1237,22 @@ def apply_rules(row: dict, rules: dict, nodes: dict | None = None, U: dict | Non
             continue
         if m.get('pair') and sorted([row['draft'], row['rebuild']]) != sorted(m['pair']):
             continue
+        if m.get('not_kind') and row['kind'] in m['not_kind']:
+            continue
+        if m.get('not_tool_target') and row['kind'] == '工具' and n.get('target') in m['not_tool_target']:
+            continue
+        if m.get('floor_ok') and not row['to'].startswith('LP-') and floor_check(row['to'], _ctry(cfg)):
+            continue                                       # 超出或不保證地板的工具、起點不歸這條規則
         if isinstance(then, str):
             return r, then
         if 'same_unit' in then:
             other = nodes.get(row['to']) or {}
             same = any(a.get('unit') == n.get('unit') for a in (starts_by_id(row['to']) or [])) if row['to'].startswith('ST-') \
                 else other.get('unit') == n.get('unit')
-            return r, then['same_unit'] if same else then['other_unit']
+            v = then['same_unit'] if same else then['other_unit']
+            if v is None:                                  # 這種情況規則不判（送判準）
+                continue
+            return r, v
         if 'detected' in then:
             hit = any(row['to'] in detect_tools(_proof_text(du, p), cfg or {'checks': {}}) for p in n.get('proof') or [])
             return r, then['detected'] if hit else then['else']
@@ -1467,11 +1481,14 @@ def decide(hall: str, bid: str, card: dict, value: str, reason: str, by: str, ti
         data = yamlio.read(p)
         for r in data['rules']:
             if r['id'] == card['graph_rule']:
+                if r.get('decided') and r['decided'].get('by') != by:      # 換人裁決：前一次的結論留在 history
+                    r.setdefault('history', []).append({k: r[k] for k in ('status', 'revise', 'decided') if r.get(k)})
                 if value == '對':
                     r['status'] = '確認' if tier == 'expert' else '暫定'
                 else:
                     r['status'] = '退回'
                     r['revise'] = reason
+                    r.pop('revise_proposed', None) if reason else None
                 r['decided'] = {'batch': bid, 'card': card['id'], 'by': by, 'tier': tier, 'at': at}
         yamlio.write(p, data)
         return f'{card["graph_rule"]}：{value}'
@@ -1486,10 +1503,29 @@ def decide(hall: str, bid: str, card: dict, value: str, reason: str, by: str, ti
     return f'{card["id"]}：{label}'
 
 
+def rule_clash(card: dict, value: str, rules: dict, nodes: dict, U: dict, cfg: dict) -> str | None:
+    """兩位模擬專家一致的邊卡，和暫定或確認的規則給的結果不同 → 回傳說明（交內部裁決）；沒有衝突回 None。
+    規則照起點、強度兩種比：起點的「有」對上硬或軟都算一致。"""
+    g = card.get('graph')
+    if not g or value in ('?', '不確定'):
+        return None
+    row = {'from': g['from'], 'to': g['to'], 'kind': g['kind'], 'draft': g.get('draft', ''), 'rebuild': g.get('rebuild', '')}
+    hit = apply_rules(row, rules, nodes, U, cfg)
+    if not hit:
+        return None
+    r, ruled = hit
+    norm = lambda v: {'有': '有', '沒有': '無', '無': '無', '硬': '硬', '軟': '軟'}.get(v, v)
+    want, got = norm(ruled), norm(value)
+    same = (want == got) or (want == '有' and got in ('硬', '軟'))
+    return None if same else f'規則 {r["id"]}（{r["status"]}）給的「{ruled}」不同：{r["text"]}'
+
+
 def panel(hall: str, bids: list[str], root: Path = ROOT, at: str = '') -> dict:
     """兩位模擬專家（sim/<批次>/claude.json、gemini.json）都答了、答案相同、又不是不確定的卡 → 暫定套用；其他交內部裁決。"""
     from . import expert, simulate
-    out = {'applied': [], 'internal': {}, 'notes': {}, 'agree': 0, 'cards': 0}
+    out = {'applied': [], 'internal': {}, 'notes': {}, 'agree': 0, 'cards': 0, 'ruled': []}
+    nodes, U, cfg = lps(hall, root), units(hall, root), spec(root)
+    live = {'rules': [r for r in graph_rules(root).get('rules') or [] if r.get('kind') != '分流規則']}   # 分流規則只管沒判過的邊
     for bid in bids:
         b = expert.load_batch(bid, root)
         d = simulate.sim_dir(bid, root)
@@ -1500,7 +1536,10 @@ def panel(hall: str, bids: list[str], root: Path = ROOT, at: str = '') -> dict:
             a = simulate.to_page(c, (A.get('answers') or {}).get(c['id']))
             g = simulate.to_page(c, (B.get('answers') or {}).get(c['id']))
             va, vb = (a or {}).get('v'), (g or {}).get('v')
-            if va and va == vb and va not in ('?', '不確定'):
+            clash = rule_clash(c, va, live, nodes, U, cfg) if va and va == vb else None
+            if clash:
+                out['ruled'].append((bid, c['id'], clash))
+            if va and va == vb and va not in ('?', '不確定') and not clash:
                 out['agree'] += 1
                 why = f'A：{a.get("r", "")}｜B：{g.get("r", "")}'
                 out['applied'].append(decide(hall, bid, c, va, why, 'sim:panel', 'sim', root, at))
@@ -1508,6 +1547,7 @@ def panel(hall: str, bids: list[str], root: Path = ROOT, at: str = '') -> dict:
                 out['internal'].setdefault(bid, []).append(c['id'])
                 lab = lambda v: next((o['label'] for o in c.get('options', []) if o['key'] == v), v or '沒答')
                 out['notes'][(bid, c['id'])] = (
+                    (f'・兩位一致，但和{clash}，不自動套用\n' if clash else '') +
                     f'・模擬專家 A（Claude）選「{lab(va)}」：{(a or {}).get("r", "")}\n'
                     f'・{simulate.b_label(B, c["id"])}選「{lab(vb)}」：{(g or {}).get("r", "") or ("沒答到" if not vb else "")}')
     out['notes'] = {expert.page_id(b, i, out['internal']): v for (b, i), v in out['notes'].items()}   # 和作答頁的卡代號一致
@@ -1536,7 +1576,16 @@ def settle(hall: str, cmp: dict, root: Path = ROOT, at: str = '') -> dict:
             _set_edge(node, r['kind'], r['to'], {'有': '硬', '沒有': '無'}.get(r['ruled'], r['ruled']), why,
                       {'source': f'規則 {r["rule"]}', 'conf': '暫定', 'ruled_at': at})
             done['rule'] += 1
-    for n in nodes.values():
+    st = {r['id']: r for r in graph_rules(root).get('rules') or []}
+    done['returned'] = 0
+    for n in nodes.values():                       # 規則退回了：照它寫的邊留著，但標成不可信，等新規則或判準
+        for key in ('prereqs', 'tools', 'starts', 'rejected'):
+            for e in n.get(key) or []:
+                rid = str(e.get('source', '')).replace('規則 ', '')
+                if rid in st and st[rid].get('status') == '退回':
+                    e['conf'] = '規則退回'
+                    e['returned'] = {'rule': rid, **({'next': st[rid]['superseded_by']} if st[rid].get('superseded_by') else {})}
+                    done['returned'] += 1
         n['status'] = '審核中'
         _save_node(hall, n, root)
     return done

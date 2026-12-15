@@ -47,6 +47,10 @@ def pristine(root: Path) -> Path:
         t2 = re.sub(r'^  reviewed:.*tier: (sim|internal).*\n', '', t, flags=re.M)
         if t2 != t:
             path.write_text(t2, encoding='utf-8')
+    for path in (root / 'changes').glob('*/*.yaml'):              # 暫定答案開的、還沒套用的變更單也是「作答」的一部分
+        d = yamlio.read(path)
+        if d.get('tier') in ('sim', 'internal') and d.get('status') == 'proposed':
+            path.unlink()
     _pristine_graph(root)
     return root
 

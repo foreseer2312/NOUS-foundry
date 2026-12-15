@@ -1,0 +1,15 @@
+id: CR-SEMI-0017
+hall: semi
+page: semi_v3
+status: applied
+opened: '2026-12-15'
+reason: 內部（Claude（代敬欽・嚴格））判準卡 calib-001/c6：兩種寫法都不行。「鞘層」1923 年就命名，早於 1928 年的「電漿」（Plasma Sources Sci. Technol. 18, 014004：The introduction of the terms sheath in 1923 and plasma in 1928 by Langmuir；Mott-Smith 與 Langmuir 1926 已用 sheath）。原句「也發現」與改寫「接著描述」都把先後弄反
+source: expert:calib-001/c6@semi_v3
+cards: []
+edits:
+- old: ，也發現電漿和器壁之間有一層薄薄的鞘層
+  new: ；電漿和器壁之間那層薄薄的「鞘層」，他在 1923 年就已經取了名字
+tier: internal
+applied: '2026-12-15'
+sha_before: 8952a4b50b57
+sha_after: d0845781c7fd

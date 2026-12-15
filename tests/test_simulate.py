@@ -26,6 +26,7 @@ def test_tier_of():
 
 def test_sim_answers_are_provisional_and_never_override_experts(sandbox):
     b = expert.load_batch('calib-001', sandbox)
+    before = {c.id for c in changes.load_all('semi', sandbox)}
     r = expert.import_answers(b, _doc(), 'sim:claude', '2026-12-14', sandbox)
     assert r['tier'] == 'sim'
     rule = yamlio.read(sandbox / 'rules/calibrated.yaml')['R-teaching-ratio']
@@ -36,7 +37,7 @@ def test_sim_answers_are_provisional_and_never_override_experts(sandbox):
     assert h1['status'] == 'decided' and h1['decided']['tier'] == 'sim'
     t = (sandbox / 'halls/semi/teaching.yaml').read_text(encoding='utf-8')
     assert 'tier: sim' in t
-    chs = [c for c in changes.load_all('semi', sandbox) if str(c.data.get('source', '')).startswith('expert:')]
+    chs = [c for c in changes.load_all('semi', sandbox) if str(c.data.get('source', '')).startswith('expert:') and c.id not in before]
     assert chs and all(c.data['tier'] == 'sim' and c.data['reason'].startswith('模擬專家（sim:claude）') for c in chs)
     assert not [x for x in _times(sandbox) if x.get('by') == 'sim:claude']        # 模擬不記真人時間
     # 放權只看外部專家：模擬答了也還是 0 張

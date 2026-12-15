@@ -1,0 +1,17 @@
+id: CR-QC-0015
+hall: quantum
+page: quantum_v3
+status: applied
+opened: '2026-12-15'
+reason: 內部（Claude（代敬欽・嚴格））決策卡 quantum/R5：代答選「請別人重讀來源」，但用頁面自己的數字就能確定原句錯：傳統 N ÷ 2 ÷ 10⁹ 秒、量子 0.785 × √N × 1 毫秒，相等在 N ≈ 2.46 × 10¹²（現在的 2.5 倍）；同單元驗收題 N = 10¹⁴ 時傳統約 14 小時、量子約 2.2 小時。「大一萬倍才開始有優勢」「要到 10¹⁶ 才看得出來」都和頁面自己的驗收題矛盾
+source: recompute:quantum/R5@quantum_v3
+cards: []
+edits:
+- old: 規模再大一萬倍、而且機器夠穩時，才開始有優勢
+  new: 照這組數字，規模大到約 2.5 倍以上，量子才開始領先；大一萬倍時就差很多，前提是機器夠穩
+- old: 要到 N = 10¹⁶ 這種規模，平方加速才看得出來
+  new: 規模再大一些平方加速就會追上，到 N = 10¹⁶ 時差距已經很明顯
+tier: internal
+applied: '2026-12-15'
+sha_before: dc9ad6c407ce
+sha_after: 5008013cae83

@@ -15,14 +15,17 @@ prereqs:
   strength: 軟
   why: 知道每個閘都有出錯的機率，比較懂真機為什麼差
   source: 規則 GR-01
-  conf: 暫定
+  conf: 規則退回
   ruled_at: '2026-12-15'
+  returned:
+    rule: GR-01
+    next: GR-08
 tools:
 - to: TL-0006
   strength: 軟
   why: 理解每個閘獨立出錯、全對機率為成功機率相乘的概念
-  source: 規則 GR-01
-  conf: 暫定
+  source: 兩家一致
+  conf: 中
   ruled_at: '2026-12-15'
 starts:
 - to: ST-0008

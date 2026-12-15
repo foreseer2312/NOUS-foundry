@@ -21,8 +21,11 @@ tools:
   strength: 軟
   why: 「67% 還在 1」是統計結果
   source: 規則 GR-01
-  conf: 暫定
+  conf: 規則退回
   ruled_at: '2026-12-15'
+  returned:
+    rule: GR-01
+    next: GR-08
 starts: []
 backbone:
 - PR-05
@@ -120,5 +123,8 @@ rejected:
   kind: 起點
   why: 建立在隨機事件需要統計次數才能看出機率的概念上
   source: 規則 GR-02
-  conf: 暫定
+  conf: 規則退回
   ruled_at: '2026-12-15'
+  returned:
+    rule: GR-02
+    next: GR-09

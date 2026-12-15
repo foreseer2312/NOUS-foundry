@@ -13,9 +13,15 @@ floor: 高一
 prereqs:
 - to: LP-QC-0801
   strength: 硬
-  why: 要知道每個閘都要對，機率相乘
-  source: 起草
-  conf: 低
+  why: 同意 A。驗收題沒給公式，只寫「110 個閘、每個出錯 1%」，學生得自己想到「每個閘都要對，所以成功機率相乘」，才列得出 0.99¹¹⁰ 或 e^(−1.1)；不會的典型錯誤是 110 × 1%（迷思 M1）。B 說套公式就能算，但要記得公式、又知道這題該用它，靠的正是 LP-QC-0801。這和 TL-0006 → LP-QC-0803 判硬（graph-001 e14）一致；g13 若改成驗收考連乘，這條邊更是硬。（已用程式重算：0.99¹¹⁰ ≈ 0.331，驗收正解 33.1% 正是連乘的值。）
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-001
+    card: e13
+    by: Claude（代敬欽・嚴格）
+    tier: internal
+    at: '2026-12-15'
 tools:
 - to: TL-0005
   strength: 硬
@@ -37,8 +43,11 @@ starts:
 - to: ST-0008
   why: 兩件事都要發生，機率相乘
   source: 規則 GR-02
-  conf: 暫定
+  conf: 規則退回
   ruled_at: '2026-12-15'
+  returned:
+    rule: GR-02
+    next: GR-09
 backbone:
 - PR-05
 - WY-03

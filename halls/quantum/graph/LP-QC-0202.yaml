@@ -13,9 +13,15 @@ floor: 高一
 prereqs:
 - to: LP-QC-0201
   strength: 硬
-  why: 要先知道 0 和 1 是兩個能階，才談得上能階間距不相等
-  source: 起草
-  conf: 低
+  why: 同意 A。正解「接面讓能階間距不相等，才關得住它」要先知道 0 和 1 是電路最低的兩個能階，「間距」「關得住（不被推到第 2 階）」才有意義；LP-QC-0202 的三題量測題也全建立在 0→1、1→2 的能階圖上。B 說背得出那句話就選得到，那是背誦，不算會。真正吃重的是 LP-QC-0201 前半（0、1 是能階）；後半「5 GHz」是輔助，但不影響這條邊判硬。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-001
+    card: e4
+    by: Claude（代敬欽・嚴格）
+    tier: internal
+    at: '2026-12-15'
 tools: []
 starts: []
 backbone:

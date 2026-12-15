@@ -7,13 +7,16 @@ shelf: 長
 next_check: 2029-12
 numbers:
 - 1928
+- 1923
 quote: We shall use the name plasma to describe this region
 url: https://meetings-archive.aps.org/gec/2005/ht/1/
 snapshot_date: '2026-12-12'
 sources:
 - Langmuir, Proc. Nat. Acad. Sci. 14, 627 (1928)（由 APS 氣體電子學會議 2005 的摘要引用）
 - Tonks 與 Langmuir，Phys. Rev. 33, 195 (1929)
-notes: 2026-12-12：1928 是原論文的出版年，這次確認。PNAS 原文頁面讀不到。鞘層的分區是隨後一年才明確提出
+- Plasma Sources Sci. Technol. 18, 014004 (2009)：The introduction of the terms sheath in 1923 and plasma in 1928 by Langmuir（https://doi.org/10.1088/0963-0252/18/1/014004，摘要）
+- Mott-Smith 與 Langmuir，Phys. Rev. 28, 727 (1926)：已用 sheath（https://doi.org/10.1103/PhysRev.28.727）
+notes: 2026-12-12：1928 是原論文的出版年，這次確認。PNAS 原文頁面讀不到。鞘層的分區是隨後一年才明確提出。2026-12-15 內部裁決 c6（Claude 代答）：「鞘層」1923 年就命名，早於 1928 年的「電漿」；原句「也發現」與改寫「接著描述」都把先後弄反，頁面改成「他在 1923 年就已經取了名字」（CR-SEMI-0017、0018）。原句取自摘要，PNAS 與 PSST 全文沒讀到
 used_in:
 - u6.frontier
 imported_from: 半導體｜事實卡表與依賴表（試跑 2026-12-12）／事實卡（2026-12-12）

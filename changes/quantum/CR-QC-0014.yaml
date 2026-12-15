@@ -1,0 +1,17 @@
+id: CR-QC-0014
+hall: quantum
+page: quantum_v3
+status: applied
+opened: '2026-12-15'
+reason: 內部（Claude（代敬欽・嚴格））決策卡 quantum/R4：照建議的方向改：飄的是缺陷的頻率，不是缺陷在空間裡移動（PRL 121, 090502：These defects fluctuate stochastically in frequency over time, drifting in and out of resonance with the qubit）。用頁面 u5.see[1] 已教的說法，see[1] 的同一句一起改
+source: decision:quantum/R4@quantum_v3
+cards: []
+edits:
+- old: 缺陷常會自己飄走。
+  new: 缺陷的頻率常會自己飄開，T1 就回來了。
+- old: 缺陷飄走，T1 常常又會回來
+  new: 缺陷的頻率飄開，T1 常常又會回來
+tier: internal
+applied: '2026-12-15'
+sha_before: 41511233423a
+sha_after: dc9ad6c407ce

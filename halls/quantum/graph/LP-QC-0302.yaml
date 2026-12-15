@@ -38,8 +38,11 @@ starts:
 - to: ST-0003
   why: 電阻 = 電壓 ÷ 電流，EJ ∝ 1 ÷ 電阻
   source: 規則 GR-02
-  conf: 暫定
+  conf: 規則退回
   ruled_at: '2026-12-15'
+  returned:
+    rule: GR-02
+    next: GR-09
 backbone:
 - PR-02
 - WY-01

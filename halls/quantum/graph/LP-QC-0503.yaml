@@ -32,8 +32,11 @@ prereqs:
   strength: 軟
   why: 被吃掉的功率就地變成熱
   source: 規則 GR-01
-  conf: 暫定
+  conf: 規則退回
   ruled_at: '2026-12-15'
+  returned:
+    rule: GR-01
+    next: GR-08
 tools:
 - to: TL-0007
   strength: 硬

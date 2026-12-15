@@ -58,8 +58,10 @@ def check_segment(s: Segment, x: Ctx) -> list[Finding]:
         if phrase in s.text:
             F('C7', 'block', f'禁用寫法「{phrase}」', f'{cid} 的禁用寫法', cards=[cid])
     # C2 時效詞沒有年份；連到的卡都是「長」時放行（試跑的放行版）
+    tw = r.get('time_words_kinds') or {}                 # 只在某些段落算時效詞的詞（例：「今天」在人物介紹裡多半不會過期）
+    words = r['time_words'] + [w for w, kinds in tw.items() if s.kind in kinds]
     for sen in sentences(s.text):
-        hit = time_words(sen, r['time_words'], x.exempt)
+        hit = time_words(sen, words, x.exempt)
         if hit and not has_year(sen):
             if linked and all(c.shelf == '長' for c in linked):
                 continue
@@ -77,8 +79,10 @@ def check_segment(s: Segment, x: Ctx) -> list[Finding]:
     nums = numbers(s.text)
     card_years = {int(n) for n in x.hall_numbers if float(n).is_integer() and 1600 <= n <= 2100}
     # C9 帶年份的說法沒有事實卡
+    asof = {int(m) for m in re.findall(r'截至\s*(\d{4})\s*年', s.text)}      # 「截至 2026 年」：連到的卡那一年查過就算有根據
+    checked = {int(c.snapshot_date[:4]) for c in linked if (c.snapshot_date or '')[:4].isdigit()}
     for y in years(s.text):
-        if y not in card_years:
+        if y not in card_years and not (y in asof and y in checked):
             F('C9', 'warn', f'{y} 年的說法，館裡沒有任何事實卡有這個年份', 'V2 全題檢查第 7 項')
     if linked:
         pool = [float(n) for c in linked for n in c.numbers] + x.param_pool.get(s.unit, []) + x.teach_pool

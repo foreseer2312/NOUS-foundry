@@ -26,15 +26,32 @@ prereqs:
   strength: 軟
   why: 單元 1 的判斷是同一件事的入門版
   source: 規則 GR-01
-  conf: 暫定
+  conf: 規則退回
   ruled_at: '2026-12-15'
+  returned:
+    rule: GR-01
+    next: GR-08
 - to: LP-QC-0702
   strength: 軟
   why: 第一版：兩小時不出錯要靠誤差更正
   source: 規則 GR-01
-  conf: 暫定
+  conf: 規則退回
   ruled_at: '2026-12-15'
-tools: []
+  returned:
+    rule: GR-01
+    next: GR-08
+tools:
+- to: TL-0003
+  strength: 軟
+  why: A：兩版都直接給了兩邊的時間，不用開根號：第 1 版靠「連跑兩小時不出錯要靠誤差更正」來判斷，第 2 版靠「平方加速要等問題夠大」。不過第 2 版的正解講的就是 √N 和 N 成長速度的差別，對開根號沒感覺的學生比較難確定「問題太小」就是原因，會卡一下。｜B：兩版的時間都直接給了（14 小時對 2.2 小時、5 秒對 7.85 秒），不必開根號，兩個誘答也荒謬到不用算就能排除，所以不是硬。不過第 2 版的正解是「平方加速還追不上」，要真的懂為什麼 N 變大量子才會反超，得靠 √N 比 N 長得慢的直覺；會開根號，判斷會比較踏實、比較快，所以算軟。這個關係大部分已經透過 0901 間接涵蓋。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-003
+    card: e3
+    by: sim:panel
+    tier: sim
+    at: '2026-12-15'
 starts: []
 backbone:
 - PR-04

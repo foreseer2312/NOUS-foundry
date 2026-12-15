@@ -33,7 +33,14 @@
     - {key: '3', label: 先拿掉沒來源的句子}
   recommend: {key: '1+2', by: A3, why: 職缺句加上年份先放行；工作卡另排工程師訪談，之後再補。}
   covers: ['u*.role']
-  status: pending
+  status: decided
+  decided:
+    choice: '2'
+    by: Claude（代敬欽・嚴格）
+    at: '2026-12-15'
+    seconds: null
+    note: 這三句和八張工作卡沒有第一手來源，只有新聞與第三級文章。加『截至 2026 年』只修時效詞、不補來源，所以不選 1；直接刪（選 3）會丟掉八個單元的內容，不夠周全。選 2：在訪談或兩份以上公開職缺／官方說明互證之前不得放行；放行時一併把八個單元職缺句裡的『目前』換成年份，誤差更正句（R17）也同步處理。B 答『不確定』，是把流程選擇也推掉了。
+    tier: internal
 - id: H3
   to: 敬欽
   title: u8 研究前沿：RSA 估計要不要補 2026 年
@@ -105,7 +112,14 @@
   covers: []
   cards:
   - F-QC-0020
-  status: pending
+  status: decided
+  decided:
+    choice: '1'
+    by: Claude（代敬欽・嚴格）
+    at: '2026-12-15'
+    seconds: null
+    note: A 說公式不是這張卡的問題，但這張卡用在 u3.frontier.steps[1]，頁面原文就寫『卡諾在 1824 年就算過：…至少要花 (Th − Tc) ÷ Tc 的功』；卡自己引的 BibNum 頁和卡諾原文（nous ignorons si elle est proportionnelle à cette différence）都推翻這句，重查成立，不能維持。照建議開變更單，但措辭要拿掉『修正為：』；『克勞修斯等人於 1850 年代』要先補出處卡（克耳文 1848 年的絕對溫標、克勞修斯 1850 年），補不到就改寫成「卡諾指出上限只由兩端溫度決定；有了絕對溫標之後，這個上限才寫成 (Th − Tc) ÷ Tc」。B 照單全收，沒注意改寫本身也沒附出處。
+    tier: internal
   origin: recheck
   source: F-QC-0020
 - id: R3
@@ -146,7 +160,14 @@
   covers:
   - u5.dec.gaps[0]
   cards: []
-  status: pending
+  status: decided
+  decided:
+    choice: '1'
+    by: Claude（代敬欽・嚴格）
+    at: '2026-12-15'
+    seconds: null
+    note: 『缺陷常會自己飄走』字面上像空間移動，真正飄的是缺陷的頻率；A 自己也說要改成『缺陷的頻率…』，那就不是『重查不成立、不動』。選 1 開變更單：物理內容正確（TLS 的頻率隨時間漂移，移出共振後 T1 恢復；先避開、持續量，不必回溫整台冷凍機）。但措辭要沿用頁面 u5.see[1] 已經教過的『原子尺度的缺陷』，不要引入沒定義的『兩能階缺陷』；出處改附 Klimov 等 2018 摘要裡查得到的原句（重查附的那句在摘要裡對不上），並同步修 u5.see[1].gaps[0].why 的『缺陷飄走』。
+    tier: internal
   origin: recheck
   source: quantum_v3:u5.dec.gaps[0]
 - id: R5
@@ -163,7 +184,14 @@
   covers:
   - u8.dec.gaps[0]
   cards: []
-  status: pending
+  status: decided
+  decided:
+    choice: '3'
+    by: Claude（代敬欽・嚴格）
+    at: '2026-12-15'
+    seconds: null
+    note: 不能維持。用頁面自己的數字重算（傳統 N/2 ÷ 10⁹ 秒，量子 0.785√N × 1 ms）：交叉點在 N ≈ 2.5 × 10¹²，只比現在大 2.5 倍；同單元驗收題 N = 10¹⁴ 時量子已經快 6.4 倍，題目還寫『量子開始領先』，和這句『再大一萬倍才開始有優勢』互相矛盾（10¹⁶ 時快約 64 倍）。這不是查不到來源，是頁面內部的數字不一致；選項裡沒有『要改』，所以選 3 交第二位讀者，附上重算結果，連同 u8.dec.cards[1]、u8.close 一起改成「規模再大幾倍，量子就追上；大到一萬倍才明顯領先，而且要一台能連跑約 22 小時不出錯的機器」。A 沒去查案件的 N，B 只找文獻、沒用頁面數字驗算。
+    tier: internal
   origin: recheck
   source: quantum_v3:u8.dec.gaps[0]
 - id: R6
@@ -256,7 +284,14 @@
   covers:
   - teaching:T7
   cards: []
-  status: pending
+  status: decided
+  decided:
+    choice: '2'
+    by: Claude（代敬欽・嚴格）
+    at: '2026-12-15'
+    seconds: null
+    note: 重算 300 K、5 GHz：n = 1/(e^{hf/kT} − 1) ≈ 1,250，乘 10⁻⁶ 得 0.00125，正確。重查的兩點都不成立：頁面 u4.see[0] 已經寫明 300 K、5 GHz；標題已寫『沒算衰減器自己的熱雜訊』；u4.num[0] 還算出加上衰減器雜訊約 0.004（我用 20/20/20 dB 三段串接重算，得 0.003 到 0.004）。建議改寫把 0.004 換成含糊的『約 10⁻³ 量級』，又沒附出處，反而變得不精確，B 照改不夠嚴。
+    tier: internal
   origin: recheck
   source: quantum:teaching:T7
 - id: R10
@@ -273,7 +308,14 @@
   covers:
   - u1.research
   cards: []
-  status: pending
+  status: decided
+  decided:
+    choice: '1'
+    by: Claude（代敬欽・嚴格）
+    at: '2026-12-15'
+    seconds: null
+    note: 『今天的問題是』是沒附年份的時間詞（研究規範第 6 節，和『現在』同類）；『這種電路』單獨讀時指代不清。得獎實驗是 1984–85 年的超導約瑟夫森電路，『約四十年前』『超導電路』都對得上諾貝爾官網原句，改寫沒有加進錯的事實。B 說這是寫法偏好，太鬆。附帶：rules/research.yaml 的 time_words 沒有『今天』，規則要補上。
+    tier: internal
   origin: recheck
   source: quantum_v3:u1.research
   change:
@@ -324,7 +366,14 @@
   covers:
   - u4.research
   cards: []
-  status: pending
+  status: decided
+  decided:
+    choice: '1'
+    by: Claude（代敬欽・嚴格）
+    at: '2026-12-15'
+    seconds: null
+    note: 『每個量子位元都要好幾條線』是全稱說法，連在超導系統裡也不全成立：固定頻率的 transmon 每顆通常只有一條專用驅動線，讀取線由多顆共用。加上『以超導等固態系統來說』『通常』只是把說法縮小，沒有新增事實，比較精確。A 靠單元脈絡放行，太鬆。不過重查附的『IEEE Spectrum / Nature Electronics』原句查不到出處，開變更單時請改附 Krinner 2019 講配線的原句。
+    tier: internal
   origin: recheck
   source: quantum_v3:u4.research
   change:
@@ -375,7 +424,14 @@
   covers:
   - u8.research
   cards: []
-  status: pending
+  status: decided
+  decided:
+    choice: '1'
+    by: Claude（代敬欽・嚴格）
+    at: '2026-12-15'
+    seconds: null
+    note: 2026 年那句是一家公司的宣稱（F-QC-0029 的歸屬是 Iceberg Quantum），原句只寫『有預印本宣稱』，沒寫是誰；依 R15 的判例（宣稱要寫出誰說的），應該補上。Gidney 與 Ekerå 2019、Gidney 2025、Iceberg 2026 的數字都對得上卡。開變更單時還要補一點兩位都沒處理的：Gidney 2025 也還只是 arXiv 預印本（F-QC-0009），要和 2026 年那句一樣標『預印本』；『量子 LDPC 編碼』對高中生可以寫成『一種新的量子編碼（qLDPC）』。
+    tier: internal
   origin: recheck
   source: quantum_v3:u8.research
   change:
@@ -506,6 +562,13 @@
   covers:
   - u7.case.data[2][0]
   cards: []
-  status: pending
+  status: decided
+  decided:
+    choice: '2'
+    by: Claude（代敬欽・嚴格）
+    at: '2026-12-15'
+    seconds: null
+    note: 『編譯器目前的排法』是 u7 案件資料表的欄位名，指這個情境裡編譯器多插了 30 個 SWAP，不是對現實世界的宣稱，沒有出處可查。數字也自洽：120 + 30 × 3 = 210 個閘，e^(−1.05) ≈ 35%，低於 50%。B 沒看上下文就送第二位讀者，沒有必要。為了避免以後再誤報，建議把『目前的排法』改成『這一版的排法』，或加進 time_word_exempt。
+    tier: internal
   origin: recheck
   source: quantum_v3:u7.case.data[2][0]

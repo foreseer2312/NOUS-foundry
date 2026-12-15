@@ -13,7 +13,7 @@ snapshot_date: '2026-12-12'
 sources:
 - Carnot 1824
 - BibNum 導讀
-notes: (Th − Tc) ÷ Tc 是由卡諾定理推得的現代寫法；300 ÷ 0.02 = 15,000 已重算。
+notes: (Th − Tc) ÷ Tc 是由卡諾定理推得的現代寫法；300 ÷ 0.02 = 15,000 已重算。（2026-12-15 內部裁決 R2，Claude 代答：卡諾 1824 年沒有寫出公式。BibNum 導讀原句：「À cette époque il n'existait pas encore de relation mathématique entre la puissance mécanique maximale théorique et la différence de température」。頁面改成「源頭是卡諾 1824 年的理想循環（當時還寫不出公式）；用絕對溫度寫成的現代寫法是」（CR-QC-0013）。誰在哪一年寫出這個式子沒有查到第一手出處，頁面不寫）
 verdict: 正確
 used_in:
 - u3.frontier.steps[1]

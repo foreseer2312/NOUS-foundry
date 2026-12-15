@@ -17,6 +17,76 @@
   - quantum:u3.dec
   - quantum:u3.proof
   - quantum:u3.close
+- id: P-calib-001-c10-0
+  batch: calib-001
+  card: c10
+  hall: semi
+  category: 事實與歷史
+  rule_kind: 物理對錯
+  question: 1822 年，傅立葉寫下熱傳導定律：熱流和溫差成正比，和距離成反比。
+  answer: 要改
+  reason: 0：F-SEMI-0027 的原句只撐得住『1822 年出版』（originally published in French in 1822），傅立葉 1807 年的手稿就已提出，『1822 年寫下』對不上，改成「1822 年，傅立葉在《熱的解析理論》中發表熱傳導定律」（B 漏了這句）。1：卜瓦松 1837 年的書確實寫出這個分布（F-SEMI-0028），句子沒說『第一個』，P(0) = e^(−平均次數) 也對；但不可再加『最早』，因為棣美弗 1711 年已有類似結果。2：Bérut 等原文用 experimentally show、establish、Experimental verification，沒有 prove；這條規則就是為了擋『證明』，A 放過太鬆，改成『量到』或『實驗證實』。3：同一篇摘要寫 the erasure principle has not been verified experimentally so far，『第一次』有來源；請把這句補進 F-SEMI-0019，當作『第一次』的原句。
+  by: Claude（代敬欽・嚴格）
+  tier: internal
+  status: 暫定
+  at: '2026-12-15'
+  covers: []
+- id: P-calib-001-c10-1
+  batch: calib-001
+  card: c10
+  hall: semi
+  category: 事實與歷史
+  rule_kind: 物理對錯
+  question: 1837 年，卜瓦松寫下一條分布：稀少、隨機的事件，在一塊範圍裡出現 0 次的機率是 e^(−平均次數)。
+  answer: 不用改
+  reason: 0：F-SEMI-0027 的原句只撐得住『1822 年出版』（originally published in French in 1822），傅立葉 1807 年的手稿就已提出，『1822 年寫下』對不上，改成「1822 年，傅立葉在《熱的解析理論》中發表熱傳導定律」（B 漏了這句）。1：卜瓦松 1837 年的書確實寫出這個分布（F-SEMI-0028），句子沒說『第一個』，P(0) = e^(−平均次數) 也對；但不可再加『最早』，因為棣美弗 1711 年已有類似結果。2：Bérut 等原文用 experimentally show、establish、Experimental verification，沒有 prove；這條規則就是為了擋『證明』，A 放過太鬆，改成『量到』或『實驗證實』。3：同一篇摘要寫 the erasure principle has not been verified experimentally so far，『第一次』有來源；請把這句補進 F-SEMI-0019，當作『第一次』的原句。
+  by: Claude（代敬欽・嚴格）
+  tier: internal
+  status: 暫定
+  at: '2026-12-15'
+  covers: []
+- id: P-calib-001-c10-2
+  batch: calib-001
+  card: c10
+  hall: semi
+  category: 事實與歷史
+  rule_kind: 物理對錯
+  question: 2012 年，法國里昂的團隊用一顆困在雙井位能中的小膠體粒子當作一位元記憶，證明抹除越慢，平均放熱越接近蘭道爾極限。
+  answer: 要改
+  reason: 0：F-SEMI-0027 的原句只撐得住『1822 年出版』（originally published in French in 1822），傅立葉 1807 年的手稿就已提出，『1822 年寫下』對不上，改成「1822 年，傅立葉在《熱的解析理論》中發表熱傳導定律」（B 漏了這句）。1：卜瓦松 1837 年的書確實寫出這個分布（F-SEMI-0028），句子沒說『第一個』，P(0) = e^(−平均次數) 也對；但不可再加『最早』，因為棣美弗 1711 年已有類似結果。2：Bérut 等原文用 experimentally show、establish、Experimental verification，沒有 prove；這條規則就是為了擋『證明』，A 放過太鬆，改成『量到』或『實驗證實』。3：同一篇摘要寫 the erasure principle has not been verified experimentally so far，『第一次』有來源；請把這句補進 F-SEMI-0019，當作『第一次』的原句。
+  by: Claude（代敬欽・嚴格）
+  tier: internal
+  status: 暫定
+  at: '2026-12-15'
+  covers: []
+- id: P-calib-001-c10-3
+  batch: calib-001
+  card: c10
+  hall: semi
+  category: 事實與歷史
+  rule_kind: 物理對錯
+  question: 2012 年，實驗第一次量到它。
+  answer: 不用改
+  reason: 0：F-SEMI-0027 的原句只撐得住『1822 年出版』（originally published in French in 1822），傅立葉 1807 年的手稿就已提出，『1822 年寫下』對不上，改成「1822 年，傅立葉在《熱的解析理論》中發表熱傳導定律」（B 漏了這句）。1：卜瓦松 1837 年的書確實寫出這個分布（F-SEMI-0028），句子沒說『第一個』，P(0) = e^(−平均次數) 也對；但不可再加『最早』，因為棣美弗 1711 年已有類似結果。2：Bérut 等原文用 experimentally show、establish、Experimental verification，沒有 prove；這條規則就是為了擋『證明』，A 放過太鬆，改成『量到』或『實驗證實』。3：同一篇摘要寫 the erasure principle has not been verified experimentally so far，『第一次』有來源；請把這句補進 F-SEMI-0019，當作『第一次』的原句。
+  by: Claude（代敬欽・嚴格）
+  tier: internal
+  status: 暫定
+  at: '2026-12-15'
+  covers: []
+- id: P-calib-001-c2
+  batch: calib-001
+  card: c2
+  hall: both
+  category: 教學數值
+  rule_kind: 教學分寸
+  question: 情境數值可以為了讓效果看得見而放大，但要同時做到：① 在情境裡寫出放大的理由；② 不違反物理定律；③ 算式與單位都對。
+  answer: 要改
+  reason: 改寫成：「每個教學值都要在頁面標明『教學值』，並在 teaching.yaml 登記公開量測或官方規格的對照範圍與出處；和對照範圍相差 3 倍以內（放大或縮小都算）可以不寫理由；超過 3 倍時，情境裡必須寫出造成這個倍數的具體理由，而且要用程式重算確認這個理由在物理上真的造得出該倍數（只是『不違反物理定律』不夠）；不論倍數，算式與單位都要經程式重算正確，改用對照值會讓情境結論翻轉（例如不再超標）時也要寫理由；找不到可查證的對照值、或理由的量級對不上時，一律送專家，不得自行放行。」原規則沒有對照基準、沒寫門檻怎麼用，②太寬（每條 0.5 μW 不寫理由也不違反定律），也沒涵蓋縮小與找不到基準的情況。A 抓到②太寬，但漏了縮小、沒有基準、結論翻轉這三種情況；B 要求一律寫理由，和 c1 的 3 倍門檻衝突。3 倍目前是模擬專家的暫定值，MVP 要交外部專家複核。
+  by: Claude（代敬欽・嚴格）
+  tier: internal
+  status: 暫定
+  at: '2026-12-15'
+  covers: []
 - id: P-calib-001-c3
   batch: calib-001
   card: c3
@@ -66,6 +136,21 @@
   covers:
   - semi:u6.case
   - semi:u6.proof
+- id: P-calib-001-c6
+  batch: calib-001
+  card: c6
+  hall: semi
+  category: 事實與歷史
+  rule_kind: 物理對錯
+  question: 朗繆爾的事蹟，寫到多強
+  answer: 兩個都不行
+  reason: 朗繆爾 1928 年 PNAS 命名電漿那段，前一句就寫電極附近已有 sheaths；A 引的 Mott-Smith 與朗繆爾 1926 年論文、B 自己引的綜述（sheath 1923、plasma 1928）也都指出鞘層早於電漿。所以 A 的『1928 年也發現』錯，B 的『接著描述』把先後顛倒；B 選 B，和自己引的原句矛盾。建議改成：「1928 年，朗繆爾把發光的游離氣體取名為『電漿』；電極周圍那層薄薄的『鞘層』，他在這之前（1923 年起）就已經研究並命名。」改之前要先把 1923 年的原句補進 F-SEMI-0026（卡的備註『鞘層隨後一年才提出』指的是 1929 年和湯克斯的分區，也要寫清楚）。
+  by: Claude（代敬欽・嚴格）
+  tier: internal
+  status: 暫定
+  at: '2026-12-15'
+  covers:
+  - semi:u6.frontier.steps[0].t
 - id: P-calib-001-c7
   batch: calib-001
   card: c7
@@ -96,3 +181,18 @@
   at: '2026-12-14'
   covers:
   - semi:u4.research
+- id: P-calib-001-c9
+  batch: calib-001
+  card: c9
+  hall: semi
+  category: 工作實況
+  rule_kind: 物理對錯
+  question: IC 設計職缺的學歷
+  answer: 要改
+  reason: 這是會變的現況（工作實況），原句沒附年份，違反研究規範第 6 節；兩位模擬專家自己引的政府調查，要求的科系都包含資訊／資工，原句只寫電機、電子，不完整。改成「多數職缺要求電機、電子、資工相關碩士（2026 年）」，放行前建一張工作實況卡，放經濟部／國發會調查的原句，再加兩家公司的職缺原句互相印證。A、B 都答『可以』，只看方向對，沒管年份和科系缺漏，不夠嚴。
+  by: Claude（代敬欽・嚴格）
+  tier: internal
+  status: 暫定
+  at: '2026-12-15'
+  covers:
+  - semi:u1.role.uCo

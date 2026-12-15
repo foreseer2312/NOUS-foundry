@@ -504,6 +504,8 @@ def cmd_graph(args):
         print(f'{r["cards"]} 張：兩位一致 {r["agree"]} 張已暫定套用；其他交內部裁決')
         for x in r['applied']:
             print('  套用', x)
+        for bid, cid, why in r.get('ruled') or []:
+            print(f'  {bid}:{cid} 兩位一致但和{why[:30]}…→ 內部裁決')
         if r['internal'] and args.internal:
             from .simulate import write_internal
             print('內部裁決批次：', write_internal(r['internal'], [], r['notes'], ROOT))

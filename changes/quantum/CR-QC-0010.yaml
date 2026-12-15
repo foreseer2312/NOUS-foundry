@@ -1,0 +1,15 @@
+id: CR-QC-0010
+hall: quantum
+page: quantum_v3
+status: applied
+opened: '2026-12-15'
+reason: 內部（Claude（代敬欽・嚴格））決策卡 quantum/R10：quantum_v3:u1.research：獨立重查和原文不一致
+source: decision:quantum/R10@quantum_v3
+cards: []
+edits:
+- old: 2025 年的諾貝爾物理獎，頒給四十年前在這種電路上量到量子行為的三位物理學家。今天的問題是：同樣的電路，換成鉭、高品質矽基板這些新材料，相干時間還能再拉長多少？
+  new: 2025 年的諾貝爾物理獎，頒給約四十年前在超導電路上量到量子行為的三位物理學家。截至 2026 年，物理學界關注的問題是：同樣的電路，換成鉭、高品質矽基板這些新材料，相干時間還能再拉長多少？
+tier: internal
+applied: '2026-12-15'
+sha_before: 1b35faca2c04
+sha_after: 714b278159b6

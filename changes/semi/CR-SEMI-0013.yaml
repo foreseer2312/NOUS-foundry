@@ -1,0 +1,19 @@
+id: CR-SEMI-0013
+hall: semi
+page: semi_v3
+status: applied
+opened: '2026-12-15'
+reason: 內部（Claude（代敬欽・嚴格））決策卡 semi/R9：semi_v3:u3.research：獨立重查和原文不一致
+source: decision:semi/R9@semi_v3
+cards: []
+edits:
+- old: 負電容的構想在 2008 年提出，2017 年已有二維材料元件量到遠低於 60 mV/dec 的擺幅。下一關：怎麼讓穿隧電晶體的電流夠大、讓負電容又穩又能量產？
+  new: 負電容的構想由普渡大學的沙拉胡丁（Sayeef Salahuddin）與達塔（Supriyo Datta）在 2008 年提出；2017 年，普渡大學等團隊已在二維材料的負電容元件量到遠低於 60 mV/dec 的擺幅。下一關有兩個：另一條路「穿隧電晶體」的電流還不夠大；負電容要做到又穩、又能量產。
+tier: internal
+amended:
+  by: Claude（代敬欽・嚴格）
+  at: '2026-12-15'
+  why: 建議改寫的「杜克大學」對不上事實卡 F-SEMI-0023 的原句（validating a theory proposed in 2008 by a team at Purdue；2017 年的元件是普渡 Si 等，Nature Nanotechnology，arXiv:1704.06865）；「穿隧電晶體」在這段補一句是另一條路
+applied: '2026-12-15'
+sha_before: f6525385e77b
+sha_after: 0b90b41706e1

@@ -357,3 +357,41 @@ def test_proposals_become_blind_edge_cards_and_close_on_decide(sandbox):
     assert e['strength'] == '硬' and e['source'] == '判準' and e['judged']['tier'] == 'internal'
     st = {it['id']: it for it in yamlio.read(pp)['items']}
     assert st['p1']['status'] == '已判' and st['p1']['decided']['value'] == '硬' and st['p2']['status'] == '已出卡'
+
+
+def test_rule_matcher_conditions_and_clash(sandbox):
+    """新規則的條件：不管起點、超出或不保證地板的工具不歸它、同單元的起點不判；兩位一致但和規則不同 → 交內部。"""
+    nodes, U, cfg = graph.lps('quantum', sandbox), graph.units('quantum', sandbox), graph.spec(sandbox)
+    R = lambda match, then: {'rules': [{'id': 'X', 'kind': '先備規則', 'status': '暫定', 'text': 't', 'match': match, 'then': then}]}
+    row = lambda to, kind='工具', d='軟', b='沒有', f='LP-QC-0704': {'from': f, 'to': to, 'kind': kind, 'draft': d, 'rebuild': b}
+    soft = {'pair': ['軟', '沒有'], 'not_kind': ['起點'], 'floor_ok': True}
+    assert graph.apply_rules(row('TL-0001'), R(soft, '軟'), nodes, U, cfg)[1] == '軟'
+    assert graph.apply_rules(row('TL-0004'), R(soft, '軟'), nodes, U, cfg) is None          # 對數在高二：超出地板，不歸它
+    assert graph.apply_rules(row('ST-0001', '起點', '有'), R(soft, '軟'), nodes, U, cfg) is None
+    same = {'same_unit': None, 'other_unit': '沒有'}
+    assert graph.apply_rules(row('ST-0001', '起點', '有', '沒有', 'LP-QC-0104'), R({'kind': '起點'}, same), nodes, U, cfg) is None
+    assert graph.apply_rules(row('ST-0001', '起點', '有', '沒有', 'LP-QC-0602'), R({'kind': '起點'}, same), nodes, U, cfg)[1] == '沒有'
+    card = {'graph': {'from': 'LP-QC-0704', 'to': 'TL-0001', 'kind': '工具', 'draft': '無', 'rebuild': '軟'}}
+    assert graph.rule_clash(card, '無', R({'kind': '工具'}, '軟'), nodes, U, cfg).startswith('規則 X')
+    assert graph.rule_clash(card, '軟', R({'kind': '工具'}, '軟'), nodes, U, cfg) is None
+    st = {'graph': {'from': 'LP-QC-0104', 'to': 'ST-0001', 'kind': '起點', 'draft': '有', 'rebuild': '沒有'}}
+    assert graph.rule_clash(st, '軟', R({'kind': '起點'}, '有'), nodes, U, cfg) is None      # 起點的「有」對上硬或軟都算一致
+
+
+def test_returned_rule_marks_its_edges(sandbox, tmp_path):
+    """規則退回了：照它寫的邊留著，標成「規則退回」並指到改寫後的新規則。"""
+    rp = sandbox / 'rules' / 'graph_rules.yaml'
+    runs = sorted((sandbox / 'graph' / 'runs' / 'quantum').glob('rebuild-*.json'))
+
+    def set_gr03(**kw):
+        data = yamlio.read(rp)
+        for r in data['rules']:
+            if r['id'] == 'GR-03':
+                r.update(kw)
+        yamlio.write(rp, data)
+        return graph.triage(graph.compare('quantum', runs[-1], sandbox), 'quantum', sandbox)
+    graph.settle('quantum', set_gr03(status='暫定'), sandbox)                    # 先照 GR-03 寫邊
+    done = graph.settle('quantum', set_gr03(status='退回', superseded_by='GR-99'), sandbox)
+    es = [e for n in graph.lps('quantum', sandbox).values() for e in n.get('tools') or [] if e.get('source') == '規則 GR-03']
+    assert es and done['returned'] >= len(es)
+    assert all(e['conf'] == '規則退回' and e['returned'] == {'rule': 'GR-03', 'next': 'GR-99'} for e in es)

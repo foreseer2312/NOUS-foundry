@@ -31,8 +31,8 @@ prereqs:
 - to: LP-QC-0801
   strength: 軟
   why: 需要識別出「機率隨閘數線性除以某數」違反了連乘衰減原理
-  source: 規則 GR-01
-  conf: 暫定
+  source: 兩家一致
+  conf: 中
   ruled_at: '2026-12-15'
 tools:
 - to: TL-0005

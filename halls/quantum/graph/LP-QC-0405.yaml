@@ -12,11 +12,6 @@ proof:
 - u3.proof[1].items.C
 floor: 高一
 prereqs:
-- to: LP-QC-0403
-  strength: 硬
-  why: 要先知道超出多少
-  source: 起草
-  conf: 低
 - to: LP-QC-0402
   strength: 硬
   why: 要知道熱從哪裡來，才知道從熱負載下手
@@ -25,9 +20,20 @@ prereqs:
 - to: LP-QC-0401
   strength: 軟
   why: 理解特定溫度下的冷卻功率極限，有助於判斷需將總熱負載壓到功率以下
-  source: 規則 GR-01
-  conf: 暫定
+  source: 兩家一致
+  conf: 中
   ruled_at: '2026-12-15'
+- to: LP-QC-0403
+  strength: 軟
+  why: 不是硬：兩版題幹都把算好的結果給了（約 21.5 mK；15.5 μW 對 14 μW），起草寫的「要先知道超出多少」題目已經給了。也不是沒有關係：第 1 版「只差一點，就從熱負載下手」、LP-QC-0405 難題「拆幾條才回到 20 mK＝熱負載不超過 19 μW」，都靠 LP-QC-0403 練出來的平衡與 T ∝ √熱負載，所以 A 的判斷對，B 說沒有關係太鬆。兩位都沒點出：這題真正的硬先備是「混合室溫度由熱負載和冷卻功率的平衡決定」（單元 4 目標 A 的後半），目前沒有學習點（列在 GR-07）。補成學習點後，要從它連一條硬邊到 LP-QC-0405。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-001
+    card: e7
+    by: Claude（代敬欽・嚴格）
+    tier: internal
+    at: '2026-12-15'
 tools: []
 starts: []
 backbone:
