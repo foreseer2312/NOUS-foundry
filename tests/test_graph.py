@@ -17,10 +17,21 @@ def test_nodes_load_and_ids(clean_root):
     assert not [x for x in f if x['code'] in ('G0', 'G1', 'G2', 'G8') and x['level'] == 'block']
 
 
-def test_spec_check_blocks_until_measure_items_exist(clean_root):
-    f = graph.check('quantum', clean_root)
+SPEC_FIELDS = ('measure', 'misconceptions', 'measures_other')
+
+
+def _strip_spec(root):
+    for p in sorted((root / 'halls/quantum/graph').glob('LP-*.yaml')):
+        n = yamlio.read(p)
+        if any(k in n for k in SPEC_FIELDS):
+            yamlio.write(p, {k: v for k, v in n.items() if k not in SPEC_FIELDS})
+
+
+def test_spec_check_blocks_until_measure_items_exist(sandbox):
+    _strip_spec(sandbox)
+    f = graph.check('quantum', sandbox)
     g3 = [x for x in f if x['code'] == 'G3' and x['level'] == 'block']
-    assert len(g3) == 45 and all('量測題' in x['msg'] and '迷思' in x['msg'] for x in g3)
+    assert len(g3) == 45 and all('量測題' in x['msg'] and '迷思' in x['msg'] and '量到別的能力' in x['msg'] for x in g3)
 
 
 def test_gaps_reproduce_sim100(clean_root):
@@ -197,3 +208,81 @@ def test_internal_batch_routes_graph_cards(sandbox):
     edge = next(x for x in node[{'先備': 'prereqs', '工具': 'tools', '起點': 'starts'}[e['kind']]] if x['to'] == e['to'])
     assert edge['strength'] == '軟' and edge['judged']['tier'] == 'internal' and edge['judged']['card'] == 'e13'
     assert all(row['card'] in ('r2', 'e13', 'g12') for row in r['rows'])
+
+
+GOOD_MEASURE = [
+    {'level': '易', 'ask': '某個量子位元每做一個閘有 4% 會出錯。連做 25 個閘，全部沒出錯的機率大約是多少？', 'unit': '%', 'answer': 36.8,
+     'vars': {'n': {'value': 25, 'from': '情境'}, 'p': {'value': 4, 'unit': '%', 'from': '情境'}},
+     'calc': 'exp(-n*p)', 'why': 'n×p = 1，e^(−1) ≈ 37%'},
+    {'level': '中', 'scene': '一支程式 200 個閘，每個出錯 0.5%。', 'ask': '全對的機率最接近哪一個？',
+     'options': ['約 37%', '約 0%（一定會錯）', '約 99.5%'], 'answer': 0,
+     'vars': {'n': {'value': 200, 'from': '情境'}, 'p': {'value': 0.5, 'unit': '%', 'from': '情境'},
+              'a': {'value': 37, 'unit': '%', 'from': '情境'}, 'b': {'value': 99.5, 'unit': '%', 'from': '情境'}},
+     'calc': 'exp(-n*p)', 'distractors': {1: 'M1', 2: 'M2'}, 'why': '200 × 0.005 = 1，e^(−1) ≈ 37%'},
+    {'level': '難', 'ask': '兩支程式：A 有 100 個閘、每個錯 1%；B 有 300 個閘、每個錯 0.2%。哪一支全對的機率比較高？',
+     'options': ['B 比較高', 'A 比較高', '一樣高'], 'answer': 0,
+     'vars': {'na': {'value': 100, 'from': '情境'}, 'pa': {'value': 1, 'unit': '%', 'from': '情境'},
+              'nb': {'value': 300, 'from': '情境'}, 'pb': {'value': 0.2, 'unit': '%', 'from': '情境'}},
+     'distractors': {1: 'M2', 2: '算錯'}, 'why': '比 n×p：A 是 1，B 是 0.6，B 的 e^(−0.6) 比較大'},
+]
+
+
+def _measure_findings(root, items, lid='LP-QC-0803'):
+    p = root / f'halls/quantum/graph/{lid}.yaml'
+    n = yamlio.read(p)
+    n['measure'] = items
+    n['misconceptions'] = [{'id': 'M1', 'text': '閘夠多就一定會錯，機率是 0'},
+                           {'id': 'M2', 'text': '全對機率等於 1 減掉單一個閘的錯誤率'}]
+    n['measures_other'] = {'reading': '題目一句', 'calc': '一步，用 e^( 鍵', 'background': '不需要'}
+    yamlio.write(p, n)
+    return [x for x in graph.check('quantum', root) if x['where'].startswith(lid) and x['code'] in ('G3', 'G11', 'G12', 'G13')]
+
+
+def test_measure_items_pass_and_fail(sandbox):
+    """量測題的程式檢查：好題沒有 block；算錯、兩個都對、迷思沒標、數字沒來源、提示，各自被擋或提醒。"""
+    import copy
+    assert not [x for x in _measure_findings(sandbox, GOOD_MEASURE) if x['level'] in ('block', 'warn')]
+    bad = copy.deepcopy(GOOD_MEASURE)
+    bad[0]['answer'] = 50
+    bad[1]['options'][2] = '約 40%'
+    bad[1]['vars']['b'] = {'value': 40, 'unit': '%', 'from': '情境'}
+    bad[1]['distractors'] = {1: 'M9'}
+    bad[2]['ask'] += '提示：比 n×p。'
+    bad[2]['vars'].pop('nb')
+    f = _measure_findings(sandbox, bad)
+    msg = [(x['code'], x['level'], x['msg']) for x in f]
+    assert any(c == 'G11' and lv == 'block' and '正解寫 50' in m for c, lv, m in msg)
+    assert any(c == 'G11' and lv == 'block' and '兩個都算對' in m for c, lv, m in msg)
+    assert any(c == 'G12' and lv == 'block' and 'M9' in m for c, lv, m in msg)
+    assert any(c == 'G12' and lv == 'block' and '沒有標' in m for c, lv, m in msg)
+    assert any(c == 'G11' and lv == 'block' and '300' in m for c, lv, m in msg)
+    assert any(c == 'G11' and lv == 'warn' and '提示' in m for c, lv, m in msg)
+
+
+def test_measure_tools_and_sources(sandbox):
+    """沒連、又超過地板的工具會擋；事實卡沒有那個數字會擋；和驗收題太像會擋。"""
+    import copy
+    nodes = graph.lps('quantum', sandbox)
+    lid = next(k for k, n in sorted(nodes.items())
+               if not any(e['to'] == 'TL-0005' for e in n.get('tools') or []) and n['unit'] != 'u7')
+    it = copy.deepcopy(GOOD_MEASURE[0])
+    f = _measure_findings(sandbox, [it], lid)
+    assert any(x['code'] == 'G13' and x['level'] == 'block' and 'TL-0005' in x['msg'] for x in f)
+    it = {'level': '易', 'ask': '一個閘要 40 ns，做 3 個閘要多久？', 'unit': 'ns', 'answer': 120,
+          'vars': {'t': {'value': 40, 'unit': 'ns', 'from': 'F-QC-0001'}}, 'calc': '3*t', 'why': '三個加起來'}
+    f = _measure_findings(sandbox, [it], lid)
+    assert any(x['code'] == 'G11' and 'F-QC-0001' in x['msg'] and x['level'] == 'block' for x in f)
+    U = graph.units('quantum', sandbox)
+    n = graph.lps('quantum', sandbox)['LP-QC-0803']
+    p = next(p for t in U[n['unit']]['targets'].values() for p in t['proofs'] if p['path'] in n['proof'])
+    it = dict(GOOD_MEASURE[1], ask=p['ask'], scene=p['scene'])
+    f = _measure_findings(sandbox, [it])
+    assert any(x['code'] == 'G11' and '驗收題' in x['msg'] and x['level'] == 'block' for x in f)
+
+
+def test_spec_packet_lists_each_lp(clean_root):
+    nodes = {k: n for k, n in graph.lps('quantum', clean_root).items() if n['unit'] == 'u7'}
+    s = graph.spec_packet('quantum', 'u7', clean_root)
+    assert all(k in s for k in nodes)
+    assert '不要重複' in s and 'calc' in s and 'distractors' in s
+    assert 'F-QC-' in s                           # 單元用到的事實卡與數字

@@ -39,3 +39,10 @@ drafted:
   by: Claude（Agent）
   at: '2026-12-15'
 note: 第一版驗頻率、第二版驗 EC，是同一條計算的前後兩步
+rejected:
+- to: ST-0009
+  kind: 起點
+  why: 計算頻率公式牽涉平方根運算
+  source: 規則 GR-02
+  conf: 暫定
+  ruled_at: '2026-12-15'

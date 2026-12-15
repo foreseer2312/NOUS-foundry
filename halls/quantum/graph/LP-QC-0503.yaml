@@ -17,11 +17,6 @@ prereqs:
   why: 要知道最後一段為什麼放混合室
   source: 兩家一致
   conf: 中
-- to: LP-QC-0402
-  strength: 軟
-  why: 被吃掉的功率就地變成熱
-  source: 起草
-  conf: 低
 - to: LP-QC-0502
   strength: 軟
   why: A：第 1 版要懂的是「衰減器把吸收的功率變成那一層的熱」，選 0.1 K 層不必真的用 dB 算倍數；第 2 版只是 0.24 ÷ 19。熟 dB 能更快看懂「多 10 dB 等於功率差 10 倍」的說明，屬於軟先備。｜B：第 1 版僅需掌握「衰減器所在溫層承擔發熱」的定性概念，第 2 版題幹已直接給出熱負載 0.24 μW 與冷卻功率 19 μW 供純比例計算，不需實際操作 dB 換算也能解題，但具備該能力有助於快速評估與理解物理配置，故屬軟先備。
@@ -33,6 +28,12 @@ prereqs:
     by: sim:panel
     tier: sim
     at: '2026-12-15'
+- to: LP-QC-0402
+  strength: 軟
+  why: 被吃掉的功率就地變成熱
+  source: 規則 GR-01
+  conf: 暫定
+  ruled_at: '2026-12-15'
 tools:
 - to: TL-0007
   strength: 硬

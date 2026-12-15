@@ -39,3 +39,10 @@ drafted:
   by: Claude（Agent）
   at: '2026-12-15'
 note: 目標 B 寫了兩件事，第一版驗這一件
+rejected:
+- to: ST-0009
+  kind: 起點
+  why: 由二次方關係反推平衡溫度需要用到平方根的概念
+  source: 規則 GR-02
+  conf: 暫定
+  ruled_at: '2026-12-15'

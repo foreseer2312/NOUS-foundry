@@ -14,9 +14,16 @@ prereqs:
 - to: LP-QC-0604
   strength: 軟
   why: 知道每個閘都有出錯的機率，比較懂真機為什麼差
-  source: 起草
-  conf: 低
-tools: []
+  source: 規則 GR-01
+  conf: 暫定
+  ruled_at: '2026-12-15'
+tools:
+- to: TL-0006
+  strength: 軟
+  why: 理解每個閘獨立出錯、全對機率為成功機率相乘的概念
+  source: 規則 GR-01
+  conf: 暫定
+  ruled_at: '2026-12-15'
 starts:
 - to: ST-0008
   why: 每個閘都要對，機率相乘

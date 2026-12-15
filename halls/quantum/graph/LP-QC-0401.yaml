@@ -15,8 +15,9 @@ tools: []
 starts:
 - to: ST-0004
   why: 從「熱會自己從高溫流向低溫」出發，冷凍機要逆著把熱抽走
-  source: 起草
-  conf: 低
+  source: 規則 GR-02
+  conf: 暫定
+  ruled_at: '2026-12-15'
 backbone:
 - PR-01
 - WY-01

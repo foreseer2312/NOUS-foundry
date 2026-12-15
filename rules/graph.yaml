@@ -29,10 +29,24 @@ ids:
 
 # 學習點出貨規格：缺一項不能發布
 spec:
-  required: [name, type, edges, measure, misconceptions, proof, floor, measures_other, origin]
+  required: [name, type, edges, measure, misconceptions, proof, floor, measures_other, origin]   # 引用事實卡由量測題的 vars 自動算
   measure_levels: [易, 中, 難]        # 量測題三版，不提示
   types: [概念點, 能力指標]
   name_verbs: [說得出, 算得出, 判斷得了, 估得出, 讀得出, 找得出]   # 名稱寫成做得到的事
+
+# 量測題（出貨規格）：格式照頁面的驗收題（情境＋題目、三個選項或填數字），程式檢查 G11–G13
+measure:
+  options: [3, 4]              # 選項數；頁面的驗收題用 3 個
+  answer_rel: 0.02             # 程式算出的答案和正解（選項的數字或填答）相對差
+  distinct_rel: 0.15           # 錯的選項的數字要和正解差這麼多以上（否則兩個都對）
+  number_input: 頁面的兩格輸入（有效數字 × 10 的次方），容許 ±10%
+  max_text: {易: 90, 中: 120, 難: 150}   # 情境＋題目的字數（頁面驗收題：題目中位數 27、最長 64；情境 40–80）；暫定
+  max_ops: {易: 2, 中: 4, 難: 6}         # 算式步數（SymPy count_ops）；暫定
+  free_ints: 3                 # 0–3 的整數不必列來源（「1 − 錯誤率」「2d² − 1」這類算式裡的常數）
+  sources: '事實卡代號（F-QC-0007）、教學值（T6）、頁面參數（u5.params）或「情境」（假設的情境數字，不是真實數據）'
+  hint_words: [提示, 公式是, 先算出, 記得用]
+  calc_tools: {exp: TL-0005, ln: TL-0004, log: TL-0004, log10: TL-0004, sqrt: TL-0003}
+  similar_to_proof: 0.75       # 題目和驗收題相似度超過這個值 → 擋（驗收題留給隔天）
 
 floor:
   default: 10            # 程度地板：高一（年級）；國家設定檔寫各概念的年級

@@ -20,8 +20,9 @@ tools:
 - to: TL-0006
   strength: 軟
   why: 「67% 還在 1」是統計結果
-  source: 起草
-  conf: 低
+  source: 規則 GR-01
+  conf: 暫定
+  ruled_at: '2026-12-15'
 starts: []
 backbone:
 - PR-05
@@ -33,3 +34,10 @@ drafted:
   by: Claude（Agent）
   at: '2026-12-15'
 note: 目標 A 寫的是「今天和昨天為什麼不一樣」，第二版驗的是重複量測；目標的後半列缺驗收
+rejected:
+- to: ST-0001
+  kind: 起點
+  why: 建立在隨機事件需要統計次數才能看出機率的概念上
+  source: 規則 GR-02
+  conf: 暫定
+  ruled_at: '2026-12-15'

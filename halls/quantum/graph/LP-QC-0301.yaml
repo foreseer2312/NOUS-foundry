@@ -12,11 +12,18 @@ proof:
 - u2.proof[1].items.A
 floor: 高一
 prereqs:
+- to: LP-QC-0201
+  strength: 軟
+  why: 先了解量子位元的頻率由接面決定，更容易理解為什麼量室溫接面電阻能預測頻率
+  source: 規則 GR-01
+  conf: 暫定
+  ruled_at: '2026-12-15'
 - to: LP-QC-0203
   strength: 軟
   why: 知道頻率由 EJ 決定，比較懂為什麼要先量電阻
-  source: 起草
-  conf: 低
+  source: 規則 GR-01
+  conf: 暫定
+  ruled_at: '2026-12-15'
 tools: []
 starts:
 - to: ST-0003

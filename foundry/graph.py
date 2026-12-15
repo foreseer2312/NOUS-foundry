@@ -496,6 +496,8 @@ def check(hall: str, root: Path = ROOT, code: str = 'tw') -> list[dict]:
             miss.append('量測題（' + '、'.join(x for x in cfg['spec']['measure_levels'] if x not in levels) + '）')
         if not n.get('misconceptions'):
             miss.append('迷思')
+        if not n.get('measures_other'):
+            miss.append('量到別的能力檢查')
         if not n.get('floor'):
             miss.append('程度地板')
         if not (n.get('origin') or {}).get('target'):
@@ -579,6 +581,301 @@ def check(hall: str, root: Path = ROOT, code: str = 'tw') -> list[dict]:
             if a != b:
                 out.append(_f('G10', 'info', lid, '兩版驗收用到的工具不一樣：第一版 ' + ('、'.join(sorted(a)) or '無')
                               + '；第二版 ' + ('、'.join(sorted(b)) or '無')))
+    out += check_measures(hall, root, nodes, U, cfg)
+    return out
+
+
+SPEC_GUIDE = """\
+# 起草包：補出貨規格（{hall}／{u}）
+
+你是 A3（知識內容專家），替下面每個學習點補齊出貨規格的三個欄位，直接寫進 `halls/{hall}/graph/<學習點代號>.yaml`：
+`measure`（量測題：易、中、難各一題）、`misconceptions`（迷思）、`measures_other`（量到別的能力檢查）。其他欄位不要動。
+寫完跑 `python3 -m foundry graph check --hall {hall} -v | grep -E "LP-{code}-{useq}"`，把 G3、G11、G12、G13 的 block 修到 0，warn 能修就修。
+
+## 格式（照頁面的驗收題：情境＋題目，三個選項或填數字）
+
+```yaml
+measure:
+- level: 易                       # 易／中／難，三題各一，題目不同（不是同一題換數字）
+  scene: 一句情境（可省略）
+  ask: 題目
+  options: [正解或誘答, …]          # 選擇題 3 個選項（頁面用 3 個）；填數字的題不寫 options
+  answer: 0                        # 選擇題：正解序號（0 起算）；填數字：數值
+  unit: μs                         # 填數字的題要寫；選項有數字的選擇題寫選項數字的單位（% 可省略）；個、顆、次這類量詞照寫
+  vars:                            # 題目（情境＋題目＋選項）裡寫出來的每一個數字都要列在這裡（0–3 的整數除外）
+    T1: {{value: 80, unit: μs, from: 情境}}
+    t:  {{value: 40, unit: μs, from: T6}}
+  calc: 'exp(-t/T1)'               # 程式算正解（SymPy 語法；ln、exp、sqrt、log10）。填數字的題必填；選項有數字的選擇題也必填，算出來要對到正解選項
+  distractors: {{1: M1, 2: 算錯}}     # 每個錯的選項 → 迷思代號，或「算錯」（常見算錯、漏一步）
+  why: 一兩句：正解怎麼來；錯的選項錯在哪
+misconceptions:
+- id: M1
+  text: 常見的錯誤想法（寫成學生心裡的那句話）
+  seen_in: 頁面上哪裡出現過這個錯（路徑），沒有就省略
+measures_other:
+  reading: 題目多長、要不要讀圖表（一句）
+  calc: 計算幾步、用到計算機哪個鍵（一句）
+  background: 需不需要題目以外的背景知識（一句）
+```
+
+## 規則（程式會檢查）
+
+- **數字只能從事實卡帶入**：vars 的 from 寫事實卡代號（例：F-QC-0007，數字要在卡的 numbers 裡）、教學值（T1…，下方表格）、
+  頁面參數（例：u5.params），或「情境」（假設的情境數字，不是關於真實世界的說法）。真實世界的數據一律引卡，不要自己寫。
+- vars 的 value 照題目寫出來的樣子：題目寫「1%」就是 {{value: 1, unit: '%'}}；寫「80 μs」就是 {{value: 80, unit: μs}}。
+- **答案用程式算**：calc 用 vars 的名字；程式會換成題目的 unit 比對（相對差 2% 以內）。錯的選項的數字要和正解差 15% 以上。
+- **不提示**：題目裡不寫「提示」「公式是」「先算出」「記得用」；但條件要給足（只看這一題就算得出來）。
+- **不要和驗收題重複**：驗收題留給隔天，量測題換情境、換數字、換問法（相似度 0.75 以上會擋）。
+- **難度**：易＝一步、直接用觀念；中＝兩三步或要選對方法；難＝多步、要判斷或找錯。三題都量同一個學習點，不量到別的。
+- **字數上限**（情境＋題目）：易 90、中 120、難 150。算式步數上限：易 2、中 4、難 6。
+- **工具**：題目只能用到這個學習點已經連的工具（下面每個學習點列了）；用到沒連、又超過高一地板的工具（例如沒連 e^(−x) 卻出 exp）會擋，
+  在地板內但沒連的會提醒。
+  程度地板高一；計算機有 e^(、ln(、√(、×10^ 四個鍵，沒有一般的次方鍵；填數字用兩格輸入（有效數字 × 10 的次方），容許 ±10%。
+- **誘答是真的迷思**：每個錯的選項對應一個學生真的可能有的想法（迷思清單）或常見算錯；選項長短相近，正解不要特別長或特別精確。
+- 概念點多出選擇題；能力指標（算得出、估得出）至少一題填數字。
+- 用繁體中文（台灣用語），句子短；說明講「為什麼」。
+
+"""
+
+
+def spec_packet(hall: str, u: str, root: Path = ROOT) -> str:
+    """補出貨規格的起草包：一個單元一份，給起草的 agent（A3）讀。"""
+    from .model import load_hall
+    h = load_hall(hall, root)
+    U = units(hall, root)
+    du = U[u]
+    tl = tools(root)
+    nodes = {k: n for k, n in lps(hall, root).items() if n['unit'] == u}
+    code = hall_code(hall, root)
+    useq = f'{int(u[1:]) + 1:02d}'
+    out = [SPEC_GUIDE.format(hall=hall, u=u, code=code, useq=useq)]
+    out.append('## 這個單元的學習點\n')
+    for lid, n in sorted(nodes.items()):
+        out.append(f'### {lid} {n["name"]}（{n["type"]}）\n目標 {n["target"]}：{(n.get("origin") or {}).get("text", "")}')
+        es = [f'{e["to"]} {tl.get(e["to"], {}).get("name", "")}（{e.get("strength", "")}）' for e in n.get('tools') or []]
+        out.append('連的工具：' + ('、'.join(es) or '無'))
+        pre = [f'{e["to"]}（{e.get("strength", "")}）' for e in n.get('prereqs') or []]
+        out.append('先備：' + ('、'.join(pre) or '無'))
+        for t in (du.get('targets') or {}).values():
+            for pr in t['proofs']:
+                if pr['path'] in (n.get('proof') or []):
+                    opts = '｜'.join(f'{"✓" if j == pr["answer"] else " "}{o}' for j, o in enumerate(pr['options'])) if pr['options'] \
+                        else f'填數字，正解 {pr["answer"]:.4g} {pr.get("unit", "")}'
+                    out.append(f'驗收題（不要重複）{pr["path"]}：{pr.get("scene", "")} {pr["ask"]}｜{opts}｜說明：{pr.get("why", "")}')
+        out.append('')
+    tids = sorted({e['to'] for n in nodes.values() for e in n.get('tools') or []})
+    if tids:
+        out.append('## 工具（頁面怎麼教）\n')
+        page = _page_of(hall, root)
+        for tid in tids:
+            al = next((a for a in tl.get(tid, {}).get('aliases', []) if a.get('page') == page), {})
+            out.append(f'- {tid} {tl[tid]["name"]}：{(al.get("help") or {}).get("body", "") if isinstance(al.get("help"), dict) else al.get("body", "")}')
+        out.append('')
+    cards = [c for c in h.cards.values() if any(p.startswith(u + '.') for p in c.used_in)]
+    out.append('## 事實卡（真實數據只能從這裡帶）\n')
+    for c in cards:
+        out.append(f'- {c.id}｜{c.title}｜numbers: {c.numbers}｜判定：{c.verdict}')
+    tv = [t for t in h.teaching if t.get('unit') == u]
+    if tv:
+        out.append('\n## 教學值\n')
+        for t in tv:
+            out.append(f'- {t["id"]}｜{t["name"]}｜numbers: {t.get("numbers")}')
+    ps = h.params_for(u)
+    if ps:
+        out.append(f'\n## 頁面參數（from 寫 {u}.params）\n')
+        for p_ in ps:
+            out.append(f'- {p_.get("set")}：' + '、'.join(f'{k}={v:.4g}' if isinstance(v, float) else f'{k}={v}' for k, v in p_['values'].items()))
+    out.append('\n## 單元原文\n')
+    out.append(lesson_text(hall, u, root, limit=12000))
+    return '\n'.join(out)
+
+
+# ---------- 量測題（出貨規格）：G11 題目本身、G12 迷思與誘答、G13 量到別的能力 ----------
+def unit_of(u: str | None) -> str | None:
+    """題目寫的單位 → Pint 的單位；個、顆、次這類量詞與空白都是無因次。"""
+    u = (u or '').strip()
+    if not u or re.fullmatch(r'[個顆次步道條層倍輪人天年]+', u):
+        return None
+    return u.replace('μ', 'u').replace('µ', 'u').replace('Ω', 'ohm').replace('%', 'percent')
+
+
+def measure_value(item: dict):
+    """照 vars 與 calc 算出正解（換成題目寫的單位）；沒有 calc 回 None。"""
+    from . import calc
+    if not item.get('calc'):
+        return None
+    env = {k: calc.q(v['value'], unit_of(v.get('unit'))) for k, v in (item.get('vars') or {}).items()}
+    r = calc.evaluate(item['calc'], env)
+    q = r if hasattr(r, 'to') else calc.Q_(r, 'dimensionless')
+    want = unit_of(item.get('unit')) or 'dimensionless'
+    return float(q.to(want).magnitude)
+
+
+def calc_tools(expr: str, cfg: dict) -> set[str]:
+    m = (cfg.get('measure') or {}).get('calc_tools') or {}
+    out = {tid for fn, tid in m.items() if re.search(rf'\b{fn}\s*\(', expr or '')}
+    if re.search(r'10\s*\*\*', expr or ''):
+        out.add('TL-0001')
+    return out
+
+
+def _source_ok(v: dict, h, unit_cards: list) -> tuple[str, str] | None:
+    """變數的來源對不對：回傳（等級, 訊息）或 None。"""
+    from .text import close
+    src = str(v.get('from') or '')
+    val = abs(float(v['value']))
+    if re.fullmatch(r'F-[A-Z]+-\d{4}', src):
+        c = h.cards.get(src)
+        if not c:
+            return 'block', f'事實卡 {src} 不存在'
+        if not any(close(val, float(n), rel=0.005) for n in c.numbers):
+            return 'block', f'事實卡 {src} 沒有 {v["value"]} 這個數字'
+        return None
+    if re.fullmatch(r'T\d+', src):
+        t = next((t for t in h.teaching if t['id'] == src), None)
+        if not t:
+            return 'block', f'教學值 {src} 不存在'
+        if not any(close(val, float(n), rel=0.005) for n in t.get('numbers') or []):
+            return 'warn', f'教學值 {src}（{t.get("name", "")}）的數字是 {t.get("numbers")}，這裡寫 {v["value"]}'
+        return None
+    if re.fullmatch(r'u\d+\.params', src) or src == '情境':
+        if src == '情境' and not (val.is_integer() and val <= 12):
+            hit = [c.id for c in unit_cards if any(close(val, float(n), rel=0) for n in c.numbers)]
+            if hit:
+                return 'warn', f'情境數字 {v["value"]} 和事實卡 {hit[0]} 的數字一樣：是真實數據就改成引用那張卡'
+        return None
+    return 'block', '來源要寫事實卡代號、教學值、頁面參數或「情境」'
+
+
+def check_measures(hall: str, root: Path, nodes: dict, U: dict, cfg: dict) -> list[dict]:
+    from .model import load_hall
+    from .text import close, numbers
+    import sympy as sp
+    mc = cfg.get('measure') or {}
+    h = load_hall(hall, root)
+    ctry = country('tw', root)
+    out = []
+    for lid, n in nodes.items():
+        items = n.get('measure') or []
+        if not items:
+            continue
+        unit_cards = [c for c in h.cards.values() if any(p.startswith(n['unit'] + '.') for p in c.used_in)]
+        mids = {m['id'] for m in n.get('misconceptions') or []}
+        used_m = set()
+        linked = {e['to'] for e in n.get('tools') or []}
+        du = U.get(n['unit']) or {}
+        proofs = [p for t in (du.get('targets') or {}).values() for p in t['proofs'] if p['path'] in (n.get('proof') or [])]
+        asks = []
+        for k, it in enumerate(items):
+            w = f'{lid}.measure[{k}]（{it.get("level", "?")}）'
+            F = lambda code, level, msg: out.append(_f(code, level, w, msg))
+            opts = it.get('options') or []
+            text = f'{it.get("scene", "")} {it.get("ask", "")}'.strip()
+            if not it.get('ask'):
+                F('G11', 'block', '沒有題目（ask）')
+                continue
+            if it.get('level') not in cfg['spec']['measure_levels']:
+                F('G11', 'block', f'難度要寫 {"／".join(cfg["spec"]["measure_levels"])}')
+            if not it.get('why'):
+                F('G11', 'block', '沒有說明（why）：答錯的學生要知道錯在哪')
+            # 題目本身
+            if opts:
+                if len(opts) not in mc.get('options', [3, 4]):
+                    F('G11', 'block', f'選項 {len(opts)} 個（要 {"或".join(map(str, mc.get("options", [3, 4])))} 個）')
+                if not isinstance(it.get('answer'), int) or not 0 <= it['answer'] < len(opts):
+                    F('G11', 'block', '正解要寫選項的序號（0 起算）')
+                    continue
+            elif not isinstance(it.get('answer'), (int, float)):
+                F('G11', 'block', '填數字的題要有數值正解')
+                continue
+            # 數字只能從事實卡、教學值、頁面參數或情境帶入
+            vars_ = it.get('vars') or {}
+            for name, v in vars_.items():
+                if not isinstance(v, dict) or 'value' not in v:
+                    F('G11', 'block', f'變數 {name} 要寫 value 與 from')
+                    continue
+                bad = _source_ok(v, h, unit_cards)
+                if bad:
+                    F('G11', bad[0], f'變數 {name}：{bad[1]}')
+            vals = [abs(float(v['value'])) for v in vars_.values() if isinstance(v, dict) and 'value' in v]
+            nums = numbers(text)
+            ok = [x for x in nums if any(close(val, x) for val in vals)]
+            for x in nums:
+                if x in ok or (x.value.is_integer() and x.value <= mc.get('free_ints', 3)) \
+                        or any(x.text in y.text and y.text != x.text for y in ok):
+                    continue
+                F('G11', 'block', f'題目的數字 {x.text} 沒有列在 vars（數字只能從事實卡、教學值、頁面參數或情境帶入）')
+            # 答案用程式算
+            numeric_opts = [numbers(o) for o in opts]
+            if (not opts or any(numeric_opts)) and not it.get('calc'):
+                F('G11', 'block', '要有 calc：答案用程式算')
+            elif it.get('calc'):
+                try:
+                    got = measure_value(it)
+                except Exception as e:  # noqa: BLE001
+                    F('G11', 'block', f'calc 算不出來：{str(e)[:80]}')
+                    got = None
+                if got is not None:
+                    if not opts:
+                        if not abs(got - it['answer']) <= abs(it['answer']) * mc.get('answer_rel', 0.02) + 1e-12:
+                            F('G11', 'block', f'程式算出 {got:.4g}，正解寫 {it["answer"]}')
+                    else:
+                        key = numeric_opts[it['answer']]
+                        ou = it.get('unit') or ('%' if '%' in opts[it['answer']] else None)
+                        if ou:
+                            got = measure_value(dict(it, unit=ou))
+                        if not key or not any(close(got, x, rel=mc.get('answer_rel', 0.02)) for x in key):
+                            F('G11', 'block', f'程式算出 {got:.4g}，正解選項是「{opts[it["answer"]]}」')
+                        for j, ns in enumerate(numeric_opts):
+                            if j != it['answer'] and ns and any(abs(x.value - got) <= abs(got) * mc.get('distinct_rel', 0.15) for x in ns):
+                                F('G11', 'block', f'選項「{opts[j]}」和正解只差 {mc.get("distinct_rel", 0.15):.0%} 以內：兩個都算對')
+                    try:
+                        v_ = sp.count_ops(sp.sympify(it['calc'].replace('ln(', 'log(')), visual=True)
+                        ops = int(v_.subs({x: (0 if x.name == 'NEG' else 1) for x in v_.free_symbols})) if v_ != 0 else 0  # 負號不算一步
+                        lim = (mc.get('max_ops') or {}).get(it.get('level'))
+                        if lim and ops > lim:
+                            F('G13', 'warn', f'算式 {ops} 步，超過{it.get("level")}的上限 {lim}：可能主要在考計算量')
+                    except Exception:  # noqa: BLE001
+                        pass
+            if any(wd in text for wd in mc.get('hint_words') or []):
+                F('G11', 'warn', '題目裡有提示（量測題不提示）')
+            for p in proofs:
+                s_ = similarity(it['ask'], p['ask'])
+                if s_ >= mc.get('similar_to_proof', 0.75):
+                    F('G11', 'block', f'和驗收題 {p["path"]} 太像（{s_:.2f}）：驗收題留給隔天，量測題要換題')
+            for j, a in enumerate(asks):
+                if similarity(it['ask'], a) >= 0.85:
+                    F('G11', 'warn', f'和第 {j + 1} 題幾乎一樣：三個難度要是三題')
+            asks.append(it['ask'])
+            # 迷思與誘答
+            if opts:
+                dist = {int(k): v for k, v in (it.get('distractors') or {}).items()}
+                for j in range(len(opts)):
+                    if j == it['answer']:
+                        continue
+                    m = dist.get(j)
+                    if not m:
+                        F('G12', 'block', f'錯的選項「{opts[j]}」沒有標是哪一種錯（迷思代號或「算錯」）')
+                    elif m != '算錯' and m not in mids:
+                        F('G12', 'block', f'錯的選項「{opts[j]}」標的迷思 {m} 不在這個學習點的迷思清單')
+                    else:
+                        used_m.add(m)
+            # 量到別的能力：字數、工具
+            lim = (mc.get('max_text') or {}).get(it.get('level'))
+            if lim and len(text) > lim:
+                F('G13', 'warn', f'情境＋題目 {len(text)} 字，超過{it.get("level")}的上限 {lim}：可能主要在考閱讀')
+            by_calc = calc_tools(it.get('calc', ''), cfg)
+            by_text = detect_tools(text + ' ' + ' '.join(opts), cfg)
+            for tid in sorted((by_calc | by_text) - linked):
+                high = above_floor(tid, ctry)
+                if high:
+                    F('G13', 'block', f'用到 {tid}（{high}），這個學習點沒有連這個工具：換題，或補工具邊（送判準）')
+                elif tid in by_calc:
+                    F('G13', 'warn', f'算式用到 {tid}，這個學習點沒有連這個工具（在地板內）：確認是不是該連')
+                else:
+                    F('G13', 'info', f'題目字面像是用到 {tid}（程式比對字面）')
+        for m in sorted(mids - used_m):
+            out.append(_f('G12', 'warn', lid, f'迷思 {m} 沒有對到任何誘答'))
     return out
 
 

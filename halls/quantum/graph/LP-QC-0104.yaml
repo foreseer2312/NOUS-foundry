@@ -38,8 +38,9 @@ tools:
 starts:
 - to: ST-0001
   why: 機率 0.36 是 36%
-  source: 起草
-  conf: 低
+  source: 規則 GR-02
+  conf: 暫定
+  ruled_at: '2026-12-15'
 backbone:
 - PR-05
 - WY-02

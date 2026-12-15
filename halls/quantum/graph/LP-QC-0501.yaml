@@ -15,13 +15,15 @@ prereqs:
 - to: LP-QC-0401
   strength: 軟
   why: 越冷的層帶走的熱越少，所以不能全放在混合室
-  source: 起草
-  conf: 低
+  source: 規則 GR-01
+  conf: 暫定
+  ruled_at: '2026-12-15'
 - to: LP-QC-0402
   strength: 軟
   why: 被吃掉的功率就地變成熱
-  source: 起草
-  conf: 低
+  source: 規則 GR-01
+  conf: 暫定
+  ruled_at: '2026-12-15'
 tools:
 - to: TL-0002
   strength: 硬
@@ -39,3 +41,10 @@ drafted:
   by: Claude（Agent）
   at: '2026-12-15'
 note: 第二版驗的「頻率越低雜訊光子越多」不在目標文字裡
+rejected:
+- to: ST-0002
+  kind: 起點
+  why: 建立在光子能量與頻率成正比的概念上
+  source: 規則 GR-02
+  conf: 暫定
+  ruled_at: '2026-12-15'

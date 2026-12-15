@@ -15,8 +15,9 @@ prereqs:
 - to: LP-QC-0901
   strength: 軟
   why: 知道量子要 √N 步，比較懂為什麼這樣算；題目給了步數的式子
-  source: 起草
-  conf: 低
+  source: 規則 GR-01
+  conf: 暫定
+  ruled_at: '2026-12-15'
 tools:
 - to: TL-0001
   strength: 硬
@@ -37,8 +38,9 @@ tools:
 starts:
 - to: ST-0009
   why: √N
-  source: 起草
-  conf: 低
+  source: 規則 GR-02
+  conf: 暫定
+  ruled_at: '2026-12-15'
 backbone:
 - PR-04
 - WY-02

@@ -409,6 +409,12 @@ def cmd_graph(args):
         print(graph.rebuild(h, ROOT))
     elif a == 'snapshot':
         print(graph.snapshot(h, ROOT))
+    elif a == 'spec':
+        d = ROOT / 'graph' / 'runs' / h / 'spec'
+        d.mkdir(parents=True, exist_ok=True)
+        for u in (args.batches or list(graph.units(h, ROOT))):
+            (d / f'{u}.md').write_text(graph.spec_packet(h, u, ROOT), encoding='utf-8')
+            print(f'{u} → {(d / f"{u}.md").relative_to(ROOT)}')
     elif a in ('compare', 'settle', 'report'):
         runs = sorted((ROOT / 'graph' / 'runs' / h).glob('rebuild-*.json'))
         path = Path(args.file) if args.file else runs[-1]
@@ -478,8 +484,8 @@ def main(argv=None):
     s = sub.add_parser('rollback', help='一鍵退版'); s.add_argument('hall'); s.add_argument('--to'); s.set_defaults(fn=cmd_rollback)
     s = sub.add_parser('report', help='儀表板'); s.add_argument('--out', default=str(ROOT / 'dist' / 'report.html')); s.set_defaults(fn=cmd_report)
     s = sub.add_parser('graph', help='知識圖譜：工具與起點、起草骨架、程式檢查、獨立重建、比對分流、缺口、模擬作答回存')
-    s.add_argument('action', choices=['tools', 'starts', 'skeleton', 'check', 'rebuild', 'snapshot', 'compare', 'gaps', 'panel', 'settle', 'report'])
-    s.add_argument('batches', nargs='*', help='panel／report：判準卡批次（例：graph-001 graph-002）')
+    s.add_argument('action', choices=['tools', 'starts', 'skeleton', 'check', 'rebuild', 'snapshot', 'spec', 'compare', 'gaps', 'panel', 'settle', 'report'])
+    s.add_argument('batches', nargs='*', help='panel／report：判準卡批次（例：graph-001 graph-002）；spec：單元（例：u4 u7，預設全部）')
     s.add_argument('--hall'); s.add_argument('--file', help='compare：重建結果檔（預設最新一份）'); s.add_argument('--json')
     s.add_argument('--internal', action='store_true', help='panel：意見不一的卡寫成內部裁決批次')
     s.add_argument('-v', '--verbose', action='store_true'); s.set_defaults(fn=cmd_graph)

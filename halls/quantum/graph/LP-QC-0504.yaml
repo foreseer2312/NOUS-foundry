@@ -26,8 +26,9 @@ tools:
 starts:
 - to: ST-0005
   why: 100 × 100 × 100 = 一百萬分之一
-  source: 起草
-  conf: 低
+  source: 規則 GR-02
+  conf: 暫定
+  ruled_at: '2026-12-15'
 backbone:
 - PR-04
 - WY-03

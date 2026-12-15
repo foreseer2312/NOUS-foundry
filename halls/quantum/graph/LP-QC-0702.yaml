@@ -14,14 +14,16 @@ prereqs:
 - to: LP-QC-0701
   strength: 軟
   why: 知道誤差更正怎麼運作，比較懂門檻的意思
-  source: 起草
-  conf: 低
+  source: 規則 GR-01
+  conf: 暫定
+  ruled_at: '2026-12-15'
 tools: []
 starts:
 - to: ST-0007
   why: 低於門檻時，每加一級就再除一次
-  source: 起草
-  conf: 低
+  source: 規則 GR-02
+  conf: 暫定
+  ruled_at: '2026-12-15'
 backbone:
 - PR-02
 - WY-02

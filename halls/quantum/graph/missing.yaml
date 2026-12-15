@@ -13,6 +13,10 @@ items:
   target: A
   what: 說得出混合室的溫度由熱負載和冷卻功率的平衡決定
   seen_in: u3.proof[1].items.C.why
+- unit: u3
+  target: B
+  what: 算得出每條線的熱預算（冷卻功率扣掉原本的熱負載，再平分給每條線）
+  seen_in: （兩版驗收題都只驗平衡溫度與總熱負載；2026-12-15 代答 Gemini 的模擬專家 B 發現）
 - unit: u5
   target: A
   what: 說得出同一顆量子位元為什麼今天和昨天不一樣
