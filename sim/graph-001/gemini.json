@@ -1,0 +1,113 @@
+{
+ "by": "sim:gemini",
+ "model": "gemini-3.8-flash",
+ "at": "2026-12-15",
+ "answers": {
+  "e1": {
+   "answer": "軟",
+   "reason": "驗收題核心為指數與容量換算，學生即使尚未理解疊加與量測落定的物理機制，只要被告知或套用 $2^n$ 規則仍能完成計算，但缺乏該概念會因無法理解振幅來源而卡住，故屬軟先備而非硬先備。",
+   "quote": "Following this logic, an n-qubit system requires 2n coefficients, ai, to be specified, rather than n bits as in a classical computer. This exponential scaling of the quantum state is what allows 32 qubits to represent all 232 possible outputs of a 32-bit function and illustrates the richness of a quantum computer, and the difficulties in modeling these machines classically as they increase in size.",
+   "url": "https://nap.nationalacademies.org/read/25196/chapter/4",
+   "confidence": "高"
+  },
+  "e2": {
+   "answer": "軟",
+   "reason": "即使未掌握量測落定機制，也能根據問題本質是否為量子系統（如化學與電子模擬）做出正確認知，但在排除『疊加可一次存下全部訂單』等干擾選項時會猶豫受阻，符合軟先備定義。",
+   "quote": "Nature isn't classical, dammit, and if you want to make a simulation of nature, you'd better make it quantum mechanical, and by golly it's a wonderful problem, because it doesn't look so easy.",
+   "url": "https://doi.org/10.1007/BF02650179",
+   "confidence": "高"
+  },
+  "e3": {
+   "answer": "軟",
+   "reason": "即使未掌握疊加與量測落定，單憑題幹已給的「兩項機率加起來是 100%」也能透過基礎算術矛盾解出答案，但若缺乏該概念在理解題幹情境時會卡慢，故屬軟先備。",
+   "quote": "兩項的機率加起來，剛好是 100%。",
+   "url": "LP-QC-0104",
+   "confidence": "高"
+  },
+  "e4": {
+   "answer": "軟",
+   "reason": "該驗收題之干擾項為電阻發熱與製程良率，學習者即使未精熟 0 與 1 的定義，光憑記憶「接面造成能階間距不相等」仍選得出來，但缺乏能階與躍遷頻率概念在理解微波洩漏時會卡住，故屬軟先備。",
+   "quote": "non-equidistant energy levels. This allows us to isolate the two lowest energy levels |0⟩ and |1⟩, forming a computational subspace with an energy separation ℏω01, which is different than ℏω12.",
+   "url": "https://arxiv.org/abs/1904.06560",
+   "confidence": "高"
+  },
+  "e5": {
+   "answer": "軟",
+   "reason": "解題僅需依據「雷射退火使電阻增加、頻率隨電阻反向降低」的定性規則即可作答，不須推導 Ambegaokar-Baratoff 微觀物理機制，故非硬先備。",
+   "quote": "The increase in resistance may cause the qubit associated with the Josephson junction to decrease in frequency, as the resistance of the Josephson junction and the frequency of the qubit have an inverse relationship.",
+   "url": "https://patents.google.com/patent/US10340438B2/en",
+   "confidence": "高"
+  },
+  "e6": {
+   "answer": "軟",
+   "reason": "驗收題僅需掌握「雷射調高電阻使頻率下降」的定性變化方向，無須動筆定量計算出數值，但若缺乏從電阻推導至頻率的物理關聯理解，判斷時容易卡住或混淆，故屬軟先備。",
+   "quote": "Previous studies consistently demonstrated that laser annealing typically increases Rn, consequently leading to a reduction in qubit frequency.",
+   "url": "https://pubs.aip.org/aip/apl/article/128/7/072601/3277329",
+   "confidence": "高"
+  },
+  "e7": {
+   "answer": "無",
+   "reason": "兩版驗收題皆已將平衡溫度或總熱負載的計算數值作為已知條件直接提供，學員無須具備數值計算能力亦能依工程概念選出正確方向，故非先備。",
+   "quote": "算出來總熱負載 15.5 μW，這台 20 mK 時只帶得走 14 μW。要守住 20 mK，哪個方向是對的？",
+   "url": "卡片：e7（LP-QC-0405）",
+   "confidence": "高"
+  },
+  "e8": {
+   "answer": "軟",
+   "reason": "第 1 版僅需掌握「衰減器所在溫層承擔發熱」的定性概念，第 2 版題幹已直接給出熱負載 0.24 μW 與冷卻功率 19 μW 供純比例計算，不需實際操作 dB 換算也能解題，但具備該能力有助於快速評估與理解物理配置，故屬軟先備。",
+   "quote": "0.24 ÷ 19 ≈ 1.3%，還很寬裕；拿掉混合室的衰減器會讓雜訊漏進來。",
+   "url": "https://arxiv.org/abs/1806.07862",
+   "confidence": "高"
+  },
+  "e9": {
+   "answer": "軟",
+   "reason": "題幹已直接給出計算公式與數值，代入即可解題，因此不會該概念也能算出答案，但缺乏此先備在理解公式與題意時會較為卡慢。",
+   "quote": "驗收題第 1 版：等 40 μs 還有 61% 在 1。T1 = −t ÷ ln(P)，其中 ln(0.61) ≈ −0.49。T1 約幾 μs？",
+   "url": "https://qiskit-community.github.io/qiskit-experiments/tutorials/t1_characterization.html",
+   "confidence": "高"
+  },
+  "e10": {
+   "answer": "軟",
+   "reason": "題幹已直接提供出錯機率與放行規格數值，學員無需自行從 T1 估算即可比對作答，但理解其關聯有助於快速排除干擾選項，故屬軟先備。",
+   "quote": "這顆每個閘出錯的機率約 0.03%，放行規格是低於 0.05%。今天怎麼處置？",
+   "url": "LP-QC-0605",
+   "confidence": "高"
+  },
+  "e11": {
+   "answer": "軟",
+   "reason": "驗收題第 1 版的破綻在於時間除法的算術錯誤（80,000 ns ÷ 25 ns = 3,200 個），第 2 版在於指數衰減特性，均不依賴單閘錯誤率估算即可找出答案；但若不掌握單閘出錯率，驗證各選項合理性時會遲疑卡住，故屬軟先備而非硬先備。",
+   "quote": "說明：80,000 ns ÷ 25 ns = 3,200 個。",
+   "url": "https://docs.quantum.ibm.com/guides/processor-details",
+   "confidence": "高"
+  },
+  "e12": {
+   "answer": "軟",
+   "reason": "不可複製定理本身即已獨立禁止複製量子態來做重複碼，且驗收題干擾選項差異明顯，學習者即便未完整掌握量測落定仍能作答，故屬於能輔助概念理解而非絕對卡死的軟先備。",
+   "quote": "The no-cloning theorem states that there is no quantum operation taking a state |ψ⟩ to |ψ⟩⊗|ψ⟩ for all states |ψ⟩. In other words, we cannot design a repetition code by duplicating a state several times.",
+   "url": "https://arxiv.org/abs/quant-ph/0602157",
+   "confidence": "高"
+  },
+  "e13": {
+   "answer": "軟",
+   "reason": "驗收題只需將閘數與錯誤率相乘代入指數近似公式即可算出數值，即便無法定性說明原因仍可套公式解題，故屬於輔助理解但非絕對阻斷解題的軟先備。",
+   "quote": "with no error correction the clean-run probability multiplies down to F = (1−ε)^V ≈ e^(−Vε), so the useful window closes once V·ε reaches about 1.",
+   "url": "https://fermi.ai/the-nisq-paradigm/",
+   "confidence": "高"
+  },
+  "e14": {
+   "answer": "硬",
+   "reason": "評估全對機率必須依賴互補事件（1 減錯誤率）以及獨立事件聯合機率的連乘法則，不具備機率基礎根本無法列式求解。",
+   "quote": "ESP is defined as the product of the individual gate and measurement success rates, where each gate success probability is computed as one minus its error rate (i.e., 1 − gei )",
+   "url": "https://arxiv.org/abs/2406.04870",
+   "confidence": "高"
+  },
+  "e15": {
+   "answer": "軟",
+   "reason": "第 1 版僅需閘數加法（80 + 30 = 110）即可作答，第 2 版亦僅需具備機率為連乘而非線性相除之基本概念，無須熟練真機全對機率的精確估算亦能解題，故屬軟先備。",
+   "quote": "說明：80 + 30 = 110 個。",
+   "url": "LP-QC-0806",
+   "confidence": "高"
+  }
+ },
+ "errors": {}
+}
