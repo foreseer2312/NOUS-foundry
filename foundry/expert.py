@@ -738,11 +738,16 @@ def import_answers(b: dict, doc: dict, by: str, at: str = '', root: Path = ROOT,
             precedent(c, v, text=ans['rule'])
             if apply and c.get('yields') and rule_open(c['yields']):
                 r = calibrated.setdefault(c['yields'], {})
-                r.update({'rule': ans['rule'], 'status': ('confirmed' if v == '對' else 'revise') if official else 'provisional',
-                          'confirmed_by': by, 'confirmed_at': at, 'confirm_from': f'{ob}/{cid}', 'tier': tier})
+                r.update({'rule': ans['rule'], 'status': ('confirmed' if v == '對' else 'revise') if official else 'provisional', 'tier': tier})
                 r.setdefault('by', by)
-                if v != '對':
-                    r['revise'] = reason
+                if v == '對':                                  # 確認的是卡上的條文：先前要改的紀錄與暫定改寫一起拿掉
+                    r.update({'confirmed_by': by, 'confirmed_at': at, 'confirm_from': f'{ob}/{cid}'})
+                    for k in ('revise', 'revise_by', 'revise_at', 'revise_from', 'rule_before', 'reason_needs_check'):
+                        r.pop(k, None)
+                else:                                         # 要改不是確認：記成要改，不留「確認」的欄位
+                    r.update({'revise': reason, 'revise_by': by, 'revise_at': at, 'revise_from': f'{ob}/{cid}'})
+                    for k in ('confirmed_by', 'confirmed_at', 'confirm_from'):
+                        r.pop(k, None)
                 report['rules'].append(f'{c["yields"]}：{"確認" if v == "對" else "要改：" + reason}' + ('' if official else '（暫定）'))
         elif t == 'diff':
             for k, it in enumerate(c['items']):

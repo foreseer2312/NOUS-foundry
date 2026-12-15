@@ -144,6 +144,42 @@ def test_calibrated_threshold_feeds_premise_check(sandbox):
     assert p1[0].level == 'info' and '放行' in p1[0].msg
 
 
+def test_teaching_reason_needs_program_recompute(sandbox):
+    """改寫後的教學值規則（calib-001/c2 代答，暫定）：超過門檻時，理由要附程式重算，扣掉理由的倍數後要回到門檻內。"""
+    from foundry.cli import ROOT
+    rule = yamlio.read(ROOT / 'rules/calibrated.yaml')['R-teaching-ratio']            # repo 裡現在的規則（代答改寫）
+    assert rule.get('reason_needs_check') and rule['value'] == 3
+    yamlio.write(sandbox / 'rules/calibrated.yaml', {'R-teaching-ratio': rule})
+    p = sandbox / 'halls/quantum/teaching.yaml'
+    base = p.read_text()
+
+    line = next(x for x in base.splitlines() if x.startswith('  # reason:'))
+
+    def t2(extra=''):
+        p.write_text(base.replace(line, '  reason: 這批線沒做好熱錨定' + extra))
+        return next(f for f in premise.run(load_hall('quantum', sandbox)) if f.code == 'P1' and 'T2' in f.msg)
+    f = t2()
+    assert f.level == 'warn' and 'reason_check' in f.msg                         # 只寫理由不夠
+    f = t2('\n  reason_check: {calc: "2", note: 熱錨定差兩倍}')
+    assert f.level == 'warn' and '還差' in f.msg                                 # 理由只解釋得了 2 倍
+    f = t2('\n  reason_check: {calc: "10", note: 熱錨定差十倍}')
+    assert f.level == 'info' and '放行' in f.msg
+
+
+def test_rule_card_revise_is_not_recorded_as_confirmed(sandbox):
+    """規則卡答「要改」時記成要改（revise_by），不留「確認」的欄位；答「對」時拿掉要改的紀錄與暫定改寫。"""
+    import copy
+    doc = copy.deepcopy(_doc())
+    doc['ans']['c2'] = {'v': '要改', 'r': '要有對照範圍'}
+    expert.import_answers(expert.load_batch('calib-001', sandbox), doc, '林教授', '2026-12-14', sandbox)
+    r = yamlio.read(sandbox / 'rules/calibrated.yaml')['R-teaching-ratio']
+    assert r['status'] == 'revise' and r['revise_by'] == '林教授' and 'confirmed_by' not in r
+    expert.import_answers(expert.load_batch('calib-001', sandbox), _doc(), '林教授', '2026-12-14', sandbox)
+    r = yamlio.read(sandbox / 'rules/calibrated.yaml')['R-teaching-ratio']
+    assert r['status'] == 'confirmed' and r['confirmed_by'] == '林教授'
+    assert not {'revise', 'revise_by', 'rule_before', 'reason_needs_check'} & set(r)
+
+
 def test_stats_by_category(sandbox):
     expert.import_answers(expert.load_batch('calib-001', sandbox), _doc(), '林教授', '2026-12-14', sandbox)
     st = expert.stats(sandbox)['categories']

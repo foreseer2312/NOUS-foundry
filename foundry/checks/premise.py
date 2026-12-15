@@ -22,6 +22,19 @@ def ratio_outside(v: float, lo: float, hi: float) -> float:
     return v / hi if v > hi else lo / v
 
 
+def reason_factor(t: dict) -> float | None:
+    """教學值的放大理由，用程式算出它造得出幾倍（reason_check.calc：只含數字的算式）。算不出來就是 None。"""
+    import sympy as sp
+    c = (t.get('reason_check') or {}).get('calc')
+    if not c:
+        return None
+    try:
+        v = float(sp.sympify(c))
+    except Exception:  # noqa: BLE001
+        return None
+    return v if v > 0 else None
+
+
 def teaching_rule(h: Hall) -> dict:
     return (load_rules('calibrated', h.root.parent.parent) or {}).get(RULE) or {}
 
@@ -53,10 +66,20 @@ def run(h: Hall) -> list[Finding]:
         if r > limit:
             lo_r, hi_r = v.magnitude / hi, v.magnitude / lo
             msg = f'{label} 比公開量測（{ref["min"]}–{ref["max"]}，{ref["source"]}）高 {lo_r:.0f} 到 {hi_r:.0f} 倍，超過門檻 {limit:g} 倍{src}'
-            # 規則：情境寫明放大的理由，而且專家說寫了理由就可以 → 放行（留紀錄）
-            if t.get('reason') and rule.get('with_reason') == '可以':
-                out.append(Finding('P1', 'info', h.key, target, f'{msg}；情境已寫明理由「{t["reason"]}」，依專家校準的規則放行',
+            # 規則：情境寫明放大的理由，而且專家說寫了理由就可以 → 放行（留紀錄）。
+            # 規則要求重算時（calib-001/c2 的改寫），理由還要附 reason_check：程式算出理由造得出的倍數，扣掉後要回到門檻內
+            chk = reason_factor(t) if rule.get('reason_needs_check') else None
+            ok_reason = t.get('reason') and rule.get('with_reason') == '可以' and (
+                not rule.get('reason_needs_check') or (chk is not None and r / chk <= limit))
+            if ok_reason:
+                extra = f'；程式重算理由造得出約 {chk:.0f} 倍，扣掉後差 {r / chk:.1f} 倍' if chk else ''
+                out.append(Finding('P1', 'info', h.key, target, f'{msg}；情境已寫明理由「{t["reason"]}」{extra}，依專家校準的規則放行',
                                    cards=[ref['card']] if ref.get('card') else [], text=where[0].text[:160] if where else ''))
+            elif t.get('reason') and rule.get('reason_needs_check'):
+                why = ('理由沒附程式重算（reason_check）' if chk is None
+                       else f'程式重算理由只造得出約 {chk:.1f} 倍，扣掉後還差 {r / chk:.1f} 倍')
+                out.append(Finding('P1', 'warn', h.key, target, f'{msg}；{why}，前提要專家判斷',
+                                   '前提錯（量子館 u3）', cards=[ref['card']] if ref.get('card') else [], text=where[0].text[:160] if where else ''))
             else:
                 out.append(Finding('P1', 'warn', h.key, target, f'{msg}；算式對，前提要專家判斷' + ('' if t.get('reason') else '（情境沒寫放大的理由）'),
                                    '前提錯（量子館 u3）', cards=[ref['card']] if ref.get('card') else [], text=where[0].text[:160] if where else ''))
