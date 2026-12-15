@@ -13,3 +13,4 @@ tier: internal
 applied: '2026-12-15'
 sha_before: ced18730501c
 sha_after: b67c54cb2238
+published: {artifact: ff899e0a-f266-45af-a039-24fa191fca87, path: index.html, version: '1797342484-ffb8', at: '2026-12-15'}

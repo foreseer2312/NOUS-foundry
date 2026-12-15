@@ -859,7 +859,7 @@ def solve_compare(hall: str, answers: dict, root: Path = ROOT, by: str = '') -> 
                 r['result'] = '不一致'
             else:
                 d = abs(got - it['answer']) / max(abs(it['answer']), 1e-12)
-                r['result'] = '一致' if d <= tol else '不一致'
+                r['result'] = '一致' if d <= it.get('tol', tol) else '不一致'   # 單題容許量：常見錯解離正解太近時收緊
                 if r['result'] == '一致' and d > mc.get('answer_rel', 0.02):
                     r['note'] = f'差 {d:.0%}：頁面容許內，但估法不同'
         if a:
@@ -921,6 +921,17 @@ def check_measures(hall: str, root: Path, nodes: dict, U: dict, cfg: dict) -> li
             elif not isinstance(it.get('answer'), (int, float)):
                 F('G11', 'block', '填數字的題要有數值正解')
                 continue
+            # 填數字的題：常見錯解（traps）不能落在判分容許量內；頁面的 ±10% 收不住時，用 tol 收緊（只能收緊，要寫理由）
+            base = mc.get('solve_rel', 0.10)
+            t_ = it.get('tol', base)
+            if 'tol' in it and (opts or not isinstance(t_, (int, float)) or not 0 < t_ < base):
+                F('G11', 'block', f'tol 只用在填數字的題，要介於 0 和頁面容許量 {base:.0%} 之間（只能收緊）')
+            elif 'tol' in it and not it.get('tol_why'):
+                F('G11', 'block', 'tol 要寫 tol_why：為什麼這題要收緊容許量')
+            elif not opts:
+                near = [w for w in it.get('traps') or [] if abs(w - it['answer']) <= abs(it['answer']) * t_]
+                if near:
+                    F('G11', 'block', f'常見錯解 {near} 在判分容許量 ±{t_:.0%} 內：兩個都算對（加 tol 收緊，或換數字）')
             # 數字只能從事實卡、教學值、頁面參數或情境帶入
             vars_ = it.get('vars') or {}
             for name, v in vars_.items():

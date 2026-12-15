@@ -1,5 +1,5 @@
 hall: quantum
-note: 顆粒度、跨館合併、起點與地板的決定；「待執行」的要改節點或請 Fab 改頁面
+note: 顆粒度、跨館合併、起點與地板的決定；「待執行」要改節點，「等 Fab 改頁面」寫進交接，「等半導體館圖譜」等半導體館的節點建好
 decisions:
 - batch: graph-002
   card: g6
@@ -21,7 +21,8 @@ decisions:
   by: sim:panel
   tier: sim
   at: '2026-12-15'
-  status: 待執行
+  status: 已執行
+  done: 維持：不用改節點
 - batch: graph-002
   card: g7
   title: 單元 1 和單元 9 的「適不適合用量子電腦」是不是同一件事
@@ -35,7 +36,8 @@ decisions:
   by: sim:panel
   tier: sim
   at: '2026-12-15'
-  status: 待執行
+  status: 已執行
+  done: LP-QC-0903 ← LP-QC-0103 軟（判準）
 - batch: graph-002
   card: g9
   title: 起點「歐姆定律」三館寫法不同，要不要合併
@@ -48,7 +50,8 @@ decisions:
   by: sim:panel
   tier: sim
   at: '2026-12-15'
-  status: 待執行
+  status: 等半導體館圖譜
+  done: 三館的歐姆定律起點，等半導體館的起點節點建好再合併；功率另立一個起點
 - batch: graph-002
   card: g10
   title: 起點「機率相乘」和半導體館的同一件事要不要合併
@@ -61,7 +64,8 @@ decisions:
   by: sim:panel
   tier: sim
   at: '2026-12-15'
-  status: 待執行
+  status: 等半導體館圖譜
+  done: 和半導體館的「機率相乘」合併，等半導體館的起點節點建好
 - batch: graph-002
   card: g8
   title: 工具「光子能量」和「波與光」要不要合併
@@ -75,7 +79,8 @@ decisions:
   by: Claude（代敬欽・嚴格）
   tier: internal
   at: '2026-12-15'
-  status: 待執行
+  status: 等 Fab 改頁面
+  done: 半導體館 T4「波與光」一張工具卡要拆成「波速 c = fλ」與「光子能量」兩張；頁面拆好後，光子能量併進 TL-0002（半導體館的 alias 寫 E = hc／λ）
 - batch: graph-002
   card: g11
   title: 起點和工具講的是同一件事時，怎麼放
@@ -93,7 +98,8 @@ decisions:
   by: Claude（代敬欽・嚴格）
   tier: internal
   at: '2026-12-15'
-  status: 待執行
+  status: 已執行
+  done: 起點節點加 tool：ST-0009→TL-0003、ST-0008→TL-0006、ST-0005→TL-0001、ST-0002→TL-0002
 - batch: graph-002
   card: g12
   title: 分貝 dB 是單元 5 的硬先備，課綱沒有：當場補夠嗎
@@ -106,7 +112,8 @@ decisions:
   by: Claude（代敬欽・嚴格）
   tier: internal
   at: '2026-12-15'
-  status: 待執行
+  status: 等 Fab 改頁面
+  done: 單元 5 前加 dB 台階（先猜、看例子、兩題練習，做完才進案件）；做完重跑 sim100
 - batch: graph-002
   card: g13
   title: e^(−x) 是單元 8 的硬先備（高二以後）：要不要換一種算法
@@ -119,7 +126,8 @@ decisions:
   by: Claude（代敬欽・嚴格）
   tier: internal
   at: '2026-12-15'
-  status: 待執行
+  status: 等 Fab 改頁面
+  done: 單元 8 先教連乘 (1 − 錯誤率)^閘數、再說 e^(−x) 是估法，驗收只考連乘；計算機要加 x^y 鍵。頁面改好後，LP-QC-0803、0805、0806 到 TL-0005 的邊降為非硬，量測題的 calc 改成 (1 − p)^n
 - batch: graph-002
   card: g14
   title: 起點 E = hf 對高一生會不會太高
@@ -132,4 +140,5 @@ decisions:
   by: Claude（代敬欽・嚴格）
   tier: internal
   at: '2026-12-15'
-  status: 待執行
+  status: 等 Fab 改頁面
+  done: 單元 2 的起點題換成高一一定會的概念（例：頻率＝每秒振動幾次，年級要核對）；E = hf 留作工具 TL-0002。頁面改好後重跑 graph starts

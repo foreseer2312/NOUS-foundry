@@ -25,3 +25,7 @@ items:
   target: A
   what: 說得出量子加速從哪裡來
   seen_in: （驗收題都沒有）
+- unit: u6
+  target: B
+  what: 估得出碼距要加到多大，才壓得到目標錯誤率（LP-QC-0704）
+  seen_in: （兩版驗收題都把碼距給了：加到 15、加到 23，實際只驗 2d² − 1，是 LP-QC-0703。graph-003 兩位模擬專家與內部裁決 internal-002 r4、internal-003 e2 都指出；2026-12-15）

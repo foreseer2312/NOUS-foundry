@@ -319,6 +319,29 @@ def test_blind_solve_packet_and_compare(sandbox):
     assert any(x['id'] == 'LP-QC-0803.m0' for x in r['mismatch'])
 
 
+def test_item_tolerance_and_traps(sandbox):
+    """常見錯解（traps）落在頁面的 ±10% 內會擋；tol 只能收緊、要寫理由；盲解對答案時照單題的 tol。"""
+    import copy
+    items = copy.deepcopy(GOOD_MEASURE)
+    items[0]['traps'] = [38.5]                                    # 和 36.8 差 4.6%：頁面的 ±10% 兩個都收
+    f = _measure_findings(sandbox, items)
+    assert any(x['code'] == 'G11' and x['level'] == 'block' and '常見錯解' in x['msg'] for x in f)
+    items[0]['tol'] = 0.03                                        # 收緊但沒寫理由
+    f = _measure_findings(sandbox, items)
+    assert any(x['code'] == 'G11' and x['level'] == 'block' and 'tol_why' in x['msg'] for x in f)
+    items[0]['tol_why'] = '常見錯解只差 4.6%'
+    assert not [x for x in _measure_findings(sandbox, items) if x['level'] == 'block']
+    items[0]['tol'] = 0.2                                         # 放寬：擋
+    f = _measure_findings(sandbox, items)
+    assert any(x['code'] == 'G11' and x['level'] == 'block' and '只能收緊' in x['msg'] for x in f)
+    items[0]['tol'] = 0.03
+    _measure_findings(sandbox, items)
+    r = graph.solve_compare('quantum', {'LP-QC-0803.m0': {'answer': 38.5, 'unit': '%'}}, sandbox)
+    assert any(x['id'] == 'LP-QC-0803.m0' for x in r['mismatch'])      # 頁面 ±10% 會收，單題 ±3% 不收
+    r = graph.solve_compare('quantum', {'LP-QC-0803.m0': {'answer': 37.2, 'unit': '%'}}, sandbox)
+    assert not any(x['id'] == 'LP-QC-0803.m0' for x in r['mismatch'])
+
+
 def test_reviewed_warning_is_kept_as_info(sandbox):
     """看過、接受的提醒（accept）降為 info，理由留在訊息裡。"""
     import copy

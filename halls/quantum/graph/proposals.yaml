@@ -24,12 +24,17 @@ items:
   now: 無
   want: 軟
   why: 頁面 u6.num[1] 要算 1.43×10⁻³ ÷ 10⁻⁶ 這類 10 的次方比值；驗收題 u6.proof[1].B 直接給「壓低 300 倍」，照 GR-03 算軟
-  status: 已出卡
+  status: 已判
   views:
     軟: 頁面 u6.num[1] 要算 1.43×10⁻³ ÷ 10⁻⁶ 這類 10 的次方比值；驗收題直接給了「壓低 300 倍」，不用自己算比值
   card:
     batch: graph-003
     id: e2
+  decided:
+    value: 無
+    by: Claude（代敬欽・嚴格）
+    tier: internal
+    at: '2026-12-15'
 - id: p3
   from: LP-QC-0903
   to: TL-0003
@@ -53,10 +58,15 @@ items:
   now: 無
   want: 軟
   why: 驗收題 u4.proof[1].C 有 μW 與 %（0.24 ÷ 19 ≈ 1.3%）；量測題難題要 μW 換 nW
-  status: 已出卡
+  status: 已判
   card:
     batch: graph-003
     id: e4
+  decided:
+    value: 無
+    by: Claude（代敬欽・嚴格）
+    tier: internal
+    at: '2026-12-15'
 - id: p5
   from: LP-QC-0504
   to: TL-0001
@@ -64,13 +74,18 @@ items:
   now: 無
   want: 硬或軟
   why: 驗收題 u4.proof[0].D 要算 1,040 ÷ 10⁵ 才看得出「剩 0.1 個」錯了；10⁵ 來自 dB（TL-0007 已硬連），除法本身是科學記號的運算。GR-03 說要做 10 的次方運算算硬，但和 dB 重疊
-  status: 已出卡
+  status: 已判
   views:
     硬: 要算 1,040 ÷ 10⁵ 才看得出「剩 0.1 個」錯了；這個除法本身是 10 的次方運算，不會就分不出對錯
     軟: 10⁵ 來自 dB 換算（另一件工具）；會 dB 的學生，看到「衰減 10⁵ 倍」就知道剩很少，不一定要真的算除法
   card:
     batch: graph-003
     id: e5
+  decided:
+    value: 硬
+    by: Claude（代敬欽・嚴格）
+    tier: internal
+    at: '2026-12-15'
 - id: p6
   from: LP-QC-0605
   to: LP-QC-0604
@@ -96,10 +111,15 @@ items:
   now: 無
   want: 軟
   why: p6 的另一案，拆開判：0605 的處置判斷要把 % 換成小數、ns 換成 μs 才比得了出錯機率與規格；驗收題直接給了機率，所以不是硬
-  status: 已出卡
+  status: 已判
   views:
     軟: 0605 的處置判斷要把 % 換成小數、ns 換成 μs 才比得了出錯機率與規格；驗收題直接給了機率，所以不是硬
   card:
     batch: graph-003
     id: e7
+  decided:
+    value: 無
+    by: Claude（代敬欽・嚴格）
+    tier: internal
+    at: '2026-12-15'
 note: views：卡上每個看法的理由（盲答用，不提現狀與規則代號）；why：提議的完整依據
