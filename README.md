@@ -203,12 +203,13 @@ python -m foundry expert provisional                   # 暫定的判例、規�
 
 邊：先備（硬：不會它這題做不出來／軟：會了比較順）、用到工具、從起點出發；每條邊記來源（起草、重建、判準、學生資料、規則 GR-xx）與可信度。
 年級與課綱放國家設定檔 `country/<國>.yaml`，換國家只換這一層；程度地板預設高一（`rules/graph.yaml` 的 `floor`）。
+和地板比有兩級：`grade` 大於地板＝超出；各校排法不同（`grade_max` 大於地板）或課綱條文沒有、只在手冊或教科書（`in_curriculum: partial`）＝不保證。量子館用到的工具已核對（`verified: true`，`verified_by` 記查證方法：搜尋引文，PDF 沒有逐字開）。
 
 ```bash
 python -m foundry graph tools                   # 從各館頁面的工具表同步工具節點，列跨館合併建議（名稱相似或共用公式，例：E=hf）
 python -m foundry graph starts --hall quantum   # 每個單元的開場題 → 起點節點
 python -m foundry graph check --hall quantum -v # 程式檢查（有 block 回傳 1）
-python -m foundry graph gaps --hall quantum     # 硬先備鏈上、超出程度地板的工具或起點（標出頁面有沒有當場補）
+python -m foundry graph gaps --hall quantum     # 硬先備鏈上超出程度地板（超出）或地板的學生不一定學過（不保證）的工具、起點；標出頁面有沒有當場補
 python -m foundry graph rebuild --hall quantum  # 另一家模型（Gemini，不上網）看單元原文，獨立畫邊；看不到起草的邊
 python -m foundry graph snapshot --hall quantum # 判準前存一份起草的邊（試點報告用）
 python -m foundry graph compare --hall quantum  # 逐條比對並分流：自動通過／照規則／規則待確認／送判準／已判準
@@ -216,6 +217,9 @@ python -m foundry expert sim export graph-001 graph-002          # 判準卡盲�
 python -m foundry graph panel graph-001 graph-002 --hall quantum --internal  # 兩家答案一致的暫定套用，其他交內部裁決
 python -m foundry graph settle --hall quantum   # 兩家一致的邊標可信度中；暫定或確認的規則落到節點
 python -m foundry graph report graph-001 graph-002 --hall quantum --json graph/runs/quantum/report.json
+python -m foundry graph spec --hall quantum     # 補出貨規格的起草包：每個單元一份（格式、規則、學習點、驗收題、事實卡數字、教學值、原文）
+python -m foundry graph solve --hall quantum    # 量測題盲解包（拿掉正解、算式、說明、誘答標註），給另一家模型解
+python -m foundry graph solve --hall quantum --file graph/runs/quantum/solve/answers-<日期>.json  # 對正解：選錯、差超過 10%、說題目有問題的列出來
 ```
 
 | 程式檢查 | 查什麼 |
@@ -224,13 +228,16 @@ python -m foundry graph report graph-001 graph-002 --hall quantum --json graph/r
 | G1 循環 | 先備不能繞回自己 |
 | G2 孤兒 | 每個學習點至少接到起點、工具或別的學習點 |
 | G3 出貨規格 | 名稱寫成做得到的事、類型、量測題易中難、迷思、驗收題、程度地板、出處；只有一版驗收題的列為提示 |
-| G4 程度地板 | 硬鏈上超出地板、頁面又沒當場教 |
+| G4 程度地板 | 硬鏈上超出地板、頁面又沒當場教＝擋；地板的學生不一定學過（看學校排法或教科書）、頁面又沒當場教＝提醒 |
 | G5 深度 | 硬先備鏈最長幾步（暫定 4） |
 | G6 工具 | 硬用到的工具沒列在單元的工具檢查＝擋；列了沒用到、驗收題字面用到卻沒列＝提示 |
 | G7 重複 | 名稱太像、代號不同（暫定 0.72） |
 | G8 驗收題歸屬 | 一題驗收題只屬於一個學習點 |
 | G9 順序 | 先備不能在後面的單元 |
 | G10 兩輪 | 同一個目標，兩輪驗收題用到的工具不一樣 |
+| G11 量測題 | 易中難各一；數字都要有來源（事實卡的 numbers、教學值、頁面參數、情境）；答案用程式算（`calc`，換成題目的單位比，差 2% 內）；錯的選項和正解差 15% 以上；不提示；和驗收題太像（0.75）擋 |
+| G12 迷思 | 每個錯的選項標迷思代號或「算錯」；迷思沒對到任何誘答提醒 |
+| G13 量到別的能力 | 字數（易 90、中 120、難 150）與算式步數（2、4、6）超過提醒；用到沒連、又超出地板的工具擋 |
 
 - **誰判什麼**（`rules/graph.yaml` 的 `judges`）：依賴（硬／軟／沒有）給領域專家；顆粒度、學習順序、起點給 LXA。
   一類判準卡連續 2 批和專家一致率 ≥ 90%，那一類就放權給規則（`delegate`）；先放依賴，顆粒度與順序等學生資料能驗證後再放。
@@ -245,7 +252,7 @@ python -m foundry graph report graph-001 graph-002 --hall quantum --json graph/r
 |---|---|
 | 學習點 | 45 個（概念點 14、能力指標 31）；另 5 件事目標寫了、驗收沒驗，不成點（`missing.yaml`）；9 個目標兩輪驗收考的是不同的事，各拆成 2 點 |
 | 工具、起點 | 工具 11 個（量子 7、半導體 7，3 個跨館合併）；起點 9 個 |
-| **缺口重現** | **dB（TL-0007）與 e 的次方（TL-0005）都標出來了**：起草 7 個學習點、Gemini 獨立重建 4 個，兩家都抓到。頁面有當場補的工具卡，所以 G4 不擋，但仍在硬鏈上超出高一地板。年級待核對（`country/tw.yaml` 標 verified: false） |
+| **缺口重現** | **dB（TL-0007）與 e 的次方（TL-0005）都標出來了**：起草 7 個學習點、Gemini 獨立重建 4 個，兩家都抓到。2026-12-15 核對 108 課綱後分兩級：e 在數B（高二）才教＝**超出**；分貝課綱條文沒有、數學手冊建議在高一常用對數（N-10-4）當例子＝**不保證**。核對時多抓到 E = hf（必修物理排高一或高二，各校不同）＝不保證，6 個學習點。頁面都有當場補的工具卡，所以 G4 不擋 |
 | 邊一致率 | 117 條邊，起草和重建一致 55 條（47%）：強度不同 15、只有起草 33、只有重建 14 |
 | 送判準比例 | 判準前：送判準 16 條（13.7%）、候選規則蓋得到 46 條、自動通過 55 條。模擬作答後：送判準剩 4 條（3.4%），已判準 6、照規則 7、規則待確認 39 |
 | 判準卡 | 2 批 32 張（領域專家 18、LXA 14），預估 30 分鐘；Claude、Gemini 各自盲答，一致 17 張暫定套用，15 張進內部裁決 `internal-002` |

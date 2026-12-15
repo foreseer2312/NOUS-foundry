@@ -360,18 +360,31 @@ def _level(nid: str, ctry: dict) -> dict:
     return (ctry.get(part) or {}).get(nid) or {}
 
 
-def above_floor(nid: str, ctry: dict, floor: int | None = None) -> str | None:
-    """超過程度地板就回原因；國家設定檔沒寫年級的回 None（不判）。"""
+def floor_check(nid: str, ctry: dict, floor: int | None = None) -> tuple[str, str] | None:
+    """和程度地板比：（'超出', 原因）＝地板的學生沒學過；（'不保證', 原因）＝看學校排法或教科書，
+    地板的學生不一定學過；在地板內、或國家設定檔沒寫年級的回 None。"""
     floor = floor or (ctry.get('floor') or {}).get('grade', 10)
     lv = _level(nid, ctry)
     if not lv:
         return None
+    G = ctry.get('grades', {})
     if lv.get('in_curriculum') is False:
-        return '課綱沒有'
+        return '超出', '課綱沒有'
     g = lv.get('grade')
     if g and g > floor:
-        return f'{ctry.get("grades", {}).get(g, g)}才教'
+        return '超出', f'{G.get(g, g)}才教'
+    if lv.get('in_curriculum') == 'partial':
+        return '不保證', lv.get('why_partial') or '課綱條文沒有，看教科書'
+    gm = lv.get('grade_max')
+    if gm and gm > floor:
+        return '不保證', f'{G.get(g, g)}或{G.get(gm, gm)}，各校排法不同'
     return None
+
+
+def above_floor(nid: str, ctry: dict, floor: int | None = None) -> str | None:
+    """確定超過程度地板就回原因（「不保證」的不算）。"""
+    r = floor_check(nid, ctry, floor)
+    return r[1] if r and r[0] == '超出' else None
 
 
 def gaps(hall: str, root: Path = ROOT, code: str = 'tw', nodes: dict | None = None) -> list[dict]:
@@ -384,15 +397,18 @@ def gaps(hall: str, root: Path = ROOT, code: str = 'tw', nodes: dict | None = No
     ctry = country(code, root)
     page = _page_of(hall, root)
     helped = {tid for tid, t in tl.items() for a in t.get('aliases', []) if a['page'] == page and a.get('body')}
+    # 起點和頁面教的工具對到同一條課綱（例：ST-0002 與 TL-0002 都是 PKd-Ⅴc-1）：算頁面有當場補
+    codes = {tid: set(_level(tid, ctry).get('codes') or []) for tid in helped}
+    helped |= {sid for sid in st if set(_level(sid, ctry).get('codes') or []) & set().union(*codes.values(), set())}
     rows = []
     for lid, n in sorted(nodes.items()):
         for nid, path in hard_closure(lid, nodes, tl).items():
-            why = above_floor(nid, ctry)
-            if not why:
+            fc = floor_check(nid, ctry)
+            if not fc:
                 continue
             name = (tl.get(nid) or st.get(nid) or {}).get('name', nid)
             rows.append({'lp': lid, 'lp_name': n.get('name', ''), 'unit': n.get('unit'), 'node': nid, 'name': name,
-                         'why': why, 'path': path, 'taught_on_page': nid in helped,
+                         'kind': fc[0], 'why': fc[1], 'path': path, 'taught_on_page': nid in helped,
                          'verified': bool(_level(nid, ctry).get('verified'))})
     return rows
 
@@ -512,9 +528,12 @@ def check(hall: str, root: Path = ROOT, code: str = 'tw') -> list[dict]:
     page = _page_of(hall, root)
     helped = {tid for tid, t in tl.items() for a in t.get('aliases', []) if a['page'] == page and a.get('body')}
     for g in gaps(hall, root, code):
-        if g['node'].startswith('TL-') and g['taught_on_page']:
+        if g['taught_on_page']:
             continue
-        out.append(_f('G4', 'block', g['lp'], f'硬先備 {g["node"]} {g["name"]} 超過程度地板（{g["why"]}），頁面沒有當場補'))
+        if g['kind'] == '超出':
+            out.append(_f('G4', 'block', g['lp'], f'硬先備 {g["node"]} {g["name"]} 超過程度地板（{g["why"]}），頁面沒有當場補'))
+        else:
+            out.append(_f('G4', 'warn', g['lp'], f'硬先備 {g["node"]} {g["name"]} 地板的學生不一定學過（{g["why"]}），頁面沒有當場補'))
     # G5 深度上限
     dmax = cfg['checks'].get('depth_max')
     for lid in nodes:
@@ -669,7 +688,7 @@ def spec_packet(hall: str, u: str, root: Path = ROOT) -> str:
         page = _page_of(hall, root)
         for tid in tids:
             al = next((a for a in tl.get(tid, {}).get('aliases', []) if a.get('page') == page), {})
-            out.append(f'- {tid} {tl[tid]["name"]}：{(al.get("help") or {}).get("body", "") if isinstance(al.get("help"), dict) else al.get("body", "")}')
+            out.append(f'- {tid} {tl[tid]["name"]}：{al.get("body", "")}')
         out.append('')
     cards = [c for c in h.cards.values() if any(p.startswith(u + '.') for p in c.used_in)]
     out.append('## 事實卡（真實數據只能從這裡帶）\n')
@@ -745,6 +764,104 @@ def _source_ok(v: dict, h, unit_cards: list) -> tuple[str, str] | None:
                 return 'warn', f'情境數字 {v["value"]} 和事實卡 {hit[0]} 的數字一樣：是真實數據就改成引用那張卡'
         return None
     return 'block', '來源要寫事實卡代號、教學值、頁面參數或「情境」'
+
+
+SOLVE_GUIDE = """\
+# 盲解包：量測題（{hall}，{n} 題）
+
+你是解題的人，看不到正解、也看不到出題的人怎麼想。請像一個認真、學過這一館的高一生那樣，**只看題目**把每一題做出來，
+同時當審題的人：題目本身有問題就寫在 issue。
+
+- 選擇題：answer 寫你選的選項序號（0 起算）。填數字的題：answer 寫數值，unit 寫單位（題目指定的單位）。
+- sure：你對自己答案的把握（高／中／低）。
+- issue：題目有問題才寫，一句話；沒有就空字串。要看的問題：
+  看不懂或有兩種讀法；兩個選項都對、或沒有一個對；條件不夠、要用題目以外的知識；
+  超出高一（要用到沒教的數學）；其實主要在考閱讀、計算量或背景知識，不是在考題目想考的那件事；
+  題目自己透露答案（提示、選項長短明顯不同）。
+- 學生手上的計算機只有 e^(、ln(、√(、×10^ 四個鍵。頁面教過的工具列在最後。
+
+只回 JSON（寫進 {out}），不要其他文字：
+{{"<題號>": {{"answer": 0, "unit": "", "sure": "高", "issue": ""}}, …}}
+
+"""
+
+
+def solve_items(hall: str, root: Path = ROOT, only: list[str] | None = None) -> list[dict]:
+    """量測題拿掉正解、說明、算式、誘答標註：盲解用。題號＝學習點.m序號。"""
+    out = []
+    for lid, n in sorted(lps(hall, root).items()):
+        if only and n['unit'] not in only:
+            continue
+        for k, it in enumerate(n.get('measure') or []):
+            out.append({'id': f'{lid}.m{k}', 'lp': lid, 'level': it.get('level'), 'scene': it.get('scene', ''),
+                        'ask': it.get('ask', ''), 'options': it.get('options') or [],
+                        'unit': '' if it.get('options') else it.get('unit', '')})
+    return out
+
+
+def solve_packet(hall: str, root: Path = ROOT, only: list[str] | None = None, out: str = 'answers.json') -> str:
+    items = solve_items(hall, root, only)
+    lines = [SOLVE_GUIDE.format(hall=hall, n=len(items), out=out), '## 題目\n']
+    for x in items:
+        lines.append(f'### {x["id"]}（{x["level"]}）')
+        if x['scene']:
+            lines.append(x['scene'])
+        lines.append(x['ask'])
+        if x['options']:
+            lines += [f'  ({j}) {o}' for j, o in enumerate(x['options'])]
+        else:
+            lines.append(f'  填數字（單位：{x["unit"] or "無"}）')
+        lines.append('')
+    page = _page_of(hall, root)
+    lines.append('## 頁面教過的工具\n')
+    for tid, t in sorted(tools(root).items()):
+        al = next((a for a in t['aliases'] if a.get('page') == page), None)
+        if al:
+            lines.append(f'- {t["name"]}：{al.get("body", "")}')
+    return '\n'.join(lines) + '\n'
+
+
+def solve_compare(hall: str, answers: dict, root: Path = ROOT, by: str = '') -> dict:
+    """盲解的答案對正解：對不上、或解題的人說題目有問題的，列出來回頭改題（或送判準）。"""
+    from . import calc
+    mc = (spec(root).get('measure') or {})
+    tol = mc.get('solve_rel', 0.10)                       # 頁面的填數字容許 ±10%
+    nodes = lps(hall, root)
+    rows = []
+    for x in solve_items(hall, root):
+        it = nodes[x['lp']]['measure'][int(x['id'].rsplit('.m', 1)[1])]
+        a = answers.get(x['id'])
+        r = {'id': x['id'], 'level': x['level'], 'ask': x['ask']}
+        if a is None:
+            r['result'] = '沒答'
+        elif x['options']:
+            r['key'], r['got'] = it['answer'], a.get('answer')
+            r['result'] = '一致' if a.get('answer') == it['answer'] else '不一致'
+        else:
+            try:
+                got = float(a.get('answer'))
+                gu = unit_of(a.get('unit')) or unit_of(it.get('unit')) or 'dimensionless'
+                got = float(calc.Q_(got, gu).to(unit_of(it.get('unit')) or 'dimensionless').magnitude)
+            except Exception:  # noqa: BLE001
+                got = None
+            r['key'], r['got'] = it['answer'], got
+            if got is None:
+                r['result'] = '不一致'
+            else:
+                d = abs(got - it['answer']) / max(abs(it['answer']), 1e-12)
+                r['result'] = '一致' if d <= tol else '不一致'
+                if r['result'] == '一致' and d > mc.get('answer_rel', 0.02):
+                    r['note'] = f'差 {d:.0%}：頁面容許內，但估法不同'
+        if a:
+            r['sure'] = a.get('sure', '')
+            if (a.get('issue') or '').strip():
+                r['issue'] = a['issue'].strip()
+        rows.append(r)
+    c = Counter(r['result'] for r in rows)
+    return {'hall': hall, 'by': by, 'total': len(rows), 'counts': dict(c),
+            'mismatch': [r for r in rows if r['result'] == '不一致'],
+            'issues': [r for r in rows if r.get('issue')],
+            'missing': [r['id'] for r in rows if r['result'] == '沒答'], 'rows': rows}
 
 
 def check_measures(hall: str, root: Path, nodes: dict, U: dict, cfg: dict) -> list[dict]:

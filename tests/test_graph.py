@@ -37,12 +37,18 @@ def test_spec_check_blocks_until_measure_items_exist(sandbox):
 def test_gaps_reproduce_sim100(clean_root):
     """試點的通過標準：圖譜自己標出 dB 與 e 的次方是高一生的硬先備缺口。"""
     g = graph.gaps('quantum', clean_root)
-    by = {}
+    by, kind = {}, {}
     for x in g:
         by.setdefault(x['node'], set()).add(x['unit'])
-    assert set(by) == {'TL-0007', 'TL-0005'}
+        kind[x['node']] = x['kind']
+    assert {'TL-0007', 'TL-0005'} <= set(by)
     assert by['TL-0007'] == {'u4'}                 # 微波控制
     assert 'u7' in by['TL-0005']                   # 編譯
+    # 2026-12-15 核對 108 課綱：e 在數B（高二）才教 → 超出；分貝課綱條文沒有、手冊建議在高一常用對數當例子 → 不保證
+    assert kind['TL-0005'] == '超出' and kind['TL-0007'] == '不保證'
+    # 核對時多抓到的：E = hf 的必修物理排在高一或高二，各校不同 → 不保證（頁面有工具卡）
+    assert set(by) - {'TL-0007', 'TL-0005'} <= {'TL-0002', 'ST-0002'}
+    assert all(x['taught_on_page'] for x in g)
     # 單元 6 的 ln 題目把值給了：不算硬用到，所以不是缺口（sim100 也沒有說它最低）
     assert not [x for x in g if x['node'] == 'TL-0004']
 
@@ -286,3 +292,21 @@ def test_spec_packet_lists_each_lp(clean_root):
     assert all(k in s for k in nodes)
     assert '不要重複' in s and 'calc' in s and 'distractors' in s
     assert 'F-QC-' in s                           # 單元用到的事實卡與數字
+
+
+def test_blind_solve_packet_and_compare(sandbox):
+    """盲解包不帶正解；對答案時，選錯、差超過 10%、或說題目有問題的，都列出來。"""
+    _measure_findings(sandbox, GOOD_MEASURE)
+    s = graph.solve_packet('quantum', sandbox, ['u7'])
+    assert 'LP-QC-0803.m1' in s and '約 37%' in s
+    assert 'exp(-n*p)' not in s and 'M1' not in s and '200 × 0.005' not in s     # 沒有算式、迷思、說明
+    ans = {'LP-QC-0803.m0': {'answer': 36.0, 'unit': '%'},                       # 差 2%：一致
+           'LP-QC-0803.m1': {'answer': 2, 'issue': '「最接近」：0% 也說得通'},
+           'LP-QC-0803.m2': {'answer': 0}}
+    r = graph.solve_compare('quantum', ans, sandbox)
+    by = {x['id']: x for x in r['rows'] if x['id'].startswith('LP-QC-0803')}
+    assert by['LP-QC-0803.m0']['result'] == '一致' and by['LP-QC-0803.m2']['result'] == '一致'
+    assert [x['id'] for x in r['mismatch']] == ['LP-QC-0803.m1']
+    assert [x['id'] for x in r['issues']] == ['LP-QC-0803.m1']
+    r = graph.solve_compare('quantum', {'LP-QC-0803.m0': {'answer': 0.25}}, sandbox)  # 寫成小數、單位沒寫：差太多
+    assert any(x['id'] == 'LP-QC-0803.m0' for x in r['mismatch'])
