@@ -195,3 +195,28 @@ def test_panel_handles_sample_cards_keyed_by_segment(sandbox):
     r = next(x for x in simulate.compare(b, A, B) if x['id'] == h4['id'])
     assert r['status'] == 'A、B 不一致'
     assert simulate._say(h4, B['answers'][h4['id']], r['B']).startswith('第 1 段「fix」、第 2 段「ok」')
+
+
+def test_proxy_answers_internal_cards_under_owner_principle(sandbox):
+    """內部裁決代答：代答包附原則與兩位模擬專家的答案，本人答過的卡不代答；匯入走內部層，名字標明是代答。"""
+    d = simulate.sim_dir('calib-001', sandbox)
+    d.mkdir(parents=True)
+    (d / 'claude.json').write_text(json.dumps(_answers(lambda c: BASE[c]), ensure_ascii=False))
+    (d / 'gemini.json').write_text(json.dumps(_answers(lambda c: {'c3': '要改', 'c5': '要改'}.get(c, BASE[c])), ensure_ascii=False))
+    r = simulate.panel(['calib-001'], sandbox, at='2026-12-15')
+    b = expert.load_batch(r['internal'], sandbox)
+    ids = {c['id'] for c in b['cards']}
+    assert {'c3', 'c5'} <= ids
+    cfg = {'active': True, 'by': 'Claude（代敬欽・嚴格）', 'for': '敬欽', 'principle': '嚴格：選嚴謹、嚴格、周全的那個做法'}
+    pk = simulate.proxy_packet(b, sandbox, skip={'c5'}, cfg=cfg)
+    assert '嚴格：選嚴謹、嚴格、周全的那個做法' in pk and '拿不準是硬還是軟時，選硬' in pk
+    assert '## c3' in pk and '## c5' not in pk and '模擬專家 B（Gemini）選「要改」' in pk
+    res = {'by': cfg['by'], 'answers': {'c3': {'answer': '要改', 'reason': '從嚴'}, 'zz': {'answer': '對'},
+                                         'c5': {'answer': '不存在的選項', 'reason': ''}}}
+    doc = simulate.proxy_doc(b, res)
+    assert set(doc['ans']) == {'c3'} and set(doc['bad']) == {'zz', 'c5'}
+    ri = expert.import_answers(b, doc, cfg['by'], '2026-12-15', sandbox, tier='internal', timed=False)
+    assert ri['tier'] == 'internal'
+    pre = {p['id']: p for p in yamlio.read(sandbox / 'rules/precedents.yaml')}
+    assert pre['P-calib-001-c3']['by'] == cfg['by'] and pre['P-calib-001-c3']['status'] == '暫定'
+    assert not any(t['by'] == cfg['by'] for t in _times(sandbox))           # 代答不是真人：不記作答時間

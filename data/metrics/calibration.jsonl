@@ -88,3 +88,4 @@
 {"batch": "decide-semi", "card": "semi-R9", "item": null, "type": "choose", "hall": "semi", "category": "", "rule_kind": "", "agent": null, "expert": "2", "agree": null, "unsure": false, "by": "sim:gemini", "tier": "sim", "at": "2026-12-14"}
 {"batch": "decide-semi", "card": "semi-R10", "item": null, "type": "choose", "hall": "semi", "category": "", "rule_kind": "", "agent": null, "expert": "2", "agree": null, "unsure": false, "by": "sim:gemini", "tier": "sim", "at": "2026-12-14"}
 {"batch": "decide-semi", "card": "semi-R11", "item": null, "type": "choose", "hall": "semi", "category": "", "rule_kind": "", "agent": null, "expert": "2", "agree": null, "unsure": false, "by": "sim:gemini", "tier": "sim", "at": "2026-12-14"}
+{"batch": "graph-001", "card": "r2", "item": null, "type": "rule", "hall": "quantum", "category": "先備規則", "rule_kind": "", "agent": "", "expert": "要改", "agree": false, "unsure": false, "by": "敬欽", "tier": "internal", "at": "2026-12-15"}

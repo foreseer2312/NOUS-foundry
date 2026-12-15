@@ -1,0 +1,32 @@
+- by: 敬欽
+  tier: internal
+  at: '2026-12-15'
+  uid: ''
+  ans:
+    graph-001:r2:
+      v: 要改
+  sec: {}
+  summary:
+    answered:
+    - graph-001:r2
+    unanswered:
+    - e4
+    - e7
+    - e12
+    - e13
+    - r1
+    - graph-002:r2
+    - r3
+    - r4
+    - r5
+    - g8
+    - g11
+    - g12
+    - g13
+    - g14
+    unsure: []
+    rules: []
+    teaching: []
+    changes: []
+    decided:
+    - GR-04：要改

@@ -236,9 +236,36 @@ def cmd_expert(args):
             print(f'暫定的{label} {len(p[k])}：' + '、'.join(p[k]))
     elif args.action == 'sim':
         from . import simulate
-        if not args.ids or args.ids[0] not in ('export', 'gemini', 'panel'):
-            raise SystemExit('用法：foundry expert sim export|gemini|panel <批次>…')
+        if not args.ids or args.ids[0] not in ('export', 'gemini', 'panel', 'proxy'):
+            raise SystemExit('用法：foundry expert sim export|gemini|panel|proxy <批次>…')
         step, bids = args.ids[0], args.ids[1:] or ['calib-001', 'decide-quantum', 'decide-semi']
+        if step == 'proxy':                 # 內部裁決由 Claude 代答（rules/recheck.yaml 的 internal_proxy）
+            cfg = simulate.proxy()
+            if not cfg:
+                raise SystemExit('internal_proxy 沒開：內部裁決請本人作答')
+            skip = set(filter(None, (args.skip or '').split(',')))
+            for bid in bids:
+                b = expert.load_batch(bid)
+                d = simulate.sim_dir(bid)
+                d.mkdir(parents=True, exist_ok=True)
+                if not args.file:
+                    (d / 'proxy-packet.md').write_text(simulate.proxy_packet(b, skip=skip, cfg=cfg), encoding='utf-8')
+                    print(f'{bid}：{len(b["cards"]) - len(skip & {c["id"] for c in b["cards"]})} 張 → '
+                          f'{(d / "proxy-packet.md").relative_to(ROOT)}；代答寫到 {(d / "proxy.json").relative_to(ROOT)} 後加 --file 匯入')
+                    continue
+                res = json.loads(Path(args.file).read_text(encoding='utf-8'))
+                doc = simulate.proxy_doc(b, res)
+                for cid in skip:
+                    doc['ans'].pop(cid, None)
+                if doc['bad']:
+                    print(f'  格式不對、沒匯入：{"、".join(doc["bad"])}')
+                r = expert.import_answers(b, doc, cfg['by'], args.at or '', tier='internal', timed=False)
+                print(f'{bid}｜{cfg["by"]}（內部・代答）：答了 {len(r["answered"])} 張、不確定 {len(r["unsure"])} 張')
+                for k, label in (('rules', '規則'), ('teaching', '教學值'), ('changes', '變更單'), ('decided', '決策卡結案'),
+                                 ('kept', '外部專家已答、沒蓋過去'), ('problems', '要處理')):
+                    if r[k]:
+                        print(f'  {label}：' + '；'.join(map(str, r[k])))
+            return
         if step == 'panel':
             r = simulate.panel(bids, at=args.at or '')
             for bid, x in r['batches'].items():
@@ -459,6 +486,19 @@ def cmd_graph(args):
         for g in graph.gaps(h, ROOT):
             print(f'{g["lp"]} {g["lp_name"]} ← {g["node"]} {g["name"]}（{g["kind"]}：{g["why"]}）'
                   + ('｜頁面有當場補' if g['taught_on_page'] else '｜頁面沒有補') + ('' if g['verified'] else '｜年級待核對'))
+    elif a == 'propose':
+        cards = graph.proposal_cards(h, ROOT)
+        if not cards:
+            print('proposals.yaml 沒有待判準的邊')
+            return 0
+        have = [p.stem for p in (ROOT / 'batches').glob('graph-*.yaml') if not p.stem.endswith('.answers')]
+        bid = args.batches[0] if args.batches else f'graph-{len(have) + 1:03d}'
+        p = graph.write_batch(bid, f'圖譜判準卡（起草量測題時提出的邊）', '領域專家', cards,
+                              '起草量測題時，有幾條邊看起來畫得太鬆或漏畫了，請判硬、軟或沒有關係', ROOT,
+                              intro={'purpose': '<b>這批卡是起草量測題時提出的邊。</b>每張卡附上這個學習點的驗收題；'
+                                                '請照「不會它，這一題做不做得出來」判硬、軟或沒有關係。'})
+        graph.mark_proposals(h, bid, cards, ROOT)
+        print(f'{len(cards)} 張 → {p.relative_to(ROOT)}；接著 expert sim export {bid}、兩位模擬專家盲答、graph panel {bid} --internal')
     elif a == 'panel':
         r = graph.panel(h, args.batches, ROOT)
         print(f'{r["cards"]} 張：兩位一致 {r["agree"]} 張已暫定套用；其他交內部裁決')
@@ -495,10 +535,12 @@ def main(argv=None):
     s.add_argument('--json'); s.add_argument('-v', '--verbose', action='store_true'); s.set_defaults(fn=cmd_quality)
     s = sub.add_parser('expert', help='專家作答頁（判準卡＋決策卡）')
     s.add_argument('action', choices=['build', 'import', 'stats', 'link', 'sim', 'provisional'])
-    s.add_argument('ids', nargs='*', help='build：批次（batches/*.yaml 或 decide-<館>）；import：批次 回覆檔；link：批次 slug；sim：export｜gemini｜panel 批次…')
+    s.add_argument('ids', nargs='*', help='build：批次（batches/*.yaml 或 decide-<館>）；import：批次 回覆檔；link：批次 slug；sim：export｜gemini｜panel｜proxy 批次…')
     s.add_argument('--hall'); s.add_argument('--by', help='回覆的人'); s.add_argument('--at', help='回覆日期'); s.add_argument('--json')
     s.add_argument('--tier', choices=['sim', 'internal', 'expert'], help='import：回覆的人屬於哪一層（預設依名字判斷）')
     s.add_argument('--reopen', action='store_true', help='provisional：MVP 時把暫定的決策卡放回待決定，交外部專家盲答')
+    s.add_argument('--file', help='sim proxy：代答結果（JSON），給了就匯入')
+    s.add_argument('--skip', help='sim proxy：本人已經答過、不代答的卡（逗號分隔）')
     s.set_defaults(fn=cmd_expert)
     s = sub.add_parser('change', help='變更單'); s.add_argument('action', choices=['propose', 'apply', 'export'])
     s.add_argument('--hall'); s.add_argument('--id'); s.add_argument('--file'); s.set_defaults(fn=cmd_change)
@@ -506,8 +548,8 @@ def main(argv=None):
     s = sub.add_parser('rollback', help='一鍵退版'); s.add_argument('hall'); s.add_argument('--to'); s.set_defaults(fn=cmd_rollback)
     s = sub.add_parser('report', help='儀表板'); s.add_argument('--out', default=str(ROOT / 'dist' / 'report.html')); s.set_defaults(fn=cmd_report)
     s = sub.add_parser('graph', help='知識圖譜：工具與起點、起草骨架、程式檢查、獨立重建、比對分流、缺口、模擬作答回存')
-    s.add_argument('action', choices=['tools', 'starts', 'skeleton', 'check', 'rebuild', 'snapshot', 'spec', 'compare', 'gaps', 'panel', 'settle', 'report', 'solve'])
-    s.add_argument('batches', nargs='*', help='panel／report：判準卡批次（例：graph-001 graph-002）；spec／solve：單元（例：u4 u7，預設全部）')
+    s.add_argument('action', choices=['tools', 'starts', 'skeleton', 'check', 'rebuild', 'snapshot', 'spec', 'compare', 'gaps', 'propose', 'panel', 'settle', 'report', 'solve'])
+    s.add_argument('batches', nargs='*', help='panel／report：判準卡批次（例：graph-001 graph-002）；propose：新批次代號（預設下一個 graph-00N）；spec／solve：單元（例：u4 u7，預設全部）')
     s.add_argument('--hall'); s.add_argument('--file', help='compare：重建結果檔（預設最新一份）'); s.add_argument('--json')
     s.add_argument('--internal', action='store_true', help='panel：意見不一的卡寫成內部裁決批次')
     s.add_argument('-v', '--verbose', action='store_true'); s.set_defaults(fn=cmd_graph)

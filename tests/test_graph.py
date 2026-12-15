@@ -330,3 +330,30 @@ def test_reviewed_warning_is_kept_as_info(sandbox):
     f = _measure_findings(sandbox, [it, *copy.deepcopy(GOOD_MEASURE[1:])])
     assert not any(x['code'] == 'G13' and x['level'] == 'warn' for x in f)
     assert any(x['code'] == 'G13' and '已確認：情境要兩句才完整' in x['msg'] for x in f)
+
+
+def test_proposals_become_blind_edge_cards_and_close_on_decide(sandbox):
+    """起草量測題時提出的邊 → 判準卡：卡上不標哪個是現狀；出卡標「已出卡」，判完標「已判」並改節點。"""
+    pp = sandbox / 'halls' / 'quantum' / 'graph' / 'proposals.yaml'
+    data = yamlio.read(pp)
+    for it in data['items']:
+        it['status'] = '待判準'
+        it.pop('card', None), it.pop('decided', None)
+    yamlio.write(pp, data)
+    cards = graph.proposal_cards('quantum', sandbox)
+    assert len(cards) == len(data['items'])
+    by = {c['graph']['proposal']: c for c in cards}
+    p1 = by['p1']
+    assert p1['graph']['from'] == 'LP-QC-0301' and p1['graph']['to'] == 'LP-QC-0203' and p1['options'] == graph.STRENGTH_OPTS
+    for c in cards:
+        v = c['ctx'].split('要判的邊')[1]                                            # 兩個看法的部分
+        assert '現在' not in v and 'GR-0' not in v and '提議' not in v and '目前' not in v
+    assert by['p5']['ctx'].count('看法') == 3                                    # 「硬或軟」：兩個提議的看法加上現狀
+    graph.write_batch('graph-009', 't', '領域專家', cards, 'h', sandbox)
+    graph.mark_proposals('quantum', 'graph-009', cards, sandbox)
+    assert not graph.proposal_cards('quantum', sandbox)                         # 出過卡的不重出
+    graph.decide('quantum', 'graph-009', p1, '硬', '理由', 'Claude（代敬欽・嚴格）', 'internal', sandbox, '2026-12-15')
+    e = next(e for e in graph.lps('quantum', sandbox)['LP-QC-0301']['prereqs'] if e['to'] == 'LP-QC-0203')
+    assert e['strength'] == '硬' and e['source'] == '判準' and e['judged']['tier'] == 'internal'
+    st = {it['id']: it for it in yamlio.read(pp)['items']}
+    assert st['p1']['status'] == '已判' and st['p1']['decided']['value'] == '硬' and st['p2']['status'] == '已出卡'

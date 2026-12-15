@@ -31,7 +31,7 @@ def pristine(root: Path) -> Path:
         p.unlink()
     for p in (root / 'batches').glob('internal-*.yaml'):
         p.unlink()
-    for name in ('rules/precedents.yaml', 'rules/calibrated.yaml', 'data/metrics/calibration.jsonl'):
+    for name in ('rules/precedents.yaml', 'rules/calibrated.yaml', 'data/metrics/calibration.jsonl', 'data/metrics/human_time.jsonl'):
         (root / name).unlink(missing_ok=True)
     for path in (root / 'halls').glob('*/decisions.yaml'):
         ds = yamlio.read(path, []) or []

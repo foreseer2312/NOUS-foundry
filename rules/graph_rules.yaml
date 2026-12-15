@@ -55,7 +55,7 @@ rules:
 - id: GR-04
   kind: 先備規則
   judge: 領域專家
-  status: 候選
+  status: 退回
   text: 判斷題（C）與找錯題（D）：要重算選項或說法裡的數字才分得出對錯時，算式用到的工具算硬先備
   why: 重建常把判斷題、找錯題的工具畫成沒有（當成看得出來就好）；起草畫成硬
   match:
@@ -68,6 +68,18 @@ rules:
   then:
     recompute: 硬
     else: 沒有
+  revise: ''
+  revise_proposed:
+    by: Claude（代敬欽・嚴格）
+    at: '2026-12-15'
+    why: 本人答「要改」沒附改寫；照本人原則「嚴格」代擬，本人可改
+    text: 判斷題（C）與找錯題（D）：不重算數字就分不出哪個對、哪個錯時，算式用到的工具算硬先備；錯處能靠概念或數字彼此對不上直接看出時，算軟先備（不是沒有）。每一版驗收題分開判，兩版不同時取較硬的那一版；拿不準算硬
+  decided:
+    batch: graph-001
+    card: r2
+    by: 敬欽
+    tier: internal
+    at: '2026-12-15'
 - id: GR-05
   kind: 程度規則
   judge: LXA

@@ -9,6 +9,16 @@ stand_in:
   by: claude
   since: '2026-12-15'
   why: Gemini 預付額度用完（HTTP 402），使用者決定暫時交給 Claude
+# 內部裁決代答：使用者（內部裁決者）測試期沒空時，內部裁決卡由 Claude 依使用者的原則代答。
+# 代答的回答記 tier: internal、by 標「代」，和使用者自己答的分得開；使用者之後要重答，只重做 by 帶「代」的。
+# 規則與決策照內部裁決的效力（暫定），MVP 時一樣交外部專家盲答複核。
+internal_proxy:
+  active: true
+  by: Claude（代敬欽・嚴格）
+  for: 敬欽
+  principle: 嚴格：選嚴謹、嚴格、周全的那個做法
+  since: '2026-12-15'
+  why: 使用者最近沒空，測試期由 Claude 代答內部裁決（使用者原話：現在只測試，Claude 答；掌握原則「嚴格」）
 gemini:
   model: gemini-3.8-flash        # 2026-12-12 改用：金鑰的專案已開付費。先前免費層級試過 2.5 Pro（不開放新使用者）、hydrogen（每天只有 20 次）
   key_env: GEMINI_API_KEY

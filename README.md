@@ -215,6 +215,7 @@ python -m foundry graph snapshot --hall quantum # 判準前存一份起草的邊
 python -m foundry graph compare --hall quantum  # 逐條比對並分流：自動通過／照規則／規則待確認／送判準／已判準
 python -m foundry expert sim export graph-001 graph-002          # 判準卡盲答包，給兩家模擬專家
 python -m foundry graph panel graph-001 graph-002 --hall quantum --internal  # 兩家答案一致的暫定套用，其他交內部裁決
+python -m foundry graph propose --hall quantum  # proposals.yaml 裡待判準的邊 → 下一批判準卡（卡上不標哪個看法是現狀）
 python -m foundry graph settle --hall quantum   # 兩家一致的邊標可信度中；暫定或確認的規則落到節點
 python -m foundry graph report graph-001 graph-002 --hall quantum --json graph/runs/quantum/report.json
 python -m foundry graph spec --hall quantum     # 補出貨規格的起草包：每個單元一份（格式、規則、學習點、驗收題、事實卡數字、教學值、原文）
@@ -296,6 +297,12 @@ python -m foundry graph solve --hall quantum --file graph/runs/quantum/solve/ans
   圖譜重建 `foundry graph rebuild`（每單元的 prompt 寫進重建檔，代答填 `lps`）。
   代答的結果都標 `stand_in`，作答頁標「模擬專家 B（claude（代 Gemini））」，一致率另記 `sim:claude-b`。
   代答和起草是同一家模型，「另一家」的獨立性變弱：兩邊一致仍只算暫定。加值後把 `active` 改成 false，再重跑標了 `stand_in` 的部分。
+- **內部裁決由 Claude 代答**（2026-12-15 起，測試期，本人沒空）：`rules/recheck.yaml` 的 `internal_proxy.active: true` 時，
+  內部裁決頁改由 Claude 照本人的原則（`principle`，現在是「嚴格：選嚴謹、嚴格、周全的那個做法」）代答：
+  `foundry expert sim proxy <批次> [--skip 本人答過的卡]` 出代答包（`sim/<批次>/proxy-packet.md`：卡、兩位模擬專家的答案、原則），
+  另一個 Claude 工作階段寫 `sim/<批次>/proxy.json`，再加 `--file` 匯入。匯入走內部層（暫定），名字記成 `Claude（代敬欽・嚴格）`，
+  不記作答時間（不是真人）；本人自己答過的卡不代答、不蓋過。「嚴格」落成五條：說法要有出處才算對、硬軟拿不準選硬、
+  規則有漏洞就要改並寫出整句改寫、決策選最周全的做法、每張都寫理由。本人回來後可以照名字找出代答的，逐張改。
 - **Gemini 金鑰放哪裡**（不要寫進 repo）：
   - GitHub 月排程：repo 的 Settings → Secrets and variables → Actions，新增 `GEMINI_API_KEY`。
   - Claude 雲端環境：環境設定的「網路密鑰」（Network secrets）存一筆，主機 `generativelanguage.googleapis.com`、標頭 `x-goog-api-key`、不加前綴；

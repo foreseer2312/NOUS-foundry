@@ -1345,6 +1345,49 @@ def edge_cards(hall: str, cmp: dict, root: Path = ROOT) -> list[dict]:
     return cards
 
 
+def proposal_cards(hall: str, root: Path = ROOT) -> list[dict]:
+    """halls/<館>/graph/proposals.yaml 裡「待判準」的邊 → 判準卡（和 edge_cards 同一種卡）。
+    兩個看法是「現在節點上的」與「提議的」，卡上不標哪個是現在的，模擬專家盲答時才不會偏向現狀。"""
+    import html as H
+    nodes, U = lps(hall, root), units(hall, root)
+    data = yamlio.read(root / 'halls' / hall / 'graph' / 'proposals.yaml', {}) or {}
+    key = {'先備': 'prereqs', '工具': 'tools', '起點': 'starts'}
+    cards = []
+    for i, p in enumerate([p for p in data.get('items') or [] if p.get('status') == '待判準'], 1):
+        n = nodes[p['from']]
+        du = U[n['unit']]
+        cur = next((e for e in n.get(key[p['kind']]) or [] if e['to'] == p['to']), None)
+        now = (cur or {}).get('strength', '無') if cur else '無'
+        now_why = (cur or {}).get('why', '') if cur else ''
+        want = [w for w in ('硬', '軟', '無') if w in p['want']] or ['軟']
+        views = [(now, now_why)] + [(w, (p.get('views') or {}).get(w, p['why'])) for w in want if w != now]   # views：卡上每個看法的理由（不寫就用 why）
+        views.sort(key=lambda v: '硬軟無'.find(v[0]))
+        say = lambda v: {'硬': '硬先備', '軟': '軟先備', '無': '沒有關係'}[v[0]] + (f'：{v[1]}' if v[1] else '')
+        ctx = (f'<p>學習點：<b>{H.escape(n["name"])}</b>（{n["type"]}）</p>' + _proof_html(du, n.get('proof') or [])
+               + f'<p>要判的邊：{H.escape(_name(p["to"], nodes, root))} → {H.escape(p["from"])}</p>'
+               + '<ul>' + ''.join(f'<li>看法 {k}　{H.escape(say(v))}</li>' for k, v in enumerate(views, 1)) + '</ul>')
+        what = _name(p['to'], nodes, root).split(' ', 1)[-1] if not p['to'].startswith('LP-') else nodes[p['to']]['name']
+        cards.append({'id': f'e{i}', 'type': 'choose', 'hall': hall, 'category': '依賴', 'to': '領域專家',
+                      'where': f'{du["title"]}（單元 {du["no"]}）｜{p["from"]}',
+                      'title': f'「{what}」是這個學習點的先備嗎？', 'ctx': ctx,
+                      'ask': f'不會「{what}」，這一題真的做不出來嗎？', 'options': STRENGTH_OPTS, 'recommend': '',
+                      'agent': {'says': ''}, 'graph': {'from': p['from'], 'to': p['to'], 'kind': p['kind'],
+                                                       'draft': now, 'rebuild': '/'.join(want), 'proposal': p['id']}})
+    return cards
+
+
+def mark_proposals(hall: str, bid: str, cards: list[dict], root: Path = ROOT) -> None:
+    """出了卡的提議標成「已出卡」，記下批次與卡號；判完由 decide 改成「已判」。"""
+    p = root / 'halls' / hall / 'graph' / 'proposals.yaml'
+    data = yamlio.read(p)
+    by = {c['graph']['proposal']: c['id'] for c in cards}
+    for it in data['items']:
+        if it['id'] in by:
+            it['status'] = '已出卡'
+            it['card'] = {'batch': bid, 'id': by[it['id']]}
+    yamlio.write(p, data)
+
+
 def rule_cards(hall: str, cmp: dict, judge: str, root: Path = ROOT, start: int = 1) -> list[dict]:
     """候選規則 → 確認規則卡；卡上列出這條規則會決定的邊（最多 8 條）。"""
     import html as H
@@ -1410,6 +1453,14 @@ def decide(hall: str, bid: str, card: dict, value: str, reason: str, by: str, ti
         node = nodes[g['from']]
         _set_edge(node, g['kind'], g['to'], {'硬': '硬', '軟': '軟', '無': '無'}[value], reason, mark)
         _save_node(hall, node, root)
+        if g.get('proposal'):
+            pp = root / 'halls' / hall / 'graph' / 'proposals.yaml'
+            data = yamlio.read(pp)
+            for it in data['items']:
+                if it['id'] == g['proposal']:
+                    it['status'] = '已判'
+                    it['decided'] = {'value': value, 'by': by, 'tier': tier, 'at': at}
+            yamlio.write(pp, data)
         return f'{g["from"]} ← {g["to"]}：{value}'
     if card.get('graph_rule'):
         p = root / 'rules' / 'graph_rules.yaml'

@@ -608,18 +608,21 @@ def _reverify(c: dict, root: Path, report: dict) -> None:
 
 
 def import_answers(b: dict, doc: dict, by: str, at: str = '', root: Path = ROOT, tier: str | None = None,
-                   apply: bool = True, record: bool = True) -> dict:
+                   apply: bool = True, record: bool = True, timed: bool = True) -> dict:
     """把一個人的回覆寫回 Git。重複匯入同一個人的同一批不會重複開變更單、不會重複記時間。
 
     tier：sim 模擬專家／internal 內部／expert 外部專家（預設依 by 判斷）。不是外部專家的回答都是「暫定」：
     判例標暫定、規則標 provisional、決定與變更單記下層級，而且不蓋掉外部專家已經給的結論。
     apply=False：只記一致率與回覆原文，不寫判例、規則、決定、變更單（模擬專家 A、B 各自的答案）。
     record=False：不記一致率（A、B 已經各記一次，三方一致的套用不重複算）。
+    timed=False：不記作答時間（代答的不是真人，例如 Claude 代內部裁決）。
     借來的卡（origin）把判例與一致率記回原批。
     """
     at = (at or dt.date.today().isoformat())[:10]
     tier = tier or tier_of(by, root)
     spec = tier_spec(tier, root)
+    if not timed:
+        spec = dict(spec, time=False)
     official = tier == 'expert'
     who = f'{TIER_WORD.get(tier, "專家")}（{by}）'
     raw = doc.get('ans') or {}
@@ -802,7 +805,8 @@ def import_answers(b: dict, doc: dict, by: str, at: str = '', root: Path = ROOT,
     if spec.get('time', True):
         times = [{'hall': c.get('hall', ''), 'id': f'{origin(c)}/{cid}', 'batch': origin(c), 'kind': c['type'],
                   'n_items': len(c.get('items', [])) or 1, 'seconds': secs.get(cid), 'by': by, 'tier': tier, 'at': at}
-                 for cid, c in cards.items() if cid != '_ans' and cid in report['answered'] and c['type'] not in DECIDE_TYPES]
+                 for cid, c in cards.items() if cid != '_ans' and cid in report['answered'] and c['type'] not in DECIDE_TYPES
+                 and isinstance(secs.get(cid), (int, float))]                                # 沒量到秒數的不記
         _replace_rows(mdir / 'human_time.jsonl', times, by, ('id',))
     ap = _answers_path(b['id'], root)
     log = [x for x in (yamlio.read(ap, []) or []) if x.get('by') != by]

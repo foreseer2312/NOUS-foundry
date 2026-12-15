@@ -433,3 +433,56 @@ def write_internal(include: dict, decisions: list[str], notes: dict, root: Path 
             'include': include, 'decisions': decisions, 'note_label': '兩位模擬專家的答案（各自盲答）', 'notes': notes}
     yamlio.write(root / 'batches' / f'{bid}.yaml', data)
     return bid
+
+# ---------- 內部裁決代答（rules/recheck.yaml 的 internal_proxy）----------
+PROXY_GUIDE = """# 內部裁決代答包：{title}（{n} 張）
+
+你代替內部裁決者（{who}）回答這一批卡。這些卡是兩位模擬專家各自盲答、意見不一的；每張卡下面附了兩位的答案與理由。
+{who}的原則：**{principle}**。照這個原則裁決：
+
+1. **正確性從嚴**：說法要有出處、數字要對得上才算「對」；拿不準的事實不硬答，判準卡答「不確定」、決策卡答 "?"（留給 MVP 的外部專家）。
+2. **先備強度從嚴**：拿不準是硬還是軟時，選硬（寧可多標一個缺口，不漏標）；但「沒有」的邊不要硬塞。
+3. **規則從嚴**：規則要寫到邊界清楚、例外明列；有漏洞、會誤判、或說不清楚哪些情況適用的，答「要改」，reason 寫你會怎麼改寫（完整的一句規則）。
+4. **決策從周全**：在選項裡選最嚴謹、最周全的做法（例：不倚賴地板以外的工具；要補台階就補；兩種方法都教、驗收用比較嚴的那種）；不為了省事選比較鬆的。
+5. 每張卡都要寫 reason（一兩句，說為什麼這樣判；兩位模擬專家誰對、哪裡不夠嚴）。不要只照抄其中一位。
+
+全部存成 JSON：{{"by": "{by}", "answers": {{"<編號>": {{"answer": …, "reason": "…", "confidence": "高|中|低"}}}}}}
+
+"""
+
+
+def proxy() -> dict | None:
+    from . import recheck
+    s = recheck.load_rules('recheck', ROOT).get('internal_proxy') or {}
+    return s if s.get('active') else None
+
+
+def proxy_packet(b: dict, root: Path = ROOT, skip: set | None = None, cfg: dict | None = None) -> str:
+    """內部裁決代答包：盲答包的內容，再加上每張卡兩位模擬專家的答案（內部裁決者本來就看得到）與原則。"""
+    cfg = cfg or proxy() or {}
+    cards = [c for c in b['cards'] if c['id'] not in (skip or set())]
+    head = PROXY_GUIDE.format(title=b.get('title', b['id']), n=len(cards), who=cfg.get('for', '內部裁決者'),
+                              principle=cfg.get('principle', ''), by=cfg.get('by', 'proxy'))
+    parts = []
+    for c in cards:
+        p = card_packet(c, root)
+        note = html_text(c.get('note', ''))
+        parts.append(f'## {p["id"]}\n\n回答格式：{p["format"]}\n\n```\n{card_text(p)}\n```'
+                     + (f'\n\n{c.get("note_label", "兩位模擬專家的答案")}：\n\n{note}' if note else ''))
+    return head + '\n\n'.join(parts) + '\n'
+
+
+def proxy_doc(b: dict, res: dict) -> dict:
+    """代答的 JSON → 作答頁的格式（走和真人一樣的匯入）。格式不對的卡列在 bad。"""
+    cards = {c['id']: c for c in b['cards']}
+    ans, bad = {}, []
+    for cid, a in (res.get('answers') or {}).items():
+        if cid not in cards:
+            bad.append(cid)
+            continue
+        v = to_page(cards[cid], a)
+        if v is None:
+            bad.append(cid)
+        else:
+            ans[cid] = v
+    return {'ans': ans, 'by': res.get('by', ''), 'bad': bad}
