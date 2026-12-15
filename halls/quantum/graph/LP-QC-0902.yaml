@@ -49,7 +49,7 @@ measure:
   scene: 一台傳統電腦每秒能檢查 2 × 10⁸ 個選項。
   ask: 把 3 × 10¹⁰ 個選項全部檢查完，要幾秒？
   answer: 150
-  unit: s
+  unit: 秒
   vars:
     cps:
       value: 200000000.0
@@ -68,7 +68,7 @@ measure:
   - 約 157 秒
   - 約 200 秒
   answer: 1
-  unit: s
+  unit: 秒
   vars:
     n:
       value: 40000000000.0

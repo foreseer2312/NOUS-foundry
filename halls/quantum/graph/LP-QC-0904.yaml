@@ -42,7 +42,7 @@ measure:
   - 站不住：應該約 10 秒
   - 站不住：應該約 10⁴ 秒
   answer: 1
-  unit: s
+  unit: 秒
   vars:
     n:
       value: 500000.0
@@ -64,7 +64,7 @@ measure:
   scene: 報告寫：「N = 3 × 10¹⁵，傳統電腦平均試一半、每秒 10⁹ 次，約 1.5 × 10⁶ 秒，也就是約 1.5 年。」
   ask: 傳統電腦實際大約要跑幾天？
   answer: 17.4
-  unit: day
+  unit: 天
   vars:
     n:
       value: 3000000000000000.0

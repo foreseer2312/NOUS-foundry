@@ -714,8 +714,11 @@ def spec_packet(hall: str, u: str, root: Path = ROOT) -> str:
 def unit_of(u: str | None) -> str | None:
     """題目寫的單位 → Pint 的單位；個、顆、次這類量詞與空白都是無因次。"""
     u = (u or '').strip()
-    if not u or re.fullmatch(r'[個顆次步道條層倍輪人天年]+', u):
+    if not u or re.fullmatch(r'[個顆次步道條層倍輪人台]+', u):
         return None
+    for zh, en in (('毫秒', 'ms'), ('微秒', 'us'), ('奈秒', 'ns'), ('秒', 's'), ('分鐘', 'min'), ('小時', 'hour'),
+                   ('天', 'day'), ('年', 'year')):
+        u = u.replace(zh, en)
     return u.replace('μ', 'u').replace('µ', 'u').replace('Ω', 'ohm').replace('%', 'percent')
 
 
