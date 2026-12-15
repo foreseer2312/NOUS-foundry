@@ -1,0 +1,36 @@
+id: LP-QC-0102
+name: 算得出 n 個量子位元要幾個數字、佔多少記憶體
+type: 能力指標
+hall: quantum
+unit: u0
+target: B
+origin:
+  target: u0.targets.B
+  text: 量到 0 或 1 的機率；n 個量子位元要幾個數字、佔多少記憶體
+proof:
+- u0.proof[0].items.B
+- u0.proof[1].items.B
+floor: 高一
+prereqs:
+- to: LP-QC-0101
+  strength: 軟
+  why: 知道疊加時每一種組合都帶一個振幅，比較知道為什麼是 2ⁿ；只會套 2ⁿ 也算得出來
+  source: 起草
+  conf: 低
+tools:
+- to: TL-0001
+  strength: 硬
+  why: 2³⁰ ≈ 1.07 × 10⁹、換成 GB，要會 10 的次方與單位換算
+  source: 起草
+  conf: 低
+starts: []
+backbone:
+- PR-05
+- WY-02
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'
+note: 目標 B 寫了兩件事（機率；數字與記憶體），兩版驗收都只驗後一件；「量到 0 或 1 的機率」只在 D 的第一版出現，列缺驗收

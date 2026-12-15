@@ -1,0 +1,13 @@
+# 知識骨幹：五條共同原理、四種做事方式（固定清單，改動要 LXA 決定）
+# 名稱抄自序章頁面的 PR、WT（sources/prototypes/v3_opening.html）；頁面上的單元用 bb.pr、bb.wt 標
+principles:
+  PR-01: {name: 能量與熱, key: heat}
+  PR-02: {name: 誤差與回饋, key: fb}
+  PR-03: {name: 力與運動, key: motion}
+  PR-04: {name: 波, key: wave}
+  PR-05: {name: 機率與統計, key: prob}
+ways:
+  WY-01: {name: 追查原因, key: trace}
+  WY-02: {name: 推估極限, key: est}
+  WY-03: {name: 設計取捨, key: design}
+  WY-04: {name: 判讀數據, key: read}

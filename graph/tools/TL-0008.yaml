@@ -1,0 +1,16 @@
+id: TL-0008
+name: 莫耳與密度
+aliases:
+- page: semi_v3
+  hall: semi
+  code: T2
+  body: 莫耳數 = 質量 ÷ 原子量；質量 = 密度 × 體積。一莫耳 = 6.02 × 10²³ 個。
+  help:
+    q: 14 g 的矽（原子量 28.09）大約是幾莫耳？
+    ans: 0.5
+    unit: mol
+  check:
+    q: 56 g 的矽（原子量約 28）是幾莫耳？
+    ans: 2
+    unit: mol
+needs: []

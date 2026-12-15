@@ -1,0 +1,12 @@
+id: ST-0003
+name: 歐姆定律：電阻 = 電壓 ÷ 電流
+aliases:
+- page: quantum_v3
+  hall: quantum
+  unit: u2
+  q: 一個元件兩端的電壓是 1 V，流過 0.2 A 的電流。它的電阻是多少？
+  options:
+  - 0.2 Ω
+  - 5 Ω
+  - 20 Ω
+  answer: 1

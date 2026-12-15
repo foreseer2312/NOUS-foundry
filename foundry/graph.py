@@ -1,0 +1,1097 @@
+"""知識圖譜產線：學習點、工具、起點、骨幹與先備關係。
+
+事實卡管「內容對不對」，圖譜管「先學什麼、學會了什麼」。三階段沿用正確性產線：
+  產製  skeleton：從內容快照攤平每個單元的目標、驗收題、工具、起點與骨幹，交給 Agent 起草（halls/<館>/graph/）
+        tools／starts：工具與起點節點由程式從頁面原始碼產生，跨館同名的工具自動合併，其餘列合併建議
+  審核  check：七項程式檢查（繞圈、孤立、規格、地板、深度、工具覆蓋、代號唯一）＋驗收對應
+        rebuild：另一家模型只拿單元原文與節點清單，不看草稿的邊，自己畫一次先備
+        compare：兩張圖逐條比對 → 自動通過／送判準（強度、有沒有）；規則庫有判例的照判例
+        cards：送判準的邊與顆粒度、地板問題做成判準卡批次（batches/graph-<編號>.yaml）
+  維護  gaps：沿硬先備找出超過程度地板的工具與起點（給學習引擎補先備、給 Fab 看缺口）
+規格與門檻在 rules/graph.yaml；課綱與年級在國家設定檔 country/<國>.yaml；判準回存的規則在 rules/graph_rules.yaml。
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import re
+import subprocess
+from collections import Counter, defaultdict
+from difflib import SequenceMatcher
+from pathlib import Path
+
+from . import yamlio
+from .extract import _literal
+from .model import ROOT, load_config, load_hall, load_rules
+
+UNIT_NO = lambda uid: int(uid[1:]) + 1          # u4 → 單元 5（頁面上的編號）
+
+
+# ---------- 讀取 ----------
+def spec(root: Path = ROOT) -> dict:
+    return load_rules('graph', root)
+
+
+def country(code: str = 'tw', root: Path = ROOT) -> dict:
+    return yamlio.read(root / 'country' / f'{code}.yaml', {}) or {}
+
+
+def backbone(root: Path = ROOT) -> dict:
+    return yamlio.read(root / 'graph' / 'backbone.yaml', {}) or {}
+
+
+def _dir(p: Path) -> dict[str, dict]:
+    out = {}
+    for f in sorted(p.glob('*.yaml')):
+        d = yamlio.read(f)
+        if isinstance(d, dict) and d.get('id'):
+            out[d['id']] = d
+    return out
+
+
+def tools(root: Path = ROOT) -> dict[str, dict]:
+    return _dir(root / 'graph' / 'tools')
+
+
+def starts(root: Path = ROOT) -> dict[str, dict]:
+    return _dir(root / 'graph' / 'starts')
+
+
+def lps(hall: str, root: Path = ROOT) -> dict[str, dict]:
+    return _dir(root / 'halls' / hall / 'graph')
+
+
+def graph_rules(root: Path = ROOT) -> dict:
+    return yamlio.read(root / 'rules' / 'graph_rules.yaml', {}) or {}
+
+
+def hall_code(hall: str, root: Path = ROOT) -> str:
+    return (yamlio.read(root / 'halls' / hall / 'hall.yaml', {}) or {}).get('code', hall.upper())
+
+
+def _content(hall: str, page: str, root: Path) -> dict:
+    return json.loads((root / 'halls' / hall / 'content' / f'{page}.json').read_text(encoding='utf-8'))
+
+
+def _page_of(hall: str, root: Path) -> str:
+    """一館的 V3 頁面（圖譜以 V3 為準）。"""
+    for k, v in load_config(root)['pages'].items():
+        if v.get('hall') == hall and k.endswith('_v3'):
+            return k
+    raise KeyError(f'{hall} 沒有 V3 頁面')
+
+
+def _js(lit: str) -> object:
+    """頁面原始碼裡的 JS 字面值 → Python（交給 node 求值，字串裡的引號、跳脫都照 JS 規則）。"""
+    r = subprocess.run(['node', '-e', "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>"
+                        "process.stdout.write(JSON.stringify((0,eval)('('+s+')'))))"],
+                       input=lit, capture_output=True, text=True, check=True)
+    return json.loads(r.stdout)
+
+
+def page_tools(page: str, root: Path = ROOT) -> dict[str, dict]:
+    """頁面的工具卡：代號 → {name, body, help, check}。help 是補給卡上的練習題，check 是單元開頭的工具檢查題。"""
+    src = (root / load_config(root)['pages'][page]['file']).read_text(encoding='utf-8')
+    lits = {k: _literal(src, k) for k in ('TOOLNAME', 'TOOLHELP', 'TOOLITEMS')}
+    if not lits['TOOLNAME']:
+        return {}
+    names, helps = _js(lits['TOOLNAME']), _js(lits['TOOLHELP'] or '{}')
+    checks = {x['tool']: x for x in _js(lits['TOOLITEMS'] or '[]')}
+    out = {}
+    for code, full in names.items():
+        h = helps.get(code, {})
+        c = checks.get(code, {})
+        out[code] = {'name': re.sub(r'^T\d+\s*', '', full), 'body': h.get('body', ''),
+                     'help': {k: h[k] for k in ('q', 'ans', 'unit') if k in h},
+                     'check': {k: c[k] for k in ('q', 'ans', 'unit') if k in c}}
+    return out
+
+
+# ---------- 相似度（跨館合併、代號唯一） ----------
+def _norm(s: str) -> str:
+    return re.sub(r'[\s，。、：；（）()「」『』,.:;!?！？\-−–—=×÷+]+', '', s or '')
+
+
+def similarity(a: str, b: str) -> float:
+    """字元二元組的 Jaccard 與 SequenceMatcher 取大者：短名稱看字面、長敘述看共用片語。"""
+    a, b = _norm(a), _norm(b)
+    if not a or not b:
+        return 0.0
+    bg = lambda s: {s[i:i + 2] for i in range(len(s) - 1)} or {s}
+    A, B = bg(a), bg(b)
+    return round(max(len(A & B) / len(A | B), SequenceMatcher(None, a, b).ratio()), 3)
+
+
+def formulas(text: str) -> set[str]:
+    """文字裡的公式（E = h × f、c = fλ…）正規化後的集合：去空白、乘號，只留等號兩邊的第一段。"""
+    out = set()
+    for m in re.finditer(r'([A-Za-zλ]{1,3})\s*=\s*([A-Za-zλ0-9 ×·／/²½]+)', text or ''):
+        rhs = re.split(r'\s{2,}|＝|=', m.group(2))[0]
+        rhs = re.sub(r'[\s×·]', '', rhs)
+        if re.search(r'[A-Za-zλ]', rhs):
+            out.add(f'{m.group(1)}={rhs}')
+    return out
+
+
+# ---------- 產製：工具與起點節點 ----------
+def _next_id(prefix: str, have: dict) -> str:
+    n = max([int(k.split('-')[1]) for k in have] or [0]) + 1
+    return f'{prefix}-{n:04d}'
+
+
+def sync_tools(pages: list[str] | None = None, root: Path = ROOT) -> dict:
+    """依頁面的工具卡更新 graph/tools/：已知的代號照舊；同名的工具跨館合併成一個；新的給新代號。
+    名稱不同但敘述相近的，列進合併建議（不自動合併，送 LXA）。"""
+    cfg = spec(root)
+    pages = pages or cfg.get('tool_pages') or ['quantum_v3', 'semi_v3']
+    have = tools(root)
+    alias = {(a['page'], a['code']): tid for tid, t in have.items() for a in t.get('aliases', [])}
+    by_name = {t['name']: tid for tid, t in have.items()}
+    report = {'new': [], 'merged': [], 'updated': [], 'proposals': []}
+    for page in pages:
+        hall = load_config(root)['pages'][page]['hall']
+        for code, t in page_tools(page, root).items():
+            entry = {'page': page, 'hall': hall, 'code': code, 'body': t['body'], 'help': t['help'], 'check': t['check']}
+            tid = alias.get((page, code))
+            if tid:
+                node = have[tid]
+                node['aliases'] = [entry if (a['page'], a['code']) == (page, code) else a for a in node['aliases']]
+                report['updated'].append(tid)
+            elif t['name'] in by_name:
+                tid = by_name[t['name']]
+                have[tid]['aliases'].append(entry)
+                have[tid].setdefault('merged', []).append({'page': page, 'code': code, 'why': '名稱相同，自動合併'})
+                report['merged'].append(f'{page}:{code} → {tid}')
+            else:
+                tid = _next_id('TL', have)
+                have[tid] = {'id': tid, 'name': t['name'], 'aliases': [entry], 'needs': []}
+                by_name[t['name']] = tid
+                report['new'].append(tid)
+            alias[(page, code)] = tid
+    lo, hi = cfg['checks']['similarity_merge'], cfg['checks']['similarity_dup']
+    ids = sorted(have)
+    for i, a in enumerate(ids):
+        for b in ids[i + 1:]:
+            ha = {x['hall'] for x in have[a]['aliases']}
+            hb = {x['hall'] for x in have[b]['aliases']}
+            if ha & hb:          # 同一館裡本來就分開的兩件工具，不提合併
+                continue
+            ta = have[a]['name'] + have[a]['aliases'][0]['body']
+            tb = have[b]['name'] + have[b]['aliases'][0]['body']
+            s = similarity(ta, tb)
+            shared = sorted(formulas(ta) & formulas(tb))
+            if s >= lo or shared:
+                report['proposals'].append({'a': a, 'b': b, 'names': [have[a]['name'], have[b]['name']], 'similarity': s,
+                                            'shared': shared, 'level': '高度相似' if s >= hi else '送審'})
+    out = root / 'graph' / 'tools'
+    out.mkdir(parents=True, exist_ok=True)
+    for tid, node in have.items():
+        yamlio.write(out / f'{tid}.yaml', node)
+    return report
+
+
+def sync_starts(hall: str, root: Path = ROOT) -> dict:
+    """一館每個單元的起點概念與起點題 → graph/starts/（起點不分館；和其他館相近的列合併建議）。"""
+    page = _page_of(hall, root)
+    d = _content(hall, page, root)
+    seg = {s['path']: s['text'] for s in d['segments'] if '@v' not in s['path']}
+    items = {i['path']: i for i in d['items'] if '@v' not in i['path']}
+    have = starts(root)
+    alias = {(a['page'], a['unit']): sid for sid, s in have.items() for a in s.get('aliases', [])}
+    report = {'new': [], 'updated': [], 'proposals': []}
+    units = sorted({p.split('.')[0] for p in seg if re.match(r'u\d+\.start\.know$', p)}, key=lambda u: int(u[1:]))
+    for u in units:
+        it = items.get(f'{u}.start', {})
+        entry = {'page': page, 'hall': hall, 'unit': u, 'q': it.get('stem', seg.get(f'{u}.start.q', '')),
+                 'options': it.get('options', []), 'answer': it.get('answer')}
+        know = seg[f'{u}.start.know']
+        sid = alias.get((page, u))
+        if sid:
+            have[sid]['name'] = know
+            have[sid]['aliases'] = [entry if (a['page'], a['unit']) == (page, u) else a for a in have[sid]['aliases']]
+            report['updated'].append(sid)
+        else:
+            sid = _next_id('ST', have)
+            have[sid] = {'id': sid, 'name': know, 'aliases': [entry]}
+            report['new'].append(sid)
+        alias[(page, u)] = sid
+    # 其他館的起點（還沒建節點）：相近的列合併建議
+    lo = spec(root)['checks']['similarity_merge']
+    for k, v in load_config(root)['pages'].items():
+        if not k.endswith('_v3') or v.get('hall') in (hall, None):
+            continue
+        try:
+            od = _content(v['hall'], k, root)
+        except FileNotFoundError:
+            continue
+        oseg = {s['path']: s['text'] for s in od['segments'] if '@v' not in s['path']}
+        for p, t in oseg.items():
+            if not p.endswith('.start.know'):
+                continue
+            for sid, s in have.items():
+                sc = similarity(s['name'], t)
+                if sc >= lo:
+                    report['proposals'].append({'start': sid, 'name': s['name'], 'other': f'{k}:{p.split(".")[0]}',
+                                                'other_name': t, 'similarity': sc})
+    out = root / 'graph' / 'starts'
+    out.mkdir(parents=True, exist_ok=True)
+    for sid, node in have.items():
+        yamlio.write(out / f'{sid}.yaml', node)
+    return report
+
+
+# ---------- 產製：攤平單元，交給 Agent 起草 ----------
+def tool_ids(hall: str, root: Path = ROOT) -> dict[str, str]:
+    """頁面的工具代號 → TL 代號。"""
+    page = _page_of(hall, root)
+    return {a['code']: tid for tid, t in tools(root).items() for a in t.get('aliases', []) if a['page'] == page}
+
+
+def start_ids(hall: str, root: Path = ROOT) -> dict[str, str]:
+    page = _page_of(hall, root)
+    return {a['unit']: sid for sid, s in starts(root).items() for a in s.get('aliases', []) if a['page'] == page}
+
+
+def backbone_ids(root: Path = ROOT) -> dict[str, str]:
+    bb = backbone(root)
+    return {v['name']: k for part in ('principles', 'ways') for k, v in bb.get(part, {}).items()}
+
+
+def units(hall: str, root: Path = ROOT) -> dict[str, dict]:
+    """每個單元：標題、終點、工具、起點、骨幹、目標與兩版驗收題（文字、選項、答案、為什麼）。"""
+    page = _page_of(hall, root)
+    d = _content(hall, page, root)
+    seg = {s['path']: s['text'] for s in d['segments'] if '@v' not in s['path']}
+    items = {i['path']: i for i in d['items'] if '@v' not in i['path']}
+    tid, sid, bid = tool_ids(hall, root), start_ids(hall, root), backbone_ids(root)
+    mark = spec(root)['granularity']['compound_mark']
+    out = {}
+    for p, title in seg.items():
+        m = re.match(r'(u\d+)\.title$', p)
+        if not m:
+            continue
+        u = m.group(1)
+        codes = [seg[k].split(' ')[0] for k in sorted(x for x in seg if x.startswith(f'{u}.tools['))]
+        targets = {}
+        for k in 'ABCDEFG':
+            t = seg.get(f'{u}.targets.{k}')
+            if t is None:
+                continue
+            proofs = []
+            for v in range(4):
+                base = f'{u}.proof[{v}].items.{k}'
+                if f'{base}.ask' not in seg:
+                    continue
+                it = items.get(base, {})
+                proofs.append({'path': base, 'scene': seg.get(f'{u}.proof[{v}].scene', ''), 'ask': seg[f'{base}.ask'],
+                               'options': it.get('options') or [], 'answer': it.get('answer'),
+                               'unit': it.get('unit', ''), 'why': seg.get(f'{base}.why', '')})
+            targets[k] = {'text': t, 'compound': mark in t, 'proofs': proofs}
+        out[u] = {'unit': u, 'no': UNIT_NO(u), 'title': title, 'end': seg.get(f'{u}.start.end', ''),
+                  'tools': [tid.get(c, c) for c in codes], 'start': sid.get(u), 'start_name': seg.get(f'{u}.start.know', ''),
+                  'backbone': [bid[x] for x in (seg.get(f'{u}.bb.pr'), seg.get(f'{u}.bb.wt')) if x in bid],
+                  'targets': targets}
+    return dict(sorted(out.items(), key=lambda kv: int(kv[0][1:])))
+
+
+def lesson_text(hall: str, u: str, root: Path = ROOT, limit: int = 9000) -> str:
+    """一個單元的講解原文（情境、講解、計算、決定、收尾、重點），給獨立重建用。"""
+    page = _page_of(hall, root)
+    d = _content(hall, page, root)
+    keep = ('case', 'targets', 'see', 'num', 'dec', 'fix', 'close', 'summary', 'start')
+    lines = []
+    for s in d['segments']:
+        p = s['path']
+        if '@v' in p or not p.startswith(f'{u}.'):
+            continue
+        head = re.sub(r'\[\d+\]$', '', p.split('.')[1])
+        if head in keep and not re.search(r'\.(hint|h\d|s)$', p):
+            lines.append(f'[{p}] {s["text"]}')
+    text = '\n'.join(lines)
+    return text[:limit]
+
+
+def skeleton(hall: str, root: Path = ROOT) -> Path:
+    """攤平給 Agent 起草：graph/runs/<館>/skeleton.json。"""
+    out = root / 'graph' / 'runs' / hall / 'skeleton.json'
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(units(hall, root), ensure_ascii=False, indent=1), encoding='utf-8')
+    return out
+
+
+# ---------- 邊 ----------
+def edges(nodes: dict[str, dict]) -> list[dict]:
+    """節點檔裡的邊攤平成一張表：{from, to, kind, strength, source, conf, why}。"""
+    rows = []
+    for lid, n in nodes.items():
+        for kind, key in (('先備', 'prereqs'), ('工具', 'tools'), ('起點', 'starts')):
+            for e in n.get(key) or []:
+                rows.append({'from': lid, 'to': e['to'], 'kind': kind, 'strength': e.get('strength', '硬' if kind == '起點' else ''),
+                             'source': e.get('source', '起草'), 'conf': e.get('conf', '低'), 'why': e.get('why', '')})
+    return rows
+
+
+def hard_closure(lid: str, nodes: dict, tl: dict | None = None) -> dict[str, list[str]]:
+    """沿硬先備往回找：這個學習點（含它硬依賴的學習點）硬用到的工具與起點，附路徑。"""
+    tl = tl or {}
+    seen, out = set(), {}
+    stack = [(lid, [lid])]
+    while stack:
+        cur, path = stack.pop()
+        if cur in seen:
+            continue
+        seen.add(cur)
+        n = nodes.get(cur, {})
+        for e in n.get('tools') or []:
+            if e.get('strength') == '硬':
+                out.setdefault(e['to'], path + [e['to']])
+                for x in (tl.get(e['to'], {}).get('needs') or []):        # 工具的先備工具
+                    out.setdefault(x, path + [e['to'], x])
+        for e in n.get('starts') or []:
+            out.setdefault(e['to'], path + [e['to']])
+        for e in n.get('prereqs') or []:
+            if e.get('strength') == '硬':
+                stack.append((e['to'], path + [e['to']]))
+    return out
+
+
+def _level(nid: str, ctry: dict) -> dict:
+    part = 'tools' if nid.startswith('TL-') else 'starts'
+    return (ctry.get(part) or {}).get(nid) or {}
+
+
+def above_floor(nid: str, ctry: dict, floor: int | None = None) -> str | None:
+    """超過程度地板就回原因；國家設定檔沒寫年級的回 None（不判）。"""
+    floor = floor or (ctry.get('floor') or {}).get('grade', 10)
+    lv = _level(nid, ctry)
+    if not lv:
+        return None
+    if lv.get('in_curriculum') is False:
+        return '課綱沒有'
+    g = lv.get('grade')
+    if g and g > floor:
+        return f'{ctry.get("grades", {}).get(g, g)}才教'
+    return None
+
+
+def gaps(hall: str, root: Path = ROOT, code: str = 'tw', nodes: dict | None = None) -> list[dict]:
+    """沿硬先備，列出超過程度地板的工具與起點：哪個學習點、經過哪條路、頁面有沒有當場補。nodes 可換成重建的圖。"""
+    base = lps(hall, root)
+    if nodes is not None:          # 重建的圖只有邊：補上單元與名稱
+        nodes = {k: {**base.get(k, {}), **v} for k, v in nodes.items()}
+    nodes = nodes if nodes is not None else base
+    tl, st = tools(root), starts(root)
+    ctry = country(code, root)
+    page = _page_of(hall, root)
+    helped = {tid for tid, t in tl.items() for a in t.get('aliases', []) if a['page'] == page and a.get('body')}
+    rows = []
+    for lid, n in sorted(nodes.items()):
+        for nid, path in hard_closure(lid, nodes, tl).items():
+            why = above_floor(nid, ctry)
+            if not why:
+                continue
+            name = (tl.get(nid) or st.get(nid) or {}).get('name', nid)
+            rows.append({'lp': lid, 'lp_name': n.get('name', ''), 'unit': n.get('unit'), 'node': nid, 'name': name,
+                         'why': why, 'path': path, 'taught_on_page': nid in helped,
+                         'verified': bool(_level(nid, ctry).get('verified'))})
+    return rows
+
+
+# ---------- 審核：程式檢查 ----------
+def _f(code: str, level: str, where: str, msg: str, **kw) -> dict:
+    return {'code': code, 'level': level, 'where': where, 'msg': msg, **kw}
+
+
+def _cycles(nodes: dict) -> list[list[str]]:
+    """硬先備（學習點 → 學習點）的循環。"""
+    g = {k: [e['to'] for e in (n.get('prereqs') or []) if e.get('strength') == '硬'] for k, n in nodes.items()}
+    color, out, stack = {}, [], []
+
+    def dfs(v):
+        color[v] = 1
+        stack.append(v)
+        for w in g.get(v, []):
+            if color.get(w) == 1:
+                out.append(stack[stack.index(w):] + [w])
+            elif not color.get(w):
+                dfs(w)
+        stack.pop()
+        color[v] = 2
+    for v in g:
+        if not color.get(v):
+            dfs(v)
+    return out
+
+
+def depth(lid: str, nodes: dict, seen: frozenset = frozenset()) -> int:
+    """最長的硬先備鏈（只算學習點）有幾步。"""
+    if lid in seen:
+        return 0
+    hard = [e['to'] for e in (nodes.get(lid, {}).get('prereqs') or []) if e.get('strength') == '硬' and e['to'] in nodes]
+    return max([1 + depth(x, nodes, seen | {lid}) for x in hard] or [0])
+
+
+def detect_tools(text: str, cfg: dict) -> set[str]:
+    out = set()
+    for tid, pats in (cfg['checks'].get('tool_detect') or {}).items():
+        if any(re.search(p, text or '') for p in pats):
+            out.add(tid)
+    return out
+
+
+def _proof_text(u: dict, path: str) -> str:
+    for t in u['targets'].values():
+        for p in t['proofs']:
+            if p['path'] == path:
+                return ' '.join([p['ask'], *map(str, p['options']), p['why']])
+    return ''
+
+
+def check(hall: str, root: Path = ROOT, code: str = 'tw') -> list[dict]:
+    """七項程式檢查＋驗收對應、懸空的邊、學習順序、兩版驗收的工具是否一致。level：block／warn／info。"""
+    cfg = spec(root)
+    nodes, tl, st = lps(hall, root), tools(root), starts(root)
+    U = units(hall, root)
+    ctry = country(code, root)
+    bb = backbone(root)
+    known_bb = set(bb.get('principles', {})) | set(bb.get('ways', {}))
+    out: list[dict] = []
+    ids = cfg['ids']
+    hc = hall_code(hall, root)
+    lp_re = re.compile(ids['lp'])
+    # 代號格式、指向不存在的節點
+    for lid, n in nodes.items():
+        if not lp_re.match(lid) or not lid.startswith(f'LP-{hc}-'):
+            out.append(_f('G0', 'block', lid, f'代號格式不對（LP-{hc}-單元序-流水號）'))
+        for e in n.get('prereqs') or []:
+            if e['to'] not in nodes:
+                out.append(_f('G0', 'block', lid, f'先備指向不存在的學習點 {e["to"]}'))
+        for e in n.get('tools') or []:
+            if e['to'] not in tl:
+                out.append(_f('G0', 'block', lid, f'工具 {e["to"]} 不存在'))
+        for e in n.get('starts') or []:
+            if e['to'] not in st:
+                out.append(_f('G0', 'block', lid, f'起點 {e["to"]} 不存在'))
+        for b in n.get('backbone') or []:
+            if b not in known_bb:
+                out.append(_f('G0', 'block', lid, f'骨幹 {b} 不在固定清單'))
+    # G1 不能繞圈
+    for cyc in _cycles(nodes):
+        out.append(_f('G1', 'block', cyc[0], '硬先備繞圈：' + ' → '.join(cyc)))
+    # G2 不能孤立
+    used = {e['to'] for n in nodes.values() for e in n.get('prereqs') or []}
+    for lid, n in nodes.items():
+        if not (n.get('prereqs') or n.get('tools') or n.get('starts')) and lid not in used:
+            out.append(_f('G2', 'block', lid, '孤立：沒有先備、工具、起點，也沒有學習點依賴它'))
+    # G3 出貨規格齊全
+    verbs = tuple(cfg['spec'].get('name_verbs') or ())
+    for lid, n in nodes.items():
+        miss = []
+        if n.get('type') not in cfg['spec']['types']:
+            miss.append('類型')
+        if not n.get('proof'):
+            miss.append('驗收題')
+        levels = {m.get('level') for m in n.get('measure') or []}
+        if not set(cfg['spec']['measure_levels']) <= levels:
+            miss.append('量測題（' + '、'.join(x for x in cfg['spec']['measure_levels'] if x not in levels) + '）')
+        if not n.get('misconceptions'):
+            miss.append('迷思')
+        if not n.get('floor'):
+            miss.append('程度地板')
+        if not (n.get('origin') or {}).get('target'):
+            miss.append('出處')
+        if verbs and not n.get('name', '').startswith(verbs):
+            miss.append('名稱要寫成做得到的事（' + '、'.join(verbs[:3]) + '…）')
+        if miss:
+            out.append(_f('G3', 'block', lid, '出貨規格缺：' + '、'.join(miss), missing=miss))
+        if len(n.get('proof') or []) == 1:
+            out.append(_f('G3', 'info', lid, '只有一版驗收題：第二輪沒有題'))
+    # G4 地板一致：硬先備超過地板，又沒有在頁面當場補
+    page = _page_of(hall, root)
+    helped = {tid for tid, t in tl.items() for a in t.get('aliases', []) if a['page'] == page and a.get('body')}
+    for g in gaps(hall, root, code):
+        if g['node'].startswith('TL-') and g['taught_on_page']:
+            continue
+        out.append(_f('G4', 'block', g['lp'], f'硬先備 {g["node"]} {g["name"]} 超過程度地板（{g["why"]}），頁面沒有當場補'))
+    # G5 深度上限
+    dmax = cfg['checks'].get('depth_max')
+    for lid in nodes:
+        d = depth(lid, nodes)
+        if dmax and d > dmax:
+            out.append(_f('G5', 'warn', lid, f'硬先備鏈 {d} 步，超過上限 {dmax}（門檻暫定）'))
+    # G6 工具有覆蓋：學習點硬用到的工具、驗收題文字用到的工具，單元開頭的工具檢查都要有
+    for u, du in U.items():
+        listed = set(du['tools'])
+        mine = {lid: n for lid, n in nodes.items() if n.get('unit') == u}
+        hard_used = defaultdict(list)
+        for lid, n in mine.items():
+            for e in n.get('tools') or []:
+                if e.get('strength') == '硬':
+                    hard_used[e['to']].append(lid)
+                    for x in tl.get(e['to'], {}).get('needs') or []:
+                        hard_used[x].append(f'{lid}（經 {e["to"]}）')
+        for tid, who in sorted(hard_used.items()):
+            if tid not in listed:
+                out.append(_f('G6', 'block', f'{u}.tools', f'{tid} {tl.get(tid, {}).get("name", "")} 被 {"、".join(who)} 硬用到，單元開頭的工具檢查沒有它'))
+        for tid in sorted(listed - set(hard_used)):
+            soft = [lid for lid, n in mine.items() if any(e['to'] == tid for e in n.get('tools') or [])]
+            out.append(_f('G6', 'info', f'{u}.tools', f'工具檢查有 {tid} {tl.get(tid, {}).get("name", "")}，但沒有學習點硬用到它'
+                          + (f'（{"、".join(soft)} 軟用到）' if soft else '')))
+        for t in du['targets'].values():
+            for p in t['proofs']:
+                for tid in detect_tools(_proof_text(du, p['path']), cfg) - listed:
+                    out.append(_f('G6', 'warn', p['path'], f'驗收題的文字用到 {tid} {tl.get(tid, {}).get("name", "")}，工具檢查沒有它（程式比對字面，請確認）'))
+    # G7 代號唯一：同館的學習點名稱與驗收題太像
+    dup = cfg['checks']['similarity_dup']
+    items = sorted(nodes.items())
+    for i, (a, na) in enumerate(items):
+        for b, nb in items[i + 1:]:
+            s = similarity(na.get('name', ''), nb.get('name', ''))
+            if s >= dup:
+                out.append(_f('G7', 'warn', a, f'和 {b} 名稱太像（{s}）：是同一件事就合併成一個代號', other=b, similarity=s))
+    # G8 驗收對應：每一題驗收題對到剛好一個學習點
+    owner = defaultdict(list)
+    for lid, n in nodes.items():
+        for p in n.get('proof') or []:
+            owner[p].append(lid)
+    for u, du in U.items():
+        for t in du['targets'].values():
+            for p in t['proofs']:
+                if len(owner.get(p['path'], [])) != 1:
+                    out.append(_f('G8', 'block', p['path'], f'驗收題對到 {len(owner.get(p["path"], []))} 個學習點（要剛好 1 個）'))
+    all_proofs = {p['path'] for du in U.values() for t in du['targets'].values() for p in t['proofs']}
+    for p, who in owner.items():
+        if p not in all_proofs:
+            out.append(_f('G8', 'block', who[0], f'驗收題 {p} 不在頁面上'))
+    # G9 學習順序：硬先備指向後面的單元
+    for lid, n in nodes.items():
+        for e in n.get('prereqs') or []:
+            o = nodes.get(e['to'])
+            if o and int(o['unit'][1:]) > int(n['unit'][1:]):
+                out.append(_f('G9', 'warn' if e.get('strength') == '硬' else 'info', lid,
+                              f'{e["strength"]}先備 {e["to"]} 在後面的單元（單元 {UNIT_NO(o["unit"])}）'))
+    # G10 兩版驗收用到的工具不一樣（同一個學習點的兩輪難度不同）
+    for lid, n in nodes.items():
+        ps = n.get('proof') or []
+        if len(ps) == 2:
+            du = U.get(n['unit'])
+            a, b = (detect_tools(_proof_text(du, p), cfg) for p in ps)
+            if a != b:
+                out.append(_f('G10', 'info', lid, '兩版驗收用到的工具不一樣：第一版 ' + ('、'.join(sorted(a)) or '無')
+                              + '；第二版 ' + ('、'.join(sorted(b)) or '無')))
+    return out
+
+
+def summary(findings: list[dict]) -> dict:
+    s = defaultdict(lambda: defaultdict(int))
+    for f in findings:
+        s[f['code']][f['level']] += 1
+    return {k: dict(v) for k, v in sorted(s.items())}
+
+
+# ---------- 審核：另一家模型獨立重建 ----------
+REBUILD_PROMPT = """你是知識圖譜的審核者。另一個模型已經替這個單元的學習點畫了先備關係，但你看不到它畫的邊；請你只根據下面的單元原文與節點清單，自己獨立畫一次。
+
+【定義】
+- 學習點：隔天驗收一題能驗的一件事。下面的清單是固定的，不要新增、合併或改名。
+- 先備（學習點 → 學習點）只分兩級：
+  硬＝沒會就學不了：不會它，這個學習點的驗收題做不出來。
+  軟＝會了比較順：不會它還做得出來，但會卡、會慢。
+  沒有關係的就不要列。先備可以指向任何單元的學習點（包括前面單元的），但不能指向自己。
+- 用到工具（學習點 → 工具）：驗收題要用到的跨館技能，同樣分硬／軟。題目裡已經把值給了（例如寫明 ln(0.61) ≈ −0.49），就不算硬用到那個工具。
+- 從起點出發（學習點 → 起點）：這個學習點建立在哪個學生本來就會的概念上；沒有就不列。
+- 學生的程度地板是台灣高一。
+
+【這個單元的學習點與驗收題】
+{targets}
+
+【單元原文（講解、計算、情境）】
+{lesson}
+
+【全館學習點清單（先備只能指向這些）】
+{lp_list}
+
+【工具清單】
+{tool_list}
+
+【起點清單】
+{start_list}
+
+只回 JSON，不要其他文字：
+{{"lps": {{"<這個單元的學習點代號>": {{"prereqs": [{{"to": "LP-…", "strength": "硬或軟", "why": "一句話"}}], "tools": [{{"to": "TL-…", "strength": "硬或軟", "why": "一句話"}}], "starts": [{{"to": "ST-…", "why": "一句話"}}]}}}}}}
+這個單元的每個學習點都要出現在 lps 裡（沒有邊就給空陣列）。"""
+
+
+def _short(s: str, n: int = 60) -> str:
+    s = re.sub(r'\s+', ' ', s or '')
+    return s if len(s) <= n else s[:n] + '…'
+
+
+def rebuild_prompt(hall: str, u: str, root: Path = ROOT) -> str:
+    nodes, tl, st = lps(hall, root), tools(root), starts(root)
+    U = units(hall, root)
+    du = U[u]
+    page = _page_of(hall, root)
+    mine = {k: n for k, n in sorted(nodes.items()) if n['unit'] == u}
+    tg = []
+    for lid, n in mine.items():
+        tg.append(f'{lid}｜{n["name"]}（{n["type"]}）')
+        for p in n.get('proof') or []:
+            for t in du['targets'].values():
+                for x in t['proofs']:
+                    if x['path'] == p:
+                        opts = '；'.join(f'({chr(65 + i)}) {o}' for i, o in enumerate(x['options']))
+                        ans = (f'答案：({chr(65 + x["answer"])})' if isinstance(x['answer'], int) and x['options'] else '')
+                        tg.append(f'  驗收題：{x["scene"]} {x["ask"]} {opts} {ans} 說明：{x["why"]}'.replace('  ', ' ', 1))
+    lp_list = '\n'.join(f'{k}｜單元 {UNIT_NO(n["unit"])}｜{n["name"]}' for k, n in sorted(nodes.items()))
+    tool_list = '\n'.join(f'{k}｜{t["name"]}｜' + _short(next((a['body'] for a in t['aliases'] if a['page'] == page), t['aliases'][0]['body']), 90)
+                          for k, t in sorted(tl.items()) if any(a['page'] == page for a in t['aliases']))
+    start_list = '\n'.join(f'{k}｜{s["name"]}' for k, s in sorted(st.items()))
+    head = f'單元 {du["no"]}：{du["title"]}\n單元終點：{du["end"]}\n'
+    return REBUILD_PROMPT.format(targets=head + '\n'.join(tg), lesson=lesson_text(hall, u, root), lp_list=lp_list,
+                                 tool_list=tool_list, start_list=start_list)
+
+
+def _gemini_cfg(root: Path) -> dict:
+    rc = load_rules('recheck', root)
+    g = dict(rc['gemini'])
+    rb = spec(root).get('rebuild') or {}
+    if rb.get('model'):
+        g['model'] = rb['model']
+    return {'gemini': g, 'tools': [] if not rb.get('web') else rc.get('tools', [])}
+
+
+def rebuild(hall: str, root: Path = ROOT, transport=None, only: list[str] | None = None, out: Path | None = None) -> Path:
+    """每個單元送一次另一家模型 → graph/runs/<館>/rebuild-<日期>.json（逐單元存，失敗的下次補跑）。"""
+    from . import recheck
+    import time
+    cfg = _gemini_cfg(root)
+    cfg['tools'] = []          # 獨立重建一律不上網
+    today = dt.date.today().isoformat()
+    out = out or root / 'graph' / 'runs' / hall / f'rebuild-{today}.json'
+    data = json.loads(out.read_text(encoding='utf-8')) if out.exists() else {'hall': hall, 'model': cfg['gemini']['model'], 'units': {}}
+    nodes = lps(hall, root)
+    for u in units(hall, root):
+        if only and u not in only:
+            continue
+        if data['units'].get(u, {}).get('lps'):
+            continue
+        prompt = rebuild_prompt(hall, u, root)
+        try:
+            r = recheck.ask_gemini(prompt, cfg, transport)
+            want = {k for k, n in nodes.items() if n['unit'] == u}
+            got = r.get('lps') or {}
+            data['units'][u] = {'lps': {k: v for k, v in got.items() if k in want},
+                                'missing': sorted(want - set(got)), 'extra': sorted(set(got) - want)}
+        except Exception as ex:  # noqa: BLE001 — 記下來，下次補跑
+            data['units'][u] = {'error': str(ex)[:300]}
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+        if transport is None and (spec(root).get('rebuild') or {}).get('pause_seconds'):
+            time.sleep(spec(root)['rebuild']['pause_seconds'])
+    return out
+
+
+def rebuilt_nodes(path: Path) -> dict[str, dict]:
+    data = json.loads(path.read_text(encoding='utf-8'))
+    out = {}
+    for u, v in data['units'].items():
+        for lid, n in (v.get('lps') or {}).items():
+            out[lid] = {'prereqs': n.get('prereqs') or [], 'tools': n.get('tools') or [], 'starts': n.get('starts') or []}
+    return out
+
+
+# ---------- 審核：逐條比對與分流 ----------
+def snapshot(hall: str, root: Path = ROOT, at: str = '') -> Path:
+    """判準前先存一份起草的邊（graph/runs/<館>/draft-<日期>.json）：回存會改節點，試點報告要拿起草版算一致率與缺口。"""
+    at = at or dt.date.today().isoformat()
+    out = root / 'graph' / 'runs' / hall / f'draft-{at}.json'
+    out.parent.mkdir(parents=True, exist_ok=True)
+    data = {lid: {k: n.get(k) or [] for k in ('prereqs', 'tools', 'starts')} for lid, n in lps(hall, root).items()}
+    out.write_text(json.dumps({'hall': hall, 'at': at, 'nodes': data}, ensure_ascii=False, indent=1), encoding='utf-8')
+    return out
+
+
+def draft_nodes(hall: str, root: Path = ROOT) -> dict[str, dict] | None:
+    """最早一份起草快照（沒有就回 None）。"""
+    runs = sorted((root / 'graph' / 'runs' / hall).glob('draft-*.json'))
+    if not runs:
+        return None
+    return json.loads(runs[0].read_text(encoding='utf-8'))['nodes']
+
+
+def compare(hall: str, rebuild_path: Path, root: Path = ROOT, nodes: dict | None = None) -> dict:
+    """兩張圖逐條比對：兩邊都有、強度相同 → 自動通過；一硬一軟 → 送判準（問強度）；只有一邊有 → 送判準（問有沒有）。
+    規則庫（rules/graph_rules.yaml）有同類判例的照判例；起點邊只比有沒有。nodes 給起草快照時，比的是起草版。"""
+    A = nodes if nodes is not None else lps(hall, root)
+    B = rebuilt_nodes(rebuild_path)
+    rows = []
+    for lid in sorted(A):
+        if lid not in B:
+            continue
+        for kind, key in (('先備', 'prereqs'), ('工具', 'tools'), ('起點', 'starts')):
+            a = {e['to']: e for e in A[lid].get(key) or []}
+            b = {e['to']: e for e in B[lid].get(key) or [] if e.get('to') and e['to'] != lid}
+            for to in sorted(set(a) | set(b)):
+                ea, eb = a.get(to), b.get(to)
+                sa = (ea or {}).get('strength', '有' if kind == '起點' else '') if ea else '沒有'
+                sb = (eb or {}).get('strength', '有' if kind == '起點' else '') if eb else '沒有'
+                if kind == '起點':
+                    sa, sb = ('有' if ea else '沒有'), ('有' if eb else '沒有')
+                if sa == sb:
+                    status = '一致'
+                elif ea and eb:
+                    status = '強度不同'
+                else:
+                    status = '只有起草' if ea else '只有重建'
+                row = {'from': lid, 'to': to, 'kind': kind, 'draft': sa, 'rebuild': sb, 'status': status,
+                       'draft_why': (ea or {}).get('why', ''), 'rebuild_why': (eb or {}).get('why', '')}
+                row['route'] = '自動通過' if status == '一致' else '送判準'      # 規則庫的分流在 triage()
+                rows.append(row)
+    n = len(rows)
+    agree = sum(r['status'] == '一致' for r in rows)
+    by = defaultdict(int)
+    for r in rows:
+        by[r['status']] += 1
+    return {'hall': hall, 'rebuild': str(rebuild_path.relative_to(root)) if rebuild_path.is_relative_to(root) else str(rebuild_path),
+            'edges': n, 'agree': agree, 'rate': round(agree / n, 3) if n else None, 'by_status': dict(by),
+            'to_judge': sum(r['route'] == '送判準' for r in rows), 'rows': rows,
+            'missing_lps': sorted(set(A) - set(B))}
+
+
+RULE_LIVE = ('暫定', '確認')
+
+
+def _recompute(du: dict, paths: list[str]) -> bool:
+    """驗收題的說明裡有算式（數字＋運算），就當成要重算才分得出對錯。"""
+    for p in paths:
+        for t in du['targets'].values():
+            for x in t['proofs']:
+                if x['path'] == p and re.search(r'\d[\d.,]*\s*[×÷+−\-^]\s*[\d(e√]|e\^\(|√|≈|\d\s*%', x['why']):
+                    return True
+    return False
+
+
+def apply_rules(row: dict, rules: dict, nodes: dict | None = None, U: dict | None = None, cfg: dict | None = None,
+                statuses: tuple = RULE_LIVE) -> tuple[dict, str] | None:
+    """規則庫裡符合這條邊的規則 → (規則, 規則給的結果)。只用狀態在 statuses 裡的規則。"""
+    nodes, U = nodes or {}, U or {}
+    n = nodes.get(row['from'], {})
+    du = U.get(n.get('unit'), {})
+    for r in rules.get('rules') or []:
+        if r.get('status') not in statuses:
+            continue
+        m, then = r.get('match') or {}, r.get('then')
+        if m.get('kind') and m['kind'] != row['kind']:
+            continue
+        if m.get('to') and row['to'] not in ([m['to']] if isinstance(m['to'], str) else m['to']):
+            continue
+        if m.get('not_to') and row['to'] in m['not_to']:
+            continue
+        if m.get('target') and n.get('target') not in m['target']:
+            continue
+        if m.get('pair') and sorted([row['draft'], row['rebuild']]) != sorted(m['pair']):
+            continue
+        if isinstance(then, str):
+            return r, then
+        if 'same_unit' in then:
+            other = nodes.get(row['to']) or {}
+            same = any(a.get('unit') == n.get('unit') for a in (starts_by_id(row['to']) or [])) if row['to'].startswith('ST-') \
+                else other.get('unit') == n.get('unit')
+            return r, then['same_unit'] if same else then['other_unit']
+        if 'detected' in then:
+            hit = any(row['to'] in detect_tools(_proof_text(du, p), cfg or {'checks': {}}) for p in n.get('proof') or [])
+            return r, then['detected'] if hit else then['else']
+        if 'recompute' in then:
+            return r, then['recompute'] if _recompute(du, n.get('proof') or []) else then['else']
+    return None
+
+
+_STARTS: dict = {}
+
+
+def starts_by_id(sid: str, root: Path = ROOT) -> list[dict]:
+    if not _STARTS:
+        _STARTS.update({k: v.get('aliases', []) for k, v in starts(root).items()})
+    return _STARTS.get(sid, [])
+
+
+def _judged(node: dict, kind: str, to: str) -> bool:
+    key = {'先備': 'prereqs', '工具': 'tools', '起點': 'starts'}[kind]
+    cur = next((e for e in node.get(key) or [] if e['to'] == to), None)
+    if cur and cur.get('source') == '判準':
+        return True
+    return any(e['to'] == to and e['kind'] == kind and e.get('source') == '判準' for e in node.get('rejected') or [])
+
+
+def triage(cmp: dict, hall: str, root: Path = ROOT, fresh: bool = False) -> dict:
+    """比對結果分三堆：自動通過（兩家一致）、照規則（規則庫已確認或暫定的規則）、送判準。
+    候選規則蓋得到的邊歸到那張規則卡（規則待確認），不另外出卡；判準卡答過的邊是「已判準」。
+    fresh=True 重現判準前的分流（所有規則當候選、不看已判準），試點報告用。"""
+    rules, nodes, U, cfg = graph_rules(root), lps(hall, root), units(hall, root), spec(root)
+    for r in cmp['rows']:
+        r.pop('rule', None), r.pop('ruled', None)
+        if r['status'] == '一致':
+            r['route'] = '自動通過'
+            continue
+        if not fresh and _judged(nodes.get(r['from']) or {}, r['kind'], r['to']):
+            r['route'] = '已判準'
+            continue
+        live = None if fresh else apply_rules(r, rules, nodes, U, cfg, RULE_LIVE)
+        cand = None if live else apply_rules(r, rules, nodes, U, cfg, ('候選', '暫定', '確認', '退回') if fresh else ('候選',))
+        hit = live or cand
+        if hit:
+            r['rule'], r['ruled'] = hit[0]['id'], hit[1]
+        r['route'] = '照規則' if live else '規則待確認' if cand else '送判準'
+    by = defaultdict(int)
+    for r in cmp['rows']:
+        by[r['route']] += 1
+    cmp['by_route'] = dict(by)
+    cmp['to_judge'] = by.get('送判準', 0)
+    cmp['by_rule'] = by.get('照規則', 0)
+    return cmp
+
+
+# ---------- 判準卡 ----------
+STRENGTH_OPTS = [{'key': '硬', 'label': '硬先備：不會它，這一題做不出來'},
+                 {'key': '軟', 'label': '軟先備：不會也做得出來，但會卡、會慢'},
+                 {'key': '無', 'label': '沒有關係'}]
+
+
+def _name(nid: str, nodes: dict, root: Path = ROOT) -> str:
+    if nid.startswith('LP-'):
+        n = nodes.get(nid, {})
+        return f'{nid}（單元 {UNIT_NO(n["unit"])}）{n.get("name", "")}' if n else nid
+    src = tools(root) if nid.startswith('TL-') else starts(root)
+    return f'{nid} {src.get(nid, {}).get("name", "")}'
+
+
+def _proof_html(du: dict, paths: list[str]) -> str:
+    import html as H
+    out = []
+    for p in paths:
+        for t in du['targets'].values():
+            for x in t['proofs']:
+                if x['path'] != p:
+                    continue
+                v = int(re.search(r'proof\[(\d)\]', p).group(1)) + 1
+                opts = ''.join(f'<li>{"<b>" if i == x["answer"] else ""}{H.escape(o)}{"（答案）</b>" if i == x["answer"] else ""}</li>'
+                               for i, o in enumerate(x['options']))
+                out.append(f'<div class="quote"><b>驗收題第 {v} 版</b>：{H.escape(x["ask"])}'
+                           + (f'<ul>{opts}</ul>' if opts else '') + f'<br>說明：{H.escape(x["why"])}</div>')
+    return ''.join(out)
+
+
+def edge_cards(hall: str, cmp: dict, root: Path = ROOT) -> list[dict]:
+    """送判準的邊 → 判準卡（領域專家，三選一：硬／軟／沒有關係）。兩方看法不標誰畫的，模擬專家盲答時才不會偏向哪一家。"""
+    import html as H
+    nodes, U = lps(hall, root), units(hall, root)
+    cards = []
+    for i, r in enumerate([r for r in cmp['rows'] if r['route'] == '送判準'], 1):
+        n = nodes[r['from']]
+        du = U[n['unit']]
+        views = sorted([(r['draft'], r['draft_why']), (r['rebuild'], r['rebuild_why'])], key=lambda v: '硬軟有沒有'.find(v[0][0]))
+        say = lambda v: {'硬': '硬先備', '軟': '軟先備', '沒有': '沒有關係'}.get(v[0], v[0]) + (f'：{v[1]}' if v[1] else '')
+        ctx = (f'<p>學習點：<b>{H.escape(n["name"])}</b>（{n["type"]}）</p>' + _proof_html(du, n.get('proof') or [])
+               + f'<p>要判的邊：{H.escape(_name(r["to"], nodes, root))} → {H.escape(r["from"])}</p>'
+               + f'<ul><li>看法 1　{H.escape(say(views[0]))}</li><li>看法 2　{H.escape(say(views[1]))}</li></ul>')
+        what = _name(r['to'], nodes, root).split(' ', 1)[-1] if not r['to'].startswith('LP-') else nodes[r['to']]['name']
+        cards.append({'id': f'e{i}', 'type': 'choose', 'hall': hall, 'category': '依賴', 'to': '領域專家',
+                      'where': f'{du["title"]}（單元 {du["no"]}）｜{r["from"]}',
+                      'title': f'「{what}」是這個學習點的先備嗎？', 'ctx': ctx,
+                      'ask': f'不會「{what}」，這一題真的做不出來嗎？', 'options': STRENGTH_OPTS, 'recommend': '',
+                      'agent': {'says': ''}, 'graph': {'from': r['from'], 'to': r['to'], 'kind': r['kind'],
+                                                       'draft': r['draft'], 'rebuild': r['rebuild']}})
+    return cards
+
+
+def rule_cards(hall: str, cmp: dict, judge: str, root: Path = ROOT, start: int = 1) -> list[dict]:
+    """候選規則 → 確認規則卡；卡上列出這條規則會決定的邊（最多 8 條）。"""
+    import html as H
+    nodes = lps(hall, root)
+    cards = []
+    for r in graph_rules(root).get('rules') or []:
+        if r.get('status') != '候選' or r.get('judge') != judge:
+            continue
+        cov = [x for x in cmp['rows'] if x.get('rule') == r['id'] and x['route'] == '規則待確認']
+        lis = ''.join(f'<li>{H.escape(_name(x["to"], nodes, root))} → {H.escape(x["from"])}：起草「{x["draft"]}」、重建「{x["rebuild"]}」→ 照規則「{x["ruled"]}」</li>'
+                      for x in cov[:8])
+        more = f'<p class="note">（還有 {len(cov) - 8} 條）</p>' if len(cov) > 8 else ''
+        ctx = (f'<p>{H.escape(r.get("why", ""))}</p>' + (f'<div class="lbl">這條規則會決定的邊（{len(cov)} 條）</div><ul>{lis}</ul>{more}' if cov else ''))
+        cards.append({'id': f'r{start + len(cards)}', 'type': 'rule', 'hall': hall, 'category': r['kind'], 'to': judge,
+                      'where': f'規則庫 {r["id"]}｜{r["kind"]}', 'title': r['text'][:40] + ('…' if len(r['text']) > 40 else ''),
+                      'rule': r['text'], 'ctx': ctx, 'ask': '這條規則對嗎？',
+                      'agent': {'says': '', 'conf': '', 'pred': ''}, 'graph_rule': r['id'], 'covers_edges': len(cov)})
+    return cards
+
+
+def write_batch(bid: str, title: str, expert_name: str, cards: list[dict], headline: str, root: Path = ROOT,
+                intro: dict | None = None) -> Path:
+    b = {'id': bid, 'kind': 'graph', 'title': title, 'expert': expert_name, 'asker': '何敬欽｜AI研發中心',
+         'date': dt.date.today().isoformat(), 'storage_key': bid, 'label': title, 'call': '您', 'headline': headline,
+         **({'intro': intro} if intro else {}), 'cards': cards}
+    p = root / 'batches' / f'{bid}.yaml'
+    yamlio.write(p, b)
+    return p
+
+
+# ---------- 判準回存 ----------
+CONF_OF = {'sim': '暫定', 'internal': '暫定', 'expert': '高'}
+
+
+def _set_edge(node: dict, kind: str, to: str, value: str, why: str, mark: dict) -> None:
+    key = {'先備': 'prereqs', '工具': 'tools', '起點': 'starts'}[kind]
+    lst = [e for e in node.get(key) or [] if e['to'] != to]
+    rej = [e for e in node.get('rejected') or [] if not (e['to'] == to and e['kind'] == kind)]
+    if value not in ('無', '沒有'):
+        e = {'to': to, **({'strength': value} if kind != '起點' else {}), 'why': why, **mark}
+        lst.append(e)
+    elif mark.get('source'):
+        rej.append({'to': to, 'kind': kind, 'why': why, **mark})      # 判定「沒有」的邊留紀錄，下次比對不再送審
+    node[key] = lst
+    if rej:
+        node['rejected'] = rej
+    else:
+        node.pop('rejected', None)
+
+
+def _save_node(hall: str, node: dict, root: Path) -> None:
+    yamlio.write(root / 'halls' / hall / 'graph' / f'{node["id"]}.yaml', node)
+
+
+def decide(hall: str, bid: str, card: dict, value: str, reason: str, by: str, tier: str, root: Path = ROOT,
+           at: str = '') -> str:
+    """一張卡的答案寫回：邊卡改節點的邊；規則卡改規則的狀態；其他（顆粒度、合併、地板）記進 halls/<館>/graph/decisions.yaml。"""
+    at = at or dt.date.today().isoformat()
+    mark = {'source': '判準', 'conf': CONF_OF.get(tier, '暫定'), 'judged': {'batch': bid, 'card': card['id'], 'by': by, 'tier': tier, 'at': at}}
+    if card.get('graph'):
+        g = card['graph']
+        nodes = lps(hall, root)
+        node = nodes[g['from']]
+        _set_edge(node, g['kind'], g['to'], {'硬': '硬', '軟': '軟', '無': '無'}[value], reason, mark)
+        _save_node(hall, node, root)
+        return f'{g["from"]} ← {g["to"]}：{value}'
+    if card.get('graph_rule'):
+        p = root / 'rules' / 'graph_rules.yaml'
+        data = yamlio.read(p)
+        for r in data['rules']:
+            if r['id'] == card['graph_rule']:
+                if value == '對':
+                    r['status'] = '確認' if tier == 'expert' else '暫定'
+                else:
+                    r['status'] = '退回'
+                    r['revise'] = reason
+                r['decided'] = {'batch': bid, 'card': card['id'], 'by': by, 'tier': tier, 'at': at}
+        yamlio.write(p, data)
+        return f'{card["graph_rule"]}：{value}'
+    p = root / 'halls' / hall / 'graph' / 'decisions.yaml'
+    data = yamlio.read(p, {}) or {}
+    rows = [d for d in data.get('decisions') or [] if not (d['batch'] == bid and d['card'] == card['id'])]
+    label = next((o['label'] for o in card.get('options', []) if o['key'] == value), value)
+    rows.append({'batch': bid, 'card': card['id'], 'title': card['title'], 'category': card.get('category', ''),
+                 'nodes': card.get('graph_nodes', []), 'choice': value, 'label': label, 'why': reason,
+                 'by': by, 'tier': tier, 'at': at, 'status': '待執行'})
+    yamlio.write(p, {'hall': hall, 'note': '顆粒度、跨館合併、起點與地板的決定；「待執行」的要改節點或請 Fab 改頁面', 'decisions': rows})
+    return f'{card["id"]}：{label}'
+
+
+def panel(hall: str, bids: list[str], root: Path = ROOT, at: str = '') -> dict:
+    """兩位模擬專家（sim/<批次>/claude.json、gemini.json）都答了、答案相同、又不是不確定的卡 → 暫定套用；其他交內部裁決。"""
+    from . import expert, simulate
+    out = {'applied': [], 'internal': {}, 'notes': {}, 'agree': 0, 'cards': 0}
+    for bid in bids:
+        b = expert.load_batch(bid, root)
+        d = simulate.sim_dir(bid, root)
+        A = json.loads((d / 'claude.json').read_text(encoding='utf-8'))
+        B = json.loads((d / 'gemini.json').read_text(encoding='utf-8'))
+        for c in b['cards']:
+            out['cards'] += 1
+            a = simulate.to_page(c, (A.get('answers') or {}).get(c['id']))
+            g = simulate.to_page(c, (B.get('answers') or {}).get(c['id']))
+            va, vb = (a or {}).get('v'), (g or {}).get('v')
+            if va and va == vb and va not in ('?', '不確定'):
+                out['agree'] += 1
+                why = f'A：{a.get("r", "")}｜B：{g.get("r", "")}'
+                out['applied'].append(decide(hall, bid, c, va, why, 'sim:panel', 'sim', root, at))
+            else:
+                out['internal'].setdefault(bid, []).append(c['id'])
+                lab = lambda v: next((o['label'] for o in c.get('options', []) if o['key'] == v), v or '沒答')
+                out['notes'][c['id'] if len(bids) == 1 else f'{c["id"]}'] = (
+                    f'・模擬專家 A（Claude）選「{lab(va)}」：{(a or {}).get("r", "")}\n'
+                    f'・模擬專家 B（Gemini）選「{lab(vb)}」：{(g or {}).get("r", "")}')
+    return out
+
+
+def settle(hall: str, cmp: dict, root: Path = ROOT, at: str = '') -> dict:
+    """比對結果落到節點：兩家一致的邊標成可信度中；照規則（暫定或確認）的邊照規則寫入。判準卡已答的邊不動。"""
+    at = at or dt.date.today().isoformat()
+    nodes = lps(hall, root)
+    B = rebuilt_nodes(root / cmp['rebuild']) if not Path(cmp['rebuild']).is_absolute() else rebuilt_nodes(Path(cmp['rebuild']))
+    done = {'agree': 0, 'rule': 0}
+    for r in cmp['rows']:
+        node = nodes[r['from']]
+        key = {'先備': 'prereqs', '工具': 'tools', '起點': 'starts'}[r['kind']]
+        cur = next((e for e in node.get(key) or [] if e['to'] == r['to']), None)
+        if cur and cur.get('source') == '判準':
+            continue
+        if r['route'] == '自動通過' and cur:
+            cur.update(source='兩家一致', conf='中')
+            done['agree'] += 1
+        elif r['route'] == '照規則':
+            why = r['draft_why'] or r['rebuild_why']
+            if not cur and r['ruled'] not in ('沒有', '無'):
+                why = r['rebuild_why'] or why
+            _set_edge(node, r['kind'], r['to'], {'有': '硬', '沒有': '無'}.get(r['ruled'], r['ruled']), why,
+                      {'source': f'規則 {r["rule"]}', 'conf': '暫定', 'ruled_at': at})
+            done['rule'] += 1
+    for n in nodes.values():
+        n['status'] = '審核中'
+        _save_node(hall, n, root)
+    return done
+
+
+# ---------- 試點報告 ----------
+WANT_GAPS = ('TL-0007', 'TL-0005')      # sim100 找到的兩個缺口：dB、e 的次方
+
+
+def _route_block(cmp: dict) -> dict:
+    rules = defaultdict(int)
+    for r in cmp['rows']:
+        if r.get('rule'):
+            rules[r['rule']] += 1
+    by = cmp.get('by_route', {})
+    return {'edges': cmp['edges'], 'agree': cmp['agree'], 'agree_rate': cmp['rate'], 'by_status': cmp['by_status'],
+            'by_route': by, 'judge_edges': by.get('送判準', 0),
+            'judge_ratio': round(by.get('送判準', 0) / cmp['edges'], 3) if cmp['edges'] else None, 'rule_edges': dict(rules)}
+
+
+def metrics(hall: str, cmp: dict, root: Path = ROOT, batches: list[str] | None = None, draft_nodes: dict | None = None,
+            first: dict | None = None) -> dict:
+    """試點要看的指標：缺口重現、邊一致率、送判準比例、判準卡張數與秒數、規則套用數。
+    first 是起草快照對重建的比對（判準前），cmp 是現在的節點對重建的比對（判準、規則落地後還剩什麼）。"""
+    from . import expert
+    nodes = lps(hall, root)
+    B = rebuilt_nodes(root / cmp['rebuild'])
+    gp = {}
+    for k, ns in (('起草', draft_nodes), ('重建', B), ('現在', None)):
+        if k == '起草' and ns is None:
+            continue
+        g = gaps(hall, root, nodes=ns)
+        gp[k] = {'nodes': sorted({x['node'] for x in g}), 'lps': sorted({x['lp'] for x in g}),
+                 'caught': all(w in {x['node'] for x in g} for w in WANT_GAPS)}
+    cards = []
+    for bid in batches or []:
+        try:
+            cards += expert.load_batch(bid, root)['cards']
+        except FileNotFoundError:
+            pass
+    miss = (yamlio.read(root / 'halls' / hall / 'graph' / 'missing.yaml', {}) or {}).get('items', [])
+    rl = graph_rules(root)
+    return {'hall': hall, 'lps': len(nodes),
+            'by_type': {t: sum(1 for n in nodes.values() if n.get('type') == t) for t in ('概念點', '能力指標')},
+            'node_status': dict(Counter(n.get('status') for n in nodes.values())),
+            'missing_proofs': len(miss),
+            'first': _route_block(first) if first else None, 'now': _route_block(cmp),
+            'rules': {r['id']: r.get('status') for r in rl.get('rules') or []},
+            'cards': len(cards), 'seconds': expert.estimate_seconds(cards, root) if cards else 0, 'gaps': gp,
+            'want_gaps': list(WANT_GAPS)}

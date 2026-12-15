@@ -1,0 +1,16 @@
+id: TL-0003
+name: 開根號
+aliases:
+- page: quantum_v3
+  hall: quantum
+  code: T3
+  body: 開根號是平方的反運算：√9 = 3，因為 3² = 9。√(a × b) = √a × √b。10 的次方開根號，就是把次方除以 2：√(10⁶) = 10³。
+  help:
+    q: √(10⁸) 是 10 的幾次方？
+    ans: 4
+    unit: ''
+  check:
+    q: √(4 × 9) 等於多少？
+    ans: 6
+    unit: ''
+needs: []

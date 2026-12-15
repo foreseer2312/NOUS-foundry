@@ -1,0 +1,18 @@
+id: TL-0007
+name: 分貝 dB
+aliases:
+- page: quantum_v3
+  hall: quantum
+  code: T9
+  body: dB（分貝）用 10 的次方記倍數：每 10 dB 就是 10 倍。10 dB → 10 倍、20 dB → 100 倍、30 dB → 1,000 倍。幾段串在一起時，dB 直接相加，倍數就相乘：20 dB + 20 dB = 40 dB = 10⁴ 倍。
+  help:
+    q: 50 dB 是 10 的幾次方倍？
+    ans: 5
+    unit: ''
+  check:
+    q: 30 dB 的衰減，功率變成原來的幾分之一？填分母就好。
+    ans: 1000
+    unit: 分之一
+needs:
+- TL-0001
+needs_why: 每 10 dB 乘 10、dB 相加即倍數相乘：用到 10 的次方與指數律（TL-0001）

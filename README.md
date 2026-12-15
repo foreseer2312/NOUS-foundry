@@ -188,6 +188,56 @@ python -m foundry expert provisional                   # 暫定的判例、規�
 
 - 要改用 Claude 當 A3：`foundry quality review <館> --provider manual` 匯出審查包，由 Claude 工作階段以 A3 身分填 `response`，再 `import`。
 
+## 知識圖譜產線：學習點、先備、工具
+
+第二條線，照《知識圖譜產線 細部流程架構》。內容線管「說的對不對」，這條線管「學生要先會什麼」：
+從原型頁面的驗收題長出學習點，畫先備、工具、起點邊，程式檢查後交另一家模型獨立重建、逐條比對；
+兩家不一致、規則庫也沒有判例的邊才送判準卡；答過的判例累積成規則，一樣的情形下次照規則走。
+
+| 節點 | 代號 | 放哪裡 |
+|---|---|---|
+| 學習點（概念點或能力指標） | `LP-館別-單元序-流水號`，例 `LP-QC-0502`（單元序用頁面上的單元編號） | `halls/<館>/graph/LP-*.yaml` |
+| 工具（跨館共用） | `TL-0001`…；各館的 T1、T5 名稱一樣就合併成同一個代號，別名記下各頁的代碼 | `graph/tools/` |
+| 起點（高一生本來就會的） | `ST-0001`…；附課綱代碼與年級 | `graph/starts/`、`country/tw.yaml` |
+| 骨幹 | 五個原理 `PR-01..05`、四種思考方式 `WY-01..04` | `graph/backbone.yaml` |
+
+邊：先備（硬：不會它這題做不出來／軟：會了比較順）、用到工具、從起點出發；每條邊記來源（起草、重建、判準、學生資料、規則 GR-xx）與可信度。
+年級與課綱放國家設定檔 `country/<國>.yaml`，換國家只換這一層；程度地板預設高一（`rules/graph.yaml` 的 `floor`）。
+
+```bash
+python -m foundry graph tools                   # 從各館頁面的工具表同步工具節點，列跨館合併建議（名稱相似或共用公式，例：E=hf）
+python -m foundry graph starts --hall quantum   # 每個單元的開場題 → 起點節點
+python -m foundry graph check --hall quantum -v # 程式檢查（有 block 回傳 1）
+python -m foundry graph gaps --hall quantum     # 硬先備鏈上、超出程度地板的工具或起點（標出頁面有沒有當場補）
+python -m foundry graph rebuild --hall quantum  # 另一家模型（Gemini，不上網）看單元原文，獨立畫邊；看不到起草的邊
+python -m foundry graph snapshot --hall quantum # 判準前存一份起草的邊（試點報告用）
+python -m foundry graph compare --hall quantum  # 逐條比對並分流：自動通過／照規則／規則待確認／送判準／已判準
+python -m foundry expert sim export graph-001 graph-002          # 判準卡盲答包，給兩家模擬專家
+python -m foundry graph panel graph-001 graph-002 --hall quantum --internal  # 兩家答案一致的暫定套用，其他交內部裁決
+python -m foundry graph settle --hall quantum   # 兩家一致的邊標可信度中；暫定或確認的規則落到節點
+python -m foundry graph report graph-001 graph-002 --hall quantum --json graph/runs/quantum/report.json
+```
+
+| 程式檢查 | 查什麼 |
+|---|---|
+| G0 代號 | 格式、懸空的邊 |
+| G1 循環 | 先備不能繞回自己 |
+| G2 孤兒 | 每個學習點至少接到起點、工具或別的學習點 |
+| G3 出貨規格 | 名稱寫成做得到的事、類型、量測題易中難、迷思、驗收題、程度地板、出處；只有一版驗收題的列為提示 |
+| G4 程度地板 | 硬鏈上超出地板、頁面又沒當場教 |
+| G5 深度 | 硬先備鏈最長幾步（暫定 4） |
+| G6 工具 | 硬用到的工具沒列在單元的工具檢查＝擋；列了沒用到、驗收題字面用到卻沒列＝提示 |
+| G7 重複 | 名稱太像、代號不同（暫定 0.72） |
+| G8 驗收題歸屬 | 一題驗收題只屬於一個學習點 |
+| G9 順序 | 先備不能在後面的單元 |
+| G10 兩輪 | 同一個目標，兩輪驗收題用到的工具不一樣 |
+
+- **誰判什麼**（`rules/graph.yaml` 的 `judges`）：依賴（硬／軟／沒有）給領域專家；顆粒度、學習順序、起點給 LXA。
+  一類判準卡連續 2 批和專家一致率 ≥ 90%，那一類就放權給規則（`delegate`）；先放依賴，顆粒度與順序等學生資料能驗證後再放。
+- **規則庫** `rules/graph_rules.yaml`：候選 → 暫定（模擬或內部同意）→ 確認（外部專家同意）；退回的附改寫意見。
+  候選規則蓋得到的邊不另外出卡，歸到那張規則卡。答過「沒有」的邊記在節點的 `rejected`，下次比對不再送審。
+- 不同意見照內容線的模擬流程走（`sim/<批次>/`：Claude、Gemini 盲答 → panel → 內部裁決），標暫定，等外部專家。
+
 ## 第一次跑的結果（2026-12-12，用試跑後的版本）
 
 | | 半導體館 | 量子館 |

@@ -1,0 +1,35 @@
+id: LP-QC-0405
+name: 判斷得了溫度降不下去時先動哪裡
+type: 能力指標
+hall: quantum
+unit: u3
+target: C
+origin:
+  target: u3.targets.C
+  text: 溫度降不下去時，先動哪裡、各付出什麼
+proof:
+- u3.proof[0].items.C
+- u3.proof[1].items.C
+floor: 高一
+prereqs:
+- to: LP-QC-0403
+  strength: 硬
+  why: 要先知道超出多少
+  source: 起草
+  conf: 低
+- to: LP-QC-0402
+  strength: 硬
+  why: 要知道熱從哪裡來，才知道從熱負載下手
+  source: 起草
+  conf: 低
+tools: []
+starts: []
+backbone:
+- PR-01
+- WY-01
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'

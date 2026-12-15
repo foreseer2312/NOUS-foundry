@@ -1,0 +1,12 @@
+id: ST-0001
+name: 機率：兩種結果各有多少機會
+aliases:
+- page: quantum_v3
+  hall: quantum
+  unit: u0
+  q: 袋子裡有 3 顆紅球、1 顆藍球，閉著眼睛摸一顆。摸到紅球的機率是多少？
+  options:
+  - 25%
+  - 50%
+  - 75%
+  answer: 2

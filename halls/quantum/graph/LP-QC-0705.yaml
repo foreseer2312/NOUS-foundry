@@ -1,0 +1,35 @@
+id: LP-QC-0705
+name: 判斷得了資源有限時，先降錯誤率還是先把數量做大
+type: 能力指標
+hall: quantum
+unit: u6
+target: C
+origin:
+  target: u6.targets.C
+  text: 資源有限時，先降低錯誤率，還是先把數量做大
+proof:
+- u6.proof[0].items.C
+- u6.proof[1].items.C
+floor: 高一
+prereqs:
+- to: LP-QC-0702
+  strength: 硬
+  why: 第一版要知道在門檻上加大碼距沒有幫助
+  source: 起草
+  conf: 低
+- to: LP-QC-0704
+  strength: 軟
+  why: 第二版：錯誤率的改善在每一級碼距都再乘一次
+  source: 起草
+  conf: 低
+tools: []
+starts: []
+backbone:
+- PR-02
+- WY-02
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'

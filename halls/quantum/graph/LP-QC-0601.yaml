@@ -1,0 +1,34 @@
+id: LP-QC-0601
+name: 說得出 T1 是什麼：指數衰減的時間常數，不是到期時間
+type: 概念點
+hall: quantum
+unit: u5
+target: A
+origin:
+  target: u5.targets.A
+  text: T1 是什麼；同一顆量子位元，為什麼今天和昨天不一樣
+proof:
+- u5.proof[0].items.A
+floor: 高一
+prereqs: []
+tools:
+- to: TL-0005
+  strength: 軟
+  why: 知道 e^(−t／T1) 的樣子比較懂；說得出意思不一定要會算
+  source: 起草
+  conf: 低
+starts:
+- to: ST-0006
+  why: 每過一段固定的時間，就剩下固定的比例
+  source: 起草
+  conf: 低
+backbone:
+- PR-05
+- WY-04
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'
+note: 目標 A 寫了兩件事，第一版驗這一件

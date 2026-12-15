@@ -1,0 +1,34 @@
+id: LP-QC-0301
+name: 說得出為什麼在室溫量接面電阻，就能預測降溫後的頻率
+type: 概念點
+hall: quantum
+unit: u2
+target: A
+origin:
+  target: u2.targets.A
+  text: 為什麼在室溫量接面電阻，就能預測降溫後的頻率
+proof:
+- u2.proof[0].items.A
+- u2.proof[1].items.A
+floor: 高一
+prereqs:
+- to: LP-QC-0203
+  strength: 軟
+  why: 知道頻率由 EJ 決定，比較懂為什麼要先量電阻
+  source: 起草
+  conf: 低
+tools: []
+starts:
+- to: ST-0003
+  why: 從歐姆定律出發：電阻反映氧化層多好穿隧
+  source: 起草
+  conf: 低
+backbone:
+- PR-02
+- WY-01
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'

@@ -1,0 +1,41 @@
+id: LP-QC-0501
+name: 說得出為什麼控制線要串衰減器，而且要分層放
+type: 概念點
+hall: quantum
+unit: u4
+target: A
+origin:
+  target: u4.targets.A
+  text: 為什麼控制線要串衰減器，而且要分層放
+proof:
+- u4.proof[0].items.A
+- u4.proof[1].items.A
+floor: 高一
+prereqs:
+- to: LP-QC-0401
+  strength: 軟
+  why: 越冷的層帶走的熱越少，所以不能全放在混合室
+  source: 起草
+  conf: 低
+- to: LP-QC-0402
+  strength: 軟
+  why: 被吃掉的功率就地變成熱
+  source: 起草
+  conf: 低
+tools:
+- to: TL-0002
+  strength: 硬
+  why: 第二版：頻率越低，每個光子能量 hf 越小，雜訊光子越多
+  source: 起草
+  conf: 低
+starts: []
+backbone:
+- PR-04
+- WY-03
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'
+note: 第二版驗的「頻率越低雜訊光子越多」不在目標文字裡

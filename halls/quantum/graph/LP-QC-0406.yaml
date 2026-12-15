@@ -1,0 +1,35 @@
+id: LP-QC-0406
+name: 找得出降溫紀錄裡站不住腳的說法（溫度與熱負載）
+type: 能力指標
+hall: quantum
+unit: u3
+target: D
+origin:
+  target: u3.targets.D
+  text: 找出一段降溫紀錄裡站不住腳的說法
+proof:
+- u3.proof[0].items.D
+- u3.proof[1].items.D
+floor: 高一
+prereqs:
+- to: LP-QC-0403
+  strength: 硬
+  why: 兩版都考 T ∝ √熱負載
+  source: 起草
+  conf: 低
+tools:
+- to: TL-0003
+  strength: 硬
+  why: 4 倍的熱，溫度是 2 倍
+  source: 起草
+  conf: 低
+starts: []
+backbone:
+- PR-01
+- WY-01
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'

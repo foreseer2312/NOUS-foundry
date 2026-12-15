@@ -1,0 +1,32 @@
+id: TL-0004
+name: 指數與對數
+aliases:
+- page: quantum_v3
+  hall: quantum
+  code: T5
+  body: e ≈ 2.718。e^x 會隨 x 變大而急速變大；ln 是它的反運算：e^(ln y) = y。常用：ln2 ≈ 0.693、ln10 ≈ 2.303。
+  help:
+    q: e^(ln 5) 等於多少？
+    ans: 5
+    unit: ''
+  check:
+    q: ln10（以 e 為底的對數）大約是多少？可以用右下角的計算機。
+    ans: 2.303
+    unit: ''
+- page: semi_v3
+  hall: semi
+  code: T5
+  body: e ≈ 2.718。e^x 會隨 x 變大而急速變大；ln 是它的反運算：e^(ln y) = y。常用：ln2 ≈ 0.693、ln10 ≈ 2.303。
+  help:
+    q: e^(ln 5) 等於多少？
+    ans: 5
+    unit: ''
+  check:
+    q: ln10（以 e 為底的對數）大約是多少？可以用右下角的計算機。
+    ans: 2.303
+    unit: ''
+needs: []
+merged:
+- page: semi_v3
+  code: T5
+  why: 名稱相同，自動合併

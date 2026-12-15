@@ -1,0 +1,23 @@
+hall: quantum
+note: 缺驗收：目標裡寫了、但沒有驗收題驗的事。不成點，等補驗收題或改目標文字
+items:
+- unit: u0
+  target: B
+  what: 算得出量到 0 或 1 的機率（振幅的平方）
+  seen_in: u0.proof[0].items.D（只當 D 的一句話出現）
+- unit: u2
+  target: B
+  what: 估得出電阻偏差造成的頻率偏移（頻率約跟著 √EJ 走）
+  seen_in: u2.proof[1].items.D
+- unit: u3
+  target: A
+  what: 說得出混合室的溫度由熱負載和冷卻功率的平衡決定
+  seen_in: u3.proof[1].items.C.why
+- unit: u5
+  target: A
+  what: 說得出同一顆量子位元為什麼今天和昨天不一樣
+  seen_in: （驗收題都沒有）
+- unit: u8
+  target: A
+  what: 說得出量子加速從哪裡來
+  seen_in: （驗收題都沒有）

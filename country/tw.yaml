@@ -1,0 +1,34 @@
+# 國家設定檔：台灣（課綱對照與在地程度地板）
+# 圖譜本體不放課綱；起點與工具的年級在這裡，程式用來做「地板一致」檢查與缺口報告。
+# 起點的課綱條目抄自《NOUS Fab V3 原型.md》第二節的表（Fab 標「已核對」）；工具的年級由 Foundry 起草，verified: false 的待核對。
+country: tw
+name: 台灣
+curriculum: 108 課綱
+floor: {grade: 10, label: 高一}
+grades: {7: 國一, 8: 國二, 9: 國三, 10: 高一, 11: 高二, 12: 高三}
+
+starts:
+  ST-0001: {codes: [數學 D-9-3], grade: 9, note: 國中數學：古典機率, verified: true}
+  ST-0002: {codes: [自然 PKd-Ⅴc-1], grade: 10, note: 高中必修物理：光子能量與頻率成正比。必修物理排在高一或高二，各校不同（待核對）, verified: true}
+  ST-0003: {codes: [自然 Kc-Ⅳ-7], grade: 9, note: 國中自然：歐姆定律, verified: true}
+  ST-0004: {codes: [自然 Bb-Ⅳ-1], grade: 9, note: 國中自然：熱從高溫傳到低溫, verified: true}
+  ST-0005: {codes: [數學 N-7-6, 數學 N-7-8], grade: 7, note: 國中數學：指數的意義與科學記號, verified: true}
+  ST-0006: {codes: [數學 N-8-6], grade: 8, note: 國中數學：等比數列；指數函數在高二（F-11A-4）, verified: true}
+  ST-0007: {codes: [數學 N-7-6, 數學 N-8-6], grade: 8, note: 國中數學：指數與等比數列, verified: true}
+  ST-0008: {codes: [數學 D-10-4], grade: 10, note: 高一數學：複合事件的古典機率；事件的獨立性在高二（D-11A-2）, verified: true}
+  ST-0009: {codes: [數學 N-8-1], grade: 8, note: 國中數學：二次方根, verified: true}
+
+tools:
+  TL-0001: {codes: [數學 N-7-6, 數學 N-7-8], grade: 7, in_curriculum: true, verified: false, note: 科學記號；單位前綴（μ、n、G）的換算}
+  TL-0002: {codes: [自然 PKd-Ⅴc-1], grade: 10, in_curriculum: true, verified: false, note: 同起點 ST-0002；必修物理排在高一或高二，各校不同}
+  TL-0003: {codes: [數學 N-8-1], grade: 8, in_curriculum: true, verified: false, note: 二次方根}
+  TL-0004: {codes: [], grade: 11, in_curriculum: true, verified: false,
+            note: 工具卡用的是 e 與 ln。指數函數在高二（原型說明寫 F-11A-4）；e 與自然對數的年級待核對。以 10 為底的常用對數可能在高一就教（有 109 學年高一習作「2-2 常用對數」的章名佐證，待核對），和原型說明「對數在高二才學」不同}
+  TL-0005: {codes: [], grade: 11, in_curriculum: true, verified: false, note: e 的負次方；指數函數在高二（F-11A-4），e 的年級待核對；頁面附計算機的 e^( 鍵}
+  TL-0006: {codes: [數學 D-10-4], grade: 10, in_curriculum: true, verified: false, note: 複合事件的機率相乘；事件的獨立性在高二（D-11A-2）}
+  TL-0007: {codes: [], grade: null, in_curriculum: false, verified: false,
+            note: 課綱沒有分貝（工程慣例）。頁面的用法（每 10 dB 乘 10、dB 相加即倍數相乘）只用到 10 的次方與指數律（國中），不用到對數}
+  TL-0008: {codes: [], grade: null, in_curriculum: true, verified: false, note: 半導體館；年級待核對}
+  TL-0009: {codes: [], grade: null, in_curriculum: true, verified: false, note: 半導體館；年級待核對}
+  TL-0010: {codes: [], grade: null, in_curriculum: true, verified: false, note: 半導體館；年級待核對}
+  TL-0011: {codes: [], grade: null, in_curriculum: true, verified: false, note: 半導體館；年級待核對}

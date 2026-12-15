@@ -1,0 +1,35 @@
+id: LP-QC-0604
+name: 估得出每個閘因為 T1 出錯的機率
+type: 能力指標
+hall: quantum
+unit: u5
+target: B
+origin:
+  target: u5.targets.B
+  text: 從衰減的數據讀出 T1，估出每個閘出錯的機率
+proof:
+- u5.proof[1].items.B
+floor: 高一
+prereqs:
+- to: LP-QC-0601
+  strength: 硬
+  why: 要知道 T1 代表多久會衰減掉
+  source: 起草
+  conf: 低
+tools:
+- to: TL-0001
+  strength: 硬
+  why: 20 ns ÷ 30 μs，要換成同一個單位
+  source: 起草
+  conf: 低
+starts: []
+backbone:
+- PR-05
+- WY-04
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'
+note: 目標 B 寫了兩件事，第二版驗這一件

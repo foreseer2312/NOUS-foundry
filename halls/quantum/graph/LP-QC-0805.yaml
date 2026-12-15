@@ -1,0 +1,40 @@
+id: LP-QC-0805
+name: 判斷得了跑不動時先改哪裡：換排法、換量子位元，還是多跑幾次
+type: 能力指標
+hall: quantum
+unit: u7
+target: C
+origin:
+  target: u7.targets.C
+  text: 跑不動時先改哪裡：換排法、換量子位元，還是多跑幾次
+proof:
+- u7.proof[0].items.C
+- u7.proof[1].items.C
+floor: 高一
+prereqs:
+- to: LP-QC-0803
+  strength: 硬
+  why: 兩版都要重算全對的機率
+  source: 起草
+  conf: 低
+- to: LP-QC-0804
+  strength: 硬
+  why: 第二版要算少了 SWAP 之後的閘數
+  source: 起草
+  conf: 低
+tools:
+- to: TL-0005
+  strength: 硬
+  why: e^(−0.55)、e^(−0.66)
+  source: 起草
+  conf: 低
+starts: []
+backbone:
+- PR-05
+- WY-03
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'

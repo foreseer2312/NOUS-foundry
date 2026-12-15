@@ -1,0 +1,30 @@
+id: LP-QC-0101
+name: 說得出量子位元和一般位元差在哪：疊加，以及量測讓狀態落定
+type: 概念點
+hall: quantum
+unit: u0
+target: A
+origin:
+  target: u0.targets.A
+  text: 量子位元和一般位元差在哪：疊加、量測與機率
+proof:
+- u0.proof[0].items.A
+- u0.proof[1].items.A
+floor: 高一
+prereqs: []
+tools: []
+starts:
+- to: ST-0001
+  why: 量測結果只能以機率描述，從「兩種結果各有多少機會」出發
+  source: 起草
+  conf: 低
+backbone:
+- PR-05
+- WY-02
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'
+note: 兩版驗的是同一個觀念的兩面：第一版問量測，第二版問為什麼要 2ⁿ 個數字（疊加）

@@ -1,0 +1,41 @@
+id: LP-QC-0203
+name: 算得出充電能量 EC 與量子位元的頻率
+type: 能力指標
+hall: quantum
+unit: u1
+target: B
+origin:
+  target: u1.targets.B
+  text: 由電容算出充電能量 EC，再算出量子位元的頻率
+proof:
+- u1.proof[0].items.B
+- u1.proof[1].items.B
+floor: 高一
+prereqs:
+- to: LP-QC-0201
+  strength: 軟
+  why: 知道頻率代表能階差，比較懂這條式子在算什麼；直接代入也算得出
+  source: 起草
+  conf: 低
+tools:
+- to: TL-0003
+  strength: 硬
+  why: f ≈ √(8 × EJ × EC) − EC
+  source: 起草
+  conf: 低
+- to: TL-0001
+  strength: 硬
+  why: fF、GHz、MHz 換算
+  source: 起草
+  conf: 低
+starts: []
+backbone:
+- PR-04
+- WY-03
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'
+note: 第一版驗頻率、第二版驗 EC，是同一條計算的前後兩步

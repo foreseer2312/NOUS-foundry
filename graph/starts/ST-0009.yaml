@@ -1,0 +1,12 @@
+id: ST-0009
+name: 平方根：√N
+aliases:
+- page: quantum_v3
+  hall: quantum
+  unit: u8
+  q: √1,000,000 等於多少？
+  options:
+  - 一百
+  - 一千
+  - 一萬
+  answer: 1

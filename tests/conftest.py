@@ -11,7 +11,7 @@ from foundry.model import load_hall  # noqa: E402
 
 
 def _copy(dst: Path) -> Path:
-    for name in ('foundry.yaml', 'rules', 'templates', 'sources', 'halls', 'data', 'batches', 'changes'):
+    for name in ('foundry.yaml', 'rules', 'templates', 'sources', 'halls', 'data', 'batches', 'changes', 'graph', 'country'):
         src = ROOT / name
         if not src.exists():
             continue

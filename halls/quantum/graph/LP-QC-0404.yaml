@@ -1,0 +1,35 @@
+id: LP-QC-0404
+name: 算得出加線之後的總熱負載
+type: 能力指標
+hall: quantum
+unit: u3
+target: B
+origin:
+  target: u3.targets.B
+  text: 由熱負載算出混合室會停在幾 mK，算出每條線的熱預算
+proof:
+- u3.proof[1].items.B
+floor: 高一
+prereqs:
+- to: LP-QC-0402
+  strength: 軟
+  why: 知道每條線帶進熱，比較懂為什麼要加總；只做加減乘也算得出
+  source: 起草
+  conf: 低
+tools:
+- to: TL-0001
+  strength: 軟
+  why: μW 的加總
+  source: 起草
+  conf: 低
+starts: []
+backbone:
+- PR-01
+- WY-01
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'
+note: 目標 B 寫了兩件事，第二版驗這一件

@@ -1,0 +1,39 @@
+id: LP-QC-0603
+name: 讀得出 T1：從等待時間和剩下的比例算出來
+type: 能力指標
+hall: quantum
+unit: u5
+target: B
+origin:
+  target: u5.targets.B
+  text: 從衰減的數據讀出 T1，估出每個閘出錯的機率
+proof:
+- u5.proof[0].items.B
+floor: 高一
+prereqs:
+- to: LP-QC-0601
+  strength: 硬
+  why: 要知道 T1 是衰減的時間常數
+  source: 起草
+  conf: 低
+tools:
+- to: TL-0004
+  strength: 軟
+  why: 題目給了 ln(0.61) ≈ −0.49，只要做除法
+  source: 起草
+  conf: 低
+starts:
+- to: ST-0006
+  why: 剩下的比例
+  source: 起草
+  conf: 低
+backbone:
+- PR-05
+- WY-04
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'
+note: 目標 B 寫了兩件事，第一版驗這一件

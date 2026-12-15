@@ -1,0 +1,44 @@
+id: LP-QC-0104
+name: 找得出新人筆記裡站不住腳的說法（量子位元的機率與記憶體）
+type: 能力指標
+hall: quantum
+unit: u0
+target: D
+origin:
+  target: u0.targets.D
+  text: 找出一段新人筆記裡站不住腳的說法
+proof:
+- u0.proof[0].items.D
+- u0.proof[1].items.D
+floor: 高一
+prereqs:
+- to: LP-QC-0102
+  strength: 硬
+  why: 第二版要看出 2⁴⁰ ≈ 10¹² 的推算對不對
+  source: 起草
+  conf: 低
+- to: LP-QC-0101
+  strength: 軟
+  why: 第一版要知道機率是振幅的平方；這件事單元有教，但沒有單獨的驗收題
+  source: 起草
+  conf: 低
+tools:
+- to: TL-0001
+  strength: 硬
+  why: 2⁴⁰ = 2²⁰ × 2²⁰ ≈ 10¹²
+  source: 起草
+  conf: 低
+starts:
+- to: ST-0001
+  why: 機率 0.36 是 36%
+  source: 起草
+  conf: 低
+backbone:
+- PR-05
+- WY-02
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'

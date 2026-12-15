@@ -1,0 +1,35 @@
+id: LP-QC-0303
+name: 判斷得了一批頻率跑掉的晶片救不救得回
+type: 能力指標
+hall: quantum
+unit: u2
+target: C
+origin:
+  target: u2.targets.C
+  text: 一批晶片的頻率跑掉時，救不救得回、下一批怎麼訂目標
+proof:
+- u2.proof[0].items.C
+- u2.proof[1].items.C
+floor: 高一
+prereqs:
+- to: LP-QC-0302
+  strength: 硬
+  why: 要知道電阻調高 → EJ 降 → 頻率降，才選得對調整方向
+  source: 起草
+  conf: 低
+- to: LP-QC-0301
+  strength: 軟
+  why: ''
+  source: 起草
+  conf: 低
+tools: []
+starts: []
+backbone:
+- PR-02
+- WY-01
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'

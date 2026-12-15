@@ -1,0 +1,16 @@
+id: TL-0009
+name: 能量
+aliases:
+- page: semi_v3
+  hall: semi
+  code: T3
+  body: 電荷 q 經過電壓 V，獲得能量 qV。一個電子經過 1 V，獲得 1 eV（電子伏特）＝ 1.6 × 10⁻¹⁹ 焦耳。動能 K = ½mv²。
+  help:
+    q: 一個電子被 3 V 加速，獲得幾 eV？
+    ans: 3
+    unit: eV
+  check:
+    q: 一個電子被 1 V 的電壓加速，獲得多少 eV 的動能？
+    ans: 1
+    unit: eV
+needs: []

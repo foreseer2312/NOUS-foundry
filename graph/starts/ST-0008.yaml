@@ -1,0 +1,12 @@
+id: ST-0008
+name: 兩件事都要發生，機率相乘
+aliases:
+- page: quantum_v3
+  hall: quantum
+  unit: u7
+  q: 兩個關卡，各有 90% 的機會通過。連過兩關的機率是多少？
+  options:
+  - 約 81%
+  - 約 90%
+  - 約 180%
+  answer: 0

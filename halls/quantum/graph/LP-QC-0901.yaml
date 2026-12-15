@@ -1,0 +1,35 @@
+id: LP-QC-0901
+name: 說得出平方加速和指數加速差在哪
+type: 概念點
+hall: quantum
+unit: u8
+target: A
+origin:
+  target: u8.targets.A
+  text: 量子加速從哪裡來；平方加速和指數加速差在哪
+proof:
+- u8.proof[0].items.A
+- u8.proof[1].items.A
+floor: 高一
+prereqs: []
+tools:
+- to: TL-0003
+  strength: 軟
+  why: 從 N 步變成 √N 步
+  source: 起草
+  conf: 低
+starts:
+- to: ST-0009
+  why: 平方根 √N
+  source: 起草
+  conf: 低
+backbone:
+- PR-04
+- WY-02
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'
+note: 目標 A 寫了兩件事，兩版都驗後一件；「量子加速從哪裡來」列缺驗收

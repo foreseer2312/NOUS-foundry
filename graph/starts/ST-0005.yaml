@@ -1,0 +1,12 @@
+id: ST-0005
+name: 10 的次方：連續縮小十倍
+aliases:
+- page: quantum_v3
+  hall: quantum
+  unit: u4
+  q: 一個數字先除以 10、再除以 10、再除以 10，變成原來的幾分之一？
+  options:
+  - 三十分之一
+  - 三百分之一
+  - 一千分之一
+  answer: 2

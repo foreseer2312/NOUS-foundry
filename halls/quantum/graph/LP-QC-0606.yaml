@@ -1,0 +1,45 @@
+id: LP-QC-0606
+name: 找得出校正紀錄裡站不住腳的說法（T1 與閘數）
+type: 能力指標
+hall: quantum
+unit: u5
+target: D
+origin:
+  target: u5.targets.D
+  text: 找出一段校正紀錄裡站不住腳的說法
+proof:
+- u5.proof[0].items.D
+- u5.proof[1].items.D
+floor: 高一
+prereqs:
+- to: LP-QC-0601
+  strength: 硬
+  why: 第二版：指數衰減不會在某個時間剛好歸零
+  source: 起草
+  conf: 低
+- to: LP-QC-0604
+  strength: 軟
+  why: 第一版：T1 時間內能跑幾個閘
+  source: 起草
+  conf: 低
+tools:
+- to: TL-0005
+  strength: 硬
+  why: 第二版要知道 e^(−3) ≈ 5%
+  source: 起草
+  conf: 低
+- to: TL-0001
+  strength: 硬
+  why: 80,000 ns ÷ 25 ns
+  source: 起草
+  conf: 低
+starts: []
+backbone:
+- PR-05
+- WY-04
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'

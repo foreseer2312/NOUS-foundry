@@ -1,0 +1,30 @@
+id: LP-QC-0103
+name: 判斷得了一個問題適不適合交給量子電腦
+type: 能力指標
+hall: quantum
+unit: u0
+target: C
+origin:
+  target: u0.targets.C
+  text: 拿到一個問題，判斷它適不適合交給量子電腦
+proof:
+- u0.proof[0].items.C
+- u0.proof[1].items.C
+floor: 高一
+prereqs:
+- to: LP-QC-0101
+  strength: 硬
+  why: 要知道量測只給一個結果、量子電腦擅長振幅的運算，才判斷得了
+  source: 起草
+  conf: 低
+tools: []
+starts: []
+backbone:
+- PR-05
+- WY-02
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'

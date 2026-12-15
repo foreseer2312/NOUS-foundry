@@ -1,0 +1,44 @@
+id: LP-QC-0803
+name: 估得出一支程式在真機上全對的機率
+type: 能力指標
+hall: quantum
+unit: u7
+target: B
+origin:
+  target: u7.targets.B
+  text: 估出一支程式全對的機率，算出 SWAP 的代價
+proof:
+- u7.proof[0].items.B
+floor: 高一
+prereqs:
+- to: LP-QC-0801
+  strength: 硬
+  why: 要知道每個閘都要對，機率相乘
+  source: 起草
+  conf: 低
+tools:
+- to: TL-0005
+  strength: 硬
+  why: e^(−1.1) ≈ 33%：頁面用 e^(−閘數 × 錯誤率) 估
+  source: 起草
+  conf: 低
+- to: TL-0006
+  strength: 硬
+  why: 全對＝每個閘都對
+  source: 起草
+  conf: 低
+starts:
+- to: ST-0008
+  why: 兩件事都要發生，機率相乘
+  source: 起草
+  conf: 低
+backbone:
+- PR-05
+- WY-03
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'
+note: 目標 B 寫了兩件事，第一版驗這一件

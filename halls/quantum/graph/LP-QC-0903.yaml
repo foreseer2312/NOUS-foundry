@@ -1,0 +1,45 @@
+id: LP-QC-0903
+name: 判斷得了一個問題值不值得用量子電腦
+type: 能力指標
+hall: quantum
+unit: u8
+target: C
+origin:
+  target: u8.targets.C
+  text: 客戶的問題值不值得用量子電腦、該怎麼回答
+proof:
+- u8.proof[0].items.C
+- u8.proof[1].items.C
+floor: 高一
+prereqs:
+- to: LP-QC-0902
+  strength: 硬
+  why: 要先算出兩邊的時間
+  source: 起草
+  conf: 低
+- to: LP-QC-0901
+  strength: 硬
+  why: 第二版：平方加速要等問題夠大
+  source: 起草
+  conf: 低
+- to: LP-QC-0702
+  strength: 軟
+  why: 第一版：兩小時不出錯要靠誤差更正
+  source: 起草
+  conf: 低
+- to: LP-QC-0103
+  strength: 軟
+  why: 單元 1 的判斷是同一件事的入門版
+  source: 起草
+  conf: 低
+tools: []
+starts: []
+backbone:
+- PR-04
+- WY-02
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'

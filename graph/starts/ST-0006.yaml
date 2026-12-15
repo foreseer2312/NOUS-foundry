@@ -1,0 +1,12 @@
+id: ST-0006
+name: 每過一段固定的時間，就剩下固定的比例
+aliases:
+- page: quantum_v3
+  hall: quantum
+  unit: u5
+  q: 一樣東西每過 1 小時剩一半。3 小時後剩下原來的多少？
+  options:
+  - 六分之一
+  - 八分之一
+  - 三分之一
+  answer: 1

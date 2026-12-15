@@ -1,0 +1,16 @@
+id: TL-0002
+name: 光子能量
+aliases:
+- page: quantum_v3
+  hall: quantum
+  code: T2
+  body: 光是一份一份的，每一份叫光子。光子的能量 E = h × f：頻率 f 越高，能量越大，兩者成正比。微波也是光，只是頻率低得多。
+  help:
+    q: 頻率 6 GHz 的光子，能量是 2 GHz 光子的幾倍？
+    ans: 3
+    unit: 倍
+  check:
+    q: 光的頻率變成 3 倍，每個光子的能量變成幾倍？
+    ans: 3
+    unit: 倍
+needs: []

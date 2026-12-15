@@ -1,0 +1,30 @@
+id: LP-QC-0202
+name: 說得出非簡諧性為什麼重要、由什麼決定
+type: 概念點
+hall: quantum
+unit: u1
+target: A
+origin:
+  target: u1.targets.A
+  text: 量子位元的 0 和 1 是什麼；非簡諧性為什麼重要、由什麼決定
+proof:
+- u1.proof[0].items.A
+floor: 高一
+prereqs:
+- to: LP-QC-0201
+  strength: 硬
+  why: 要先知道 0 和 1 是兩個能階，才談得上能階間距不相等
+  source: 起草
+  conf: 低
+tools: []
+starts: []
+backbone:
+- PR-04
+- WY-03
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'
+note: 目標 A 寫了兩件事，第一版驗這一件

@@ -1,0 +1,12 @@
+id: ST-0002
+name: 光子的能量和頻率成正比：E = h × f
+aliases:
+- page: quantum_v3
+  hall: quantum
+  unit: u1
+  q: 光的頻率變成 2 倍，每個光子的能量變成幾倍？
+  options:
+  - 一半
+  - 2 倍
+  - 4 倍
+  answer: 1

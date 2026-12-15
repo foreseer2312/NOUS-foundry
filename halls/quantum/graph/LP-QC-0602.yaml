@@ -1,0 +1,35 @@
+id: LP-QC-0602
+name: 說得出為什麼同一個等待時間要重複量幾千次
+type: 概念點
+hall: quantum
+unit: u5
+target: A
+origin:
+  target: u5.targets.A
+  text: T1 是什麼；同一顆量子位元，為什麼今天和昨天不一樣
+proof:
+- u5.proof[1].items.A
+floor: 高一
+prereqs:
+- to: LP-QC-0101
+  strength: 硬
+  why: 要知道單次量測只給 0 或 1
+  source: 起草
+  conf: 低
+tools:
+- to: TL-0006
+  strength: 軟
+  why: 「67% 還在 1」是統計結果
+  source: 起草
+  conf: 低
+starts: []
+backbone:
+- PR-05
+- WY-04
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'
+note: 目標 A 寫的是「今天和昨天為什麼不一樣」，第二版驗的是重複量測；目標的後半列缺驗收

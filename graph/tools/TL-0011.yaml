@@ -1,0 +1,16 @@
+id: TL-0011
+name: 電功率
+aliases:
+- page: semi_v3
+  hall: semi
+  code: T6
+  body: 電功率 P = 電壓 V × 電流 I，單位是瓦（W）。V 要用元件兩端的電壓；1 mA = 0.001 A。
+  help:
+    q: 一顆電阻兩端的電壓是 2 V，流過 100 mA 的電流。它消耗的功率是幾瓦？
+    ans: 0.2
+    unit: W
+  check:
+    q: 一顆燈泡接上 3 V，流過 0.5 A 的電流。它消耗的功率是幾瓦（W）？
+    ans: 1.5
+    unit: W
+needs: []

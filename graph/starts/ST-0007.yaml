@@ -1,0 +1,12 @@
+id: ST-0007
+name: 連續除以同一個數
+aliases:
+- page: quantum_v3
+  hall: quantum
+  unit: u6
+  q: 一個數字每次除以 2，連除 3 次，變成原來的幾分之一？
+  options:
+  - 六分之一
+  - 八分之一
+  - 九分之一
+  answer: 1

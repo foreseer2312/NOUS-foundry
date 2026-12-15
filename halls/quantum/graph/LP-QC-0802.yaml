@@ -1,0 +1,25 @@
+id: LP-QC-0802
+name: 說得出真機為什麼要插入 SWAP、一個 SWAP 算幾個雙位元閘
+type: 概念點
+hall: quantum
+unit: u7
+target: A
+origin:
+  target: u7.targets.A
+  text: 為什麼閘越多結果越差；為什麼真機要插入 SWAP
+proof:
+- u7.proof[0].items.A
+floor: 高一
+prereqs: []
+tools: []
+starts: []
+backbone:
+- PR-05
+- WY-03
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'
+note: 目標 A 寫了兩件事，第一版驗這一件

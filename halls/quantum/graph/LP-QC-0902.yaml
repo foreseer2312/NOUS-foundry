@@ -1,0 +1,44 @@
+id: LP-QC-0902
+name: 算得出傳統和量子各要多久
+type: 能力指標
+hall: quantum
+unit: u8
+target: B
+origin:
+  target: u8.targets.B
+  text: 算出傳統和量子各要多久，比出誰比較快
+proof:
+- u8.proof[0].items.B
+- u8.proof[1].items.B
+floor: 高一
+prereqs:
+- to: LP-QC-0901
+  strength: 軟
+  why: 知道量子要 √N 步，比較懂為什麼這樣算；題目給了步數的式子
+  source: 起草
+  conf: 低
+tools:
+- to: TL-0003
+  strength: 硬
+  why: 0.785 × √N
+  source: 起草
+  conf: 低
+- to: TL-0001
+  strength: 硬
+  why: 10⁶ × 0.001 秒
+  source: 起草
+  conf: 低
+starts:
+- to: ST-0009
+  why: √N
+  source: 起草
+  conf: 低
+backbone:
+- PR-04
+- WY-02
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'

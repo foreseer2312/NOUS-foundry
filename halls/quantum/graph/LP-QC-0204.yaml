@@ -1,0 +1,35 @@
+id: LP-QC-0204
+name: 判斷得了規格互相牽動時，該動電容還是接面
+type: 能力指標
+hall: quantum
+unit: u1
+target: C
+origin:
+  target: u1.targets.C
+  text: 規格互相牽動時，該動電容還是接面、各付出什麼
+proof:
+- u1.proof[0].items.C
+- u1.proof[1].items.C
+floor: 高一
+prereqs:
+- to: LP-QC-0203
+  strength: 硬
+  why: 要知道頻率隨 EJ、EC 怎麼變
+  source: 起草
+  conf: 低
+- to: LP-QC-0202
+  strength: 硬
+  why: 要知道非簡諧性由電容決定，動 EJ 不影響它
+  source: 起草
+  conf: 低
+tools: []
+starts: []
+backbone:
+- PR-04
+- WY-03
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'

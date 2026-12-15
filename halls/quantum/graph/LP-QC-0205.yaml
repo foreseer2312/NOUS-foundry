@@ -1,0 +1,35 @@
+id: LP-QC-0205
+name: 找得出設計審查紀錄裡站不住腳的說法（頻率與非簡諧性）
+type: 能力指標
+hall: quantum
+unit: u1
+target: D
+origin:
+  target: u1.targets.D
+  text: 找出一段設計審查紀錄裡站不住腳的說法
+proof:
+- u1.proof[0].items.D
+- u1.proof[1].items.D
+floor: 高一
+prereqs:
+- to: LP-QC-0203
+  strength: 硬
+  why: 第二版要重算 12 ÷ 0.215
+  source: 起草
+  conf: 低
+- to: LP-QC-0202
+  strength: 硬
+  why: 第一版要分清非簡諧性約等於 EC，不是 EJ ÷ EC
+  source: 起草
+  conf: 低
+tools: []
+starts: []
+backbone:
+- PR-04
+- WY-03
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'

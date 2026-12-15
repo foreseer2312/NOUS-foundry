@@ -1,0 +1,30 @@
+id: LP-QC-0701
+name: 說得出量子位元為什麼不能抄三份防錯，只能量「一不一致」
+type: 概念點
+hall: quantum
+unit: u6
+target: A
+origin:
+  target: u6.targets.A
+  text: 為什麼多用幾顆會出錯的量子位元，錯誤反而變少；「門檻」是什麼
+proof:
+- u6.proof[0].items.A
+floor: 高一
+prereqs:
+- to: LP-QC-0101
+  strength: 硬
+  why: 要知道量測會讓狀態落定，所以不能偷看
+  source: 起草
+  conf: 低
+tools: []
+starts: []
+backbone:
+- PR-02
+- WY-02
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'
+note: 目標 A 寫了兩件事，第一版驗這一件

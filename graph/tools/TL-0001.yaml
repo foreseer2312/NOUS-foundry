@@ -1,0 +1,32 @@
+id: TL-0001
+name: 數量級與單位
+aliases:
+- page: quantum_v3
+  hall: quantum
+  code: T1
+  body: 1 GHz = 1,000 MHz；1 秒 = 1,000 毫秒 = 10⁶ 微秒（μs）= 10⁹ 奈秒（ns）；1 K = 1,000 mK。換單位時，先寫出「1 個大單位 = 幾個小單位」，再決定要乘還是除。
+  help:
+    q: 50 μs 是幾 ns？
+    ans: 50000
+    unit: ns
+  check:
+    q: 0.25 GHz 是幾 MHz？
+    ans: 250
+    unit: MHz
+- page: semi_v3
+  hall: semi
+  code: T1
+  body: 1 cm = 10 mm = 10,000 μm = 10,000,000 nm。換單位時，先寫出「1 個大單位 = 幾個小單位」，再決定要乘還是除。
+  help:
+    q: 2.5 cm 是幾 μm？
+    ans: 25000
+    unit: μm
+  check:
+    q: 0.193 μm 是幾奈米（nm）？
+    ans: 193
+    unit: nm
+needs: []
+merged:
+- page: semi_v3
+  code: T1
+  why: 名稱相同，自動合併

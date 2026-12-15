@@ -1,0 +1,45 @@
+id: LP-QC-0503
+name: 判斷得了衰減器怎麼配：雜訊、發熱、訊號之間怎麼取捨
+type: 能力指標
+hall: quantum
+unit: u4
+target: C
+origin:
+  target: u4.targets.C
+  text: 衰減器怎麼配：雜訊、發熱、訊號之間怎麼取捨
+proof:
+- u4.proof[0].items.C
+- u4.proof[1].items.C
+floor: 高一
+prereqs:
+- to: LP-QC-0501
+  strength: 硬
+  why: 要知道最後一段為什麼放混合室
+  source: 起草
+  conf: 低
+- to: LP-QC-0502
+  strength: 硬
+  why: 多 10 dB 放在混合室，進來的功率要多 10 倍
+  source: 起草
+  conf: 低
+- to: LP-QC-0402
+  strength: 軟
+  why: 被吃掉的功率就地變成熱
+  source: 起草
+  conf: 低
+tools:
+- to: TL-0007
+  strength: 硬
+  why: 第一版要把 10 dB 換成 10 倍
+  source: 起草
+  conf: 低
+starts: []
+backbone:
+- PR-04
+- WY-03
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'

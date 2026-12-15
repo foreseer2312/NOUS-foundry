@@ -1,0 +1,34 @@
+id: LP-QC-0801
+name: 說得出為什麼閘越多，結果越差
+type: 概念點
+hall: quantum
+unit: u7
+target: A
+origin:
+  target: u7.targets.A
+  text: 為什麼閘越多結果越差；為什麼真機要插入 SWAP
+proof:
+- u7.proof[1].items.A
+floor: 高一
+prereqs:
+- to: LP-QC-0604
+  strength: 軟
+  why: 知道每個閘都有出錯的機率，比較懂真機為什麼差
+  source: 起草
+  conf: 低
+tools: []
+starts:
+- to: ST-0008
+  why: 每個閘都要對，機率相乘
+  source: 起草
+  conf: 低
+backbone:
+- PR-05
+- WY-03
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'
+note: 目標 A 寫了兩件事，第二版驗這一件

@@ -1,0 +1,39 @@
+id: LP-QC-0504
+name: 找得出配線審查紀錄裡站不住腳的說法（dB 與雜訊）
+type: 能力指標
+hall: quantum
+unit: u4
+target: D
+origin:
+  target: u4.targets.D
+  text: 找出一段配線審查紀錄裡站不住腳的說法
+proof:
+- u4.proof[0].items.D
+- u4.proof[1].items.D
+floor: 高一
+prereqs:
+- to: LP-QC-0502
+  strength: 硬
+  why: 兩版都要把 dB 換成倍數
+  source: 起草
+  conf: 低
+tools:
+- to: TL-0007
+  strength: 硬
+  why: dB 相加時，倍數相乘
+  source: 起草
+  conf: 低
+starts:
+- to: ST-0005
+  why: 100 × 100 × 100 = 一百萬分之一
+  source: 起草
+  conf: 低
+backbone:
+- PR-04
+- WY-03
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'

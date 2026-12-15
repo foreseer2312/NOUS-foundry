@@ -1,0 +1,1013 @@
+{
+ "hall": "quantum",
+ "at": "2026-12-15",
+ "nodes": {
+  "LP-QC-0101": {
+   "prereqs": [],
+   "tools": [],
+   "starts": [
+    {
+     "to": "ST-0001",
+     "why": "量測結果只能以機率描述，從「兩種結果各有多少機會」出發",
+     "source": "起草",
+     "conf": "低"
+    }
+   ]
+  },
+  "LP-QC-0102": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0101",
+     "strength": "軟",
+     "why": "知道疊加時每一種組合都帶一個振幅，比較知道為什麼是 2ⁿ；只會套 2ⁿ 也算得出來",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [
+    {
+     "to": "TL-0001",
+     "strength": "硬",
+     "why": "2³⁰ ≈ 1.07 × 10⁹、換成 GB，要會 10 的次方與單位換算",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "starts": []
+  },
+  "LP-QC-0103": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0101",
+     "strength": "硬",
+     "why": "要知道量測只給一個結果、量子電腦擅長振幅的運算，才判斷得了",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [],
+   "starts": []
+  },
+  "LP-QC-0104": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0102",
+     "strength": "硬",
+     "why": "第二版要看出 2⁴⁰ ≈ 10¹² 的推算對不對",
+     "source": "起草",
+     "conf": "低"
+    },
+    {
+     "to": "LP-QC-0101",
+     "strength": "軟",
+     "why": "第一版要知道機率是振幅的平方；這件事單元有教，但沒有單獨的驗收題",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [
+    {
+     "to": "TL-0001",
+     "strength": "硬",
+     "why": "2⁴⁰ = 2²⁰ × 2²⁰ ≈ 10¹²",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "starts": [
+    {
+     "to": "ST-0001",
+     "why": "機率 0.36 是 36%",
+     "source": "起草",
+     "conf": "低"
+    }
+   ]
+  },
+  "LP-QC-0201": {
+   "prereqs": [],
+   "tools": [
+    {
+     "to": "TL-0002",
+     "strength": "硬",
+     "why": "頻率是能階差的另一種說法：E = hf",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "starts": [
+    {
+     "to": "ST-0002",
+     "why": "E = h × f",
+     "source": "起草",
+     "conf": "低"
+    }
+   ]
+  },
+  "LP-QC-0202": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0201",
+     "strength": "硬",
+     "why": "要先知道 0 和 1 是兩個能階，才談得上能階間距不相等",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [],
+   "starts": []
+  },
+  "LP-QC-0203": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0201",
+     "strength": "軟",
+     "why": "知道頻率代表能階差，比較懂這條式子在算什麼；直接代入也算得出",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [
+    {
+     "to": "TL-0003",
+     "strength": "硬",
+     "why": "f ≈ √(8 × EJ × EC) − EC",
+     "source": "起草",
+     "conf": "低"
+    },
+    {
+     "to": "TL-0001",
+     "strength": "硬",
+     "why": "fF、GHz、MHz 換算",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "starts": []
+  },
+  "LP-QC-0204": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0203",
+     "strength": "硬",
+     "why": "要知道頻率隨 EJ、EC 怎麼變",
+     "source": "起草",
+     "conf": "低"
+    },
+    {
+     "to": "LP-QC-0202",
+     "strength": "硬",
+     "why": "要知道非簡諧性由電容決定，動 EJ 不影響它",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [],
+   "starts": []
+  },
+  "LP-QC-0205": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0203",
+     "strength": "硬",
+     "why": "第二版要重算 12 ÷ 0.215",
+     "source": "起草",
+     "conf": "低"
+    },
+    {
+     "to": "LP-QC-0202",
+     "strength": "硬",
+     "why": "第一版要分清非簡諧性約等於 EC，不是 EJ ÷ EC",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [],
+   "starts": []
+  },
+  "LP-QC-0301": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0203",
+     "strength": "軟",
+     "why": "知道頻率由 EJ 決定，比較懂為什麼要先量電阻",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [],
+   "starts": [
+    {
+     "to": "ST-0003",
+     "why": "從歐姆定律出發：電阻反映氧化層多好穿隧",
+     "source": "起草",
+     "conf": "低"
+    }
+   ]
+  },
+  "LP-QC-0302": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0203",
+     "strength": "軟",
+     "why": "頻率公式在題目裡給了；會過單元 2 的計算比較順",
+     "source": "起草",
+     "conf": "低"
+    },
+    {
+     "to": "LP-QC-0301",
+     "strength": "軟",
+     "why": "知道 EJ 和電阻成反比的道理",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [
+    {
+     "to": "TL-0003",
+     "strength": "硬",
+     "why": "√(8 × EJ × EC)",
+     "source": "起草",
+     "conf": "低"
+    },
+    {
+     "to": "TL-0001",
+     "strength": "硬",
+     "why": "kΩ、GHz",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "starts": [
+    {
+     "to": "ST-0003",
+     "why": "電阻 = 電壓 ÷ 電流，EJ ∝ 1 ÷ 電阻",
+     "source": "起草",
+     "conf": "低"
+    }
+   ]
+  },
+  "LP-QC-0303": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0302",
+     "strength": "硬",
+     "why": "要知道電阻調高 → EJ 降 → 頻率降，才選得對調整方向",
+     "source": "起草",
+     "conf": "低"
+    },
+    {
+     "to": "LP-QC-0301",
+     "strength": "軟",
+     "why": "",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [],
+   "starts": []
+  },
+  "LP-QC-0304": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0302",
+     "strength": "硬",
+     "why": "兩版都要知道電阻、EJ、頻率的方向與 √EJ",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [
+    {
+     "to": "TL-0003",
+     "strength": "硬",
+     "why": "頻率大約跟著 √EJ 走",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "starts": []
+  },
+  "LP-QC-0401": {
+   "prereqs": [],
+   "tools": [],
+   "starts": [
+    {
+     "to": "ST-0004",
+     "why": "從「熱會自己從高溫流向低溫」出發，冷凍機要逆著把熱抽走",
+     "source": "起草",
+     "conf": "低"
+    }
+   ]
+  },
+  "LP-QC-0402": {
+   "prereqs": [],
+   "tools": [],
+   "starts": [
+    {
+     "to": "ST-0004",
+     "why": "熱沿著金屬從高溫傳到低溫",
+     "source": "起草",
+     "conf": "低"
+    }
+   ]
+  },
+  "LP-QC-0403": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0401",
+     "strength": "硬",
+     "why": "題目沒給式子，要知道冷卻功率隨溫度平方變，才推得出溫度 ∝ √熱負載",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [
+    {
+     "to": "TL-0003",
+     "strength": "硬",
+     "why": "20 × √(22 ÷ 19)",
+     "source": "起草",
+     "conf": "低"
+    },
+    {
+     "to": "TL-0001",
+     "strength": "硬",
+     "why": "μW、mK",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "starts": []
+  },
+  "LP-QC-0404": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0402",
+     "strength": "軟",
+     "why": "知道每條線帶進熱，比較懂為什麼要加總；只做加減乘也算得出",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [
+    {
+     "to": "TL-0001",
+     "strength": "軟",
+     "why": "μW 的加總",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "starts": []
+  },
+  "LP-QC-0405": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0403",
+     "strength": "硬",
+     "why": "要先知道超出多少",
+     "source": "起草",
+     "conf": "低"
+    },
+    {
+     "to": "LP-QC-0402",
+     "strength": "硬",
+     "why": "要知道熱從哪裡來，才知道從熱負載下手",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [],
+   "starts": []
+  },
+  "LP-QC-0406": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0403",
+     "strength": "硬",
+     "why": "兩版都考 T ∝ √熱負載",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [
+    {
+     "to": "TL-0003",
+     "strength": "硬",
+     "why": "4 倍的熱，溫度是 2 倍",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "starts": []
+  },
+  "LP-QC-0501": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0401",
+     "strength": "軟",
+     "why": "越冷的層帶走的熱越少，所以不能全放在混合室",
+     "source": "起草",
+     "conf": "低"
+    },
+    {
+     "to": "LP-QC-0402",
+     "strength": "軟",
+     "why": "被吃掉的功率就地變成熱",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [
+    {
+     "to": "TL-0002",
+     "strength": "硬",
+     "why": "第二版：頻率越低，每個光子能量 hf 越小，雜訊光子越多",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "starts": []
+  },
+  "LP-QC-0502": {
+   "prereqs": [],
+   "tools": [
+    {
+     "to": "TL-0007",
+     "strength": "硬",
+     "why": "50 dB → 10⁵ 倍、20 dB → 100 倍",
+     "source": "起草",
+     "conf": "低"
+    },
+    {
+     "to": "TL-0001",
+     "strength": "硬",
+     "why": "1,042 ÷ 10⁵、nW",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "starts": [
+    {
+     "to": "ST-0005",
+     "why": "每 10 dB 除以 10，就是連續縮小十倍",
+     "source": "起草",
+     "conf": "低"
+    }
+   ]
+  },
+  "LP-QC-0503": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0501",
+     "strength": "硬",
+     "why": "要知道最後一段為什麼放混合室",
+     "source": "起草",
+     "conf": "低"
+    },
+    {
+     "to": "LP-QC-0502",
+     "strength": "硬",
+     "why": "多 10 dB 放在混合室，進來的功率要多 10 倍",
+     "source": "起草",
+     "conf": "低"
+    },
+    {
+     "to": "LP-QC-0402",
+     "strength": "軟",
+     "why": "被吃掉的功率就地變成熱",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [
+    {
+     "to": "TL-0007",
+     "strength": "硬",
+     "why": "第一版要把 10 dB 換成 10 倍",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "starts": []
+  },
+  "LP-QC-0504": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0502",
+     "strength": "硬",
+     "why": "兩版都要把 dB 換成倍數",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [
+    {
+     "to": "TL-0007",
+     "strength": "硬",
+     "why": "dB 相加時，倍數相乘",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "starts": [
+    {
+     "to": "ST-0005",
+     "why": "100 × 100 × 100 = 一百萬分之一",
+     "source": "起草",
+     "conf": "低"
+    }
+   ]
+  },
+  "LP-QC-0601": {
+   "prereqs": [],
+   "tools": [
+    {
+     "to": "TL-0005",
+     "strength": "軟",
+     "why": "知道 e^(−t／T1) 的樣子比較懂；說得出意思不一定要會算",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "starts": [
+    {
+     "to": "ST-0006",
+     "why": "每過一段固定的時間，就剩下固定的比例",
+     "source": "起草",
+     "conf": "低"
+    }
+   ]
+  },
+  "LP-QC-0602": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0101",
+     "strength": "硬",
+     "why": "要知道單次量測只給 0 或 1",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [
+    {
+     "to": "TL-0006",
+     "strength": "軟",
+     "why": "「67% 還在 1」是統計結果",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "starts": []
+  },
+  "LP-QC-0603": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0601",
+     "strength": "硬",
+     "why": "要知道 T1 是衰減的時間常數",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [
+    {
+     "to": "TL-0004",
+     "strength": "軟",
+     "why": "題目給了 ln(0.61) ≈ −0.49，只要做除法",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "starts": [
+    {
+     "to": "ST-0006",
+     "why": "剩下的比例",
+     "source": "起草",
+     "conf": "低"
+    }
+   ]
+  },
+  "LP-QC-0604": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0601",
+     "strength": "硬",
+     "why": "要知道 T1 代表多久會衰減掉",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [
+    {
+     "to": "TL-0001",
+     "strength": "硬",
+     "why": "20 ns ÷ 30 μs，要換成同一個單位",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "starts": []
+  },
+  "LP-QC-0605": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0604",
+     "strength": "硬",
+     "why": "要拿出錯機率和規格比",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [],
+   "starts": []
+  },
+  "LP-QC-0606": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0601",
+     "strength": "硬",
+     "why": "第二版：指數衰減不會在某個時間剛好歸零",
+     "source": "起草",
+     "conf": "低"
+    },
+    {
+     "to": "LP-QC-0604",
+     "strength": "軟",
+     "why": "第一版：T1 時間內能跑幾個閘",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [
+    {
+     "to": "TL-0005",
+     "strength": "硬",
+     "why": "第二版要知道 e^(−3) ≈ 5%",
+     "source": "起草",
+     "conf": "低"
+    },
+    {
+     "to": "TL-0001",
+     "strength": "硬",
+     "why": "80,000 ns ÷ 25 ns",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "starts": []
+  },
+  "LP-QC-0701": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0101",
+     "strength": "硬",
+     "why": "要知道量測會讓狀態落定，所以不能偷看",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [],
+   "starts": []
+  },
+  "LP-QC-0702": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0701",
+     "strength": "軟",
+     "why": "知道誤差更正怎麼運作，比較懂門檻的意思",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [],
+   "starts": [
+    {
+     "to": "ST-0007",
+     "why": "低於門檻時，每加一級就再除一次",
+     "source": "起草",
+     "conf": "低"
+    }
+   ]
+  },
+  "LP-QC-0703": {
+   "prereqs": [],
+   "tools": [],
+   "starts": []
+  },
+  "LP-QC-0704": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0703",
+     "strength": "硬",
+     "why": "第二版最後要算出實體量子位元的數量",
+     "source": "起草",
+     "conf": "低"
+    },
+    {
+     "to": "LP-QC-0702",
+     "strength": "軟",
+     "why": "知道每加 2 除以 2 只在門檻下成立",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [
+    {
+     "to": "TL-0004",
+     "strength": "軟",
+     "why": "壓低 300 倍要除幾次 2：會對數比較快，連除也做得出來",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "starts": [
+    {
+     "to": "ST-0007",
+     "why": "每加 2 除以 2，就是連續除以同一個數",
+     "source": "起草",
+     "conf": "低"
+    }
+   ]
+  },
+  "LP-QC-0705": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0702",
+     "strength": "硬",
+     "why": "第一版要知道在門檻上加大碼距沒有幫助",
+     "source": "起草",
+     "conf": "低"
+    },
+    {
+     "to": "LP-QC-0704",
+     "strength": "軟",
+     "why": "第二版：錯誤率的改善在每一級碼距都再乘一次",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [],
+   "starts": []
+  },
+  "LP-QC-0706": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0703",
+     "strength": "硬",
+     "why": "兩版都考 2d² − 1",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [],
+   "starts": []
+  },
+  "LP-QC-0801": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0604",
+     "strength": "軟",
+     "why": "知道每個閘都有出錯的機率，比較懂真機為什麼差",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [],
+   "starts": [
+    {
+     "to": "ST-0008",
+     "why": "每個閘都要對，機率相乘",
+     "source": "起草",
+     "conf": "低"
+    }
+   ]
+  },
+  "LP-QC-0802": {
+   "prereqs": [],
+   "tools": [],
+   "starts": []
+  },
+  "LP-QC-0803": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0801",
+     "strength": "硬",
+     "why": "要知道每個閘都要對，機率相乘",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [
+    {
+     "to": "TL-0005",
+     "strength": "硬",
+     "why": "e^(−1.1) ≈ 33%：頁面用 e^(−閘數 × 錯誤率) 估",
+     "source": "起草",
+     "conf": "低"
+    },
+    {
+     "to": "TL-0006",
+     "strength": "硬",
+     "why": "全對＝每個閘都對",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "starts": [
+    {
+     "to": "ST-0008",
+     "why": "兩件事都要發生，機率相乘",
+     "source": "起草",
+     "conf": "低"
+    }
+   ]
+  },
+  "LP-QC-0804": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0802",
+     "strength": "硬",
+     "why": "要知道一個 SWAP 算 3 個雙位元閘",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [],
+   "starts": []
+  },
+  "LP-QC-0805": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0803",
+     "strength": "硬",
+     "why": "兩版都要重算全對的機率",
+     "source": "起草",
+     "conf": "低"
+    },
+    {
+     "to": "LP-QC-0804",
+     "strength": "硬",
+     "why": "第二版要算少了 SWAP 之後的閘數",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [
+    {
+     "to": "TL-0005",
+     "strength": "硬",
+     "why": "e^(−0.55)、e^(−0.66)",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "starts": []
+  },
+  "LP-QC-0806": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0804",
+     "strength": "硬",
+     "why": "第一版：80 + 30 個閘",
+     "source": "起草",
+     "conf": "低"
+    },
+    {
+     "to": "LP-QC-0803",
+     "strength": "硬",
+     "why": "第二版：機率是連乘，不是相除",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [
+    {
+     "to": "TL-0005",
+     "strength": "硬",
+     "why": "e^(−0.24) ≈ 0.79",
+     "source": "起草",
+     "conf": "低"
+    },
+    {
+     "to": "TL-0006",
+     "strength": "硬",
+     "why": "機率連乘",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "starts": []
+  },
+  "LP-QC-0901": {
+   "prereqs": [],
+   "tools": [
+    {
+     "to": "TL-0003",
+     "strength": "軟",
+     "why": "從 N 步變成 √N 步",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "starts": [
+    {
+     "to": "ST-0009",
+     "why": "平方根 √N",
+     "source": "起草",
+     "conf": "低"
+    }
+   ]
+  },
+  "LP-QC-0902": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0901",
+     "strength": "軟",
+     "why": "知道量子要 √N 步，比較懂為什麼這樣算；題目給了步數的式子",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [
+    {
+     "to": "TL-0003",
+     "strength": "硬",
+     "why": "0.785 × √N",
+     "source": "起草",
+     "conf": "低"
+    },
+    {
+     "to": "TL-0001",
+     "strength": "硬",
+     "why": "10⁶ × 0.001 秒",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "starts": [
+    {
+     "to": "ST-0009",
+     "why": "√N",
+     "source": "起草",
+     "conf": "低"
+    }
+   ]
+  },
+  "LP-QC-0903": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0902",
+     "strength": "硬",
+     "why": "要先算出兩邊的時間",
+     "source": "起草",
+     "conf": "低"
+    },
+    {
+     "to": "LP-QC-0901",
+     "strength": "硬",
+     "why": "第二版：平方加速要等問題夠大",
+     "source": "起草",
+     "conf": "低"
+    },
+    {
+     "to": "LP-QC-0702",
+     "strength": "軟",
+     "why": "第一版：兩小時不出錯要靠誤差更正",
+     "source": "起草",
+     "conf": "低"
+    },
+    {
+     "to": "LP-QC-0103",
+     "strength": "軟",
+     "why": "單元 1 的判斷是同一件事的入門版",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [],
+   "starts": []
+  },
+  "LP-QC-0904": {
+   "prereqs": [
+    {
+     "to": "LP-QC-0902",
+     "strength": "硬",
+     "why": "兩版都要重算時間",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "tools": [
+    {
+     "to": "TL-0001",
+     "strength": "硬",
+     "why": "5 × 10⁴ 秒 ÷ 3,600",
+     "source": "起草",
+     "conf": "低"
+    }
+   ],
+   "starts": []
+  }
+ }
+}

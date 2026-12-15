@@ -1,0 +1,12 @@
+id: ST-0004
+name: 熱會自己從高溫流向低溫
+aliases:
+- page: quantum_v3
+  hall: quantum
+  unit: u3
+  q: 一杯冰水放在室溫的桌上。熱會往哪個方向流？
+  options:
+  - 從冰水流向空氣
+  - 從空氣流向冰水
+  - 兩邊不會有流動
+  answer: 1

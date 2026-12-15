@@ -1,0 +1,39 @@
+id: LP-QC-0502
+name: 用 dB 算得出雜訊或功率被削到剩多少
+type: 能力指標
+hall: quantum
+unit: u4
+target: B
+origin:
+  target: u4.targets.B
+  text: 用 dB 算出熱雜訊被削到剩多少、衰減器吃掉多少功率
+proof:
+- u4.proof[0].items.B
+- u4.proof[1].items.B
+floor: 高一
+prereqs: []
+tools:
+- to: TL-0007
+  strength: 硬
+  why: 50 dB → 10⁵ 倍、20 dB → 100 倍
+  source: 起草
+  conf: 低
+- to: TL-0001
+  strength: 硬
+  why: 1,042 ÷ 10⁵、nW
+  source: 起草
+  conf: 低
+starts:
+- to: ST-0005
+  why: 每 10 dB 除以 10，就是連續縮小十倍
+  source: 起草
+  conf: 低
+backbone:
+- PR-04
+- WY-03
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'

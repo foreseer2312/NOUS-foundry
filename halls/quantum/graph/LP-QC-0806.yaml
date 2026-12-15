@@ -1,0 +1,45 @@
+id: LP-QC-0806
+name: 找得出編譯報告裡站不住腳的說法（閘數與全對機率）
+type: 能力指標
+hall: quantum
+unit: u7
+target: D
+origin:
+  target: u7.targets.D
+  text: 找出一段編譯報告裡站不住腳的說法
+proof:
+- u7.proof[0].items.D
+- u7.proof[1].items.D
+floor: 高一
+prereqs:
+- to: LP-QC-0804
+  strength: 硬
+  why: 第一版：80 + 30 個閘
+  source: 起草
+  conf: 低
+- to: LP-QC-0803
+  strength: 硬
+  why: 第二版：機率是連乘，不是相除
+  source: 起草
+  conf: 低
+tools:
+- to: TL-0005
+  strength: 硬
+  why: e^(−0.24) ≈ 0.79
+  source: 起草
+  conf: 低
+- to: TL-0006
+  strength: 硬
+  why: 機率連乘
+  source: 起草
+  conf: 低
+starts: []
+backbone:
+- PR-05
+- WY-03
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'

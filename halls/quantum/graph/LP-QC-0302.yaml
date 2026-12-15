@@ -1,0 +1,50 @@
+id: LP-QC-0302
+name: 算得出接面電阻對應的 EJ 與頻率
+type: 能力指標
+hall: quantum
+unit: u2
+target: B
+origin:
+  target: u2.targets.B
+  text: 由接面電阻算出 EJ 與頻率，估出電阻偏差造成的頻率偏移
+proof:
+- u2.proof[0].items.B
+- u2.proof[1].items.B
+floor: 高一
+prereqs:
+- to: LP-QC-0203
+  strength: 軟
+  why: 頻率公式在題目裡給了；會過單元 2 的計算比較順
+  source: 起草
+  conf: 低
+- to: LP-QC-0301
+  strength: 軟
+  why: 知道 EJ 和電阻成反比的道理
+  source: 起草
+  conf: 低
+tools:
+- to: TL-0003
+  strength: 硬
+  why: √(8 × EJ × EC)
+  source: 起草
+  conf: 低
+- to: TL-0001
+  strength: 硬
+  why: kΩ、GHz
+  source: 起草
+  conf: 低
+starts:
+- to: ST-0003
+  why: 電阻 = 電壓 ÷ 電流，EJ ∝ 1 ÷ 電阻
+  source: 起草
+  conf: 低
+backbone:
+- PR-02
+- WY-01
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'
+note: 目標 B 後半「估出電阻偏差造成的頻率偏移」只在 D 的第二版出現（√EJ），列缺驗收

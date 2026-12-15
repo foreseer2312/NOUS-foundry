@@ -1,0 +1,16 @@
+id: TL-0010
+name: 波與光
+aliases:
+- page: semi_v3
+  hall: semi
+  code: T4
+  body: 波速 = 頻率 × 波長（c = fλ）。光子能量 E = hf = hc／λ，hc ≈ 1240 eV·nm。
+  help:
+    q: 波長 620 nm 的光，光子能量幾 eV？
+    ans: 2
+    unit: eV
+  check:
+    q: 光速 3 × 10⁸ m/s、頻率 5 × 10¹⁴ Hz 的光，波長是幾奈米？
+    ans: 600
+    unit: nm
+needs: []

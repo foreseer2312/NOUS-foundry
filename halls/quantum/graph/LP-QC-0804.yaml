@@ -1,0 +1,30 @@
+id: LP-QC-0804
+name: 算得出插入 SWAP 之後的總閘數
+type: 能力指標
+hall: quantum
+unit: u7
+target: B
+origin:
+  target: u7.targets.B
+  text: 估出一支程式全對的機率，算出 SWAP 的代價
+proof:
+- u7.proof[1].items.B
+floor: 高一
+prereqs:
+- to: LP-QC-0802
+  strength: 硬
+  why: 要知道一個 SWAP 算 3 個雙位元閘
+  source: 起草
+  conf: 低
+tools: []
+starts: []
+backbone:
+- PR-05
+- WY-03
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'
+note: 目標 B 寫了兩件事，第二版驗這一件

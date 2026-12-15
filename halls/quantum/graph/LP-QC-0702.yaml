@@ -1,0 +1,34 @@
+id: LP-QC-0702
+name: 說得出「門檻」是什麼：低於門檻，碼距越大越好
+type: 概念點
+hall: quantum
+unit: u6
+target: A
+origin:
+  target: u6.targets.A
+  text: 為什麼多用幾顆會出錯的量子位元，錯誤反而變少；「門檻」是什麼
+proof:
+- u6.proof[1].items.A
+floor: 高一
+prereqs:
+- to: LP-QC-0701
+  strength: 軟
+  why: 知道誤差更正怎麼運作，比較懂門檻的意思
+  source: 起草
+  conf: 低
+tools: []
+starts:
+- to: ST-0007
+  why: 低於門檻時，每加一級就再除一次
+  source: 起草
+  conf: 低
+backbone:
+- PR-02
+- WY-02
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-15'
+note: 目標 A 寫了兩件事，第二版驗這一件

@@ -369,6 +369,70 @@ def cmd_quality(args):
         Path(args.issue).write_text(quality.refine_issue(new), encoding='utf-8')
 
 
+def cmd_graph(args):
+    from . import graph
+    h = args.hall or 'quantum'
+    a = args.action
+    if a == 'tools':
+        r = graph.sync_tools(root=ROOT)
+        print(f'工具：新 {len(r["new"])}、更新 {len(r["updated"])}、跨館合併 {len(r["merged"])}')
+        for p in r['proposals']:
+            print(f'  合併建議（{p["level"]}）：{p["a"]} {p["names"][0]} ↔ {p["b"]} {p["names"][1]}｜相似度 {p["similarity"]}'
+                  + (f'｜共用公式 {"、".join(p["shared"])}' if p.get('shared') else ''))
+    elif a == 'starts':
+        r = graph.sync_starts(h, ROOT)
+        print(f'起點：新 {len(r["new"])}、更新 {len(r["updated"])}')
+        for p in r['proposals']:
+            print(f'  合併建議：{p["start"]} {p["name"]} ↔ {p["other"]} {p["other_name"]}｜相似度 {p["similarity"]}')
+    elif a == 'skeleton':
+        print(graph.skeleton(h, ROOT))
+    elif a == 'check':
+        f = graph.check(h, ROOT)
+        if args.json:
+            _write_json(args.json, f)
+        for code, lv in graph.summary(f).items():
+            print(code, '、'.join(f'{k} {v}' for k, v in lv.items()))
+        if args.verbose:
+            for x in f:
+                print(f'  [{x["code"]} {x["level"]}] {x["where"]}：{x["msg"]}')
+        return 1 if any(x['level'] == 'block' for x in f) else 0
+    elif a == 'rebuild':
+        print(graph.rebuild(h, ROOT))
+    elif a == 'snapshot':
+        print(graph.snapshot(h, ROOT))
+    elif a in ('compare', 'settle', 'report'):
+        runs = sorted((ROOT / 'graph' / 'runs' / h).glob('rebuild-*.json'))
+        path = Path(args.file) if args.file else runs[-1]
+        cmp = graph.triage(graph.compare(h, path, ROOT), h, ROOT)
+        if a == 'settle':
+            print(graph.settle(h, cmp, ROOT))
+            return 0
+        if a == 'report':
+            dn = graph.draft_nodes(h, ROOT)
+            first = graph.triage(graph.compare(h, path, ROOT, nodes=dn), h, ROOT, fresh=True) if dn else None
+            m = graph.metrics(h, cmp, ROOT, batches=args.batches, draft_nodes=dn, first=first)
+            if args.json:
+                _write_json(args.json, m)
+            print(json.dumps(m, ensure_ascii=False, indent=1))
+            return 0
+        if args.json:
+            _write_json(args.json, cmp)
+        print(f'邊 {cmp["edges"]} 條：一致 {cmp["agree"]}（{cmp["rate"]:.0%}）｜' + '、'.join(f'{k} {v}' for k, v in cmp['by_route'].items()))
+    elif a == 'gaps':
+        for g in graph.gaps(h, ROOT):
+            print(f'{g["lp"]} {g["lp_name"]} ← {g["node"]} {g["name"]}（{g["why"]}）'
+                  + ('｜頁面有當場補' if g['taught_on_page'] else '｜頁面沒有補') + ('' if g['verified'] else '｜年級待核對'))
+    elif a == 'panel':
+        r = graph.panel(h, args.batches, ROOT)
+        print(f'{r["cards"]} 張：兩位一致 {r["agree"]} 張已暫定套用；其他交內部裁決')
+        for x in r['applied']:
+            print('  套用', x)
+        if r['internal'] and args.internal:
+            from .simulate import write_internal
+            print('內部裁決批次：', write_internal(r['internal'], [], r['notes'], ROOT))
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='foundry', description='NOUS Foundry：自動化知識產製')
     sub = ap.add_subparsers(dest='cmd', required=True)
@@ -404,6 +468,12 @@ def main(argv=None):
     s = sub.add_parser('release', help='發布'); s.add_argument('hall'); s.add_argument('--note'); s.add_argument('--allow-pending', action='store_true'); s.set_defaults(fn=cmd_release)
     s = sub.add_parser('rollback', help='一鍵退版'); s.add_argument('hall'); s.add_argument('--to'); s.set_defaults(fn=cmd_rollback)
     s = sub.add_parser('report', help='儀表板'); s.add_argument('--out', default=str(ROOT / 'dist' / 'report.html')); s.set_defaults(fn=cmd_report)
+    s = sub.add_parser('graph', help='知識圖譜：工具與起點、起草骨架、程式檢查、獨立重建、比對分流、缺口、模擬作答回存')
+    s.add_argument('action', choices=['tools', 'starts', 'skeleton', 'check', 'rebuild', 'snapshot', 'compare', 'gaps', 'panel', 'settle', 'report'])
+    s.add_argument('batches', nargs='*', help='panel／report：判準卡批次（例：graph-001 graph-002）')
+    s.add_argument('--hall'); s.add_argument('--file', help='compare：重建結果檔（預設最新一份）'); s.add_argument('--json')
+    s.add_argument('--internal', action='store_true', help='panel：意見不一的卡寫成內部裁決批次')
+    s.add_argument('-v', '--verbose', action='store_true'); s.set_defaults(fn=cmd_graph)
     args = ap.parse_args(argv)
     return args.fn(args) or 0
 
