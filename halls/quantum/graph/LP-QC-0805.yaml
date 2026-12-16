@@ -115,6 +115,8 @@ measure:
       value: 0.69
       from: 情境
   calc: floor((x/p-g)/3)
+  tol: 0.03
+  tol_why: 答案是 SWAP 的個數，要完全相符；頁面的 ±10% 會連 13、15 都收（15 個時全對的機率已低於 50%）。±3% 只收 14。
   why: 閘數 × 0.005 不能超過 0.69，總閘數最多約 138 個；扣掉原本 96 個剩 42 個，每個 SWAP 算 3 個閘，最多 14 個 SWAP。
 misconceptions:
 - id: M1
