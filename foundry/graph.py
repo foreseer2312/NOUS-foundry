@@ -723,7 +723,29 @@ def check(hall: str, root: Path = ROOT, code: str = 'tw') -> list[dict]:
             if a != b:
                 out.append(_f('G10', 'info', lid, '兩版驗收用到的工具不一樣：第一版 ' + ('、'.join(sorted(a)) or '無')
                               + '；第二版 ' + ('、'.join(sorted(b)) or '無')))
+    out += start_leak(hall, root, st)
     out += check_measures(hall, root, nodes, U, cfg)
+    return out
+
+
+_NUM = re.compile(r'\d[\d,]*(?:\.\d+)?')
+
+
+def start_leak(hall: str, root: Path = ROOT, st: dict | None = None) -> list[dict]:
+    """G14 起點題只確認：正解的數字如果題幹裡就有，不懂的人照抄也會答對，確認不了。擋。"""
+    st = st if st is not None else starts(root)
+    page = _page_of(hall, root)
+    nums = lambda t: {x.replace(',', '') for x in _NUM.findall(str(t or ''))}
+    out = []
+    for sid, s in sorted(st.items()):
+        if s.get('retired'):
+            continue
+        for a in s.get('aliases') or []:
+            if a.get('page') != page or a.get('answer') is None or not a.get('options'):
+                continue
+            ans = nums(a['options'][a['answer']])
+            if ans and ans <= nums(a.get('q')):
+                out.append(_f('G14', 'block', sid, f'起點題的正解「{a["options"][a["answer"]]}」照抄題幹的數字就答得對：不懂的人也會選它，確認不了'))
     return out
 
 

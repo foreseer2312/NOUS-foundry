@@ -485,3 +485,13 @@ def test_export_engine_strict_use():
     assert all(not ({'vars', 'calc', 'accept', 'tol_why'} & set(m)) for n in out['lps'].values() for m in n['measure'])
     assert all(out['tools'][e['to']]['used'] for lid, key, e in edges if key == 'tools')
     assert out['tools']['TL-0001']['code'] == 'T1'
+
+
+def test_start_leak_g14():
+    """W6：起點題只確認；正解照抄題幹數字就答得對的，擋。量子館現行的起點題沒有這個問題。"""
+    from foundry.graph import ROOT
+    bad = {'ST-X': {'aliases': [{'page': 'quantum_v3', 'q': '一根音叉每秒來回振動 440 次。頻率是多少？', 'options': ['220 Hz', '440 Hz', '880 Hz'], 'answer': 1}]}}
+    ok = {'ST-Y': {'aliases': [{'page': 'quantum_v3', 'q': '一根音叉 2 秒內來回振動 880 次。頻率是多少？', 'options': ['220 Hz', '440 Hz', '880 Hz'], 'answer': 1}]}}
+    assert [f['code'] for f in graph.start_leak('quantum', ROOT, bad)] == ['G14']
+    assert graph.start_leak('quantum', ROOT, ok) == []
+    assert graph.start_leak('quantum', ROOT) == []

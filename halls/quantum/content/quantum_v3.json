@@ -2,7 +2,7 @@
  "page": "quantum_v3",
  "source": "sources/prototypes/quantum_v3.html",
  "artifact": "cf489065-a195-4ca7-babb-47555911b543#qc/index.html",
- "sha256": "e7a0756bace8f2aa1a45dc16252ce06b8d305977f840a632933ad4dd1d523e1e",
+ "sha256": "381e9b0901bad9d259458804ca67f61df3ce908262ebbb019a3ac39c019c2d96",
  "counts": {
   "segments": 2573,
   "items": 262
@@ -1114,7 +1114,7 @@
   },
   {
    "path": "u1.start.q",
-   "text": "一根音叉每秒來回振動 440 次。它的頻率是多少？"
+   "text": "一根音叉 2 秒內來回振動 880 次。它的頻率是多少？"
   },
   {
    "path": "u1.start.o[0]",
@@ -10614,7 +10614,7 @@
   {
    "path": "u1.start",
    "type": "",
-   "stem": "一根音叉每秒來回振動 440 次。它的頻率是多少？",
+   "stem": "一根音叉 2 秒內來回振動 880 次。它的頻率是多少？",
    "options": [
     "220 Hz",
     "440 Hz",
