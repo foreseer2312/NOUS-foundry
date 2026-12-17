@@ -1,0 +1,12 @@
+id: ST-0013
+name: 歐姆定律，以及 功率 = 電壓 × 電流
+aliases:
+- page: semi_v3
+  hall: semi
+  unit: u2
+  q: 電壓 3 V、電流 0.5 A 的電器，功率是多少？
+  options:
+  - 6.0 W
+  - 3.5 W
+  - 1.5 W
+  answer: 2

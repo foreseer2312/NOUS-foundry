@@ -1,0 +1,12 @@
+id: ST-0012
+name: 功率 = 每秒用掉的能量
+aliases:
+- page: semi_v3
+  hall: semi
+  unit: u1
+  q: 一個燈泡每秒用掉 60 J 的電能。它的功率是多少？
+  options:
+  - 6 W
+  - 60 W
+  - 600 W
+  answer: 1

@@ -1,0 +1,12 @@
+id: ST-0014
+name: 動能 = ½ × 質量 × 速度²。先把電子想成一顆撞球
+aliases:
+- page: semi_v3
+  hall: semi
+  unit: u3
+  q: 一顆撞球的速度變成 2 倍，動能變成幾倍？
+  options:
+  - 2 倍
+  - 4 倍
+  - 8 倍
+  answer: 1

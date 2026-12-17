@@ -1,0 +1,12 @@
+id: ST-0019
+name: 機率：互不影響的事件同時發生，機率相乘
+aliases:
+- page: semi_v3
+  hall: semi
+  unit: u8
+  q: 擲一顆骰子兩次，兩次都「不是 6」的機率是多少？
+  options:
+  - 11／36
+  - 10／36
+  - 25／36
+  answer: 2

@@ -1,0 +1,12 @@
+id: ST-0016
+name: 歐姆定律：電壓不變時，電阻越大，電流越小
+aliases:
+- page: semi_v3
+  hall: semi
+  unit: u5
+  q: 電壓不變，電阻變成 2 倍，電流會怎樣？
+  options:
+  - 變成 2 倍
+  - 保持不變
+  - 變成一半
+  answer: 2

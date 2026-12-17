@@ -1,0 +1,12 @@
+id: ST-0018
+name: 熱脹冷縮：材料受熱會伸長，不同材料伸長的量不一樣
+aliases:
+- page: semi_v3
+  hall: semi
+  unit: u7
+  q: 一段 1 公尺的金屬，溫度每升高 1 度伸長 0.012 mm。升高 50 度，伸長多少？
+  options:
+  - 0.06 mm
+  - 0.6 mm
+  - 6.0 mm
+  answer: 1

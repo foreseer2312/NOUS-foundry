@@ -1,0 +1,12 @@
+id: ST-0011
+name: 密度 = 質量 ÷ 體積
+aliases:
+- page: semi_v3
+  hall: semi
+  unit: u0
+  q: 一塊金屬體積 10 cm³、密度 2.33 g/cm³。它的質量是多少？
+  options:
+  - 23.3 g
+  - 4.29 g
+  - 12.3 g
+  answer: 0

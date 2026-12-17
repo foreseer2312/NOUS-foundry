@@ -1,0 +1,12 @@
+id: ST-0015
+name: 波遇到狹縫會繞射，也就是散開
+aliases:
+- page: semi_v3
+  hall: semi
+  unit: u4
+  q: 水波通過一道缺口。缺口越窄，通過後的波會怎樣？
+  options:
+  - 散得越開
+  - 走得越直
+  - 完全不變
+  answer: 0

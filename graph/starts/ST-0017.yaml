@@ -1,0 +1,12 @@
+id: ST-0017
+name: 溫度不變時，同一個容器裡的氣體越多，壓力越大
+aliases:
+- page: semi_v3
+  hall: semi
+  unit: u6
+  q: 密閉容器的溫度不變，再打進一倍的空氣，壓力會怎樣？
+  options:
+  - 保持不變
+  - 變成 2 倍
+  - 變成一半
+  answer: 1
