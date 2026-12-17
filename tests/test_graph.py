@@ -456,3 +456,32 @@ def test_tool_check_two_tiers():
     assert codes('u7', 'check') == ['T8'] and codes('u7', 'review') == ['T7']   # g13：e^(−x) 只當估算
     for u in tc:
         assert not set(codes(u, 'check')) & set(codes(u, 'review'))
+
+
+def test_export_engine_strict_use():
+    """W4 學習引擎讀的圖譜：只有 conf 中、沒有旗標的硬邊能擋；送判準與規則被挑戰的邊降為建議；量測題不帶內部欄位。"""
+    from foundry.graph import ROOT
+    runs = sorted((ROOT / 'graph' / 'runs' / 'quantum').glob('rebuild-*.json'))
+    cmp = graph.triage(graph.compare('quantum', runs[-1], ROOT), 'quantum', ROOT)
+    out = graph.export_engine('quantum', ROOT, cmp)
+    c = out['counts']
+    assert (c['lps'], c['tools'], c['starts'], c['measure']) == (45, 11, 9, 135)
+    edges = [(lid, key, e) for lid, n in out['lps'].items() for key in ('prereqs', 'tools', 'starts') for e in n[key]]
+    assert sum(c['edges'].values()) == len(edges)
+    for lid, key, e in edges:
+        assert e['conf'] != 'rejected'
+        if e['use'] == '擋':
+            assert key != 'starts' and e['strength'] == '硬' and e['conf'] == '中' and not e.get('flags')
+        if e['conf'] == '規則退回':
+            assert e['use'] == '不用'
+        if key == 'starts':
+            assert e['use'] in ('確認', '不用')
+        elif e['strength'] != '硬':
+            assert e['use'] in ('排序', '不用')
+    sus = {lid for lid, key, e in edges if key == 'tools' and e['to'] == 'TL-0001' and any(f.startswith('可疑') for f in e.get('flags', []))}
+    assert sus == {'LP-QC-0302', 'LP-QC-0403', 'LP-QC-0404'}
+    t4 = [e for lid, key, e in edges if lid == 'LP-QC-0704' and key == 'tools' and e['to'] == 'TL-0004']
+    assert t4 and t4[0]['use'] == '不用' and '送判準' in t4[0].get('flags', [])
+    assert all(not ({'vars', 'calc', 'accept', 'tol_why'} & set(m)) for n in out['lps'].values() for m in n['measure'])
+    assert all(out['tools'][e['to']]['used'] for lid, key, e in edges if key == 'tools')
+    assert out['tools']['TL-0001']['code'] == 'T1'

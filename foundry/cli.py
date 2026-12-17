@@ -482,6 +482,20 @@ def cmd_graph(args):
         if args.json:
             _write_json(args.json, cmp)
         print(f'邊 {cmp["edges"]} 條：一致 {cmp["agree"]}（{cmp["rate"]:.0%}）｜' + '、'.join(f'{k} {v}' for k, v in cmp['by_route'].items()))
+    elif a == 'export':
+        runs = sorted((ROOT / 'graph' / 'runs' / h).glob('rebuild-*.json'))
+        cmp = graph.triage(graph.compare(h, runs[-1], ROOT), h, ROOT) if runs else None
+        out = graph.export_engine(h, ROOT, cmp)
+        import subprocess
+        rev = subprocess.run(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+        dirty = bool(subprocess.run(['git', '-C', str(ROOT), 'status', '--porcelain', '--', 'halls', 'graph', 'rules', 'country'], capture_output=True, text=True).stdout.strip())
+        out = {'commit': rev + ('（有未提交的改動）' if dirty else ''), **out}
+        if getattr(args, 'json', None):
+            _write_json(args.json, out)
+        c = out['counts']
+        print(f'{h}：學習點 {c["lps"]}、工具 {c["tools"]}、起點 {c["starts"]}、量測題 {c["measure"]}｜commit {out["commit"]}')
+        for k, v in c['edges'].items():
+            print(f'  {k}：{v}')
     elif a == 'toolcheck':
         tc = graph.tool_check(h, ROOT)
         if getattr(args, 'json', None):
@@ -557,7 +571,7 @@ def main(argv=None):
     s = sub.add_parser('rollback', help='一鍵退版'); s.add_argument('hall'); s.add_argument('--to'); s.set_defaults(fn=cmd_rollback)
     s = sub.add_parser('report', help='儀表板'); s.add_argument('--out', default=str(ROOT / 'dist' / 'report.html')); s.set_defaults(fn=cmd_report)
     s = sub.add_parser('graph', help='知識圖譜：工具與起點、起草骨架、程式檢查、獨立重建、比對分流、缺口、模擬作答回存')
-    s.add_argument('action', choices=['tools', 'starts', 'skeleton', 'check', 'rebuild', 'snapshot', 'spec', 'compare', 'gaps', 'propose', 'panel', 'settle', 'report', 'solve', 'toolcheck'])
+    s.add_argument('action', choices=['tools', 'starts', 'skeleton', 'check', 'rebuild', 'snapshot', 'spec', 'compare', 'gaps', 'propose', 'panel', 'settle', 'report', 'solve', 'toolcheck', 'export'])
     s.add_argument('batches', nargs='*', help='panel／report：判準卡批次（例：graph-001 graph-002）；propose：新批次代號（預設下一個 graph-00N）；spec／solve：單元（例：u4 u7，預設全部）')
     s.add_argument('--hall'); s.add_argument('--file', help='compare：重建結果檔（預設最新一份）'); s.add_argument('--json')
     s.add_argument('--internal', action='store_true', help='panel：意見不一的卡寫成內部裁決批次')

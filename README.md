@@ -224,6 +224,7 @@ python -m foundry graph spec --hall quantum     # 補出貨規格的起草包：
 python -m foundry graph solve --hall quantum    # 量測題盲解包（拿掉正解、算式、說明、誘答標註），給另一家模型解
 python -m foundry graph solve --hall quantum --file graph/runs/quantum/solve/answers-<日期>.json  # 對正解：選錯、差超過 10%、說題目有問題的列出來
 python -m foundry graph toolcheck --hall quantum # 每個單元的工具檢查，從圖譜算兩層：進單元前檢查（硬用到的工具＋它們要的工具）、順手複習（只軟用到的工具）
+python -m foundry graph export --hall quantum --json out.json # 學習引擎讀的圖譜：學習點、工具、起點、量測題，每條邊標引擎怎麼用（擋／建議／排序／確認／不用）
 ```
 
 工具檢查分兩層之後（頁面的單元有 `review`），G6 會擋硬用到卻沒列的工具，提醒「列在檢查卻沒有硬用到」的工具與「順手複習卻沒有軟用到」的工具；驗收題文字用到順手複習的工具只記 info，要確認題目把那一步的值給了。同一件工具在不同館寫法不同時，別名可以帶自己的 `needs`（例：半導體館的光子能量寫 E = hc／λ，要先會波速 c = fλ；量子館不用）。
@@ -323,6 +324,8 @@ python -m foundry graph toolcheck --hall quantum # 每個單元的工具檢查�
 
 1. `foundry.yaml` 加頁面與館；`halls/<館>/hall.yaml` 寫代碼、名稱、要追的對手與 arXiv 查詢。
 2. `foundry extract` 抽內容，`foundry import-cards <館>` 匯入事實卡（或直接寫 YAML）。頁面引用的私有檔（學習引擎、驗收題）不放公開 repo：抽取時設 `FOUNDRY_PROTO_ROOT` 指到原型工作目錄，`foundry.yaml` 的 `proto_dir` 寫這一頁在原型裡的資料夾；沒設的環境（例如 CI）不重抽，只核對內容快照的 sha256 和頁面原始檔一致。
+
+**學習引擎讀的圖譜（`graph export`）**：嚴格用法。只有 conf 中的硬先備、硬工具邊能「擋」（決定先後、要先補完才往下）；暫定、低的硬邊，以及送判準中或規則被挑戰而待重判的邊，一律只「建議」先補、不擋；軟邊只排順序；起點邊只拿來確認；規則退回的邊照樣輸出、標「不用」，邊數和 `graph check` 對得上。量測題輸出時拿掉 `vars`、`calc` 等內部檢查欄位；原型把它們當不計分的練習題，不更新學習者模型。輸出記下 repo 的 commit，有未提交的改動時會註明。
 3. 有計算的單元寫 `formulas.yaml`（另寫一份公式重算頁面參數組），教學值寫 `teaching.yaml`（附參考範圍）。
 4. `foundry gate` 看結果；誤報改 `rules/research.yaml` 的豁免，不要改程式。
 

@@ -376,6 +376,70 @@ def tool_check(hall: str, root: Path = ROOT) -> dict[str, dict]:
     return out
 
 
+ENGINE_USE = {'中': '擋', '暫定': '建議', '低': '建議', '規則退回': '不用'}
+
+
+def export_engine(hall: str, root: Path = ROOT, cmp: dict | None = None) -> dict:
+    """學習引擎讀的圖譜（12-16 交接 §4 的資料契約）：學習點、工具、起點、邊（附引擎怎麼用）、量測題。
+    嚴格：只有 conf 中的硬邊能擋人；送判準中的邊（cmp 的「送判準」）與規則被挑戰的可疑邊（suspect）一律降為建議。
+    rejected 與退休的起點不輸出；規則退回的邊照樣輸出、標「不用」，讓邊數和 graph check 對得上。
+    量測題拿掉 vars、calc（Foundry 內部檢查用）。"""
+    nodes, tl, st = lps(hall, root), tools(root), starts(root)
+    page = _page_of(hall, root)
+    judge = {(r['from'], r['kind'], r['to']) for r in (cmp or {}).get('rows', []) if r.get('route') == '送判準'}
+    suspect = {}
+    for r in graph_rules(root).get('rules', []):
+        for lid in ((r.get('challenged') or {}).get('suspect') or []):
+            suspect[lid] = r['id']
+    KIND = {'prereqs': '先備', 'tools': '工具', 'starts': '起點'}
+
+    def edge(lid, key, e):
+        out = {'to': e['to'], 'conf': e.get('conf')}
+        if key != 'starts':
+            out['strength'] = e.get('strength')
+        use = ENGINE_USE.get(e.get('conf'), '建議')
+        if key == 'starts':
+            use = '不用' if use == '不用' else '確認'          # 起點只確認、不擋
+        elif e.get('strength') != '硬':
+            use = '不用' if use == '不用' else '排序'          # 軟邊只排順序
+        flags = []
+        if (lid, KIND[key], e['to']) in judge:
+            flags.append('送判準')
+        if key == 'tools' and e['to'] == 'TL-0001' and lid in suspect:
+            flags.append(f'可疑：{suspect[lid]} 待重判')
+        if flags and use == '擋':
+            use = '建議'
+        out['use'] = use
+        if flags:
+            out['flags'] = flags
+        return out
+
+    L = {}
+    for lid, n in sorted(nodes.items()):
+        L[lid] = {'name': n.get('name'), 'type': n.get('type'), 'unit': n.get('unit'), 'target': n.get('target'),
+                  'proof': n.get('proof') or [],
+                  **{key: [edge(lid, key, e) for e in n.get(key) or []] for key in ('prereqs', 'tools', 'starts')},
+                  'misconceptions': [{'id': m['id'], 'text': m['text']} for m in n.get('misconceptions') or []],
+                  'measure': [{k: v for k, v in m.items() if k not in ('vars', 'calc', 'accept', 'tol_why')} for m in n.get('measure') or []]}
+    used_tools = {e['to'] for n in L.values() for e in n['tools']}
+    T = {}
+    for tid, t in sorted(tl.items()):
+        a = next((x for x in t.get('aliases', []) if x['page'] == page), None)
+        T[tid] = {'name': t.get('name'), 'code': a['code'] if a else None, 'needs': tool_needs(t, hall), 'used': tid in used_tools}
+    S = {sid: {'name': s.get('name'), 'tool': s.get('tool')} for sid, s in sorted(st.items()) if not s.get('retired')}
+    cnt = defaultdict(int)
+    for n in L.values():
+        for key in ('prereqs', 'tools', 'starts'):
+            for e in n[key]:
+                cnt[f"{KIND[key]}｜{e.get('strength') or '-'}｜{e['conf']}"] += 1
+    return {'hall': hall, 'page': page,
+            'rules': {'擋': '只有 conf 中的硬邊：可以擋人、決定先後', '建議': '暫定、低的硬邊，或送判準、可疑的邊：只建議先補，不擋',
+                      '排序': '軟邊：只排順序', '確認': '起點邊：只確認、不擋', '不用': '規則退回：不用'},
+            'counts': {'lps': len(L), 'tools': len(T), 'starts': len(S), 'edges': dict(sorted(cnt.items())),
+                       'measure': sum(len(n['measure']) for n in L.values())},
+            'lps': L, 'tools': T, 'starts': S}
+
+
 def hard_closure(lid: str, nodes: dict, tl: dict | None = None) -> dict[str, list[str]]:
     """沿硬先備往回找：這個學習點（含它硬依賴的學習點）硬用到的工具與起點，附路徑。"""
     tl = tl or {}
