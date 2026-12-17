@@ -7,6 +7,14 @@ shelf: 長
 numbers:
 - 13.5
 - 193
+quote: using the standard EUV wavelength 13.5 nm
+url: https://arxiv.org/abs/2402.18234
+snapshot_date: '2026-12-17'
+sources:
+- arXiv 2402.18234（EUV 微影 5 nm 解析度）：standard EUV wavelength 13.5 nm
+- arXiv 1906.11764（12 吋晶圓 a-Si 超穎透鏡）：193 nm ArF deep UV immersion lithography
+notes: 2026-12-17 由 export.arxiv.org 摘要核對兩個波長（Claude（代敬欽・嚴格））；ArF 準分子雷射 193 nm、EUV 13.5 nm，兩篇各自原文。
+verdict: 正確
 used_in:
 - g16
 imported_from: 半導體｜事實卡表與依賴表（試跑 2026-12-12）／事實卡（2026-12-12）
