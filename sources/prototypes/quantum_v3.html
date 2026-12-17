@@ -1956,7 +1956,12 @@ function mapView() {
   </div>`;
 }
 function devGroup() { S.group = S.group === 'u' ? 'hs' : 'u'; S.level = S.group === 'u' ? 2 : Math.min(S.level, 2); save(); render(); }
-function devReset() { if (!confirm('清除全部進度？')) return; localStorage.removeItem(KEY); S = fresh(); UIDS.forEach(id => { S.units[id] = newUnit(); }); cur = null; introI = 0; view = 'intro'; render(); }
+function devReset() {
+  ovl(`<div class="sek">內測工具</div><h3>清除全部進度？</h3><button class="btn" id="dgo">取消</button><button class="btn line" id="dskip">清除</button>`, () => {
+    $('#dgo').onclick = dueClose;
+    $('#dskip').onclick = () => { dueClose(); localStorage.removeItem(KEY); S = fresh(); UIDS.forEach(id => { S.units[id] = newUnit(); }); cur = null; introI = 0; view = 'intro'; render(); };
+  });
+}
 
 /* ---------- 開啟單元 ---------- */
 let cur = null;
@@ -1990,7 +1995,9 @@ function openUnit(uid) {
 function leaveUnit() {
   if (cur && cur.mode === 'learn4') return RND.leave();
   const mid = cur.mode === 'learn' && cur.phase === 'flow';
-  if (mid && !confirm('離開這一回合？做到一半的不會保留。')) return;
+  if (mid) return ovl(`<div class="sek">離開這一回合？</div><p>做到一半的不會保留。</p><button class="btn" id="dgo">繼續</button><button class="btn line" id="dskip">離開</button>`, () => {
+    $('#dgo').onclick = dueClose; $('#dskip').onclick = () => { dueClose(); cur = null; go('map'); };
+  });
   cur = null; go('map');
 }
 function findGap(id) {

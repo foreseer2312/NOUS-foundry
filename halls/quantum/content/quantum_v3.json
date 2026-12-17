@@ -2,7 +2,7 @@
  "page": "quantum_v3",
  "source": "sources/prototypes/quantum_v3.html",
  "artifact": "cf489065-a195-4ca7-babb-47555911b543#qc/index.html",
- "sha256": "381e9b0901bad9d259458804ca67f61df3ce908262ebbb019a3ac39c019c2d96",
+ "sha256": "6c3d2453446fd04a55f668f8a410c5c6c3485d801461535cb51643c0b59d7d2e",
  "counts": {
   "segments": 2573,
   "items": 262

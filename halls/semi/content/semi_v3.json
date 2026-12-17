@@ -2,9 +2,9 @@
  "page": "semi_v3",
  "source": "sources/prototypes/semi_v3.html",
  "artifact": "cf489065-a195-4ca7-babb-47555911b543#fab/index.html",
- "sha256": "0a62376121bd17bcc4f89b5299163ad0239551ba3ca8f7011335519a79792af4",
+ "sha256": "bbc57ecf047bfcdd6ee9daf084886f0ffe6de6c48a724f4bcb56adabaa8762ca",
  "counts": {
-  "segments": 2620,
+  "segments": 2621,
   "items": 266
  },
  "segments": [
@@ -3527,6 +3527,10 @@
   {
    "path": "u3.gap.dec.gaps[0].costs[2]",
    "text": "設計和驗證更花工"
+  },
+  {
+   "path": "u3.gap.dec.gaps[0].why",
+   "text": "先拿條件把做不到的路排除；剩下的幾條都行，差別在代價落在哪裡：製程、省電的幅度，還是設計的工作量。"
   },
   {
    "path": "u3.gap.dec.gaps[0].hint.s",
@@ -9458,7 +9462,7 @@
   },
   {
    "path": "u8.guess.o[1]",
-   "text": "先看 wafer map 壞晶粒怎麼分布"
+   "text": "先看壞晶粒在晶圓上的分布"
   },
   {
    "path": "u8.guess.o[2]",
@@ -11497,7 +11501,7 @@
     ]
    },
    "unit": "",
-   "why": ""
+   "why": "先拿條件把做不到的路排除；剩下的幾條都行，差別在代價落在哪裡：製程、省電的幅度，還是設計的工作量。"
   },
   {
    "path": "u3.gap.dec.gaps[1]",
@@ -13273,7 +13277,7 @@
    "stem": "良率突然從 88% 掉到 62%。你第一件事會做什麼？",
    "options": [
     "整批報廢，請晶圓廠重新投片",
-    "先看 wafer map 壞晶粒怎麼分布",
+    "先看壞晶粒在晶圓上的分布",
     "不管原因，馬上全部重測一次",
     "良率還能接受，照常放行出貨"
    ],

@@ -1277,7 +1277,7 @@ UNITS.u8 = {
     C: '看到一張 wafer map，判斷先查測試端還是製程端',
     D: '找出一段低良率報告裡站不住腳的說法'
   },
-  guess: { q: '良率突然從 88% 掉到 62%。你第一件事會做什麼？', o: ['整批報廢，請晶圓廠重新投片', '先看 wafer map 壞晶粒怎麼分布', '不管原因，馬上全部重測一次', '良率還能接受，照常放行出貨'], a: 1 },
+  guess: { q: '良率突然從 88% 掉到 62%。你第一件事會做什麼？', o: ['整批報廢，請晶圓廠重新投片', '先看壞晶粒在晶圓上的分布', '不管原因，馬上全部重測一次', '良率還能接受，照常放行出貨'], a: 1 },
   tools: ['T7 指數'],
   sets: { learn: { A: 1.2, D: 0.1, obs: 0.62 } },
   params: pTest,
@@ -1913,6 +1913,7 @@ UNITS.u3.gap = {
         desc: ['從鰭式改成環繞式（奈米片），讓閘極更接近「1 V 換 1 eV」。', '不一次降到 0.5 V，先降一部分。', '要快的電路用容易開的電晶體，其餘用關得緊的。', '把晶片冷到 77 K（液態氮），牆降到約 15 mV。', '不靠熱翻過堤防，讓電子直接穿隧過去。'],
         bad: [3, 4], whyBad: { 3: '手機帶不了液態氮的冷卻系統。', 4: '新機制還在實驗室，三年內量產不了。' },
         costs: ['製程更複雜也更貴', '省下的電沒那麼多', '設計和驗證更花工'], cost: { 0: 0, 1: 1, 2: 2 },
+        why: '先拿條件把做不到的路排除；剩下的幾條都行，差別在代價落在哪裡：製程、省電的幅度，還是設計的工作量。',
         hint: { s: '條件有三個：「三年內」「量產」「手機」。每一條路都拿這三個條件檢查一次。', d: '實驗室做得出來，不等於工廠做得出來；機房帶得動的設備，手機不一定帶得動。', w: '行得通的路通常不只一條，差別在代價落在哪裡：製程、省電的幅度，還是設計的工作量。' } },
       { tg: 'C', type: 'G4', ask: () => '把閘極包得更緊之後，「每 10 倍電流」需要的電壓，能低於 60 mV 嗎？', opts: ['不能：只能更接近 60 mV，牆還在', '能：閘極包得越緊，數字就會越低', '能：只要電晶體夠小，數字會再降'], a: 0,
         why: '把閘極包緊，是讓每 1 mV 都用在壓低堤防上；電子仍然靠熱翻越，所以牆還在。',
@@ -1975,7 +1976,12 @@ function mapView() {
   </div>`;
 }
 function devGroup() { S.group = S.group === 'u' ? 'hs' : 'u'; S.level = S.group === 'u' ? 2 : Math.min(S.level, 2); save(); render(); }
-function devReset() { if (!confirm('清除全部進度？')) return; localStorage.removeItem(KEY); S = fresh(); UIDS.forEach(id => { S.units[id] = newUnit(); }); cur = null; introI = 0; view = 'intro'; render(); }
+function devReset() {
+  ovl(`<div class="sek">內測工具</div><h3>清除全部進度？</h3><button class="btn" id="dgo">取消</button><button class="btn line" id="dskip">清除</button>`, () => {
+    $('#dgo').onclick = dueClose;
+    $('#dskip').onclick = () => { dueClose(); localStorage.removeItem(KEY); S = fresh(); UIDS.forEach(id => { S.units[id] = newUnit(); }); cur = null; introI = 0; view = 'intro'; render(); };
+  });
+}
 
 /* ---------- 開啟單元 ---------- */
 let cur = null;
@@ -2006,7 +2012,9 @@ function openUnit(uid) {
 }
 function leaveUnit() {
   const mid = cur.mode === 'learn' && cur.phase === 'flow';
-  if (mid && !confirm('離開這一回合？做到一半的不會保留。')) return;
+  if (mid) return ovl(`<div class="sek">離開這一回合？</div><p>做到一半的不會保留。</p><button class="btn" id="dgo">繼續</button><button class="btn line" id="dskip">離開</button>`, () => {
+    $('#dgo').onclick = dueClose; $('#dskip').onclick = () => { dueClose(); cur = null; go('map'); };
+  });
   cur = null; go('map');
 }
 function findGap(id) {

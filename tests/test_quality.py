@@ -1,5 +1,6 @@
 """學習品質：標準本身、程式檢查、A3 審查包、匯入合併、精進單。"""
 import json
+import re
 
 from foundry import quality, yamlio
 from foundry.cli import main
@@ -196,9 +197,11 @@ def test_unconfirmed_becomes_open_when_seen_again(sandbox):
 
 def test_cli_quality_check(capsys, monkeypatch):
     monkeypatch.setattr(quality, 'record_program_doubts', lambda *a, **k: None)   # 不寫進 repo 的疑問紀錄
-    assert main(['quality', 'check', 'semi']) in (0, None)
+    assert main(['quality', 'check', 'semi', '-v']) in (0, None)
     out = capsys.readouterr().out
-    assert '半導體' in out and '｜LQ-' in out and '不擋發布' in out
+    assert '半導體' in out and '不擋發布' in out
+    n = int(re.search(r'館：(\d+) 個', out).group(1))
+    assert n == 0 or '｜LQ-' in out   # 有發現時，-v 逐條列出（不靠內容一定有毛病）
 
 
 def test_daily_gets_only_daily_criteria(halls):
