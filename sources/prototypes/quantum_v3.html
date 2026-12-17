@@ -414,6 +414,8 @@ textarea.cinput{width:100%;box-sizing:border-box;font:inherit;line-height:1.6;re
 <script>window.EU_STD = window.EU_QC_STD;</script>
 <script src="../lib/hall.js"></script>
 <script src="../lib/round.js"></script>
+<script src="graph.js"></script>
+<script src="../lib/graph.js"></script>
 <script src="eu/u5_learn.js"></script>
 <script>
 
@@ -2259,9 +2261,24 @@ function proofView(U) {
   if (cur.scene) h += `<div class="card"><p class="q" style="margin:0">${cur.scene.replace(/^新情境：/, '')}</p></div>`;
   h += '<div class="steps">';
   cur.items.forEach(it => { h += `<div class="step gap"><div class="ptg"><b>${TG[it.tg]}</b>　${U.targets[it.tg]}</div>${gapHTML('P-' + it.tg, it.g, cur.p)}</div>`; });
-  h += '</div><button class="btn sec" onclick="practiceDone()">做完了，回章地圖</button>';
+  h += '</div>';
+  /* 題庫練習（W5）：量測題當不計分的練習，一次加一題；不更新程度 m、記憶 h */
+  const mq = cur.mode === 'practice' && typeof NG !== 'undefined' && NG.has();
+  if (mq) { (cur.mq || []).forEach((o, i) => { h += NG.cardHTML('pq' + i, o.s, `題庫：${TG[o.tg]}`); }); h += `<button class="btn sec" id="pqmore" onclick="practiceMore()">再多練一題（題庫，不計分）</button>`; }
+  h += '<button class="btn sec" onclick="practiceDone()">做完了，回章地圖</button>';
   app.innerHTML = h + '</div>';
   bindInputs(); bindExtras();
+  if (mq) (cur.mq || []).forEach((o, i) => NG.bind(app, 'pq' + i, o.s, { ctx: 'practice', key: kOf(cur.uid, o.tg) }, () => { const y = window.scrollY; render(); window.scrollTo(0, y); }));
+}
+/* 再多練一題：挑程度 m 最低、題庫還有題的那件事 */
+function practiceMore() {
+  cur.mq = cur.mq || []; cur.mqUsed = cur.mqUsed || [];
+  if (cur.mq.some(o => !o.s.done)) return toast('先把上面那一題做完');
+  const cand = needTG().map(x => ({ x, lps: NG.lpsOfKey(kOf(cur.uid, x)) })).filter(c => c.lps.length && NG.lpsOfKey(kOf(cur.uid, c.x)).flatMap(NG.itemsOf).some(it => !cur.mqUsed.includes(it.id)));
+  if (!cand.length) return toast('這個單元的題庫練習都做過了');
+  cand.sort((a, b) => NE.l6ForLps(S.eng.m, a.lps, NE.HALL).mean - NE.l6ForLps(S.eng.m, b.lps, NE.HALL).mean);
+  const c = cand[0], v = NG.pick(S.eng, c.lps, cur.mqUsed); cur.mqUsed.push(v.id); cur.mq.push({ tg: c.x, s: { it: v } });
+  const y = window.scrollY; render(); window.scrollTo(0, y); scrollLast('.ng-mq');
 }
 /* ---------- 前沿（延伸，不進證明書與方向卡） ---------- */
 const PRE = {
