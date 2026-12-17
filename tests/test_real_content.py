@@ -3,9 +3,9 @@ from foundry import triage
 
 
 def test_extracted_counts_match_trial(halls):
-    # 試跑：半導體 199 題、量子 194 題（不含極限挑戰變體，也不含 12-15 才加的牆第二輪、隱藏關）
+    # 試跑：半導體 199 題、量子 194 題（不含極限挑戰變體，也不含 12-15 才加的牆第二輪、隱藏關，和 12-17 才加的台階）
     for key, page, n in (('semi', 'semi_v3', 199), ('quantum', 'quantum_v3', 194)):
-        items = [i for i in halls[key].items if i.page == page and '@v' not in i.path and '.frontier.r' not in i.path]
+        items = [i for i in halls[key].items if i.page == page and '@v' not in i.path and '.frontier.r' not in i.path and '.step.' not in i.path]
         assert len(items) == n
 
 

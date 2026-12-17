@@ -21,6 +21,8 @@ starts:
   ST-0007: {codes: [數學 N-7-6, 數學 N-8-6], grade: 8, note: 國中數學：指數與等比數列, verified: true}
   ST-0008: {codes: [數學 D-10-4], grade: 10, note: 高一數學：複合事件的古典機率；事件的獨立性在高二（數A D-11A-2、數B D-11B-2）, verified: true}
   ST-0009: {codes: [數學 N-8-1], grade: 8, note: 國中數學：二次方根, verified: true}
+  ST-0010: {codes: [自然 Ka-Ⅳ-1], grade: 8, note: 國中自然：波的特徵（波峰、波谷、波長、頻率、波速、振幅），國二。g14 換上的單元 2 起點, verified: true,
+            verified_by: 搜尋引文（國中課程計畫、教案照抄的學習內容；2026-12-17）}
 
 tools:
   TL-0001: {codes: [數學 N-7-6, 數學 N-7-8, 數學 N-10-1, 自然 Ea-Ⅳ-2], grade: 10, in_curriculum: true, verified: true,
@@ -28,7 +30,7 @@ tools:
             note: 科學記號表示法國一（N-7-8，含負次方）；單位前綴國二自然（Ea-Ⅳ-2，奈米到光年）；科學記號的運算與有效位數高一（N-10-1）。指數律是 N-7-7（國一只到非負整數），含負整數的在高一 N-10-3}
   TL-0002: {codes: [自然 PKd-Ⅴc-1], grade: 10, grade_max: 11, in_curriculum: true, verified: true,
             verified_by: 搜尋引文（大考中心物理考試說明）,
-            note: 必修物理（部定必修 2 學分）；排在高一或高二由各校決定，查不到全國統一的年級。同起點 ST-0002}
+            note: 必修物理（部定必修 2 學分）；排在高一或高二由各校決定，查不到全國統一的年級。g8 之後兩館共用：量子館 T2 寫 E = hf，半導體館 T8 寫 E = hc／λ（要先會 TL-0010）。g14 之後不再當單元 2 的起點（ST-0002 退役）}
   TL-0003: {codes: [數學 N-8-1], grade: 8, in_curriculum: true, verified: true, verified_by: 搜尋引文（國中教案）,
             note: 二次方根的意義與根式運算；近似值與計算機根號鍵在 N-8-2}
   TL-0004: {codes: [數學 F-11B-2], grade: 11, in_curriculum: true, verified: true,
@@ -46,5 +48,7 @@ tools:
             note: 國二自然只把分貝當響度單位教（無對數定義）。數學手冊在 N-10-4（高一常用對數）點名聲音響度是「教材應該要提供」的例子；dB = 10 log(I/I₀) 代值、按計算機在高一，用對數律推「加倍約 +3 dB」要到高二。頁面的用法（每 10 dB 乘 10、dB 相加即倍數相乘）只用到 10 的整數次方與指數律；工程上的功率衰減不是課本的例子}
   TL-0008: {codes: [], grade: null, in_curriculum: true, verified: false, note: 半導體館；年級待核對}
   TL-0009: {codes: [], grade: null, in_curriculum: true, verified: false, note: 半導體館；年級待核對}
-  TL-0010: {codes: [], grade: null, in_curriculum: true, verified: false, note: 半導體館；年級待核對}
+  TL-0010: {codes: [自然 Ka-Ⅳ-1], grade: 8, in_curriculum: true, verified: true,
+            verified_by: 搜尋引文（國中課程計畫、教案；教材寫波速＝頻率×波長；2026-12-17）,
+            note: g8 拆分後只剩「波速 c = fλ」（半導體館 T4）；光子能量併進 TL-0002}
   TL-0011: {codes: [], grade: null, in_curriculum: true, verified: false, note: 半導體館；年級待核對}

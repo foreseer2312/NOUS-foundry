@@ -53,12 +53,22 @@ def _balanced(src: str, i: int) -> str | None:
     return None
 
 
-def extract_page(html: Path) -> dict:
-    """用 Node 版 Playwright 載入頁面並擷取（環境裡的 Chromium 由 Node 版管理）。"""
+class MissingPrivate(RuntimeError):
+    """頁面引用的私有檔（學習引擎、驗收題）不在公開 repo：要設 FOUNDRY_PROTO_ROOT 指到原型工作目錄才能重抽。"""
+    def __init__(self, html: Path, missing: list[str]):
+        self.missing = missing
+        super().__init__(f'{html.name} 引用的私有檔不在 repo：{"、".join(missing)}；設 FOUNDRY_PROTO_ROOT 指到原型工作目錄再抽')
+
+
+def extract_page(html: Path, proto_dir: str = '') -> dict:
+    """用 Node 版 Playwright 載入頁面並擷取（環境裡的 Chromium 由 Node 版管理）。
+    proto_dir：這一頁在原型工作目錄裡的資料夾（foundry.yaml 的 pages.<頁>.proto_dir），私有檔從 FOUNDRY_PROTO_ROOT/<proto_dir> 相對讀。"""
+    import os
     import subprocess
     import tempfile
     src = html.read_text(encoding='utf-8')
     args = ['node', str(HERE / 'extract_runner.js'), str(html)]
+    env = dict(os.environ, FOUNDRY_PROTO_DIR=proto_dir)
     # 開場頁的程式整段包在區塊裡，頁面外讀不到：每日一猜 G、阿光的牆 MW 與 mwSteps 改從原始碼取出
     lits = {k: v for k, v in (('G', _literal(src, 'G')), ('MW', _literal(src, 'MW')), ('mwSteps', _arrow(src, 'mwSteps'))) if v}
     tmp = None
@@ -67,11 +77,13 @@ def extract_page(html: Path) -> dict:
         json.dump(lits, tmp, ensure_ascii=False); tmp.close()
         args.append(tmp.name)
     try:
-        res = subprocess.run(args, capture_output=True, text=True, check=True)
+        res = subprocess.run(args, capture_output=True, text=True, check=True, env=env)
     finally:
         if tmp:
             Path(tmp.name).unlink(missing_ok=True)
     out = json.loads(res.stdout)
+    if out.get('missing'):
+        raise MissingPrivate(html, out['missing'])
     out['sha256'] = hashlib.sha256(html.read_bytes()).hexdigest()
     return out
 
@@ -107,7 +119,7 @@ def extract_all(root: Path, only: list[str] | None = None) -> list[tuple[str, st
         if only and page not in only:
             continue
         src = root / spec['file']
-        data = extract_page(src)
+        data = extract_page(src, spec.get('proto_dir', ''))
         if data.get('errors'):
             raise RuntimeError(f'{page} 抽取有錯：{data["errors"][:3]}')
         if 'split' in spec:

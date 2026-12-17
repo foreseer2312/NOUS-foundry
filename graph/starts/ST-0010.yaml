@@ -1,0 +1,19 @@
+id: ST-0010
+name: 頻率：每秒振動幾次
+aliases:
+- page: quantum_v3
+  hall: quantum
+  unit: u1
+  q: 一根音叉每秒來回振動 440 次。它的頻率是多少？
+  options:
+  - 220 Hz
+  - 440 Hz
+  - 880 Hz
+  answer: 1
+decided:
+  batch: graph-002
+  card: g14
+  by: Claude（代敬欽・嚴格）
+  tier: internal
+  at: '2026-12-17'
+  why: g14：單元 2 的起點換成高一一定會的概念（國二 Ka-Ⅳ-1）；E = hf 改由工具 TL-0002 涵蓋

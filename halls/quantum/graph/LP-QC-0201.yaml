@@ -18,10 +18,16 @@ tools:
   source: 兩家一致
   conf: 中
 starts:
-- to: ST-0002
-  why: E = h × f
-  source: 兩家一致
-  conf: 中
+- to: ST-0010
+  why: 「頻率 5 GHz」就是每秒振動 50 億次：要先知道頻率是每秒振動幾次
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-002
+    card: g14
+    by: Claude（代敬欽・嚴格）
+    tier: internal
+    at: '2026-12-17'
 backbone:
 - PR-04
 - WY-03
@@ -110,3 +116,20 @@ drafted:
   by: Claude（Agent）
   at: '2026-12-15'
 note: 目標 A 寫了兩件事，第二版驗這一件
+rejected:
+- to: ST-0002
+  kind: 起點
+  why: g14：E = hf 對高一不保證，不當起點；本點已有硬工具邊 TL-0002（光子能量），改由工具檢查接住
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-002
+    card: g14
+    by: Claude（代敬欽・嚴格）
+    tier: internal
+    at: '2026-12-17'
+  was:
+    to: ST-0002
+    why: E = h × f
+    source: 兩家一致
+    conf: 中

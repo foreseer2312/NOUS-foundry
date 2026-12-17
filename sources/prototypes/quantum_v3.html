@@ -85,6 +85,7 @@ p{margin:8px 0}
 .hints{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .hint{font-size:13px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--blue)}
 .hint:disabled{opacity:.4}
+.hint.lr-tool{border-style:dashed;color:var(--muted)}
 .hintbox{background:var(--blue-bg);border-radius:10px;padding:8px 12px;font-size:14px;margin:6px 0}
 .fb{border-radius:10px;padding:8px 12px;font-size:14.5px;margin:8px 0}
 .fb.ok{background:var(--teal-bg);color:#145f55}
@@ -171,6 +172,7 @@ table.tt th small{display:block;font-weight:400;color:var(--muted);font-size:11p
 .calc .cd{font-size:16px;min-height:26px;word-break:break-all;color:var(--ink)}
 .calc .cr{font-size:18px;font-weight:900;color:var(--teal);min-height:26px}
 .calc .ck{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.calc{padding-top:14px}.calc .cx{position:absolute;top:6px;right:8px;border:0;background:none;font-size:15px;color:var(--mute,#888);padding:2px 6px}
 .calc .ck button{border:1px solid var(--line);background:#faf7f0;border-radius:8px;padding:9px 0;font-size:14px;font-weight:700;color:var(--ink)}
 
 .tg-month{background:#e6f0ff;color:#2a56a8}
@@ -405,6 +407,14 @@ textarea.cinput{width:100%;box-sizing:border-box;font:inherit;line-height:1.6;re
 <body>
 <div id="app"></div>
 <div id="dock"></div>
+<link rel="stylesheet" href="../lib/engine.css">
+<script src="../lib/engine.js"></script>
+<script src="../lib/ui.js"></script>
+<script src="eu/standard.js"></script>
+<script>window.EU_STD = window.EU_QC_STD;</script>
+<script src="../lib/hall.js"></script>
+<script src="../lib/round.js"></script>
+<script src="eu/u5_learn.js"></script>
 <script>
 
 'use strict';
@@ -449,7 +459,7 @@ const LVNAME = { 1: '算得出', 2: '判斷得了', 3: '修得正' };
 const maxLevel = () => 2;
 const STATUS = {
   new: ['尚未開始', 'tg-new'], learn: ['學習中', 'tg-learn'], wait: ['待證明', 'tg-wait'],
-  proved: ['學會了', 'tg-proved'], kept: ['記得住', 'tg-kept']
+  proved: ['隔天做對', 'tg-proved'], kept: ['七天後做對', 'tg-kept']
 };
 
 /* =========================================================
@@ -492,6 +502,7 @@ function qQec(set) {
   const need = set.e0 / 100 / set.tgt, kk = Math.ceil(Math.log(need) / Math.log(set.lam) - 1e-9), d = set.d0 + 2 * kk;
   return { set, ...set, need, kk, d, nq: 2 * d * d - 1, n0: 2 * set.d0 * set.d0 - 1, ed: set.e0 / 100 / Math.pow(set.lam, kk) };
 }
+const okp = p => String(+(1 - p.e / 100).toFixed(4));   // 每個閘做對的機率（單元 8：連乘）
 function qComp(set) {
   const s = 1 - set.e / 100, Gt = set.G + 3 * set.sw;
   return { set, ...set, Gt, F0: Math.pow(s, set.G) * 100, F: Math.pow(s, Gt) * 100 };
@@ -523,7 +534,7 @@ UNITS.u0 = {
     D: '找出一段新人筆記裡站不住腳的說法'
   },
   guess: { q: '想在一般電腦上完整記下 50 個量子位元的狀態，大約要多少記憶體？', o: ['約 18 GB', '約 18 TB', '約 18 PB', '約 18 EB'], a: 2 },
-  tools: ['T8 機率', 'T1 數量級與單位'],
+  tools: ['T1 數量級與單位'],
   sets: { learn: { n: 20, a: 0.6 } },
   params: qIntro,
   see: [
@@ -872,6 +883,21 @@ UNITS.u4 = {
   },
   guess: { q: '室溫的同軸線直接接到晶片上，完全不加衰減器，會怎樣？', o: ['訊號最強，控制得最準', '熱雜訊把量子位元打亂', '冷凍機立刻結冰而停機', '沒有影響，線只是導體'], a: 1 },
   tools: ['T2 光子能量', 'T9 分貝 dB', 'T1 數量級與單位'],
+  /* dB 台階（g12）：先猜、看例子、兩題練習（錯了換數字再做一次），做完才進案件。學習用，不更新程度 m。 */
+  step: { tool: 'T9', name: 'dB',
+    guess: { q: '兩個衰減器串在一起：一個 20 dB、一個 30 dB。訊號總共變成原來的幾分之一？', o: ['五十分之一', '約千分之一', '十萬分之一', '五十萬分之一'], a: 2,
+      miss: ['把 dB 直接當倍數：20 + 30 = 50，以為是五十分之一。', '把兩段的倍數相加：100 + 1,000，約一千。串在一起要相乘，不是相加。', '', '50 dB 是 10⁵，不是 5 × 10⁵。'] },
+    see: [
+      'dB（分貝）把倍數換成 10 的次方來記：<b>倍數 ＝ 10 的（dB ÷ 10）次方</b>。10 dB ＝ 10¹ ＝ 10 倍，20 dB ＝ 10² ＝ 100 倍，30 dB ＝ 10³ ＝ 1,000 倍。',
+      '兩段串在一起，倍數相乘：100 × 1,000 ＝ 10² × 10³ ＝ 10⁵。指數律說「同底相乘，次方相加」，所以 dB 也直接相加：<b>20 dB ＋ 30 dB ＝ 50 dB ＝ 10⁵ 倍</b>，訊號剩十萬分之一。',
+      '倒過來也一樣：功率變成千分之一，1,000 ＝ 10³，就是 30 dB。'
+    ],
+    items: [
+      { q: '一條線上串了 10 dB、20 dB、20 dB 三個衰減器。功率變成原來的幾分之一？填分母就好。', ans: 100000, unit: '分之一', why: '10 ＋ 20 ＋ 20 ＝ 50 dB ＝ 10⁵，十萬分之一。',
+        retry: { q: '換一組：串了 20 dB、10 dB、30 dB 三個衰減器。功率變成原來的幾分之一？填分母就好。', ans: 1000000, unit: '分之一', why: '20 ＋ 10 ＋ 30 ＝ 60 dB ＝ 10⁶，百萬分之一。' } },
+      { q: '想把雜訊功率削到原來的百萬分之一，衰減器總共要幾 dB？', ans: 60, unit: 'dB', why: '百萬 ＝ 10⁶，6 × 10 ＝ 60 dB。',
+        retry: { q: '換一組：想削到原來的一千萬分之一，總共要幾 dB？', ans: 70, unit: 'dB', why: '一千萬 ＝ 10⁷，7 × 10 ＝ 70 dB。' } }
+    ] },
   sets: { learn: { f: 5, Th: 300, att: [20, 20, 20], Pc: -66 } },
   params: qCtl,
   see: [
@@ -957,7 +983,7 @@ UNITS.u5 = {
     D: '找出一段校正紀錄裡站不住腳的說法'
   },
   guess: { q: '把量子位元推到 1 之後放著不管，它會怎樣？', o: ['永遠停在 1', '慢慢掉回 0', '馬上掉回 0', '來回跳不停'], a: 1 },
-  tools: ['T7 指數 e^(−x)', 'T5 指數與對數', 'T1 數量級與單位'],
+  tools: ['T7 指數 e^(−x)', 'T1 數量級與單位'], review: ['T5 指數與對數'],
   sets: { learn: { T1: 50, T1y: 100, tg: 20, ta: 20 } },
   params: qCal,
   see: [
@@ -1043,7 +1069,7 @@ UNITS.u6 = {
     D: '找出一段路線圖簡報裡站不住腳的說法'
   },
   guess: { q: '一顆「幾乎不出錯」的邏輯量子位元，大約要用幾顆實體量子位元來拼？', o: ['約三顆', '約三十顆', '約上千顆', '約上億顆'], a: 2 },
-  tools: ['T5 指數與對數', 'T1 數量級與單位'],
+  tools: [],
   sets: { learn: { d0: 7, e0: 0.143, lam: 2.14, tgt: 1e-6 } },
   params: qQec,
   see: [
@@ -1057,7 +1083,7 @@ UNITS.u6 = {
         hint: { s: '多加的量子位元自己也會出錯。', d: '請來幫忙校稿的人，自己錯字比原稿還多，稿子只會越改越糟。', w: '低於門檻，是誤差更正「有用」的前提。' } }] }
   ],
   num: [
-    { t: p => `我們先算碼距 ${p.d0} 用了多少顆。d × d 顆存資料，中間再穿插 d² − 1 顆做檢查，一共 2d² − 1 = 2 × ${p.d0}² − 1 = ${k('n0', p.n0 + ' 顆')}。（Willow 實際用了 101 顆，多出來的幾顆處理其他種類的錯誤。）`,
+    { t: p => `我們先算碼距 ${p.d0} 用了多少顆。d × d 顆存資料，中間再穿插 d² − 1 顆做檢查，一共 2d² − 1 = 2 × ${p.d0}² − 1 = ${k('n0', p.n0 + ' 顆')}。（Willow 實際用了 101 顆：照公式的 97 顆，另外 4 顆專門清掉跑到其他能階的錯誤。）`,
       gaps: [{ tg: 'B', type: 'G2', key: 'n0', ask: p => `碼距 ${p.d0} 的表面碼，要幾個實體量子位元？`, ans: p => p.n0, unit: '顆',
         why: p => `2 × ${p.d0}² − 1 = ${p.n0} 顆。`,
         hint: { s: p => `先算 ${p.d0}²，乘 2，再減 1`, d: '例：碼距 3 → 2 × 9 − 1 = 17 顆。', w: '實體量子位元數大約跟著碼距的平方走。' } }] },
@@ -1119,7 +1145,7 @@ UNITS.u7 = {
     from: '14:00　使用者回報：同一支程式，模擬器上答案很清楚，真機上跑出來像雜訊',
     t: '這支程式在真機上跑不出結果，怎麼排才跑得動？',
     body: '真機有兩個模擬器沒有的限制。第一，每個閘都有一點機率出錯；閘越多，整支程式「全部都對」的機率越低。第二，晶片上只有相鄰的量子位元能直接互動；不相鄰的，要先用 SWAP 把資料一格一格換過去，而一個 SWAP 等於三個雙位元閘。',
-    data: [['使用者的程式', '120 個雙位元閘'], ['每個雙位元閘出錯的機率', '0.5%'], ['編譯器目前的排法', '另外插入 30 個 SWAP'], ['一個 SWAP', '等於 3 個雙位元閘'], ['結果要可用', '整支程式全對的機率至少 50%（教學用的判準）']],
+    data: [['使用者的程式', '120 個雙位元閘'], ['每個雙位元閘出錯的機率', '0.5%'], ['編譯器這一版的排法', '另外插入 30 個 SWAP'], ['一個 SWAP', '等於 3 個雙位元閘'], ['結果要可用', '整支程式全對的機率至少 50%（教學用的判準）']],
     ask: '加了 SWAP 之後，整支程式全對的機率剩多少？要回到 50% 以上，該改哪裡？'
   },
   targets: {
@@ -1129,11 +1155,11 @@ UNITS.u7 = {
     D: '找出一段編譯報告裡站不住腳的說法'
   },
   guess: { q: '每個閘有 99.5% 的機會做對。連做 200 個閘，全部都對的機率大約是？', o: ['約 99%', '約 90%', '約 37%', '約 5%'], a: 2 },
-  tools: ['T8 機率', 'T7 指數 e^(−x)'],
+  tools: ['T8 機率'], review: ['T7 指數 e^(−x)'],
   sets: { learn: { G: 120, e: 0.5, sw: 30 } },
   params: qComp,
   see: [
-    { t: p => `先看為什麼閘多了會出事。整支程式要對，每一個閘都得對。${k('mul', '所以全對的機率，是每個閘成功機率連乘起來的結果：0.995 × 0.995 × 0.995……乘一百多次，就所剩不多了')}。有個好用的估法：全對的機率 ≈ e^(−閘數 × 每個閘出錯的機率)。`, img: 'QW7',
+    { t: p => `先看為什麼閘多了會出事。整支程式要對，每一個閘都得對。${k('mul', '所以全對的機率，是每個閘成功機率連乘起來的結果：0.995 × 0.995 × 0.995……乘一百多次，就所剩不多了')}。連乘可以寫成次方：全對的機率 ＝（1 − 每個閘出錯的機率）<sup>閘數</sup>。例：0.995 乘 200 次就是 0.995²⁰⁰，計算機按 0.995、<b>x^y</b>、200，再按 =。`, img: 'QW7',
       gaps: [{ tg: 'A', type: 'G4', key: 'mul', ask: () => '閘的數量變成兩倍，整支程式全對的機率會？', opts: ['變成原來機率的平方', '變成原來機率的一半', '和原來的機率一樣大'], a: 0,
         why: '連乘兩倍的次數，等於把原本的機率再乘上自己一次。',
         hint: { s: '100 個閘是 0.995¹⁰⁰；200 個閘是 0.995²⁰⁰ = (0.995¹⁰⁰)²。', d: '全對的機率 0.6，閘數加倍後是 0.6 × 0.6 = 0.36。', w: '機率是連乘：閘數翻倍，機率平方。' } }] },
@@ -1143,26 +1169,26 @@ UNITS.u7 = {
         hint: { s: '晶片上，哪些量子位元之間可以直接做雙位元閘？', d: '教室裡只能和鄰座傳紙條；要傳給遠處的同學，就得一路換位子。', w: '硬體的連接方式，決定了程式真正的長度。' } }] }
   ],
   num: [
-    { t: p => `我們先算使用者原本的程式。${p.G} 個閘、每個出錯 ${p.e}%：閘數 × 出錯機率 = ${p.G} × ${p.e / 100} = ${fx(p.G * p.e / 100, 1)}，全對的機率 ≈ e^(−${fx(p.G * p.e / 100, 1)}) ≈ ${k('F0', fx(p.F0, 0) + '%')}，還在 50% 以上。`,
-      gaps: [{ tg: 'B', type: 'G2', key: 'F0', conv: '計算機：按 e^(，輸入 −閘數 × 出錯機率，再按 =；出錯 0.5% 要寫成 0.005', ask: p => `${p.G} 個閘、每個出錯 ${p.e}%。全對的機率大約是百分之幾？（用 e^(−閘數 × 出錯機率) 估）`, ans: p => p.F0, unit: '%',
-        why: p => `e^(−${fx(p.G * p.e / 100, 1)}) ≈ ${fx(p.F0 / 100, 2)}，約 ${fx(p.F0, 0)}%。`,
-        hint: { s: p => `先算 ${p.G} × ${p.e / 100}，再用右下角計算機的 e^( 鍵`, d: '例：100 個閘、出錯 1% → e^(−1) ≈ 37%。', w: '全對的機率 ≈ e^(−閘數 × 出錯機率)。' } }] },
-    { t: p => `接著把 SWAP 算進來。${p.sw} 個 SWAP 等於多了 ${p.sw * 3} 個雙位元閘，總共 ${k('Gt', p.Gt + ' 個')}。全對的機率 ≈ e^(−${fx(p.Gt * p.e / 100, 2)}) ≈ ${k('F', fx(p.F, 0) + '%')}，掉到 50% 以下。使用者看到的「雜訊」就是這樣來的：三次裡有兩次，中途至少錯了一個閘。`,
+    { t: p => `我們先算使用者原本的程式：${p.G} 個閘、每個出錯 ${p.e}%。每個閘對的機率是 1 − ${p.e / 100} = ${okp(p)}。每個閘都要對，所以連乘：全對的機率 ＝ ${okp(p)}${sup(p.G)} ≈ ${k('F0', fx(p.F0, 0) + '%')}，還在 50% 以上。`,
+      gaps: [{ tg: 'B', type: 'G2', key: 'F0', conv: '計算機：按（1 − 出錯機率）、x^y、閘數，再按 =；出錯 0.5% 時，每個閘對的機率是 1 − 0.005 = 0.995', ask: p => `${p.G} 個閘、每個出錯 ${p.e}%。全對的機率大約是百分之幾？（每個閘都要對：連乘）`, ans: p => p.F0, unit: '%',
+        why: p => `${okp(p)}${sup(p.G)} ≈ ${fx(p.F0 / 100, 2)}，約 ${fx(p.F0, 0)}%。`,
+        hint: { s: p => `先算每個閘對的機率 1 − ${p.e / 100}，再用右下角計算機的 x^y 鍵，次方填 ${p.G}`, d: '例：100 個閘、出錯 1% → 0.99¹⁰⁰ ≈ 37%。', w: '全對的機率 ＝（1 − 出錯機率）的閘數次方。' } }] },
+    { t: p => `接著把 SWAP 算進來。${p.sw} 個 SWAP 等於多了 ${p.sw * 3} 個雙位元閘，總共 ${k('Gt', p.Gt + ' 個')}。全對的機率 ＝ ${okp(p)}${sup(p.Gt)} ≈ ${k('F', fx(p.F, 0) + '%')}，掉到 50% 以下。使用者看到的「雜訊」就是這樣來的：三次裡有兩次，中途至少錯了一個閘。（閘很多、每個出錯的機率又很小時，工程師常用 e^(−閘數 × 出錯機率) 來心算估計：e^(−${fx(p.Gt * p.e / 100, 2)}) ≈ ${fx(Math.exp(-p.Gt * p.e / 100) * 100, 0)}%，和連乘幾乎一樣。這一館的題目都用連乘。）`,
       gaps: [
         { tg: 'B', type: 'G2', key: 'Gt', ask: p => `原本 ${p.G} 個閘，加上 ${p.sw} 個 SWAP（每個算 3 個閘）。總共幾個雙位元閘？`, ans: p => p.Gt, unit: '個',
           why: p => `${p.G} + ${p.sw} × 3 = ${p.Gt} 個。`,
           hint: { s: p => `${p.sw} × 3，再加 ${p.G}`, d: '例：10 個 SWAP 等於多 30 個閘。', w: '一個 SWAP = 3 個雙位元閘。' } },
-        { tg: 'B', type: 'G2', key: 'F', conv: '計算機：按 e^(，輸入 −閘數 × 出錯機率，再按 =；出錯 0.5% 要寫成 0.005', ask: p => `${p.Gt} 個閘、每個出錯 ${p.e}%。全對的機率大約是百分之幾？`, ans: p => p.F, unit: '%',
-          why: p => `e^(−${fx(p.Gt * p.e / 100, 2)}) ≈ ${fx(p.F / 100, 2)}，約 ${fx(p.F, 0)}%。`,
-          hint: { s: p => `先算 ${p.Gt} × ${p.e / 100}，再按 e^(`, d: '例：200 個閘、出錯 0.5% → e^(−1) ≈ 37%。', w: '多出來的每一個閘，都再乘一次 0.995。' } }] }
+        { tg: 'B', type: 'G2', key: 'F', conv: '計算機：按（1 − 出錯機率）、x^y、閘數，再按 =；出錯 0.5% 時，每個閘對的機率是 0.995', ask: p => `${p.Gt} 個閘、每個出錯 ${p.e}%。全對的機率大約是百分之幾？`, ans: p => p.F, unit: '%',
+          why: p => `${okp(p)}${sup(p.Gt)} ≈ ${fx(p.F / 100, 2)}，約 ${fx(p.F, 0)}%。`,
+          hint: { s: p => `${okp(p)}、x^y、${p.Gt}`, d: '例：200 個閘、出錯 0.5% → 0.995²⁰⁰ ≈ 37%。', w: '多出來的每一個閘，都再乘一次 0.995。' } }] }
   ],
   dec: {
     t: p => `現在換你提對策。全對的機率只剩約 ${fx(p.F, 0)}%。你可以這樣改：`,
     cards: [['重排一開始的位置', '讓常常互動的量子位元，一開始就放在相鄰的位置。SWAP 從 30 個降到 5 個，總閘數 135。'], ['改用比較好的量子位元', '晶片上有一區的雙位元閘，出錯機率只有 0.3%。排法不變（210 個閘），但那一區要排隊到明天。'], ['多跑幾次', '同一支程式多跑十倍的次數，把統計的起伏壓小。']],
     gaps: [
       { tg: 'C', type: 'G4', ask: () => '使用者今天就要結果，好的那一區要排到明天。選哪一個？', opts: ['重排位置，把 SWAP 降到 5 個', '多跑十倍的次數把雜訊平均掉', '照舊排法跑，再把答案乘上三'], a: 0,
-        why: '135 個閘：e^(−0.675) ≈ 51%，回到 50% 以上，而且今天就能做。',
-        hint: { s: '算算看 135 個閘、出錯 0.5% 的全對機率。', d: '135 × 0.005 = 0.675；e^(−0.675) ≈ 0.51。', w: '先減少閘數：這是編譯器自己做得到、不必等人的事。' } },
+        why: '135 個閘：0.995¹³⁵ ≈ 51%，回到 50% 以上，而且今天就能做。',
+        hint: { s: '算算看 135 個閘、出錯 0.5% 的全對機率。', d: '0.995、x^y、135：約 0.51。', w: '先減少閘數：這是編譯器自己做得到、不必等人的事。' } },
       { tg: 'C', type: 'G4', ask: () => '多跑十倍的次數，為什麼救不了這支程式？', opts: ['每一次全對的機率還是只有 35%', '跑太多次，量子位元會磨損變差', '次數一多，SWAP 也變成了十倍'], a: 0,
         why: '多跑只能把統計的起伏壓小；每一次中途出錯的機率沒有變，錯的結果還是佔大多數。',
         hint: { s: '多跑幾次，改變的是「每一次」的品質，還是「次數」？', d: '一把不準的尺，量一百次取平均，還是不準。', w: '統計誤差可以靠次數壓低；每一次都有的錯，壓不掉。' } }],
@@ -1172,29 +1198,29 @@ UNITS.u7 = {
       <tr><td><b>多跑幾次</b></td><td>還是約 35%</td><td>機時變成十倍</td><td>—</td></tr></table>`
   },
   fix: { memo: ['120 個閘，全對的機率大約是 55%。', '加了 30 個 SWAP，總閘數是 210 個。', '所以全對的機率，就降成了大約 25%。'], a: 2,
-    why: 'e^(−210 × 0.005) = e^(−1.05) ≈ 35%。',
-    hint: { s: '210 × 0.005 是多少？再按 e^(。', d: 'e^(−1) ≈ 37%，e^(−1.05) 比它小一點。', w: '全對的機率 ≈ e^(−閘數 × 出錯機率)。' } },
+    why: '0.995²¹⁰ ≈ 35%。',
+    hint: { s: '210 個閘，每個對的機率 0.995：按 0.995、x^y、210。', d: '0.995²⁰⁰ ≈ 37%，210 個閘比它再小一點。', w: '全對的機率 ＝（1 − 出錯機率）的閘數次方。' } },
   close: p => `<b>回到今天的問題。</b>使用者的 ${p.G} 個閘，本來有約 ${fx(p.F0, 0)}% 的機會全對；編譯器為了搬動資料插入 ${p.sw} 個 SWAP，總閘數變成 ${p.Gt}，全對的機率掉到約 ${fx(p.F, 0)}%，所以結果像雜訊。今天就能做的是重排一開始的位置，把 SWAP 降到 5 個，回到約 51%；多跑幾次沒有用，因為每一次的品質沒有變。`,
   proof: [
     { set: { G: 80, e: 1, sw: 10 }, scene: '新情境：一支 80 個雙位元閘的程式，每個閘出錯的機率 1%，編譯後多了 10 個 SWAP。',
       items: {
         A: { type: 'G4', ask: () => '一個 SWAP 為什麼算成 3 個雙位元閘？', opts: ['交換兩顆的狀態，要連做三個雙位元閘', 'SWAP 要重複做上三次，才不會出差錯', '每個 SWAP 一定會動到三顆量子位元'], a: 0, why: '晶片沒有「直接交換」這個動作；它由三個基本的雙位元閘拼成。' },
-        B: { type: 'G2', ask: p => `編譯後總共 ${p.Gt} 個雙位元閘、每個出錯 ${p.e}%。全對的機率大約是百分之幾？`, ans: p => p.F, unit: '%', why: p => `e^(−${fx(p.Gt * p.e / 100, 1)}) ≈ ${fx(p.F, 0)}%。` },
-        C: { type: 'G4', ask: () => '全對的機率約 33%，低於 50% 的判準。下面哪一招最直接？', opts: ['換到出錯機率 0.5% 的量子位元上跑', '把同一支程式的閘數再往上增加一倍', '把跑的次數減半，節省一點機器時間'], a: 0, why: '110 × 0.005 = 0.55，e^(−0.55) ≈ 58%。' },
+        B: { type: 'G2', ask: p => `編譯後總共 ${p.Gt} 個雙位元閘、每個出錯 ${p.e}%。全對的機率大約是百分之幾？`, ans: p => p.F, unit: '%', why: p => `${okp(p)}${sup(p.Gt)} ≈ ${fx(p.F, 0)}%。` },
+        C: { type: 'G4', ask: () => '全對的機率約 33%，低於 50% 的判準。下面哪一招最直接？', opts: ['換到出錯機率 0.5% 的量子位元上跑', '把同一支程式的閘數再往上增加一倍', '把跑的次數減半，節省一點機器時間'], a: 0, why: '0.995¹¹⁰ ≈ 58%。' },
         D: { type: 'G4', noShuffle: true, ask: () => FIXASK, opts: ['編譯前 80 個閘，全對機率約 45%。', '10 個 SWAP 等於多出了 30 個閘。', '所以編譯後一共是 90 個雙位元閘。'], a: 2, why: '80 + 30 = 110 個。' }
       } },
     { set: { G: 300, e: 0.2, sw: 40 }, scene: '新情境：一支 300 個雙位元閘的程式，每個閘出錯的機率 0.2%，編譯後多了 40 個 SWAP。',
       items: {
         A: { type: 'G4', ask: () => '同一支程式，模擬器上很準、真機上很差。最主要的差別是？', opts: ['真機的每個閘都有機率出錯', '模擬器用的是比較新的電腦', '真機的量子位元數量比較少'], a: 0, why: '模擬器裡的閘是完美的；真機的每個閘都帶著一點錯。' },
         B: { type: 'G2', ask: p => `${p.G} 個閘加上 ${p.sw} 個 SWAP，總共幾個雙位元閘？`, ans: p => p.Gt, unit: '個', why: p => `${p.G} + ${p.sw} × 3 = ${p.Gt} 個。` },
-        C: { type: 'G4', ask: () => '這支程式在真機上全對的機率約 43%。編譯器回報：有另一種排法只要 10 個 SWAP。值得換嗎？', opts: ['值得：總閘數降到 330，機率約 52%', '不值得：SWAP 的數量和結果沒有關係', '不值得：排法一換，答案就會跟著改變'], a: 0, why: '330 × 0.002 = 0.66，e^(−0.66) ≈ 52%。' },
-        D: { type: 'G4', noShuffle: true, ask: () => FIXASK, opts: ['300 個閘各錯 0.2%，約 55% 全對。', '40 個 SWAP，等於多出了 120 個閘。', '閘數變 1.4 倍，所以機率除以 1.4。'], a: 2, why: '機率是連乘：55% 再乘上 e^(−0.24) ≈ 0.79，約 43%，不是除以 1.4。' }
+        C: { type: 'G4', ask: () => '這支程式在真機上全對的機率約 43%。編譯器回報：有另一種排法只要 10 個 SWAP。值得換嗎？', opts: ['值得：總閘數降到 330，機率約 52%', '不值得：SWAP 的數量和結果沒有關係', '不值得：排法一換，答案就會跟著改變'], a: 0, why: '0.998³³⁰ ≈ 52%。' },
+        D: { type: 'G4', noShuffle: true, ask: () => FIXASK, opts: ['300 個閘各錯 0.2%，約 55% 全對。', '40 個 SWAP，等於多出了 120 個閘。', '閘數變 1.4 倍，所以機率除以 1.4。'], a: 2, why: '機率是連乘：多出的 120 個閘再乘上 0.998¹²⁰ ≈ 0.79，55% × 0.79 ≈ 43%，不是除以 1.4。' }
       } }
   ],
   role: null, cross: null,
   research: '找出 SWAP 最少的排法，本身就是一個很難的搜尋問題。現在的編譯器用啟發式的方法和機器學習去猜；能不能有更好的保證？',
   field: null,
-  summary: p => [`全對的機率 ≈ e^(−閘數 × 出錯機率)：${p.G} 個閘約 ${fx(p.F0, 0)}%`, `${p.sw} 個 SWAP = 多 ${p.sw * 3} 個閘 → 共 ${p.Gt} 個，約 ${fx(p.F, 0)}%`, '先減少閘數：重排位置，SWAP 降到 5 個 → 約 51%', '多跑幾次只壓得掉統計起伏，救不了每一次的錯']
+  summary: p => [`全對的機率 ＝（1 − 出錯機率）的閘數次方：${p.G} 個閘約 ${fx(p.F0, 0)}%`, `${p.sw} 個 SWAP = 多 ${p.sw * 3} 個閘 → 共 ${p.Gt} 個，約 ${fx(p.F, 0)}%`, '先減少閘數：重排位置，SWAP 降到 5 個 → 約 51%', '多跑幾次只壓得掉統計起伏，救不了每一次的錯']
 };
 
 /* ===================== 單元 9　量子演算法 ===================== */
@@ -1203,7 +1229,7 @@ UNITS.u8 = {
   case: {
     who: '你在量子電腦的應用團隊，是量子演算法工程師。客戶帶著問題來，你要判斷量子電腦幫不幫得上忙、要多大的機器才夠。',
     from: '15:30　客戶會議：一家物流公司想知道，量子電腦能不能幫他們',
-    t: '客戶的問題，交給量子電腦真的會比較快嗎？',
+    t: '客戶的問題，交給量子電腦會比較快嗎？',
     body: '客戶要在 N = 10¹² 種排列裡，找出唯一符合條件的那一個；這個問題沒有結構可以利用，只能一個一個試。量子的葛羅佛演算法（1996 年）把步數從大約 N 降到大約 √N，聽起來快了一百萬倍。但量子電腦的每一步都比較慢：加上誤差更正之後，一步要花掉很多輪的檢查。',
     data: [['搜尋空間 N', '10¹² 種'], ['傳統電腦', '平均試 N ÷ 2 次，每秒試 10⁹ 次'], ['葛羅佛演算法', '約 0.785 × √N 步'], ['量子電腦的每一步', '約 1 毫秒（含誤差更正，樂觀的教學值）'], ['另一類問題', '分解大整數：秀爾演算法的加速是指數級的']],
     ask: '傳統電腦和量子電腦，各要花多久？該怎麼回覆這位客戶？'
@@ -1215,7 +1241,7 @@ UNITS.u8 = {
     D: '找出一段評估報告裡站不住腳的說法'
   },
   guess: { q: '在 100 萬個選項裡找一個，葛羅佛演算法大約要幾步？', o: ['約二十步', '約八百步', '約五十萬步', '約一百萬步'], a: 1 },
-  tools: ['T3 開根號', 'T1 數量級與單位'],
+  tools: ['T1 數量級與單位'], review: ['T3 開根號'],
   sets: { learn: { N: 1e12, cps: 1e9, ms: 1 } },
   params: qAlg,
   see: [
@@ -1287,7 +1313,6 @@ UNITS.u8 = {
 const CATS = [['入門', '所有人都從這裡開始'], ['量子晶片', '把量子位元設計出來、做出來'], ['低溫與控制', '讓它冷下來、聽得懂指令、讀得出結果'], ['軟體與演算法', '保護脆弱的量子資訊，讓它算出有用的答案']];
 const UIDS = ['u0', 'u1', 'u2', 'u3', 'u4', 'u5', 'u6', 'u7', 'u8'];
 const CHAPTER = UIDS.map(id => ({ id }));
-const cleared = id => tgMin(S.units[id]) >= 3;
 const opened = () => S.units.u0 && S.units.u0.started;
 /* 知識骨幹：每個單元掛在共同原理（pr）、做事方式（wt）與 PISA 2025 科學能力（pisa）上；不綁任何一國的課綱 */
 const BACKBONE = {
@@ -1614,8 +1639,8 @@ UNITS.u8.frontier = { name: '費曼的量子夢', q: '要模擬一個量子系�
 const START = {
   u0: { know: '機率：兩種結果各有多少機會', q: '袋子裡有 3 顆紅球、1 顆藍球，閉著眼睛摸一顆。摸到紅球的機率是多少？', o: ['25%', '50%', '75%'], a: 2,
     say: '量子位元也一樣：量之前只知道機率。今天我們把「機率」和「振幅」接起來。', end: '說得出量子位元和一般位元差在哪，算得出 n 個量子位元要多少記憶體，判斷得了一個問題適不適合量子電腦。' },
-  u1: { know: '光子的能量和頻率成正比：E = h × f', q: '光的頻率變成 2 倍，每個光子的能量變成幾倍？', o: ['一半', '2 倍', '4 倍'], a: 1,
-    say: '量子位元的 0 和 1 相差的能量，也是一份 h × f。今天從這裡出發，算出它的頻率。', end: '算得出一顆量子位元的頻率與非簡諧性，判斷得了規格互相牽動時該動哪一個旋鈕。' },
+  u1: { know: '頻率：每秒振動幾次', q: '一根音叉每秒來回振動 440 次。它的頻率是多少？', o: ['220 Hz', '440 Hz', '880 Hz'], a: 1,
+    say: '量子位元也有自己的頻率：在 0 和 1 之間來回的微波，每秒振動大約 50 億次。今天從這裡出發，算出它的頻率。', end: '算得出一顆量子位元的頻率與非簡諧性，判斷得了規格互相牽動時該動哪一個旋鈕。' },
   u2: { know: '歐姆定律：電阻 = 電壓 ÷ 電流', q: '一個元件兩端的電壓是 1 V，流過 0.2 A 的電流。它的電阻是多少？', o: ['0.2 Ω', '5 Ω', '20 Ω'], a: 1,
     say: '製程工程師每天做的第一件事，就是量電阻。今天你會看到：一個室溫的電阻，怎麼預告極低溫下的頻率。', end: '從室溫的接面電阻算得出降溫後的頻率，判斷得了一批跑掉的晶片救不救得回來。' },
   u3: { know: '熱會自己從高溫流向低溫', q: '一杯冰水放在室溫的桌上。熱會往哪個方向流？', o: ['從冰水流向空氣', '從空氣流向冰水', '兩邊不會有流動'], a: 1,
@@ -1711,6 +1736,7 @@ const LOC = LOCALE.tw;
 Object.keys(ROLEX).forEach(id => { UNITS[id].role = { ...ROLEX[id], ...LOC.role[id], uCo: LOC.role[id].uCo + '。' + LOC.roleNote }; });
 UIDS.forEach(id => { UNITS[id].field = LOC.field[id]; UNITS[id].bb = BACKBONE[id]; });
 UIDS.forEach(id => { if (!S.units[id]) S.units[id] = newUnit(); });
+engInit();
 save();
 
 /* =========================================================
@@ -1720,10 +1746,10 @@ let view = 'home';
 function dock() {
   const d = $('#dock');
   if (!S.group || view === 'intro') { d.innerHTML = musBtn(); return; }
-  if (view === 'unit') { d.innerHTML = musBtn() + calcDock(); bindCalc(); return; }
+  if (view === 'unit' || view === 'accept') { d.innerHTML = musBtn() + calcDock(); bindCalc(); return; }
   d.innerHTML = `<div class="dock"><div class="in">
     <button class="${view === 'map' ? 'on' : ''}" onclick="go('map')"><span>🗺</span>章地圖</button>
-    <button class="${view === 'journal' || view === 'cert' ? 'on' : ''}" onclick="go('journal')"><span>📓</span>研究日誌</button><button onclick="toggleMus()"><span style="opacity:${musOn ? 1 : .35}">♪</span>${musOn ? '聲音開' : '聲音關'}</button></div></div>`;
+    <button class="${view === 'journal' || view === 'cert' || view === 'lcert' ? 'on' : ''}" onclick="go('journal')"><span>📓</span>研究日誌</button><button onclick="toggleMus()"><span style="opacity:${musOn ? 1 : .35}">♪</span>${musOn ? '聲音開' : '聲音關'}</button></div></div>`;
 }
 function go(v) { view = v; window.scrollTo(0, 0); render(); }
 /* 聲音：配樂三首、音效六個，取自 V1 原型；右上角可關 */
@@ -1747,6 +1773,8 @@ function render() {
   if (!S.group || view === 'intro') intro();
   else if (view === 'journal') journal();
   else if (view === 'cert' && certId) certView();
+  else if (view === 'lcert') lcertView();
+  else if (view === 'accept') acceptView();
   else if (view === 'orient') orientView();
   else if (view === 'unit' && cur) unitView();
   else { view = 'map'; mapView(); }
@@ -1808,6 +1836,52 @@ const numOf = s0 => {
   const v = calcEval(s.replace(/-/g, '−')); return v === null ? NaN : v;
 };
 const near = (v, a, tol = 0.1) => a === 0 ? v === 0 : Math.abs(v - a) / Math.abs(a) <= tol + 1e-9;
+/* 台階（g12）：起點題和先猜之後、工具檢查之前。第一次學這個單元才走；做完才進案件。 */
+function afterQ() {
+  const U = UNITS[cur.uid], u = S.units[cur.uid];
+  if (U.step && cur.mode === 'learn' && !u.stepDone) { cur.phase = 'step'; cur.st = { g: null, k: 0, it: U.step.items.map(() => ({ r: 0, ok: [], done: false })) }; save(); render(); window.scrollTo(0, 0); return; }
+  cur.toolQ = toolNeed(U); cur.toolN = cur.toolQ.length; cur.toolFix = false; cur.phase = cur.toolN ? 'tools' : 'flow'; save(); render(); window.scrollTo(0, 0);
+}
+function stepView(U) {
+  const P = U.step, st = cur.st, G = P.guess;
+  let h = head(`${U.title}`, `台階：${P.name}`) + '<div class="pad">' + say(`進案件前，先上一個小台階：${P.name}。先猜、看例子、練兩題，做完就進今天的工作。這一段只是練習，不算分。`);
+  h += `<div class="card"><div class="gtype">先猜（不判對錯）</div><p class="q">${G.q}</p><div class="opts">${G.o.map((o, i) => `<button class="opt ${st.g === i ? (i === G.a ? 'lr-ok' : 'lr-no') : st.g !== null && i === G.a ? 'lr-ok' : ''}" ${st.g !== null ? 'disabled' : `onclick="stepGuess(${i})"`}>${o}</button>`).join('')}</div>
+    ${st.g !== null ? `<p class="muted" style="margin:4px 0 0">${st.g === G.a ? '你猜對了。下面看為什麼。' : `答案是「${G.o[G.a]}」。${G.miss[st.g]}`}</p>` : ''}</div>`;
+  if (st.g === null) return void (app.innerHTML = h + '</div>');
+  h += `<div class="card"><div class="gtype">看例子</div>${P.see.map(t => `<p style="margin:6px 0">${t}</p>`).join('')}</div>`;
+  P.items.forEach((it, j) => {
+    if (j > st.k) return;
+    const s = st.it[j], cur1 = s.r ? it.retry : it;
+    h += `<div class="card"><div class="gtype">練習 ${j + 1}／${P.items.length}</div>`;
+    if (s.r) h += `<p class="muted" style="margin:0 0 4px">${it.q}<br>答案是 ${it.ans.toLocaleString()} ${it.unit}：${it.why}</p>`;
+    h += `<p class="q">${cur1.q}</p>`;
+    if (s.done) h += `<div class="fb ${s.ok[s.ok.length - 1] ? 'ok' : 'bad'}">${s.ok[s.ok.length - 1] ? '對。' : `答案是 ${cur1.ans.toLocaleString()} ${cur1.unit}。`}${cur1.why}</div>`;
+    else h += `<div class="numin"><input id="sti" inputmode="decimal" placeholder="填數字" onkeydown="if(event.key==='Enter')stepSubmit()"><span class="x">${cur1.unit}</span></div><button class="btn" onclick="stepSubmit()">送出</button>`;
+    h += '</div>';
+  });
+  if (st.it.every(x => x.done)) h += `<button class="btn teal" onclick="stepDone()">台階做完了，進今天的工作</button>`;
+  app.innerHTML = h + '</div>';
+}
+function stepGuess(i) { cur.st.g = i; sfx('X03', .3); ev('step_guess', { uid: cur.uid, i, ok: i === UNITS[cur.uid].step.guess.a }); const y = window.scrollY; render(); window.scrollTo(0, y); }
+function stepSubmit() {
+  const P = UNITS[cur.uid].step, st = cur.st, j = st.k, s = st.it[j], it = s.r ? P.items[j].retry : P.items[j];
+  const v = numOf($('#sti').value); if (isNaN(v)) return toast('先填一個數字');
+  const ok = near(v, it.ans, 0.05); s.ok.push(ok); ev('step_try', { uid: cur.uid, item: j, retry: s.r, ok });
+  if (ok) { sfx('X03', .35); s.done = true; }
+  else if (!s.r) s.r = 1;          /* 第一次錯：看答案和理由，換一組數字再做一次 */
+  else s.done = true;              /* 換的那一題也錯：給答案，往下走（工具卡會跟著進案件） */
+  if (s.done && j < P.items.length - 1) st.k = j + 1;
+  const y = window.scrollY; render(); window.scrollTo(0, y);
+}
+function stepDone() {
+  const U = UNITS[cur.uid], P = U.step, st = cur.st, u = S.units[cur.uid];
+  const first = st.it.map(x => x.ok[0] === true), final = st.it.map(x => x.ok[x.ok.length - 1] === true);
+  u.stepDone = { at: NE.now(S.eng), guess: st.g, first, final };
+  /* 台階本身就是這件工具的補給：兩題最後都做對記「帶著了」，否則記「補給過」（案件裡會出現工具卡） */
+  if (P.tool && !S.tools[P.tool]) S.tools[P.tool] = final.every(Boolean) ? 'ok' : 'supplied';
+  ev('step_done', { uid: cur.uid, step: P.name, guess_ok: st.g === P.guess.a, first, final });
+  afterQ();
+}
 /* 工具：第一次用到的案件才檢查，缺了當場補 */
 const toolNeed = U => U.tools.map(t => t.split(' ')[0]).filter(t => !S.tools[t]);
 function toolsView(U) {
@@ -1836,46 +1910,23 @@ function toolSubmit() {
 /* =========================================================
    案件制引擎：章地圖、學習回合、驗收、前沿、研究日誌、方向卡
    每個單元要懂的事（targets）各有一個程度（0–5）：
-   0 還沒做｜1 做過｜2 今天做到｜3 真的會（隔天換情境、不提示）｜4 記得住（七天）｜5 一個月後還會
+   0 還沒做｜1 做過｜2 今天做到（只在 App 內）｜3 隔天做對｜4 七天後做對｜5 一個月後做對
+   3 到 5 由共用引擎的驗收判定（lib/engine.js）：換情境、不提示、自己做對
    ========================================================= */
 const TG = { A: '說得出', B: '算得出', C: '判斷得了', D: '修得正' };
 const PI = n => `<i class="pi p${n}"></i>`;
-const RUB = [[PI(0), '還沒做', '這一件還沒做過'], [PI(1), '做過', '今天做了，但看了提示，或第二次才對'], [PI(2), '今天做到', '今天不看提示、第一次就對'],
-  [PI(3), '真的會', '隔天換一個情境、不給提示，還做得到'], ['★', '記得住', '七天後還做得到'], ['✦', '一個月後還會', '一個月後還做得到']];
+const RUB = [[PI(0), '還沒做', '這一件還沒做過'], [PI(1), '做過', '今天做了，但看了提示，或第二次才對'], [PI(2), '今天做到（只在 App 內）', '今天不看提示、第一次就對；只在 App 內顯示，不上證明書'],
+  [PI(3), '隔天做對', '隔天換一個情境、不給提示，自己做對'], ['★', '七天後做對', '隔了七天，換一個情境、不給提示，自己做對'], ['✦', '一個月後做對', '隔了一個月，換一個情境、不給提示，自己做對']];
 const PH = { see: ['看懂', 'A'], num: ['關鍵數字', 'B'], dec: ['做判斷', 'C'], fix: ['修得正', 'D'], close: ['回報', null] };
 const PICKS = { why: '弄懂為什麼', calc: '把數字算出來', trade: '在限制下做選擇', hands: '動手調圖、看變化' };
-const MODENAME = { learn: '學習回合', read: '重讀', prove: '驗收', keep: '七天複檢', month: '一個月回訪', frontier: '極限挑戰' };
+const MODENAME = { learn: '學習回合', read: '重讀', prove: '隔天驗收', practice: '練習', frontier: '極限挑戰' };
 const needTG = () => S.group === 'u' ? ['A', 'B', 'C', 'D'] : ['A', 'B', 'C'];
-const tgMin = u => Math.min(...needTG().map(x => u.tg[x]));
-const tgDots = u => needTG().map(x => `<span class="tgd l${u.tg[x]}">${RUB[u.tg[x]][0]} ${TG[x]}</span>`).join('');
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function val(f, p) { return typeof f === 'function' ? f(p) : f; }
-function ustat(u) {
-  if (!u.started) return ['尚未開始', 'tg-new'];
-  const m = tgMin(u);
-  if (m < 3 && stuckTG(u).length) return (u.relearn || 0) < RELEARN_MAX ? ['要重做', 'tg-wait'] : ['驗收用完', 'tg-lock'];
-  return m < 3 ? ['待驗收', 'tg-wait'] : m === 3 ? ['真的會', 'tg-proved'] : m === 4 ? ['記得住', 'tg-kept'] : ['一個月後還會', 'tg-month'];
-}
-const PROVE_MAX = 2, RELEARN_MAX = 1, GATE = 5;
-const stuckTG = u => needTG().filter(x => u.tg[x] < 3 && ((u.att || {})[x] || 0) >= PROVE_MAX);
-function nextAction(uid) {
-  const u = S.units[uid];
-  if (!u.started) return { mode: 'learn', label: '開始這一天的工作' };
-  const m = tgMin(u);
-  if (m < 3 && stuckTG(u).length) return (u.relearn || 0) < RELEARN_MAX
-    ? { mode: 'learn', relearn: true, label: '兩次驗收都沒過：把這一天的工作重做一次，隔天再驗收' }
-    : { mode: 'read', label: '驗收次數用完了，停在目前的程度。可以再讀一遍' };
-  if (m < 3) return S.day > u.lastDay
-    ? { mode: 'prove', label: `驗收（第 ${Math.max(0, ...needTG().filter(x => u.tg[x] < 3).map(x => (u.att || {})[x] || 0)) + 1}／${PROVE_MAX} 次）：換一個情境、不給提示（${needTG().filter(x => u.tg[x] < 3).map(x => TG[x]).join('、')}）` }
-    : { mode: 'read', label: '今天做完了，明天回來驗收' };
-  if (m === 3) return S.day >= u.proveDay + 7 ? { mode: 'keep', label: '七天複檢：還做得到嗎？' } : { mode: 'read', label: `真的會了。${u.proveDay + 7 - S.day} 天後複檢` };
-  if (m === 4) return S.day >= u.keptDay + 23 ? { mode: 'month', label: '一個月回訪：還做得到嗎？' } : { mode: 'read', label: `記得住了。${u.keptDay + 23 - S.day} 天後回訪` };
-  return { mode: 'read', label: '一個月後還會。可以再讀一遍' };
-}
-
+const GATE = 5;
 /* ---------- 章地圖 ---------- */
 function mapView() {
-  const due = UIDS.filter(uid => ['prove', 'keep', 'month'].includes(nextAction(uid).mode)), open = opened();
+  const due = UIDS.filter(uid => nextAction(uid).mode === 'prove'), open = opened();
   const node = c => {
     const U = UNITS[c.id], u = S.units[c.id], [sl, sc] = ustat(u), na = nextAction(c.id), hot = due.includes(c.id);
     const kind = `<div class="kind">${c.id === 'u0' ? '必修入門' : '問題類型：' + U.kind}</div>`;
@@ -1888,20 +1939,20 @@ function mapView() {
   const nodes = CATS.map(([cn, cd]) => `<div class="cath"><b>${cn}</b><span>${cd}</span></div>` + CHAPTER.filter(c => UNITS[c.id].cat === cn).map(node).join('')).join('');
   const nc = UIDS.filter(cleared).length, nEng = UIDS.filter(id => id !== 'u0' && S.units[id].started).length;
   app.innerHTML = `<div class="top"><div class="ttl">第一章　工程師的一天</div></div><div class="pad">
-    ${due.length ? say(`歡迎回來。今天可以驗收：<b>${UNITS[due[0]].title}</b>的${MODENAME[nextAction(due[0]).mode]}。換一個情境、不給提示，做到了才算真的會。`)
+    ${due.length ? say(`歡迎回來。今天可以驗收：<b>${UNITS[due[0]].title}</b>。換一個情境、不給提示，自己做對，就是「隔天做對」。`)
       : say(!open ? '所有人都從單元 1 開始：先認識量子位元，弄清楚它和一般的位元差在哪。做完之後，八種工程師的工作全部開放，順序由你決定。'
-        : nEng ? `做過的單元，隔天回來驗收。卡片上標著每一件事做到的程度：${RUB[2][0]} 是今天做到；${RUB[3][0]} 是隔天換一個情境還做得到，那才算真的會。其他工作順序不限。`
+        : nEng ? `做過的單元，隔天回來驗收。卡片上標著每一件事做到的程度：${RUB[2][0]} 是今天做到（只在 App 內）；${RUB[3][0]} 是隔天換一個情境、不給提示，自己做對。其他工作順序不限。`
         : '八種工程師的工作都開放了。每張卡片寫著那位工程師今天遇到的問題，和問題的類型。挑你最想了解、最想體驗的那一種開始。')}
+    ${reviewCard()}
     ${wallStrip()}
     ${orientEntry()}
     <div class="path">${nodes}
-      <div class="node ${nc >= GATE ? '' : 'lock'} final" data-n="★"><div class="nt">章末任務　一台量子電腦的誕生 <span class="tag ${nc >= GATE ? 'tg-proved' : 'tg-lock'}">${nc >= GATE ? '已開放' : `🔒 已通過 ${nc}／${GATE}`}</span></div><div class="nq">同一台量子電腦，從晶片、低溫與控制到軟體，由你把八種工程師的工作串起來，找出它最大的瓶頸在哪一關。</div><div class="ns">${nc >= GATE ? `你已通過 ${nc} 個單元，章末任務開放了。內容製作中。` : `通過任 ${GATE} 個單元就開放。通過的意思是：那個單元的每一件事都達到「真的會」。`}</div></div>
+      <div class="node ${nc >= GATE ? '' : 'lock'} final" data-n="★"><div class="nt">章末任務　一台量子電腦的誕生 <span class="tag ${nc >= GATE ? 'tg-proved' : 'tg-lock'}">${nc >= GATE ? '已開放' : `🔒 已通過 ${nc}／${GATE}`}</span></div><div class="nq">同一台量子電腦，從晶片、低溫與控制到軟體，由你把八種工程師的工作串起來，找出它最大的瓶頸在哪一關。</div><div class="ns">${nc >= GATE ? `你已通過 ${nc} 個單元，章末任務開放了。內容製作中。` : `通過任 ${GATE} 個單元就開放。通過的意思是：那個單元的每一件事都隔天做對。`}</div></div>
     </div>
     <p style="text-align:center;margin:14px 0 0"><button class="linkbtn" onclick="introReplay()">重看開場</button></p>
-    <div class="devbar">內測工具：<button onclick="devDay(1)">＋1 天</button><button onclick="devDay(7)">＋7 天</button><button onclick="devDay(30)">＋30 天</button><button onclick="devGroup()">切換身分</button><button onclick="devWall()">模擬牆動了</button><button onclick="devReset()">重來</button><br>第 ${S.day} 天・${LOC.short[S.group]}</div>
+    <div class="devbar">內測工具：<button onclick="devHours(21)">＋21 小時</button><button onclick="devDay(1)">＋1 天</button><button onclick="devDay(7)">＋7 天</button><button onclick="devDay(30)">＋30 天</button><button onclick="devGroup()">切換身分</button><button onclick="devAccept()">${acceptModeLabel()}</button><button onclick="devWall()">模擬牆動了</button><button onclick="devReset()">重來</button><br>第 ${S.day} 天・內測時鐘 ${devClock()}・${LOC.short[S.group]}</div>
   </div>`;
 }
-function devDay(n) { S.day += n; ev('dev_day', { n }); save(); toast(`現在是第 ${S.day} 天`); render(); }
 function devGroup() { S.group = S.group === 'u' ? 'hs' : 'u'; S.level = S.group === 'u' ? 2 : Math.min(S.level, 2); save(); render(); }
 function devReset() { if (!confirm('清除全部進度？')) return; localStorage.removeItem(KEY); S = fresh(); UIDS.forEach(id => { S.units[id] = newUnit(); }); cur = null; introI = 0; view = 'intro'; render(); }
 
@@ -1920,19 +1971,23 @@ function buildFlow(U, withGaps) {
 function openUnit(uid) {
   if (uid !== 'u0' && !opened()) return toast('先完成單元 1：從位元到量子位元');
   const na = nextAction(uid), U = UNITS[uid], u = S.units[uid];
+  if (unitKeys(uid).some(k => NE.isOpen(S.eng, k))) return toast('這個單元有一輪驗收還開著，先把它做完');
+  if (na.mode === 'prove') return openAccept(uid);
+  if (na.mode === 'stuck') return openStuck(na.k);
+  if (na.mode === 'learn') S.revDefer = VISIT;
+  /* 有四拍學習回合資料的單元（W8-1）走新的學習回合 */
+  if (na.mode === 'learn' && RND.has(uid)) { ev('unit_open', { uid, mode: 'learn4' }); return RND.open(uid); }
   if (na.mode === 'learn' || na.mode === 'read') {
+    if (u.started) unitKeys(uid).forEach(k => NE.contact(S.eng, NE.Q[k], na.mode === 'learn' ? 'learn' : 'read', [k]));
     const learn = na.mode === 'learn';
     cur = { uid, mode: na.mode, p: U.params(U.sets.learn), phase: learn ? 'q' : 'flow', shown: 0, res: {}, flow: buildFlow(U, learn) };
     if (!learn) cur.shown = cur.flow.length - 1;
-  } else {
-    const v = u.rounds % U.proof.length, P = U.proof[v];
-    const want = na.mode === 'prove' ? needTG().filter(x => u.tg[x] < 3) : needTG();
-    cur = { uid, mode: na.mode, p: U.params(P.set), phase: 'proof', v, res: {}, items: want.map(x => ({ tg: x, g: { ...(x === 'C' && gapOn(U) && U.gap.proofC ? U.gap.proofC[v] : P.items[x]), tg: x } })) };
   }
   ev('unit_open', { uid, mode: cur.mode }); view = 'unit'; window.scrollTo(0, 0); render();
 }
 function leaveUnit() {
-  const mid = (cur.mode === 'learn' && cur.phase === 'flow') || cur.phase === 'proof';
+  if (cur && cur.mode === 'learn4') return RND.leave();
+  const mid = cur.mode === 'learn' && cur.phase === 'flow';
   if (mid && !confirm('離開這一回合？做到一半的不會保留。')) return;
   cur = null; go('map');
 }
@@ -1941,18 +1996,20 @@ function findGap(id) {
   if (id[0] === 'F') { const [si, gi] = id.slice(1).split('-').map(Number), F = UNITS[cur.uid].frontier; return (cur.round === 2 ? F.r2.steps : cur.round === 3 ? F.r3.est : F.steps)[si].gaps[gi]; }
   const [bi, gi] = id.split('-').map(Number); return cur.flow[bi].gaps[gi];
 }
-const hintsOK = () => cur.mode === 'learn' || (cur.mode === 'frontier' && !cur.round);
+const hintsOK = () => cur.mode === 'learn' || cur.mode === 'practice' || (cur.mode === 'frontier' && !cur.round);
 function unitView() {
   const U = UNITS[cur.uid];
+  if (cur.mode === 'learn4') return RND.view(U);
   if (cur.mode === 'frontier') return cur.round === 2 ? r2View(U) : cur.round === 3 ? r3View(U) : frontierView(U);
-  if (cur.phase === 'proof' || cur.phase === 'pend') return proofView(U);
+  if (cur.phase === 'stuck') return stuckView(U);
+  if (cur.phase === 'proof') return proofView(U);
   return caseView(U);
 }
 const head = (title, chip) => `<div class="top"><button class="back" onclick="leaveUnit()" aria-label="返回">‹</button><div class="ttl">${title}</div>${chip ? `<span class="lvchip">${chip}</span>` : ''}</div>`;
 function targetsCard(U, u, rubric) {
   return `<div class="card tcard"><div class="sec-h" style="margin-top:0">這個單元要懂的事</div>
-    ${needTG().map(x => `<div class="trow"><span class="tgk">${TG[x]}</span><span class="tgt">${U.targets[x]}</span>${u.started ? `<span class="tgs l${u.tg[x]}">${RUB[u.tg[x]][0]} ${RUB[u.tg[x]][1]}</span>` : ''}</div>`).join('')}
-    ${rubric ? `<div class="rubline"><b>做到什麼程度才算真的會？</b><br>${RUB[2][0]} 今天做到：今天不看提示、第一次就對。<br>${RUB[3][0]} 真的會：明天換一個情境、不給提示，你還做得到。<br>今天先學，明天驗收。</div>` : ''}</div>`;
+    ${needTG().map(x => `<div class="trow"><span class="tgk">${TG[x]}</span><span class="tgt">${U.targets[x]}</span>${u.started ? `<span class="tgs l${lvOf(u, x)}">${RUB[lvOf(u, x)][0]} ${RUB[lvOf(u, x)][1]}</span>` : ''}</div>`).join('')}
+    ${rubric ? `<div class="rubline"><b>做到什麼程度才算數？</b><br>${RUB[2][0]} 今天做到（只在 App 內）：今天不看提示、第一次就對。<br>${RUB[3][0]} 隔天做對：明天換一個情境、不給提示，自己做對。<br>今天先學，明天驗收。</div>` : ''}</div>`;
 }
 function stepper() {
   const phs = [...new Set(cur.flow.map(b => b.ph))], now = cur.phase === 'end' ? 'close' : cur.flow[Math.min(cur.shown, cur.flow.length - 1)].ph, ni = phs.indexOf(now);
@@ -1976,6 +2033,7 @@ function caseView(U) {
     app.innerHTML = h + '</div>'; return;
   }
   if (cur.phase === 'tools') return toolsView(U);
+  if (cur.phase === 'step') return stepView(U);
   h += stepper() + `<div class="caseline"><b>今天的問題</b>　${U.case.ask}</div>`;
   if (cur.mode === 'read') h += say('這是完整版，沒有缺口。');
   const last = Math.min(cur.shown, cur.flow.length - 1);
@@ -2033,7 +2091,7 @@ function routeCards(html) {
   const rows = [...html.matchAll(/<tr><td>([\s\S]*?)<\/td><\/tr>/g)].map(m => m[1].split('</td><td>'));
   return rows.map(r => `<div class="ocard rc">${r[0]}${r.slice(1).map((c, i) => `<span><i>${heads[i + 1]}</i>${c}</span>`).join('')}</div>`).join('') + (html.split('</table>')[1] || '');
 }
-function doGuess(i) { sfx('X03', .3); cur.guess = i; S.units[cur.uid].guess = i; ev('guess', { uid: cur.uid, i }); cur.toolQ = toolNeed(UNITS[cur.uid]); cur.toolN = cur.toolQ.length; cur.toolFix = false; cur.phase = cur.toolN ? 'tools' : 'flow'; save(); render(); window.scrollTo(0, 0); }
+function doGuess(i) { sfx('X03', .3); cur.guess = i; S.units[cur.uid].guess = i; ev('guess', { uid: cur.uid, i }); afterQ(); }
 function nextStep() { cur.shown++; cur.fresh = true; ev('step', { uid: cur.uid, s: cur.shown }); render(); scrollLast('.step'); }
 function scrollLast(sel) { setTimeout(() => { const el = document.querySelectorAll(sel); if (el.length) el[el.length - 1].scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
 
@@ -2068,7 +2126,9 @@ function gapHTML(id, g, p) {
 function toolPin(g) {
   if (!hintsOK() || !(g.type === 'G2' || g.type === 'G6') || !UNITS[cur.uid] || !UNITS[cur.uid].tools) return '';
   const ts = UNITS[cur.uid].tools.map(t => t.split(' ')[0]).filter(t => S.tools[t] === 'supplied' && TOOLHELP[t]);
-  return ts.map(t => `<details class="toolpin"><summary>工具卡：${TOOLNAME[t]}</summary><p>${TOOLHELP[t].body}</p></details>`).join('');
+  const rv = (UNITS[cur.uid].review || []).map(t => t.split(' ')[0]).filter(t => TOOLHELP[t]);   // 順手複習：只軟用到的工具，不檢查（圖譜算的，見 Foundry graph toolcheck）
+  return ts.map(t => `<details class="toolpin"><summary>工具卡：${TOOLNAME[t]}</summary><p>${TOOLHELP[t].body}</p></details>`).join('')
+    + rv.map(t => `<details class="toolpin"><summary>順手複習：${TOOLNAME[t]}</summary><p>${TOOLHELP[t].body}</p></details>`).join('');
 }
 function bindInputs() {
   bindGapX();
@@ -2099,11 +2159,12 @@ function submitGap(id, box) {
   let ok = false, shown = '';
   if (g.type === 'G2' || g.type === 'G6') {
     const mEl = box.querySelector('.m'), eEl = box.querySelector('.e');
-    const m = numOf(mEl.value), mp = NUMPCT, e = eEl && eEl.value.trim() !== '' ? Math.round(numOf(eEl.value)) : 0;
-    if (isNaN(m) || (eEl && isNaN(e))) return toast(eEl ? '填入數字和次方' : '先填一個數字');
+    /* 判分照引擎（W8-5）：次方格有填時，合成「數字×10^次方」再判 */
+    const ex = eEl && eEl.value.trim() !== '' ? eEl.value.trim() : null, a = val(g.ans, p);
+    const gr = NE.gradeNumericCell(ex === null ? mEl.value : `${mEl.value.trim()}×10^${ex}`, { answer: a, tol: g.tol, unit: g.unit, traps: [] }, 'practice');
+    if (gr.format_error) { ev('format_error', { uid: cur.uid, gap: id, code: gr.error }); return toast(gr.error === 'percent_in_non_percent_cell' ? '這一格的單位不是 %，不用打 %（格式錯不扣機會）' : eEl ? '填入數字和次方，次方要是整數（格式錯不扣機會）' : '看不懂這個數字的寫法，再填一次（不扣機會）'); }
     r.inM = mEl.value; if (eEl) r.inE = eEl.value;
-    const v = m * Math.pow(10, e || 0), a = val(g.ans, p);
-    ok = near(v, a, g.tol || 0.1) || (g.unit === '%' && Math.abs(v) <= 1 && Math.abs(a) > Math.abs(v) && near(v * 100, a, g.tol || 0.1)) || (mp && g.unit !== '%' && near(v / 100, a, 0.1));
+    ok = gr.ok;
     shown = (g.sci ? sci(a) : (Math.abs(a) < 1 ? fx(a, 4) : fx(a, a < 20 ? 2 : 1))) + ' ' + (g.unit || '');
   } else if (g.type === 'G3') {
     if (r.pick === undefined) return toast('先選一個');
@@ -2118,7 +2179,7 @@ function submitGap(id, box) {
     const opts = g.cards || val(g.opts, p), a = val(g.a, p); ok = r.pick === a; shown = `「${opts[a]}」`;
   }
   r.tries = (r.tries || 0) + 1;
-  if (r.tries === 1) r.first = ok && !r.hinted;
+  if (r.tries === 1) { r.first = ok && !r.hinted; r.ok1 = ok; r.h1 = !!r.hinted; }
   sfx(ok ? (r.tries === 1 ? 'X04' : 'X02') : 'X05', .35);
   ev('gap', { uid: cur.uid, mode: cur.mode, gap: id, tg: g.tg || null, type: g.type, ok, tries: r.tries, hinted: !!r.hinted, lv: S.level });
   if (r.tries === 1 && g.tg) stair(ok, !!r.hinted);
@@ -2143,10 +2204,10 @@ function stair(ok, hinted) {
 /* ---------- 學習回合結束 ---------- */
 function finishLearn() {
   const U = UNITS[cur.uid], u = S.units[cur.uid], by = {};
-  if (u.started) { u.relearn = (u.relearn || 0) + 1; u.att = u.att || {}; needTG().forEach(x => { if (u.tg[x] < 3) u.att[x] = 0; }); }
+  if (u.started) u.relearn = (u.relearn || 0) + 1;
   cur.flow.forEach((b, bi) => b.gaps.forEach((g, gi) => { (by[g.tg] = by[g.tg] || []).push(cur.res[`${bi}-${gi}`]); }));
   Object.entries(by).forEach(([x, rs]) => { u.tg[x] = Math.max(u.tg[x], rs.every(r => r && r.first) ? 2 : 1); });
-  u.started = true; u.learnDay = u.lastDay = S.day; u.numbers = U.summary(cur.p);
+  u.started = true; u.learnDay = u.lastDay = S.day; u.numbers = U.summary(cur.p); engLearned(cur.uid, by);
   u.passes.push({ mode: 'learn', day: S.day, tg: { ...u.tg } }); sfx('X08', .4);
   cur.selfAsk = Object.values(cur.res).some(r => r.tries === 2 && r.okFinal) ? 'retry' : null;
   cur.phase = 'end'; ev('pass_done', { uid: cur.uid, mode: 'learn', tg: { ...u.tg } }); save(); render();
@@ -2173,7 +2234,7 @@ function endHTML(U) {
   const u = S.units[cur.uid], F = U.frontier, g = U.guess, nxt = UIDS.find(id => !S.units[id].started);
   return `<div id="endsec">
     <div class="sec-h">你現在懂到哪裡</div>${targetsCard(U, u, false)}
-    ${say('今天到這裡。明天回來驗收：換一個情境、不給提示，每件事各一題。做到了，才算「真的會」。')}
+    ${say('今天到這裡。明天回來驗收：換一個情境、不給提示，每件事各一題。自己做對，就是「隔天做對」。還沒有驗收題的件事，會標「驗收題製作中」。')}
     ${gapOn(U) ? seCardGap(U, u) : seCard(U, u)}
     ${F ? chCTA(U, u) : ''}
     ${gapOn(U) ? '' : `<div class="card"><b>對一下你一開始的猜測</b><p style="margin:4px 0 0">${g.q}<br>你猜「${g.o[cur.guess]}」；答案是「${g.o[g.a]}」。</p></div>`}
@@ -2191,51 +2252,18 @@ function endHTML(U) {
     <button class="btn sec" onclick="cur=null;go('map')">回章地圖</button></div>`;
 }
 
-/* ---------- 驗收、七天複檢、一個月回訪：新情境、不提示、一次機會 ---------- */
+/* ---------- 練習：舊的驗收題移到練習池（不計分）；驗收改由 lib/ui.js ---------- */
 function proofView(U) {
-  const u = S.units[cur.uid], P = U.proof[cur.v];
-  let h = head(`${U.title}`, MODENAME[cur.mode]) + '<div class="pad">';
-  h += say(cur.mode === 'prove' ? `換一個情境。不給提示，每題一次機會。做到了才算數。每件事最多驗收 ${PROVE_MAX} 次。` : '隔了一段時間，換一個情境再確認一次。不給提示，每題一次機會。');
-  h += `<div class="card"><p class="q" style="margin:0">${P.scene}</p></div><div class="steps">`;
-  const fo = cur.items.findIndex(it => !cur.res['P-' + it.tg]?.done);
-  cur.items.forEach((it, i) => { if (fo >= 0 && i > fo) return; h += `<div class="step gap"><div class="ptg"><b>${TG[it.tg]}</b>　${U.targets[it.tg]}</div>${gapHTML('P-' + it.tg, it.g, cur.p)}</div>`; });
-  h += '</div>';
-  if (cur.phase === 'pend') {
-    const fail = cur.items.filter(it => !cur.out[it.tg]).map(it => TG[it.tg]);
-    const stuck = cur.mode === 'prove' && stuckTG(u).length;
-    const msg = fail.length ? `「${fail.join('」「')}」這次沒有做到。` + (!stuck ? (cur.mode === 'prove' ? `明天換另一個情境再試一次（每件事最多驗收 ${PROVE_MAX} 次）；已經做到的不用重做。` : '明天回來重新驗收；已經做到的不用重做。')
-        : (u.relearn || 0) < RELEARN_MAX ? '兩次驗收都沒過。把這一天的工作重做一次，隔天再回來驗收；已經做到的不用重做。' : '驗收次數用完了。這件事先停在目前的程度，方向卡會照實記下來。')
-      : cur.mode === 'prove' ? '每一件都做到了：這個單元你「真的會」了。七天後再確認一次還記不記得。' : cur.mode === 'keep' ? '七天後還做得到：這個單元你「記得住」了。' : '一個月後還做得到。';
-    h += `<div id="endsec"><div class="sec-h">結果</div>${say(msg, fail.length ? 'C02' : 'C03')}${targetsCard(U, u, false)}${selfHTML()}
-      <button class="btn sec" onclick="cur=null;go('map')">回章地圖</button></div>`;
-  } else h += `<button class="btn teal" id="finbtn" onclick="finishProof()" ${fo >= 0 ? 'disabled' : ''}>${fo >= 0 ? '先做完這一題' : '看結果'}</button>`;
+  let h = head(`${U.title}`, '練習') + '<div class="pad">';
+  h += say('練習題：可以看提示、可以再試，不計分，也不影響驗收。', 'C05');
+  if (cur.scene) h += `<div class="card"><p class="q" style="margin:0">${cur.scene.replace(/^新情境：/, '')}</p></div>`;
+  h += '<div class="steps">';
+  cur.items.forEach(it => { h += `<div class="step gap"><div class="ptg"><b>${TG[it.tg]}</b>　${U.targets[it.tg]}</div>${gapHTML('P-' + it.tg, it.g, cur.p)}</div>`; });
+  h += '</div><button class="btn sec" onclick="practiceDone()">做完了，回章地圖</button>';
   app.innerHTML = h + '</div>';
   bindInputs(); bindExtras();
 }
-function finishProof() {
-  const u = S.units[cur.uid], lvl = { prove: 3, keep: 4, month: 5 }[cur.mode], out = {};
-  const failedBefore = u.passes.some(x => x.out && Object.values(x.out).some(v => !v)) || u.passes.some(x => x.mode === 'learn' && Object.values(x.tg).some(v => v === 1));
-  cur.items.forEach(it => {
-    const ok = !!cur.res['P-' + it.tg]?.first; out[it.tg] = ok;
-    u.att = u.att || {}; u.attAll = u.attAll || { ...u.att };
-    if (cur.mode === 'prove') { u.att[it.tg] = (u.att[it.tg] || 0) + 1; u.attAll[it.tg] = (u.attAll[it.tg] || 0) + 1; }
-    if (ok) u.tg[it.tg] = Math.max(u.tg[it.tg], lvl);
-    else if (cur.mode === 'keep') { u.tg[it.tg] = 2; u.att[it.tg] = 0; }
-    else if (cur.mode === 'month') u.tg[it.tg] = 3;
-    else u.tg[it.tg] = Math.max(u.tg[it.tg], 1);
-  });
-  const m = tgMin(u); u.rounds++; u.lastDay = S.day;
-  if (cur.mode === 'prove' && m >= 3) u.proveDay = S.day;
-  if (cur.mode === 'keep' && m >= 4) u.keptDay = S.day;
-  if (cur.mode === 'month') { if (m >= 5) u.monthDay = S.day; else u.proveDay = S.day - 6; }
-  u.passes.push({ mode: cur.mode, day: S.day, v: cur.v, out });
-  cur.out = out; cur.selfAsk = Object.values(out).every(Boolean) && failedBefore && cur.mode === 'prove' ? 'overcome' : null;
-  sfx(Object.values(out).every(Boolean) ? 'fanfare' : 'X02', .4);
-  cur.phase = 'pend'; ev('pass_done', { uid: cur.uid, mode: cur.mode, out }); save(); render();
-  setTimeout(() => { const e = $('#endsec'); if (e) e.scrollIntoView({ behavior: 'smooth' }); }, 60);
-}
-
-/* ---------- 前沿（延伸，不計入「真的會」） ---------- */
+/* ---------- 前沿（延伸，不進證明書與方向卡） ---------- */
 const PRE = {
   eln: { t: '工具補給：e 與 ln（1 分鐘）', b: `這一步要用 e 的次方。三件事就夠：<br>① 指數相除，次方相減：e^a ÷ e^b = e^(a − b)。例：e^5 ÷ e^2 = e^3 ≈ 20。<br>② ln 是「e 的幾次方」：e^x = 10 → x = ln10 ≈ 2.303；e^x = 2 → x = ln2 ≈ 0.693。<br>③ 右下角的計算機有 <b>e^(</b> 和 <b>ln(</b> 兩個鍵，直接按就好。` }
 };
@@ -2273,7 +2301,7 @@ function chChip(uid) {
 }
 function stageStrip(uid) {
   const u = S.units[uid], m = u.started ? tgMin(u) : 0;
-  const N = [['今天的工作', u.started], ['隔天驗收', m >= 3], ['七天複檢', m >= 4], ['一個月', m >= 5]];
+  const N = [['今天的工作', u.started], ['隔天做對', m >= 3], ['七天後做對', m >= 4], ['一個月後做對', m >= 5]];
   return `<div class="card stg"><div class="muted">這個單元的歷程</div><div class="stgr">${N.map(([t, on]) => `<div class="${on ? 'on' : ''}"><i></i><span>${t}</span></div>`).join('')}<div class="${chPass(u) ? 'on' : ''}">${medal(uid, 34, chSt(u))}<span>極限挑戰</span></div></div></div>`;
 }
 function chPreview(U, u) {
@@ -2372,7 +2400,7 @@ function r2State(uid) {
   if (!F.r2) return { soon: true, why: '這道牆的第二輪還在準備' };
   if (r.done) return { done: true, why: '已經繞過這道牆' };
   if (!chGold(u)) return { lock: true, why: '先靠自己通過第一輪' };
-  if (tgMin(u) < 3) return { lock: true, why: '這個單元隔天驗收通過（真的會），第二輪就打開' };
+  if (tgMin(u) < 3) return { lock: true, why: '這個單元每件事都隔天做對，第二輪就打開' };
   if (r.tries && S.day <= r.day) return { wait: true, why: '明天可以再挑戰，數字會換一組' };
   return { can: true, again: !!r.tries };
 }
@@ -2428,7 +2456,7 @@ function wallHub(uid) {
       <li><b>第二圈金環：繞過牆</b>。${F.r2 ? '不給提示，每一格只有一次機會，全部做對。' : '這道牆還在準備。'}</li>
       <li><b>第三圈金環：站上前沿</b>。${F.r3 ? '隱藏關。題目還沒有標準答案，看的是你的估算和論證。' : '這道牆還在準備。'}</li>
       <li>次數不限。每一輪一天挑戰一次，隔天數字會換一組。中斷多久都不扣。</li>
-      <li>挑戰另外記，不影響「真的會」。</li></ul></div>
+      <li>挑戰另外記，不進證明書和方向卡。</li></ul></div>
     ${chPass(u) ? `<button class="btn sec" onclick="openCert('${uid}')">看這道牆的證明</button>` : ''}
     <button class="btn sec" onclick="cur=null;go('map')">回章地圖</button>`;
 }
@@ -2585,7 +2613,7 @@ UNITS.u6.frontier.r2 = {
   steps: [
     { t: p => `<b>案件。</b>要做一顆邏輯量子位元，每一輪的出錯率要壓到<b>${p.tgt}</b>以下。零件過了門檻之後，表面碼的規則是：碼距 d 每加 2，出錯率就除以 Λ；零件越好，Λ 越大。寫成算式：<b>出錯率 ≈ 0.03 ÷ Λᵏ</b>，k ＝（d ＋ 1）÷ 2。要壓到${p.tgt}，Λᵏ 至少要 <b>${nf(p.N)}</b>。
         <table class="t r2t"><tr><th>路線</th><th>Λ</th><th>k 至少要</th></tr>
-        <tr><td>甲　現在的零件</td><td>2</td><td>？</td></tr>
+        <tr><td>甲　2024 年的零件</td><td>2</td><td>？</td></tr>
         <tr><td>乙　好一倍的零件</td><td>4</td><td>？</td></tr>
         <tr><td>丙　頂尖的零件</td><td>10</td><td>${p.k.c}（10${sup(p.k.c)} ≥ ${nf(p.N)}）</td></tr></table>
         可以用：2¹⁰ = 1,024；4⁵ = 1,024。`,
@@ -2610,7 +2638,7 @@ UNITS.u6.frontier.r2 = {
           why: p => `甲 ${nf(p.c.a)}、乙 ${nf(p.c.b)}、丙 ${nf(p.c.c)}（${nf(p.q.c)} × ${p.cost.c}）。最好的零件不一定最划算，最便宜的零件也不一定最省：要看得堆幾顆。` }] }
   ],
   done: '你繞過了這道牆：零件不必完美，只要好過門檻，就能用數量換可靠；零件每好一點，要堆的數量就少一大截。',
-  real: 'Λ 的整數值和每顆成本是這個案件的設定值，不是任何公司的實際數字。真實世界：2024 年 Google 在 Willow 晶片上量到 Λ = 2.14，碼距 7 用了 101 顆量子位元，每一輪的出錯率是 0.143%（0.03 ÷ 2.14⁴ ≈ 0.143%，和這裡的算式相符）。照這個 Λ，要壓到百萬分之一，一顆邏輯量子位元就要上千顆實體量子位元。',
+  real: 'Λ 的整數值和每顆成本是這個案件的設定值，不是任何公司的實際數字。真實世界：2024 年 Google 在 Willow 晶片上量到 Λ = 2.14，碼距 7 用了 101 顆量子位元：照 2d² − 1 是 97 顆，另外 4 顆專門清掉跑到其他能階的錯誤。每一輪的出錯率是 0.143%（0.03 ÷ 2.14⁴ ≈ 0.143%，和這裡的算式相符）。照這個 Λ，要壓到百萬分之一，一顆邏輯量子位元就要上千顆實體量子位元。',
   does: p => [`算出每一輪出錯率要壓到${p.tgt}時，三種零件各要多大的碼距。`, '算出一顆邏輯量子位元要幾顆實體量子位元，和它的成本。', `判斷這個案件最划算的是路線${R2Q[p.best][0]}（Λ = ${R2Q[p.best][1]}）。`]
 };
 UNITS.u6.frontier.r3 = {
@@ -2653,13 +2681,13 @@ function certData(id) {
   const does = rg >= 3 ? [d1[d1.length - 1], f.r2.done.does[2], f.r3.done.does[0], f.r3.done.does[2]] : rg === 2 ? d1.slice(0, 3).concat(f.r2.done.does[2]) : d1;
   const lvd = ['每一步最後都答對', '每一步第一次就答對，全程沒有使用提示', '靠自己碰到牆，並在沒有提示下繞過它', '碰到牆、繞過牆，並在前沿提出自己的論證'][rg];
   return { id, title: '極限挑戰通關證明', name: S.name || '', who, ch: U.frontier.name, role: U.title + '單元', gold: chGold(u), rings: rg, lv: RINGLAB[rg], lvd, does, said: u.said && u.said.text ? u.said.text : '',
-    at: rg >= 3 ? f.r3.done.at : rg === 2 ? f.r2.done.at : c.at, tr: `第 ${f.goldTry || c.try} 次`, hint: rg ? '未使用' : (c.hinted ? '有使用' : '未使用'), lvl: m >= 3 ? `${RUB[m][1]}（隔天驗收通過）` : RUB[m][1], rid: rid('U' + U.n, c.at) };
+    at: rg >= 3 ? f.r3.done.at : rg === 2 ? f.r2.done.at : c.at, tr: `第 ${f.goldTry || c.try} 次`, hint: rg ? '未使用' : (c.hinted ? '有使用' : '未使用'), lvl: '原型示範', rid: rid('U' + U.n, c.at) };
 }
 const dateZh = s => { const [y, m, d] = s.split('-').map(Number); return `${y} 年 ${m} 月 ${d} 日`; };
 function certHTML(d) {
   const fact = (a, b) => `<div><span>${a}</span><b>${b}</b></div>`;
   const foot = `<div class="cfacts">${d.rs ? fact('取得日期', dateZh(d.at)) + fact('站上前沿', d.items.length + ' 道牆') + fact('估算與證據', '系統檢核通過') + fact('對象', d.who)
-    : fact(d.rings > 1 ? '取得日期' : '通過日期', dateZh(d.at)) + fact('第一輪', d.rings ? '靠自己，' + d.tr + '挑戰' : d.tr + '挑戰') + fact('金環', d.rings + '／3') + fact('單元程度', d.lvl)}</div>
+    : fact(d.rings > 1 ? '取得日期' : '通過日期', dateZh(d.at)) + fact('第一輪', d.rings ? '靠自己，' + d.tr + '挑戰' : d.tr + '挑戰') + fact('金環', d.rings + '／3') + fact('標示', d.lvl)}</div>
     <div class="cfoot"><span>本證明記錄持有人在 ${LOC.cert.brand} 完成的學習表現，不是學歷或專業證照。內測版尚未提供線上查驗。</span><i>紀錄編號　${d.rid}</i></div>`;
   const nm = `<div class="cname"><span>持有人</span><b class="cn">${d.name || '（請填上姓名）'}</b></div>`;
   if (d.rs) return `<div class="cert"><div class="cin"><div class="cin2">
@@ -2681,70 +2709,11 @@ function certView() {
     <div class="card nopr"><label for="cname" style="font-weight:700">證明書上的姓名</label><input id="cname" class="cinput" maxlength="20" placeholder="填上你的姓名" value="${(S.name || '').replace(/"/g, '&quot;')}">
       <p class="muted" style="margin:6px 0 0">姓名只存在這台裝置。</p></div>
     <div class="certwrap" id="certwrap">${certHTML(d)}</div>
-    <div class="nopr"><button class="btn" onclick="certPDF()">匯出 PDF</button><button class="btn sec" onclick="certPNG()">匯出圖片</button>
-      <p class="muted">這張證明記的是你做到的事。現在是內測版，還不能線上查驗。</p>
+    <div class="nopr"><p class="muted">這張證明記的是你在極限挑戰做到的事，和學習證明分開記。原型示範，不提供匯出。</p>
       <button class="btn sec" onclick="go('journal')">回研究日誌</button></div></div>`;
   const fit = () => { const w = $('#certwrap'); if (!w) return; const s = w.clientWidth / 1123; w.style.setProperty('--cs', s); w.style.height = Math.round(794 * s) + 'px'; };
   fit(); window.onresize = fit;
   $('#cname').oninput = e => { S.name = e.target.value.trim(); save(); document.querySelectorAll('.cn').forEach(x => x.textContent = S.name || '（請填上姓名）'); };
-}
-function certPrint() { document.body.classList.add('pc'); const off = () => { document.body.classList.remove('pc'); window.removeEventListener('afterprint', off); }; window.addEventListener('afterprint', off); setTimeout(() => window.print(), 50); }
-async function certCanvas() {
-  const d = certData(certId), W = 2246, H = 1588, c = document.createElement('canvas'); c.width = W; c.height = H;
-  const x = c.getContext('2d'), SERIF = '"Noto Serif TC","Songti TC","PMingLiU",serif', SANS = '"Noto Sans TC",system-ui,sans-serif', INK = '#15181D', MUT = '#5A6068', GOLD = '#A58440', GTX = '#7A5F22';
-  const img = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
-  const T = (t, px, py, font, col, al) => { x.font = font; x.fillStyle = col; x.textAlign = al || 'left'; x.fillText(t, px, py); };
-  const wrap = (t, px, py, mw, lh, font, col) => { x.font = font; x.fillStyle = col; x.textAlign = 'left'; let line = ''; for (const ch of t) { if (x.measureText(line + ch).width > mw) { x.fillText(line, px, py); py += lh; line = ch; } else line += ch; } x.fillText(line, px, py); return py + lh; };
-  const med = async (id, cx, cy, r, ring) => { const im = await img(IMG('medal_' + id)); for (let i = (ring === true ? 1 : +ring || 0); i >= 1; i--) { x.beginPath(); x.arc(cx, cy, r + 16 * i, 0, 7); x.fillStyle = GOLD; x.fill(); x.beginPath(); x.arc(cx, cy, r + 16 * i - 8, 0, 7); x.fillStyle = '#F6F3EA'; x.fill(); } if (im) x.drawImage(im, cx - r, cy - r, 2 * r, 2 * r); };
-  await document.fonts.ready;
-  x.fillStyle = '#F6F3EA'; x.fillRect(0, 0, W, H); x.strokeStyle = GOLD; x.lineWidth = 2; x.strokeRect(56, 56, W - 112, H - 112); x.strokeStyle = INK; x.lineWidth = 4; x.strokeRect(70, 70, W - 140, H - 140);
-  const fy = H - 250, facts = d.rs ? [['取得日期', dateZh(d.at)], ['站上前沿', d.items.length + ' 道牆'], ['估算與證據', '系統檢核通過'], ['對象', d.who]] : [[d.rings > 1 ? '取得日期' : '通過日期', dateZh(d.at)], ['第一輪', d.rings ? '靠自己，' + d.tr + '挑戰' : d.tr + '挑戰'], ['金環', d.rings + '／3'], ['單元程度', d.lvl]];
-  facts.forEach(([a, b], i) => { const fx0 = 160 + i * 490; T(a, fx0, fy, `500 24px ${SANS}`, MUT); T(b, fx0, fy + 44, `700 30px ${SANS}`, INK); });
-  x.strokeStyle = GOLD; x.lineWidth = 2; x.beginPath(); x.moveTo(160, fy + 86); x.lineTo(W - 160, fy + 86); x.stroke();
-  T(`本證明記錄持有人在 ${LOC.cert.brand} 完成的學習表現，不是學歷或專業證照。內測版尚未提供線上查驗。`, 160, fy + 132, `400 24px ${SANS}`, MUT); T('紀錄編號　' + d.rid, W - 160, fy + 132, `400 24px ui-monospace,monospace`, MUT, 'right');
-  const name = d.name || '（請填上姓名）';
-  if (d.rs) {
-    await med('rs', 350, 380, 190, false); const mx = 600;
-    T('NOUS QUANTUM · 第一章 · 工程師的一天', mx, 220, `500 25px ui-monospace,monospace`, GTX); T('新銳科學家證明', mx, 340, `900 104px ${SERIF}`, INK);
-    T('持有人', mx, 440, `500 26px ${SANS}`, MUT); T(name, mx + 110, 444, `700 60px ${SERIF}`, INK);
-    wrap('靠自己碰到牆、繞過牆，並對一個還沒有標準答案的前沿問題，提出有估算、有證據的論證。', mx, 530, W - mx - 170, 52, `400 32px ${SANS}`, INK);
-    if (d.items.length) { const it = d.items[0], tx = 480, tw = W - tx - 170; await med(it.id, 290, 860, 92, 3); T(it.n, tx, 760, `700 40px ${SERIF}`, INK); x.font = `700 40px ${SERIF}`; T(`${it.role} · ${it.at}`, tx + x.measureText(it.n).width + 24, 758, `400 23px ui-monospace,monospace`, MUT);
-      let y = 822; y = wrap('問題　' + it.q, tx, y, tw, 48, `400 32px ${SANS}`, INK); y = wrap('立場　' + it.stance, tx, y, tw, 48, `700 32px ${SANS}`, INK); y = wrap('結論　' + it.say.slice(0, 160), tx, y, tw, 48, `400 32px ${SANS}`, INK); wrap('估算　' + it.est, tx, y + 4, tw, 44, `400 28px ${SANS}`, MUT); }
-    const its = [], gap = 1;
-    for (let i = 0; i < its.length; i++) { const cx = 160 + gap * (i + .5); await med(its[i].id, cx, 800, 100, true); T(its[i].n, cx, 970, `700 34px ${SERIF}`, INK, 'center'); T(`${its[i].role} · ${its[i].at}`, cx, 1012, `400 23px ui-monospace,monospace`, MUT, 'center'); }
-  } else {
-    await med(d.id, 400, 400, 216 - 14 * Math.max(0, d.rings - 1), d.rings); T(d.lv, 400, 730, `700 34px ${SANS}`, d.gold ? GTX : INK, 'center');
-    T(d.lvd, 400, 780, `400 24px ${SANS}`, MUT, 'center');
-    const mx = 730, mw = W - mx - 170; T('NOUS QUANTUM · 第一章 · 工程師的一天', mx, 200, `500 25px ui-monospace,monospace`, GTX); T('極限挑戰通關證明', mx, 312, `900 92px ${SERIF}`, INK);
-    T('持有人', mx, 400, `500 26px ${SANS}`, MUT); T(name, mx + 110, 404, `700 58px ${SERIF}`, INK); x.strokeStyle = '#CFC8B6'; x.lineWidth = 2; x.beginPath(); x.moveTo(mx, 432); x.lineTo(W - 170, 432); x.stroke();
-    T('通過挑戰', mx, 508, `500 26px ${SANS}`, MUT); T(d.ch, mx + 140, 514, `900 62px ${SERIF}`, INK); x.font = `900 62px ${SERIF}`; const cw = x.measureText(d.ch).width; T(d.role, mx + 164 + cw, 510, `500 27px ${SANS}`, MUT);
-    T('在這道挑戰裡做到的事', mx, 590, `500 24px ${SANS}`, MUT); let y = 644; d.does.forEach((t, i) => { y = wrap('一二三四'[i] + '、' + t, mx, y, mw, 46, `400 31px ${SANS}`, INK) + 6; });
-    if (d.said && y < fy - 190) { x.fillStyle = '#EDE8DA'; x.fillRect(mx, y + 6, mw, 162); x.fillStyle = INK; x.fillRect(mx, y + 6, 6, 162); T('持有人在這個單元自己寫下的結論', mx + 30, y + 46, `500 23px ${SANS}`, MUT); wrap(d.said.slice(0, 60), mx + 30, y + 92, mw - 60, 42, `500 30px ${SERIF}`, INK); }
-  }
-  return { c, name: `NOUS 量子館 ${d.title}${d.rs ? '' : ' ' + d.ch}` };
-}
-async function saveFile(filename, blob) {
-  if (window.claude && window.claude.use) {
-    try {
-      const dl = await Promise.race([window.claude.use('downloads'), new Promise(r => setTimeout(() => r(null), 5000))]);
-      if (dl) { await dl.save({ filename, data: blob }); return toast('已匯出'); }
-    } catch (e) { return toast(e && e.code === 'declined' ? '已取消匯出' : '這個環境現在無法匯出檔案'); }
-  }
-  const a = document.createElement('a'); a.download = filename; a.href = URL.createObjectURL(blob); document.body.appendChild(a); a.click(); a.remove(); toast('已匯出');
-}
-const toBlob = (c, type, q) => new Promise(r => c.toBlob(r, type, q));
-async function certPNG() { const { c, name } = await certCanvas(); saveFile(name + '.png', await toBlob(c, 'image/png')); }
-async function certPDF() {
-  const { c, name } = await certCanvas(), jpg = new Uint8Array(await (await toBlob(c, 'image/jpeg', 0.93)).arrayBuffer()), enc = new TextEncoder(), parts = [], offs = []; let len = 0;
-  const add = x => { const b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length; }, obj = x => { offs.push(len); add(x); };
-  const draw = 'q 841.89 0 0 595.28 0 0 cm /Im0 Do Q';
-  add('%PDF-1.4\n');
-  obj('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n'); obj('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
-  obj('3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 841.89 595.28] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n');
-  obj(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${c.width} /Height ${c.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`); add(jpg); add('\nendstream\nendobj\n');
-  obj(`5 0 obj\n<< /Length ${draw.length} >>\nstream\n${draw}\nendstream\nendobj\n`);
-  const xref = len; add(`xref\n0 6\n0000000000 65535 f \n${offs.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('')}trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
-  saveFile(name + '.pdf', new Blob(parts, { type: 'application/pdf' }));
 }
 /* ===== 起點題與「起點與終點」對照卡 ===== */
 function stPick() { const s0 = S.units[cur.uid].start0; return cur.startPick !== undefined ? cur.startPick : s0 ? s0.pick : undefined; }
@@ -2766,13 +2735,13 @@ function seCard(U, u) {
   const st = U.start, s0 = u.start0, F = U.frontier, m = tgMin(u);
   return `<div class="card se"><b>今天的起點與終點</b>
     <div class="serow"><span>你帶來的</span><p>${st.know}${s0 ? `<i>起點題：${s0.ok ? '你答對了。' : '你那時還不確定。'}</i>` : ''}</p></div>
-    <div class="serow on"><span>你帶走的</span><p>${st.end}<i>${m >= 3 ? '隔天驗收通過：真的會。' : '今天做完了。明天驗收通過，才算真的帶走。'}</i></p></div>
+    <div class="serow on"><span>你帶走的</span><p>${st.end}<i>${m >= 3 ? '隔天換了情境、不給提示，自己做對。' : '今天做完了。明天換一個情境、不給提示，自己做對，才算帶走。'}</i></p></div>
     ${F ? `<div class="serow ch"><span>還可以挑戰</span><p>${F.name}<i>${F.q}</i></p></div>` : ''}</div>`;
 }
 /* ===== 缺口版引擎：先試、自己找、兩層判斷 ===== */
 const gapOn = U => !!U.gap && !S.noGap;
 function devGap() { S.noGap = !S.noGap; save(); render(); toast(S.noGap ? '元件單元：原版流程' : '元件單元：缺口版流程'); }
-function beginWork() { cur.toolQ = toolNeed(UNITS[cur.uid]); cur.toolN = cur.toolQ.length; cur.toolFix = false; cur.phase = cur.toolN ? 'tools' : 'flow'; save(); render(); window.scrollTo(0, 0); }
+function beginWork() { afterQ(); }
 function devBegin(kk) { if (!cur || cur.phase !== 'q') return; const U = UNITS[cur.uid]; if (gapOn(U)) { if (!S.units[cur.uid].try0) doTry(0, '測試：動能不夠就翻不過去'); tryGo(); } else { if (stPick() === undefined) doStart(U.start.a); doGuess(kk); } }
 function tryCard(U) {
   const t = U.gap.try, t0 = S.units[cur.uid].try0;
@@ -2853,41 +2822,20 @@ function seCardGap(U, u) {
     ${F ? `<div class="serow ch"><span>還可以挑戰</span><p>${F.name}<i>${F.q}</i></p></div>` : ''}</div>`;
 }
 /* ===== 到期的驗收：點新單元時先問一次（每天最多一次），不擋路 ===== */
-function dueList() { const o = { prove: 0, keep: 1, month: 2 }; return UIDS.filter(id => o[nextAction(id).mode] !== undefined).sort((a, b) => o[nextAction(a).mode] - o[nextAction(b).mode]); }
-function tapUnit(uid) {
-  if (uid !== 'u0' && !opened()) return openUnit(uid);
-  const due = dueList(), na = nextAction(uid);
-  if (na.mode !== 'learn' || !due.length || due.includes(uid) || S.dueSkip === S.day) return openUnit(uid);
-  dueAsk(uid, due);
-}
-function dueClose() { const el = document.getElementById('dueovl'); if (el) el.remove(); }
-function dueAsk(uid, due) {
-  dueClose();
-  const d = due[0], m = nextAction(d).mode, more = due.length - 1, name = MODENAME[m];
-  ev('due_ask', { uid, due: d, mode: m, n: due.length });
-  const el = document.createElement('div'); el.className = 'ovl'; el.id = 'dueovl';
-  el.innerHTML = `<div class="ovc" role="dialog" aria-modal="true"><div class="sek">今天可以${name}</div><h3>${UNITS[d].title}</h3>
-    <p>${m === 'prove' ? '換一個情境、不給提示，大約三分鐘。做到了，這個單元才算真的會。' : '隔了這些天，看看你還做不做得到。大約三分鐘。'}${more ? `另外還有 ${more} 個單元也到了。` : ''}</p>
-    <button class="btn" id="duego">先去${name}</button><button class="btn line" id="dueskip">先做新的工作</button>
-    <p class="muted">${name}不會過期，之後再做也可以。</p></div>`;
-  el.onclick = e => { if (e.target === el) dueClose(); };
-  document.body.appendChild(el);
-  document.getElementById('duego').onclick = () => { ev('due_go', { uid: d }); dueClose(); cur = null; openUnit(d); };
-  document.getElementById('dueskip').onclick = () => { S.dueSkip = S.day; save(); ev('due_skip', { uid }); dueClose(); cur = null; openUnit(uid); };
-}
-
 /* ---------- 研究日誌 ---------- */
 function journal() {
   const rows = UIDS.map(uid => {
     const U = UNITS[uid], u = S.units[uid], [sl, sc] = ustat(u);
     return `<div class="card"><div class="nt"><b>${U.title}</b> <span class="tag ${sc}">${sl}</span></div><p class="muted" style="margin:2px 0 6px">${U.case.t}</p>
-      ${needTG().map(x => `<div class="trow"><span class="tgk">${TG[x]}</span><span class="tgt">${U.targets[x]}</span><span class="tgs l${u.tg[x]}">${RUB[u.tg[x]][0]} ${RUB[u.tg[x]][1]}</span></div>`).join('')}
+      ${needTG().map(x => `<div class="trow"><span class="tgk">${TG[x]}</span><span class="tgt">${U.targets[x]}</span><span class="tgs l${lvOf(u, x)}">${RUB[lvOf(u, x)][0]} ${RUB[lvOf(u, x)][1]}</span></div>`).join('')}
+      ${u.started && (U.proof || []).length ? `<button class="btn sec" onclick="openPractice('${uid}')">做練習題（不計分）</button>` : ''}
       ${u.numbers ? `<ul>${u.numbers.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}
       ${u.pick ? `<p class="muted" style="margin:2px 0">最想再多做：${PICKS[u.pick]}</p>` : ''}${chPass(u) ? `<p class="muted" style="margin:2px 0">極限挑戰「${U.frontier.name}」：${RINGLAB[rings(u)]}</p>` : ''}
       ${(u.self || []).map(x => `<div class="selfx">✎ ${esc(x.text)}</div>`).join('')}${u.said ? `<div class="selfx">✎ 我的回報：${esc(u.said.text)}</div>` : ''}</div>`;
   }).join('');
   app.innerHTML = `<div class="top"><div class="ttl">研究日誌</div></div><div class="pad">
-    ${say('這裡記著你在每個單元做到的事。標準只有一個：隔天、換一個情境、不給提示還做得到，才算真的會。')}
+    ${say('這裡記著你在每個單元做到的事。驗收的標準只有一個：換一個情境、不給提示，自己做對。')}
+    ${lcertEntry()}
     ${orientEntry()}
     ${chJournal()}
     <table class="t"><tr><th>程度</th><th>代表什麼</th></tr>${RUB.slice(1).map(([s, n, d]) => `<tr><td style="white-space:nowrap">${s} ${n}</td><td>${d}</td></tr>`).join('')}</table>
@@ -2923,7 +2871,7 @@ function bindExtras() {
     S.units[cur.uid].said = { day: S.day, text: t, hit, of: keys.length, hits }; ev('say', { uid: cur.uid, hit, of: keys.length });
     cur.closed = true; cur.saidNow = true; save(); const y = window.scrollY; render(); window.scrollTo(0, y);
   };
-  const sk = $('#sayskip'); if (sk) sk.onclick = () => { if (rec) { rec.stop(); rec = null; } cur.closed = true; ev('say_skip', { uid: cur.uid }); const y = window.scrollY; render(); window.scrollTo(0, y); };
+  const sk = $('#sayskip'); if (sk) sk.onclick = () => { cur.closed = true; ev('say_skip', { uid: cur.uid }); const y = window.scrollY; render(); window.scrollTo(0, y); };
   const o1 = $('#oc1'); if (o1) $('#ocsave').onclick = () => {
     S.orient = { a: ($('#oc1').value || '').trim(), b: ($('#oc2').value || '').trim(), day: S.day }; ev('orient_card', { len: S.orient.a.length }); save(); toast('方向卡已存進研究日誌');
   };
@@ -2937,17 +2885,17 @@ function orientEntry() {
 }
 function orientView() {
   const done = UIDS.filter(id => id !== 'u0' && S.units[id].started), LK = { 2: '想再多做', 1: '還好', 0: '不太想' };
-  const sc = id => { const u = S.units[id]; return needTG().reduce((a, x) => a + u.tg[x], 0) / needTG().length + ({ 2: 1.5, 1: 0.5, 0: -1 }[u.like] || 0) + (chPass(u) ? 1 : 0) + (u.said ? 0.5 : 0) + Math.min(1, (u.hands || 0) / 6); };
+  const sc = id => { const u = S.units[id]; return needTG().reduce((a, x) => a + lvOf(u, x), 0) / needTG().length + ({ 2: 1.5, 1: 0.5, 0: -1 }[u.like] || 0) + (u.said ? 0.5 : 0) + Math.min(1, (u.hands || 0) / 6); };
   const rows = done.map(id => { const U = UNITS[id], u = S.units[id];
-    const extra = [u.pick ? '最想多做：' + PICKS[u.pick] : '', chPass(u) ? '牆：' + RINGLAB[rings(u)] : '', u.said ? '自己回報了結論' : '', (u.hands || 0) >= 3 ? `動手調圖 ${u.hands} 次` : ''].filter(Boolean).join('<br>') || '—';
-    return `<tr><td><b>${U.role.name}</b><br><span class="muted">${U.cat}</span></td><td>${needTG().map(x => `${RUB[u.tg[x]][0]} ${TG[x]}${(u.attAll || u.att || {})[x] > 1 && u.tg[x] >= 3 ? `（第 ${(u.attAll || u.att)[x]} 次才過${u.relearn ? '，重做過一次' : ''}）` : ''}`).join('<br>')}</td><td>${u.like == null ? '—' : LK[u.like]}</td><td>${extra}</td></tr>`; }).join('');
+    const extra = [u.pick ? '最想多做：' + PICKS[u.pick] : '', u.said ? '自己回報了結論' : '', (u.hands || 0) >= 3 ? `動手調圖 ${u.hands} 次` : ''].filter(Boolean).join('<br>') || '—';
+    return `<tr><td><b>${U.role.name}</b><br><span class="muted">${U.cat}</span></td><td>${needTG().map(x => { const l = lvOf(u, x), d = NE.dueInfo(S.eng, kOf(id, x)); return `${RUB[l][0]} ${TG[x]}：${l >= 3 ? RUB[l][1] : d.state === 'no_std' ? '驗收題製作中' : '還沒有驗收證據'}`; }).join('<br>')}</td><td>${u.like == null ? '—' : LK[u.like]}</td><td>${extra}</td></tr>`; }).join('');
   const paths = done.slice().sort((a, b) => sc(b) - sc(a)).slice(0, 2).map(id => `<div class="path2 card" style="border-left-width:5px">${roleCard(UNITS[id], true)}</div>`).join('');
   app.innerHTML = `<div class="top"><button class="back" onclick="go('map')" aria-label="返回">‹</button><div class="ttl">🧭 我的方向卡</div></div><div class="pad">
     ${say('這裡只整理你做過的事。結論由你下，我不替你貼標籤。', 'C03')}
     <div class="sec-h">你當過的工程師</div>
     <table class="t"><tr><th>工作</th><th>做得來嗎（證據）</th><th>想不想再做</th><th>你留下的線索</th></tr>${rows}</table>
     ${S.group === 'u' ? '' : `<p class="muted">${LOC.words.orientNote}</p>`}
-    <p class="muted">「做得來嗎」只看驗收：${RUB[3][0]} 以上，代表隔天換一個情境、不給提示還做得到。一次就過的證據比較強；重考才過的會標出來。</p>
+    <p class="muted">「做得來嗎」只看驗收：${RUB[3][0]} 隔天做對以上，代表換一個情境、不給提示，自己做對。牆、金環、每日一猜不算在這裡。</p>
     <div class="sec-h">線索比較多的兩種工作</div>${paths}
     <div class="sec-h">用自己的話寫</div>
     <div class="card"><p style="margin:0 0 6px">當過這幾種工程師之後，我最想再做的是……，因為……</p><textarea id="oc1" rows="3">${S.orient ? esc(S.orient.a) : ''}</textarea>
@@ -2960,12 +2908,12 @@ function orientView() {
 
 
 /* =========================================================
-   計算機（e^、ln、√、×10^）
+   計算機（e^、ln、√、×10^、x^y）
    ========================================================= */
 let calcOpen = false, calcExpr = '';
 function calcDock() {
-  return `<button class="calcfab" id="calcfab" aria-label="計算機">🧮</button>${calcOpen ? `<div class="calc"><div class="cd" id="cd">${calcExpr || '輸入算式'}</div><div class="cr" id="cr"></div>
-    <div class="ck">${['7', '8', '9', '÷', 'e^(', '4', '5', '6', '×', 'ln(', '1', '2', '3', '−', '√(', '0', '.', '(', ')', '×10^', '⌫', 'C', '+', '=', '✕'].map(b => `<button data-c="${b}">${b}</button>`).join('')}</div></div>` : ''}`;
+  return `<button class="calcfab" id="calcfab" aria-label="計算機">🧮</button>${calcOpen ? `<div class="calc"><button class="cx" data-c="✕" aria-label="關閉計算機">✕</button><div class="cd" id="cd">${calcExpr || '輸入算式'}</div><div class="cr" id="cr"></div>
+    <div class="ck">${['7', '8', '9', '÷', 'e^(', '4', '5', '6', '×', 'ln(', '1', '2', '3', '−', '√(', '0', '.', '+', 'x^y', '×10^', '(', ')', '⌫', 'C', '='].map(b => `<button data-c="${b}"${b === 'x^y' ? ' aria-label="次方"' : ''}>${b}</button>`).join('')}</div></div>` : ''}`;
 }
 function bindCalc() {
   const f = $('#calcfab'); if (!f) return;
@@ -2976,13 +2924,14 @@ function bindCalc() {
     if (c === 'C') calcExpr = '';
     else if (c === '⌫') calcExpr = calcExpr.slice(0, -1);
     else if (c === '=') { const v = calcEval(calcExpr); $('#cr').textContent = v === null ? '算式有誤' : '= ' + fmtCalc(v); return; }
-    else calcExpr += c;
+    else calcExpr += c === 'x^y' ? '^' : c;
     $('#cd').textContent = calcExpr || '輸入算式'; const v = calcEval(calcExpr); $('#cr').textContent = v === null ? '' : '= ' + fmtCalc(v);
   });
 }
 function calcEval(s) {
   if (!s) return null;
-  let t = s.replace(/×10\^/g, '*10**').replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/e\^\(/g, 'Math.exp(').replace(/ln\(/g, 'Math.log(').replace(/√\(/g, 'Math.sqrt(');
+  let t = s.replace(/×10\^/g, '*10**').replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/e\^\(/g, 'Math.exp(').replace(/ln\(/g, 'Math.log(').replace(/√\(/g, 'Math.sqrt(')
+    .replace(/\^/g, '**').replace(/(^|\()-/g, '$10-');   // x^y：一般的次方（單元 8 的連乘）；開頭的負號改成 0 − …，次方先算
   if (/[^0-9+\-*/().\sMathexplogsqrt]/.test(t)) return null;
   try { const v = Function('"use strict";return (' + t + ')')(); return Number.isFinite(v) ? v : null; } catch (e) { return null; }
 }

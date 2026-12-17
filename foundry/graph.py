@@ -155,7 +155,8 @@ def sync_tools(pages: list[str] | None = None, root: Path = ROOT) -> dict:
             tid = alias.get((page, code))
             if tid:
                 node = have[tid]
-                node['aliases'] = [entry if (a['page'], a['code']) == (page, code) else a for a in node['aliases']]
+                node['aliases'] = [{**entry, **{k: a[k] for k in ('needs', 'needs_why') if k in a}}
+                                   if (a['page'], a['code']) == (page, code) else a for a in node['aliases']]
                 report['updated'].append(tid)
             elif t['name'] in by_name:
                 tid = by_name[t['name']]
@@ -272,6 +273,7 @@ def units(hall: str, root: Path = ROOT) -> dict[str, dict]:
             continue
         u = m.group(1)
         codes = [seg[k].split(' ')[0] for k in sorted(x for x in seg if x.startswith(f'{u}.tools['))]
+        rcodes = [seg[k].split(' ')[0] for k in sorted(x for x in seg if x.startswith(f'{u}.review['))]
         targets = {}
         for k in 'ABCDEFG':
             t = seg.get(f'{u}.targets.{k}')
@@ -288,7 +290,7 @@ def units(hall: str, root: Path = ROOT) -> dict[str, dict]:
                                'unit': it.get('unit', ''), 'why': seg.get(f'{base}.why', '')})
             targets[k] = {'text': t, 'compound': mark in t, 'proofs': proofs}
         out[u] = {'unit': u, 'no': UNIT_NO(u), 'title': title, 'end': seg.get(f'{u}.start.end', ''),
-                  'tools': [tid.get(c, c) for c in codes], 'start': sid.get(u), 'start_name': seg.get(f'{u}.start.know', ''),
+                  'tools': [tid.get(c, c) for c in codes], 'review': [tid.get(c, c) for c in rcodes], 'start': sid.get(u), 'start_name': seg.get(f'{u}.start.know', ''),
                   'backbone': [bid[x] for x in (seg.get(f'{u}.bb.pr'), seg.get(f'{u}.bb.wt')) if x in bid],
                   'targets': targets}
     return dict(sorted(out.items(), key=lambda kv: int(kv[0][1:])))
@@ -331,6 +333,49 @@ def edges(nodes: dict[str, dict]) -> list[dict]:
     return rows
 
 
+def tool_needs(t: dict, hall: str | None = None) -> list[str]:
+    """工具的先備工具。同一件工具在不同館寫法不同時（例：光子能量，量子館寫 E = hf、半導體館寫 E = hc／λ），
+    別名可以寫自己的 needs，蓋過節點的 needs；只對那一館有效。"""
+    for a in t.get('aliases') or []:
+        if hall and a.get('hall') == hall and 'needs' in a:
+            return list(a.get('needs') or [])
+    return list(t.get('needs') or [])
+
+
+def tool_check(hall: str, root: Path = ROOT) -> dict[str, dict]:
+    """每個單元開頭的工具檢查，從圖譜算（12-16 交接 W2，兩層）：
+    check：這個單元的學習點硬用到的工具，加上這些工具自己要的工具（依館，見 tool_needs）。進單元前檢查；沒過先補工具卡，不擋進單元。
+    review：只有軟用到的工具，放「順手複習」，不檢查。規則退回的邊不用。"""
+    nodes, tl = lps(hall, root), tools(root)
+    page = _page_of(hall, root)
+    code = {tid: a['code'] for tid, t in tl.items() for a in t.get('aliases', []) if a['page'] == page}
+    out = {}
+    for u in sorted({n['unit'] for n in nodes.values()}, key=lambda x: int(x[1:])):
+        hard, soft = {}, {}
+        for lid, n in sorted(nodes.items()):
+            if n.get('unit') != u:
+                continue
+            for e in n.get('tools') or []:
+                if e.get('conf') == '規則退回':
+                    continue
+                if e.get('strength') != '硬':
+                    soft.setdefault(e['to'], []).append(lid)
+                    continue
+                hard.setdefault(e['to'], []).append(lid)
+                seen, stack = {e['to']}, [(x, e['to']) for x in tool_needs(tl.get(e['to'], {}), hall)]
+                while stack:
+                    x, via = stack.pop()
+                    if x in seen:
+                        continue
+                    seen.add(x)
+                    hard.setdefault(x, []).append(f'{lid}（經 {via}）')
+                    stack.extend((y, x) for y in tool_needs(tl.get(x, {}), hall))
+        row = lambda t, who: {'tool': t, 'code': code.get(t), 'name': tl.get(t, {}).get('name', ''), 'by': who}
+        out[u] = {'check': [row(t, w) for t, w in sorted(hard.items())],
+                  'review': [row(t, w) for t, w in sorted(soft.items()) if t not in hard]}
+    return out
+
+
 def hard_closure(lid: str, nodes: dict, tl: dict | None = None) -> dict[str, list[str]]:
     """沿硬先備往回找：這個學習點（含它硬依賴的學習點）硬用到的工具與起點，附路徑。"""
     tl = tl or {}
@@ -345,7 +390,7 @@ def hard_closure(lid: str, nodes: dict, tl: dict | None = None) -> dict[str, lis
         for e in n.get('tools') or []:
             if e.get('strength') == '硬':
                 out.setdefault(e['to'], path + [e['to']])
-                for x in (tl.get(e['to'], {}).get('needs') or []):        # 工具的先備工具
+                for x in tool_needs(tl.get(e['to'], {}), n.get('hall')):        # 工具的先備工具（依館）
                     out.setdefault(x, path + [e['to'], x])
         for e in n.get('starts') or []:
             out.setdefault(e['to'], path + [e['to']])
@@ -541,6 +586,7 @@ def check(hall: str, root: Path = ROOT, code: str = 'tw') -> list[dict]:
         if dmax and d > dmax:
             out.append(_f('G5', 'warn', lid, f'硬先備鏈 {d} 步，超過上限 {dmax}（門檻暫定）'))
     # G6 工具有覆蓋：學習點硬用到的工具、驗收題文字用到的工具，單元開頭的工具檢查都要有
+    two_tier = any(du.get('review') for du in U.values())    # 頁面已經分成「進單元前檢查」與「順手複習」兩層
     for u, du in U.items():
         listed = set(du['tools'])
         mine = {lid: n for lid, n in nodes.items() if n.get('unit') == u}
@@ -549,19 +595,32 @@ def check(hall: str, root: Path = ROOT, code: str = 'tw') -> list[dict]:
             for e in n.get('tools') or []:
                 if e.get('strength') == '硬':
                     hard_used[e['to']].append(lid)
-                    for x in tl.get(e['to'], {}).get('needs') or []:
+                    for x in tool_needs(tl.get(e['to'], {}), hall):
                         hard_used[x].append(f'{lid}（經 {e["to"]}）')
         for tid, who in sorted(hard_used.items()):
             if tid not in listed:
                 out.append(_f('G6', 'block', f'{u}.tools', f'{tid} {tl.get(tid, {}).get("name", "")} 被 {"、".join(who)} 硬用到，單元開頭的工具檢查沒有它'))
+        review = set(du.get('review') or [])
+        soft_used = {e['to'] for n in mine.values() for e in n.get('tools') or [] if e.get('strength') != '硬' and e.get('conf') != '規則退回'}
         for tid in sorted(listed - set(hard_used)):
             soft = [lid for lid, n in mine.items() if any(e['to'] == tid for e in n.get('tools') or [])]
-            out.append(_f('G6', 'info', f'{u}.tools', f'工具檢查有 {tid} {tl.get(tid, {}).get("name", "")}，但沒有學習點硬用到它'
-                          + (f'（{"、".join(soft)} 軟用到）' if soft else '')))
+            # 有「順手複習」這一層的頁面，進單元前的檢查只能放硬用到的工具
+            out.append(_f('G6', 'warn' if two_tier else 'info', f'{u}.tools',
+                          f'工具檢查有 {tid} {tl.get(tid, {}).get("name", "")}，但沒有學習點硬用到它'
+                          + (f'（{"、".join(soft)} 軟用到，放順手複習）' if soft else '')))
+        for tid in sorted(review - soft_used):
+            out.append(_f('G6', 'warn', f'{u}.review', f'順手複習有 {tid} {tl.get(tid, {}).get("name", "")}，但沒有學習點軟用到它'
+                          + ('（它是硬用到的，放進單元前的檢查）' if tid in hard_used else '')))
+        for tid in sorted(soft_used - review - listed - set(hard_used)):
+            out.append(_f('G6', 'info', f'{u}.review', f'{tid} {tl.get(tid, {}).get("name", "")} 只有軟用到，可以放進順手複習'))
         for t in du['targets'].values():
             for p in t['proofs']:
                 for tid in detect_tools(_proof_text(du, p['path']), cfg) - listed:
-                    out.append(_f('G6', 'warn', p['path'], f'驗收題的文字用到 {tid} {tl.get(tid, {}).get("name", "")}，工具檢查沒有它（程式比對字面，請確認）'))
+                    nm = f'{tid} {tl.get(tid, {}).get("name", "")}'
+                    if tid in review:    # 只軟用到、放在順手複習：題目要把這一步的值給出來，不能要學生自己算
+                        out.append(_f('G6', 'info', p['path'], f'驗收題的文字用到 {nm}（順手複習有它）：確認題目把這一步的值給了；要學生自己算，就改放進單元前的檢查'))
+                    else:
+                        out.append(_f('G6', 'warn', p['path'], f'驗收題的文字用到 {nm}，工具檢查沒有它（程式比對字面，請確認）'))
     # G7 代號唯一：同館的學習點名稱與驗收題太像
     dup = cfg['checks']['similarity_dup']
     items = sorted(nodes.items())
@@ -650,7 +709,7 @@ measures_other:
 - **字數上限**（情境＋題目）：易 90、中 120、難 150。算式步數上限：易 2、中 4、難 6。
 - **工具**：題目只能用到這個學習點已經連的工具（下面每個學習點列了）；用到沒連、又超過高一地板的工具（例如沒連 e^(−x) 卻出 exp）會擋，
   在地板內但沒連的會提醒。
-  程度地板高一；計算機有 e^(、ln(、√(、×10^ 四個鍵，沒有一般的次方鍵；填數字用兩格輸入（有效數字 × 10 的次方），容許 ±10%。
+  程度地板高一；計算機有 e^(、ln(、√(、×10^、x^y 五個鍵（x^y 是 g13 加的一般次方鍵，高一 N-10-3）；填數字用兩格輸入（有效數字 × 10 的次方），容許 ±10%。
 - **誘答是真的迷思**：每個錯的選項對應一個學生真的可能有的想法（迷思清單）或常見算錯；選項長短相近，正解不要特別長或特別精確。
 - 概念點多出選擇題；能力指標（算得出、估得出）至少一題填數字。
 - 用繁體中文（台灣用語），句子短；說明講「為什麼」。
@@ -788,7 +847,7 @@ SOLVE_GUIDE = """\
   看不懂或有兩種讀法；兩個選項都對、或沒有一個對；條件不夠、要用題目以外的知識；
   超出高一（要用到沒教的數學）；其實主要在考閱讀、計算量或背景知識，不是在考題目想考的那件事；
   題目自己透露答案（提示、選項長短明顯不同）。
-- 學生手上的計算機只有 e^(、ln(、√(、×10^ 四個鍵。頁面教過的工具列在最後。
+- 學生手上的計算機只有 e^(、ln(、√(、×10^、x^y 五個鍵（x^y 是一般的次方，例：0.99 x^y 110）。頁面教過的工具列在最後。
 
 只回 JSON（寫進 {out}），不要其他文字：
 {{"<題號>": {{"answer": 0, "unit": "", "sure": "高", "issue": ""}}, …}}

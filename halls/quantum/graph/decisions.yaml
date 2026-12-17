@@ -79,7 +79,8 @@ decisions:
   by: Claude（代敬欽・嚴格）
   tier: internal
   at: '2026-12-15'
-  status: 等 Fab 改頁面
+  status: 已執行
+  executed: 2026-12-17 Foundry 接手改原型：半導體館頁面 T4 改「波速 c = fλ」、新增 T8「光子能量」（E = hc／λ）；圖譜 TL-0010 改名「波速 c = fλ」，光子能量併進 TL-0002（半導體館 alias 的 needs 指到 TL-0010）。TL-0010 年級核對過（自然 Ka-Ⅳ-1，國二）
   done: 半導體館 T4「波與光」一張工具卡要拆成「波速 c = fλ」與「光子能量」兩張；頁面拆好後，光子能量併進 TL-0002（半導體館的 alias 寫 E = hc／λ）
 - batch: graph-002
   card: g11
@@ -112,7 +113,8 @@ decisions:
   by: Claude（代敬欽・嚴格）
   tier: internal
   at: '2026-12-15'
-  status: 等 Fab 改頁面
+  status: 已執行
+  executed: 2026-12-17 Foundry 接手改原型：量子館單元 5 在起點題和先猜之後、工具檢查之前加 dB 台階（先猜不判對錯、看例子、兩題練習，錯了換一組數字再做一次，做完才進案件；送出 step_done，不更新程度 m）。台階兩題最後都做對記 T9 帶著了，否則記補給過、案件裡出現工具卡。sim100 重跑見 W6
   done: 單元 5 前加 dB 台階（先猜、看例子、兩題練習，做完才進案件）；做完重跑 sim100
 - batch: graph-002
   card: g13
@@ -126,7 +128,8 @@ decisions:
   by: Claude（代敬欽・嚴格）
   tier: internal
   at: '2026-12-15'
-  status: 等 Fab 改頁面
+  status: 已執行
+  executed: 2026-12-17 Foundry 接手改原型：單元 8 改教連乘 0.995²⁰⁰，e^(−x) 只當工程師的估法；計算機加 x^y 鍵；工具清單 T8，順手複習 T7。LP-QC-0803、0805、0806 → TL-0005 降為軟邊（暫定），量測題 calc 改 (1 − p)^n，盲答 18／18 一致（0805 中題改成選項不帶數字後重答一致）
   done: 單元 8 先教連乘 (1 − 錯誤率)^閘數、再說 e^(−x) 是估法，驗收只考連乘；計算機要加 x^y 鍵。頁面改好後，LP-QC-0803、0805、0806 到 TL-0005 的邊降為非硬，量測題的 calc 改成 (1 − p)^n
 - batch: graph-002
   card: g14
@@ -140,5 +143,6 @@ decisions:
   by: Claude（代敬欽・嚴格）
   tier: internal
   at: '2026-12-15'
-  status: 等 Fab 改頁面
+  status: 已執行
+  executed: 2026-12-17 Foundry 接手改原型：單元 2 起點題換成「頻率：每秒振動幾次」（音叉 440 Hz），新起點 ST-0010（自然 Ka-Ⅳ-1，國二，核對過）；ST-0002 退休，LP-QC-0201 的舊起點邊移到 rejected
   done: 單元 2 的起點題換成高一一定會的概念（例：頻率＝每秒振動幾次，年級要核對）；E = hf 留作工具 TL-0002。頁面改好後重跑 graph starts

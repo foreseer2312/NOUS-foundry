@@ -1,0 +1,20 @@
+{
+  "LP-QC-0801.m0": {"answer": 2, "unit": "", "sure": "高", "issue": ""},
+  "LP-QC-0801.m1": {"answer": 0, "unit": "", "sure": "高", "issue": ""},
+  "LP-QC-0801.m2": {"answer": 2, "unit": "", "sure": "高", "issue": ""},
+  "LP-QC-0802.m0": {"answer": 2, "unit": "", "sure": "高", "issue": ""},
+  "LP-QC-0802.m1": {"answer": 1, "unit": "", "sure": "高", "issue": ""},
+  "LP-QC-0802.m2": {"answer": 2, "unit": "", "sure": "高", "issue": ""},
+  "LP-QC-0803.m0": {"answer": 0, "unit": "", "sure": "高", "issue": ""},
+  "LP-QC-0803.m1": {"answer": 30.0, "unit": "%", "sure": "高", "issue": ""},
+  "LP-QC-0803.m2": {"answer": 63.3, "unit": "%", "sure": "高", "issue": ""},
+  "LP-QC-0804.m0": {"answer": 69, "unit": "個", "sure": "高", "issue": ""},
+  "LP-QC-0804.m1": {"answer": 1, "unit": "", "sure": "高", "issue": ""},
+  "LP-QC-0804.m2": {"answer": 2, "unit": "", "sure": "高", "issue": ""},
+  "LP-QC-0805.m0": {"answer": 1, "unit": "", "sure": "高", "issue": ""},
+  "LP-QC-0805.m1": {"answer": 1, "unit": "", "sure": "高", "issue": "選項已直接附上甲、乙的正確機率（61%、49%），學生只要知道「多跑幾次不改變每次的機率」排除丙、再比大小即可，不必真的算 0.995¹⁰⁰ 與 0.996¹⁸⁰，計算部分形同被選項透露，難度退回到與 m0 相同。"},
+  "LP-QC-0805.m2": {"answer": 14, "unit": "個", "sure": "高", "issue": ""},
+  "LP-QC-0806.m0": {"answer": 1, "unit": "", "sure": "高", "issue": ""},
+  "LP-QC-0806.m1": {"answer": 57.1, "unit": "%", "sure": "高", "issue": ""},
+  "LP-QC-0806.m2": {"answer": 2, "unit": "", "sure": "高", "issue": ""}
+}

@@ -47,6 +47,8 @@ p{margin:8px 0}
 .numrow{display:flex;gap:8px;align-items:center;margin:10px 0}
 .numrow input{flex:1;font-size:17px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;min-height:48px}
 .numrow span{font-weight:700;white-space:nowrap}
+.numrow input.exp{flex:0 0 64px;min-width:0}
+.dlab{font-size:14px;color:var(--muted);margin:10px 0 2px}
 .msg{border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px}
 .msg.ok{background:var(--teal-bg);color:#0f5c52}
 .msg.bad{background:var(--red-bg);color:#8a2f1c}
@@ -172,6 +174,7 @@ textarea{width:100%;font-family:inherit;font-size:16px;border:1.5px solid var(--
 .chk{margin:6px 0;color:var(--muted)}.chk.on{color:var(--teal);font-weight:700}
 </style>
 
+<script src="lib/engine.js"></script>
 <script>
 {
 /* ================= 資料 ================= */
@@ -241,10 +244,10 @@ const P = [
     guess: { q: '手機變燙，主要是哪裡在發熱？', opts: ['電池把電漏出來', '晶片開關在耗電', '螢幕的光變成熱'], ans: 1, why: '打遊戲時，處理器晶片是最大的熱源；電池和螢幕也會發熱，但比不上它。' },
     explain: ['晶片裡有上百億個電晶體開關。每切換一次，就要把一點電荷充進去再放掉，這點能量最後全變成熱。', '單次的能量很小，但次數多得驚人：每秒切換的總次數乘上每次的能量，就是晶片的發熱功率。'],
     formula: '功率 ＝ 每秒切換次數 × 每次的能量',
-    task: { q: '功耗報告上：A 模組每秒切換 2×10⁹ 次，每次 0.5 pJ；B 模組每秒 5×10⁸ 次，每次 1.5 pJ。哪個模組發熱比較多？', type: 'choice', opts: ['A 模組比較多', 'B 模組比較多', '兩邊發熱一樣多'], ans: 0,
-      hint: '可以先各自算「次數 × 能量」：A 是 2×10⁹ × 0.5，B 是 5×10⁸ × 1.5，再比比看哪邊大。', why: 'A：2×10⁹ × 0.5 pJ ＝ 1 mW；B：5×10⁸ × 1.5 pJ ＝ 0.75 mW。切換次數多的 A 反而比較熱，工程師會先從 A 省。' },
+    task: { ver: 2, q: '功耗報告上：A 模組每秒切換 2×10⁹ 次，每次 0.6 pJ；B 模組每秒切換 5×10⁸ 次，每次 1.5 pJ。哪個模組發熱比較多？它的發熱功率是幾 mW？（1 pJ ＝ 10⁻¹² J，1 mW ＝ 10⁻³ W）', type: 'dnum', opts: ['A 模組', 'B 模組', '一樣多'], ans: 0, num: { ans: 1.2, unit: 'mW' },
+      hint: '各自算「次數 × 能量」：A 是 2×10⁹ × 0.6 pJ，B 是 5×10⁸ × 1.5 pJ，再把每秒的焦耳數換成 mW。', why: 'A：2×10⁹ × 0.6×10⁻¹² J ＝ 1.2×10⁻³ W ＝ 1.2 mW；B：5×10⁸ × 1.5×10⁻¹² J ＝ 0.75 mW。A 每次的能量比 B 小，但切換次數是 B 的 4 倍，加起來反而比較熱，工程師會先從 A 省。' },
     eng: { name: '數位 IC 設計工程師', does: '每天看功耗報告，找出哪個模組最耗電，再決定從哪裡省：降頻、關掉沒在用的區塊，或改架構。' },
-    proof: { ctx: '新情境：資料中心的 AI 晶片', q: '一顆 AI 晶片所有開關加起來，每秒切換 5×10¹⁷ 次，每次平均 1×10⁻¹⁵ J。它的發熱功率大約是？', type: 'choice', opts: ['約 5 瓦', '約 50 瓦', '約 500 瓦'], ans: 2, why: '5×10¹⁷ × 1×10⁻¹⁵ ＝ 500 瓦，所以資料中心要花大力氣散熱。' } },
+    proof: { ver: 2, ctx: '新情境：資料中心的 AI 晶片', q: '一顆 AI 晶片所有開關加起來，每秒切換 6×10¹⁷ 次，每次平均 1.2×10⁻¹⁵ J。這個機櫃的風扇散熱，每顆晶片最多帶走 400 W；改用水冷，最多帶走 1000 W。這顆晶片的發熱功率是幾瓦？該用哪一種散熱？', type: 'dnum', opts: ['風扇散熱就夠', '要改用水冷'], ans: 1, num: { ans: 720, tol: 0, unit: 'W' }, why: '6×10¹⁷ × 1.2×10⁻¹⁵ ＝ 720 W，超過這個機櫃風扇能帶走的 400 W，熱會散不掉；水冷最多帶走 1000 W，夠用，所以要改用水冷。晶片功率越高，就需要越強的散熱。' } },
   { id: 'p2', bridge: '手上有五筆真實的訂單，我們來算算模型到底偏了多少。', hall: 'ai', pr: 'fb', wt: 'trace', img: 'p2',
     title: '外送 App 的到達時間總是晚 5 分鐘，哪裡出錯？',
     lines: ['App 說 20 分鐘到，實際每次都 25 分鐘左右。', '不是偶爾晚，是每一次都晚。'],
@@ -253,7 +256,7 @@ const P = [
     formula: '平均誤差 ＝ 每筆誤差加總 ÷ 筆數',
     task: { q: '五筆訂單，實際比預測多 4、6、5、3、7 分鐘。平均誤差是幾分鐘？', type: 'num', ans: 5, unit: '分鐘', hint: '五個數字加起來，再除以 5，就是平均了。', why: '(4＋6＋5＋3＋7) ÷ 5 ＝ 5 分鐘。把 b 加 5 分鐘，整條線就移回來了。' },
     eng: { name: '機器學習工程師', does: '追模型為什麼不準：看誤差分布、找出偏掉的資料，再重新訓練、上線比較。' },
-    proof: { ctx: '新情境：餐廳的送餐機器人', q: '送餐機器人每次都停在桌子前，差 7、9、8、8、8 公分。要修正，停止點該往前移約幾公分？', type: 'num', ans: 8, unit: '公分', why: '平均差 (7＋9＋8＋8＋8) ÷ 5 ＝ 8 公分；往同一個方向的偏差，用平均值一次修掉。' } },
+    proof: { ver: 2, ctx: '新情境：餐廳的送餐機器人', q: '送餐機器人每次都停得太早、還沒到桌邊，五次分別差了 6、7、10、11、11 公分。要修正，停止點該往前移幾公分？', type: 'num', ans: 9, tol: 0, unit: '公分', why: '平均差 (6＋7＋10＋11＋11) ÷ 5 ＝ 9 公分。每次都偏向同一邊（停太早），用平均值把這個偏差修掉；修完還會有前後 3 公分以內的忽前忽後，那是每次不一樣的隨機誤差，平均修不掉。' } },
   { id: 'p3', bridge: '數字看起來很小，不過別擔心，一步一步來，其實只是一次乘法。', hall: 'qc', pr: 'heat', wt: 'est', img: 'p3',
     title: '量子電腦要冷到比外太空還冷，為什麼？',
     lines: ['外太空大約 −270°C。', '量子電腦的晶片，要冷到比那還低，接近 −273°C。'],
@@ -262,7 +265,7 @@ const P = [
     formula: '相當溫度 ＝ h × f ÷ k，其中 h ÷ k ≈ 4.8×10⁻¹¹ K·s',
     task: { q: '一個量子位元的頻率是 5 GHz（5×10⁹ Hz）。它的能量差，相當於多少 K 的熱擾動？', type: 'num', ans: 0.24, unit: 'K', hint: '其實只是一次乘法：4.8×10⁻¹¹ × 5×10⁹，指數相加會快很多。', why: '4.8×10⁻¹¹ × 5×10⁹ ＝ 0.24 K。環境要比這冷得多，所以冰箱要冷到約 0.01 到 0.02 K。' },
     eng: { name: '量子硬體工程師', does: '在稀釋冷凍機裡量測量子位元：調頻率、量它能撐多久不出錯，再改電路與材料。' },
-    proof: { ctx: '新情境：泡在液態氮裡的晶片', q: '室溫 300 K 時，熱擾動能量約 0.026 eV。把晶片泡進 77 K 的液態氮，熱擾動能量約是多少 eV？', type: 'num', ans: 0.0067, unit: 'eV', why: '熱擾動和溫度成正比：0.026 × 77 ÷ 300 ≈ 0.0067 eV。電晶體在低溫下漏電少很多，就是這個原因。' } },
+    proof: { ctx: '新情境：泡在液態氮裡的晶片', q: '室溫 300 K 時，熱擾動能量約 0.026 eV。把晶片泡進 77 K 的液態氮，熱擾動能量約是多少 eV？', type: 'num', ans: 0.0067, tol: 0.05, unit: 'eV', why: '熱擾動和溫度成正比：0.026 × 77 ÷ 300 ≈ 0.0067 eV。電晶體在低溫下漏電少很多，就是這個原因。' } },
   { id: 'p4', bridge: '式子都在上面了，我們把真實的軌道高度放進去看看。', hall: 'space', pr: 'motion', wt: 'est', img: 'p4',
     title: '低軌衛星每秒飛將近 8 公里，為什麼不會掉下來？',
     lines: [LOC.scene.p4line, '它在 550 公里高的地方，那裡還是有重力。'],
@@ -271,16 +274,16 @@ const P = [
     formula: 'v ＝ √(GM ÷ r)，GM ＝ 3.99×10¹⁴ m³/s²',
     task: { q: '衛星在 550 公里高，軌道半徑 r ＝ 6921 公里（6.921×10⁶ m）。它的速度約幾 km/s？', type: 'num', ans: 7.59, unit: 'km/s', hint: '可以先算 3.99×10¹⁴ ÷ 6.921×10⁶ ≈ 5.77×10⁷，開根號得到 m/s，最後換成 km/s。', why: '√(5.77×10⁷) ≈ 7590 m/s，約 7.6 km/s，繞地球一圈約 95 分鐘。' },
     eng: { name: '衛星系統工程師', does: LOC.scene.p4does },
-    proof: { ctx: '新情境：月球', q: '月球繞地球的軌道半徑約 3.84×10⁸ m。照同一條式子，月球的公轉速度約幾 km/s？', type: 'num', ans: 1.02, unit: 'km/s', why: '√(3.99×10¹⁴ ÷ 3.84×10⁸) ≈ 1020 m/s，約 1.0 km/s。離得越遠，需要的速度越慢。' } },
-  { id: 'p5', bridge: '這是工程師真的會遇到的狀況，你會怎麼做？', hall: 'robot', pr: 'fb', wt: 'design', img: 'p5',
+    proof: { ctx: '新情境：月球', q: '月球繞地球的軌道半徑約 3.84×10⁸ m，地球的 GM ＝ 3.99×10¹⁴ m³/s²。照同一條式子，月球的公轉速度約幾 km/s？', type: 'num', ans: 1.02, tol: 0.03, unit: 'km/s', why: '√(3.99×10¹⁴ ÷ 3.84×10⁸) ≈ 1020 m/s，約 1.0 km/s。離得越遠，需要的速度越慢。' } },
+  { id: 'p5', bridge: '這是工程師實際會遇到的狀況，你會怎麼做？', hall: 'robot', pr: 'fb', wt: 'design', img: 'p5',
     title: '機器人下棋贏冠軍，走路卻會跌倒，為什麼？',
     lines: ['電腦在 1997 年就下贏西洋棋世界冠軍。', '可是讓機器人像小孩一樣穩穩走路，到現在還很難。'],
     guess: { q: '走路難在哪？', opts: ['腳的馬達力氣小', '要不停量和修正', '地上摩擦力太小'], ans: 1, why: '走路時身體一直在倒，要每秒量很多次傾斜、立刻修正，慢一點就跌倒。' },
     explain: ['機器人的感測器每秒量幾百次傾斜角度，控制器依照「差多少、推多少」修正，這叫回饋控制。', '修正力太小，來不及救回來；太大，會修過頭，前後晃個不停。'],
     formula: '修正力矩 ＝ 修正係數 × 傾斜角度',
-    task: { q: '工程師把修正係數加大兩倍後，機器人開始前後晃個不停。下一步最合理的是？', type: 'choice', opts: ['把修正係數調小', '把馬達換成大的', '讓它走得更快些'], ans: 0, hint: '晃個不停，通常是每一次都修過頭了。', why: '修過頭會來回晃，所以要把係數調回較小的值，在「夠快」和「不晃」之間找平衡，這就是設計取捨。' },
+    task: { ver: 2, q: '機器人傾斜 4 度時，至少要 12 N·m 的修正力矩才救得回來；測試發現修正係數超過 5 N·m/度，就會前後晃個不停。現在係數設成 6 N·m/度。修正係數最小要多少 N·m/度？現在的設定該怎麼調？', type: 'dnum', opts: ['調小係數', '調大係數', '不用調'], ans: 0, num: { ans: 3, unit: 'N·m/度' }, hint: '最小的係數 ＝ 需要的力矩 ÷ 傾斜角度。再比比看，現在的 6 有沒有超過會晃的 5。', why: '12 ÷ 4 ＝ 3 N·m/度，比 3 小就救不回來；6 超過 5 會晃，所以要調小，落在 3 到 5 之間。在「救得回來」和「不晃」之間找平衡，這就是設計取捨。' },
     eng: { name: '機器人控制工程師', does: '調控制參數、看感測器資料，讓機器人走得穩又快；常在實驗場陪機器人一起跌倒、重來。' },
-    proof: { ctx: '新情境：AI 模型訓練', q: '訓練 AI 模型時，每一步參數調得太大，誤差一下變大一下變小，一直穩不下來。該怎麼辦？', type: 'choice', opts: ['把每步調小一點', '把資料多收一倍', '把模型再加大些'], ans: 0, why: '和機器人修過頭一樣：每一步修正太大就會來回震盪，把「學習率」調小就能穩下來。' } },
+    proof: { ver: 2, ctx: '新情境：無人機定高飛行', q: '無人機也用同樣的回饋控制，停在固定高度。遇到下沉氣流一直往下壓，高度差 0.5 m 時，至少要多出 2 N 的推力才拉得回來；測試發現修正係數超過 10 N/m，就會上下晃個不停。現在係數設成 3 N/m。修正係數最小要幾 N/m？現在的設定該怎麼調？', type: 'dnum', opts: ['調小係數', '調大係數', '不用調'], ans: 1, num: { ans: 4, tol: 0, unit: 'N/m' }, why: '2 ÷ 0.5 ＝ 4 N/m。現在的 3 比 4 小，推力不夠、拉不回來，要調大，落在 4 到 10 之間。和機器人一樣：修正太小救不回來，太大會晃。' } },
   { id: 'p6', bridge: '衛星常用的頻段有自己的名字，我們算算它的波長有多長。', hall: 'space', pr: 'wave', wt: 'design', img: 'p6',
     title: '衛星和地面通訊，該用哪種頻率的電波？',
     lines: ['低軌衛星網路要傳影片、開視訊，需要很大的頻寬。', '可是頻率選太高，下雨天訊號就容易變差。'],
@@ -289,7 +292,7 @@ const P = [
     formula: '波長 ＝ 光速 ÷ 頻率',
     task: { q: '衛星常用的 Ku 頻段約 12 GHz（1.2×10¹⁰ Hz）。它的波長約幾公分？', type: 'num', ans: 2.5, unit: '公分', hint: '3×10⁸ ÷ 1.2×10¹⁰ 會先得到公尺，換成公分就好。', why: '3×10⁸ ÷ 1.2×10¹⁰ ＝ 0.025 m ＝ 2.5 公分。' },
     eng: { name: '射頻工程師', does: '設計天線和收發電路，量訊號強度與干擾，決定用哪個頻段、怎麼對付下雨造成的衰減。' },
-    proof: { ctx: '新情境：晶片微影的光', q: '晶片廠微影用的光，波長 193 奈米（1.93×10⁻⁷ m）。它的頻率大約是？', type: 'choice', opts: ['約 10¹² Hz', '約 10¹⁵ Hz', '約 10¹⁸ Hz'], ans: 1, why: '3×10⁸ ÷ 1.93×10⁻⁷ ≈ 1.6×10¹⁵ Hz。同一條式子，從衛星電波一路用到紫外光。' } },
+    proof: { ver: 2, ctx: '新情境：晶片微影的光', q: '晶片廠微影常用的一種深紫外光，波長 193 奈米（1.93×10⁻⁷ m），光速 3×10⁸ m/s。它的頻率是幾 Hz？', type: 'num', sci: true, ans: 1.5544e15, tol: 0.05, unit: 'Hz', ansText: '約 1.55×10¹⁵', why: '3×10⁸ ÷ 1.93×10⁻⁷ ≈ 1.55×10¹⁵ Hz。同一條式子，從衛星電波一路用到紫外光。' } },
   { id: 'p7', bridge: '用業界真的在用的光和鏡頭，算算看能畫多細。', hall: 'semi', pr: 'wave', wt: 'design', img: 'p7',
     title: '晶片上的線比光的波長還細，怎麼畫上去？',
     lines: ['晶片的圖案是用光「印」上去的，有點像沖洗照片。', '可是要印的線，比光的波長還細很多。'],
@@ -298,16 +301,16 @@ const P = [
     formula: '最細線寬 ≈ 0.3 × 波長 ÷ NA',
     task: { q: '用 193 nm 的光、NA ＝ 1.35 的鏡頭，最細大約能印幾 nm？', type: 'num', ans: 42.9, unit: 'nm', hint: '0.3 × 193，再除以 1.35，就是答案了。', why: '0.3 × 193 ÷ 1.35 ≈ 43 nm。要更細，就要換波長更短的光。' },
     eng: { name: '微影製程工程師', does: '在無塵室的黃光區調曝光條件、看線寬量測，把每一層圖案印準、印清楚。' },
-    proof: { ctx: '新情境：極紫外光（EUV）', q: '最先進的 EUV 曝光機用 13.5 nm 的光，NA ＝ 0.33。最細大約能印幾 nm？', type: 'num', ans: 12.3, unit: 'nm', why: '0.3 × 13.5 ÷ 0.33 ≈ 12 nm。波長短了十幾倍，線寬也跟著細下來。' } },
+    proof: { ctx: '新情境：極紫外光（EUV）', q: '一款 EUV 曝光機用 13.5 nm 的光，NA ＝ 0.33，式子裡的係數一樣取 0.3。最細大約能印幾 nm？', type: 'num', ans: 12.3, tol: 0.03, unit: 'nm', why: '0.3 × 13.5 ÷ 0.33 ≈ 12 nm。波長短了十幾倍，線寬也跟著細下來。' } },
   { id: 'p8', bridge: '兩個模型的成績單擺在一起，你覺得哪一個比較可信？', hall: 'ai', pr: 'prob', wt: 'read', img: 'p8',
     title: 'AI 看一萬張貓照片學會認貓，是背下來還是找到規律？',
     lines: ['給 AI 看一萬張標好「貓」的照片，它就會認貓了。', '可是，它是真的懂，還是只把答案背起來？'],
     guess: { q: '怎麼知道 AI 不是在背答案？', opts: ['再考訓練過的照片', '拿沒看過的照片考', '問它自己會不會了'], ans: 1, why: '只有拿它沒看過的照片考，才知道它學到的是規律，而不是答案。' },
     explain: ['工程師會把資料分成兩堆：一堆拿來學（訓練），一堆藏起來最後才考（測試）。', '訓練準、測試也準，代表找到規律；訓練很準、測試很差，代表背了答案，叫做過度擬合。'],
     formula: '看落差：訓練分數 − 測試分數',
-    task: { q: '兩個模型：A 訓練 99%、測試 71%；B 訓練 92%、測試 90%。哪個比較可能真的學會？', type: 'choice', opts: ['A 模型比較好', 'B 模型比較好', '兩個都差不多'], ans: 1, hint: '比比看，每個模型的訓練和測試各差了多少。', why: 'A 差了 28 個百分點，是在背答案；B 只差 2 個，才是真的找到規律。' },
+    task: { ver: 2, q: '兩個模型：A 訓練 99%、測試 71%；B 訓練 92%、測試 90%。A 模型的訓練和測試差了幾個百分點？哪個模型比較可能真的學會？', type: 'dnum', opts: ['A 模型', 'B 模型', '差不多'], ans: 1, num: { ans: 28, unit: '個百分點' }, hint: '比比看每個模型的訓練和測試各差了多少：A 是 99 − 71，B 是 92 − 90。', why: 'A 差了 28 個百分點，很可能是在背答案（過度擬合）；B 只差 2 個，比較可能真的找到了規律。' },
     eng: { name: '資料科學家', does: '切資料、設計測試、判讀模型的分數，判斷它是真的學會，還是只在背。' },
-    proof: { ctx: '新情境：你自己準備考試', q: '你用同一本題庫練到 98 分，換一份沒看過的新題目只考 60 分。這最可能代表？', type: 'choice', opts: ['真的學會了規律', '多半是背了答案', '新題目一定出錯'], ans: 1, why: '和 AI 過度擬合一樣：舊題很準、新題很差，代表記住的是答案，不是方法。' } },
+    proof: { ver: 2, ctx: '新情境：你自己準備考試', q: '你用同一本題庫練習，正確率 96%；換一份沒看過、難度差不多的新題目，正確率 62%。兩者差了幾個百分點？這最可能代表？', type: 'dnum', opts: ['真的學會了規律', '多半是背了答案', '新題目比較難'], ans: 1, num: { ans: 34, tol: 0, unit: '個百分點' }, why: '96 − 62 ＝ 34 個百分點。難度差不多，新題目卻差這麼多，多半代表記住的是答案、不是方法，很像 AI 的過度擬合。' } },
   { id: 'p9', bridge: '量子電腦跑了一千次，結果都攤在眼前了。', hall: 'qc', pr: 'prob', wt: 'read', img: 'p9',
     title: '量子電腦同一題跑十次，答案都不一樣，要信哪一個？',
     lines: ['一般電腦同一題算一百次，答案都一樣。', '量子電腦卻會這次 101、下次 011。'],
@@ -316,7 +319,7 @@ const P = [
     formula: '估計機率 ＝ 出現次數 ÷ 總次數',
     task: { q: '同一題跑 1000 次，答案「101」出現 620 次，其他答案都少於 100 次。「101」的估計機率是幾 %？', type: 'num', ans: 62, unit: '%', hint: '620 ÷ 1000，換成百分比就是了。', why: '620 ÷ 1000 ＝ 62%，遠高過其他答案，所以採信 101。' },
     eng: { name: '量子演算法工程師', does: '設計量子程式、決定要跑幾次，再從統計結果判讀哪個答案可信。' },
-    proof: { ctx: '新情境：晶片測試', q: '測試工程師抽測 400 顆晶片，有 352 顆通過。估計良率是幾 %？', type: 'num', ans: 88, unit: '%', why: '352 ÷ 400 ＝ 88%。同樣是用次數的比例估機率。' } },
+    proof: { ctx: '新情境：晶片測試', q: '測試工程師抽測 400 顆晶片，有 352 顆通過。估計良率是幾 %？', type: 'num', ans: 88, tol: 0, unit: '%', why: '352 ÷ 400 ＝ 88%。同樣是用次數的比例估機率。' } },
   { id: 'p10', bridge: '肩膀的馬達撐不撐得住，算一下就知道。', hall: 'robot', pr: 'motion', wt: 'est', img: 'p10',
     title: '人形機器人伸直手臂提 5 公斤，肩膀撐得住嗎？',
     lines: ['人提重物，會自然把手縮回身邊。', '機器人如果伸直手臂提，肩膀的馬達會吃力很多。'],
@@ -325,7 +328,7 @@ const P = [
     formula: '力矩 ＝ 力 × 力臂',
     task: { q: '5 公斤的箱子重約 49 N，手臂伸直時箱子離肩膀 0.6 m。肩膀馬達要出多少 N·m？', type: 'num', ans: 29.4, unit: 'N·m', hint: '力乘上力臂：49 × 0.6。', why: '49 × 0.6 ≈ 29 N·m。馬達如果只出得了 20 N·m，就得改成彎著手提，或換更大的馬達。' },
     eng: { name: '機構工程師', does: '算每個關節要多大的力矩、選馬達和減速機，在重量、力氣和電池續航之間取捨。' },
-    proof: { ctx: '新情境：用扳手鎖螺絲', q: '扳手長 0.25 m，你在末端出 40 N 的力。施在螺絲上的力矩是幾 N·m？', type: 'num', ans: 10, unit: 'N·m', why: '40 × 0.25 ＝ 10 N·m。想更省力，就換長一點的扳手。' } }
+    proof: { ctx: '新情境：用扳手鎖螺絲', q: '扳手長 0.25 m，你在末端出 40 N 的力。施在螺絲上的力矩是幾 N·m？', type: 'num', ans: 10, tol: 0, unit: 'N·m', why: '40 × 0.25 ＝ 10 N·m。想更省力，就換長一點的扳手。' } }
 ];
 const PID = {}; P.forEach(p => { PID[p.id] = p; });
 const BYH = {}; P.forEach(p => { (BYH[p.hall] = BYH[p.hall] || []).push(p.id); });
@@ -354,7 +357,7 @@ const G = [
     why: '晶圓要重複曝光、蝕刻、鍍膜，最多上千道步驟，一層一層疊上去。平均大約 12 週；越先進的製程，步驟越多，要得更久。', more: '所以晶片缺貨的時候沒辦法馬上補：今天多開的產能，一季之後才看得到晶片。' },
   { id: 'g7', hall: 'ai', title: '語音助理要聽懂你說話，會先把聲音變成什麼？', o: ['一張頻譜圖', '一段文字檔', '一串注音符'], a: 0,
     why: '聲音先被切成很短的片段，算出每一段裡各種頻率有多強，排起來就是一張「頻譜圖」。多數語音辨識模型讀的是這張圖。', more: '也因為這樣，原本用來看圖片的方法，可以拿來處理聲音。' },
-  { id: 'g8', hall: 'qc', title: '2025 年的諾貝爾物理獎，頒給四十年前的一個實驗。它證明了什麼？', o: ['電路也有量子行為', '光速其實可以超過', '黑洞真的會蒸發掉'], a: 0,
+  { id: 'g8', hall: 'qc', title: '2025 年的諾貝爾物理獎，頒給四十年前的一個實驗。它證明了什麼？', o: ['電路也有量子行為', '光速其實可以超過', '黑洞確實會蒸發掉'], a: 0,
     why: '1984 到 1985 年，三位科學家在一個拿在手上的超導電路裡，看到整個電路像一顆粒子一樣穿隧，能量一階一階地變。', more: '今天的超導量子位元，就是從這個實驗一路發展出來的。' },
   { id: 'g9', hall: 'space', title: '低軌衛星從你頭頂飛過，一顆大約能連線多久？', o: ['幾分鐘', '幾小時', '一整天'], a: 0,
     why: '它大約 95 分鐘就繞地球一圈，從地平線這一頭飛到那一頭，只要幾分鐘。', more: '所以低軌衛星網路要靠幾千顆衛星接力，地面的天線也得一直換連線的對象。' },
@@ -480,9 +483,17 @@ function fresh() {
 }
 let S;
 function load() { try { const t = localStorage.getItem(KEY); S = t ? Object.assign(fresh(), JSON.parse(t)) : fresh(); } catch (e) { S = fresh(); } }
+/* W8-18：p1、p5、p8（動手算與驗收）、p2、p6（驗收）換成新題。舊版的作答留在 calcOld、proofOld 備查，不當證據；
+   動手算換題的要重做動手算，只換驗收的照新題驗收一次 */
+function migrateP() {
+  S.calcOld = S.calcOld || {}; S.proofOld = S.proofOld || {}; let ch = false;
+  Object.keys(S.calc || {}).forEach(id => { const p = PID[id]; if (p && (S.calc[id].ver || 1) < (p.task.ver || 1)) { S.calcOld[id] = S.calc[id]; delete S.calc[id]; delete S.proof[id]; ch = true; } });
+  Object.keys(S.proof || {}).forEach(id => { const p = PID[id]; if (p && (S.proof[id].ver || 1) < (p.proof.ver || 1)) { S.proofOld[id] = S.proof[id]; delete S.proof[id]; ch = true; } });
+  if (ch) save();
+}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function ev(type, data) { S.events.push({ t: Date.now(), day: S.day, type, ...(data || {}) }); if (S.events.length > 600) S.events.shift(); save(); }
-load();
+load(); migrateP();
 
 const app = document.getElementById('app');
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -504,15 +515,20 @@ const say = (html, av) => `<div class="say"><div class="av">${av || LIGHT()}</di
 const img = (k, alt) => `<img src="${IMG(k)}" alt="${esc(alt || '')}" onerror="this.style.visibility='hidden'">`;
 
 const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹⁻';
-function parseNum(v) {
-  let t = String(v).trim().replace(/[，,\s]/g, '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, c => '0123456789-'[SUP.indexOf(c)]).replace(/．/g, '.').replace(/[－−]/g, '-');
-  t = t.replace(/[×xX*]10\^?/, 'e').replace(/[%％]$/, '');
-  return parseFloat(t);
+/* 數字：解析與判分照引擎（W8-5、第 3 節）。動手算是練習（沒有 tol 用 0.10）；隔天驗收讀每題的 tol */
+function parseNum(v) { const p = NE.parseNumber(String(v)); return p.format_error ? NaN : p.value; }
+function numGrade(v, item, pool) { return NE.gradeNumericCell(String(v), { answer: item.ans, tol: item.tol, unit: item.unit, traps: item.traps || [] }, pool); }
+const FMT_MSG = g => g.error === 'percent_in_non_percent_cell' ? '這一格的單位不是 %，不用打 %。再填一次（不算一次作答）' : '看不懂這個數字的寫法，再填一次（不算一次作答）。可以寫 1.2×10^9、-3.5、1,024';
+/* W8-18：決策＋數字依據（type 'dnum'：選一個決策、填一個數字，兩個都對才算對）；sci 加一格 ×10 的指數 */
+const numSpec = it => it.type === 'dnum' ? it.num : it;
+const ansText = it => { const n = numSpec(it), num = `${n.ansText || n.ans} ${n.unit}`; return it.type === 'choice' ? `「${it.opts[it.ans]}」` : it.type === 'dnum' ? `「${it.opts[it.ans]}」，${num}` : num; };
+function numBox(id, it, val, closed) {
+  const n = numSpec(it), v = val == null ? {} : typeof val === 'object' ? val : { m: val };
+  return `<div class="numrow"><input id="${id}" inputmode="decimal" placeholder="你的答案" ${closed ? 'disabled' : ''} value="${v.m != null ? esc(v.m) : ''}">${it.sci || n.sci ? `<span>×10^</span><input id="${id}e" class="exp" inputmode="numeric" placeholder="指數" ${closed ? 'disabled' : ''} value="${v.e != null ? esc(v.e) : ''}">` : ''}<span>${n.unit}</span></div>`;
 }
-function numOk(v, ans, unit) {
-  let x = parseNum(v); if (!isFinite(x)) return false;
-  if (unit === '%' && ans > 1 && x > 0 && x <= 1) x *= 100;
-  return Math.abs(x - ans) <= Math.abs(ans) * 0.1;
+function readNum(id) { const m = (document.getElementById(id) || {}).value || '', e = ((document.getElementById(id + 'e') || {}).value || '').trim(); return { m, e, raw: e ? `${m.trim()}×10^${e}` : m }; }
+function decBtns(it, act, pick, closed, wrong) {
+  return `<p class="dlab">先選：</p><div class="opts">${it.opts.map((o, i) => `<button class="opt ${pick === i && !closed ? 'sel' : ''} ${closed && i === it.ans ? 'ok' : ''} ${closed && wrong && pick === i && i !== it.ans ? 'bad' : ''}" data-a="${act}" data-i="${i}" ${closed ? 'disabled' : ''}>${o}</button>`).join('')}</div><p class="dlab">再填數字依據：</p>`;
 }
 function unitSlip(v, ans) {
   const x = parseNum(v); if (!isFinite(x) || !x) return false;
@@ -553,7 +569,7 @@ function probe() {
     h += `<button class="btn" data-a="next" ${d.guess == null || d.conf == null ? 'disabled' : ''}>一起看看為什麼</button>`;
   } else {
     const right = d.guess === p.guess.ans;
-    const cal = !right && d.conf === 2 ? '<br><b>你原本很有把握，結果出乎意料。這樣的一刻，往往最記得住。</b>' : right && d.conf === 0 ? '<br><b>這次是猜中的，往下看完，下次你就能說出為什麼。</b>' : '';
+    const cal = !right && d.conf === 2 ? '<br><b>你原本很有把握，結果出乎意料。這樣的一刻，往往最難忘。</b>' : right && d.conf === 0 ? '<br><b>這次是猜中的，往下看完，下次你就能說出為什麼。</b>' : '';
     h += `<div class="msg ${right ? 'ok' : 'info'} step" data-anchor="s1">${right ? '猜對了！' : '其實是「' + p.guess.opts[p.guess.ans] + '」。'}${p.guess.why}${cal}</div>`;
     h += `<div class="sec-h">原來是這樣</div><div class="card step">${p.explain.map(l => `<p>${l}</p>`).join('')}${hs ? `<div class="fbox">${p.formula}</div>` : ''}</div>`;
     h += `<div class="sec-h">這個現象，有人每天都在處理</div>`;
@@ -646,19 +662,27 @@ function evidence(h, sc) {
 }
 
 /* ================= 做得來：拿卡後的動手算與隔天驗收 ================= */
+/* 序章驗收能不能當證據：三選一不進任何證據（規則 9）。W8-18 之後十題都是填數字或決策＋數字依據 */
+const proofEv = id => PID[id].proof.type !== 'choice';
 function can(h) {
   const ids = BYH[h], tried = ids.filter(id => S.calc[id] && S.calc[id].fin);
   if (!tried.length) return { k: 'none', t: '還沒動手算' };
   const got = tried.filter(id => S.proof[id]);
   if (!got.length) return { k: 'wait', t: '待驗收' };
-  const ok = got.filter(id => S.proof[id].ok).length;
-  if (ok === ids.length) return { k: 'yes', t: '做得來' };
-  if (ok > 0) return { k: 'half', t: '做得來一半' };
-  return got.length === tried.length ? { k: 'retry', t: '再練一次' } : { k: 'wait', t: '待驗收' };
+  if (ids.every(id => proofEv(id) && S.proof[id] && S.proof[id].ok)) return { k: 'yes', t: '做得來' };
+  /* P-2：每題一次機會，沒過不重驗；P-3：不出現「做得來一半」 */
+  if (got.some(id => proofEv(id) && !S.proof[id].ok)) return { k: 'retry', t: '再練一次' };
+  if (got.length < ids.length) return { k: 'wait', t: '待驗收' };
+  return { k: 'nonev', t: '驗收題更新中' };
 }
-/* 做得來的證據：隔天驗收至少通過一題，或在館內至少一個單元做到「真的會」 */
-const able = h => BYH[h].some(id => S.proof[id] && S.proof[id].ok) || ((fs => !!(fs && fs.sure))(hallStats(h)));
-const tagCan = c => `<span class="tag" style="background:${c.k === 'yes' ? 'var(--teal-bg)' : c.k === 'half' ? 'var(--amber-bg)' : '#eef0f3'};color:${c.k === 'yes' ? 'var(--teal)' : c.k === 'half' ? 'var(--amber)' : 'var(--muted)'}">${c.k === 'yes' || c.k === 'half' ? '✓ ' : ''}${c.t}</span>`;
+/* 做得來的證據（2.6）：
+   D-2 序章路徑＝同一館兩題動手算，隔天驗收都做對（三選一不算）；
+   D-1 館內路徑＝同一單元至少兩件事七天後做對，其中一件是算得出；
+   D-4 牆、金環、每日一猜都不算 */
+const d2ok = h => BYH[h].every(id => proofEv(id) && S.proof[id] && S.proof[id].ok);
+const d1ok = h => !!((hallStats(h) || {}).d1 || []).length;
+const able = h => d2ok(h) || d1ok(h);
+const tagCan = c => `<span class="tag" style="background:${c.k === 'yes' ? 'var(--teal-bg)' : '#eef0f3'};color:${c.k === 'yes' ? 'var(--teal)' : 'var(--muted)'}">${c.k === 'yes' ? '✓ ' : ''}${c.t}</span>`;
 function calcTodo(h) { const hs = h ? [h] : cardHalls().length ? cardHalls() : S.card ? S.card.rank.slice(0, 2) : []; return hs.flatMap(x => BYH[x]).filter(id => !(S.calc[id] && S.calc[id].fin)); }
 function dueProofs() { return Object.keys(S.calc).filter(id => S.calc[id].fin && S.calc[id].day < S.day && !S.proof[id]); }
 let calcQ = [], ci = 0;
@@ -668,11 +692,11 @@ function calcView() {
   if (ci >= calcQ.length) {
     const hh = [...new Set(calcQ.map(id => PID[id].hall))].map(h => HALLS[h].short).join('、');
     app.innerHTML = `<div class="top"><button class="back" data-a="hub">‹</button><span class="ttl">動手算完成</span></div><div class="pad">
-      ${say(`${hh}的 ${calcQ.length} 題都做完了。明天回來，我們換個情境、不給提示再試一次；通過的領域，偏好卡上就會蓋上「做得來」。`)}
+      ${say(`${hh}的 ${calcQ.length} 題都做完了。明天回來，我們換個情境、不給提示再試一次；兩題都通過的領域，偏好卡上就會蓋上「做得來」。`)}
       <button class="btn" data-a="pcard" data-h="">回我的偏好卡</button><button class="btn sec" data-a="hub">回主頁</button></div>`;
     return;
   }
-  const id = calcQ[ci], p = PID[id], st = S.calc[id] || (S.calc[id] = { tries: 0, hint: false, ok: null, first: null });
+  const id = calcQ[ci], p = PID[id], st = S.calc[id] || (S.calc[id] = { tries: 0, hint: false, ok: null, first: null, ver: p.task.ver || 1 });
   let h = `<div class="top"><button class="back" data-a="hub">‹</button><span class="ttl">動手算 ${ci + 1}／${calcQ.length}</span><span class="chip" style="background:${HALLS[p.hall].color}22;color:${HALLS[p.hall].color}">${HALLS[p.hall].short}</span></div><div class="pad">`;
   h += `<p class="muted" style="margin:4px 0">還記得這一關嗎？</p><h2 style="margin-top:2px">${esc(p.title)}</h2><div class="card">${p.explain.slice(-1).map(l => `<p>${l}</p>`).join('')}${hs ? `<div class="fbox">${p.formula}</div>` : ''}</div>`;
   h += taskBlock(p, st, hs) + '</div>';
@@ -684,26 +708,29 @@ function taskBlock(p, st, hs) {
   if (!hs && !st.hint) h += `<p class="muted">式子這次留給你自己想，卡住的話，提示就在下面。</p>`;
   const closed = st.ok !== null;
   if (t.type === 'choice') h += `<div class="opts">${t.opts.map((o, i) => `<button class="opt ${closed && i === t.ans ? 'ok' : ''} ${st.last === i && st.ok === false && i !== t.ans ? 'bad' : ''}" data-a="tans" data-i="${i}" ${closed ? 'disabled' : ''}>${o}</button>`).join('')}</div>`;
-  else h += `<div class="numrow"><input id="tnum" inputmode="decimal" placeholder="你的答案" ${closed ? 'disabled' : ''} value="${st.lastv != null ? esc(st.lastv) : ''}"><span>${t.unit}</span></div>${closed ? '' : '<button class="btn" data-a="tnum">看看對不對</button>'}`;
-  if (st.slip && st.ok === null) h += `<div class="msg info">數字很接近了，只是差了好幾個十倍。單位換成「${t.unit}」了嗎？這次不算。</div>`;
+  else if (t.type === 'dnum') h += decBtns(t, 'tdpick', st.pick, closed, st.ok === false) + numBox('tnum', t, st.lastv, closed) + (closed ? '' : '<button class="btn" data-a="tdnum">看看對不對</button>');
+  else h += numBox('tnum', t, st.lastv, closed) + (closed ? '' : '<button class="btn" data-a="tnum">看看對不對</button>');
+  if (st.fmt && st.ok === null) h += `<div class="msg info">${st.fmt}</div>`;
+  else if (st.need && st.ok === null) h += `<div class="msg info">${st.need}</div>`;
+  else if (st.slip && st.ok === null) h += `<div class="msg info">數字很接近了，只是差了好幾個十倍。單位換成「${numSpec(t).unit}」了嗎？這次不算。</div>`;
   else if (st.tries === 1 && st.ok === null) h += `<div class="msg bad">還差一點。再想想看？回頭看一眼上面的說明也可以。</div>`;
   if (st.hint) h += `<div class="msg info">${!hs ? '公式：' + p.formula + '<br>' : ''}${t.hint}</div>`;
   else if (!closed) h += `<button class="btn sec" data-a="hint">給我一點提示</button>`;
-  if (closed) h += `<div class="msg ${st.ok ? 'ok' : 'bad'}">${st.ok ? '答對了！' : '這題的答案是 ' + (t.type === 'num' ? t.ans + ' ' + t.unit : '「' + t.opts[t.ans] + '」') + '，我們一起看一下：'}${t.why}</div>`;
+  if (closed) h += `<div class="msg ${st.ok ? 'ok' : 'bad'}">${st.ok ? '答對了！' : '這題的答案是 ' + ansText(t) + '，我們一起看一下：'}${t.why}</div>`;
   h += '</div>';
-  if (closed) h += `<div class="eng"><b>${p.eng.name}</b><p style="margin:6px 0 0">你剛剛算的，就是他們工作裡真的會遇到的事。</p></div><button class="btn" data-a="cnext">${ci + 1 < calcQ.length ? '下一題' : '做完了'}</button>`;
+  if (closed) h += `<div class="eng"><b>${p.eng.name}</b><p style="margin:6px 0 0">你剛剛算的，就是他們工作裡實際會遇到的事。</p></div><button class="btn" data-a="cnext">${ci + 1 < calcQ.length ? '下一題' : '做完了'}</button>`;
   return h;
 }
 function answerTask(ok, raw) {
   const id = calcQ[ci], st = S.calc[id];
   st.tries++; st.lastv = raw;
-  if (st.first === null) st.first = ok;
+  if (st.first === null) { st.first = ok; st.h1 = !!st.hint; }
   if (ok) { st.ok = true; sfx('X03', .3); } else if (st.tries >= 2) st.ok = false;
   if (st.ok !== null) { st.fin = true; st.day = S.day; }
-  ev('task', { id, ok, tries: st.tries, hint: st.hint });
+  ev('task', { id, ok, tries: st.tries, hint: st.hint, ver: st.ver || 1 });
   save(); calcView();
 }
-let pq = [], pqi = 0, pslip = null, stampBefore = {};
+let pq = [], pqi = 0, stampBefore = {}, ppick = null;
 function startProof() { pq = dueProofs(); pqi = 0; stampBefore = Object.fromEntries(HIDS.map(h => [h, able(h)])); go('proof'); }
 function proofView() {
   if (pqi >= pq.length) {
@@ -720,11 +747,12 @@ function proofView() {
   let h = `<div class="top"><button class="back" data-a="hub">‹</button><span class="ttl">驗收 ${pqi + 1}／${pq.length}</span><span class="chip">不給提示</span></div><div class="pad">`;
   h += `<p class="muted">還記得「${PR[p.pr]}」那題嗎？換個地方用用看。</p><span class="tag" style="background:var(--blue-bg);color:var(--blue)">${pr.ctx}</span><p class="q" style="margin-top:10px">${pr.q}</p>`;
   if (pr.type === 'choice') h += `<div class="opts">${pr.opts.map((o, i) => `<button class="opt ${r && i === pr.ans ? 'ok' : ''} ${r && r.v === i && !r.ok ? 'bad' : ''}" data-a="pans" data-i="${i}" ${r ? 'disabled' : ''}>${o}</button>`).join('')}</div>`;
-  else h += `<div class="numrow"><input id="pnum" inputmode="decimal" placeholder="你的答案" ${r ? 'disabled value="' + esc(r.v) + '"' : ''}><span>${pr.unit}</span></div>${r ? '' : '<div id="pmsg" class="muted"></div><button class="btn" data-a="pnum">看看對不對</button>'}`;
-  if (r) h += `<div class="msg ${r.ok ? 'ok' : 'bad'}">${r.ok ? '答對了，這個你做得來。' : '這題是 ' + (pr.type === 'num' ? pr.ans + ' ' + pr.unit : '「' + pr.opts[pr.ans] + '」') + '。'}${pr.why}</div><button class="btn" data-a="pnext">${pqi + 1 < pq.length ? '下一題吧' : '看看結果'}</button>`;
+  else if (pr.type === 'dnum') h += decBtns(pr, 'pdpick', r ? r.pick : ppick, !!r, r && !r.ok) + numBox('pnum', pr, r ? r.v : null, !!r) + (r ? '' : '<div id="pmsg" class="muted"></div><button class="btn" data-a="pdnum">看看對不對</button>');
+  else h += numBox('pnum', pr, r ? r.v : null, !!r) + (r ? '' : '<div id="pmsg" class="muted"></div><button class="btn" data-a="pnum">看看對不對</button>');
+  if (r) h += `<div class="msg ${r.ok ? 'ok' : 'bad'}">${r.ok ? '答對了，這個你做得來。' : '這題是 ' + ansText(pr) + '。'}${pr.why}</div><button class="btn" data-a="pnext">${pqi + 1 < pq.length ? '下一題吧' : '看看結果'}</button>`;
   app.innerHTML = h + '</div>';
 }
-function answerProof(ok, v) { if (ok) sfx('X03', .3); const id = pq[pqi]; S.proof[id] = { ok, v, day: S.day }; ev('proof', { id, ok }); save(); proofView(); }
+function answerProof(ok, v, pick) { if (ok) sfx('X03', .3); const id = pq[pqi], ver = PID[id].proof.ver || 1; S.proof[id] = { ok, v, day: S.day, ver }; if (pick != null) S.proof[id].pick = pick; ppick = null; ev('proof', { id, ok, ver }); save(); proofView(); }
 
 
 /* ================= 每日一猜 ================= */
@@ -886,7 +914,7 @@ function hallBlock(h, compact) {
   if (compact) return b;
   b += `<div class="sec-h">代表人物</div><p><b>科學家・${H.sci.name}</b><br>${H.sci.line}</p><p><b>${H.who.tag}・${H.who.name}</b><br>${H.who.line}</p>`;
   b += `<div class="sec-h">在這一館，你會當到的工程師</div>${H.jobs.map(j => `<p style="margin:4px 0">・${j}</p>`).join('')}`;
-  b += `<div class="sec-h">做得來</div><p>${tagCan(c)}　${c.k === 'none' ? '先動手算兩題，明天換個情境、不給提示驗收，通過就蓋章。' : c.k === 'wait' ? (dueProofs().some(id => PID[id].hall === h) ? '驗收已經可以做了。' : '明天回來驗收，換了情境、不給提示。') : c.k === 'retry' ? '這次沒過，進館之後還有機會再試。' : '隔天驗收通過，這一章是你自己做出來的。'}</p>`;
+  b += `<div class="sec-h">做得來</div><p>${tagCan(c)}　${c.k === 'none' ? '先動手算兩題，明天換個情境、不給提示驗收，兩題都通過就蓋章。' : c.k === 'wait' ? (dueProofs().some(id => PID[id].hall === h) ? '驗收已經可以做了。' : '明天回來驗收，換了情境、不給提示。') : c.k === 'retry' ? '這次沒過。序章的驗收每題只有一次；進館之後，在同一個單元把兩件事做到七天後做對，一樣算數。' : c.k === 'nonev' ? '這一館有一題驗收題正在更新，暫時不算；進館之後，在同一個單元把兩件事做到七天後做對，一樣算數。' : '兩題隔天驗收都做對，這一章是你自己做出來的。'}</p>`;
   if (todo) b += `<button class="btn sec" data-a="calc" data-h="${h}">動手算 ${todo} 題（約 ${todo * 3} 分鐘）</button>`;
   return b;
 }
@@ -921,23 +949,24 @@ function dirView() {
     const r = S.rounds, h0 = S.dirH || rank[0], two = r.length >= 2 && r.slice(-2).every(x => x.top === h0) && cardHalls().includes(h0), ok = able(h0), n = nGuess();
     const row = (on, t) => `<p class="chk ${on ? 'on' : ''}">${on ? '✓' : '○'}　${t}</p>`;
     h += say('方向卡要兩件事都成立才會出來：興趣穩定，而且做得來有證據。');
-    h += `<div class="card">${row(n >= 10, `每日一猜累積滿兩輪（10 題）：目前 ${n} 題`)}${row(two, `連續兩輪，排第一的都是同一個領域${S.card ? '，而且它在你的偏好卡上' : ''}`)}${row(ok, `這個領域動手算後隔天驗收至少通過一題，或在館內有一個單元做到「真的會」${h0 ? `（${HALLS[h0].short}：${can(h0).t}）` : ''}`)}</div>`;
+    h += `<div class="card">${row(n >= 10, `每日一猜累積滿兩輪（10 題）：目前 ${n} 題`)}${row(two, `連續兩輪，排第一的都是同一個領域${S.card ? '，而且它在你的偏好卡上' : ''}`)}${row(ok, `這個領域的兩題動手算，隔天換情境、不提示都做對；或在館內同一個單元，有兩件事隔了七天也自己做對（其中一件是算得出）${h0 ? `（${HALLS[h0].short}：${can(h0).t}）` : ''}`)}</div>`;
     if (S.dirState === 'gap' && calcTodo(h0).length) h += `<button class="btn" data-a="calc" data-h="${h0}">動手算${HALLS[h0].short}的題</button>`;
-    else if (S.dirState === 'gap' && h0 && can(h0).k === 'retry' && HALLS[h0].open) h += `<button class="btn" data-a="hall" data-h="${h0}">去${HALLS[h0].name}，做到「真的會」</button>`;
+    else if (S.dirState === 'gap' && h0 && ['retry', 'nonev'].includes(can(h0).k) && HALLS[h0].open) h += `<button class="btn" data-a="hall" data-h="${h0}">去${HALLS[h0].name}，把一個單元做到七天後做對</button>`;
     h += `<button class="btn sec" data-a="hub">回主頁</button></div>`;
     app.innerHTML = h; return;
   }
   if (!D.seen) { D.seen = true; save(); }
   const H = HALLS[D.h], R = { I: Object.fromEntries(HIDS.map(x => [x, sc.hall[x].I])) }, maxI = Math.max(...HIDS.map(x => R.I[x]), 0.01);
-  const okP = BYH[D.h].filter(id => S.proof[id] && S.proof[id].ok);
+  const okP = BYH[D.h].filter(id => proofEv(id) && S.proof[id] && S.proof[id].ok), fsD = hallStats(D.h), d1n = ((fsD || {}).d1 || []).length;
   h += `<div class="pcardx" style="border-color:${H.color}"><div class="pchead">${tile(H.atom, H.color, 'pop sm')}<div><p class="pctype">「${H.atom} ${NICK[D.wt]}」</p><p class="muted" style="margin:0">${H.short} × ${WT[D.wt]}・第 ${D.day + 1} 天</p></div></div></div>`;
-  h += `<div class="card"><dl class="clue"><dt>有興趣</dt><dd>${H.short}</dd><dt>做得來</dt><dd>${tagCan(can(D.h))}</dd></dl>
+  h += `<div class="card"><dl class="clue"><dt>有興趣</dt><dd>${H.short}</dd><dt>做得來</dt><dd>${tagCan(d2ok(D.h) ? can(D.h) : { k: 'yes', t: '做得來（館內）' })}</dd></dl>
     <p style="margin:10px 0 4px">・最近兩輪每日一猜，排第一的都是${H.short}</p>${evidence(D.h, sc).map(e => `<p style="margin:4px 0">・${e}</p>`).join('')}
-    ${okP.map(id => `<p style="margin:4px 0">・隔天驗收：換到「${PID[id].proof.ctx.replace(/^新情境：/, '')}」的情境，不給提示答對</p>`).join('')}</div>`;
-  h += `<div class="sec-h">下一步</div><div class="card"><p style="margin:0">${H.open ? `去${H.name}，從入門單元開始。每個單元做到「真的會」，就能挑戰它的極限關。` : `${H.name}還在準備中，先看看它在做什麼；開放時會提醒你。`}</p></div>`;
+    ${okP.map(id => `<p style="margin:4px 0">・隔天驗收：換到「${PID[id].proof.ctx.replace(/^新情境：/, '')}」的情境，不給提示答對</p>`).join('')}
+    ${d1n ? `<p style="margin:4px 0">・在${H.name}${d1n > 1 ? `的 ${d1n} 個單元` : '有一個單元'}，有兩件事隔了七天、換情境、不提示，也自己做對（其中一件是算得出）</p>` : ''}</div>`;
+  h += `<div class="sec-h">下一步</div><div class="card"><p style="margin:0">${H.open ? `去${H.name}，從入門單元開始。做完一個單元的工作，就能去碰那一行的牆；每件事隔了一天、七天、一個月，換情境、不提示也自己做對，會記在學習證明上。` : `${H.name}還在準備中，先看看它在做什麼；開放時會提醒你。`}</p></div>`;
   if (H.open) h += `<button class="btn" data-a="hall" data-h="${D.h}">去${H.name}</button>`;
   const q = { yy: [], ny: [], yn: [], nn: [] };
-  HIDS.forEach(x => { const want = R.I[x] / maxI >= 0.6, c = can(x), ok = c.k === 'yes' || c.k === 'half'; q[(ok ? 'y' : 'n') + (want ? 'y' : 'n')].push(x); });
+  HIDS.forEach(x => { const want = R.I[x] / maxI >= 0.6, ok = able(x); q[(ok ? 'y' : 'n') + (want ? 'y' : 'n')].push(x); });
   const pills = a => a.map(x => `<span class="pill" style="background:${HALLS[x].color}">${HALLS[x].short}</span>`).join('');
   h += `<div class="sec-h">五館的位置</div><p class="muted">直的看「想探索」，橫的看「做得來」。我只是把五館放進格子，怎麼解讀交給你。</p>
     <div class="quad"><span class="ylab">想探索 ↑</span>
@@ -960,29 +989,35 @@ function hallStats(h) {
     const keys = Object.keys(localStorage).filter(k => re.test(k)).sort((a, b) => parseInt(b.split('.v')[1]) - parseInt(a.split('.v')[1]));
     if (!keys.length) return null;
     const F = JSON.parse(localStorage.getItem(keys[0])), need = F.group === 'u' ? ['A', 'B', 'C', 'D'] : ['A', 'B', 'C'];
-    const us = Object.values(F.units || {}), st = us.filter(u => u.started).length, sure = us.filter(u => u.started && u.tg && Math.min(...need.map(x => u.tg[x] || 0)) >= 3).length;
-    const medal = us.filter(u => u.frontier && u.frontier.best).length;
-    return { st, sure, medal };
+    const ES = (F.eng && F.eng.es) || {}, lv = (uid, x) => (ES[uid + '.' + x] || {}).level || 0;
+    const us = Object.entries(F.units || {}), st = us.filter(([, u]) => u.started).length;
+    /* 每件事都隔天做對的單元數；D-1：同一單元至少兩件事七天後做對，其中一件是算得出（B） */
+    const next = us.filter(([id, u]) => u.started && need.every(x => lv(id, x) >= 1)).length;
+    const d1 = us.filter(([id]) => { const ok = ['A', 'B', 'C', 'D'].filter(x => lv(id, x) >= 2); return ok.length >= 2 && ok.includes('B'); }).map(([id]) => id);
+    const medal = us.filter(([, u]) => u.frontier && u.frontier.best).length;
+    return { st, next, d1, medal };
   } catch (e) { return null; }
 }
 function todo() {
   const out = [], n = nDone(), due = dueProofs(), dl = dailyList();
-  if (due.length) out.push({ a: 'proof', t: `昨天動手算的 ${due.length} 題，今天換個情境驗收，不給提示。通過的領域會蓋上「做得來」。`, b: '去驗收' });
+  if (due.length) out.push({ a: 'proof', t: `昨天動手算的 ${due.length} 題，今天換個情境驗收，不給提示。同一個領域兩題都通過，會蓋上「做得來」。`, b: '去驗收' });
   if (dl.length) { const x = dl.find(y => y.k === 0) || dl[0]; out.push({ a: 'gdaily', k: x.k, t: x.k ? `${x.k === 1 ? '昨天' : '前天'}的現象還沒猜，要補一下嗎？` : '今天的現象來了，憑直覺猜一下就好，不到一分鐘。', b: KLAB[x.k] }); }
   if (n >= 10 && !(S.mw && S.mw.best)) out.unshift({ a: 'mwall', t: '十關走完了。阿光有一道自己過不去的牆，想讓你試試：兩分鐘，不給提示。', b: '碰一道牆' });
   const nc = S.cards.find(x => !x.seen); if (nc) out.push({ a: 'pcard', h: nc.h, t: `你對${HALLS[nc.h].short}是真的有興趣，多了一張新的偏好卡。`, b: '看新的偏好卡' });
   if (S.tryout && !S.tryout.done) out.push({ a: 'tryout', t: `最近的每日一猜裡，你對${HALLS[S.tryout.h].short}的現象特別有感。加碼一題，看看是不是真的喜歡？`, b: '加碼一題' });
   if (S.dir && !S.dir.seen) out.push({ a: 'dir', t: '你的方向卡出來了：興趣穩定，也通過了驗收。', b: '看方向卡' });
   else if (!S.dir && S.dirState === 'gap' && S.dirH) { const x = S.dirH, H = HALLS[x], lead = `${H.short}連續兩輪都排第一，差一步：`;
-    if (calcTodo(x).length) out.push({ a: 'calc', h: x, t: lead + '動手算兩題，隔天驗收通過，方向卡就出來了。', b: '動手算' });
-    else if (can(x).k === 'retry' && H.open) out.push({ a: 'hall', h: x, t: lead + `這次驗收沒過，到${H.name}把一個單元做到「真的會」，方向卡一樣會出來。`, b: `去${H.name}` });
-    else if (!due.length) out.push({ a: 'dir', t: lead + '隔天的驗收通過，方向卡就出來了。', b: '看看條件' }); }
+    if (calcTodo(x).length) out.push({ a: 'calc', h: x, t: lead + '動手算兩題，隔天驗收都通過，方向卡就出來了。', b: '動手算' });
+    else if (['retry', 'nonev'].includes(can(x).k) && H.open) out.push({ a: 'hall', h: x, t: lead + `${can(x).k === 'retry' ? '這次驗收沒過，' : ''}到${H.name}，在同一個單元把兩件事做到七天後做對（其中一件是算得出），方向卡一樣會出來。`, b: `去${H.name}` });
+    else if (!due.length) out.push({ a: 'dir', t: lead + '兩題隔天的驗收都通過，方向卡就出來了。', b: '看看條件' }); }
   if (n < 10) out.push({ a: 'cont', t: n ? `十關還差 ${10 - n} 關，要從第 ${n + 1} 關接著做嗎？` : '十個現象，每關一、兩分鐘。走完就拿到你的偏好卡。', b: n ? '接著做' : '開始第一關' });
   else if (S.card && cardHalls().length && calcTodo().length && !due.length) out.push({ a: 'calc', t: `偏好卡上的領域還有 ${calcTodo().length} 題動手算。做完，明天驗收就能蓋章。`, b: '動手算' });
-  HIDS.forEach(h => { const fs = hallStats(h); if (fs && fs.st) out.push({ a: 'hall', h, t: `你在${HALLS[h].name}：開始 ${fs.st} 個單元，真的會 ${fs.sure} 個，徽章 ${fs.medal} 枚。${fs.st > fs.sure ? '做完一個單元的工作，就能去碰那一行的牆；靠自己碰到，徽章會多一圈金環。' : '下一個單元等你開始。'}`, b: `回${HALLS[h].name}` }); });
+  HIDS.forEach(h => { const fs = hallStats(h); if (fs && fs.st) out.push({ a: 'hall', h, t: `你在${HALLS[h].name}：開始 ${fs.st} 個單元，每件事都隔天做對的 ${fs.next} 個，徽章 ${fs.medal} 枚。${fs.st > fs.next ? '做完一個單元的工作，就能去碰那一行的牆；靠自己碰到，徽章會多一圈金環。' : '下一個單元等你開始。'}`, b: `回${HALLS[h].name}` }); });
   return out;
 }
 function hub() {
+  /* 館內路徑（D-1）在館裡達成時，回到主頁就檢查一次 */
+  if (!S.dir && S.dirState === 'gap' && S.dirH) { dirCheck(S.dirH); if (S.dir) save(); }
   const n = nDone(), T = todo(), R = S.card;
   const nt = S.notify && S.notify !== 'off' && S.day > 0 && S.notifSeen !== S.day ? dailyList().find(x => x.k === 0) : null;
   let h = `<div class="top"><span class="ttl">NOUS 科學系列・序章</span><span class="chip">${LOC.short[S.group === 'u' ? 'u' : 'hs']}</span></div><div class="pad">`;
@@ -1018,7 +1053,7 @@ const mwSteps = v => [
     q: `下一代晶片要 ${v.T} nm 的線。下面三條路，照這條規則，哪一條走得通？`,
     opts: ['把光調亮十倍，其他都不變', `換一種液體，NA 提高到 ${v.B}`, '換成 13.5 nm 的光，NA 0.33'],
     tool: `規則裡只有波長和 NA。把每個選項的數字代進去，看誰小於 ${v.T} nm；規則裡沒有的量，改了也沒用。`,
-    why: `調亮沒有用，規則裡沒有亮度。NA ${v.B}：${v.lam} ÷ ${(4 * v.B).toFixed(1)} ≈ ${(v.lam / (4 * v.B)).toFixed(0)} nm，不夠。13.5 nm 的光：13.5 ÷ 1.32 ≈ 10.2 nm，夠了。` }
+    why: `調亮沒有用，規則裡沒有亮度。NA ${v.B}：${v.lam} ÷ ${(4 * v.B).toFixed(1)} ≈ ${(v.lam / (4 * v.B)).toFixed(0)} nm，不夠。13.5 nm 的光：13.5 ÷ 1.32 ≈ 10.2 nm，照這條規則夠了。不過這是理論上的最細：實際的機台，NA 0.33 大約印到 13 nm，要更細，產線還得再想辦法。進半導體館，你會親手算到。` }
 ];
 function mwOpen(again) { mw = { v: ((S.mw && S.mw.tries) || 0) % MW.length, i: 0, res: [], phase: again ? 'q' : 'intro', tool: false, t0: Date.now() }; ev(again ? 'mwall_retry' : 'mwall_open', { v: mw.v }); go('mwall'); }
 function mwCalc(s) { s = String(s).replace(/[×xX＊]/g, '*').replace(/[÷／]/g, '/').replace(/[（]/g, '(').replace(/[）]/g, ')').replace(/\s/g, ''); if (!s || !/^[0-9.+\-*/()]+$/.test(s)) return ''; try { const r = Function('"use strict";return (' + s + ')')(); return isFinite(r) ? '＝ ' + (+r.toFixed(2)) : ''; } catch (e) { return ''; } }
@@ -1090,7 +1125,7 @@ function halls() {
   const R = S.card, order = R ? R.rank : HIDS, maxI = R ? Math.max(...HIDS.map(h => R.I[h]), 0.01) : 1;
   app.innerHTML = `<div class="top"><button class="back" data-a="hub">‹</button><span class="ttl">NOUS 科學系列：五館</span></div><div class="pad">
     <p class="muted">${R ? '依你的線索強度排序。' : ''}每一館都從一位工程師的一天開始。</p>
-    ${order.map(h => { const H = HALLS[h], fs = hallStats(h); return `<button class="hcard" data-a="hall" data-h="${h}"><span class="orbs">${hallOrb(h, 56)}</span><span><b>${H.name}</b>　<span class="tag" style="background:${H.open ? 'var(--teal-bg)' : '#eef0f3'};color:${H.open ? 'var(--teal)' : 'var(--muted)'}">${H.open ? '已開放' : '即將開放'}</span><br><span class="muted">${H.apps.join('・')}</span>${R ? `<span class="bars"><span class="r" style="grid-template-columns:56px minmax(0,1fr)"><span class="muted">線索</span><span class="t"><i style="width:${Math.round(R.I[h] / maxI * 100)}%;background:${H.color}"></i></span></span></span>` : ''}${fs && fs.st ? `<br><span class="muted">已開始 ${fs.st} 個單元，真的會 ${fs.sure} 個</span>` : ''}</span></button>`; }).join('')}
+    ${order.map(h => { const H = HALLS[h], fs = hallStats(h); return `<button class="hcard" data-a="hall" data-h="${h}"><span class="orbs">${hallOrb(h, 56)}</span><span><b>${H.name}</b>　<span class="tag" style="background:${H.open ? 'var(--teal-bg)' : '#eef0f3'};color:${H.open ? 'var(--teal)' : 'var(--muted)'}">${H.open ? '已開放' : '即將開放'}</span><br><span class="muted">${H.apps.join('・')}</span>${R ? `<span class="bars"><span class="r" style="grid-template-columns:56px minmax(0,1fr)"><span class="muted">線索</span><span class="t"><i style="width:${Math.round(R.I[h] / maxI * 100)}%;background:${H.color}"></i></span></span></span>` : ''}${fs && fs.st ? `<br><span class="muted">已開始 ${fs.st} 個單元，每件事都隔天做對的 ${fs.next} 個</span>` : ''}</span></button>`; }).join('')}
   </div>`;
 }
 function hallView() {
@@ -1101,7 +1136,7 @@ function hallView() {
     <div class="card">${hallBlock(h)}</div>
     <div class="card"><b>這一館的牆</b><p>${H.legend}</p>${h === 'semi' && S.mw && S.mw.best ? `<p class="muted" style="margin:0">你在序章碰過的「阿光的牆」，就是瑞利繞射極限的入口。走進館裡，在「製程工程師（微影）」單元的盡頭。</p>` : ''}</div>
     <div class="card"><b>${hs ? '對應的科系' : '工作生活'}</b><p>${hs ? H.hs : H.uj + '。' + H.life}</p></div>
-    ${fs && fs.st ? `<p class="muted">你在${H.name}：已開始 ${fs.st} 個單元，真的會 ${fs.sure} 個，徽章 ${fs.medal} 枚。</p>` : ''}
+    ${fs && fs.st ? `<p class="muted">你在${H.name}：已開始 ${fs.st} 個單元，每件事都隔天做對的 ${fs.next} 個，徽章 ${fs.medal} 枚。</p>` : ''}
     ${H.open ? `<button class="btn" data-a="fab">走進${H.name}</button>` : `<button class="btn sec" disabled>即將開放</button>`}
   </div>`;
 }
@@ -1177,15 +1212,33 @@ app.addEventListener('click', e => {
     case 'calc': startCalc(b.dataset.h || null); break;
     case 'hint': { const st = S.calc[calcQ[ci]]; st.hint = true; ev('hint', { id: calcQ[ci] }); save(); calcView(); break; }
     case 'tans': { const i = +b.dataset.i, st = S.calc[calcQ[ci]]; st.last = i; answerTask(i === PID[calcQ[ci]].task.ans, i); break; }
-    case 'tnum': { const v = document.getElementById('tnum').value; if (!v.trim()) return; const id = calcQ[ci], t = PID[id].task, st = S.calc[id], ok = numOk(v, t.ans, t.unit);
-      if (!ok && unitSlip(v, t.ans) && !st.slip) { st.slip = true; st.lastv = v; ev('unit_slip', { id }); save(); calcView(); break; }
-      st.slip = false; answerTask(ok, v); break; }
+    case 'tdpick': { const st = S.calc[calcQ[ci]]; if (st.ok !== null) break; const keep = readNum('tnum'); st.pick = +b.dataset.i; st.need = null; st.lastv = { m: keep.m, e: keep.e }; save(); calcView(); break; }
+    case 'tdnum': { const id = calcQ[ci], t = PID[id].task, st = S.calc[id], n = readNum('tnum'); if (!n.m.trim()) return;
+      if (st.pick == null) { st.need = '先選一個做法，再按「看看對不對」。'; st.lastv = { m: n.m, e: n.e }; save(); calcView(); break; }
+      const g = numGrade(n.raw, numSpec(t), 'practice'); st.need = null;
+      if (g.format_error) { st.fmt = FMT_MSG(g); st.lastv = { m: n.m, e: n.e }; ev('format_error', { id, code: g.error }); save(); calcView(); break; }
+      st.fmt = null;
+      if (!g.ok && unitSlip(n.raw, numSpec(t).ans) && !st.slip) { st.slip = true; st.lastv = { m: n.m, e: n.e }; ev('unit_slip', { id }); save(); calcView(); break; }
+      st.slip = false; st.last = st.pick; answerTask(st.pick === t.ans && g.ok, { m: n.m, e: n.e }); break; }
+    case 'tnum': { const n = readNum('tnum'), v = n.raw; if (!n.m.trim()) return; const id = calcQ[ci], t = PID[id].task, st = S.calc[id], g = numGrade(v, t, 'practice');
+      if (g.format_error) { st.fmt = FMT_MSG(g); st.lastv = { m: n.m, e: n.e }; ev('format_error', { id, code: g.error }); save(); calcView(); break; }
+      st.fmt = null; const ok = g.ok;
+      if (!ok && unitSlip(v, t.ans) && !st.slip) { st.slip = true; st.lastv = { m: n.m, e: n.e }; ev('unit_slip', { id }); save(); calcView(); break; }
+      st.slip = false; answerTask(ok, { m: n.m, e: n.e }); break; }
     case 'cnext': ci++; window.scrollTo(0, 0); calcView(); break;
     case 'proof': startProof(); break;
     case 'pans': { const i = +b.dataset.i; answerProof(i === PID[pq[pqi]].proof.ans, i); break; }
-    case 'pnum': { const v = document.getElementById('pnum').value; if (!v.trim()) return; const pr = PID[pq[pqi]].proof, ok = numOk(v, pr.ans, pr.unit);
-      if (!ok && unitSlip(v, pr.ans) && pslip !== pq[pqi]) { pslip = pq[pqi]; ev('unit_slip', { id: pq[pqi], proof: true }); proofView(); const m = document.getElementById('pmsg'); if (m) m.textContent = '數字很接近了，只是差了好幾個十倍。單位換成「' + pr.unit + '」了嗎？這次不算。'; document.getElementById('pnum').value = v; break; }
-      answerProof(ok, v); break; }
+    case 'pdpick': { if (S.proof[pq[pqi]]) break; const keep = readNum('pnum'); ppick = +b.dataset.i; proofView(); const a = document.getElementById('pnum'), e = document.getElementById('pnume'); if (a) a.value = keep.m; if (e) e.value = keep.e; break; }
+    case 'pdnum': { const id = pq[pqi], pr = PID[id].proof, n = readNum('pnum'), m = document.getElementById('pmsg'); if (!n.m.trim()) return;
+      if (ppick == null) { if (m) m.textContent = '先選一個做法，再按「看看對不對」。'; break; }
+      /* 驗收不提示（2.8）：格式錯不算一次作答；兩個都對才算對，只有一次機會 */
+      const g = numGrade(n.raw, numSpec(pr), 'standard');
+      if (g.format_error) { ev('format_error', { id, proof: true, code: g.error }); if (m) m.textContent = FMT_MSG(g); break; }
+      answerProof(ppick === pr.ans && g.ok, { m: n.m, e: n.e }, ppick); break; }
+    case 'pnum': { const n = readNum('pnum'), v = n.raw; if (!n.m.trim()) return; const id = pq[pqi], pr = PID[id].proof, g = numGrade(v, pr, 'standard');
+      /* 驗收不提示（2.8）：格式錯不算一次作答；差了幾個十倍照常判錯，不再給第二次 */
+      if (g.format_error) { ev('format_error', { id, proof: true, code: g.error }); const m = document.getElementById('pmsg'); if (m) m.textContent = FMT_MSG(g); break; }
+      answerProof(g.ok, { m: n.m, e: n.e }); break; }
     case 'pnext': pqi++; window.scrollTo(0, 0); proofView(); break;
     case 'gdaily': { const L = dailyList(), x = L.find(y => String(y.k) === b.dataset.k) || L[0]; if (x) startDaily(x); break; }
     case 'gnext': { const x = dailyList()[0]; if (x) startDaily(x); else go('hub'); break; }

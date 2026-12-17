@@ -13,4 +13,26 @@ aliases:
     q: 光的頻率變成 3 倍，每個光子的能量變成幾倍？
     ans: 3
     unit: 倍
+- page: semi_v3
+  hall: semi
+  code: T8
+  body: 光子能量 E = hf。用波長寫就是 E = hc／λ，hc ≈ 1240 eV·nm：波長越短，每個光子的能量越大。
+  help:
+    q: 波長 413 nm 的光，光子能量約幾 eV？
+    ans: 3
+    unit: eV
+  check:
+    q: 波長 620 nm 的光，光子能量幾 eV？
+    ans: 2
+    unit: eV
+  needs:
+  - TL-0010
+  needs_why: 半導體館用波長寫 E = hc／λ，要先會 c = fλ（只對半導體館有效；量子館寫 E = hf，不用）
 needs: []
+merged:
+- page: semi_v3
+  code: T8
+  why: g8：半導體館 T4「波與光」拆出的光子能量，併進 TL-0002
+  batch: graph-002
+  card: g8
+  at: '2026-12-17'

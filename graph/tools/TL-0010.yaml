@@ -1,16 +1,24 @@
 id: TL-0010
-name: 波與光
+name: 波速 c = fλ
 aliases:
 - page: semi_v3
   hall: semi
   code: T4
-  body: 波速 = 頻率 × 波長（c = fλ）。光子能量 E = hf = hc／λ，hc ≈ 1240 eV·nm。
+  body: 波速 = 頻率 × 波長（c = fλ）。光在真空中的波速 c = 3 × 10⁸ m/s；頻率越高，波長越短。
   help:
-    q: 波長 620 nm 的光，光子能量幾 eV？
-    ans: 2
-    unit: eV
+    q: 頻率 6 × 10¹⁴ Hz 的光，波長是幾奈米？（光速 3 × 10⁸ m/s）
+    ans: 500
+    unit: nm
   check:
     q: 光速 3 × 10⁸ m/s、頻率 5 × 10¹⁴ Hz 的光，波長是幾奈米？
     ans: 600
     unit: nm
 needs: []
+split:
+  batch: graph-002
+  card: g8
+  by: Claude（代敬欽・嚴格）
+  tier: internal
+  at: '2026-12-17'
+  why: g8：「波與光」拆成「波速 c = fλ」與「光子能量」；光子能量併進 TL-0002（同一個觀念全館只留一個代號）
+  was: 波與光

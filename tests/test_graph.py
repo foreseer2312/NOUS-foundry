@@ -11,7 +11,10 @@ def test_nodes_load_and_ids(clean_root):
     assert len(nodes) == 45                                   # 36 個目標，9 個拆成兩件事
     assert all(re.match(spec['ids']['lp'], k) for k in nodes)
     assert all(re.match(spec['ids']['tool'], k) for k in graph.tools(clean_root))
-    assert len(graph.starts(clean_root)) == 9
+    st = graph.starts(clean_root)
+    assert len(st) == 10                                      # g14：ST-0002 退役（留節點與理由），換上 ST-0010
+    assert sorted(k for k, v in st.items() if v.get('aliases')) == [f'ST-{i:04d}' for i in (1, 3, 4, 5, 6, 7, 8, 9, 10)]
+    assert st['ST-0002'].get('retired') and not st['ST-0002'].get('aliases')
     # 每題驗收題剛好對到一個學習點；學習點的驗收題都在頁面上
     f = graph.check('quantum', clean_root)
     assert not [x for x in f if x['code'] in ('G0', 'G1', 'G2', 'G8') and x['level'] == 'block']
@@ -60,7 +63,10 @@ def test_tools_merge_across_halls(clean_root):
     assert alias[('semi_v3', 'T7')] == alias[('quantum_v3', 'T7')] == 'TL-0005'
     assert alias[('quantum_v3', 'T9')] == 'TL-0007'
     assert alias[('semi_v3', 'T2')] != alias[('quantum_v3', 'T2')]       # 同代號、不同工具：不能合併
-    assert graph.formulas(t['TL-0002']['aliases'][0]['body']) & graph.formulas(t['TL-0010']['aliases'][0]['body']) == {'E=hf'}
+    # g8：半導體館的「波與光」拆開，光子能量（T8）併進 TL-0002；TL-0010 只剩 c = fλ
+    assert alias[('semi_v3', 'T8')] == alias[('quantum_v3', 'T2')] == 'TL-0002'
+    assert alias[('semi_v3', 'T4')] == 'TL-0010'
+    assert 'E=hf' not in graph.formulas(t['TL-0010']['aliases'][0]['body'])
 
 
 def test_sync_tools_is_stable(sandbox):
@@ -69,7 +75,7 @@ def test_sync_tools_is_stable(sandbox):
     assert not r['new'] and not r['merged']
     assert {k: [a['code'] for a in v['aliases']] for k, v in graph.tools(sandbox).items()} == \
         {k: [a['code'] for a in v] for k, v in before.items()}
-    assert any(p['a'] == 'TL-0002' and p['b'] == 'TL-0010' for p in r['proposals'])
+    assert not any({p['a'], p['b']} == {'TL-0002', 'TL-0010'} for p in r['proposals'])   # g8 拆開後，兩館都有 TL-0002，不再提合併
 
 
 def test_cycle_and_orphan_detection():
@@ -418,3 +424,35 @@ def test_returned_rule_marks_its_edges(sandbox, tmp_path):
     es = [e for n in graph.lps('quantum', sandbox).values() for e in n.get('tools') or [] if e.get('source') == '規則 GR-03']
     assert es and done['returned'] >= len(es)
     assert all(e['conf'] == '規則退回' and e['returned'] == {'rule': 'GR-03', 'next': 'GR-99'} for e in es)
+
+
+def test_tool_needs_by_hall(clean_root):
+    """g8：光子能量兩館共用一個代號；半導體館寫 E = hc／λ，要先會 c = fλ，量子館不用。"""
+    tl = graph.tools(clean_root)
+    assert graph.tool_needs(tl['TL-0002'], 'quantum') == []
+    assert graph.tool_needs(tl['TL-0002'], 'semi') == ['TL-0010']
+    assert graph.tool_needs(tl['TL-0007'], 'quantum') == ['TL-0001']      # 沒有別名覆寫時用節點的 needs
+    assert tl['TL-0010']['name'] == '波速 c = fλ'
+
+
+def test_unit8_continued_product(clean_root):
+    """g13：量測題改用連乘 (1 − p)^n，不用 exp；邊降為非硬（內部代答的決定，測試副本會清掉，所以看 repo 本身）。"""
+    nodes = graph.lps('quantum', clean_root)
+    live = graph.lps('quantum')
+    for lid in ('LP-QC-0803', 'LP-QC-0805', 'LP-QC-0806'):
+        assert not any('exp(' in (m.get('calc') or '') for m in nodes[lid]['measure'])
+        e = [x for x in live[lid]['tools'] if x['to'] == 'TL-0005']
+        assert e and all(x['strength'] != '硬' and (x.get('judged') or {}).get('card') == 'g13' for x in e)
+
+
+def test_tool_check_two_tiers():
+    """W2 工具檢查兩層：check＝硬用到的工具＋它們要的工具；review＝只軟用到的工具（看 repo 本身，含內部代答的邊）。"""
+    tc = graph.tool_check('quantum')
+    codes = lambda u, k: sorted(r['code'] for r in tc[u][k])
+    assert codes('u4', 'check') == ['T1', 'T2', 'T9']                    # dB 要先會 10 的次方
+    assert any('經 TL-0007' in w for r in tc['u4']['check'] if r['code'] == 'T1' for w in r['by'])
+    assert codes('u5', 'check') == ['T1', 'T7'] and codes('u5', 'review') == ['T5']
+    assert codes('u6', 'check') == [] and codes('u6', 'review') == []
+    assert codes('u7', 'check') == ['T8'] and codes('u7', 'review') == ['T7']   # g13：e^(−x) 只當估算
+    for u in tc:
+        assert not set(codes(u, 'check')) & set(codes(u, 'review'))

@@ -10,13 +10,16 @@ pages:
     hall: semi
   semi_v3:
     file: sources/prototypes/semi_v3.html
+    proto_dir: fab            # 私有檔（lib/、eu/）在原型工作目錄的這個資料夾相對讀，見 FOUNDRY_PROTO_ROOT
     artifact: cf489065-a195-4ca7-babb-47555911b543#fab/index.html
     hall: semi
   quantum_v3:
     file: sources/prototypes/quantum_v3.html
+    proto_dir: qc            # 私有檔（lib/、eu/）在原型工作目錄的這個資料夾相對讀，見 FOUNDRY_PROTO_ROOT
     artifact: cf489065-a195-4ca7-babb-47555911b543#qc/index.html
     hall: quantum
   v3_opening:
     file: sources/prototypes/v3_opening.html
+    proto_dir: ''
     artifact: cf489065-a195-4ca7-babb-47555911b543#index.html
     split: {semi: semi, qc: quantum, ai: ai, space: space, robot: robot}   # 每日一猜依題目所屬的館分開

@@ -482,6 +482,13 @@ def cmd_graph(args):
         if args.json:
             _write_json(args.json, cmp)
         print(f'邊 {cmp["edges"]} 條：一致 {cmp["agree"]}（{cmp["rate"]:.0%}）｜' + '、'.join(f'{k} {v}' for k, v in cmp['by_route'].items()))
+    elif a == 'toolcheck':
+        tc = graph.tool_check(h, ROOT)
+        if getattr(args, 'json', None):
+            Path(args.json).write_text(json.dumps(tc, ensure_ascii=False, indent=1), encoding='utf-8')
+        for u, r in tc.items():
+            print(f'{u}　進單元前檢查：' + ('、'.join(f"{x['code'] or x['tool']} {x['name']}" for x in r['check']) or '（無）')
+                  + '｜順手複習：' + ('、'.join(f"{x['code'] or x['tool']} {x['name']}" for x in r['review']) or '（無）'))
     elif a == 'gaps':
         for g in graph.gaps(h, ROOT):
             print(f'{g["lp"]} {g["lp_name"]} ← {g["node"]} {g["name"]}（{g["kind"]}：{g["why"]}）'
@@ -550,7 +557,7 @@ def main(argv=None):
     s = sub.add_parser('rollback', help='一鍵退版'); s.add_argument('hall'); s.add_argument('--to'); s.set_defaults(fn=cmd_rollback)
     s = sub.add_parser('report', help='儀表板'); s.add_argument('--out', default=str(ROOT / 'dist' / 'report.html')); s.set_defaults(fn=cmd_report)
     s = sub.add_parser('graph', help='知識圖譜：工具與起點、起草骨架、程式檢查、獨立重建、比對分流、缺口、模擬作答回存')
-    s.add_argument('action', choices=['tools', 'starts', 'skeleton', 'check', 'rebuild', 'snapshot', 'spec', 'compare', 'gaps', 'propose', 'panel', 'settle', 'report', 'solve'])
+    s.add_argument('action', choices=['tools', 'starts', 'skeleton', 'check', 'rebuild', 'snapshot', 'spec', 'compare', 'gaps', 'propose', 'panel', 'settle', 'report', 'solve', 'toolcheck'])
     s.add_argument('batches', nargs='*', help='panel／report：判準卡批次（例：graph-001 graph-002）；propose：新批次代號（預設下一個 graph-00N）；spec／solve：單元（例：u4 u7，預設全部）')
     s.add_argument('--hall'); s.add_argument('--file', help='compare：重建結果檔（預設最新一份）'); s.add_argument('--json')
     s.add_argument('--internal', action='store_true', help='panel：意見不一的卡寫成內部裁決批次')
