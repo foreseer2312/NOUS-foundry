@@ -47,30 +47,24 @@ starts:
 backbone: []
 measure:
 - level: 易
-  scene: 一顆 LDO 把 9 V 降成 3.3 V，負載電流 40 mA。
-  ask: LDO 本身要散掉約幾 W 的熱？
-  answer: 0.228
-  unit: W
+  scene: 一顆 LDO 把 2.8 V 降成 1.8 V，供電給一顆感測器。
+  ask: 這顆 LDO 的效率約是百分之幾？
+  answer: 64.29
+  unit: '%'
   vars:
     Vin:
-      value: 9
+      value: 2.8
       unit: V
       from: 情境
     Vout:
-      value: 3.3
+      value: 1.8
       unit: V
       from: 情境
-    Il:
-      value: 40
-      unit: mA
-      from: 情境
-  calc: (Vin - Vout)*Il
+  calc: Vout/Vin
   traps:
-  - 0.492
-  - 0.36
-  - 0.132
-  - 228
-  why: 落在 LDO 上的電壓是 9 − 3.3 = 5.7 V，乘 0.04 A ≈ 0.23 W。用 9 V 去乘會得 0.36 W（那是電源送出的總功率）；用 3.3 V 是負載拿到的；mA 沒換成 A 會大 1000 倍。
+  - 35.71
+  - 155.56
+  why: LDO 的輸入電流和輸出電流幾乎一樣，效率約是輸出電壓 ÷ 輸入電壓 = 1.8 ÷ 2.8 ≈ 0.64，也就是約 64%。36% 是變成熱的那一部分（壓差 ÷ 輸入）；156% 是比法用反（2.8 ÷ 1.8），效率不會超過 100%。
 - level: 中
   scene: LDO 把 3.3 V 降成 1.2 V，電流 80 mA。封裝熱阻 θJA = 150 °C/W，周圍空氣 50 °C。
   ask: LDO 裡面的電晶體會熱到約幾 °C？
@@ -143,12 +137,20 @@ misconceptions:
   text: 接面溫度就是 P × θJA，忘了加上環境溫度。
 - id: M3
   text: mA 直接當 A 乘，沒換單位。
+- id: M4
+  text: 把變成熱的比例當成效率：用壓差 ÷ 輸入電壓。
+- id: M5
+  text: 效率的比法用反：拿輸入電壓除以輸出電壓。
 measures_other:
   reading: 題目一兩句，約 30 到 70 字；要從情境挑出電壓、電流、熱阻、溫度；不用讀圖表。
-  calc: 一到四步：減法、乘除、mA 換 A；計算機就夠。
-  background: 要記得發熱 = 壓差 × 電流、溫升 = 發熱 × θJA（頁面教的）；題目給了 θJA，不需要認識真實封裝。
+  calc: 一到四步：易題一步相除；中、難題減法、乘除、mA 換 A；計算機就夠。
+  background: 要記得效率約 Vout ÷ Vin、發熱 = 壓差 × 電流、溫升 = 發熱 × θJA（頁面教的）；題目給了 θJA，不需要認識真實封裝。
 status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-17'
 note: 第二版只驗到發熱功率，是第一版（接面溫度）的中間步驟：不拆，請 Fab 把第二版改成驗到接面溫度。目標寫的「效率」兩版都沒驗（列缺驗收）
+revised:
+- by: Claude（代敬欽・嚴格）
+  at: '2026-12-18'
+  why: R-STD-1 第 3 點、R-STD-5 第 6 點：標準版 u2.B 第 1 格驗效率，掛在這個點；原本三題量測題都沒量效率（易題只量發熱，中題的接面溫度已含發熱），易題換成效率
