@@ -967,6 +967,7 @@ def unit_of(u: str | None) -> str | None:
     for zh, en in (('毫秒', 'ms'), ('微秒', 'us'), ('奈秒', 'ns'), ('秒', 's'), ('分鐘', 'min'), ('小時', 'hour'),
                    ('天', 'day'), ('年', 'year')):
         u = u.replace(zh, en)
+    u = u.replace('/□', '')     # 片電阻 Ω/□（歐姆每方塊）：因次就是歐姆
     return u.replace('μ', 'u').replace('µ', 'u').replace('Ω', 'ohm').replace('%', 'percent')
 
 
