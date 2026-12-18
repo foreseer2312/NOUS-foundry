@@ -2,9 +2,9 @@
  "page": "quantum_v3",
  "source": "sources/prototypes/quantum_v3.html",
  "artifact": "cf489065-a195-4ca7-babb-47555911b543#qc/index.html",
- "sha256": "461ba28e174dd66f8ef378acf2c8797336158392e05dae787efa77fd2a2e72ed",
+ "sha256": "5ee48ea5ddf90de729c850f5edb4e4492667651e1aab7f20171640fa7470d716",
  "counts": {
-  "segments": 2573,
+  "segments": 2577,
   "items": 262
  },
  "segments": [
@@ -119,6 +119,10 @@
   {
    "path": "u0.tools[0]",
    "text": "T1 數量級與單位"
+  },
+  {
+   "path": "u0.review[0]",
+   "text": "T8 機率"
   },
   {
    "path": "u0.see[0].t",
@@ -5198,7 +5202,7 @@
   },
   {
    "path": "u5.tools[0]",
-   "text": "T7 指數 e^(−x)"
+   "text": "T8 機率"
   },
   {
    "path": "u5.tools[1]",
@@ -5206,6 +5210,10 @@
   },
   {
    "path": "u5.review[0]",
+   "text": "T7 指數 e^(−x)"
+  },
+  {
+   "path": "u5.review[1]",
    "text": "T5 指數與對數"
   },
   {
@@ -6271,6 +6279,10 @@
   {
    "path": "u6.guess.o[3]",
    "text": "約上億顆"
+  },
+  {
+   "path": "u6.review[0]",
+   "text": "T5 指數與對數"
   },
   {
    "path": "u6.see[0].t",
@@ -9315,6 +9327,10 @@
   {
    "path": "u8.review[0]",
    "text": "T3 開根號"
+  },
+  {
+   "path": "u8.review[1]",
+   "text": "T5 指數與對數"
   },
   {
    "path": "u8.see[0].t",

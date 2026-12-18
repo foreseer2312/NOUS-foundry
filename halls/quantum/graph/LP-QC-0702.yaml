@@ -10,26 +10,9 @@ origin:
 proof:
 - u6.proof[1].items.A
 floor: 高一
-prereqs:
-- to: LP-QC-0701
-  strength: 軟
-  why: 知道誤差更正怎麼運作，比較懂門檻的意思
-  source: 規則 GR-01
-  conf: 規則退回
-  ruled_at: '2026-12-15'
-  returned:
-    rule: GR-01
-    next: GR-08
+prereqs: []
 tools: []
-starts:
-- to: ST-0007
-  why: 低於門檻時，每加一級就再除一次
-  source: 規則 GR-02
-  conf: 規則退回
-  ruled_at: '2026-12-15'
-  returned:
-    rule: GR-02
-    next: GR-09
+starts: []
 backbone:
 - PR-02
 - WY-02
@@ -109,3 +92,26 @@ measures_other:
   reading: 題目短；難的題要讀三個碼距的錯誤率、看出趨勢，不用讀圖表。
   calc: 不用計算，只比大小。
   background: 不需要題目以外的背景知識。
+rejected:
+- to: ST-0007
+  kind: 起點
+  why: A：這一版只問「低於門檻」是什麼意思，選的是定義，沒有要算每加一級錯誤率再除幾倍。｜B：第 2 版：只問「低於門檻」的意思，正解是定性的一句話，沒有任何數字要除，也沒有一步用到「連續除以同一個數」。每加一級再除一次是後面估碼距的算法，這一題用不到。（卡上只附第 2 版。）
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-014
+    card: e40
+    by: sim:panel
+    tier: sim
+    at: '2026-12-18'
+- to: LP-QC-0701
+  kind: 先備
+  why: 模擬專家 A 對。這一版只問門檻的定義（實體錯誤率夠低，加大碼距才有用），作答沒有一步用到「不能抄三份、只能量一不一致」。B 說懂誤差更正怎麼運作會比較看得懂選項，那是讀懂用語的背景，照判準（軟＝不會它還做得出來、但會卡）也落不到這一題的任何作答步驟。判無。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-014
+    card: e39
+    by: Claude（代敬欽・嚴格）
+    tier: internal
+    at: '2026-12-18'

@@ -11,32 +11,24 @@ proof:
 - u4.proof[0].items.A
 - u4.proof[1].items.A
 floor: 高一
-prereqs:
-- to: LP-QC-0401
-  strength: 軟
-  why: 越冷的層帶走的熱越少，所以不能全放在混合室
-  source: 規則 GR-01
-  conf: 規則退回
-  ruled_at: '2026-12-15'
-  returned:
-    rule: GR-01
-    next: GR-08
-- to: LP-QC-0402
-  strength: 軟
-  why: 被吃掉的功率就地變成熱
-  source: 規則 GR-01
-  conf: 規則退回
-  ruled_at: '2026-12-15'
-  returned:
-    rule: GR-01
-    next: GR-08
+prereqs: []
 tools:
 - to: TL-0002
   strength: 硬
   why: 第二版：頻率越低，每個光子能量 hf 越小，雜訊光子越多
   source: 兩家一致
   conf: 中
-starts: []
+starts:
+- to: ST-0002
+  why: A：取第 2 版：頻率越低、熱雜訊光子數越多，正面推理只有一條——每個光子的能量 hf 變小，同樣的熱能分成更多個（用 n ≈ kT/hf 也是同一件事）；不會 E＝h × f 就只能背結論。第 1 版用不到。｜B：第 2 版：要判斷頻率越低、熱雜訊光子越多，正面的推理就是「每個光子的能量 hf 越小，同樣的熱能分成越多個」；不知道光子能量和頻率成正比，這個方向推不出來（背 kT÷hf 的式子也是同一件事）。第 1 版用不到。取較硬的第 2 版，判硬。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-014
+    card: e22
+    by: sim:panel
+    tier: sim
+    at: '2026-12-18'
 backbone:
 - PR-04
 - WY-03
@@ -122,12 +114,25 @@ drafted:
   at: '2026-12-15'
 note: 第二版驗的「頻率越低雜訊光子越多」不在目標文字裡
 rejected:
-- to: ST-0002
-  kind: 起點
-  why: 建立在光子能量與頻率成正比的概念上
-  source: 規則 GR-02
-  conf: 規則退回
-  ruled_at: '2026-12-15'
-  returned:
-    rule: GR-02
-    next: GR-09
+- to: LP-QC-0401
+  kind: 先備
+  why: A：第 1 版答的是雜訊（衰減器會發出所在溫度的熱雜訊），第 2 版是光子數隨頻率怎麼變；兩版都沒有問「為什麼不能全放在混合室」，冷卻功率隨溫度下降沒有任何一步用到。｜B：第 1 版：答案是衰減器會發出所在溫度的熱雜訊，所以最後一段要放最冷處；第 2 版：頻率越低、每個光子能量越小、光子越多。兩版考的都是雜訊，沒有一步用到「越冷的層帶得走的熱越少」。這條知識對應的是「為什麼不能全放在混合室」，但兩版驗收題都沒問到那一半。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-014
+    card: e20
+    by: sim:panel
+    tier: sim
+    at: '2026-12-18'
+- to: LP-QC-0402
+  kind: 先備
+  why: A：第 1 版答的是衰減器的熱雜訊，第 2 版是 hf 與光子數；兩版都沒有問發熱要由哪一層帶走，「控制線怎麼把熱帶進混合室」沒有任何一步用到。｜B：第 1 版、第 2 版都只問熱雜訊（衰減器發出所在溫度的雜訊；頻率越低光子越多），作答沒有一步用到「被吃掉的功率就地變成熱」或線怎麼把熱帶進混合室。那是「要分層放」的理由，但兩版驗收題都沒考發熱這一半。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-014
+    card: e21
+    by: sim:panel
+    tier: sim
+    at: '2026-12-18'

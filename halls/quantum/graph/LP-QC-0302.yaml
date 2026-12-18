@@ -37,15 +37,7 @@ tools:
   source: 規則 GR-03
   conf: 暫定
   ruled_at: '2026-12-15'
-starts:
-- to: ST-0003
-  why: 電阻 = 電壓 ÷ 電流，EJ ∝ 1 ÷ 電阻
-  source: 規則 GR-02
-  conf: 規則退回
-  ruled_at: '2026-12-15'
-  returned:
-    rule: GR-02
-    next: GR-09
+starts: []
 backbone:
 - PR-02
 - WY-01
@@ -125,3 +117,15 @@ drafted:
   by: Claude（Agent）
   at: '2026-12-15'
 note: 目標 B 後半「估出電阻偏差造成的頻率偏移」只在 D 的第二版出現（√EJ），列缺驗收
+rejected:
+- to: ST-0003
+  kind: 起點
+  why: A：第 1 版是把 EJ、EC 代進頻率式；第 2 版是 133 ÷ 9.3，Rn 是題目直接給的數。兩版作答沒有任何一步用到「電阻＝電壓÷電流」，不會歐姆定律也不會卡。｜B：第 1 版：代 f≈√(8×EJ×EC)−EC，√(8×16.6×0.242)−0.242≈5.43；第 2 版：133÷9.3≈14.3。兩版的電阻或 EJ 都直接給了數字，作答沒有任何一步用到「電阻＝電壓÷電流」；電阻是怎麼量出來的不在題內。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-014
+    card: e5
+    by: sim:panel
+    tier: sim
+    at: '2026-12-18'

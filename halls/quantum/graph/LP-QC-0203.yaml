@@ -28,7 +28,17 @@ tools:
   why: fF、GHz、MHz 換算
   source: 兩家一致
   conf: 中
-starts: []
+starts:
+- to: ST-0009
+  why: A：第 1 版 f ≈ √(8 × EJ × EC) − EC：式子題目給了，但一定要把 √(8 × 18 × 0.258) 算出來（約 6.10）再減 0.258，根號這一步每條路線都躲不掉。第 2 版 19.4 ÷ 90 用不到，取第 1 版。｜B：第 1 版：式子題目給了，但要真的算 √(8×18×0.258)＝√37.15≈6.10，再減 0.258 得 5.84；不知道 √ 是什麼、不會求平方根，每一條路都到不了答案。第 2 版只是 19.4÷90，用不到。取較硬的第 1 版，判硬。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-014
+    card: e4
+    by: sim:panel
+    tier: sim
+    at: '2026-12-18'
 backbone:
 - PR-04
 - WY-03
@@ -114,13 +124,3 @@ drafted:
   by: Claude（Agent）
   at: '2026-12-15'
 note: 第一版驗頻率、第二版驗 EC，是同一條計算的前後兩步
-rejected:
-- to: ST-0009
-  kind: 起點
-  why: 計算頻率公式牽涉平方根運算
-  source: 規則 GR-02
-  conf: 規則退回
-  ruled_at: '2026-12-15'
-  returned:
-    rule: GR-02
-    next: GR-09

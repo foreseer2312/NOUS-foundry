@@ -457,8 +457,9 @@ def test_tool_check_two_tiers():
     codes = lambda u, k: sorted(r['code'] for r in tc[u][k])
     assert codes('u4', 'check') == ['T1', 'T2', 'T9']                    # dB 要先會 10 的次方
     assert any('經 TL-0007' in w for r in tc['u4']['check'] if r['code'] == 'T1' for w in r['by'])
-    assert codes('u5', 'check') == ['T1', 'T7'] and codes('u5', 'review') == ['T5']
-    assert codes('u6', 'check') == [] and codes('u6', 'review') == []
+    # 第五輪：LP-QC-0602 硬用到機率；0601／0606 只軟用到 e^(−x)；0704 軟用到指數與對數（標準版 u6.B 第 2 格）
+    assert codes('u5', 'check') == ['T1', 'T8'] and codes('u5', 'review') == ['T5', 'T7']
+    assert codes('u6', 'check') == [] and codes('u6', 'review') == ['T5']
     assert codes('u7', 'check') == ['T8'] and codes('u7', 'review') == ['T7']   # g13：e^(−x) 只當估算
     for u in tc:
         assert not set(codes(u, 'check')) & set(codes(u, 'review'))
@@ -486,8 +487,10 @@ def test_export_engine_strict_use():
             assert e['use'] in ('排序', '不用')
     sus = {lid for lid, key, e in edges if key == 'tools' and e['to'] == 'TL-0001' and any(f.startswith('可疑') for f in e.get('flags', []))}
     assert sus == {'LP-QC-0302', 'LP-QC-0403', 'LP-QC-0404'}
+    # 送判準（還沒判）的邊不能擋；判完的軟邊只拿來排序（0704 ← TL-0004：第五輪判軟）
+    assert all(e['use'] != '擋' for lid, key, e in edges if e.get('flags'))
     t4 = [e for lid, key, e in edges if lid == 'LP-QC-0704' and key == 'tools' and e['to'] == 'TL-0004']
-    assert t4 and t4[0]['use'] == '不用' and '送判準' in t4[0].get('flags', [])
+    assert t4 and t4[0]['strength'] == '軟' and t4[0]['use'] == '排序' and '送判準' not in t4[0].get('flags', [])
     assert all(not ({'vars', 'calc', 'accept', 'tol_why'} & set(m)) for n in out['lps'].values() for m in n['measure'])
     assert all(out['tools'][e['to']]['used'] for lid, key, e in edges if key == 'tools')
     assert out['tools']['TL-0001']['code'] == 'T1'

@@ -13,13 +13,15 @@ floor: 高一
 prereqs:
 - to: LP-QC-0604
   strength: 軟
-  why: 知道每個閘都有出錯的機率，比較懂真機為什麼差
-  source: 規則 GR-01
-  conf: 規則退回
-  ruled_at: '2026-12-15'
-  returned:
-    rule: GR-01
-    next: GR-08
+  why: A：正解是「真機的每個閘都有機率出錯」；不必會用 T1 去估那個機率，但「每個閘有一個出錯機率」這個觀念是 0604 建立的，有它比較快選得出、也比較懂為什麼。｜B：第 2 版：正解是「真機的每個閘都有機率出錯」。估過每個閘因為 T1 出錯的機率，就已經知道真機的閘會出錯，認正解很順；但這一題不必估任何數字，只要知道閘有錯就選得出來，這也是本點自己的內容。所以有幫助、不是必經。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-014
+    card: e42
+    by: sim:panel
+    tier: sim
+    at: '2026-12-18'
 tools:
 - to: TL-0006
   strength: 軟

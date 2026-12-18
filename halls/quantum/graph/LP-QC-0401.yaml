@@ -14,15 +14,7 @@ std:
 floor: 高一
 prereqs: []
 tools: []
-starts:
-- to: ST-0004
-  why: 從「熱會自己從高溫流向低溫」出發，冷凍機要逆著把熱抽走
-  source: 規則 GR-02
-  conf: 規則退回
-  ruled_at: '2026-12-15'
-  returned:
-    rule: GR-02
-    next: GR-09
+starts: []
 backbone:
 - PR-01
 - WY-01
@@ -118,3 +110,15 @@ drafted:
   by: Claude（Agent）
   at: '2026-12-15'
 note: 目標 A 寫了兩件事，第一版驗這一件
+rejected:
+- to: ST-0004
+  kind: 起點
+  why: A：驗收題問原因，正解是「冷卻功率大約和溫度的平方成正比」，作答是認出這個關係；「熱會自己從高溫流向低溫」沒有出現在任何一步，也不是選正解的依據。｜B：第 1 版：正解是「冷卻功率大約和溫度的平方成正比」，認出它靠的是這條規律本身；另外兩個選項（空氣稀薄、空間小）也不是靠熱流方向來判斷。「熱會自己從高溫流向低溫」是為什麼需要冷凍機的背景，這一題的作答沒有任何一步用到。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-014
+    card: e11
+    by: sim:panel
+    tier: sim
+    at: '2026-12-18'

@@ -12,16 +12,29 @@ std:
 - u2.B#c1
 floor: 高一
 prereqs:
-- to: LP-QC-0302
-  strength: 硬
-  why: 標準版只給設計的 EJ/h 和室溫電阻，要先用 EJ ≈ 133 ÷ Rn 換出 EJ（或反推設計電阻），才比得出偏了多少；每條算法都要這一步
-  source: 起草
-  conf: 低
 - to: LP-QC-0301
   strength: 軟
   why: 知道室溫量的電阻預測得了降溫後的頻率，才看得懂題目在問什麼；算的時候不必再用它
   source: 起草
   conf: 低
+- to: LP-QC-0302
+  strength: 硬
+  why: 標準版 u2.B 第 1 格只給設計的 EJ/h 和室溫電阻，要先用 EJ ≈ 133 ÷ Rn 換出設計電阻（或這顆的 EJ）才比得出偏了多少，每條算法都要這一步。兩位模擬專家都判軟，是因為卡上只看得到量測題（代表題）、看不到標準版
+  source: 判準
+  conf: 中
+  judged:
+    batch: graph-014
+    card: e10
+    by: Claude（代敬欽・嚴格）
+    tier: internal
+    at: '2026-12-18'
+  ruled_at: '2026-12-18'
+  ruling:
+    by: Claude（代敬欽・嚴格）
+    tier: internal
+    batch: graph-014
+    was: 軟
+    note: 對照標準版覆核兩位模擬專家一致的答案
 tools:
 - to: TL-0003
   strength: 軟

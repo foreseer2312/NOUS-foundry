@@ -14,10 +14,16 @@ std:
 floor: 高一
 prereqs:
 - to: LP-QC-0601
-  strength: 硬
-  why: 要知道 T1 代表多久會衰減掉
-  source: 兩家一致
-  conf: 中
+  strength: 軟
+  why: A：作答是套本點自己的規則「閘時間 ÷ T1」＝20 ÷ 30,000 再換成 %；不懂 T1 是指數衰減的時間常數也算得出來，但懂了才明白為什麼短時間可以這樣估，也不會把 T1 當成到期時間而以為機率是 0。｜B：第 2 版：做法是閘時間÷T1，20 ns÷30,000 ns≈0.067%，難在單位換算。這條估法是本點自己的規則，照做就算得出來；懂 T1 是指數衰減的時間常數（每一刻都有固定機率掉下來），才明白為什麼短時間可以這樣估，也能自己推出來。所以有它比較順，不是非它不可。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-014
+    card: e31
+    by: sim:panel
+    tier: sim
+    at: '2026-12-18'
 tools:
 - to: TL-0001
   strength: 硬
@@ -114,3 +120,15 @@ drafted:
   by: Claude（Agent）
   at: '2026-12-15'
 note: 目標 B 寫了兩件事，第二版驗這一件
+rejected:
+- to: LP-QC-0603
+  kind: 先備
+  why: A：T1 約 30 μs 題幹已給，作答只有 20 ns ÷ 30 μs 一步，不需要從等待時間和剩下比例讀出 T1。｜B：第 2 版：T1 約 30 μs 題目直接給了，作答只有 20÷30,000 這一步；從等待時間和剩下的比例讀出 T1，這一題完全不用做，也不會因此卡住。「實務上要先讀出 T1」是工作順序，不是作答步驟。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-014
+    card: e32
+    by: sim:panel
+    tier: sim
+    at: '2026-12-18'

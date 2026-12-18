@@ -27,9 +27,22 @@ prereqs:
     at: '2026-12-15'
 - to: LP-QC-0607
   strength: 硬
-  why: 頁面兩版 C 不用它也答得出；標準版 u5.C 的掃頻卡要先懂缺陷頻率會飄、飄開 T1 會回來，才選得出「先觀察」。拿不準，先記硬、可信度低，送判準
-  source: 起草
-  conf: 低
+  why: 標準版 u5.C 每一版都有掃頻卡：「缺陷今天移到旁邊 → 放行」「同一個缺陷停了好幾天 → 調開」，要懂缺陷頻率會飄、飄開 T1 會回來才分得對；u5.C 也是 0605 的驗收。兩位模擬專家判軟，是因為卡上只看得到頁面兩版
+  source: 判準
+  conf: 中
+  judged:
+    batch: graph-014
+    card: e33
+    by: Claude（代敬欽・嚴格）
+    tier: internal
+    at: '2026-12-18'
+  ruled_at: '2026-12-18'
+  ruling:
+    by: Claude（代敬欽・嚴格）
+    tier: internal
+    batch: graph-014
+    was: 軟
+    note: 對照標準版覆核兩位模擬專家一致的答案
 tools: []
 starts: []
 backbone:
