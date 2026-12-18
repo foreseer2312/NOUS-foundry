@@ -1535,6 +1535,10 @@ def apply_rules(row: dict, rules: dict, nodes: dict | None = None, U: dict | Non
             continue                                       # 進這些驗收題型（判斷題、找錯題）的邊，工具與學習點都不歸這條規則
         if m.get('floor_ok') and not row['to'].startswith('LP-') and floor_check(row['to'], _ctry(cfg)):
             continue                                       # 超出或不保證地板的工具、起點不歸這條規則
+        if m.get('min_versions'):                          # 兩端的學習點都要有這麼多版驗收（標準版算足）；拆點後只剩一版的不歸這條規則
+            ends = [nodes.get(x) for x in (row['from'], row['to']) if x.startswith('LP-')]
+            if any(e is None or (not e.get('std') and len(e.get('proof') or []) < m['min_versions']) for e in ends):
+                continue
         if isinstance(then, str):
             return r, then
         if 'same_unit' in then:

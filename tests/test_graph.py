@@ -615,3 +615,16 @@ def test_unit_of_count_words():
     assert unit_of('Ω/□') == 'ohm'
     item = {'vars': {'W': {'value': 32, 'unit': '片/小時'}, 'H': {'value': 7.5, 'unit': '小時'}}, 'calc': 'W*H', 'unit': '片'}
     assert abs(measure_value(item) - 240) < 1e-9
+
+
+def test_rule_min_versions_skips_single_version_nodes():
+    """分流規則帶 min_versions 時，任一端只剩一版驗收（也沒有標準版）的邊不歸它管，要送判準。"""
+    from foundry.graph import apply_rules
+    rules = {'rules': [{'id': 'GR-X', 'status': '暫定', 'match': {'pair': ['軟', '沒有'], 'min_versions': 2}, 'then': '軟'}]}
+    row = {'from': 'LP-A-0002', 'to': 'LP-A-0001', 'kind': '先備', 'draft': '沒有', 'rebuild': '軟'}
+    two = {'LP-A-0001': {'proof': ['a', 'b']}, 'LP-A-0002': {'proof': ['a', 'b']}}
+    assert apply_rules(row, rules, two)[1] == '軟'
+    one = {'LP-A-0001': {'proof': ['a']}, 'LP-A-0002': {'proof': ['a', 'b']}}
+    assert apply_rules(row, rules, one) is None
+    std = {'LP-A-0001': {'proof': [], 'std': ['u0.B#c1']}, 'LP-A-0002': {'proof': ['a', 'b']}}
+    assert apply_rules(row, rules, std)[1] == '軟'
