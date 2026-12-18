@@ -1,0 +1,239 @@
+hall: semi
+note: 標準版（隔天驗收）的結構：每件事有幾版、每一格驗哪些學習點。題目與答案只在原型，不進公開庫。
+built_at: '2026-12-18'
+events:
+  u0.B:
+    format: numeric
+    unit: u0
+    target: B
+    versions: 30
+    lp:
+    - LP-SEMI-0103
+    slots:
+      c1:
+        lp:
+        - LP-SEMI-0103
+  u0.D:
+    format: find_fix
+    unit: u0
+    target: D
+    versions: 30
+    lp:
+    - LP-SEMI-0103
+    - LP-SEMI-0105
+    slots:
+      find:
+        lp:
+        - LP-SEMI-0105
+      fix:
+        lp:
+        - LP-SEMI-0103
+  u1.B:
+    format: numeric
+    unit: u1
+    target: B
+    versions: 30
+    lp:
+    - LP-SEMI-0203
+    slots:
+      c1:
+        lp:
+        - LP-SEMI-0203
+  u1.D:
+    format: find_fix
+    unit: u1
+    target: D
+    versions: 30
+    lp:
+    - LP-SEMI-0203
+    - LP-SEMI-0205
+    slots:
+      find:
+        lp:
+        - LP-SEMI-0205
+      fix:
+        lp:
+        - LP-SEMI-0203
+  u2.B:
+    format: numeric
+    unit: u2
+    target: B
+    versions: 30
+    lp:
+    - LP-SEMI-0302
+    slots:
+      c1:
+        lp:
+        - LP-SEMI-0302
+      c2:
+        lp:
+        - LP-SEMI-0302
+  u2.D:
+    format: find_fix
+    unit: u2
+    target: D
+    versions: 30
+    lp:
+    - LP-SEMI-0302
+    - LP-SEMI-0304
+    slots:
+      find:
+        lp:
+        - LP-SEMI-0304
+      fix:
+        lp:
+        - LP-SEMI-0302
+  u3.B:
+    format: numeric
+    unit: u3
+    target: B
+    versions: 30
+    lp:
+    - LP-SEMI-0402
+    slots:
+      c1:
+        lp:
+        - LP-SEMI-0402
+  u3.D:
+    format: find_fix
+    unit: u3
+    target: D
+    versions: 30
+    lp:
+    - LP-SEMI-0402
+    - LP-SEMI-0404
+    slots:
+      find:
+        lp:
+        - LP-SEMI-0404
+      fix:
+        lp:
+        - LP-SEMI-0402
+  u4.B:
+    format: numeric
+    unit: u4
+    target: B
+    versions: 28
+    lp:
+    - LP-SEMI-0502
+    slots:
+      c1:
+        lp:
+        - LP-SEMI-0502
+  u5.B:
+    format: numeric
+    unit: u5
+    target: B
+    versions: 27
+    lp:
+    - LP-SEMI-0603
+    - LP-SEMI-0606
+    slots:
+      c1:
+        lp:
+        - LP-SEMI-0603
+      c2:
+        lp:
+        - LP-SEMI-0606
+  u5.D:
+    format: find_fix
+    unit: u5
+    target: D
+    versions: 30
+    lp:
+    - LP-SEMI-0603
+    - LP-SEMI-0605
+    slots:
+      find:
+        lp:
+        - LP-SEMI-0605
+      fix:
+        lp:
+        - LP-SEMI-0603
+  u6.B:
+    format: numeric
+    unit: u6
+    target: B
+    versions: 30
+    lp:
+    - LP-SEMI-0703
+    slots:
+      c1:
+        lp:
+        - LP-SEMI-0703
+      c2:
+        lp:
+        - LP-SEMI-0703
+  u6.D:
+    format: find_fix
+    unit: u6
+    target: D
+    versions: 30
+    lp:
+    - LP-SEMI-0703
+    - LP-SEMI-0705
+    slots:
+      find:
+        lp:
+        - LP-SEMI-0705
+      fix:
+        lp:
+        - LP-SEMI-0703
+  u7.B:
+    format: numeric
+    unit: u7
+    target: B
+    versions: 30
+    lp:
+    - LP-SEMI-0802
+    slots:
+      c1:
+        lp:
+        - LP-SEMI-0802
+      c2:
+        lp:
+        - LP-SEMI-0802
+  u7.D:
+    format: find_fix
+    unit: u7
+    target: D
+    versions: 30
+    lp:
+    - LP-SEMI-0802
+    - LP-SEMI-0804
+    slots:
+      find:
+        lp:
+        - LP-SEMI-0804
+      fix:
+        lp:
+        - LP-SEMI-0802
+  u8.B:
+    format: numeric
+    unit: u8
+    target: B
+    versions: 30
+    lp:
+    - LP-SEMI-0902
+    slots:
+      c1:
+        lp:
+        - LP-SEMI-0902
+      c2:
+        lp:
+        - LP-SEMI-0902
+  u8.D:
+    format: find_fix
+    unit: u8
+    target: D
+    versions: 30
+    lp:
+    - LP-SEMI-0902
+    - LP-SEMI-0904
+    slots:
+      find:
+        lp:
+        - LP-SEMI-0904
+      fix:
+        lp:
+        - LP-SEMI-0902

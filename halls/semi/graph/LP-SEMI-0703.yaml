@@ -10,6 +10,10 @@ origin:
 proof:
 - u6.proof[0].items.B
 - u6.proof[1].items.B
+std:
+- u6.B#c1
+- u6.B#c2
+- u6.D#fix
 floor: 高一
 prereqs: []
 tools: []

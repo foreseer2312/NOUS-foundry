@@ -10,6 +10,8 @@ origin:
 proof:
 - u6.proof[0].items.D
 - u6.proof[1].items.D
+std:
+- u6.D#find
 floor: 高一
 prereqs:
 - to: LP-SEMI-0701

@@ -10,6 +10,10 @@ origin:
 proof:
 - u8.proof[0].items.B
 - u8.proof[1].items.B
+std:
+- u8.B#c1
+- u8.B#c2
+- u8.D#fix
 floor: 高一
 prereqs:
 - to: LP-SEMI-0901
