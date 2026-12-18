@@ -15,19 +15,19 @@ prereqs:
 - to: LP-SEMI-0902
   strength: 硬
   why: 第一版要先算出預期良率約 55%，才知道 40% 不是「在預期之內」
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 tools:
 - to: TL-0005
   strength: 硬
   why: 第一版 e^(−0.1 × 6) ≈ 55%；不算就分不出 40% 是不是正常
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 starts: []
 backbone: []
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-17'

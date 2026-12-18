@@ -520,6 +520,34 @@ def cmd_graph(args):
                                                 '請照「不會它，這一題做不做得出來」判硬、軟或沒有關係。'})
         graph.mark_proposals(h, bid, cards, ROOT)
         print(f'{len(cards)} 張 → {p.relative_to(ROOT)}；接著 expert sim export {bid}、兩位模擬專家盲答、graph panel {bid} --internal')
+    elif a == 'cards':
+        runs = sorted((ROOT / 'graph' / 'runs' / h).glob('rebuild-*.json'))
+        if not runs:
+            print('還沒有獨立重建的結果：先跑 graph rebuild、填好答案')
+            return 1
+        cmp = graph.triage(graph.compare(h, runs[-1], ROOT), h, ROOT)
+        have = [p.stem for p in (ROOT / 'batches').glob('graph-*.yaml') if not p.stem.endswith('.answers')]
+        names = iter(args.batches or [f'graph-{len(have) + k:03d}' for k in (1, 2)])
+        hall = {'quantum': '量子館', 'semi': '半導體館'}.get(h, h)
+        made = []
+        # 領域專家：兩家不一致的邊＋判準強度的候選規則；LXA：分流、顆粒度、起點的候選規則
+        for judge, cards in (('領域專家', graph.rule_cards(h, cmp, '領域專家', ROOT) + graph.edge_cards(h, cmp, ROOT)),
+                             ('LXA', graph.rule_cards(h, cmp, 'LXA', ROOT))):
+            if not cards:
+                continue
+            bid = next(names)
+            nr = sum(1 for c in cards if c.get('graph_rule'))
+            p = graph.write_batch(bid, f'圖譜判準卡（{hall}：兩家不一致的邊與候選規則）' if judge == '領域專家' else f'圖譜判準卡（{hall}：候選規則）',
+                                  judge, cards, f'{hall}起草和獨立重建畫得不一樣的邊，以及還沒確認的規則，請判', ROOT,
+                                  intro={'purpose': f'<b>這批卡來自{hall}的兩份圖譜比對。</b>邊卡附上這個學習點的驗收題，請照「不會它，這一題做不做得出來」判硬、軟或沒有關係；'
+                                                    '規則卡列出這條規則會決定的邊，請判規則對不對（兩館共用）。'})
+            graph.mark_rules_carded(bid, cards, ROOT)
+            made.append(bid)
+            print(f'{bid}（{judge}）：規則卡 {nr} 張、邊卡 {len(cards) - nr} 張 → {p.relative_to(ROOT)}')
+        if not made:
+            print('沒有要送判準的邊，也沒有待出卡的候選規則')
+            return 0
+        print('接著 expert sim export ' + '、'.join(made) + '，兩位模擬專家盲答，再 graph panel ' + ' '.join(made) + ' --internal')
     elif a == 'panel':
         r = graph.panel(h, args.batches, ROOT)
         print(f'{r["cards"]} 張：兩位一致 {r["agree"]} 張已暫定套用；其他交內部裁決')
@@ -571,8 +599,8 @@ def main(argv=None):
     s = sub.add_parser('rollback', help='一鍵退版'); s.add_argument('hall'); s.add_argument('--to'); s.set_defaults(fn=cmd_rollback)
     s = sub.add_parser('report', help='儀表板'); s.add_argument('--out', default=str(ROOT / 'dist' / 'report.html')); s.set_defaults(fn=cmd_report)
     s = sub.add_parser('graph', help='知識圖譜：工具與起點、起草骨架、程式檢查、獨立重建、比對分流、缺口、模擬作答回存')
-    s.add_argument('action', choices=['tools', 'starts', 'skeleton', 'check', 'rebuild', 'snapshot', 'spec', 'compare', 'gaps', 'propose', 'panel', 'settle', 'report', 'solve', 'toolcheck', 'export'])
-    s.add_argument('batches', nargs='*', help='panel／report：判準卡批次（例：graph-001 graph-002）；propose：新批次代號（預設下一個 graph-00N）；spec／solve：單元（例：u4 u7，預設全部）')
+    s.add_argument('action', choices=['tools', 'starts', 'skeleton', 'check', 'rebuild', 'snapshot', 'spec', 'compare', 'gaps', 'cards', 'propose', 'panel', 'settle', 'report', 'solve', 'toolcheck', 'export'])
+    s.add_argument('batches', nargs='*', help='panel／report：判準卡批次（例：graph-001 graph-002）；propose、cards：新批次代號（預設下一個 graph-00N）；spec／solve：單元（例：u4 u7，預設全部）')
     s.add_argument('--hall'); s.add_argument('--file', help='compare：重建結果檔（預設最新一份）'); s.add_argument('--json')
     s.add_argument('--internal', action='store_true', help='panel：意見不一的卡寫成內部裁決批次')
     s.add_argument('-v', '--verbose', action='store_true'); s.set_defaults(fn=cmd_graph)

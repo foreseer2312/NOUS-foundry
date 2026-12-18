@@ -15,28 +15,29 @@ prereqs:
 - to: LP-SEMI-0301
   strength: 硬
   why: 題目沒給式子：要知道多出來的電壓 Vin − Vout 落在電晶體上變成熱，才列得出 (14 − 5) V × 0.1 A = 0.9 W、0.4 V × 20 mA = 8 mW
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 tools:
 - to: TL-0011
   strength: 硬
   why: 發熱 = (Vin − Vout) × I：兩版都要用電晶體兩端的電壓乘電流
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 - to: TL-0001
   strength: 硬
   why: 第一版 100 mA 要先換成 0.1 A，0.9 W × 60 °C/W 才是 54 °C；第二版 0.4 V × 20 mA 要換成 8 mW
-  source: 起草
-  conf: 低
+  source: 規則 GR-03
+  conf: 暫定
+  ruled_at: '2026-12-18'
 starts:
 - to: ST-0013
   why: 功率 = 電壓 × 電流，這裡的電壓是電晶體兩端的壓差
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 backbone: []
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-17'

@@ -1567,7 +1567,7 @@ def rule_cards(hall: str, cmp: dict, judge: str, root: Path = ROOT, start: int =
     nodes = lps(hall, root)
     cards = []
     for r in graph_rules(root).get('rules') or []:
-        if r.get('status') != '候選' or r.get('judge') != judge:
+        if r.get('status') != '候選' or r.get('judge') != judge or r.get('carded'):
             continue
         cov = [x for x in cmp['rows'] if x.get('rule') == r['id'] and x['route'] == '規則待確認']
         lis = ''.join(f'<li>{H.escape(_name(x["to"], nodes, root))} → {H.escape(x["from"])}：起草「{x["draft"]}」、重建「{x["rebuild"]}」→ 照規則「{x["ruled"]}」</li>'
@@ -1579,6 +1579,19 @@ def rule_cards(hall: str, cmp: dict, judge: str, root: Path = ROOT, start: int =
                       'rule': r['text'], 'ctx': ctx, 'ask': '這條規則對嗎？',
                       'agent': {'says': '', 'conf': '', 'pred': ''}, 'graph_rule': r['id'], 'covers_edges': len(cov)})
     return cards
+
+
+def mark_rules_carded(bid: str, cards: list[dict], root: Path = ROOT) -> None:
+    """出了卡的候選規則記下批次與卡號，別館再出卡時不重出；判完由 decide 寫 decided。"""
+    by = {c['graph_rule']: c['id'] for c in cards if c.get('graph_rule')}
+    if not by:
+        return
+    p = root / 'rules' / 'graph_rules.yaml'
+    data = yamlio.read(p)
+    for r in data['rules']:
+        if r['id'] in by:
+            r['carded'] = {'batch': bid, 'card': by[r['id']]}
+    yamlio.write(p, data)
 
 
 def write_batch(bid: str, title: str, expert_name: str, cards: list[dict], headline: str, root: Path = ROOT,

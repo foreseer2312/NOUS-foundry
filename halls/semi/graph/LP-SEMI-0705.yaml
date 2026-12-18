@@ -20,19 +20,19 @@ prereqs:
 - to: LP-SEMI-0701
   strength: 硬
   why: 第二版：帶著漏氣跑貨，空氣混進電漿、整批晶圓受影響，損失比停機大
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 - to: LP-SEMI-0703
   strength: 軟
   why: 兩版都有速率的對的說法（每分鐘 0.5 mTorr；3 mTorr 是規格的 6 倍），會算才確認得了；錯句靠概念就看得出
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 tools: []
 starts: []
 backbone: []
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-17'

@@ -16,22 +16,23 @@ tools:
 - to: TL-0008
   strength: 硬
   why: 第一版 22.8 cm³ × 2.33 g/cm³ ≈ 53 g（質量 = 密度 × 體積）；第二版 27.8 g ÷ 28.09 ≈ 0.99 mol，再乘 6.02 × 10²³
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 - to: TL-0001
   strength: 硬
   why: 第二版要填 10 的幾次方：0.99 × 6.02 × 10²³ ≈ 6.0 × 10²³
-  source: 起草
-  conf: 低
+  source: 規則 GR-03
+  conf: 暫定
+  ruled_at: '2026-12-18'
 starts:
 - to: ST-0011
   why: 第一版就是起點那一句反過來用：質量 = 密度 × 體積 = 2.33 × 22.8 ≈ 53 g
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 backbone: []
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-17'

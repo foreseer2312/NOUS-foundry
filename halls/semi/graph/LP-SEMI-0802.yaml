@@ -15,23 +15,23 @@ prereqs:
 - to: LP-SEMI-0801
   strength: 硬
   why: 題目沒給式子：要知道伸縮差看的是兩種材料係數的差，才會先算 15 − 2.6 = 12.4、7 − 2.6 = 4.4 ppm/°C
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 tools:
 - to: TL-0001
   strength: 硬
   why: ppm/°C 是 10⁻⁶／°C；12.4 × 10⁻⁶ × 7.5 mm × 165 ≈ 0.0153 mm，要換成 15.3 μm
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 starts:
 - to: ST-0018
   why: 起點題就是「每度伸長的量 × 溫差」；伸縮差 = 係數差 × 距離 × 溫差，是同一個算法兩種材料相減
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 backbone: []
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-17'

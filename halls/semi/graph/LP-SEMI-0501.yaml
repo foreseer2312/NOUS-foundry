@@ -16,12 +16,12 @@ tools: []
 starts:
 - to: ST-0020
   why: 波長是相鄰兩個波峰的距離：線的週期 p 和波長 λ 比，λ 越接近 p，光散得越斜（sinθ = λ／p）；第一版考波長短、散得沒那麼斜
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 backbone: []
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-17'

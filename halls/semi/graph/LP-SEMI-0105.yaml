@@ -15,29 +15,30 @@ prereqs:
 - to: LP-SEMI-0103
   strength: 硬
   why: 第一版要重算 53 g ÷ 28.09 ≈ 1.9 mol，乘 6.02 × 10²³ ≈ 1.1 × 10²⁴，才看得出 1.1 × 10²³ 差了 10 倍
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 - to: LP-SEMI-0102
   strength: 軟
   why: 第二版的晶胞（邊長 0.543 nm、8 個原子）是單晶晶格的說法；知道晶胞是什麼，比較懂「8 ÷ 晶胞體積」為什麼就是每立方公分的原子數。但三句的算式都寫出來了，照著重算也找得到錯
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 tools:
-- to: TL-0001
-  strength: 硬
-  why: 第二版 8 ÷ (1.6 × 10⁻²²) = 5 × 10²²，要做負次方的除法才看得出不是 10²¹；第一版 1.9 × 6.02 × 10²³ 要進位成 10²⁴
-  source: 起草
-  conf: 低
 - to: TL-0008
   strength: 硬
   why: 第一版要重算 53 ÷ 28.09 ≈ 1.9 mol，再乘亞佛加厥數
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
+- to: TL-0001
+  strength: 硬
+  why: 第二版 8 ÷ (1.6 × 10⁻²²) = 5 × 10²²，要做負次方的除法才看得出不是 10²¹；第一版 1.9 × 6.02 × 10²³ 要進位成 10²⁴
+  source: 規則 GR-03
+  conf: 暫定
+  ruled_at: '2026-12-18'
 starts: []
 backbone: []
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-17'

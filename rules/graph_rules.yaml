@@ -193,6 +193,9 @@ rules:
     by: Claude（代敬欽・嚴格）
     at: '2026-12-15'
     from: 內部裁決 internal-002 的改寫（GR-04 由本人答要改、Claude 代擬改寫）
+  carded:
+    batch: graph-005
+    card: r1
 - id: GR-09
   kind: 先備規則
   judge: LXA
@@ -207,6 +210,9 @@ rules:
     other_unit: 沒有
   manual: 同單元的起點邊程式不判（送判準）；別的單元的照規則記沒有，但要檢查替代的工具邊有沒有補上
   drafted: *id001
+  carded:
+    batch: graph-005
+    card: r2
 - id: GR-10
   kind: 先備規則
   judge: 領域專家
@@ -222,6 +228,9 @@ rules:
     recompute: 硬
     else: 軟
   drafted: *id001
+  carded:
+    batch: graph-004
+    card: r1
 - id: GR-11
   kind: 程度規則
   judge: LXA
@@ -236,6 +245,9 @@ rules:
     given_value_only: 不超出地板
     else: 超出
   drafted: *id001
+  carded:
+    batch: graph-005
+    card: r3
 - id: GR-12
   kind: 顆粒度規則
   judge: LXA
@@ -247,6 +259,9 @@ rules:
     kind: 顆粒度
   then: 逐版看實際驗到什麼
   drafted: *id001
+  carded:
+    batch: graph-005
+    card: r4
 - id: GR-13
   kind: 顆粒度規則
   judge: LXA
@@ -258,6 +273,9 @@ rules:
     kind: 缺驗收
   then: 補兩版驗收題，或沒人用到才刪句
   drafted: *id001
+  carded:
+    batch: graph-005
+    card: r5
 - id: GR-14
   kind: 先備規則
   judge: 領域專家
@@ -275,4 +293,7 @@ rules:
     by: Claude（代敬欽・嚴格）
     at: '2026-12-15'
     from: 內部裁決 internal-003（graph-003 的 e2、e4、e5、e7：兩位模擬專家一致、但和 GR-03 不同）
+  carded:
+    batch: graph-004
+    card: r2
 precedents: []

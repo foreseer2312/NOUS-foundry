@@ -15,19 +15,20 @@ prereqs:
 - to: LP-SEMI-0101
   strength: 硬
   why: 兩版的判準都是「雜質要比刻意摻雜少很多」：要拿 5 × 10¹⁵、5 × 10¹² 去和摻雜 10¹⁵ 比；不知道要和摻雜比，會被「七個 9／十個 9 就夠純」的選項帶走
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 tools:
 - to: TL-0001
   strength: 硬
   why: 要比 10 的次方的大小：第一版 5 × 10¹⁵ 比 10¹⁵ 多 5 倍；第二版 10¹⁵ ÷ (5 × 10¹²) = 200
-  source: 起草
-  conf: 低
+  source: 規則 GR-03
+  conf: 暫定
+  ruled_at: '2026-12-18'
 starts: []
 backbone: []
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-17'

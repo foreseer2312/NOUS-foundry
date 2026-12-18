@@ -15,29 +15,30 @@ prereqs:
 - to: LP-SEMI-0401
   strength: 硬
   why: 題目只給 k，沒給式子：要知道每 10 倍電流的牆是 kT × ln10、由熱能決定，才會先算 400 K（310 K）的牆，再乘 10 倍的個數
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 tools:
 - to: TL-0004
   strength: 硬
   why: 每 10 倍要 kT × ln10：要自己用 ln10 ≈ 2.303
-  source: 起草
-  conf: 低
-- to: TL-0001
-  strength: 硬
-  why: 8.617 × 10⁻⁵ eV/K × 400 K ≈ 0.0345 eV，乘 2.303 ≈ 0.0794 eV，要換成 79.4 meV、mV
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 - to: TL-0009
   strength: 軟
   why: 每個電子 1 V 換 1 eV，79.4 meV 的牆才對應閘極 79.4 mV；不懂這一步，照數字搬過去也答得對
   source: 起草
   conf: 低
+- to: TL-0001
+  strength: 硬
+  why: 8.617 × 10⁻⁵ eV/K × 400 K ≈ 0.0345 eV，乘 2.303 ≈ 0.0794 eV，要換成 79.4 meV、mV
+  source: 規則 GR-03
+  conf: 暫定
+  ruled_at: '2026-12-18'
 starts: []
 backbone: []
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-17'

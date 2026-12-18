@@ -20,19 +20,20 @@ prereqs:
 - to: LP-SEMI-0401
   strength: 硬
   why: 第一版要知道溫度升高牆變高（79 mV 大於 60 mV），同樣的開關比要的電壓是變大
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 tools:
 - to: TL-0001
   strength: 硬
   why: 第二版 0.4 V 和 246 mV 要先換成同一個單位才能相減
-  source: 起草
-  conf: 低
+  source: 規則 GR-03
+  conf: 暫定
+  ruled_at: '2026-12-18'
 starts: []
 backbone: []
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-17'

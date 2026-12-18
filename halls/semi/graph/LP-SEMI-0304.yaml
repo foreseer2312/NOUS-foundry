@@ -15,29 +15,30 @@ prereqs:
 - to: LP-SEMI-0301
   strength: 硬
   why: 兩版的錯句都在輸入電壓和壓差的關係：第一版輸入升到 16 V，壓差變大、發熱變多；第二版電池掉到 3.4 V，效率 ≈ 3.3 ÷ 3.4 變好
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 - to: LP-SEMI-0302
   strength: 軟
   why: 兩版都有發熱與接面溫度的對的說法（0.9 W、139 °C；8 mW、升高約 2 °C），會算才確認得了；錯句靠概念就看得出
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 tools:
 - to: TL-0011
   strength: 軟
   why: 第一版可以算 11 V × 0.1 A = 1.1 W 確認發熱變多；靠概念也看得出
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 - to: TL-0001
-  strength: 軟
+  strength: 硬
   why: 要確認對的那幾句（100 mA 換成 0.1 A；8 mW × 250 °C/W ≈ 2 °C）才要換單位；錯句不用算也看得出
-  source: 起草
-  conf: 低
+  source: 規則 GR-03
+  conf: 暫定
+  ruled_at: '2026-12-18'
 starts: []
 backbone: []
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-17'

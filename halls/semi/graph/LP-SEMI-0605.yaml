@@ -15,24 +15,25 @@ prereqs:
 - to: LP-SEMI-0602
   strength: 硬
   why: 第二版要知道片電阻偏高代表摻雜偏少，不是多了 30%
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 - to: LP-SEMI-0603
   strength: 軟
   why: 兩版都有電阻率的對的說法（1.04、0.26 Ω·cm；濃度減半電阻率加倍），會算才確認得了；錯句靠概念就看得出
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 tools:
 - to: TL-0001
   strength: 軟
   why: 第二版「每 250 萬個矽原子放 1 個磷」要用 5 × 10²² ÷ (2 × 10¹⁶) 才確認是對的；錯句不用算也看得出
-  source: 起草
-  conf: 低
+  source: 規則 GR-03
+  conf: 暫定
+  ruled_at: '2026-12-18'
 starts: []
 backbone: []
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-17'

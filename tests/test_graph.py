@@ -498,3 +498,23 @@ def test_start_leak_g14():
     assert [f['code'] for f in graph.start_leak('quantum', ROOT, bad)] == ['G14']
     assert graph.start_leak('quantum', ROOT, ok) == []
     assert graph.start_leak('quantum', ROOT) == []
+
+
+def test_candidate_rules_card_once_across_halls(sandbox):
+    """候選規則出過卡就記下批次（兩館共用），另一館再出卡時不重出；判完照判的結果改狀態。"""
+    runs = sorted((sandbox / 'graph' / 'runs' / 'quantum').glob('rebuild-*.json'))
+    cmp = graph.triage(graph.compare('quantum', runs[-1], sandbox), 'quantum', sandbox)
+    data = yamlio.read(sandbox / 'rules' / 'graph_rules.yaml')
+    for r in data['rules']:                                    # 正本可能已出過卡：清掉記號，從頭試
+        r.pop('carded', None)
+    yamlio.write(sandbox / 'rules' / 'graph_rules.yaml', data)
+    cand = [r['id'] for r in data['rules'] if r.get('status') == '候選']
+    cards = graph.rule_cards('quantum', cmp, '領域專家', sandbox) + graph.rule_cards('quantum', cmp, 'LXA', sandbox)
+    assert sorted(c['graph_rule'] for c in cards) == sorted(cand)
+    graph.mark_rules_carded('graph-009', cards, sandbox)
+    assert not graph.rule_cards('quantum', cmp, '領域專家', sandbox) and not graph.rule_cards('semi', cmp, 'LXA', sandbox)
+    rr = {r['id']: r for r in graph.graph_rules(sandbox)['rules']}
+    assert all(rr[c['graph_rule']]['carded'] == {'batch': 'graph-009', 'card': c['id']} for c in cards)
+    c = cards[0]
+    graph.decide('quantum', 'graph-009', c, '對', '', 'Claude（代敬欽・嚴格）', 'internal', sandbox, '2026-12-18')
+    assert {r['id']: r for r in graph.graph_rules(sandbox)['rules']}[c['graph_rule']]['status'] == '暫定'

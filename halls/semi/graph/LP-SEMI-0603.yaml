@@ -16,13 +16,14 @@ tools:
 - to: TL-0001
   strength: 硬
   why: 1.6 × 10⁻¹⁹ × 5 × 10¹⁵ × 1,200 要做 10 的次方相乘再取倒數（第二版 2 × 10¹⁶ 同理）
-  source: 起草
-  conf: 低
+  source: 規則 GR-03
+  conf: 暫定
+  ruled_at: '2026-12-18'
 starts: []
 backbone: []
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-17'

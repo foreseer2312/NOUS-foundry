@@ -15,19 +15,19 @@ prereqs:
 - to: LP-SEMI-0901
   strength: 軟
   why: 題目給了 Y = e^(−D × A)，代入就算得出；知道面積越大越容易碰到缺陷，比較會檢查答案的方向
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 tools:
 - to: TL-0005
   strength: 硬
   why: e^(−0.6) ≈ 0.549、e^(−0.05) ≈ 0.951：要用計算機的 e^( 鍵
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 starts: []
 backbone: []
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-17'

@@ -15,12 +15,12 @@ tools: []
 starts:
 - to: ST-0021
   why: 同一團氣體擠進更小的空間，壓力變大；銜接句當場教「容器大小不變、氣體變多，壓力也會上升」，所以關閥後壓力上升代表有氣體跑進來
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 backbone: []
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-17'

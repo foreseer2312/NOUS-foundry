@@ -16,12 +16,12 @@ tools: []
 starts:
 - to: ST-0013
   why: 從「功率 = 電壓 × 電流」出發：串聯的電晶體上落了 Vin − Vout 的壓差，乘上流過的同一個電流，就是變成熱的功率；第二版的效率 ≈ Vout ／ Vin 也是這樣來的
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 backbone: []
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-17'

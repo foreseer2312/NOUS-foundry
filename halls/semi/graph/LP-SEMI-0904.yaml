@@ -15,29 +15,30 @@ prereqs:
 - to: LP-SEMI-0901
   strength: 硬
   why: 第一版要知道拆小之後每顆碰到缺陷的機會變小，能用的面積比例從 55% 提高到 74%
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 - to: LP-SEMI-0902
   strength: 軟
   why: 兩版都有良率的對的說法（55%、74%、95%），會算 e^(−D × A) 才確認得了；錯句靠概念和比值就看得出
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 tools:
 - to: TL-0005
   strength: 軟
   why: 同上：要確認 e^(−0.6)、e^(−0.3)、e^(−0.05) 那幾句才用得到
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 - to: TL-0001
   strength: 軟
   why: 第二版要確認「12 吋晶圓約可切出 2,700 顆」才用得到：300 mm 換成 30 cm，π × 15² ÷ 0.25 cm²；錯句（95 ÷ 80）不用換單位
-  source: 起草
-  conf: 低
+  source: 規則 GR-03
+  conf: 暫定
+  ruled_at: '2026-12-18'
 starts: []
 backbone: []
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-17'

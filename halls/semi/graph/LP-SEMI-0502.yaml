@@ -15,14 +15,14 @@ prereqs:
 - to: LP-SEMI-0501
   strength: 硬
   why: 題目沒給式子：最小週期 λ ／ NA 來自「繞射角 sinθ = λ ／ p 不能超過 NA」（第二版直接考它），半間距 k₁λ ／ NA 也建立在它上面
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 tools: []
 starts: []
 backbone: []
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-17'

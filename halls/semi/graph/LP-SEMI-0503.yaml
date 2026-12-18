@@ -15,8 +15,8 @@ prereqs:
 - to: LP-SEMI-0502
   strength: 硬
   why: 第一版要算出 KrF 約 93 nm、ArF 乾式約 62 nm（k₁ = 0.3），才知道 80 nm 用 ArF 乾式就夠
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 - to: LP-SEMI-0501
   strength: 硬
   why: 第二版要知道極限來自繞射，只看 λ、NA、k₁；拉長曝光、把光罩畫細都動不了它
@@ -27,7 +27,7 @@ starts: []
 backbone: []
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-17'

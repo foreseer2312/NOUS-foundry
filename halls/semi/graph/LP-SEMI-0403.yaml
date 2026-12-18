@@ -15,24 +15,24 @@ prereqs:
 - to: LP-SEMI-0401
   strength: 硬
   why: 第一版要知道 400 K 時牆變高，要關得一樣緊就得把堤防（臨界電壓）調高；第二版要知道牆不隨電壓降，電壓低就只剩一點點能開大，代價是慢
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 - to: LP-SEMI-0402
   strength: 軟
   why: 會算 400 K 每 10 倍約 79 mV、0.4 V 扣掉 246 mV 只剩約 0.15 V，判斷比較有把握；兩版靠概念就選得出
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 - to: LP-SEMI-0202
   strength: 軟
   why: 第二版選「省電比速度重要」，要知道降電壓省電是因為能量跟著 V² 走（單元 2）；只靠「低電壓比較省電」的常識也選得出
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 tools: []
 starts: []
 backbone: []
 measure: []
 misconceptions: []
-status: 草稿
+status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-17'
