@@ -42,6 +42,11 @@ prereqs:
     by: sim:panel
     tier: sim
     at: '2026-12-15'
+- to: LP-QC-0905
+  strength: 軟
+  why: 知道加速來自演算法安排的干涉，比較判斷得出哪類問題有量子演算法可用；兩版題目靠 LP-QC-0901、0902 就答得出
+  source: 起草
+  conf: 低
 tools:
 - to: TL-0003
   strength: 軟

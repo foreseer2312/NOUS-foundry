@@ -10,6 +10,8 @@ origin:
 proof:
 - u3.proof[0].items.D
 - u3.proof[1].items.D
+std:
+- u3.D#find
 floor: 高一
 prereqs:
 - to: LP-QC-0403
@@ -23,6 +25,11 @@ prereqs:
   source: 兩家一致
   conf: 中
   ruled_at: '2026-12-15'
+- to: LP-QC-0407
+  strength: 軟
+  why: 錯句的平衡溫度可以靠平衡概念認出，也可以用 LP-QC-0403 重算，有兩條路
+  source: 起草
+  conf: 低
 tools:
 - to: TL-0003
   strength: 硬

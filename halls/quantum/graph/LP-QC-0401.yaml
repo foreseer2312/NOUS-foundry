@@ -9,6 +9,8 @@ origin:
   text: 為什麼越冷的那一層能帶走的熱越少；混合室的溫度由什麼決定
 proof:
 - u3.proof[0].items.A
+std:
+- u3.A#statements
 floor: 高一
 prereqs: []
 tools: []

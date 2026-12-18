@@ -10,6 +10,9 @@ origin:
 proof:
 - u0.proof[0].items.B
 - u0.proof[1].items.B
+std:
+- u0.B#c1
+- u0.D#fix
 floor: 高一
 prereqs:
 - to: LP-QC-0101

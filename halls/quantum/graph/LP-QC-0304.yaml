@@ -10,6 +10,8 @@ origin:
 proof:
 - u2.proof[0].items.D
 - u2.proof[1].items.D
+std:
+- u2.D#find
 floor: 高一
 prereqs:
 - to: LP-QC-0302
@@ -23,6 +25,11 @@ prereqs:
   source: 兩家一致
   conf: 中
   ruled_at: '2026-12-15'
+- to: LP-QC-0305
+  strength: 硬
+  why: u2.proof[1].items.D 的錯句「頻率低約 9%」，要知道頻率只跟著 √EJ 走（差一半）才認得出錯
+  source: 起草
+  conf: 低
 tools:
 - to: TL-0003
   strength: 硬

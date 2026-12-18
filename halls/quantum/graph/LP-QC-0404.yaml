@@ -9,6 +9,8 @@ origin:
   text: 由熱負載算出混合室會停在幾 mK，算出每條線的熱預算
 proof:
 - u3.proof[1].items.B
+std:
+- u3.B#c1
 floor: 高一
 prereqs:
 - to: LP-QC-0402

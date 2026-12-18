@@ -9,6 +9,8 @@ origin:
   text: 從衰減的數據讀出 T1，估出每個閘出錯的機率
 proof:
 - u5.proof[0].items.B
+std:
+- u5.B#c1
 floor: 高一
 prereqs:
 - to: LP-QC-0601

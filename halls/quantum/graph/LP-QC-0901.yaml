@@ -10,6 +10,8 @@ origin:
 proof:
 - u8.proof[0].items.A
 - u8.proof[1].items.A
+std:
+- u8.A#statements
 floor: 高一
 prereqs: []
 tools:

@@ -10,6 +10,8 @@ origin:
 proof:
 - u0.proof[0].items.D
 - u0.proof[1].items.D
+std:
+- u0.D#find
 floor: 高一
 prereqs:
 - to: LP-QC-0102
@@ -28,6 +30,11 @@ prereqs:
     by: sim:panel
     tier: sim
     at: '2026-12-15'
+- to: LP-QC-0105
+  strength: 硬
+  why: 第 1 版錯句和「機率是振幅的平方」矛盾；只會「兩項加起來不能超過 100%」看得出有錯，分不出錯的是哪一句
+  source: 起草
+  conf: 低
 tools:
 - to: TL-0001
   strength: 硬

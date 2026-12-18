@@ -1,0 +1,7 @@
+{
+  "_meta": {"by": "sim:claude-solver-f"},
+  "LP-SEMI-0603.m0": {"answer": 3000, "unit": "Ω/□", "sure": "高", "issue": ""},
+  "LP-SEMI-0703.m0": {"answer": 240, "unit": "片", "sure": "高", "issue": ""},
+  "LP-SEMI-0802.m0": {"answer": 12, "unit": "%", "sure": "高", "issue": ""},
+  "LP-SEMI-0902.m0": {"answer": 544, "unit": "顆", "sure": "高", "issue": ""}
+}

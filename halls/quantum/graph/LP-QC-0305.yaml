@@ -1,0 +1,130 @@
+id: LP-QC-0305
+name: 估得出電阻偏差造成的頻率偏移（頻率約跟著 √EJ 走：電阻高 x%，頻率約低 x 的一半 %）
+type: 能力指標
+hall: quantum
+unit: u2
+target: B
+origin:
+  target: u2.targets.B
+  text: 由接面電阻算出 EJ 與頻率，估出電阻偏差造成的頻率偏移
+proof: []
+std:
+- u2.B#c1
+floor: 高一
+prereqs:
+- to: LP-QC-0302
+  strength: 硬
+  why: 標準版只給設計的 EJ/h 和室溫電阻，要先用 EJ ≈ 133 ÷ Rn 換出 EJ（或反推設計電阻），才比得出偏了多少；每條算法都要這一步
+  source: 起草
+  conf: 低
+- to: LP-QC-0301
+  strength: 軟
+  why: 知道室溫量的電阻預測得了降溫後的頻率，才看得懂題目在問什麼；算的時候不必再用它
+  source: 起草
+  conf: 低
+tools:
+- to: TL-0003
+  strength: 軟
+  why: 頻率約跟著 √EJ 走，可以開根號算；用頁面教的「差一半」也估得進容許範圍，不必開根號
+  source: 起草
+  conf: 低
+starts: []
+backbone:
+- PR-02
+- WY-01
+measure:
+- level: 易
+  scene: 這顆量子位元的接面，室溫電阻量出來比目標少了 10%。
+  ask: 等它冷到極低溫，頻率和設計值相比大約差多少？
+  options:
+  - 約高 2.5%
+  - 約高 5%
+  - 約高 10%
+  answer: 1
+  unit: '%'
+  vars:
+    p:
+      value: 10
+      unit: '%'
+      from: 情境
+  calc: p/2
+  distractors:
+    0: 算錯
+    2: M1
+  why: 電阻低，EJ 就高；頻率約跟著 √EJ 走，所以電阻差 10%，頻率只差約一半，約高 5%（精確算是 1 ÷ √0.9 − 1 ≈ 5.4%）。10% 是以為電阻差多少頻率就差多少；2.5% 是減半了兩次。
+  order: fixed
+- level: 中
+  scene: 這批接面的目標電阻是 6.4 kΩ，其中一顆在室溫量到 7.0 kΩ。
+  ask: 等它冷下來，頻率大約會比設計值少百分之幾？
+  answer: 4.38
+  unit: '%'
+  vars:
+    R0:
+      value: 6.4
+      unit: kΩ
+      from: 情境
+    R1:
+      value: 7.0
+      unit: kΩ
+      from: 情境
+  calc: 1 - sqrt(R0/R1)
+  traps:
+  - 9.38
+  - 8.57
+  - 2.34
+  why: EJ 和電阻成反比，EJ 只剩 6.4 ÷ 7.0 ≈ 0.914；頻率約跟著 √EJ 走，√0.914 ≈ 0.956，約低 4.4%。用「差一半」估：電阻高約 9.4%，頻率約低 4.7%，也在容許範圍內。9.38 是以為頻率和電阻差一樣多；8.57 是以為頻率和 EJ 成正比；2.34 是減半了兩次。
+- level: 難
+  scene: 目標接面電阻 9.5 kΩ，室溫量到 10.4 kΩ。甲：「降溫後頻率會比設計低 4%～5%。」乙：「EJ 低了約 9%，所以頻率也低約 9%。」丙：「電阻偏高，降溫後頻率也會偏高 4%～5%。」
+  ask: 甲、乙、丙三位的說法，誰說得對？
+  options:
+  - 甲
+  - 乙
+  - 丙
+  answer: 0
+  vars:
+    R0:
+      value: 9.5
+      unit: kΩ
+      from: 情境
+    R1:
+      value: 10.4
+      unit: kΩ
+      from: 情境
+    lo:
+      value: 4
+      unit: '%'
+      from: 情境
+    hi:
+      value: 5
+      unit: '%'
+      from: 情境
+    e:
+      value: 9
+      unit: '%'
+      from: 情境
+  distractors:
+    1: M2
+    2: M3
+  why: 甲對：電阻高約 9.5%，EJ 低約 8.7%，頻率約跟著 √EJ 走，只低約 4.4%（用「差一半」估約 4.7%）。乙前半對、後半錯：頻率不是和 EJ 成正比，不會也低 9%。丙方向弄反：電阻高，EJ 低，頻率是偏低。
+misconceptions:
+- id: M1
+  text: 電阻高幾 %，頻率也低幾 %（沒有減半）。
+  seen_in: u2.fix.memo[2]
+- id: M2
+  text: 頻率和 EJ 成正比：EJ 低幾 %，頻率也低幾 %。
+- id: M3
+  text: 方向弄反：電阻偏高，頻率也跟著偏高。
+  seen_in: u2.see[1].gaps[0].opts[1]
+measures_other:
+  reading: 題目一到四句；難題要逐句核對三句說法，不用讀圖表。
+  calc: 易題一步（減半）；中題三步，可用 √( 鍵，也可用「差一半」估；難題約三步百分比。
+  background: 要知道頁面教的「電阻高 x%，頻率約低 x 的一半 %」與 EJ 和電阻成反比；不需要題目以外的背景知識。
+status: 審核中
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-18'
+note: 補題 W3-1 的暫定點（代號暫定，顆粒度待判準）。目標 B 後半句「估出電阻偏差造成的頻率偏移」原本列缺驗收（只在 u2.proof[1].items.D 的一句出現），改由標準版 u2.B 第 1 格驗。答案用 %，不換 MHz，TL-0001 記沒有（第二輪）。迷思 M1 同 LP-QC-0302 M1、LP-QC-0304 M2；M1 出處補題文件原指 0304 易題（文件自己註明待對），改用頁面 u2.fix.memo[2]；M3 文件寫無出處，頁面 u2.see[1].gaps[0].opts[1] 正是這個錯，補上。
+revised:
+- at: '2026-12-18'
+  by: Claude（代敬欽・嚴格）
+  what: 盲解指出：近似與精確兩種算法答案不同（4.7、4.4，都在容許量內），問句加「大約」表明是估算

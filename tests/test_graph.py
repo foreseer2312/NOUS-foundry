@@ -8,7 +8,7 @@ from foundry import graph, yamlio
 def test_nodes_load_and_ids(clean_root):
     spec = graph.spec(clean_root)
     nodes = graph.lps('quantum', clean_root)
-    assert len(nodes) == 45                                   # 36 個目標，9 個拆成兩件事
+    assert len(nodes) == 51                                   # 36 個目標，9 個拆成兩件事，另 6 個只由標準版驗收
     assert all(re.match(spec['ids']['lp'], k) for k in nodes)
     assert all(re.match(spec['ids']['tool'], k) for k in graph.tools(clean_root))
     st = graph.starts(clean_root)
@@ -37,7 +37,7 @@ def test_spec_check_blocks_until_measure_items_exist(sandbox):
     _strip_spec(sandbox)
     f = graph.check('quantum', sandbox)
     g3 = [x for x in f if x['code'] == 'G3' and x['level'] == 'block']
-    assert len(g3) == 45 and all('量測題' in x['msg'] and '迷思' in x['msg'] and '量到別的能力' in x['msg'] for x in g3)
+    assert len(g3) == 51 and all('量測題' in x['msg'] and '迷思' in x['msg'] and '量到別的能力' in x['msg'] for x in g3)
 
 
 def test_gaps_reproduce_sim100(clean_root):
@@ -171,6 +171,9 @@ def test_rebuild_with_fake_transport(sandbox, tmp_path):
     assert len(data['units']) == 9 and all(not v['missing'] for v in data['units'].values())
     # 草稿的邊不能出現在送出去的內容裡
     assert '起草' not in graph.rebuild_prompt('quantum', 'u4', sandbox)
+    # 只由標準版驗收的點（沒有頁面驗收題）：重建包用量測題代表，不放標準版的題
+    p0 = graph.rebuild_prompt('quantum', 'u0', sandbox)
+    assert 'LP-QC-0105' in p0 and '代表題（易）' in p0 and 'u0.B#c2' in p0 and '起草' not in p0
 
 
 def test_judged_edges_are_not_sent_again(sandbox, tmp_path):
@@ -468,7 +471,7 @@ def test_export_engine_strict_use():
     cmp = graph.triage(graph.compare('quantum', runs[-1], ROOT), 'quantum', ROOT)
     out = graph.export_engine('quantum', ROOT, cmp)
     c = out['counts']
-    assert (c['lps'], c['tools'], c['starts'], c['measure']) == (45, 11, 9, 135)
+    assert (c['lps'], c['tools'], c['starts'], c['measure']) == (51, 11, 9, 153)
     edges = [(lid, key, e) for lid, n in out['lps'].items() for key in ('prereqs', 'tools', 'starts') for e in n[key]]
     assert sum(c['edges'].values()) == len(edges)
     for lid, key, e in edges:

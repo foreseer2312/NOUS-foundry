@@ -34,6 +34,11 @@ prereqs:
     by: Claude（代敬欽・嚴格）
     tier: internal
     at: '2026-12-15'
+- to: LP-QC-0407
+  strength: 硬
+  why: 要先懂混合室的溫度由熱負載和冷卻功率的平衡決定，才知道降不下去要從熱負載下手（internal 裁決已註明補成學習點後連硬邊）
+  source: 起草
+  conf: 低
 tools: []
 starts: []
 backbone:

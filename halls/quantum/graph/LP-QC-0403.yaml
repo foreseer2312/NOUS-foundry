@@ -9,6 +9,8 @@ origin:
   text: 由熱負載算出混合室會停在幾 mK，算出每條線的熱預算
 proof:
 - u3.proof[0].items.B
+std:
+- u3.D#fix
 floor: 高一
 prereqs:
 - to: LP-QC-0401
@@ -16,6 +18,11 @@ prereqs:
   why: 題目沒給式子，要知道冷卻功率隨溫度平方變，才推得出溫度 ∝ √熱負載
   source: 兩家一致
   conf: 中
+- to: LP-QC-0407
+  strength: 硬
+  why: 算平衡溫度，要先懂溫度會停在進來的熱等於帶得走的熱那一點
+  source: 起草
+  conf: 低
 tools:
 - to: TL-0003
   strength: 硬

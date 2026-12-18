@@ -1,0 +1,8 @@
+{
+  "_meta": {"by": "sim:claude-solver-g"},
+  "LP-QC-0305.m1": {"answer": 4.4, "unit": "%", "sure": "中", "issue": "題目和工具表都沒給「頻率正比於 1／√電阻」這個關係，只能靠記得頁面內容；而且精算是 4.4%、用「電阻差 9.4% 的一半」近似會得 4.7%，容許範圍要包得住兩種算法。"},
+  "LP-QC-0407.m0": {"answer": 0, "unit": "", "sure": "高", "issue": ""},
+  "LP-QC-0407.m2": {"answer": 2, "unit": "", "sure": "高", "issue": ""},
+  "LP-QC-0408.m1": {"answer": 0, "unit": "", "sure": "高", "issue": ""},
+  "LP-QC-0607.m2": {"answer": 1, "unit": "", "sure": "高", "issue": ""}
+}

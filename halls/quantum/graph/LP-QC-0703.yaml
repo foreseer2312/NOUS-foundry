@@ -9,6 +9,8 @@ origin:
   text: 碼距 d 要幾個實體量子位元；碼距要多大才壓得到目標
 proof:
 - u6.proof[0].items.B
+std:
+- u6.B#c1
 floor: 高一
 prereqs: []
 tools: []

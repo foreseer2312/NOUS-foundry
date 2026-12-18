@@ -1,0 +1,21 @@
+{
+  "_meta": {"by": "sim:claude-solver-f"},
+  "LP-QC-0105.m0": {"answer": 0, "unit": "", "sure": "高", "issue": ""},
+  "LP-QC-0105.m1": {"answer": 9, "unit": "倍", "sure": "高", "issue": ""},
+  "LP-QC-0105.m2": {"answer": 156, "unit": "無", "sure": "高", "issue": ""},
+  "LP-QC-0305.m0": {"answer": 1, "unit": "", "sure": "高", "issue": ""},
+  "LP-QC-0305.m1": {"answer": 4.4, "unit": "%", "sure": "中", "issue": "用「電阻差幾 %、頻率就差一半」的近似會得到約 4.7，照開根號精確算是約 4.4，兩種算法答案不同，題目沒說要用哪一種，容許範圍要能涵蓋兩者。"},
+  "LP-QC-0305.m2": {"answer": 0, "unit": "", "sure": "高", "issue": ""},
+  "LP-QC-0407.m0": {"answer": 0, "unit": "", "sure": "高", "issue": "正解選項明顯比另外兩個長（約 29 字對 16、19 字），不用懂內容也猜得到。"},
+  "LP-QC-0407.m1": {"answer": 2, "unit": "", "sure": "高", "issue": ""},
+  "LP-QC-0407.m2": {"answer": 2, "unit": "", "sure": "高", "issue": ""},
+  "LP-QC-0408.m0": {"answer": 0, "unit": "", "sure": "高", "issue": ""},
+  "LP-QC-0408.m1": {"answer": 0, "unit": "", "sure": "高", "issue": "三個選項只有 1.1 μW 沒有「約」字，另外兩個都有，格式上會透露哪一個是剛好算得整的答案。"},
+  "LP-QC-0408.m2": {"answer": 15, "unit": "無", "sure": "高", "issue": ""},
+  "LP-QC-0607.m0": {"answer": 0, "unit": "", "sure": "高", "issue": ""},
+  "LP-QC-0607.m1": {"answer": 2, "unit": "", "sure": "高", "issue": ""},
+  "LP-QC-0607.m2": {"answer": 1, "unit": "", "sure": "高", "issue": "正解選項明顯比另外兩個長（約 22 字對 12、15 字），而且另外兩個一看就不合理，靠選項長短就能選對。"},
+  "LP-QC-0905.m0": {"answer": 0, "unit": "", "sure": "高", "issue": ""},
+  "LP-QC-0905.m1": {"answer": 2, "unit": "", "sure": "高", "issue": ""},
+  "LP-QC-0905.m2": {"answer": 0, "unit": "", "sure": "高", "issue": ""}
+}

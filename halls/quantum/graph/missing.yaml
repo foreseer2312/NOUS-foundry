@@ -5,27 +5,42 @@ items:
   target: B
   what: 算得出量到 0 或 1 的機率（振幅的平方）
   seen_in: u0.proof[0].items.D（只當 D 的一句話出現）
+  covered_by:
+  - u0.B#c2
 - unit: u2
   target: B
   what: 估得出電阻偏差造成的頻率偏移（頻率約跟著 √EJ 走）
   seen_in: u2.proof[1].items.D
+  covered_by:
+  - u2.B#c1
 - unit: u3
   target: A
   what: 說得出混合室的溫度由熱負載和冷卻功率的平衡決定
   seen_in: u3.proof[1].items.C.why
+  covered_by:
+  - u3.A#statements
 - unit: u3
   target: B
   what: 算得出每條線的熱預算（冷卻功率扣掉原本的熱負載，再平分給每條線）
   seen_in: （兩版驗收題都只驗平衡溫度與總熱負載；2026-12-15 代答 Gemini 的模擬專家 B 發現）
+  covered_by:
+  - u3.B#c1
 - unit: u5
   target: A
   what: 說得出同一顆量子位元為什麼今天和昨天不一樣
   seen_in: （驗收題都沒有）
+  covered_by:
+  - u5.A#statements
+  - u5.C#cards
 - unit: u8
   target: A
   what: 說得出量子加速從哪裡來
   seen_in: （驗收題都沒有）
+  covered_by:
+  - u8.A#statements
 - unit: u6
   target: B
   what: 估得出碼距要加到多大，才壓得到目標錯誤率（LP-QC-0704）
   seen_in: （兩版驗收題都把碼距給了：加到 15、加到 23，實際只驗 2d² − 1，是 LP-QC-0703。graph-003 兩位模擬專家與內部裁決 internal-002 r4、internal-003 e2 都指出；2026-12-15）
+  covered_by:
+  - u6.B#c2

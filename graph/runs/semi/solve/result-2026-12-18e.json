@@ -1,0 +1,55 @@
+{
+ "hall": "semi",
+ "by": "sim:claude-solver-f",
+ "only": [
+  "LP-SEMI-0603.m0",
+  "LP-SEMI-0703.m0",
+  "LP-SEMI-0802.m0",
+  "LP-SEMI-0902.m0"
+ ],
+ "total": 4,
+ "counts": {
+  "一致": 4
+ },
+ "mismatch": [],
+ "issues": [],
+ "missing": [],
+ "rows": [
+  {
+   "id": "LP-SEMI-0603.m0",
+   "level": "易",
+   "ask": "這一層的片電阻約多少？",
+   "key": 3000,
+   "got": 3000.0,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-0703.m0",
+   "level": "易",
+   "ask": "這段時間，這台機台少做幾片？",
+   "key": 240,
+   "got": 240.0,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-0802.m0",
+   "level": "易",
+   "ask": "錯開的量是凸塊高度的百分之幾？",
+   "key": 12,
+   "got": 12.0,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-0902.m0",
+   "level": "易",
+   "ask": "這一片大約能出幾顆好的晶粒？",
+   "key": 544,
+   "got": 544.0,
+   "result": "一致",
+   "sure": "高"
+  }
+ ]
+}

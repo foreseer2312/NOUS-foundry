@@ -1365,6 +1365,13 @@ def rebuild_prompt(hall: str, u: str, root: Path = ROOT) -> str:
                         opts = '；'.join(f'({chr(65 + i)}) {o}' for i, o in enumerate(x['options']))
                         ans = (f'答案：({chr(65 + x["answer"])})' if isinstance(x['answer'], int) and x['options'] else '')
                         tg.append(f'  驗收題：{x["scene"]} {x["ask"]} {opts} {ans} 說明：{x["why"]}'.replace('  ', ' ', 1))
+        if not (n.get('proof') or []) and n.get('std'):
+            # 只由標準版驗收的點：標準版的題是計分題，不進公開庫，也不寫進重建包；用同一件事的量測題代表
+            tg.append(f' （頁面沒有這個點的驗收題；隔天驗收的標準版在 {"、".join(n["std"])} 驗。下面是量同一件事的題，當作驗收題看）')
+            for it in n.get('measure') or []:
+                opts = '；'.join(f'({chr(65 + i)}) {o}' for i, o in enumerate(it.get('options') or []))
+                ans = (f'答案：({chr(65 + it["answer"])})' if it.get('options') else f'答案：{it.get("answer")} {it.get("unit", "")}'.rstrip())
+                tg.append(f' 代表題（{it.get("level")}）：{it.get("scene", "")} {it.get("ask", "")} {opts} {ans} 說明：{it.get("why", "")}')
     lp_list = '\n'.join(f'{k}｜單元 {UNIT_NO(n["unit"])}｜{n["name"]}' for k, n in sorted(nodes.items()))
     tool_list = '\n'.join(f'{k}｜{t["name"]}｜' + _short(next((a['body'] for a in t['aliases'] if a['page'] == page), t['aliases'][0]['body']), 90)
                           for k, t in sorted(tl.items()) if any(a['page'] == page for a in t['aliases']))

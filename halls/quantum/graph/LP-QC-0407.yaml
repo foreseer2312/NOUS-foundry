@@ -1,0 +1,151 @@
+id: LP-QC-0407
+name: 說得出混合室的溫度由熱負載和冷卻功率的平衡決定
+type: 概念點
+hall: quantum
+unit: u3
+target: A
+origin:
+  target: u3.targets.A
+  text: 為什麼越冷的那一層能帶走的熱越少；混合室的溫度由什麼決定
+proof: []
+std:
+- u3.A#statements
+floor: 高一
+prereqs:
+- to: LP-QC-0401
+  strength: 硬
+  why: 冷卻功率要隨溫度變，才會有「停在兩邊相等那一點」的平衡；「熱負載和冷卻功率相等就停在那裡」這類句子單靠相等也判得出，拿不準，先記硬、可信度低，送判準
+  source: 起草
+  conf: 低
+- to: LP-QC-0402
+  strength: 軟
+  why: 知道熱是線帶進來的，才懂「拆線、熱負載變小，平衡溫度就降」；判斷平衡本身不必知道熱從哪條路來
+  source: 起草
+  conf: 低
+tools: []
+starts:
+- to: ST-0004
+  strength: 軟
+  why: 熱會從高溫流向低溫，才懂熱為什麼一直流進混合室；判斷停在哪裡不必用它
+  source: 起草
+  conf: 低
+backbone:
+- PR-01
+- WY-01
+measure:
+- level: 易
+  scene: 一台稀釋冷凍機沒接線時，混合室降得到 8 mK；接上 40 條控制線以後，只降到 14 mK。
+  ask: 為什麼會降不下去？
+  options:
+  - 線帶進更多熱，要停在較高的溫度才帶得走
+  - 有人把控制面板上的目標溫度調高了
+  - 實驗室的冷氣不夠強，室溫把混合室拉高了
+  answer: 0
+  vars:
+    T0:
+      value: 8
+      unit: mK
+      from: 情境
+    n:
+      value: 40
+      from: 情境
+    T1:
+      value: 14
+      unit: mK
+      from: 情境
+  distractors:
+    1: M1
+    2: M2
+  why: 混合室停在「進來的熱」等於「帶得走的熱」的那一點。線多了，進來的熱變多；越冷帶得走的越少，所以要升到較高的溫度才平衡。溫度不是面板設定出來的，室溫也不決定混合室的溫度。
+- level: 中
+  scene: 控制面板的目標設在 10 mK。測試報告：帶走 4 μW 要到 10 mK，帶走 9 μW 要到 15 mK，帶走 36 μW 要到 30 mK。現在線和元件一共帶進 9 μW。
+  ask: 最後混合室會穩定在多冷？
+  options:
+  - 約 9 mK
+  - 約 10 mK
+  - 約 15 mK
+  answer: 2
+  unit: mK
+  vars:
+    Tset:
+      value: 10
+      unit: mK
+      from: 情境
+    P10:
+      value: 4
+      unit: μW
+      from: 情境
+    T15:
+      value: 15
+      unit: mK
+      from: 情境
+    P15:
+      value: 9
+      unit: μW
+      from: 情境
+    T30:
+      value: 30
+      unit: mK
+      from: 情境
+    P30:
+      value: 36
+      unit: μW
+      from: 情境
+  calc: T15
+  distractors:
+    0: M4
+    1: M1
+  why: 帶進 9 μW，要找帶得走也是 9 μW 的溫度：15 mK。10 mK 只帶得走 4 μW，熱會累積、溫度往上升，直到 15 mK 兩邊相等。10 mK 是以為溫度照面板設定；9 mK 是把熱負載的數字當成溫度。
+  order: fixed
+- level: 難
+  scene: 甲、乙兩台冷凍機的混合室，熱負載都是 10 μW。在 18 mK 時，甲帶得走 10 μW，乙只帶得走 6 μW。
+  ask: 兩台的混合室最後各會停在哪裡？
+  options:
+  - 兩台差不多：進來的熱一樣多，溫度就一樣
+  - 乙會一路升溫回到室溫：帶不走的熱會一直累積
+  - 甲停在那個溫度；乙升高一些，到帶得走為止
+  answer: 2
+  vars:
+    L:
+      value: 10
+      unit: μW
+      from: 情境
+    T:
+      value: 18
+      unit: mK
+      from: 情境
+    Pb:
+      value: 6
+      unit: μW
+      from: 情境
+  distractors:
+    0: M5
+    1: M6
+  why: 甲在那個溫度進來的和帶走的相等，就停在那裡。乙帶不走，溫度會上升；溫度一升，冷卻功率變大，升到帶得走 10 μW 時就停，不會一路升到室溫。熱負載一樣，冷卻功率不同，停的溫度就不同。
+misconceptions:
+- id: M1
+  text: 混合室的溫度是設定出來的（面板或出廠就定好），和進來多少熱無關。
+  seen_in: u3.see[1].gaps[0].opts[1]
+- id: M2
+  text: 室溫或冷氣決定混合室的溫度。
+  seen_in: u3.see[1].gaps[0].opts[2]
+- id: M4
+  text: 把熱負載的數字當成溫度：帶進 9 μW，就停在 9 mK。
+  seen_in: u3.proof[1].items.D.opts[2]
+- id: M5
+  text: 只看進來多少熱，不拿去和冷卻功率比：熱負載一樣，溫度就一樣。
+- id: M6
+  text: 一失衡就會一路升到室溫，不會停在新的平衡點。
+measures_other:
+  reading: 題目兩三句；中題要從一句報告裡讀出三組溫度和冷卻功率，不用讀圖表。
+  calc: 易、難題不用算；中題只要比對哪一組的冷卻功率等於熱負載。
+  background: 要知道頁面教的「進來的熱等於帶得走的熱，溫度就停在那裡」；不需要題目以外的背景知識。
+status: 審核中
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-18'
+note: 補題 W3-1 的暫定點（代號暫定，顆粒度待判準）。目標 A 後半句「混合室的溫度由什麼決定」原本列缺驗收（只在 u3.proof[1].items.C 的說明出現），改由標準版 u3.A 多選驗。迷思代號照補題文件與標準版 mx：M1（同 LP-QC-0405 M1）、M2、M4；文件沒有 M3，不補號。M5、M6 是文件「只當錯誤類型」的兩種（沒拿熱負載和冷卻功率比、一失衡就一路升到室溫），這裡拿來當誘答才補成迷思，沒有出處。
+revised:
+- at: '2026-12-18'
+  by: Claude（代敬欽・嚴格）
+  what: 盲解指出：易題正解選項明顯較長，改成三個選項長度相近；難題正解也是最長的選項，一併縮短

@@ -1,0 +1,167 @@
+id: LP-QC-0408
+name: 算得出每條線的熱預算（規格溫度下的冷卻功率，扣掉原本的熱負載，再平分給每條線）
+type: 能力指標
+hall: quantum
+unit: u3
+target: B
+origin:
+  target: u3.targets.B
+  text: 由熱負載算出混合室會停在幾 mK，算出每條線的熱預算
+proof: []
+std:
+- u3.B#c1
+floor: 高一
+prereqs:
+- to: LP-QC-0407
+  strength: 硬
+  why: 要知道規格溫度下帶得走的熱就是熱負載的上限（超過就停不住在那個溫度），才知道預算是「冷卻功率減原本的熱負載」
+  source: 起草
+  conf: 低
+- to: LP-QC-0404
+  strength: 硬
+  why: 熱負載是各條路加起來；只會加、不會反過來從額度裡扣掉原本的熱負載，就算不出預算
+  source: 起草
+  conf: 低
+- to: LP-QC-0401
+  strength: 軟
+  why: 標準版直接給冷卻功率表，不必用 T² 推；懂冷卻功率隨溫度變，才不容易挑錯列
+  source: 起草
+  conf: 低
+tools: []
+starts: []
+backbone:
+- PR-01
+- WY-01
+measure:
+- level: 易
+  scene: 混合室在規格溫度時帶得走 30 μW，已經接著的東西帶進 18 μW。現在要再接 10 條線，平分剩下的餘裕。
+  ask: 平均每條線的熱預算是多少？
+  options:
+  - 1.2 μW
+  - 3 μW
+  - 12 μW
+  answer: 0
+  unit: μW
+  vars:
+    P:
+      value: 30
+      unit: μW
+      from: 情境
+    L0:
+      value: 18
+      unit: μW
+      from: 情境
+    n:
+      value: 10
+      from: 情境
+  calc: (P - L0)/n
+  distractors:
+    1: M1
+    2: M2
+  why: 剩下的餘裕是 30 − 18 = 12 μW，平分給 10 條，每條 1.2 μW。3 μW 是沒扣原本的熱負載（30 ÷ 10）；12 μW 是沒平分。
+  order: fixed
+- level: 中
+  scene: 客戶要求混合室維持在 15 mK 或更冷。手冊上，這台在 15 mK 帶得走 10.7 μW，20 mK 帶得走 19 μW。現有的線和元件帶進 5.2 μW，另外要新增 5 條同款的線。
+  ask: 照規格，這 5 條新線每條最多分得到多少熱？
+  options:
+  - 約 1.1 μW
+  - 約 2.1 μW
+  - 約 2.8 μW
+  answer: 0
+  unit: μW
+  vars:
+    Ts:
+      value: 15
+      unit: mK
+      from: 情境
+    P15:
+      value: 10.7
+      unit: μW
+      from: 情境
+    T0:
+      value: 20
+      unit: mK
+      from: F-QC-0013
+    P0:
+      value: 19
+      unit: μW
+      from: F-QC-0013
+    L0:
+      value: 5.2
+      unit: μW
+      from: 情境
+    n:
+      value: 5
+      from: 情境
+  calc: (P15 - L0)/n
+  distractors:
+    1: M1
+    2: M3
+  why: 要守 15 mK，就看 15 mK 那一列：(10.7 − 5.2) ÷ 5 = 1.1 μW。約 2.1 μW 是沒扣原本的熱負載（10.7 ÷ 5）；約 2.8 μW 是用了 20 mK 那一列（(19 − 5.2) ÷ 5），那時混合室已經超過規格。
+  order: fixed
+- level: 難
+  scene: 規格寫明：不得超過 18 mK。實驗室量過，混合室在 12、18、20 mK 時，分別帶得走 6.8、15.4、19 μW。已經接好的東西帶進 10 μW，新線一條約多 0.35 μW 的熱。
+  ask: 最多還能再接幾條新線？
+  answer: 15
+  tol: 0.02
+  tol_why: 條數是整數；16 條就超過 18 mK 的額度，算到 15.4 沒取整也不算答完，所以只收 15
+  vars:
+    T1:
+      value: 12
+      unit: mK
+      from: 情境
+    P12:
+      value: 6.8
+      unit: μW
+      from: 情境
+    Ts:
+      value: 18
+      unit: mK
+      from: 情境
+    P18:
+      value: 15.4
+      unit: μW
+      from: 情境
+    T0:
+      value: 20
+      unit: mK
+      from: F-QC-0013
+    P0:
+      value: 19
+      unit: μW
+      from: F-QC-0013
+    L0:
+      value: 10
+      unit: μW
+      from: 情境
+    q:
+      value: 0.35
+      unit: μW
+      from: 情境
+  calc: floor((P18 - L0)/q)
+  traps:
+  - 16
+  - 25
+  - 44
+  - 5.4
+  why: 18 mK 時的餘裕是 15.4 − 10 = 5.4 μW，5.4 ÷ 0.35 ≈ 15.4，最多 15 條（16 條就超過）。16 是四捨五入進位；25 是用了 20 mK 那一列；44 是沒扣原本的熱負載；5.4 是只算出餘裕、沒除以每條的熱。
+misconceptions:
+- id: M1
+  text: 沒扣原本的熱負載：把規格溫度下的冷卻功率全部分給新線。
+- id: M2
+  text: 沒平分：把剩下的餘裕整個當成每條線的預算。
+- id: M3
+  text: 挑錯列：用了別的溫度那一列的冷卻功率，沒換到規格溫度。
+measures_other:
+  reading: 題目兩三句；中、難題要從一串數字裡挑出規格溫度那一列，不用讀圖表。
+  calc: 易、中題兩步（相減、相除）；難題三步（相減、相除、取整）。全用 μW，不必換單位。
+  background: 要知道頁面教的平衡與熱負載加總；冷卻功率都在題目裡，不必用 T² 推；不需要題目以外的背景知識。
+status: 審核中
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-18'
+note: 補題 W3-1 的暫定點（代號暫定，顆粒度待判準）。目標 B 後半句「算出每條線的熱預算」原本列缺驗收，改由標準版 u3.B 第 1 格驗（第二輪起給冷卻功率表、Q 列拿掉 0403）。補題文件沒有這個點專屬的迷思出處，錯法只當錯誤類型；這裡拿來當誘答的三種補成迷思（M3 是第二輪新增的「挑錯列」），都沒有出處。「冷卻功率和溫度成正比」（0401 M2）標準版用不到，不列。
+revised:
+- at: '2026-12-18'
+  by: Claude（代敬欽・嚴格）
+  what: 盲解指出：中題只有正解沒有「約」字，三個選項都加「約」

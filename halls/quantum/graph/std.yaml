@@ -1,0 +1,188 @@
+hall: quantum
+note: 標準版（隔天驗收）的結構：每件事有幾版、每一格驗哪些學習點。題目與答案只在原型，不進公開庫。
+built_at: '2026-12-18'
+events:
+  u0.B:
+    format: numeric
+    unit: u0
+    target: B
+    versions: 30
+    lp:
+    - LP-QC-0102
+    - LP-QC-0105
+    slots:
+      c1:
+        lp:
+        - LP-QC-0102
+      c2:
+        lp:
+        - LP-QC-0105
+  u0.D:
+    format: find_fix
+    unit: u0
+    target: D
+    versions: 30
+    lp:
+    - LP-QC-0102
+    - LP-QC-0104
+    slots:
+      find:
+        lp:
+        - LP-QC-0104
+      fix:
+        lp:
+        - LP-QC-0102
+  u2.B:
+    format: numeric
+    unit: u2
+    target: B
+    versions: 28
+    lp:
+    - LP-QC-0302
+    - LP-QC-0305
+    slots:
+      c1:
+        lp:
+        - LP-QC-0302
+        - LP-QC-0305
+  u2.D:
+    format: find_fix
+    unit: u2
+    target: D
+    versions: 30
+    lp:
+    - LP-QC-0302
+    - LP-QC-0304
+    slots:
+      find:
+        lp:
+        - LP-QC-0304
+      fix:
+        lp:
+        - LP-QC-0302
+  u3.A:
+    format: multi_select
+    unit: u3
+    target: A
+    versions: 30
+    lp:
+    - LP-QC-0401
+    - LP-QC-0402
+    - LP-QC-0407
+    slots:
+      statements:
+        lp:
+        - LP-QC-0401
+        - LP-QC-0402
+        - LP-QC-0407
+  u3.B:
+    format: numeric
+    unit: u3
+    target: B
+    versions: 30
+    lp:
+    - LP-QC-0404
+    - LP-QC-0408
+    slots:
+      c1:
+        lp:
+        - LP-QC-0404
+        - LP-QC-0408
+  u3.D:
+    format: find_fix
+    unit: u3
+    target: D
+    versions: 30
+    lp:
+    - LP-QC-0403
+    - LP-QC-0406
+    slots:
+      find:
+        lp:
+        - LP-QC-0406
+      fix:
+        lp:
+        - LP-QC-0403
+  u5.A:
+    format: multi_select
+    unit: u5
+    target: A
+    versions: 30
+    lp:
+    - LP-QC-0601
+    - LP-QC-0602
+    - LP-QC-0607
+    slots:
+      statements:
+        lp:
+        - LP-QC-0601
+        - LP-QC-0602
+        - LP-QC-0607
+  u5.B:
+    format: numeric
+    unit: u5
+    target: B
+    versions: 30
+    lp:
+    - LP-QC-0603
+    - LP-QC-0604
+    slots:
+      c1:
+        lp:
+        - LP-QC-0603
+        - LP-QC-0604
+  u5.C:
+    format: classify
+    unit: u5
+    target: C
+    versions: 25
+    lp:
+    - LP-QC-0605
+    - LP-QC-0607
+    slots:
+      cards:
+        lp:
+        - LP-QC-0605
+        - LP-QC-0607
+  u5.D:
+    format: find_fix
+    unit: u5
+    target: D
+    versions: 30
+    lp:
+    - LP-QC-0606
+    slots:
+      find:
+        lp:
+        - LP-QC-0606
+      fix:
+        lp:
+        - LP-QC-0606
+  u6.B:
+    format: numeric
+    unit: u6
+    target: B
+    versions: 30
+    lp:
+    - LP-QC-0703
+    - LP-QC-0704
+    slots:
+      c1:
+        lp:
+        - LP-QC-0703
+      c2:
+        lp:
+        - LP-QC-0704
+  u8.A:
+    format: multi_select
+    unit: u8
+    target: A
+    versions: 30
+    lp:
+    - LP-QC-0901
+    - LP-QC-0905
+    slots:
+      statements:
+        lp:
+        - LP-QC-0901
+        - LP-QC-0905
