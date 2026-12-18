@@ -25,7 +25,7 @@ starts:
 backbone: []
 measure:
 - level: 易
-  scene: 同一層電阻層：甲批量到片電阻 4,700 Ω，乙批量到 5,900 Ω。
+  scene: 同一層電阻層：甲批量到片電阻 4,700 Ω/□，乙批量到 5,900 Ω/□。
   ask: 哪一批的磷比較多？
   options:
   - 乙批：電阻高，擋路的磷比較多
@@ -104,7 +104,7 @@ misconceptions:
 measures_other:
   reading: 題目一兩句，約 30 到 60 字；中題要對照三批的數字和規格，不用讀圖表。
   calc: 不用計算，只比大小與方向；中題要拿百分比和規格比。
-  background: 只要頁面教的「片電阻越高越不導電、和摻雜量成反比」；不需要題目以外的背景知識。
+  background: 只要頁面教的「片電阻越高越不導電；濃度不太高時，和摻雜量大致成反比」；不需要題目以外的背景知識。
 status: 審核中
 drafted:
   by: Claude（Agent）

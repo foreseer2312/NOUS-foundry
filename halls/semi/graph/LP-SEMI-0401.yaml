@@ -1,12 +1,12 @@
 id: LP-SEMI-0401
-name: 說得出電流每變 10 倍，閘極電壓為什麼至少要改約 60 mV：電子靠熱翻過堤防
+name: 說得出室溫下電流每變 10 倍，閘極電壓為什麼至少要改約 60 mV：電子靠熱翻過堤防
 type: 概念點
 hall: semi
 unit: u3
 target: A
 origin:
   target: u3.targets.A
-  text: 電流每變 10 倍，閘極電壓為什麼至少要改約 60 mV
+  text: 室溫下，電流每變 10 倍，閘極電壓為什麼至少要改約 60 mV
 proof:
 - u3.proof[0].items.A
 - u3.proof[1].items.A
