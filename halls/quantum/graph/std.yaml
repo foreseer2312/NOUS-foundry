@@ -36,7 +36,7 @@ events:
     format: numeric
     unit: u2
     target: B
-    versions: 28
+    versions: 26
     lp:
     - LP-QC-0302
     - LP-QC-0305
