@@ -541,9 +541,12 @@ def std_slots(m: dict) -> dict[str, list[str]]:
 
 
 def _std_load(src: Path) -> dict:
+    """讀 window.EU_<館>_STD = {…}; 這一個物件（檔案後面可能還有 _META 等其他物件）。"""
     t = src.read_text(encoding='utf-8')
-    i = t.index('=', t.index('window.EU_'))
-    return json.loads(t[i + 1:].strip().rstrip(';'))
+    m = re.search(r'window\.EU_[A-Z]+_STD\s*=\s*', t)
+    if not m:
+        raise ValueError(f'{src}：找不到 window.EU_…_STD')
+    return json.JSONDecoder().raw_decode(t, m.end())[0]
 
 
 def build_std_map(hall: str, src: Path, root: Path = ROOT, at: str | None = None) -> dict:
