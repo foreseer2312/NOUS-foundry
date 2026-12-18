@@ -13,4 +13,7 @@ decisions:
   by: sim:panel
   tier: sim
   at: '2026-12-18'
-  status: 待執行
+  status: 已執行
+  done:
+    at: '2026-12-18'
+    what: 原型 SG-24：單元 6 驗收 C 兩版改題；LP-SEMI-0604 先備照新題起草，等重建與判準

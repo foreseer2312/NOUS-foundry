@@ -1,0 +1,33 @@
+id: F-SEMI-0043
+title: k₁ 的實務範圍：理論下限 0.25；量產機台依世代約在 0.28 到 0.45 之間
+layer: 原理
+history: true
+type: 事實
+attribution:
+- ASML
+- USPTO 專利文件
+shelf: 長
+next_check: 2027-06
+numbers:
+- 0.25
+- 0.3
+- 0.4
+- 0.5
+- 65
+- 57
+- 110
+- 100
+- 45
+- 40
+quote: the theoretical optical resolution half-pitch lower limit for k1 is 0.25
+url: https://www.asml.com/en/technology/lithography-principles/rayleigh-criterion
+snapshot_date: '2026-12-18'
+sources:
+- ASML 官網 Rayleigh criterion 頁（k1 = 0.25 是物理極限，原文未讀）
+- USPTO 專利 7713682／7582413（k1 理論下限 0.25，原文未讀）
+- ITRS 2011 Lithography 章（單次光學曝光的極限在 40 nm 半間距，原文未讀）
+- EUV 論文摘錄（NA 0.33 機台可做到 k1 低於 0.4，原文未讀）
+- ASML 產品頁與新聞稿標示的解析度（見 F-SEMI-0016、0039～0042；XT:1460K 65 nm、加偏振照明 57 nm）
+notes: 由廠商標示的解析度反推 k₁ = R × NA ÷ λ（程式可重算）：KrF NA 0.80 在 110 nm → 約 0.35；ArF 乾式 NA 0.75 在 100 nm → 約 0.39；ArF 乾式 NA 0.93 在 65 nm → 約 0.31、57 nm → 約 0.27；浸潤式 NA 1.2 在 45 nm → 約 0.28；浸潤式 NA 1.35 在 40 nm → 約 0.28；EUV NA 0.33 在 13 nm → 約 0.32。結論：題目給的 k₁ 取 0.27 到 0.45（都在理論下限 0.25 與正射極限 0.5 之間）屬實務範圍；較早期的機台多用較大的 k₁。頁面寫「實務上約 0.3」指的是最先進的層，仍成立。原句取自搜尋結果的摘錄；這個工作環境的網路讀不到原文，下次重查要開原文核對。用途：標準版 u4.B／u4.D 的 k₁ 範圍（題目直接給 k₁），只保證情境真實。
+verdict: 正確（搜尋摘錄）
+used_in: []
