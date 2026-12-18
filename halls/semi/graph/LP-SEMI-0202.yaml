@@ -1,0 +1,28 @@
+id: LP-SEMI-0202
+name: 說得出每次切換的能量和電壓是什麼關係：跟著電壓的平方走
+type: 概念點
+hall: semi
+unit: u1
+target: A
+origin:
+  target: u1.targets.A
+  text: 晶片的電花在哪裡：每切換一次花多少能量，和電壓是什麼關係
+proof:
+- u1.proof[1].items.A
+floor: 高一
+prereqs: []
+tools:
+- to: TL-0009
+  strength: 軟
+  why: 知道電荷經過電壓得到 qV、而電荷 Q = CV 也跟著 V 變，比較想得通為什麼是 V²；只記得能量跟著 V² 走，也選得出 0.9² = 81%
+  source: 起草
+  conf: 低
+starts: []
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'
+note: 目標 A 寫了兩件事，兩版各驗一件：第二版驗這一件（電壓降 10%，能量剩 0.9² ≈ 81%）

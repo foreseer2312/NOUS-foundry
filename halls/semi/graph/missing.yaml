@@ -1,0 +1,47 @@
+hall: semi
+note: 缺驗收：目標裡寫了、但沒有驗收題驗的事。不成點，等補驗收題或改目標文字
+items:
+- unit: u0
+  target: B
+  what: 算得出每立方公分有幾個矽原子，而且用兩條路（原子數 ÷ 體積；晶胞 8 個原子 ÷ 晶胞體積）對得上
+  seen_in: u0.proof[1].items.D（只當 D 的一句話出現：8 ÷ 1.6 × 10⁻²²）
+- unit: u2
+  target: B
+  what: 算得出 LDO 的效率（約 Vout ÷ Vin）
+  seen_in: u2.proof[0].items.A、u2.proof[1].items.A（題幹直接給了 36%、89%）；u2.proof[1].items.D（第三句只要判斷方向）
+- unit: u3
+  target: C
+  what: 判斷得了要把電壓降下來時，降溫、把閘極包緊、換開關機制三條路哪條走得通、各付出什麼
+  seen_in: （驗收題都沒有；兩版考的是調臨界電壓與低電壓設計的代價）
+- unit: u5
+  target: B
+  what: 算得出這一層該有的片電阻（電阻率 ÷ 厚度）
+  seen_in: u5.proof[0].items.D（第三句只問層變厚時片電阻的方向）
+- unit: u5
+  target: B
+  what: 算得出從量到的片電阻反推摻雜少了多少（反比：1 ÷ 倍數）
+  seen_in: u5.proof[1].items.D（只當 D 的一句話出現：片電阻 1.3 倍 → 摻雜約剩 77%）
+- unit: u5
+  target: C
+  what: 判斷得了異常批的貨怎麼處置（先暫停、擋下後面的貨，再決定去留）
+  seen_in: （驗收題都沒有；兩版都只問先查哪一站）
+- unit: u6
+  target: B
+  what: 算得出機台停下來，產線少做多少片（產能 × 停機時間）
+  seen_in: u6.proof[1].items.D（只當 D 的一句對的說法出現：每小時 25 片，停 8 小時約少做 200 片）
+- unit: u7
+  target: A
+  what: 說得出為什麼晶粒越大越嚴重（伸縮差和離中心的距離成正比）
+  seen_in: u7.proof[1].items.D（第三句）；B 的兩版題幹直接給了離中心的距離
+- unit: u7
+  target: B
+  what: 算得出伸縮差相當於凸塊高度的百分之幾
+  seen_in: u7.proof[0].items.D（只當 D 的一句對的說法出現：約 19%）
+- unit: u8
+  target: A
+  what: 說得出 wafer map 上的圖樣各代表什麼（隨機散布、邊緣一圈或固定區塊 → 製程端；規則重複、對到同一個 site → 探針卡）
+  seen_in: u8.proof[0].items.C、u8.proof[1].items.C（C 的判斷用到它，沒有單獨驗；兩版 C 都沒有出「規則重複 → 探針卡」這一種）
+- unit: u8
+  target: B
+  what: 算得出一片晶圓能出幾顆好的（可切的顆數 × 良率）
+  seen_in: u8.proof[1].items.D（第三句的成本倍數 95 ÷ 80 用到同一個想法）

@@ -1,0 +1,30 @@
+id: LP-SEMI-0702
+name: 說得出關閥後壓力上升的兩種來源：漏氣與釋氣
+type: 概念點
+hall: semi
+unit: u6
+target: A
+origin:
+  target: u6.targets.A
+  text: 製程腔體為什麼要抽真空；關閥後壓力上升有哪兩種來源
+proof:
+- u6.proof[0].items.A
+floor: 高一
+prereqs: []
+tools: []
+starts:
+- to: ST-0021
+  why: 同一團氣體擠進更小的空間，壓力變大；銜接句當場教「容器大小不變、氣體變多，壓力也會上升」，所以關閥後壓力上升代表有氣體跑進來
+  source: 起草
+  conf: 低
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'
+note: 目標 A 寫了兩件事，兩版各驗一件：第一版驗後半，但只考到釋氣這一種；漏氣（一直線上升）在 C 第二版才考
+edited:
+- at: '2026-12-18'
+  why: R-SG-1：單元 7 起點 ST-0017（氣體量與壓力）退役，換成 ST-0021（體積越小壓力越大）；邊照新起點重寫，仍是起草、可信度低

@@ -426,7 +426,10 @@ def export_engine(hall: str, root: Path = ROOT, cmp: dict | None = None) -> dict
     for tid, t in sorted(tl.items()):
         a = next((x for x in t.get('aliases', []) if x['page'] == page), None)
         T[tid] = {'name': t.get('name'), 'code': a['code'] if a else None, 'needs': tool_needs(t, hall), 'used': tid in used_tools}
-    S = {sid: {'name': s.get('name'), 'tool': s.get('tool')} for sid, s in sorted(st.items()) if not s.get('retired')}
+    used_starts = {e['to'] for n in L.values() for e in n['starts']}
+    mine = lambda s: any(a.get('page') == page for a in s.get('aliases', []))   # 起點是各館頁面的開場題：只輸出這一館的（加上這一館的邊連到的）
+    S = {sid: {'name': s.get('name'), 'tool': s.get('tool')} for sid, s in sorted(st.items())
+         if not s.get('retired') and (mine(s) or sid in used_starts)}
     cnt = defaultdict(int)
     for n in L.values():
         for key in ('prereqs', 'tools', 'starts'):
@@ -1234,7 +1237,7 @@ def rebuild_prompt(hall: str, u: str, root: Path = ROOT) -> str:
     lp_list = '\n'.join(f'{k}｜單元 {UNIT_NO(n["unit"])}｜{n["name"]}' for k, n in sorted(nodes.items()))
     tool_list = '\n'.join(f'{k}｜{t["name"]}｜' + _short(next((a['body'] for a in t['aliases'] if a['page'] == page), t['aliases'][0]['body']), 90)
                           for k, t in sorted(tl.items()) if any(a['page'] == page for a in t['aliases']))
-    start_list = '\n'.join(f'{k}｜{s["name"]}' for k, s in sorted(st.items()))
+    start_list = '\n'.join(f'{k}｜{s["name"]}' for k, s in sorted(st.items()) if not s.get('retired'))   # 退役的起點不給
     head = f'單元 {du["no"]}：{du["title"]}\n單元終點：{du["end"]}\n'
     return REBUILD_PROMPT.format(targets=head + '\n'.join(tg), lesson=lesson_text(hall, u, root), lp_list=lp_list,
                                  tool_list=tool_list, start_list=start_list)

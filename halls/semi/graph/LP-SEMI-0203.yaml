@@ -1,0 +1,37 @@
+id: LP-SEMI-0203
+name: 算得出一次切換的能量與整顆晶片的功耗
+type: 能力指標
+hall: semi
+unit: u1
+target: B
+origin:
+  target: u1.targets.B
+  text: 一次切換的能量，以及整顆晶片的功耗
+proof:
+- u1.proof[0].items.B
+- u1.proof[1].items.B
+floor: 高一
+prereqs:
+- to: LP-SEMI-0201
+  strength: 軟
+  why: 知道每次充放電都花一份能量，比較懂功耗為什麼是「每次的能量 × 每秒切換次數」；兩版把 ½CV² 和每秒次數都給了，照著乘也算得出
+  source: 起草
+  conf: 低
+tools:
+- to: TL-0001
+  strength: 硬
+  why: 第一版 0.5 fF = 0.5 × 10⁻¹⁵ F，½CV² ≈ 9 × 10⁻¹⁷ J，乘 5 × 10¹⁴ 次 ≈ 4.5 × 10⁻² W，要換成 45 mW；第二版 3.2 × 10⁻¹⁶ J × 10¹⁸ 次 = 320 W
+  source: 起草
+  conf: 低
+starts:
+- to: ST-0012
+  why: 功率 = 每秒用掉的能量：每次切換的能量乘上每秒切換的次數，就是功耗
+  source: 起草
+  conf: 低
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'

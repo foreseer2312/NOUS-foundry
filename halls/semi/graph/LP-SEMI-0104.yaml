@@ -1,0 +1,33 @@
+id: LP-SEMI-0104
+name: 判斷得了一批矽的純度夠不夠做晶片
+type: 能力指標
+hall: semi
+unit: u0
+target: C
+origin:
+  target: u0.targets.C
+  text: 拿到一批矽，判斷它的純度夠不夠做晶片
+proof:
+- u0.proof[0].items.C
+- u0.proof[1].items.C
+floor: 高一
+prereqs:
+- to: LP-SEMI-0101
+  strength: 硬
+  why: 兩版的判準都是「雜質要比刻意摻雜少很多」：要拿 5 × 10¹⁵、5 × 10¹² 去和摻雜 10¹⁵ 比；不知道要和摻雜比，會被「七個 9／十個 9 就夠純」的選項帶走
+  source: 起草
+  conf: 低
+tools:
+- to: TL-0001
+  strength: 硬
+  why: 要比 10 的次方的大小：第一版 5 × 10¹⁵ 比 10¹⁵ 多 5 倍；第二版 10¹⁵ ÷ (5 × 10¹²) = 200
+  source: 起草
+  conf: 低
+starts: []
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'

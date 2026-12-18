@@ -1,0 +1,23 @@
+id: LP-SEMI-0701
+name: 說得出製程腔體為什麼要抽真空：腔體裡的氣體成分要受控
+type: 概念點
+hall: semi
+unit: u6
+target: A
+origin:
+  target: u6.targets.A
+  text: 製程腔體為什麼要抽真空；關閥後壓力上升有哪兩種來源
+proof:
+- u6.proof[1].items.A
+floor: 高一
+prereqs: []
+tools: []
+starts: []
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'
+note: 目標 A 寫了兩件事，兩版各驗一件：第二版驗前半（空氣混進電漿，蝕刻速率和均勻度跑掉）

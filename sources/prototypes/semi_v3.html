@@ -399,7 +399,7 @@ textarea.cinput{width:100%;box-sizing:border-box;font:inherit;line-height:1.6;re
 .ovc h3{margin:4px 0 8px;font-size:19px;line-height:1.35}.ovc p{margin:0 0 12px;font-size:15px;line-height:1.65}
 .ovc .btn{width:100%;margin-top:8px}.ovc .btn.line{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
 .ovc .muted{margin:10px 0 0;font-size:13px;text-align:center}
-</style>
+.toolpin{font-size:13px;margin:2px 0 6px;border:1px solid var(--line);border-radius:8px;padding:4px 10px;background:var(--paper)}.toolpin summary{cursor:pointer;color:var(--blue)}.toolpin p{margin:4px 0 2px;color:var(--ink)}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -408,6 +408,8 @@ textarea.cinput{width:100%;box-sizing:border-box;font:inherit;line-height:1.6;re
 <script src="../lib/engine.js"></script>
 <script src="../lib/ui.js"></script>
 <script src="../lib/hall.js"></script>
+<script src="graph.js"></script>
+<script src="../lib/graph.js"></script>
 <script>
 
 'use strict';
@@ -1857,19 +1859,19 @@ const chNA = p => p.lam / (4 * p.cv.tgt);
 const START = {
   u0: { know: '密度 = 質量 ÷ 體積', q: '一塊金屬體積 10 cm³、密度 2.33 g/cm³。它的質量是多少？', o: ['23.3 g', '4.29 g', '12.3 g'], a: 0,
     say: '今天把同一個算法用在一片晶圓上：先算質量，再數出裡面有多少原子。', end: '數得出一片晶圓有幾個原子，判斷得了一批矽的純度夠不夠做晶片。' },
-  u1: { know: '功率 = 每秒用掉的能量', q: '一個燈泡每秒用掉 60 J 的電能。它的功率是多少？', o: ['6 W', '60 W', '600 W'], a: 1,
+  u1: { know: '功率 = 每秒用掉的能量', q: '一個燈泡 2 秒用掉 120 J 的電能。它的功率是多少？', o: ['240 W', '60 W', '120 W'], a: 1,
     say: '晶片也一樣：每切換一次花一點能量，乘上每秒切換的次數，就是功耗。', end: '算得出一顆晶片的功耗從哪裡來，判斷得了先從哪裡省電。' },
   u2: { know: '歐姆定律，以及 功率 = 電壓 × 電流', q: '電壓 3 V、電流 0.5 A 的電器，功率是多少？', o: ['6.0 W', '3.5 W', '1.5 W'], a: 2,
     say: '穩壓器把多出來的電壓吃掉；吃掉的電壓乘上電流，就是它發的熱。', end: '算得出穩壓器的效率、發熱與溫度，判斷得了哪種負載該用哪一種降壓。' },
   u3: { know: '動能 = ½ × 質量 × 速度²。先把電子想成一顆撞球', q: '一顆撞球的速度變成 2 倍，動能變成幾倍？', o: ['2 倍', '4 倍', '8 倍'], a: 1,
     say: '今天把電子當成撞球：動能夠大的，才翻得過電晶體裡那道能障。', end: '算得出關緊一顆電晶體至少要多少電壓，判斷得了電壓還能不能再降。' },
-  u4: { know: '波遇到狹縫會繞射，也就是散開', q: '水波通過一道缺口。缺口越窄，通過後的波會怎樣？', o: ['散得越開', '走得越直', '完全不變'], a: 0,
-    say: '光也是波。光罩上的線越密，光散得越開；散到鏡頭收不到，圖案就印不出來。', end: '算得出一台曝光機最細能印幾奈米，判斷得了哪條路能印得更細。' },
+  u4: { know: '波長：相鄰兩個波峰之間的距離', q: '一列水波，從第 1 個波峰到第 5 個波峰相距 12 cm。它的波長是多少？', o: ['2.4 cm', '3 cm', '12 cm'], a: 1,
+    say: '光也是波，有自己的波長。光罩上的線條像一排狹縫：線排得越密，穿過去的光散得越開（這叫繞射，今天會講清楚）；散到鏡頭收不到，圖案就印不出來。', end: '算得出一台曝光機最細能印幾奈米，判斷得了哪條路能印得更細。' },
   u5: { know: '歐姆定律：電壓不變時，電阻越大，電流越小', q: '電壓不變，電阻變成 2 倍，電流會怎樣？', o: ['變成 2 倍', '保持不變', '變成一半'], a: 2,
     say: '今天的電阻不是現成的：它由摻進矽裡的原子數量決定。', end: '算得出摻雜對應的片電阻，從量到的數字反推摻雜少了多少，判斷得了先查哪一站。' },
-  u6: { know: '溫度不變時，同一個容器裡的氣體越多，壓力越大', q: '密閉容器的溫度不變，再打進一倍的空氣，壓力會怎樣？', o: ['保持不變', '變成 2 倍', '變成一半'], a: 1,
-    say: '反過來想：容器關著、壓力卻自己上升，代表有氣體跑進來了。今天要分出它從哪裡來。', end: '算得出壓力上升的速率，判斷得了是漏氣還是釋氣、該先查哪裡。' },
-  u7: { know: '熱脹冷縮：材料受熱會伸長，不同材料伸長的量不一樣', q: '一段 1 公尺的金屬，溫度每升高 1 度伸長 0.012 mm。升高 50 度，伸長多少？', o: ['0.06 mm', '0.6 mm', '6.0 mm'], a: 1,
+  u6: { know: '溫度不變時，密閉容器裡的氣體，體積越小，壓力越大', q: '把打氣筒的出口堵住，再慢慢往下壓。越往下壓，手感覺到的推力會怎樣？', o: ['越來越小', '一直不變', '越來越大'], a: 2,
+    say: '壓力來自氣體分子撞牆。同一團氣體擠進更小的空間，分子更擠、撞得更頻繁，壓力就變大。容器大小不變、卻跑進更多氣體，也一樣更擠，壓力也會上升。所以容器關著、壓力卻自己升上來，代表有氣體跑進來了。今天要分出它從哪裡來。', end: '算得出壓力上升的速率，判斷得了是漏氣還是釋氣、該先查哪裡。' },
+  u7: { know: '熱脹冷縮：溫度升高，材料會伸長', q: '一段 1 公尺的金屬，溫度每升高 1 度伸長 0.012 mm。升高 50 度，伸長多少？', o: ['0.06 mm', '0.6 mm', '6.0 mm'], a: 1,
     say: '晶片和基板是兩種材料，同樣升溫，伸長的量不一樣。差出來的那一段，全由接點承受。', end: '算得出晶粒邊緣的伸縮差，判斷得了不同產品該選哪一種對策。' },
   u8: { know: '機率：互不影響的事件同時發生，機率相乘', q: '擲一顆骰子兩次，兩次都「不是 6」的機率是多少？', o: ['11／36', '10／36', '25／36'], a: 2,
     say: '晶粒上每一小塊「沒有缺陷」的機率相乘，就是整顆晶粒是好的機率，也就是良率。', end: '算得出一顆晶片該有的良率，判斷得了問題在測試端還是製程端。' }
@@ -2133,7 +2135,7 @@ function scrollLast(sel) { setTimeout(() => { const el = document.querySelectorA
 /* ---------- 缺口 ---------- */
 function gapHTML(id, g, p) {
   const r = cur.res[id] || (cur.res[id] = {});
-  let out = `<div class="gapbox" data-gid="${id}"><div class="gtype">${g.tg ? `⬚ 確認「${TG[g.tg]}」` : '⬚ 試一試'}</div><p class="q" style="margin:4px 0">${val(g.ask, p)}</p>`;
+  let out = `<div class="gapbox" data-gid="${id}"><div class="gtype">${g.tg ? `⬚ 確認「${TG[g.tg]}」` : '⬚ 試一試'}</div><p class="q" style="margin:4px 0">${val(g.ask, p)}</p>${toolPin(g)}`;
   if (r.done) return out + `<div class="fb ${r.first ? 'ok' : (r.okFinal ? 'mid' : 'bad')}">${r.msg}</div></div>`;
   if (g.type === 'G2' || g.type === 'G6') {
     out += g.sci
@@ -2157,6 +2159,14 @@ function gapHTML(id, g, p) {
     used.filter(x => x !== 'x').forEach(hk => { out += `<div class="hintbox">${val(g.hint[hk], p)}</div>`; });
   }
   return out + `<button class="btn" data-submit="1">送出</button></div>`;
+}
+/* 算的格子（G2、G6）：當場補過的工具卡、順手複習的工具卡收在題目下（和量子館同一套；順手複習照 Foundry graph toolcheck 的兩層） */
+function toolPin(g) {
+  if (!hintsOK() || !(g.type === 'G2' || g.type === 'G6') || !UNITS[cur.uid] || !UNITS[cur.uid].tools) return '';
+  const ts = UNITS[cur.uid].tools.map(t => t.split(' ')[0]).filter(t => S.tools[t] === 'supplied' && TOOLHELP[t]);
+  const rv = (UNITS[cur.uid].review || []).map(t => t.split(' ')[0]).filter(t => TOOLHELP[t]);
+  return ts.map(t => `<details class="toolpin"><summary>工具卡：${TOOLNAME[t]}</summary><p>${TOOLHELP[t].body}</p></details>`).join('')
+    + rv.map(t => `<details class="toolpin"><summary>順手複習：${TOOLNAME[t]}</summary><p>${TOOLHELP[t].body}</p></details>`).join('');
 }
 function bindInputs() {
   bindGapX();
@@ -2287,9 +2297,24 @@ function proofView(U) {
   if (cur.scene) h += `<div class="card"><p class="q" style="margin:0">${cur.scene.replace(/^新情境：/, '')}</p></div>`;
   h += '<div class="steps">';
   cur.items.forEach(it => { h += `<div class="step gap"><div class="ptg"><b>${TG[it.tg]}</b>　${U.targets[it.tg]}</div>${gapHTML('P-' + it.tg, it.g, cur.p)}</div>`; });
-  h += '</div><button class="btn sec" onclick="practiceDone()">做完了，回章地圖</button>';
+  h += '</div>';
+  /* 題庫練習（W5）：量測題當不計分的練習，一次加一題；不更新程度 m、記憶 h */
+  const mq = cur.mode === 'practice' && typeof NG !== 'undefined' && NG.has();
+  if (mq) { (cur.mq || []).forEach((o, i) => { h += NG.cardHTML('pq' + i, o.s, `題庫：${TG[o.tg]}`); }); h += `<button class="btn sec" id="pqmore" onclick="practiceMore()">再多練一題（題庫，不計分）</button>`; }
+  h += '<button class="btn sec" onclick="practiceDone()">做完了，回章地圖</button>';
   app.innerHTML = h + '</div>';
   bindInputs(); bindExtras();
+  if (mq) (cur.mq || []).forEach((o, i) => NG.bind(app, 'pq' + i, o.s, { ctx: 'practice', key: kOf(cur.uid, o.tg) }, () => { const y = window.scrollY; render(); window.scrollTo(0, y); }));
+}
+/* 再多練一題：挑程度 m 最低、題庫還有題的那件事 */
+function practiceMore() {
+  cur.mq = cur.mq || []; cur.mqUsed = cur.mqUsed || [];
+  if (cur.mq.some(o => !o.s.done)) return toast('先把上面那一題做完');
+  const cand = needTG().map(x => ({ x, lps: NG.lpsOfKey(kOf(cur.uid, x)) })).filter(c => c.lps.length && c.lps.flatMap(NG.itemsOf).some(it => !cur.mqUsed.includes(it.id)));
+  if (!cand.length) return toast('這個單元的題庫練習都做過了');
+  cand.sort((a, b) => NE.l6ForLps(S.eng.m, a.lps, NE.HALL).mean - NE.l6ForLps(S.eng.m, b.lps, NE.HALL).mean);
+  const c = cand[0], v = NG.pick(S.eng, c.lps, cur.mqUsed); cur.mqUsed.push(v.id); cur.mq.push({ tg: c.x, s: { it: v } });
+  const y = window.scrollY; render(); window.scrollTo(0, y); scrollLast('.ng-mq');
 }
 /* ---------- 前沿（延伸，不進證明書與方向卡） ---------- */
 const PRE = {

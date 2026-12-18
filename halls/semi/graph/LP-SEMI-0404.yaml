@@ -1,0 +1,38 @@
+id: LP-SEMI-0404
+name: 找得出元件報告裡站不住腳的說法（溫度、牆與關緊要的電壓）
+type: 能力指標
+hall: semi
+unit: u3
+target: D
+origin:
+  target: u3.targets.D
+  text: 找出一段元件報告裡站不住腳的說法
+proof:
+- u3.proof[0].items.D
+- u3.proof[1].items.D
+floor: 高一
+prereqs:
+- to: LP-SEMI-0402
+  strength: 硬
+  why: 第二版要用 246 mV 算出 0.4 − 0.246 ≈ 0.15 V，才看得出「還剩超過 0.3 V」不對
+  source: 起草
+  conf: 低
+- to: LP-SEMI-0401
+  strength: 硬
+  why: 第一版要知道溫度升高牆變高（79 mV 大於 60 mV），同樣的開關比要的電壓是變大
+  source: 起草
+  conf: 低
+tools:
+- to: TL-0001
+  strength: 硬
+  why: 第二版 0.4 V 和 246 mV 要先換成同一個單位才能相減
+  source: 起草
+  conf: 低
+starts: []
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'

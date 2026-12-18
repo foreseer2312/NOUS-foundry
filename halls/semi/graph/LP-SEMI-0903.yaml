@@ -1,0 +1,34 @@
+id: LP-SEMI-0903
+name: 判斷得了看到 wafer map，先查測試端還是製程端
+type: 能力指標
+hall: semi
+unit: u8
+target: C
+origin:
+  target: u8.targets.C
+  text: 看到一張 wafer map，判斷先查測試端還是製程端
+proof:
+- u8.proof[0].items.C
+- u8.proof[1].items.C
+floor: 高一
+prereqs:
+- to: LP-SEMI-0902
+  strength: 硬
+  why: 第一版要先算出預期良率約 55%，才知道 40% 不是「在預期之內」
+  source: 起草
+  conf: 低
+tools:
+- to: TL-0005
+  strength: 硬
+  why: 第一版 e^(−0.1 × 6) ≈ 55%；不算就分不出 40% 是不是正常
+  source: 起草
+  conf: 低
+starts: []
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'
+note: 兩版都要知道圖樣代表什麼（隨機散布、集中一團 → 製程端；規則重複對到同一個 site → 探針卡），這是目標 A 的後半，A 的兩版都沒驗（列缺驗收）。第二版的「中心一團、每片都一樣」不是講解裡的三種圖樣之一（講解是隨機散布、邊緣一圈、規則重複；整理表多了「固定區塊」）

@@ -1,0 +1,39 @@
+id: LP-SEMI-0403
+name: 判斷得了降低電壓時，漏電和速度怎麼取捨
+type: 能力指標
+hall: semi
+unit: u3
+target: C
+origin:
+  target: u3.targets.C
+  text: 想把電壓降下來，哪條路走得通、各要付出什麼
+proof:
+- u3.proof[0].items.C
+- u3.proof[1].items.C
+floor: 高一
+prereqs:
+- to: LP-SEMI-0401
+  strength: 硬
+  why: 第一版要知道 400 K 時牆變高，要關得一樣緊就得把堤防（臨界電壓）調高；第二版要知道牆不隨電壓降，電壓低就只剩一點點能開大，代價是慢
+  source: 起草
+  conf: 低
+- to: LP-SEMI-0402
+  strength: 軟
+  why: 會算 400 K 每 10 倍約 79 mV、0.4 V 扣掉 246 mV 只剩約 0.15 V，判斷比較有把握；兩版靠概念就選得出
+  source: 起草
+  conf: 低
+- to: LP-SEMI-0202
+  strength: 軟
+  why: 第二版選「省電比速度重要」，要知道降電壓省電是因為能量跟著 V² 走（單元 2）；只靠「低電壓比較省電」的常識也選得出
+  source: 起草
+  conf: 低
+tools: []
+starts: []
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'
+note: 目標寫「哪條路走得通、各要付出什麼」，頁面的三條路是降溫、把閘極包緊、換開關機制；兩版考的是調臨界電壓與低電壓設計的代價，三條路哪條走得通沒有驗（列缺驗收）。第二版（手錶、0.4 V、不求快）和單元 2 C 第一版幾乎是同一題

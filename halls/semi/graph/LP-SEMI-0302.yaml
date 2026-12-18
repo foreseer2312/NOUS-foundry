@@ -1,0 +1,43 @@
+id: LP-SEMI-0302
+name: 算得出 LDO 的發熱功率與接面溫度
+type: 能力指標
+hall: semi
+unit: u2
+target: B
+origin:
+  target: u2.targets.B
+  text: 這顆 LDO 的效率、發熱功率和接面溫度
+proof:
+- u2.proof[0].items.B
+- u2.proof[1].items.B
+floor: 高一
+prereqs:
+- to: LP-SEMI-0301
+  strength: 硬
+  why: 題目沒給式子：要知道多出來的電壓 Vin − Vout 落在電晶體上變成熱，才列得出 (14 − 5) V × 0.1 A = 0.9 W、0.4 V × 20 mA = 8 mW
+  source: 起草
+  conf: 低
+tools:
+- to: TL-0011
+  strength: 硬
+  why: 發熱 = (Vin − Vout) × I：兩版都要用電晶體兩端的電壓乘電流
+  source: 起草
+  conf: 低
+- to: TL-0001
+  strength: 硬
+  why: 第一版 100 mA 要先換成 0.1 A，0.9 W × 60 °C/W 才是 54 °C；第二版 0.4 V × 20 mA 要換成 8 mW
+  source: 起草
+  conf: 低
+starts:
+- to: ST-0013
+  why: 功率 = 電壓 × 電流，這裡的電壓是電晶體兩端的壓差
+  source: 起草
+  conf: 低
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'
+note: 第二版只驗到發熱功率，是第一版（接面溫度）的中間步驟：不拆，請 Fab 把第二版改成驗到接面溫度。目標寫的「效率」兩版都沒驗（列缺驗收）

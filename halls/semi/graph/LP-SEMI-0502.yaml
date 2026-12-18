@@ -1,0 +1,29 @@
+id: LP-SEMI-0502
+name: 算得出一台曝光機最細能印到幾奈米（最小週期與半間距）
+type: 能力指標
+hall: semi
+unit: u4
+target: B
+origin:
+  target: u4.targets.B
+  text: 一台曝光機最細能印到幾奈米
+proof:
+- u4.proof[0].items.B
+- u4.proof[1].items.B
+floor: 高一
+prereqs:
+- to: LP-SEMI-0501
+  strength: 硬
+  why: 題目沒給式子：最小週期 λ ／ NA 來自「繞射角 sinθ = λ ／ p 不能超過 NA」（第二版直接考它），半間距 k₁λ ／ NA 也建立在它上面
+  source: 起草
+  conf: 低
+tools: []
+starts: []
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'
+note: 第一版算半間距 k₁λ ／ NA，第二版只算最小週期 λ ／ NA（半間距的中間量）：同一條算式鏈，不拆；請 Fab 確認兩版要驗的是哪一個。λ、週期都用 nm，不用換單位，沒有連工具

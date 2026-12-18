@@ -1,0 +1,23 @@
+id: LP-SEMI-0201
+name: 說得出晶片的電花在每一次充放電上：沒在工作的電路照樣耗電
+type: 概念點
+hall: semi
+unit: u1
+target: A
+origin:
+  target: u1.targets.A
+  text: 晶片的電花在哪裡：每切換一次花多少能量，和電壓是什麼關係
+proof:
+- u1.proof[0].items.A
+floor: 高一
+prereqs: []
+tools: []
+starts: []
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'
+note: 目標 A 寫了兩件事（電花在哪裡、和電壓是什麼關係），兩版各驗一件：第一版驗這一件（能量花在充放電上，和算出的結果有沒有用無關）

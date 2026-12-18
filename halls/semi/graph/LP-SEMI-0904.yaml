@@ -1,0 +1,44 @@
+id: LP-SEMI-0904
+name: 找得出低良率報告裡站不住腳的說法（良率、晶粒大小與成本）
+type: 能力指標
+hall: semi
+unit: u8
+target: D
+origin:
+  target: u8.targets.D
+  text: 找出一段低良率報告裡站不住腳的說法
+proof:
+- u8.proof[0].items.D
+- u8.proof[1].items.D
+floor: 高一
+prereqs:
+- to: LP-SEMI-0901
+  strength: 硬
+  why: 第一版要知道拆小之後每顆碰到缺陷的機會變小，能用的面積比例從 55% 提高到 74%
+  source: 起草
+  conf: 低
+- to: LP-SEMI-0902
+  strength: 軟
+  why: 兩版都有良率的對的說法（55%、74%、95%），會算 e^(−D × A) 才確認得了；錯句靠概念和比值就看得出
+  source: 起草
+  conf: 低
+tools:
+- to: TL-0005
+  strength: 軟
+  why: 同上：要確認 e^(−0.6)、e^(−0.3)、e^(−0.05) 那幾句才用得到
+  source: 起草
+  conf: 低
+- to: TL-0001
+  strength: 軟
+  why: 第二版要確認「12 吋晶圓約可切出 2,700 顆」才用得到：300 mm 換成 30 cm，π × 15² ÷ 0.25 cm²；錯句（95 ÷ 80）不用換單位
+  source: 起草
+  conf: 低
+starts: []
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'
+note: 第二版的錯句（良率 95% 掉到 80%，每顆成本是 95 ÷ 80 ≈ 1.19 倍）用到「一片能出幾顆好的」，這是目標 B 的後半，B 的兩版都沒驗（列缺驗收）

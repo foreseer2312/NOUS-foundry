@@ -1,0 +1,23 @@
+id: LP-SEMI-0102
+name: 說得出晶片為什麼要用單晶矽：整片同一個晶格，每個位置的電性才一致
+type: 概念點
+hall: semi
+unit: u0
+target: A
+origin:
+  target: u0.targets.A
+  text: 晶片用的矽為什麼要又純又整齊
+proof:
+- u0.proof[0].items.A
+floor: 高一
+prereqs: []
+tools: []
+starts: []
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'
+note: 目標 A 寫了「純」和「整齊」兩件事，兩版各驗一件：第一版驗這一件（多晶的晶粒交界電性不同）

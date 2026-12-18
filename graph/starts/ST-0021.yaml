@@ -1,0 +1,12 @@
+id: ST-0021
+name: 溫度不變時，密閉容器裡的氣體，體積越小，壓力越大
+aliases:
+- page: semi_v3
+  hall: semi
+  unit: u6
+  q: 把打氣筒的出口堵住，再慢慢往下壓。越往下壓，手感覺到的推力會怎樣？
+  options:
+  - 越來越小
+  - 一直不變
+  - 越來越大
+  answer: 2

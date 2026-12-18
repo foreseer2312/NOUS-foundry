@@ -1,0 +1,28 @@
+id: LP-SEMI-0901
+name: 說得出為什麼晶粒越大良率越低：面積越大越容易碰到缺陷
+type: 概念點
+hall: semi
+unit: u8
+target: A
+origin:
+  target: u8.targets.A
+  text: 為什麼晶粒越大良率越低；wafer map 上的圖樣各代表什麼
+proof:
+- u8.proof[0].items.A
+- u8.proof[1].items.A
+floor: 高一
+prereqs: []
+tools: []
+starts:
+- to: ST-0019
+  why: 互不影響的事件同時發生，機率相乘：每一小塊都沒碰到缺陷，整顆才是好的；面積越大，要相乘的小塊越多，良率越低
+  source: 起草
+  conf: 低
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'
+note: 目標 A 寫了兩件事；兩版都驗前半，後半「wafer map 上的圖樣各代表什麼」只在 C 的判斷裡用到，列缺驗收

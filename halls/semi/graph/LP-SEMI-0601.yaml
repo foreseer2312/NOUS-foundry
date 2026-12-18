@@ -1,0 +1,23 @@
+id: LP-SEMI-0601
+name: 說得出摻進去的原子怎麼決定濃度：濃度約是劑量 ÷ 厚度
+type: 概念點
+hall: semi
+unit: u5
+target: A
+origin:
+  target: u5.targets.A
+  text: 摻進去的原子怎麼決定電阻；片電阻偏高或偏低各代表什麼
+proof:
+- u5.proof[1].items.A
+floor: 高一
+prereqs: []
+tools: []
+starts: []
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'
+note: 目標 A 寫了兩件事，兩版各驗一件：第二版驗前半裡的一步（同樣的劑量分布得越深，濃度越低）

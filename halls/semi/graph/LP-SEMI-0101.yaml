@@ -1,0 +1,23 @@
+id: LP-SEMI-0101
+name: 說得出晶片用的矽為什麼要那麼純：雜質要比刻意加的摻雜少得多
+type: 概念點
+hall: semi
+unit: u0
+target: A
+origin:
+  target: u0.targets.A
+  text: 晶片用的矽為什麼要又純又整齊
+proof:
+- u0.proof[1].items.A
+floor: 高一
+prereqs: []
+tools: []
+starts: []
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'
+note: 目標 A 寫了「純」和「整齊」兩件事，兩版各驗一件：第二版驗這一件（夠不夠純，要和刻意摻雜的濃度比）

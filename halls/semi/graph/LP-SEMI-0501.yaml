@@ -1,0 +1,30 @@
+id: LP-SEMI-0501
+name: 說得出線太密為什麼印不出圖案：繞射光太斜，鏡頭收不到
+type: 概念點
+hall: semi
+unit: u4
+target: A
+origin:
+  target: u4.targets.A
+  text: 為什麼線太密，光就印不出圖案
+proof:
+- u4.proof[0].items.A
+- u4.proof[1].items.A
+floor: 高一
+prereqs: []
+tools: []
+starts:
+- to: ST-0020
+  why: 波長是相鄰兩個波峰的距離：線的週期 p 和波長 λ 比，λ 越接近 p，光散得越斜（sinθ = λ／p）；第一版考波長短、散得沒那麼斜
+  source: 起草
+  conf: 低
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'
+edited:
+- at: '2026-12-18'
+  why: R-SG-1：單元 5 起點 ST-0015（繞射）退役，換成 ST-0020（波長）；邊照新起點重寫，仍是起草、可信度低

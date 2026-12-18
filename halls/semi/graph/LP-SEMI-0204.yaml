@@ -1,0 +1,34 @@
+id: LP-SEMI-0204
+name: 判斷得了要省電時先動哪個槓桿、各付出什麼代價
+type: 能力指標
+hall: semi
+unit: u1
+target: C
+origin:
+  target: u1.targets.C
+  text: 速度不能掉的時候，先動哪個槓桿、各付出什麼
+proof:
+- u1.proof[0].items.C
+- u1.proof[1].items.C
+floor: 高一
+prereqs:
+- to: LP-SEMI-0202
+  strength: 硬
+  why: 第一版要知道降電壓省得最多（能量跟著 V² 走），代價是變慢，手錶付得起
+  source: 起草
+  conf: 低
+- to: LP-SEMI-0201
+  strength: 硬
+  why: 第二版要知道沒在工作的模組照樣在切換耗電，時脈閘控關掉的是白工，速度不受影響
+  source: 起草
+  conf: 低
+tools: []
+starts: []
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'
+note: 目標寫「速度不能掉的時候」，第一版（手錶）卻是速度可以掉的情況；兩版驗的都是「依限制選槓桿、看代價」，不拆

@@ -1,0 +1,38 @@
+id: LP-SEMI-0705
+name: 找得出機台異常紀錄裡站不住腳的說法（壓升曲線與復機）
+type: 能力指標
+hall: semi
+unit: u6
+target: D
+origin:
+  target: u6.targets.D
+  text: 找出一段機台異常紀錄裡站不住腳的說法
+proof:
+- u6.proof[0].items.D
+- u6.proof[1].items.D
+floor: 高一
+prereqs:
+- to: LP-SEMI-0704
+  strength: 硬
+  why: 第一版：曲線越來越慢是釋氣，定速漏入會是一直線
+  source: 起草
+  conf: 低
+- to: LP-SEMI-0701
+  strength: 硬
+  why: 第二版：帶著漏氣跑貨，空氣混進電漿、整批晶圓受影響，損失比停機大
+  source: 起草
+  conf: 低
+- to: LP-SEMI-0703
+  strength: 軟
+  why: 兩版都有速率的對的說法（每分鐘 0.5 mTorr；3 mTorr 是規格的 6 倍），會算才確認得了；錯句靠概念就看得出
+  source: 起草
+  conf: 低
+tools: []
+starts: []
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'

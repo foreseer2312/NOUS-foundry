@@ -1,0 +1,43 @@
+id: LP-SEMI-0303
+name: 判斷得了哪種負載該用 LDO、哪種該用切換式降壓（buck）
+type: 能力指標
+hall: semi
+unit: u2
+target: C
+origin:
+  target: u2.targets.C
+  text: 哪種負載該用 LDO、哪種該用切換式降壓（buck），各付出什麼
+proof:
+- u2.proof[0].items.C
+- u2.proof[1].items.C
+floor: 高一
+prereqs:
+- to: LP-SEMI-0301
+  strength: 硬
+  why: 第二版要知道壓差只有 0.4 V 時，LDO 的效率（≈ Vout ／ Vin）已經夠高；第一版要知道壓差不變、電流加倍，發熱就加倍
+  source: 起草
+  conf: 低
+- to: LP-SEMI-0302
+  strength: 軟
+  why: 第一版算得出 9 V × 0.2 A = 1.8 W、接面約 193 °C，就確定撐不住；但靠「電流變大、發熱變多」也選得出 buck
+  source: 起草
+  conf: 低
+tools:
+- to: TL-0011
+  strength: 軟
+  why: 第一版可以用 (Vin − Vout) × I 確認發熱 1.8 W；不算也選得出
+  source: 起草
+  conf: 低
+- to: TL-0001
+  strength: 軟
+  why: 第一版要確認發熱，得先把 200 mA 換成 0.2 A；靠「電流變大、發熱變多」不算也選得出
+  source: 起草
+  conf: 低
+starts: []
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'

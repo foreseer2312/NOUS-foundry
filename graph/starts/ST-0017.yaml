@@ -1,12 +1,9 @@
 id: ST-0017
 name: 溫度不變時，同一個容器裡的氣體越多，壓力越大
-aliases:
-- page: semi_v3
-  hall: semi
-  unit: u6
-  q: 密閉容器的溫度不變，再打進一倍的空氣，壓力會怎樣？
-  options:
-  - 保持不變
-  - 變成 2 倍
-  - 變成一半
-  answer: 1
+aliases: []
+retired:
+  by: Claude（代敬欽・嚴格）
+  tier: internal
+  at: '2026-12-18'
+  unit: semi_v3:u6
+  why: R-SG-1：壓力和氣體量成正比在選修化學（CEc-Ⅴa-3，高二起）；國中 Ec-Ⅳ-2 只教定量氣體的壓力與體積。起點只確認、不教新觀念（照 g14）。單元 7 的起點換成「體積越小，壓力越大」，氣體變多也會升壓由銜接句當場教

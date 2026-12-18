@@ -1,0 +1,28 @@
+id: LP-SEMI-0301
+name: 說得出 LDO 怎麼把電壓降下來、多出來的電壓去了哪裡：壓差落在串聯的電晶體上變成熱
+type: 概念點
+hall: semi
+unit: u2
+target: A
+origin:
+  target: u2.targets.A
+  text: LDO 怎麼把電壓降下來，多出來的電壓去了哪裡
+proof:
+- u2.proof[0].items.A
+- u2.proof[1].items.A
+floor: 高一
+prereqs: []
+tools: []
+starts:
+- to: ST-0013
+  why: 從「功率 = 電壓 × 電流」出發：串聯的電晶體上落了 Vin − Vout 的壓差，乘上流過的同一個電流，就是變成熱的功率；第二版的效率 ≈ Vout ／ Vin 也是這樣來的
+  source: 起草
+  conf: 低
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'
+note: 兩版看的角度不同（第一版：少掉的能量變成電晶體上的熱；第二版：效率由壓差決定、和電流無關），但都是同一個機制「壓差落在串聯電晶體上」，不拆；送顆粒度判準

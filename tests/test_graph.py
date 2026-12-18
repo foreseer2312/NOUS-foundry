@@ -12,8 +12,11 @@ def test_nodes_load_and_ids(clean_root):
     assert all(re.match(spec['ids']['lp'], k) for k in nodes)
     assert all(re.match(spec['ids']['tool'], k) for k in graph.tools(clean_root))
     st = graph.starts(clean_root)
-    assert len(st) == 10                                      # g14：ST-0002 退役（留節點與理由），換上 ST-0010
-    assert sorted(k for k, v in st.items() if v.get('aliases')) == [f'ST-{i:04d}' for i in (1, 3, 4, 5, 6, 7, 8, 9, 10)]
+    assert len(st) == 21                                      # 量子館 10（g14：ST-0002 退役、留節點與理由，換上 ST-0010）＋半導體館 11（R-SG-1：ST-0015、0017 退役，換上 0020、0021）
+    assert sum(bool(s.get('retired')) for s in st.values()) == 3
+    assert sum(any(a['page'] == 'quantum_v3' for a in s.get('aliases', [])) for s in st.values()) == 9   # 退役的 ST-0002 沒有別名
+    assert sorted(k for k, v in st.items() if any(a['page'] == 'quantum_v3' for a in v.get('aliases', []))) == [f'ST-{i:04d}' for i in (1, 3, 4, 5, 6, 7, 8, 9, 10)]
+    assert sorted(k for k, v in st.items() if any(a['page'] == 'semi_v3' for a in v.get('aliases', []))) == [f'ST-{i:04d}' for i in (11, 12, 13, 14, 16, 18, 19, 20, 21)]
     assert st['ST-0002'].get('retired') and not st['ST-0002'].get('aliases')
     # 每題驗收題剛好對到一個學習點；學習點的驗收題都在頁面上
     f = graph.check('quantum', clean_root)

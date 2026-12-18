@@ -1,0 +1,39 @@
+id: LP-SEMI-0605
+name: 找得出異常報告裡站不住腳的說法（片電阻、厚度與摻雜量）
+type: 能力指標
+hall: semi
+unit: u5
+target: D
+origin:
+  target: u5.targets.D
+  text: 找出一段異常報告裡站不住腳的說法
+proof:
+- u5.proof[0].items.D
+- u5.proof[1].items.D
+floor: 高一
+prereqs:
+- to: LP-SEMI-0602
+  strength: 硬
+  why: 第二版要知道片電阻偏高代表摻雜偏少，不是多了 30%
+  source: 起草
+  conf: 低
+- to: LP-SEMI-0603
+  strength: 軟
+  why: 兩版都有電阻率的對的說法（1.04、0.26 Ω·cm；濃度減半電阻率加倍），會算才確認得了；錯句靠概念就看得出
+  source: 起草
+  conf: 低
+tools:
+- to: TL-0001
+  strength: 軟
+  why: 第二版「每 250 萬個矽原子放 1 個磷」要用 5 × 10²² ÷ (2 × 10¹⁶) 才確認是對的；錯句不用算也看得出
+  source: 起草
+  conf: 低
+starts: []
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'
+note: 第一版的錯句考「片電阻 = 電阻率 ÷ 厚度」（層越厚片電阻越低），第二版要的「反比：1 ÷ 1.3 ≈ 77%」也是 B 後半；這兩件 B 的兩版都沒驗（列缺驗收），沒有學習點可以連

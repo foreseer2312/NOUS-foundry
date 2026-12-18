@@ -1,0 +1,29 @@
+id: LP-SEMI-0803
+name: 判斷得了不同的產品該選哪一種封裝對策、各付出什麼
+type: 能力指標
+hall: semi
+unit: u7
+target: C
+origin:
+  target: u7.targets.C
+  text: 不同的產品，該選哪一種對策、各付出什麼
+proof:
+- u7.proof[0].items.C
+- u7.proof[1].items.C
+floor: 高一
+prereqs:
+- to: LP-SEMI-0801
+  strength: 硬
+  why: 第一版要知道車上每天冷熱循環、凸塊被反覆拉扯，可靠度要用溫度循環測試驗證；第二版要知道陶瓷基板的係數接近矽，伸縮差才小
+  source: 起草
+  conf: 低
+tools: []
+starts: []
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'
+note: 第一版驗的是「出貨前還要做溫度循環測試」，比較像驗證方法，不是在三種對策之間選；送顆粒度判準

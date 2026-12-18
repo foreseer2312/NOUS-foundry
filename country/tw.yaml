@@ -3,6 +3,8 @@
 # 起點的課綱條目抄自《NOUS Fab V3 原型.md》第二節的表（Fab 標「已核對」）；工具的年級由 Foundry 起草，verified: false 的待核對。
 # 量子館用到的工具已核對（2026-12-15）：依據是大考中心學測、分科考試說明（照抄領綱的學習內容）、數學領域課程手冊、
 #   國中教案與教科書目錄；查證走搜尋引文，PDF 沒有逐字開（naer、ceec 不在這個環境的網路白名單），verified_by 記方法。
+# 半導體館的起點 ST-0011–0019 與工具 TL-0008、0009、0011 已核對（2026-12-18），方法同上。超出或不保證的：
+#   莫耳換算（必修化學）、eV 與 qV（必修教科書／選修物理Ⅳ）、P = VI 與 ½mv²（條文沒有公式）、繞射（必修物理）、氣體量與壓力成正比（選修化學）。
 # grade：課綱第一次教的年級；grade_max：各校排法不同時，最晚的年級（大於地板＝「不保證」）；
 # in_curriculum：true／false／partial（條文沒有、手冊或教科書才有＝「不保證」）。
 country: tw
@@ -23,6 +25,36 @@ starts:
   ST-0009: {codes: [數學 N-8-1], grade: 8, note: 國中數學：二次方根, verified: true}
   ST-0010: {codes: [自然 Ka-Ⅳ-1], grade: 8, note: 國中自然：波的特徵（波峰、波谷、波長、頻率、波速、振幅），國二。g14 換上的單元 2 起點, verified: true,
             verified_by: 搜尋引文（國中課程計畫、教案照抄的學習內容；2026-12-17）}
+  ST-0011: {codes: [自然 Ea-Ⅳ-1], grade: 8, note: 國中自然：密度是由質量、體積算出的衍伸物理量（國二上基本測量）, verified: true,
+            verified_by: 搜尋引文（大考中心考試說明、課綱抄錄網站、國中課程計畫與因材網；naer 主機連不上，課綱 PDF 沒有逐字開；2026-12-18）}
+  ST-0012: {codes: [自然 Ba-Ⅳ-6], grade: 9, note: 國中自然：每單位時間對物體所做的功稱為功率（國三上功與能）, verified: true,
+            verified_by: 搜尋引文（大考中心考試說明、課綱抄錄網站、國中課程計畫與因材網；naer 主機連不上，課綱 PDF 沒有逐字開；2026-12-18）}
+  ST-0013: {codes: [自然 Kc-Ⅳ-7, 自然 Mc-Ⅳ-7, 自然 Kc-Ⅳ-8], grade: 9, in_curriculum: partial, verified: true,
+            why_partial: 歐姆定律在條文（Kc-Ⅳ-7）；功率 = 電壓 × 電流 條文只寫電器標示與電費（Mc-Ⅳ-7），公式在教科書與課程計畫,
+            note: 國三電學, verified_by: 搜尋引文（大考中心考試說明、課綱抄錄網站、國中課程計畫與因材網；naer 主機連不上，課綱 PDF 沒有逐字開；2026-12-18）}
+  ST-0014: {codes: [自然 Ba-Ⅳ-7], grade: 9, in_curriculum: partial, verified: true,
+            why_partial: 條文只寫動能、位能與力學能；½mv² 在教科書與因材網節點（Ba-Ⅳ-7-1），官方文件沒有明寫公式,
+            note: 國三上功與能, verified_by: 搜尋引文（大考中心考試說明、課綱抄錄網站、國中課程計畫與因材網；naer 主機連不上，課綱 PDF 沒有逐字開；2026-12-18）}
+  ST-0015: {retired: R-SG-1, codes: [自然 PKa-Ⅴc-5, 自然 PKa-Ⅴc-6], grade: 10, grade_max: 11, verified: true,
+            note: 必修物理：光的干涉與繞射、惠更斯原理；國中 Ka-Ⅳ 沒有繞射。必修物理排高一或高二，各校不同；「縫越窄散得越開」的定性關係沒逐字查到,
+            verified_by: 搜尋引文（大考中心考試說明、課綱抄錄網站、國中課程計畫與因材網；naer 主機連不上，課綱 PDF 沒有逐字開；2026-12-18）}
+  ST-0016: {codes: [自然 Kc-Ⅳ-7], grade: 9, note: 國中自然：電流與電壓成正比，比值為電阻（I = V／R 的直接推論）, verified: true,
+            verified_by: 搜尋引文（大考中心考試說明、課綱抄錄網站、國中課程計畫與因材網；naer 主機連不上，課綱 PDF 沒有逐字開；2026-12-18）}
+  ST-0017: {retired: R-SG-1, codes: [自然 Ec-Ⅳ-2, 自然 CEc-Ⅴa-3], grade: 11, grade_max: 12, verified: true,
+            note: 國中 Ec-Ⅳ-2 只教「定溫下，定量氣體在密閉容器內，壓力與體積的定性關係」，講的是體積、不是氣體量；壓力和氣體量成正比（PV = nRT）在選修化學 CEc-Ⅴa-3（高二起）。起點題「再打進一倍的空氣，壓力變成 2 倍」用到正比，超出高一地板,
+            verified_by: 搜尋引文（大考中心考試說明、課綱抄錄網站、國中課程計畫與因材網；naer 主機連不上，課綱 PDF 沒有逐字開；2026-12-18）}
+  ST-0018: {codes: [自然 Bb-Ⅳ-5, 自然 INa-Ⅲ-2], grade: 8, verified: true,
+            note: R-SG-1 改名後只留熱脹冷縮：國中 Bb-Ⅳ-5「熱會改變物質形態，例如：狀態產生變化、體積發生脹縮」（國二上），國小 INa-Ⅲ-2。「不同材料伸長量不同」條文沒有（國小教案才有），改由銜接句與講解教。起點題只用到比例,
+            verified_by: 搜尋引文（大考中心考試說明、課綱抄錄網站、國中課程計畫與因材網；naer 主機連不上，課綱 PDF 沒有逐字開；2026-12-18）}
+  ST-0019: {codes: [數學 D-9-3, 數學 D-10-4], grade: 10, verified: true,
+            note: 同 ST-0008：國三古典機率、高一複合事件的古典機率（用計數算得出 25／36）；事件的獨立性與乘法規則正式在高二（數A D-11A-2、數B D-11B-2）,
+            verified_by: 搜尋引文（大考中心考試說明、課綱抄錄網站、國中課程計畫與因材網；naer 主機連不上，課綱 PDF 沒有逐字開；2026-12-18）}
+  ST-0020: {codes: [自然 Ka-Ⅳ-1], grade: 8, verified: true,
+            note: R-SG-1 換上的單元 5 起點：國中自然 波的特徵（波峰、波谷、波長、頻率、波速、振幅），國二；同 ST-0010 的條目,
+            verified_by: 搜尋引文（國中課程計畫、教案照抄的學習內容；同 ST-0010，2026-12-17）}
+  ST-0021: {codes: [自然 Ec-Ⅳ-2], grade: 8, verified: true,
+            note: R-SG-1 換上的單元 7 起點：「定溫下，定量氣體在密閉容器內，其壓力與體積的定性關係」（國二下）。氣體變多壓力上升由銜接句當場教（正比在選修化學 CEc-Ⅴa-3）,
+            verified_by: 搜尋引文（大考中心考試說明、課綱抄錄網站、國中課程計畫與因材網；naer 主機連不上，課綱 PDF 沒有逐字開；2026-12-18）}
 
 tools:
   TL-0001: {codes: [數學 N-7-6, 數學 N-7-8, 數學 N-10-1, 自然 Ea-Ⅳ-2], grade: 10, in_curriculum: true, verified: true,
@@ -46,9 +78,16 @@ tools:
             verified_by: 搜尋引文（數學領域課程手冊、國中自然教案）,
             why_partial: 課綱條文沒有分貝；手冊建議在高一常用對數當例子，看教科書,
             note: 國二自然只把分貝當響度單位教（無對數定義）。數學手冊在 N-10-4（高一常用對數）點名聲音響度是「教材應該要提供」的例子；dB = 10 log(I/I₀) 代值、按計算機在高一，用對數律推「加倍約 +3 dB」要到高二。頁面的用法（每 10 dB 乘 10、dB 相加即倍數相乘）只用到 10 的整數次方與指數律；工程上的功率衰減不是課本的例子}
-  TL-0008: {codes: [], grade: null, in_curriculum: true, verified: false, note: 半導體館；年級待核對}
-  TL-0009: {codes: [], grade: null, in_curriculum: true, verified: false, note: 半導體館；年級待核對}
+  TL-0008: {codes: [自然 CJa-Ⅴc-3, 自然 Aa-Ⅳ-2, 自然 Ea-Ⅳ-1], grade: 10, grade_max: 11, in_curriculum: true, verified: true,
+            verified_by: 搜尋引文（大考中心考試說明、課綱抄錄網站、國中課程計畫與因材網；naer 主機連不上，課綱 PDF 沒有逐字開；2026-12-18）,
+            note: 國中只教原子量（Aa-Ⅳ-2，學習內容說明寫明不涉及亞佛加厥數、莫耳運算）與密度（Ea-Ⅳ-1，國二）；莫耳數 = 質量 ÷ 原子量、6.02 × 10²³ 在必修化學（CJa-Ⅴc-3「莫耳與簡單的化學計量」），排高一或高二各校不同}
+  TL-0009: {codes: [自然 PKc-Ⅴa-2, 自然 PKc-Ⅴa-3, 自然 PKd-Ⅴc-4, 自然 Ba-Ⅳ-7], grade: 11, grade_max: 12, in_curriculum: true, verified: true,
+            verified_by: 搜尋引文（大考中心考試說明、課綱抄錄網站、國中課程計畫與因材網；naer 主機連不上，課綱 PDF 沒有逐字開；2026-12-18）,
+            note: 工具卡三件事分屬不同年級：動能 ½mv² 國三（Ba-Ⅳ-7，公式只在教科書）；eV 在必修物理教科書當能量單位用（能階 PKd-Ⅴc-4），條文沒有；電荷經過電壓得到 qV（電位能、電位）在選修物理Ⅳ（PKc-Ⅴa-2、3），常見排高三、少數學校高二。整件工具以 qV 為準，超出高一地板}
   TL-0010: {codes: [自然 Ka-Ⅳ-1], grade: 8, in_curriculum: true, verified: true,
             verified_by: 搜尋引文（國中課程計畫、教案；教材寫波速＝頻率×波長；2026-12-17）,
             note: g8 拆分後只剩「波速 c = fλ」（半導體館 T4）；光子能量併進 TL-0002}
-  TL-0011: {codes: [], grade: null, in_curriculum: true, verified: false, note: 半導體館；年級待核對}
+  TL-0011: {codes: [自然 Mc-Ⅳ-7, 自然 Kc-Ⅳ-8], grade: 9, in_curriculum: partial, verified: true,
+            why_partial: 條文只寫電器標示和電費計算（Mc-Ⅳ-7）、電流通過電阻會發熱（Kc-Ⅳ-8）；P = V × I 在教科書與課程計畫（國三）,
+            verified_by: 搜尋引文（大考中心考試說明、課綱抄錄網站、國中課程計畫與因材網；naer 主機連不上，課綱 PDF 沒有逐字開；2026-12-18）,
+            note: 1 mA = 0.001 A 沒有對應條目，只是單位換算}

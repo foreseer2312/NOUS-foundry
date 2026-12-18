@@ -1,0 +1,33 @@
+id: LP-SEMI-0205
+name: 找得出功耗檢討紀錄裡站不住腳的說法（切換能量與功耗）
+type: 能力指標
+hall: semi
+unit: u1
+target: D
+origin:
+  target: u1.targets.D
+  text: 找出一段功耗檢討紀錄裡站不住腳的說法
+proof:
+- u1.proof[0].items.D
+- u1.proof[1].items.D
+floor: 高一
+prereqs:
+- to: LP-SEMI-0203
+  strength: 硬
+  why: 第一版要重算 9 × 10⁻¹⁷ J × 5 × 10¹⁴ 次 = 0.045 W；第二版要知道功耗和切換比例成正比：320 × 1.5 ÷ 2 = 240 W，不是 180 W
+  source: 起草
+  conf: 低
+tools:
+- to: TL-0001
+  strength: 硬
+  why: 第一版 9 × 10⁻¹⁷ × 5 × 10¹⁴ = 4.5 × 10⁻² W = 45 mW，要做 10 的次方相乘、W 換 mW，才看得出 4.5 W 差了 100 倍
+  source: 起草
+  conf: 低
+starts: []
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'

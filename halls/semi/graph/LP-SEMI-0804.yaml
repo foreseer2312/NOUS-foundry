@@ -1,0 +1,39 @@
+id: LP-SEMI-0804
+name: 找得出封裝評估報告裡站不住腳的說法（伸縮差、溫差與晶粒大小）
+type: 能力指標
+hall: semi
+unit: u7
+target: D
+origin:
+  target: u7.targets.D
+  text: 找出一段封裝評估報告裡站不住腳的說法
+proof:
+- u7.proof[0].items.D
+- u7.proof[1].items.D
+floor: 高一
+prereqs:
+- to: LP-SEMI-0801
+  strength: 硬
+  why: 第一版：車用每天冷熱循環，19% 的反覆變形仍要對策，不是溫差小於 200 °C 就沒事
+  source: 起草
+  conf: 低
+- to: LP-SEMI-0802
+  strength: 軟
+  why: 第二版的錯句「伸縮差和晶粒大小無關」：會用「係數差 × 距離 × 溫差」，就看得出距離在式子裡；但頁面講解記得「離中心越遠差越多」也答得出，判軟
+  source: 起草
+  conf: 低
+tools:
+- to: TL-0001
+  strength: 軟
+  why: 第二版要確認「伸縮差約 8.8 μm」那句才用得到：4.4 × 10⁻⁶ × 10 mm × 200 = 0.0088 mm，換成 μm；錯句不用算也看得出
+  source: 起草
+  conf: 低
+starts: []
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'
+note: 第二版考的「為什麼晶粒越大越嚴重」是目標 A 的後半，A 的兩版都沒驗（列缺驗收）

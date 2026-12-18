@@ -4,9 +4,12 @@ aliases:
 - page: semi_v3
   hall: semi
   unit: u1
-  q: 一個燈泡每秒用掉 60 J 的電能。它的功率是多少？
+  q: 一個燈泡 2 秒用掉 120 J 的電能。它的功率是多少？
   options:
-  - 6 W
+  - 240 W
   - 60 W
-  - 600 W
+  - 120 W
   answer: 1
+edited:
+- at: '2026-12-18'
+  why: R-SG-2：起點題正解 60 W 照抄題幹的 60 就答對（G14 擋）；改成 2 秒用掉 120 J

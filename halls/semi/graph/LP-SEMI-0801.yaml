@@ -1,0 +1,31 @@
+id: LP-SEMI-0801
+name: 說得出晶粒和基板一熱一冷為什麼會互相拉扯：熱膨脹係數不同
+type: 概念點
+hall: semi
+unit: u7
+target: A
+origin:
+  target: u7.targets.A
+  text: 晶粒和基板一熱一冷為什麼會互相拉扯；為什麼晶粒越大越嚴重
+proof:
+- u7.proof[0].items.A
+- u7.proof[1].items.A
+floor: 高一
+prereqs: []
+tools: []
+starts:
+- to: ST-0018
+  why: 熱脹冷縮：溫度升高，材料會伸長；兩種材料伸長的量不一樣（銜接句與講解 see[1] 教熱膨脹係數），第二版就在考伸縮差看兩種材料係數的差
+  source: 起草
+  conf: 低
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'
+note: 目標 A 寫了兩件事；兩版都驗前半（第一版考每次冷熱循環都重扯一次、凸塊疲勞；第二版考伸縮差看係數的差），不拆。後半「為什麼晶粒越大越嚴重」列缺驗收
+edited:
+- at: '2026-12-18'
+  why: R-SG-1：ST-0018 改名（只留熱脹冷縮），why 照新名稱改寫

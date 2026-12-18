@@ -1,0 +1,33 @@
+id: LP-SEMI-0401
+name: 說得出電流每變 10 倍，閘極電壓為什麼至少要改約 60 mV：電子靠熱翻過堤防
+type: 概念點
+hall: semi
+unit: u3
+target: A
+origin:
+  target: u3.targets.A
+  text: 電流每變 10 倍，閘極電壓為什麼至少要改約 60 mV
+proof:
+- u3.proof[0].items.A
+- u3.proof[1].items.A
+floor: 高一
+prereqs: []
+tools:
+- to: TL-0009
+  strength: 軟
+  why: 知道一個電子經過 1 V 得到 1 eV，才想得通約 60 meV 的牆為什麼對應閘極約 60 mV；兩版都只問方向，不用換算
+  source: 起草
+  conf: 低
+starts:
+- to: ST-0014
+  why: 把電子想成撞球：動能夠大的才翻得過堤防；溫度高，夠快的電子變多，漏電就變大（第一版就在考這個）
+  source: 起草
+  conf: 低
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'
+note: 第一版考溫度升高漏電變大、第二版考低電壓為什麼慢（牆由溫度決定、不隨電壓改變），都是「牆由 kT 決定」這一件事，不拆

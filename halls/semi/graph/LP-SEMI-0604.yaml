@@ -1,0 +1,29 @@
+id: LP-SEMI-0604
+name: 判斷得了從各批貨走過的機台紀錄，先查哪一站
+type: 能力指標
+hall: semi
+unit: u5
+target: C
+origin:
+  target: u5.targets.C
+  text: 從各批貨走過的機台紀錄，判斷先查哪一站、貨怎麼處置
+proof:
+- u5.proof[0].items.C
+- u5.proof[1].items.C
+floor: 高一
+prereqs:
+- to: LP-SEMI-0601
+  strength: 軟
+  why: 知道佈植決定劑量、退火決定分布的深度，兩站都會改變濃度，才懂為什麼候選是佈植機和退火爐；但先查哪一站只靠「異常批都走過、正常批都沒走過」就選得出
+  source: 起草
+  conf: 低
+tools: []
+starts: []
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'
+note: 目標的後半「貨怎麼處置」兩版都沒驗（列缺驗收）

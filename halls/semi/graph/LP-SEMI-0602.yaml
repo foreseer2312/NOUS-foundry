@@ -1,0 +1,32 @@
+id: LP-SEMI-0602
+name: 說得出片電阻偏高或偏低各代表什麼：摻雜偏少或偏多
+type: 概念點
+hall: semi
+unit: u5
+target: A
+origin:
+  target: u5.targets.A
+  text: 摻進去的原子怎麼決定電阻；片電阻偏高或偏低各代表什麼
+proof:
+- u5.proof[0].items.A
+floor: 高一
+prereqs:
+- to: LP-SEMI-0101
+  strength: 軟
+  why: 知道摻雜是刻意加進來控制導電的少量原子（單元 1），比較想得通摻雜多、電子多、電阻低；只記得「片電阻和摻雜量成反比」也選得出
+  source: 起草
+  conf: 低
+tools: []
+starts:
+- to: ST-0016
+  why: 從「電阻越大，電流越小」出發：片電阻偏低就是比較導電，代表能導電的電子比預期多
+  source: 起草
+  conf: 低
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'
+note: 目標 A 寫了兩件事，兩版各驗一件：第一版驗後半（片電阻低 15% → 摻雜偏多）

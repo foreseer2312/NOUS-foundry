@@ -1,0 +1,12 @@
+id: ST-0020
+name: 波長：相鄰兩個波峰之間的距離
+aliases:
+- page: semi_v3
+  hall: semi
+  unit: u4
+  q: 一列水波，從第 1 個波峰到第 5 個波峰相距 12 cm。它的波長是多少？
+  options:
+  - 2.4 cm
+  - 3 cm
+  - 12 cm
+  answer: 1

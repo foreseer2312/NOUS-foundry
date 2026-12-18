@@ -1,0 +1,44 @@
+id: LP-SEMI-0402
+name: 算得出要把一顆電晶體關緊，閘極電壓至少要改多少
+type: 能力指標
+hall: semi
+unit: u3
+target: B
+origin:
+  target: u3.targets.B
+  text: 室溫下這道牆是幾 mV；要把一顆電晶體關緊，至少要多少電壓
+proof:
+- u3.proof[0].items.B
+- u3.proof[1].items.B
+floor: 高一
+prereqs:
+- to: LP-SEMI-0401
+  strength: 硬
+  why: 題目只給 k，沒給式子：要知道每 10 倍電流的牆是 kT × ln10、由熱能決定，才會先算 400 K（310 K）的牆，再乘 10 倍的個數
+  source: 起草
+  conf: 低
+tools:
+- to: TL-0004
+  strength: 硬
+  why: 每 10 倍要 kT × ln10：要自己用 ln10 ≈ 2.303
+  source: 起草
+  conf: 低
+- to: TL-0001
+  strength: 硬
+  why: 8.617 × 10⁻⁵ eV/K × 400 K ≈ 0.0345 eV，乘 2.303 ≈ 0.0794 eV，要換成 79.4 meV、mV
+  source: 起草
+  conf: 低
+- to: TL-0009
+  strength: 軟
+  why: 每個電子 1 V 換 1 eV，79.4 meV 的牆才對應閘極 79.4 mV；不懂這一步，照數字搬過去也答得對
+  source: 起草
+  conf: 低
+starts: []
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'
+note: 目標 B 寫了兩件事（室溫的牆是幾 mV；關緊至少要多少電壓）。兩版都要先算出那個溫度的牆，再乘 10 倍的個數：前半是後半的中間步驟，不拆。兩版用的是 400 K、310 K，不是室溫

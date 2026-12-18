@@ -1,0 +1,44 @@
+id: LP-SEMI-0105
+name: 找得出進料檢驗紀錄裡站不住腳的說法（晶圓的原子數與原子密度）
+type: 能力指標
+hall: semi
+unit: u0
+target: D
+origin:
+  target: u0.targets.D
+  text: 找出一段進料檢驗紀錄裡站不住腳的說法
+proof:
+- u0.proof[0].items.D
+- u0.proof[1].items.D
+floor: 高一
+prereqs:
+- to: LP-SEMI-0103
+  strength: 硬
+  why: 第一版要重算 53 g ÷ 28.09 ≈ 1.9 mol，乘 6.02 × 10²³ ≈ 1.1 × 10²⁴，才看得出 1.1 × 10²³ 差了 10 倍
+  source: 起草
+  conf: 低
+- to: LP-SEMI-0102
+  strength: 軟
+  why: 第二版的晶胞（邊長 0.543 nm、8 個原子）是單晶晶格的說法；知道晶胞是什麼，比較懂「8 ÷ 晶胞體積」為什麼就是每立方公分的原子數。但三句的算式都寫出來了，照著重算也找得到錯
+  source: 起草
+  conf: 低
+tools:
+- to: TL-0001
+  strength: 硬
+  why: 第二版 8 ÷ (1.6 × 10⁻²²) = 5 × 10²²，要做負次方的除法才看得出不是 10²¹；第一版 1.9 × 6.02 × 10²³ 要進位成 10²⁴
+  source: 起草
+  conf: 低
+- to: TL-0008
+  strength: 硬
+  why: 第一版要重算 53 ÷ 28.09 ≈ 1.9 mol，再乘亞佛加厥數
+  source: 起草
+  conf: 低
+starts: []
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'
+note: 第二版驗的是「從晶胞算每立方公分的原子數」，這是目標 B 的後半，B 的兩版都沒驗（列缺驗收）；這裡沒有學習點可以連

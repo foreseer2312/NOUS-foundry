@@ -1,0 +1,38 @@
+id: LP-SEMI-0103
+name: 算得出一片晶圓有多少矽原子（質量 → 莫耳數 → 個數）
+type: 能力指標
+hall: semi
+unit: u0
+target: B
+origin:
+  target: u0.targets.B
+  text: 一片晶圓有多少原子；用兩條路算出每立方公分的原子數
+proof:
+- u0.proof[0].items.B
+- u0.proof[1].items.B
+floor: 高一
+prereqs: []
+tools:
+- to: TL-0008
+  strength: 硬
+  why: 第一版 22.8 cm³ × 2.33 g/cm³ ≈ 53 g（質量 = 密度 × 體積）；第二版 27.8 g ÷ 28.09 ≈ 0.99 mol，再乘 6.02 × 10²³
+  source: 起草
+  conf: 低
+- to: TL-0001
+  strength: 硬
+  why: 第二版要填 10 的幾次方：0.99 × 6.02 × 10²³ ≈ 6.0 × 10²³
+  source: 起草
+  conf: 低
+starts:
+- to: ST-0011
+  why: 第一版就是起點那一句反過來用：質量 = 密度 × 體積 = 2.33 × 22.8 ≈ 53 g
+  source: 起草
+  conf: 低
+backbone: []
+measure: []
+misconceptions: []
+status: 草稿
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-17'
+note: 目標 B 寫了兩件事。兩版都只驗前半（一片晶圓有多少原子），而且第一版只驗到第一步（質量 = 密度 × 體積，就是起點），是第二版算式鏈的中間步驟：不拆，請 Fab 把第一版改成驗到原子數。後半「用兩條路算出每立方公分的原子數」兩版都沒驗，列缺驗收
