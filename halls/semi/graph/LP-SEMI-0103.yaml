@@ -30,8 +30,107 @@ starts:
   source: 兩家一致
   conf: 中
 backbone: []
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 實驗室有一小塊矽，重 14 g（矽的原子量 28.09）。
+  ask: 裡面約有幾個矽原子？
+  answer: 3.0e+23
+  unit: 個
+  vars:
+    m:
+      value: 14
+      unit: g
+      from: 情境
+    M:
+      value: 28.09
+      unit: g/mol
+      from: F-SEMI-0029
+    NA:
+      value: 6.02e+23
+      unit: 1/mol
+      from: u0.num[0].gaps[1].hint.d
+  calc: m/M*NA
+  traps:
+  - 8.4e+24
+  - 2.4e+26
+  why: 14 ÷ 28.09 ≈ 0.50 mol，乘 6.02 × 10²³ ≈ 3.0 × 10²³ 個。直接拿 14 乘 6.02 × 10²³（約 8.4 × 10²⁴）是漏了先換成莫耳數；乘上原子量是把乘除弄反了。
+- level: 中
+  scene: 一顆晶粒面積 1 cm²、厚 100 μm。矽的密度 2.33 g/cm³、原子量 28.09。
+  ask: 這顆晶粒約有幾個矽原子？
+  answer: 5.0e+20
+  unit: 個
+  vars:
+    A:
+      value: 1
+      unit: cm**2
+      from: 情境
+    h:
+      value: 100
+      unit: μm
+      from: 情境
+    rho:
+      value: 2.33
+      unit: g/cm**3
+      from: F-SEMI-0029
+    M:
+      value: 28.09
+      unit: g/mol
+      from: F-SEMI-0029
+    NA:
+      value: 6.02e+23
+      unit: 1/mol
+      from: u0.num[0].gaps[1].hint.d
+  calc: rho*A*h/M*NA
+  traps:
+  - 5.0e+24
+  - 5.0e+21
+  why: 100 μm = 0.01 cm，體積 0.01 cm³；質量 2.33 × 0.01 = 0.0233 g；除以 28.09 約 8.3 × 10⁻⁴ mol；乘 6.02 × 10²³ ≈ 5.0 × 10²⁰ 個。把 100 μm 當成 0.1 cm，會多出 10 倍。
+- level: 難
+  scene: 一段單晶矽棒，半徑 4 cm、長 50 mm。矽的密度 2.33 g/cm³、原子量 28.09。
+  ask: 這段矽棒約有幾個矽原子？
+  answer: 1.25e+25
+  unit: 個
+  vars:
+    r:
+      value: 4
+      unit: cm
+      from: 情境
+    Lg:
+      value: 50
+      unit: mm
+      from: 情境
+    rho:
+      value: 2.33
+      unit: g/cm**3
+      from: F-SEMI-0029
+    M:
+      value: 28.09
+      unit: g/mol
+      from: F-SEMI-0029
+    NA:
+      value: 6.02e+23
+      unit: 1/mol
+      from: u0.num[0].gaps[1].hint.d
+  calc: pi*r**2*Lg*rho/M*NA
+  traps:
+  - 1.25e+26
+  - 4.0e+24
+  - 5.0e+25
+  why: 長 50 mm = 5 cm；體積 π × 4² × 5 ≈ 251 cm³；質量 ≈ 586 g；除以 28.09 ≈ 20.9 mol；乘 6.02 × 10²³ ≈ 1.3 × 10²⁵ 個。50 mm 沒換成 5 cm 會多 10 倍；忘了 π 會少約 3 倍；把 4 cm 當直徑會差 4 倍。
+misconceptions:
+- id: M1
+  text: 原子數 = 質量 × 6.02 × 10²³，不用先換成莫耳數。
+- id: M2
+  text: 莫耳數 = 質量 × 原子量（乘除顛倒）。
+- id: M3
+  text: μm、mm 沒換成 cm 就直接和 g/cm³ 的密度相乘。
+- id: M4
+  text: 質量 = 體積 ÷ 密度。
+  seen_in: u0.start.o[1]
+measures_other:
+  reading: 題目兩句，要從情境挑出尺寸、密度與原子量；不用讀圖表。
+  calc: 二到六步：換單位、算體積、乘密度、除原子量、乘 6.02 × 10²³；答案用 ×10^ 鍵輸入。
+  background: 要記得一莫耳是 6.02 × 10²³ 個（工具「莫耳與密度」教的）與圓柱體積（國中）；題目沒有再給。
 status: 審核中
 drafted:
   by: Claude（Agent）

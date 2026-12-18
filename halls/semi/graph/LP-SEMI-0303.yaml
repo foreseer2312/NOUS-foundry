@@ -19,9 +19,15 @@ prereqs:
   conf: 中
 - to: LP-SEMI-0302
   strength: 軟
-  why: 第一版算得出 9 V × 0.2 A = 1.8 W、接面約 193 °C，就確定撐不住；但靠「電流變大、發熱變多」也選得出 buck
-  source: 起草
-  conf: 低
+  why: A：第 1 版說明算了 9 V × 0.2 A = 1.8 W、接面約 193 °C，算得出來最有把握。但兩個錯誤選項本身就違反概念：「電流不影響溫度」違反發熱 = 壓差 × 電流；「把輸入電壓調高」只會讓壓差和發熱更大。懂「電流變大，發熱跟著變大」就能正面否定這兩項、選出改用 buck，不必算出 193 °C。如果選項裡有「照用 LDO，溫度還在上限內」這種非靠數字才能否定的說法，才會變成硬。第 2 版（壓差 0.4 V 用 LDO）靠效率 ≈ Vout/Vin 的概念，用不到接面溫度的計算。判軟。｜B：第 1 版：說明裡的 9 V × 0.2 A = 1.8 W、接面約 193 °C，是確認 LDO 撐不住的算法。可是三個選項裡，『照用 LDO，電流不影響溫度』的理由本身就錯（發熱和電流成正比），『把輸入電壓調高』只會讓壓差更大、更熱。不算溫度，靠概念也只剩 buck 可選。第 2 版看的是壓差只有 0.4 V、效率已經高，用的是 Vout／Vin 的概念，不用算發熱和接面溫度。0302 的計算讓第 1 版的判斷有根據，但不是非要不可，判軟。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-004
+    card: e7
+    by: sim:panel
+    tier: sim
+    at: '2026-12-18'
 tools:
 - to: TL-0011
   strength: 軟
@@ -34,10 +40,109 @@ tools:
   source: 規則 GR-03
   conf: 暫定
   ruled_at: '2026-12-18'
-starts: []
+starts:
+- to: ST-0013
+  why: A：第 1 版的關鍵是「電流加倍，LDO 的發熱也加倍」，背後就是 P = V × I（壓差 × 電流），說明也直接算了 9 V × 0.2 A = 1.8 W，所以這條邊一定要有，不是「沒有關係」。但選出正解不必真的算：「電流不影響溫度」「把輸入電壓調高」兩個選項，只要知道電流、壓差越大越熱就能否定。這個方向性的結論頁面也已經直接教了（「壓差大、電流大時，線性穩壓器丟掉的熱最多」），不會公式的人背得這句也選得出。第 2 版靠「壓差小，效率高」，同樣是概念。拿不準處：如果把「發熱和電流成正比」看成 P = V × I 本身，就偏硬；但這題不必重算數字，比照判斷題的處理，判軟。｜B：ST-0013 是這個單元的起點。第 1 版要排掉『電流不影響溫度』，用到的是『發熱 = 壓差 × 電流』的定性用法。但講解的結論『大電流、大壓差用 buck』直接就選得出 buck；國三『電流通過電阻會發熱』的常識，也排得掉這一項。第 2 版靠的是『壓差小，效率高』，用不到 P = V × I 的計算。兩版都不必真的算功率，會它判斷比較有根據，判軟。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-004
+    card: e8
+    by: sim:panel
+    tier: sim
+    at: '2026-12-18'
 backbone: []
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 處理器核心要 1.0 V、3 A，從 5 V 降下來，對雜訊不敏感。
+  ask: 該用哪一種降壓？
+  options:
+  - Buck：LDO 會熱到撐不住
+  - LDO：最便宜也最省面積
+  - LDO：輸出最乾淨也最穩
+  answer: 0
+  vars:
+    Vout:
+      value: 1.0
+      unit: V
+      from: 情境
+    Il:
+      value: 3
+      unit: A
+      from: 情境
+    Vin:
+      value: 5
+      unit: V
+      from: 情境
+  distractors:
+    1: M3
+    2: M4
+  why: 用 LDO 要丟掉 4 V × 3 A = 12 W 的熱，效率只有 20%，小封裝撐不住。核心不怕雜訊，就該用效率高的 buck；便宜、乾淨在這裡換不到什麼。
+- level: 中
+  scene: 時脈晶片要 3.3 V、2 mA，對雜訊很敏感；板子上只有 12 V。
+  ask: 這顆晶片的電源怎麼接比較好？
+  options:
+  - LDO：電流小，發熱很少
+  - Buck：LDO 效率不到三成
+  - Buck：壓差大就一定要用
+  answer: 0
+  vars:
+    Vout:
+      value: 3.3
+      unit: V
+      from: 情境
+    Il:
+      value: 2
+      unit: mA
+      from: 情境
+    Vin:
+      value: 12
+      unit: V
+      from: 情境
+  distractors:
+    1: M1
+    2: M2
+  why: 效率雖然只有 3.3 ÷ 12 ≈ 28%，但發熱只有 8.7 V × 2 mA ≈ 17 mW，幾乎不燙；時脈晶片怕雜訊，LDO 的輸出最乾淨。效率低不等於發熱多，要看電流。
+- level: 難
+  scene: 鋰電池 3.6 V 要供應射頻晶片 1.2 V、250 mA；射頻電路很怕雜訊。單用 LDO，效率只有三成多。
+  ask: 怎麼搭最合理？
+  options:
+  - 先 buck 降到略高，再接 LDO
+  - 只用 LDO，雜訊最少最乾淨
+  - 只用 buck，效率最高最省電
+  answer: 0
+  vars:
+    Vin:
+      value: 3.6
+      unit: V
+      from: 情境
+    Vout:
+      value: 1.2
+      unit: V
+      from: 情境
+    Il:
+      value: 250
+      unit: mA
+      from: 情境
+  distractors:
+    1: M4
+    2: M1
+  why: 只用 LDO，2.4 V × 0.25 A = 0.6 W 變成熱，電池也撐不久；只用 buck，漣波會干擾射頻。先用 buck 降到比 1.2 V 略高，再讓 LDO 只吃一點點壓差：省電又乾淨，代價是多一顆元件。
+misconceptions:
+- id: M1
+  text: Buck 效率高，所以什麼負載都該用 buck；效率是唯一的考量。
+  seen_in: u2.proof[1].items.C.opts[1]
+- id: M2
+  text: 只要壓差大，就一定要用 buck，不管電流多小。
+- id: M3
+  text: LDO 便宜、省面積，所以能用就用，不管發熱。
+  seen_in: u2.dec.gaps[0].opts[1]
+- id: M4
+  text: 輸出乾淨最重要，所以一律只用 LDO，不管發熱與電池。
+measures_other:
+  reading: 題目一兩句，約 30 到 60 字；選項一句話，長短相近；不用讀圖表。
+  calc: 要估發熱：壓差 × 電流，一步心算；不考計算量。
+  background: 要記得 LDO、buck 各自的代價（頁面的比較表）；題目沒有給。
 status: 審核中
 drafted:
   by: Claude（Agent）

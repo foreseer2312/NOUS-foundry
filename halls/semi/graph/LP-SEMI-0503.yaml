@@ -18,15 +18,101 @@ prereqs:
   source: 兩家一致
   conf: 中
 - to: LP-SEMI-0501
-  strength: 硬
-  why: 第二版要知道極限來自繞射，只看 λ、NA、k₁；拉長曝光、把光罩畫細都動不了它
-  source: 起草
-  conf: 低
+  strength: 軟
+  why: A：第 1 版要用 R = k₁λ／NA 算三台機器（KrF ≈ 93 nm、ArF 乾式 ≈ 62 nm），再加上成本判斷，這是 LP-SEMI-0502 的計算，用不到繞射的物理圖像。第 2 版要否定「把曝光時間拉長」和「把光罩上的線畫得更細」。題幹已經給了 k₁ = 0.3 時極限約 93 nm，只要知道極限由 λ、NA、k₁ 決定、式子裡沒有光量（頁面原話「式子裡沒有「光量」」），就選得出「換用波長更短或 NA 更大的機器」。懂「繞射光太斜，鏡頭收不到」最能說清楚為什麼曝光和光罩救不了，判斷比較快；但只會公式也做得出來。判軟。｜B：第 1 版：分別算出 KrF 約 93 nm、ArF 乾式約 62 nm、EUV 約 12 nm，再照『夠用就好』選 ArF。用的是 0502 的公式和成本判斷，不用知道繞射怎麼造成極限。第 2 版：要排掉『拉長曝光時間』和『把光罩畫細』。題幹已經給了『k₁ = 0.3 時它只能到約 93 nm』，正解『換波長更短或 NA 更大的機器』，正好就是公式裡的兩個變數。只要知道半間距由 λ、NA、k₁ 決定、式子裡沒有光量和光罩線寬（0502），就選得出來，不必說得出『繞射光太斜、鏡頭收不到』。懂 0501 能讓學生知道那兩招為什麼沒用，判斷比較快、比較穩，但不是非要不可，判軟。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-004
+    card: e14
+    by: sim:panel
+    tier: sim
+    at: '2026-12-18'
 tools: []
 starts: []
 backbone: []
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 曝光機換上功率兩倍的光源，波長和 NA 都不變。
+  ask: 這台機器能印的最小半間距會怎樣？
+  options:
+  - 幾乎不變
+  - 縮成一半
+  - 稍微變小
+  answer: 0
+  distractors:
+    1: M1
+    2: M1
+  why: 半間距 ≈ k₁ λ ／ NA，式子裡沒有光的亮度；光多只會讓曝光快一點。極限來自繞射，λ 和 NA 沒變，極限就不動。
+- level: 中
+  scene: 某層要 25 nm 的半間距，浸潤式一次曝光只到約 43 nm。有人提議把線拆成兩張光罩，每張只印隔一條的線。
+  ask: 這招行得通嗎？
+  options:
+  - 行：每張的線距都放寬成兩倍
+  - 不行：每次曝光受同一個極限
+  - 不行：得先換更亮的光源才行
+  answer: 0
+  vars:
+    R:
+      value: 25
+      unit: nm
+      from: 情境
+    Ri:
+      value: 43
+      unit: nm
+      from: u4.dec.gaps[1].ask
+  distractors:
+    1: M3
+    2: M1
+  why: 每張光罩只印一半的線，線距放寬成兩倍，每張要的半間距約 50 nm，浸潤式印得出；兩張疊起來就是 25 nm。每次曝光確實受同一個極限，但拆開後每次要印的已經不密了。代價是多一張光罩、對準要更準。
+- level: 難
+  scene: 三層線路（k₁ = 0.3）：甲要 70 nm、乙要 50 nm、丙要 18 nm 的半間距。乾式約到 62 nm，浸潤式約到 43 nm，EUV 最貴。
+  ask: 怎麼排最划算？
+  options:
+  - 甲乾式、乙浸潤式、丙 EUV
+  - 三層都排 EUV，最保險
+  - 甲浸潤式、乙乾式、丙 EUV
+  answer: 0
+  vars:
+    k1:
+      value: 0.3
+      from: u4.case.data[3][1]
+    ra:
+      value: 70
+      unit: nm
+      from: 情境
+    rb:
+      value: 50
+      unit: nm
+      from: 情境
+    rc:
+      value: 18
+      unit: nm
+      from: 情境
+    rd:
+      value: 62
+      unit: nm
+      from: u4.num[1].t
+    ri:
+      value: 43
+      unit: nm
+      from: u4.dec.gaps[1].ask
+  distractors:
+    1: M2
+    2: 算錯
+  why: 甲 70 nm，乾式 62 nm 就夠；乙 50 nm，乾式不夠、浸潤式 43 nm 夠；丙 18 nm，浸潤式一次不夠，排 EUV。每層用剛好夠的機台，最省錢。全排 EUV 印得出，但貴很多；甲、乙對調，乙會印不出來。
+misconceptions:
+- id: M1
+  text: 光不夠亮或劑量不夠才印不細；換更亮的光、加大劑量就能印得更細。
+  seen_in: u4.dec.gaps[0].opts[1]
+- id: M2
+  text: 每一層都排最先進的機台最保險，不用看成本。
+- id: M3
+  text: 拆成幾次曝光沒有用，因為每次曝光都受同一個極限。
+measures_other:
+  reading: 題目一兩句（難題三層條件），約 30 到 80 字；選項一句話，長短相近；不用讀圖表。
+  calc: 易題不用算；中題把半間距乘 2 和 43 nm 比；難題逐層比大小；都可以心算。
+  background: 要記得半間距只看 λ、NA、k₁，以及多重圖案、EUV 的代價（頁面教的）；題目給了乾式、浸潤式的極限。
 status: 審核中
 drafted:
   by: Claude（Agent）

@@ -23,8 +23,87 @@ starts:
   source: 兩家一致
   conf: 中
 backbone: []
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 同一層電阻層：甲批量到片電阻 4,700 Ω，乙批量到 5,900 Ω。
+  ask: 哪一批的磷比較多？
+  options:
+  - 甲批：比較導電，電子比較多
+  - 乙批：電阻高，擋路的磷比較多
+  - 一樣多：片電阻和磷多少無關
+  answer: 0
+  vars:
+    R1:
+      value: 4700
+      unit: Ω
+      from: 情境
+    R2:
+      value: 5900
+      unit: Ω
+      from: 情境
+  distractors:
+    1: M1
+    2: M2
+  why: 片電阻越低越導電，代表能導電的電子越多，也就是摻進去的磷越多。磷是提供電子的，不是擋路的；所以片電阻低的甲批，磷比較多。
+- level: 中
+  scene: 三批貨的片電阻和目標比：A 批高 18%、B 批低 6%、C 批低 14%。規格是目標 ±10%。
+  ask: 哪一批是摻雜偏多、而且超出規格？
+  options:
+  - A 批
+  - B 批
+  - C 批
+  answer: 2
+  vars:
+    a:
+      value: 18
+      unit: '%'
+      from: 情境
+    b:
+      value: 6
+      unit: '%'
+      from: 情境
+    c:
+      value: 14
+      unit: '%'
+      from: 情境
+    s:
+      value: 10
+      unit: '%'
+      from: 情境
+  distractors:
+    0: M1
+    1: 算錯
+  why: 片電阻偏低代表摻雜偏多，所以是 B 或 C；B 只低 6%，在 ±10% 內；C 低 14%，超出規格。選 A 是把片電阻高當成摻雜多；選 B 是漏了和規格比。
+- level: 難
+  scene: WAT 報表：某一層的片電阻比目標低 12%。三位工程師各給一個解釋。
+  ask: 哪一個解釋說得通？
+  options:
+  - 磷比目標多，能導電的電子也多
+  - 磷比目標少，擋住電子的原子也少
+  - 這一層變薄，電子要走的路變短
+  answer: 0
+  vars:
+    p:
+      value: 12
+      unit: '%'
+      from: 情境
+  distractors:
+    1: M1
+    2: M3
+  why: 片電阻低＝比較導電＝能導電的電子多，代表磷偏多。磷是提供電子的，不是擋路的。片電阻是電阻率 ÷ 厚度，層變薄不會讓片電阻變低。
+misconceptions:
+- id: M1
+  text: 片電阻偏高代表摻雜偏多：磷越多，擋住電子的原子越多，越不導電。
+  seen_in: u5.fix.memo[1]
+- id: M2
+  text: 片電阻和摻雜的多少沒有關係，偏高偏低是別的原因。
+  seen_in: u5.see[1].gaps[0].opts[2]
+- id: M3
+  text: 層變薄，片電阻就變低：電子要走的路比較短。
+measures_other:
+  reading: 題目一兩句，約 30 到 60 字；中題要對照三批的數字和規格，不用讀圖表。
+  calc: 不用計算，只比大小與方向；中題要拿百分比和規格比。
+  background: 只要頁面教的「片電阻越高越不導電、和摻雜量成反比」；不需要題目以外的背景知識。
 status: 審核中
 drafted:
   by: Claude（Agent）

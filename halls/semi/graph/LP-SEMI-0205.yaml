@@ -24,10 +24,129 @@ tools:
   source: 規則 GR-03
   conf: 暫定
   ruled_at: '2026-12-18'
-starts: []
+starts:
+- to: ST-0012
+  why: A：第 1 版前兩句是輸入，第三句是推出來的。要看出 4.5 W 站不住腳，一定要做 9 × 10⁻¹⁷ J/次 × 5 × 10¹⁴ 次/秒 = 0.045 W，也就是靠「每秒用掉的能量就是功率」把 J 和每秒次數接成 W。這個錯是數量級錯（差 100 倍），不算出來看不到，沒有靠概念繞過去的路。第 2 版要知道功耗和切換比例成正比（320 × 0.75 = 240 W），也是從「功耗 = 每次能量 × 每秒次數」來的。起點和學習點同在單元 2，驗收題的作答步驟直接用到起點那一句。｜B：第 1 版：錯句是『功耗約 4.5 W』。要看出它錯，得自己算 9 × 10⁻¹⁷ J × 每秒 5 × 10¹⁴ 次 = 0.045 W。錯處就出在『每次的能量 × 每秒的次數 = 功率』這一步，也就是起點的『功率 = 每秒用掉的能量』。不會它，J 和『每秒幾次』接不到 W。第 2 版：要看出切換比例 1.5% 對應的是 240 W、不是 180 W，得知道功耗和每秒切換次數成正比，理由一樣是『功率 = 每秒的能量』。想用刪去法，就得先驗第 2 句的 320 W，那一步也要用到它。第 1 版還有一條窄路：先把第 1、2 句驗成對的，再刪掉第 3 句。但第 2 版不管走哪條路都要用到它，兩版取較硬的那版。而且它是這個單元的起點，學習點直接建立在上面，判硬。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-004
+    card: e5
+    by: sim:panel
+    tier: sim
+    at: '2026-12-18'
 backbone: []
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 紀錄寫：「節點電容 2 fF、電壓 0.9 V，一次切換約 1.6 × 10⁻¹⁵ J。」
+  ask: 這句話站得住嗎？
+  options:
+  - 站不住：少乘了 ½
+  - 站得住：能量就是 CV²
+  - 站不住：電壓不該平方
+  answer: 0
+  vars:
+    C:
+      value: 2
+      unit: fF
+      from: 情境
+    V:
+      value: 0.9
+      unit: V
+      from: 情境
+    Erec:
+      value: 1.6e-15
+      unit: J
+      from: 情境
+  distractors:
+    1: M1
+    2: M2
+  why: ½ × 2 × 10⁻¹⁵ × 0.9² ≈ 8.1 × 10⁻¹⁶ J；紀錄的 1.6 × 10⁻¹⁵ 是 CV²，少乘了 ½。電壓要平方；不平方會得到 9 × 10⁻¹⁶，也對不上紀錄。
+- level: 中
+  scene: 紀錄寫：「4 × 10⁹ 個電晶體、切換比例 2%、時脈 1 GHz，每秒切換 8 × 10¹⁸ 次；每次 3 × 10⁻¹⁶ J，功耗約 2,400 W。」
+  ask: 照這些條件重算，功耗其實約幾 W？
+  answer: 24
+  unit: W
+  vars:
+    Nt:
+      value: 4000000000.0
+      from: 情境
+    a:
+      value: 2
+      unit: '%'
+      from: 情境
+    f:
+      value: 1
+      unit: GHz
+      from: 情境
+    nrec:
+      value: 8.0e+18
+      unit: 1/s
+      from: 情境
+    En:
+      value: 3.0e-16
+      unit: J
+      from: 情境
+    Prec:
+      value: 2400
+      unit: W
+      from: 情境
+  calc: Nt*a*f*En
+  traps:
+  - 2400
+  why: 每秒切換 4 × 10⁹ × 0.02 × 10⁹ = 8 × 10¹⁶ 次，不是 8 × 10¹⁸；紀錄把 2% 當成 2 來乘。再乘 3 × 10⁻¹⁶ J，功耗約 24 W。
+- level: 難
+  scene: 檢討紀錄：甲「C = 0.6 fF、V = 1.0 V，一次切換約 3 × 10⁻¹⁶ J。」乙「每秒切換 2 × 10¹⁷ 次，功耗約 60 W。」丙「時脈減半，每次切換的能量也減半，功耗剩約 15 W。」
+  ask: 哪一句站不住腳？
+  options:
+  - 甲
+  - 乙
+  - 丙
+  answer: 2
+  vars:
+    C:
+      value: 0.6
+      unit: fF
+      from: 情境
+    V:
+      value: 1.0
+      unit: V
+      from: 情境
+    En:
+      value: 3.0e-16
+      unit: J
+      from: 情境
+    n:
+      value: 2.0e+17
+      unit: 1/s
+      from: 情境
+    P:
+      value: 60
+      unit: W
+      from: 情境
+    P2:
+      value: 15
+      unit: W
+      from: 情境
+  distractors:
+    0: M1
+    1: 算錯
+  why: 甲：½ × 0.6 × 10⁻¹⁵ × 1² = 3 × 10⁻¹⁶ J，對。乙：3 × 10⁻¹⁶ × 2 × 10¹⁷ = 60 W，對。丙：時脈只減少每秒的次數，每次的能量不變，功耗剩 30 W。以為甲錯，是把能量算成 CV²。
+misconceptions:
+- id: M1
+  text: 一次切換的能量是 CV²，少了 ½。
+- id: M2
+  text: 一次切換的能量是 ½CV，電壓不用平方。
+  seen_in: u1.num[0].gaps[0].cards[2]
+- id: M3
+  text: 切換比例 2% 直接乘 2，百分比沒換成小數。
+- id: M4
+  text: 時脈降低，每次切換的能量也跟著變小。
+  seen_in: u1.fix.memo[2]
+measures_other:
+  reading: 題目是一段紀錄（難題三句），約 40 到 100 字，要逐句核對；不用讀圖表。
+  calc: 一到四步：平方、乘法、10 的次方、百分比換小數；用 ×10^ 鍵。
+  background: 要記得一次切換 ½CV² 與功耗的算法（頁面教的）；題目沒有給。
 status: 審核中
 drafted:
   by: Claude（Agent）

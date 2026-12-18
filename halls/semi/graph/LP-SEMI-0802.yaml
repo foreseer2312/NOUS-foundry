@@ -29,8 +29,101 @@ starts:
   source: 兩家一致
   conf: 中
 backbone: []
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 一顆影像感測晶片：晶粒和基板的熱膨脹係數差 8 ppm/°C，冷卻溫差 150 °C。
+  ask: 在離中心 5 mm 處，凸塊的上下兩端會錯開多少？
+  answer: 6
+  unit: μm
+  vars:
+    da:
+      value: 8
+      unit: ppm/°C
+      from: 情境
+    dT:
+      value: 150
+      unit: delta_degC
+      from: 情境
+    d:
+      value: 5
+      unit: mm
+      from: 情境
+  calc: da*d*dT
+  traps:
+  - 6000
+  - 0.006
+  why: 8 × 10⁻⁶ × 5 mm × 150 = 0.006 mm = 6 μm。ppm 是百萬分之一，1 mm = 1,000 μm。
+- level: 中
+  scene: 晶粒邊長 16 mm，接在 12 ppm/°C 的基板上；矽是 2.6 ppm/°C，冷卻溫差 180 °C。
+  ask: 四邊中點那幾顆凸塊，上下兩端會錯開多少？
+  answer: 13.54
+  unit: μm
+  vars:
+    L:
+      value: 16
+      unit: mm
+      from: 情境
+    ab:
+      value: 12
+      unit: ppm/°C
+      from: 情境
+    si:
+      value: 2.6
+      unit: ppm/°C
+      from: F-SEMI-0029
+    dT:
+      value: 180
+      unit: delta_degC
+      from: 情境
+  calc: (ab-si)*(L/2)*dT
+  traps:
+  - 27.07
+  - 17.28
+  - 21.02
+  why: 四邊中點離中心半個邊長，8 mm。(12 − 2.6) × 10⁻⁶ × 8 mm × 180 ≈ 0.0135 mm ≈ 13.5 μm。用整個邊長 16 mm 會多一倍；忘了減掉矽的 2.6，會得到約 17.3 μm。
+- level: 難
+  scene: 客戶要求：晶粒四邊中點的伸縮差不超過 12 μm。基板 15 ppm/°C，矽 2.6 ppm/°C，冷卻溫差 160 °C。
+  ask: 晶粒邊長最大可以做到幾 mm？
+  answer: 12.1
+  unit: mm
+  vars:
+    lim:
+      value: 12
+      unit: μm
+      from: 情境
+    ab:
+      value: 15
+      unit: ppm/°C
+      from: u7.case.data[2][1]
+    si:
+      value: 2.6
+      unit: ppm/°C
+      from: F-SEMI-0029
+    dT:
+      value: 160
+      unit: delta_degC
+      from: 情境
+  calc: 2*lim/((ab-si)*dT)
+  traps:
+  - 6.05
+  - 10.0
+  - 6048
+  why: 伸縮差 = 係數差 × 距離 × 溫差，反過來，距離 = 12 μm ÷ (12.4 × 10⁻⁶ × 160) ≈ 6,048 μm ≈ 6.05 mm。這是離中心的距離，邊長是它的兩倍，約 12.1 mm。
+misconceptions:
+- id: M1
+  text: 忘了 ppm 是百萬分之一，直接拿係數去乘。
+  seen_in: u7.num[0].gaps[1].hint.w
+- id: M2
+  text: 距離用整個邊長，不是離中心的距離（半個邊長）。
+- id: M3
+  text: 伸縮差用基板的係數（或兩個係數相加），不是兩個係數相減。
+  seen_in: u7.num[0].gaps[0].cards[1]
+- id: M4
+  text: 算出 mm 之後沒換成 μm，或換錯了 10 倍。
+measures_other:
+  reading: 題目一兩句，約 45 到 80 字，不用讀圖表。
+  calc: 兩到四步：ppm 換成 10⁻⁶、相乘、mm 和 μm 互換；難題要反推再乘 2；可用 ×10^ 鍵。
+  background: 中、難題要知道「四邊中點離中心半個邊長」與頁面教的伸縮差算法（題目沒給式子）；不需要題目以外的背景知識。
 status: 審核中
 drafted:
   by: Claude（Agent）

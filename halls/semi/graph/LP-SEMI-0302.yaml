@@ -35,8 +35,108 @@ starts:
   source: 兩家一致
   conf: 中
 backbone: []
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 一顆 LDO 把 9 V 降成 3.3 V，負載電流 40 mA。
+  ask: LDO 本身要散掉約幾 W 的熱？
+  answer: 0.228
+  unit: W
+  vars:
+    Vin:
+      value: 9
+      unit: V
+      from: 情境
+    Vout:
+      value: 3.3
+      unit: V
+      from: 情境
+    Il:
+      value: 40
+      unit: mA
+      from: 情境
+  calc: (Vin - Vout)*Il
+  traps:
+  - 0.492
+  - 0.36
+  - 0.132
+  - 228
+  why: 落在 LDO 上的電壓是 9 − 3.3 = 5.7 V，乘 0.04 A ≈ 0.23 W。用 9 V 去乘會得 0.36 W（那是電源送出的總功率）；用 3.3 V 是負載拿到的；mA 沒換成 A 會大 1000 倍。
+- level: 中
+  scene: LDO 把 3.3 V 降成 1.2 V，電流 80 mA。封裝熱阻 θJA = 150 °C/W，周圍空氣 50 °C。
+  ask: LDO 裡面的電晶體會熱到約幾 °C？
+  answer: 75.2
+  unit: °C
+  vars:
+    Vin:
+      value: 3.3
+      unit: V
+      from: 情境
+    Vout:
+      value: 1.2
+      unit: V
+      from: 情境
+    Il:
+      value: 80
+      unit: mA
+      from: 情境
+    th:
+      value: 150
+      unit: °C/W
+      from: 情境
+    Ta:
+      value: 50
+      unit: °C
+      from: 情境
+  calc: Ta + (Vin - Vout)*Il*th
+  traps:
+  - 25.2
+  - 89.6
+  - 64.4
+  why: 發熱 2.1 V × 0.08 A = 0.168 W，溫升 0.168 × 150 ≈ 25 °C，再加上環境 50 °C，約 75 °C。只答 25 °C 是忘了加環境溫度；用 3.3 V 算發熱會得約 90 °C。
+- level: 難
+  scene: LDO 把 5 V 降成 1.8 V。封裝熱阻 θJA = 120 °C/W，機殼內最高 70 °C，接面溫度上限 125 °C。
+  ask: 負載電流最多可以到約幾 mA？
+  answer: 143
+  unit: mA
+  vars:
+    Vin:
+      value: 5
+      unit: V
+      from: 情境
+    Vout:
+      value: 1.8
+      unit: V
+      from: 情境
+    th:
+      value: 120
+      unit: delta_degC/W
+      from: 情境
+    Ta:
+      value: 70
+      unit: delta_degC
+      from: 情境
+    Tmax:
+      value: 125
+      unit: delta_degC
+      from: 情境
+  calc: (Tmax - Ta)/(th*(Vin - Vout))
+  traps:
+  - 91.7
+  - 325.5
+  - 254.6
+  why: 能用的溫升是 125 − 70 = 55 °C，最多發熱 55 ÷ 120 ≈ 0.46 W；壓差 3.2 V，電流最多 0.46 ÷ 3.2 ≈ 0.143 A，約 143 mA。用 5 V 當壓差會得約 92 mA；忘了扣環境溫度會得約 326 mA。
+misconceptions:
+- id: M1
+  text: 發熱用 Vin × I、Vout × I 或 (Vin + Vout) × I 算，不是用壓差。
+  seen_in: u2.num[0].gaps[0].cards[1]
+- id: M2
+  text: 接面溫度就是 P × θJA，忘了加上環境溫度。
+- id: M3
+  text: mA 直接當 A 乘，沒換單位。
+measures_other:
+  reading: 題目一兩句，約 30 到 70 字；要從情境挑出電壓、電流、熱阻、溫度；不用讀圖表。
+  calc: 一到四步：減法、乘除、mA 換 A；計算機就夠。
+  background: 要記得發熱 = 壓差 × 電流、溫升 = 發熱 × θJA（頁面教的）；題目給了 θJA，不需要認識真實封裝。
 status: 審核中
 drafted:
   by: Claude（Agent）

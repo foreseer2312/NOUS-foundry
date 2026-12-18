@@ -34,10 +34,129 @@ tools:
   source: 規則 GR-03
   conf: 暫定
   ruled_at: '2026-12-18'
-starts: []
+starts:
+- to: ST-0013
+  why: A：兩版的錯句都是方向錯：第 1 版「電瓶電壓升到 16 V，發熱會變少」，第 2 版「電池掉到 3.4 V 時，效率反而會變差」。只要知道壓差變大發熱就變多、效率 ≈ Vout／Vin，就能正面看出錯，不必重算 0.9 W、8 mW 這些數字。這個方向性的結論來自發熱 = 壓差 × 電流（P = V × I），會它最快；但頁面已經把結論教成「壓差越大，浪費越多」，不會 P = V × I、背得這句也做得出來。只有要驗證另外兩句（0.9 W、139 °C；89%、8 mW）時才非算 P = V × I 不可，而錯句已經能單獨認出，不必再驗旁句。判軟。｜B：第 1 版的錯句說『電瓶電壓升到 16 V，發熱會變少』。看出它錯，只要知道壓差變大、丟掉的熱就變多，這是 0301 的概念（壓差落在電晶體上變成熱），不必算 11 V × 0.1 A。前兩句的 0.9 W、139 °C 才要用 P = V × I 去驗，但找錯不必驗它們。第 2 版：電池掉到 3.4 V，壓差變小，效率 3.3／3.4 反而變好。用的是『效率 ≈ Vout／Vin』，也不用算功率。歐姆定律和 P = V × I 是這些概念的根，會它比較穩，但兩版都不是非用不可，判軟。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-004
+    card: e9
+    by: sim:panel
+    tier: sim
+    at: '2026-12-18'
 backbone: []
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 審查紀錄寫：「改用熱阻比較小的封裝之後，這顆 LDO 的效率提高了。」
+  ask: 這句話站得住嗎？
+  options:
+  - 站不住：效率不變，但接面變涼
+  - 站得住：熱散得快，損耗就少
+  - 站不住：效率和接面溫度都不變
+  answer: 0
+  distractors:
+    1: M4
+    2: M5
+  why: 效率約 Vout ÷ Vin，只看電壓，和封裝無關；熱阻小，同樣的發熱造成的溫升比較小，接面溫度才會變低。
+- level: 中
+  scene: 審查紀錄：Vin 6 V、Vout 3.3 V、電流 200 mA、θJA 100 °C/W、環境 40 °C。甲「效率約 55%」乙「發熱約 1.2 W」丙「接面約 94 °C」。
+  ask: 哪一句站不住腳？
+  options:
+  - 甲
+  - 乙
+  - 丙
+  answer: 1
+  vars:
+    Vin:
+      value: 6
+      unit: V
+      from: 情境
+    Vout:
+      value: 3.3
+      unit: V
+      from: 情境
+    Il:
+      value: 200
+      unit: mA
+      from: 情境
+    th:
+      value: 100
+      unit: °C/W
+      from: 情境
+    Ta:
+      value: 40
+      unit: °C
+      from: 情境
+    e:
+      value: 55
+      unit: '%'
+      from: 情境
+    P:
+      value: 1.2
+      unit: W
+      from: 情境
+    Tj:
+      value: 94
+      unit: °C
+      from: 情境
+  distractors:
+    0: 算錯
+    2: M3
+  why: 甲：3.3 ÷ 6 = 55%，對。乙：發熱要用壓差 2.7 V × 0.2 A = 0.54 W；1.2 W 是用 6 V 去乘。丙：40 + 0.54 × 100 = 94 °C，對。以為丙錯，是忘了加環境溫度，只算到 54 °C。
+- level: 難
+  scene: LDO 輸出 1.8 V。甲「輸入從 3.3 V 提高到 5 V，發熱變成兩倍多」。乙「電流加倍，效率不變」。丙「環境 40 °C 時接面 70 °C；電流加倍，接面會到 140 °C」。
+  ask: 三句裡，哪一句有問題？
+  options:
+  - 甲
+  - 乙
+  - 丙
+  answer: 2
+  vars:
+    Vout:
+      value: 1.8
+      unit: V
+      from: 情境
+    V1:
+      value: 3.3
+      unit: V
+      from: 情境
+    V2:
+      value: 5
+      unit: V
+      from: 情境
+    Ta:
+      value: 40
+      unit: °C
+      from: 情境
+    T1:
+      value: 70
+      unit: °C
+      from: 情境
+    T2:
+      value: 140
+      unit: °C
+      from: 情境
+  distractors:
+    0: M2
+    1: M1
+  why: 甲：壓差從 1.5 V 變 3.2 V，電流不變，發熱約 2.1 倍，對。乙：效率約 Vout ÷ Vin，和電流無關，對。丙：加倍的是溫升 30 °C，不是整個接面溫度；應該是 40 + 60 = 100 °C。以為甲錯，是用輸入電壓的比（約 1.5 倍）去估發熱。
+misconceptions:
+- id: M1
+  text: LDO 的效率會隨電流改變。
+  seen_in: u2.fix.memo[1]
+- id: M2
+  text: 發熱用輸入電壓算（Vin × I），或用輸入電壓的比去估發熱的變化。
+- id: M3
+  text: 接面溫度只算 P × θJA，忘了環境溫度；或把整個接面溫度跟著發熱加倍。
+- id: M4
+  text: 熱阻小、散熱好，效率就會提高。
+- id: M5
+  text: 熱阻只影響散熱快慢，不影響接面溫度。
+measures_other:
+  reading: 題目是一段紀錄（中、難題三句），約 40 到 110 字，要逐句核對；不用讀圖表。
+  calc: 易題不用算；中、難題每句一兩步（除法、減法、乘法），心算或計算機都可以。
+  background: 要記得效率 ≈ Vout ÷ Vin、發熱 = 壓差 × 電流、接面溫度 = 環境 + 發熱 × θJA（頁面教的）；題目沒有給。
 status: 審核中
 drafted:
   by: Claude（Agent）

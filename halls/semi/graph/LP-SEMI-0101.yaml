@@ -14,8 +14,65 @@ prereqs: []
 tools: []
 starts: []
 backbone: []
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  ask: 某款晶片要的摻雜濃度，比一般晶片再低 10 倍。它對原料矽的純度要求會怎樣？
+  options:
+  - 要求更高
+  - 要求一樣
+  - 要求放寬
+  answer: 0
+  vars:
+    k:
+      value: 10
+      from: 情境
+  distractors:
+    1: M1
+    2: M5
+  why: 雜質要比刻意加的摻雜少很多，摻雜才控制得了電性；摻雜再低 10 倍，雜質的上限也要跟著壓低，所以要更純。以為一樣，是把「幾個 9」當成固定門檻；以為可以放寬，是把關係想反了。
+- level: 中
+  scene: 一批矽裡的雜質，剛好和晶片要的摻雜一樣多。
+  ask: 拿它來做晶片，最大的問題是？
+  options:
+  - 雜質攪亂電性，摻雜控制不了
+  - 沒有問題，兩者一樣多剛好平衡
+  - 晶圓會變脆，切片時容易破掉
+  answer: 0
+  distractors:
+    1: M4
+    2: M2
+  why: 晶片的導電靠刻意加的那一點點原子；雜質一樣多，電性就有一大半不是設計決定的。雜質不會和摻雜「平衡」掉；要求純度是為了電性，不是為了硬度。
+- level: 難
+  scene: 進料報告只寫了一句：「這批矽每一億個原子只有一個雜質。」
+  ask: 要判斷它能不能拿來做晶片，還缺哪一項資訊？
+  options:
+  - 晶片要摻雜的濃度
+  - 原料沙子的純度
+  - 這批矽有幾個九
+  answer: 0
+  distractors:
+    1: M3
+    2: M1
+  why: 夠不夠純要和刻意摻雜的濃度比：一億分之一約是 5 × 10¹⁴／cm³，對 10¹⁶ 的摻雜夠用，對 10¹⁵ 就只少 2 倍、不夠。和沙子比沒有意義；「幾個 9」報告其實已經給了（一億分之一就是八個 9），光看它判斷不了。
+misconceptions:
+- id: M1
+  text: 「幾個 9」有固定的門檻：到了某個數字就一定夠純，不用看晶片要摻多少。
+  seen_in: u0.dec.gaps[0].opts[1]
+- id: M2
+  text: 矽要那麼純，是為了讓晶圓堅固、好切好磨。
+  seen_in: u0.see[0].gaps[0].opts[1]
+- id: M3
+  text: 夠不夠純，是和提煉之前的原料（沙子）比。
+  seen_in: u0.proof[1].items.A.opts[1]
+- id: M4
+  text: 雜質和刻意加的摻雜差不多多也沒關係，反正都是加進去的原子。
+  seen_in: u0.proof[0].items.C.opts[2]
+- id: M5
+  text: 摻雜越少，雜質造成的影響也越小，純度可以放寬。
+measures_other:
+  reading: 題目一兩句，約 30 到 50 字，不用讀圖表。
+  calc: 不用計算，也不用計算機。
+  background: 只用到頁面教的「摻雜控制導電」與「幾個 9」的意思；不需要其他背景知識。
 status: 審核中
 drafted:
   by: Claude（Agent）

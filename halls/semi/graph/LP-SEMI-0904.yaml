@@ -36,8 +36,93 @@ tools:
   ruled_at: '2026-12-18'
 starts: []
 backbone: []
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 報告寫：「這顆晶片良率 85%；下一代晶粒面積加倍，良率會掉到一半左右。」
+  ask: 這句話站得住嗎？
+  options:
+  - 站不住：會掉，但掉不到一半
+  - 站得住：面積加倍，良率就減半
+  - 站不住：面積變大，良率不會變
+  answer: 0
+  vars:
+    y:
+      value: 85
+      unit: '%'
+      from: 情境
+  distractors:
+    1: M1
+    2: M2
+  why: 面積加倍，等於兩塊都要沒碰到缺陷：約 85% × 85% ≈ 72%，會掉，但遠不到一半（約 43%）。
+- level: 中
+  scene: 報告寫：「良率從 90% 掉到 72%，少了 18 個百分點，所以每顆好晶粒的成本漲了 18%。」
+  ask: 每顆好晶粒的成本其實漲了百分之幾？
+  answer: 25
+  unit: '%'
+  vars:
+    y1:
+      value: 90
+      unit: '%'
+      from: 情境
+    y2:
+      value: 72
+      unit: '%'
+      from: 情境
+    d:
+      value: 18
+      from: 情境
+  calc: y1/y2 - 1
+  traps:
+  - 18
+  - 20
+  why: 一片晶圓的成本不變，由好晶粒分攤：每顆的成本和良率成反比，90 ÷ 72 = 1.25 倍，漲了 25%。少了 18 個百分點，不等於成本漲 18%。
+- level: 難
+  scene: 低良率報告（缺陷密度 0.1 個／cm²、晶粒 1.5 cm²、本批 70%）：甲「預期良率約 86%。」乙「晶粒若縮成 0.75 cm²，預期良率會更高。」丙「本批比預期低，主要是因為晶粒面積大。」
+  ask: 哪一句的推論有問題？
+  options:
+  - 甲
+  - 乙
+  - 丙
+  answer: 2
+  vars:
+    D:
+      value: 0.1
+      unit: 1/cm**2
+      from: u8.case.data[1][1]
+    A:
+      value: 1.5
+      unit: cm**2
+      from: 情境
+    y:
+      value: 70
+      unit: '%'
+      from: 情境
+    ye:
+      value: 86
+      unit: '%'
+      from: 情境
+    A2:
+      value: 0.75
+      unit: cm**2
+      from: 情境
+  distractors:
+    0: 算錯
+    1: M2
+  why: 丙錯：預期的 86% 已經把 1.5 cm² 的面積算進去了（e^(−0.15) ≈ 86%），實際只有 70%，差的部分不是面積造成的，要查缺陷密度為什麼變高，或是不是測試端出了問題。甲對；乙對：面積變小，D × A 變小，良率變高。
+misconceptions:
+- id: M1
+  text: 晶粒面積加倍，良率就減半。
+- id: M2
+  text: 面積和良率沒有關係：缺陷密度一樣，良率就一樣。
+  seen_in: u8.see[1].gaps[0].opts[1]
+- id: M3
+  text: 良率掉幾個百分點，每顆成本就漲幾 %。
+- id: M4
+  text: 實際良率比預期低，是因為晶粒太大（忘了預期值已經把面積算進去）。
+measures_other:
+  reading: 題目一到三句報告，約 40 到 115 字；難題要逐句核對，不用讀圖表。
+  calc: 易題一步（85% × 85%，或直接判斷）；中題兩步（90 ÷ 72 − 1）；難題驗算一次 e^(−0.15)，用 e^( 鍵。
+  background: 要知道頁面教的 Y = e^(−D × A)、一片的成本由好晶粒分攤；不需要題目以外的背景知識。
 status: 審核中
 drafted:
   by: Claude（Agent）

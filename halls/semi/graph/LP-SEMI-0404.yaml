@@ -12,16 +12,22 @@ proof:
 - u3.proof[1].items.D
 floor: 高一
 prereqs:
-- to: LP-SEMI-0402
-  strength: 硬
-  why: 第二版要用 246 mV 算出 0.4 − 0.246 ≈ 0.15 V，才看得出「還剩超過 0.3 V」不對
-  source: 起草
-  conf: 低
 - to: LP-SEMI-0401
   strength: 硬
   why: 第一版要知道溫度升高牆變高（79 mV 大於 60 mV），同樣的開關比要的電壓是變大
   source: 兩家一致
   conf: 中
+- to: LP-SEMI-0402
+  strength: 軟
+  why: A：第 1 版錯句「高溫下同樣的開關比，需要的電壓較小」，和「牆由 kT 決定，溫度越高牆越高」直接矛盾，靠 LP-SEMI-0401 的概念就能正面認出，不用算 79 mV。第 2 版錯句「在 0.4 V 下，還剩超過 0.3 V 可以拿來開大」：第二句已經給了 246 mV，0.4 − 0.246 只是減法。要確定錯的是第三句、不是第二句，可以用 0401 的結論「關緊就用掉大半電壓，能開大的很少」（0401 第 2 版驗收題的正解）來分辨，不必自己從 kT × ln10 算出 246 mV。會 0402 能把 61.5 mV、246 mV 都驗一遍，比較快也比較有把握，所以是軟。看法 1 說的「用 246 mV 算 0.4 − 0.246」，用的是題目給的數字，不是 0402 的能力。｜B：第 1 版的錯句是『高溫下同樣的開關比，需要的電壓較小』。用概念（牆跟著溫度變高），或拿第 1 句的 79 mV 和室溫的 60 mV 比，就看得出來，不用會算 kT × ln10。第 2 版：0.4 V − 246 mV ≈ 0.15 V，不到 0.3 V。用的是第 2 句給的 246 mV，換成 V 再相減，不用自己從 310 K 算出 61.5 和 246。要確認第 2 句沒錯，也只要 61.5 × 4 = 246，前兩句的數字自己就對得上。會 0402，能把第 1、2 句驗得更踏實，但兩版都不是非算不可。看法 1 說第 2 版要『用 246 mV 算出 0.15 V』，那個 246 是題目給的，不是學生要用 0402 算出來的。判軟。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-004
+    card: e12
+    by: sim:panel
+    tier: sim
+    at: '2026-12-18'
 tools:
 - to: TL-0001
   strength: 硬
@@ -31,8 +37,129 @@ tools:
   ruled_at: '2026-12-18'
 starts: []
 backbone: []
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 報告寫：「晶片在 350 K 工作，每 10 倍電流理想上約要 59.5 mV，和 300 K 時一樣。」
+  ask: 這句話站得住嗎？
+  options:
+  - 站不住：溫度高，牆也變高
+  - 站得住：牆只看材料好壞
+  - 站不住：溫度高，牆會變低
+  answer: 0
+  vars:
+    T2:
+      value: 350
+      unit: K
+      from: 情境
+    x10:
+      value: 10
+      from: u3.targets.A
+    ss:
+      value: 59.5
+      unit: mV
+      from: F-SEMI-0015
+    T1:
+      value: 300
+      unit: K
+      from: F-SEMI-0015
+  distractors:
+    1: M1
+    2: M3
+  why: 牆跟著 kT 走，和絕對溫度成正比；350 K 時理想約 59.5 × 350 ÷ 300 ≈ 69 mV，比室溫高。59.5 mV 只在 300 K 成立。
+- level: 中
+  scene: 報告寫：「本元件 300 K 時每 10 倍電流要 64 mV；到了 375 K，開關比 10⁵ 仍只要約 320 mV。」閘極控制力不變。
+  ask: 照溫度重算，375 K 時其實約要幾 mV？
+  answer: 400
+  unit: mV
+  vars:
+    T1:
+      value: 300
+      unit: K
+      from: F-SEMI-0015
+    x10:
+      value: 10
+      from: u3.targets.A
+    s0:
+      value: 64
+      unit: mV
+      from: 情境
+    T2:
+      value: 375
+      unit: K
+      from: 情境
+    r:
+      value: 100000.0
+      from: 情境
+    dec:
+      value: 5
+      from: 情境
+    rec:
+      value: 320
+      unit: mV
+      from: 情境
+  calc: s0*T2/T1*dec
+  traps:
+  - 320
+  why: 375 K 時每 10 倍約 64 × 375 ÷ 300 = 80 mV；10⁵ 是 5 個 10 倍，共約 400 mV。320 mV 是直接用 300 K 的 64 mV 去乘，忘了牆會跟著溫度變高。
+- level: 難
+  scene: 元件報告（300 K 時理想約 59.5 mV／每 10 倍）：甲「冷到 280 K，理想約 55.5 mV」。乙「280 K、開關比 10⁶，關緊約需 333 mV」。丙「電源 0.45 V，關緊後還剩約 170 mV 可以開大」。
+  ask: 哪一句站不住腳？
+  options:
+  - 甲
+  - 乙
+  - 丙
+  answer: 2
+  vars:
+    T1:
+      value: 300
+      unit: K
+      from: F-SEMI-0015
+    ss:
+      value: 59.5
+      unit: mV
+      from: F-SEMI-0015
+    x10:
+      value: 10
+      from: u3.targets.A
+    T2:
+      value: 280
+      unit: K
+      from: 情境
+    s2:
+      value: 55.5
+      unit: mV
+      from: 情境
+    r:
+      value: 1000000.0
+      from: 情境
+    false:
+      value: 333
+      unit: mV
+      from: 情境
+    Vdd:
+      value: 0.45
+      unit: V
+      from: 情境
+    left:
+      value: 170
+      unit: mV
+      from: 情境
+  distractors:
+    0: M2
+    1: 算錯
+  why: 甲：59.5 × 280 ÷ 300 ≈ 55.5 mV，對。乙：55.5 × 6 ≈ 333 mV，對。丙：450 − 333 ≈ 117 mV，不是 170 mV。以為甲錯，是把約 60 mV 當成任何溫度都不能低於的數。
+misconceptions:
+- id: M1
+  text: 那道牆只看材料好壞，和溫度無關。
+- id: M2
+  text: 不管什麼溫度，每 10 倍至少都要約 60 mV（牆是固定的）。
+- id: M3
+  text: 溫度高，牆反而變低。
+  seen_in: u3.proof[0].items.D.opts[1]
+measures_other:
+  reading: 題目是一段報告（難題三句），約 40 到 120 字，要逐句核對；不用讀圖表。
+  calc: 一到三步：溫度比、乘上 10 倍的個數、減法；不用 ln，心算或計算機都可以。
+  background: 要記得牆和絕對溫度成正比、關緊要的電壓 = 每 10 倍 × 個數（頁面教的）；題目給了 300 K 的 59.5 mV。
 status: 審核中
 drafted:
   by: Claude（Agent）

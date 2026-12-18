@@ -19,8 +19,79 @@ starts:
   source: 兩家一致
   conf: 中
 backbone: []
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 同一條產線同時做兩種晶片：A 的晶粒面積 0.5 cm²，B 的是 2 cm²。
+  ask: 哪一種的良率會比較高？
+  options:
+  - A：小晶粒比較少碰到缺陷
+  - B：大晶粒比較撐得住缺陷
+  - 一樣：兩種的缺陷密度相同
+  answer: 0
+  vars:
+    a:
+      value: 0.5
+      unit: cm**2
+      from: 情境
+  distractors:
+    1: M4
+    2: M3
+  why: 缺陷隨機落在晶圓上，每平方公分平均幾個。晶粒越大，涵蓋到缺陷的機會越高；一顆晶粒碰到一個缺陷就可能壞掉，不會因為晶粒大就撐得住。
+- level: 中
+  scene: 同一條產線：晶粒 1 cm² 時，良率約 80%。
+  ask: 改做 2 cm² 的晶粒，預期良率約多少？
+  options:
+  - 約 64%
+  - 約 40%
+  - 約 80%
+  answer: 0
+  unit: '%'
+  vars:
+    Y:
+      value: 80
+      unit: '%'
+      from: 情境
+    h:
+      value: 40
+      unit: '%'
+      from: 情境
+  calc: Y**2
+  distractors:
+    1: M5
+    2: M3
+  why: 2 cm² 的晶粒可以看成兩塊 1 cm² 拼在一起，兩塊都沒碰到缺陷，整顆才是好的：80% × 80% = 64%。面積加倍，良率會掉，但不是減半（40%），也不是不變。
+- level: 難
+  scene: 甲線的缺陷密度只有乙線的一半，但甲線做的晶粒面積是乙線的 3 倍。
+  ask: 哪一條線的晶片良率比較高？
+  options:
+  - 乙線：每顆平均碰到的缺陷比較少
+  - 甲線：缺陷密度低，良率就比較高
+  - 一樣：密度和面積的差別會抵消
+  answer: 0
+  distractors:
+    1: M6
+    2: 算錯
+  why: 每顆晶粒平均碰到的缺陷數是「缺陷密度 × 面積」。甲線是乙線的 ½ × 3 = 1.5 倍，碰到缺陷的機會比較多，良率反而比較低。
+misconceptions:
+- id: M1
+  text: 大晶片良率低，是因為測試項目多、標準比較嚴。
+  seen_in: u8.proof[0].items.A.opts[1]
+- id: M2
+  text: 缺陷會挑大晶粒落，大晶粒所在的位置缺陷比較多。
+  seen_in: u8.proof[0].items.A.opts[2]
+- id: M3
+  text: 缺陷密度一樣，不管晶粒多大，良率都一樣。
+  seen_in: u8.see[1].gaps[0].opts[1]
+- id: M4
+  text: 晶粒大，一個缺陷只佔一小塊，影響比較小。
+- id: M5
+  text: 晶粒面積加倍，良率就減半。
+- id: M6
+  text: 缺陷密度比較低的產線，良率一定比較高，不管晶粒多大。
+measures_other:
+  reading: 題目一兩句，約 30 到 50 字，不用讀圖表。
+  calc: 易題不用算；中題一步（80% × 80%）；難題比較 ½ × 3 和 1；不用特殊鍵。
+  background: 要知道頁面教的「面積越大越容易碰到缺陷」「每顆平均碰到 D × A 個」；中題用到起點的「互不影響的事件同時發生，機率相乘」。
 status: 審核中
 drafted:
   by: Claude（Agent）

@@ -25,10 +25,100 @@ tools:
   conf: 中
 starts: []
 backbone: []
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 一條產線的缺陷密度約 0.08 個／cm²，做一顆面積 2.5 cm² 的晶片。
+  ask: 照這條產線的水準，這顆晶片的良率估計是多少？
+  answer: 81.87
+  unit: '%'
+  vars:
+    D:
+      value: 0.08
+      unit: 1/cm**2
+      from: 情境
+    A:
+      value: 2.5
+      unit: cm**2
+      from: 情境
+  calc: exp(-D*A)
+  traps:
+  - 96.85
+  - 500
+  - 20
+  why: Y = e^(−D × A) = e^(−0.08 × 2.5) = e^(−0.2) ≈ 0.819，約 82%。
+- level: 中
+  scene: 一顆晶片的晶粒是 1.2 cm × 1.5 cm 的長方形，產線的缺陷密度約 0.15 個／cm²。
+  ask: 一片晶圓上的這種晶粒，預計約百分之幾是好的？
+  answer: 76.34
+  unit: '%'
+  vars:
+    a:
+      value: 1.2
+      unit: cm
+      from: 情境
+    b:
+      value: 1.5
+      unit: cm
+      from: 情境
+    D:
+      value: 0.15
+      unit: 1/cm**2
+      from: 情境
+  calc: exp(-D*a*b)
+  traps:
+  - 66.69
+  - 92.0
+  why: 面積 = 1.2 × 1.5 = 1.8 cm²；D × A = 0.15 × 1.8 = 0.27；e^(−0.27) ≈ 0.763，約 76%。用長加寬（2.7）會算成約 67%。
+- level: 難
+  scene: 產線改善後，缺陷密度從 0.24 降到 0.12 個／cm²。一顆晶粒面積 1.5 cm² 的晶片。
+  ask: 預期良率提高了約幾個百分點？
+  answer: 13.76
+  unit: '%'
+  vars:
+    D1:
+      value: 0.24
+      unit: 1/cm**2
+      from: 情境
+    D2:
+      value: 0.12
+      unit: 1/cm**2
+      from: 情境
+    A:
+      value: 1.5
+      unit: cm**2
+      from: 情境
+  calc: exp(-D2*A) - exp(-D1*A)
+  traps:
+  - 18
+  - 19.72
+  why: 改善前 e^(−0.24 × 1.5) = e^(−0.36) ≈ 69.8%；改善後 e^(−0.18) ≈ 83.5%；提高約 13.8 個百分點。18 是用 1 − x 近似（x 不夠小，誤差太大）；19.7 是算成「提高了百分之幾」。
+misconceptions:
+- id: M1
+  text: 良率 = e^(−D ÷ A)：面積放到分母。
+  seen_in: u8.num[0].gaps[0].cards[1]
+- id: M2
+  text: 良率 = 1 ÷ (D × A)。
+  seen_in: u8.num[0].gaps[0].cards[2]
+- id: M3
+  text: 良率提高「幾個百分點」和提高「百分之幾」是同一件事。
+measures_other:
+  reading: 題目一兩句，約 35 到 55 字，不用讀圖表。
+  calc: 兩到五步：相乘、按 e^( 鍵；中題先算面積；難題算兩次再相減。
+  background: 要記得頁面教的 Y = e^(−D × A)（題目沒給式子）；不需要題目以外的背景知識。
 status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-17'
 note: 目標 B 的後半「一片能出幾顆好的」兩版都沒驗，列缺驗收
+rejected:
+- to: ST-0019
+  kind: 起點
+  why: A：兩版都給了 Y = e^(−D × A)，作答是 D × A 相乘、按 e^( 鍵、換成百分比（e^(−0.6) ≈ 54.9%），用到的是 TL-0005 和乘法，不是「互不影響的事件同時發生，機率相乘」。機率相乘是頁面推導這條式子的道理（start.say「每一小塊沒有缺陷的機率相乘」），驗收題沒有要學生推導或解讀，不會它也不會卡在任何一步。附記：如果將來照 GR-11 改用地板內的算法「連乘 (1 − 每小塊有缺陷的機率)」，這條邊要重判，可能會變硬。｜B：兩版都直接給了 Y = e^(−D × A)。學生的步驟是：D × A = 0.6（或 0.05），按 e^( 鍵得 0.549（或 0.951），再換成百分比。用到的是 TL-0005 和乘法。『互不影響的事件同時發生，機率相乘』只是推導這個公式的背景。代公式的每一步都用不到它，會它也不會比較快，判無。（附帶一提：這題要按 e^(，在高一地板外，那是另一條邊的問題。）
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-004
+    card: e20
+    by: sim:panel
+    tier: sim
+    at: '2026-12-18'

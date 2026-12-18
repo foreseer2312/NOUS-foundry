@@ -18,8 +18,74 @@ starts:
   source: 兩家一致
   conf: 中
 backbone: []
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  ask: 壓升測試時關上抽氣閥，壓力卻往上升。跑進腔體的氣體，可能是哪兩種來源？
+  options:
+  - 外面漏進來，和內壁釋出來
+  - 外面漏進來，和閥門壓縮氣體
+  - 內壁釋出來，和壓力計飄移
+  answer: 0
+  distractors:
+    1: M2
+    2: M3
+  why: 壓力上升代表腔體裡的氣體變多了。來源只有兩個：從密封不良處漏進來的空氣，和內壁吸附的水氣慢慢釋出。關閥不會壓縮氣體，壓力計飄移也不是氣體的來源。
+- level: 中
+  scene: 這座腔體確定完全不漏，但昨天剛打開換過零件，今天第一次做壓升測試。
+  ask: 關閥後，壓力會怎麼變？
+  options:
+  - 先升得快，後來越來越慢
+  - 以固定的速率一直往上升
+  - 完全不動，因為沒有漏
+  answer: 0
+  distractors:
+    1: M4
+    2: M1
+  why: 打開時內壁吸附了水氣，關閥後慢慢釋出；水氣的量有限，越放越少，壓力上升越來越慢，最後趨於平緩。固定速率一直升，是漏氣的樣子。
+- level: 難
+  scene: 腔體外是一大氣壓，約 760,000 mTorr。關閥後 10 分鐘，腔體裡從 2 升到 30 mTorr，進來的全是漏進來的空氣。
+  ask: 這段時間，空氣漏進來的速率會怎樣？
+  options:
+  - 幾乎不變：內外壓差幾乎沒變
+  - 越來越慢：腔體裡越來越擠
+  - 越來越慢：能漏的空氣越來越少
+  answer: 0
+  vars:
+    atm:
+      value: 760000
+      unit: mtorr
+      from: u6.case.data[0][1]
+    t:
+      value: 10
+      unit: 分鐘
+      from: 情境
+    p:
+      value: 30
+      unit: mtorr
+      from: 情境
+  distractors:
+    1: M5
+    2: M6
+  why: 推動空氣漏進來的是內外的壓力差。外面約 760,000 mTorr，腔體裡從 2 升到 30 mTorr，壓差幾乎沒變，所以漏的速率幾乎固定，壓力一直線上升；外面的空氣也用不完。
+misconceptions:
+- id: M1
+  text: 腔體關著、閥也關了，壓力會升就一定是漏氣（不知道內壁會釋氣）。
+- id: M2
+  text: 關上閥門會壓縮腔體裡的氣體，所以壓力會升。
+  seen_in: u6.proof[0].items.A.opts[2]
+- id: M3
+  text: 壓力自己升上來，是壓力計不準、讀數在飄。
+  seen_in: u6.see[1].gaps[0].opts[2]
+- id: M4
+  text: 內壁釋出的水氣用不完，會一直以固定的速率釋出。
+- id: M5
+  text: 腔體裡的壓力越高，外面的空氣越擠不進來，所以漏氣也會越來越慢。
+- id: M6
+  text: 漏氣的來源也有限，漏一陣子就會變慢、停下來。
+measures_other:
+  reading: 題目一兩句，約 35 到 90 字，不用讀圖表。
+  calc: 不用計算；難題要比較 760,000 和 30 mTorr 的大小。
+  background: 只要頁面教的兩種來源與「外面一大氣壓，幾乎用不完」；不需要題目以外的背景知識。
 status: 審核中
 drafted:
   by: Claude（Agent）

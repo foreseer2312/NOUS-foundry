@@ -24,10 +24,103 @@ starts:
   source: 兩家一致
   conf: 中
 backbone: []
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 實驗室把晶片從室溫冷到很低的溫度，閘極控制力不變。
+  ask: 要讓電流變 10 倍，閘極電壓要改的量會怎樣？
+  options:
+  - 變小
+  - 變大
+  - 不變
+  answer: 0
+  vars:
+    x10:
+      value: 10
+      from: u3.targets.A
+  distractors:
+    1: M3
+    2: M4
+  why: 電子靠熱翻過堤防，每 10 倍要的那一截由熱能 kT 決定；溫度低，kT 小，這一截就變矮。所以低溫下同樣的開關比，用的電壓比較少。
+- level: 中
+  scene: 某實驗室宣稱：新的閘極材料讓電晶體在室溫下，每 10 倍電流只要 45 mV；電子仍是靠熱翻過堤防。
+  ask: 這個說法可信嗎？
+  options:
+  - 不可信：靠熱翻越，室溫做不到
+  - 可信：閘極材料夠好就做得到
+  - 可信：工作電壓夠低就做得到
+  answer: 0
+  vars:
+    x10:
+      value: 10
+      from: u3.targets.A
+    s:
+      value: 45
+      unit: mV
+      from: 情境
+  distractors:
+    1: M1
+    2: M2
+  why: 只要電子靠熱翻越，室溫下每 10 倍至少約 60 mV；閘極最多「1 V 換 1 eV」，材料再好也只能接近，不能低於。這道牆只看溫度，和工作電壓無關。
+- level: 難
+  scene: 某元件在 300 K 量到每 10 倍電流要 70 mV。伺服器裡熱點約 360 K，閘極控制力不變。
+  ask: 在熱點上，每 10 倍電流大約要幾 mV？
+  options:
+  - 約 84 mV
+  - 約 70 mV
+  - 約 58 mV
+  answer: 0
+  unit: mV
+  vars:
+    T1:
+      value: 300
+      unit: K
+      from: F-SEMI-0015
+    x10:
+      value: 10
+      from: u3.targets.A
+    s0:
+      value: 70
+      unit: mV
+      from: 情境
+    T2:
+      value: 360
+      unit: K
+      from: 情境
+  calc: s0*T2/T1
+  distractors:
+    1: M4
+    2: M3
+  why: 牆跟著 kT 走，和絕對溫度成正比；控制力不變，量到的數字也跟著溫度放大：70 × 360 ÷ 300 = 84 mV。以為還是 70 mV，是把它當成固定的數；58 mV 是把比例倒過來乘。
+misconceptions:
+- id: M1
+  text: 閘極材料夠好、電晶體夠小，每 10 倍電流要的電壓就能低於約 60 mV。
+  seen_in: u3.see[2].gaps[0].opts[1]
+- id: M2
+  text: 每 10 倍要的電壓（那道牆）會跟著工作電壓改變。
+  seen_in: u3.proof[1].items.A.opts[2]
+- id: M3
+  text: 溫度高，牆反而變低（或溫度低，牆變高）。
+  seen_in: u3.proof[0].items.D.opts[1]
+- id: M4
+  text: 約 60 mV 是固定的常數，和溫度無關。
+measures_other:
+  reading: 題目一兩句，約 30 到 60 字；不用讀圖表。
+  calc: 易、中不用算；難題一步比例（乘一個溫度比），心算或計算機都可以。
+  background: 只用到頁面教的「電子靠熱翻過堤防、牆由 kT 決定」；不需要知道 ln 或真實元件規格。
 status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-17'
 note: 第一版考溫度升高漏電變大、第二版考低電壓為什麼慢（牆由溫度決定、不隨電壓改變），都是「牆由 kT 決定」這一件事，不拆
+rejected:
+- to: TL-0005
+  kind: 工具
+  why: A：兩版都是定性題。第 1 版正解「熱能變大，更多電子翻得過堤防」，用頁面柏油路蒸發的類比就能理解，選項也沒有問比例怎麼隨溫度變。第 2 版要知道牆由溫度決定、不隨電壓改變，扣掉關緊所需，剩下的就少。兩題都不需要知道 e^(−x) 的形狀或數值，也不會因為不會 e^(−x) 而卡住。e^(−E／kT) 只出現在頁面的提示裡，不在驗收題的作答步驟中。TL-0005 又在高一地板外（數B 高二），不該只為了「比較好理解」就連一條邊。｜B：第 1 版：溫度升高、漏電變大，答案『熱能變大，更多電子翻得過堤防』是定性的。兩個錯的選項講的是閘極電壓和導線電阻，靠概念就排得掉。第 2 版：0.4 V 跑得慢，正解是關緊就用掉大半電壓。要排掉『低電壓讓熱能變小』『低電壓讓每 10 倍要的 mV 變多』，靠的是『牆由溫度決定，不隨電壓改變』。兩版沒有哪一步要寫出、按出或解讀 e^(−x)。e^(−E/kT) 只出現在講解的提示裡，懂了也不會讓這兩題變快。判無。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-004
+    card: e10
+    by: sim:panel
+    tier: sim
+    at: '2026-12-18'

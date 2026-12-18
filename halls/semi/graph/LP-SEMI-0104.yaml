@@ -26,8 +26,94 @@ tools:
   ruled_at: '2026-12-18'
 starts: []
 backbone: []
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 同一批矽，雜質約 2 × 10¹⁴／cm³。甲晶片要摻雜 10¹⁶／cm³，乙晶片要摻雜 4 × 10¹⁴／cm³。
+  ask: 這批矽可以用在哪一款？
+  options:
+  - 只能用在甲
+  - 只能用在乙
+  - 兩款都可以
+  answer: 0
+  vars:
+    imp:
+      value: 200000000000000.0
+      unit: 1/cm**3
+      from: 情境
+    d1:
+      value: 1.0e+16
+      unit: 1/cm**3
+      from: u0.dec.t
+    d2:
+      value: 400000000000000.0
+      unit: 1/cm**3
+      from: 情境
+  distractors:
+    1: M4
+    2: M1
+  why: 甲：10¹⁶ ÷ (2 × 10¹⁴) = 50，雜質只有摻雜的五十分之一，可以用。乙：4 × 10¹⁴ ÷ (2 × 10¹⁴) = 2，雜質是摻雜的一半，電性控制不了。只看「雜質比摻雜少」就說兩款都行，是忘了要少很多；以為摻雜少的乙比較不挑，是把關係想反了。
+- level: 中
+  scene: 晶片要的摻雜是 3 × 10¹⁵／cm³。供應商的矽每 10⁹ 個原子約有 1 個雜質；矽每立方公分約 5 × 10²² 個原子。
+  ask: 摻雜濃度約是雜質濃度的幾倍？
+  answer: 60
+  unit: 倍
+  vars:
+    dop:
+      value: 3000000000000000.0
+      unit: 1/cm**3
+      from: 情境
+    r:
+      value: 1000000000.0
+      from: u0.dec.cards[1][1]
+    n:
+      value: 5.0e+22
+      unit: 1/cm**3
+      from: u0.num[1].t
+  calc: dop/(n/r)
+  traps:
+  - 20
+  - 100
+  - 300
+  - 0.0167
+  why: 雜質濃度 = 5 × 10²² ÷ 10⁹ = 5 × 10¹³／cm³；3 × 10¹⁵ ÷ (5 × 10¹³) = 60。只比次方會得到 100；漏了 3 會得到 20、漏了 5 會得到 300；反過來除是雜質比摻雜，不是題目問的。
+- level: 難
+  scene: 產品要求雜質至少比摻雜（10¹⁵／cm³）少 10 倍。手上有 8N、9N、11N 三種矽，越純越貴；矽每立方公分約 5 × 10²² 個原子。
+  ask: 買哪一種最划算？
+  options:
+  - 11N
+  - 9N
+  - 8N
+  answer: 1
+  vars:
+    dop:
+      value: 1000000000000000.0
+      unit: 1/cm**3
+      from: u0.dec.t
+    k:
+      value: 10
+      from: 情境
+    n:
+      value: 5.0e+22
+      unit: 1/cm**3
+      from: u0.num[1].t
+  distractors:
+    0: M3
+    2: M1
+  why: 8N 的雜質約 5 × 10¹⁴，只比摻雜少 2 倍，不合格；9N 約 5 × 10¹³，少 20 倍，合格；11N 約 5 × 10¹¹，少 2,000 倍，也合格但更貴，所以 9N 最划算。只想著越純越好會多花錢；以為 8N「雜質比摻雜少」就行，是忘了要少很多。
+misconceptions:
+- id: M1
+  text: 雜質只要比摻雜少就行，少一點點也可以。
+  seen_in: u0.proof[0].items.C.opts[2]
+- id: M2
+  text: 比兩個濃度時只比 10 的次方，前面的數字不管。
+- id: M3
+  text: 越純一定越好：不管要求多少，都該買最純的。
+- id: M4
+  text: 摻雜越少的晶片，對原料純度的要求越低。
+measures_other:
+  reading: 題目兩三句，要讀出雜質、摻雜兩個濃度（難題還有三種等級和規格）；不用讀圖表。
+  calc: 一到三步：10 的次方相除、比大小；用 ×10^ 鍵。
+  background: 要知道「幾個 9」的意思（每 10ⁿ 個原子 1 個雜質，頁面教的）；不需要其他背景知識。
 status: 審核中
 drafted:
   by: Claude（Agent）

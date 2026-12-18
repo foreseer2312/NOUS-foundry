@@ -2246,7 +2246,7 @@ function endHTML(U) {
     ${say('今天到這裡。明天回來驗收：換一個情境、不給提示，每件事各一題。自己做對，就是「隔天做對」。還沒有驗收題的件事，會標「驗收題製作中」。')}
     ${gapOn(U) ? seCardGap(U, u) : seCard(U, u)}
     ${F ? chCTA(U, u) : ''}
-    ${gapOn(U) ? '' : `<div class="card"><b>對一下你一開始的猜測</b><p style="margin:4px 0 0">${g.q}<br>你猜「${g.o[cur.guess]}」；答案是「${g.o[g.a]}」。</p></div>`}
+    ${gapOn(U) || g.o[cur.guess] === undefined ? '' : `<div class="card"><b>對一下你一開始的猜測</b><p style="margin:4px 0 0">${g.q}<br>你猜「${g.o[cur.guess]}」；答案是「${g.o[g.a]}」。</p></div>`}
     ${selfHTML()}
     ${roleSec(U, u)}
     <div class="sec-h">今天的工作裡，你最想再多做哪一段？</div>
@@ -2270,7 +2270,7 @@ function proofView(U) {
   cur.items.forEach(it => { h += `<div class="step gap"><div class="ptg"><b>${TG[it.tg]}</b>　${U.targets[it.tg]}</div>${gapHTML('P-' + it.tg, it.g, cur.p)}</div>`; });
   h += '</div>';
   /* 題庫練習（W5）：量測題當不計分的練習，一次加一題；不更新程度 m、記憶 h */
-  const mq = cur.mode === 'practice' && typeof NG !== 'undefined' && NG.has();
+  const mq = cur.mode === 'practice' && typeof NG !== 'undefined' && NG.has() && needTG().some(x => NG.lpsOfKey(kOf(cur.uid, x)).flatMap(NG.itemsOf).length > 0);
   if (mq) { (cur.mq || []).forEach((o, i) => { h += NG.cardHTML('pq' + i, o.s, `題庫：${TG[o.tg]}`); }); h += `<button class="btn sec" id="pqmore" onclick="practiceMore()">再多練一題（題庫，不計分）</button>`; }
   h += '<button class="btn sec" onclick="practiceDone()">做完了，回章地圖</button>';
   app.innerHTML = h + '</div>';

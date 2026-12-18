@@ -15,8 +15,102 @@ prereqs: []
 tools: []
 starts: []
 backbone: []
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 一台濺鍍機關閥做壓升測試，6 分鐘內壓力升了 4.2 mTorr。
+  ask: 換算成壓升速率，是多少？
+  answer: 0.7
+  unit: mtorr/分鐘
+  vars:
+    dp:
+      value: 4.2
+      unit: mtorr
+      from: 情境
+    t:
+      value: 6
+      unit: 分鐘
+      from: 情境
+  calc: dp/t
+  traps:
+  - 25.2
+  - 1.43
+  why: 速率 = 變化量 ÷ 時間 = 4.2 ÷ 6 = 0.7 mTorr／分鐘。
+- level: 中
+  scene: 關閥後第 2 分鐘，壓力計讀到 3.6 mTorr；第 8 分鐘讀到 8.4 mTorr。
+  ask: 兩次讀數之間，壓力平均升得多快？
+  answer: 0.8
+  unit: mtorr/分鐘
+  vars:
+    p1:
+      value: 3.6
+      unit: mtorr
+      from: 情境
+    p2:
+      value: 8.4
+      unit: mtorr
+      from: 情境
+    t1:
+      value: 2
+      unit: 分鐘
+      from: 情境
+    t2:
+      value: 8
+      unit: 分鐘
+      from: 情境
+  calc: (p2-p1)/(t2-t1)
+  traps:
+  - 1.05
+  - 0.6
+  - 1.4
+  why: 升了 8.4 − 3.6 = 4.8 mTorr，花了 8 − 2 = 6 分鐘，4.8 ÷ 6 = 0.8。用 8.4 ÷ 8 或 4.8 ÷ 8，都是沒有扣掉起點。
+- level: 難
+  scene: 保養後關閥，每 5 分鐘記一次壓力：1.0、9.0、12.0、14.0、16.0、18.0 mTorr。
+  ask: 後段變成一直線。直線那一段的壓升速率是多少？
+  answer: 0.4
+  unit: mtorr/分鐘
+  vars:
+    dt:
+      value: 5
+      unit: 分鐘
+      from: 情境
+    p2:
+      value: 9.0
+      unit: mtorr
+      from: 情境
+    p3:
+      value: 12.0
+      unit: mtorr
+      from: 情境
+    p4:
+      value: 14.0
+      unit: mtorr
+      from: 情境
+    p5:
+      value: 16.0
+      unit: mtorr
+      from: 情境
+    p6:
+      value: 18.0
+      unit: mtorr
+      from: 情境
+  calc: (p6-p5)/dt
+  traps:
+  - 0.68
+  - 0.72
+  - 0.567
+  - 2
+  why: 後段每 5 分鐘都升 2 mTorr（12 → 14 → 16 → 18），是一直線：2 ÷ 5 = 0.4 mTorr／分鐘。從頭平均 (18 − 1) ÷ 25 = 0.68，會把前段升得快的部分也算進去。
+misconceptions:
+- id: M1
+  text: 速率直接用最後的壓力除以時間，忘了減掉起始的壓力。
+- id: M2
+  text: 時間用「第幾分鐘」直接除，忘了扣掉開始記錄前的那幾分鐘。
+- id: M3
+  text: 曲線有快有慢時，從頭到尾的平均就是要的速率。
+measures_other:
+  reading: 題目一兩句；難題要讀一串六個讀數，不用讀圖表。
+  calc: 一到三步：相減、相除；不用特殊鍵。
+  background: 難題要從讀數看出哪一段是一直線；其他不需要題目以外的背景知識。
 status: 審核中
 drafted:
   by: Claude（Agent）

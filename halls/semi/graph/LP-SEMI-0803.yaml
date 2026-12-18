@@ -20,8 +20,75 @@ prereqs:
 tools: []
 starts: []
 backbone: []
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 一顆藍牙耳機用的晶片，採一般的覆晶封裝，晶粒直接接在有機基板上。出貨量很大，每顆成本要壓得很低。
+  ask: 覆晶封裝的對策，選哪一個最合理？
+  options:
+  - 做底部填膠就好
+  - 加一片矽中介層
+  - 把晶粒拆成幾顆小的
+  answer: 0
+  distractors:
+    1: M1
+    2: M5
+  why: 底部填膠成本低、效果直接，是一般覆晶封裝幾乎都會做的基本對策。矽中介層貴，這種產品付不起、也用不到；把晶粒拆小要多封幾顆、多測幾次，這顆晶片本來就不大，拆了只會更貴。
+- level: 中
+  scene: 一顆網通晶片的晶粒邊長 26 mm：最外圈凸塊的伸縮差太大，每片能用的晶粒也偏少。
+  ask: 哪一個對策能同時改善這兩件事？
+  options:
+  - 拆成幾顆小晶粒一起封裝
+  - 加一片矽中介層再接基板
+  - 只加厚底部填膠就夠了
+  answer: 0
+  vars:
+    L:
+      value: 26
+      unit: mm
+      from: 情境
+  distractors:
+    1: M1
+    2: M3
+  why: 拆小之後，每顆的邊長變短，伸縮差跟著變小；小晶粒碰到缺陷的機會也小，良率變好。代價是多顆要一起封裝、測試。矽中介層解決拉扯，但不會讓晶粒的良率變好；填膠只是分散受力。
+- level: 難
+  scene: 一顆邊長 24 mm 的大晶粒，改成拆成四顆邊長 12 mm 的小晶粒，封在同一個基板上。
+  ask: 這樣做得到什麼、付出什麼？
+  options:
+  - 伸縮差變小；要多顆一起封裝、測試
+  - 伸縮差不變；良率變好，封裝更簡單
+  - 伸縮差變小；封裝、測試都不用多花
+  answer: 0
+  vars:
+    L1:
+      value: 24
+      unit: mm
+      from: 情境
+    L2:
+      value: 12
+      unit: mm
+      from: 情境
+  distractors:
+    1: M4
+    2: M5
+  why: 每顆的邊長從 24 變 12 mm，邊緣離中心變近，伸縮差跟著變小（頁面算過：邊長減半，伸縮差約減半）。代價是多顆晶粒要一起封裝、測試，製程和測試都變多。
+misconceptions:
+- id: M1
+  text: 越貴、越先進的對策越好，每種產品都該用。
+  seen_in: u7.proof[1].items.C.opts[2]
+- id: M2
+  text: 覆晶封裝靠凸塊就撐得住，不用另外做對策。
+  seen_in: u7.dec.gaps[0].opts[2]
+- id: M3
+  text: 只要做底部填膠，再大的晶粒、再細密的接點都撐得住。
+  seen_in: u7.dec.gaps[1].opts[1]
+- id: M4
+  text: 伸縮差只看材料，晶粒拆小也不會變。
+- id: M5
+  text: 拆成小晶粒只有好處，封裝和測試不會多花。
+measures_other:
+  reading: 題目一兩句，約 40 到 60 字，不用讀圖表。
+  calc: 不用計算。
+  background: 要知道頁面整理的三種對策各得到什麼、付出什麼；中題用到「拆小良率也變好」（頁面的對策卡有寫）。
 status: 審核中
 drafted:
   by: Claude（Agent）

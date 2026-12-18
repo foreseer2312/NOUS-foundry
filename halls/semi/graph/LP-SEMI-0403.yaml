@@ -30,8 +30,93 @@ prereqs:
 tools: []
 starts: []
 backbone: []
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 工程師想把晶片電壓從 0.8 V 降到 0.6 V，待機漏電的規格不變。
+  ask: 降下來要付出什麼代價？
+  options:
+  - 能拿來開大的電壓變少，會變慢
+  - 電子熱能變小，反而關得更緊
+  - 沒有代價，只會變得更省電
+  answer: 0
+  vars:
+    V1:
+      value: 0.8
+      unit: V
+      from: 情境
+    V2:
+      value: 0.6
+      unit: V
+      from: 情境
+  distractors:
+    1: M2
+    2: M4
+  why: 漏電規格不變，關緊要的電壓就不變（牆只看溫度）；總電壓變小，扣掉關緊的部分，能拿來把電晶體開大的變少，電流變小、速度變慢。電子的熱能看溫度，不看電壓。
+- level: 中
+  scene: 照待機規格，關緊至少要約 360 mV。電源想從 0.7 V 降到 0.45 V。
+  ask: 降下來之後，電晶體會怎樣？
+  options:
+  - 關得住，但能開大的只剩一點
+  - 關不住，待機漏電一定超標
+  - 沒影響，牆會跟著電壓變矮
+  answer: 0
+  vars:
+    Voff:
+      value: 360
+      unit: mV
+      from: 情境
+    V1:
+      value: 0.7
+      unit: V
+      from: 情境
+    V2:
+      value: 0.45
+      unit: V
+      from: 情境
+  distractors:
+    1: M5
+    2: M2
+  why: 0.45 V 大於 360 mV，關得住；但扣掉之後只剩約 90 mV 能拿來開大，電流小，晶片會慢很多。牆由溫度決定，不會因為電壓降低就變矮。
+- level: 難
+  scene: 物聯網晶片想用 0.35 V 供電；照原本的待機規格，光是關緊就要約 360 mV。
+  ask: 哪個做法說得通？
+  options:
+  - 放寬開關比，接受待機多漏一點
+  - 把閘極包更緊，突破那道牆
+  - 把電晶體做小，讓漏電路徑變短
+  answer: 0
+  vars:
+    Vdd:
+      value: 0.35
+      unit: V
+      from: 情境
+    Voff:
+      value: 360
+      unit: mV
+      from: 情境
+  distractors:
+    1: M3
+    2: M1
+  why: 0.35 V 連關緊都不夠，靠熱翻越的電晶體再怎麼改也不能低於室溫的牆；只能放寬開關比（接受多漏電），而且速度也會很慢。包緊閘極只能更接近牆，做小也不會讓牆消失。
+misconceptions:
+- id: M1
+  text: 把電晶體做小，漏電就會變少、牆就會降低。
+  seen_in: u3.proof[0].items.C.opts[2]
+- id: M2
+  text: 工作電壓降低，電子熱能或那道牆也跟著變小。
+  seen_in: u3.proof[1].items.A.opts[1]
+- id: M3
+  text: 閘極包得夠緊，每 10 倍要的電壓就能低於室溫的牆。
+  seen_in: u3.dec.gaps[1].opts[1]
+- id: M4
+  text: 降電壓只有好處（省電），沒有代價。
+- id: M5
+  text: 降電壓的代價是關不住、漏電超標；其實關得住，代價是變慢。
+  seen_in: u3.proof[1].items.C.opts[1]
+measures_other:
+  reading: 題目一兩句，約 30 到 45 字；選項一句話，長短相近；不用讀圖表。
+  calc: 易題不用算；中、難題比一次大小（電壓和關緊所需），心算。
+  background: 要記得「關緊要的電壓由溫度與開關比決定，不隨工作電壓改變」（頁面教的）；題目給了關緊所需的電壓。
 status: 審核中
 drafted:
   by: Claude（Agent）

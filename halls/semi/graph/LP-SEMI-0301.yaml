@@ -12,15 +12,119 @@ proof:
 - u2.proof[1].items.A
 floor: 高一
 prereqs: []
-tools: []
+tools:
+- to: TL-0011
+  strength: 軟
+  why: A：第 1 版問少掉的能量去了哪裡，答「在電晶體上變成熱」是定性概念，用不到 P = V × I 的計算。第 2 版要選「壓差很小」並排除「負載電流非常小」。效率和電流無關，是因為輸入、輸出流的是同一個電流，效率 = Vout·I ／ Vin·I，這正是電功率 P = V × I（V 取元件兩端）的用法。不會的人很容易以為電流小、浪費少、效率就高（頁面 fix.memo[1] 就是在抓這個迷思）。但頁面已經直接給了「效率大約就是 Vout ／ Vin，和電流大小無關」，背得這句也選得出來。所以判軟，不是硬，也不是沒有關係。｜B：第 1 版問少掉的能量去哪裡，靠的是概念：壓差落在串聯的電晶體上，變成熱。不用算 P = V × I。第 2 版要排掉『負載需要的電流非常小』，得知道效率約等於 Vout／Vin、和電流無關。用 P = V × I 去推，就是 Vout·I ÷ Vin·I，電流消掉，這裡電功率幫得上忙。可是講解直接把『效率大約就是 Vout／Vin，和電流大小無關』當結論教了，記得這句也選得出來。兩版都不用真的算功率，判軟。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-004
+    card: e6
+    by: sim:panel
+    tier: sim
+    at: '2026-12-18'
 starts:
 - to: ST-0013
   why: 從「功率 = 電壓 × 電流」出發：串聯的電晶體上落了 Vin − Vout 的壓差，乘上流過的同一個電流，就是變成熱的功率；第二版的效率 ≈ Vout ／ Vin 也是這樣來的
   source: 兩家一致
   conf: 中
 backbone: []
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 一顆 LDO 把 5 V 降成 3.3 V，供應一顆感測器，負載電流 50 mA。
+  ask: 電源送進 LDO 的電流大約是多少？
+  options:
+  - 約 50 mA
+  - 約 33 mA
+  - 約 76 mA
+  answer: 0
+  unit: mA
+  vars:
+    Vin:
+      value: 5
+      unit: V
+      from: 情境
+    Vout:
+      value: 3.3
+      unit: V
+      from: 情境
+    Il:
+      value: 50
+      unit: mA
+      from: 情境
+  calc: Il
+  distractors:
+    1: M1
+    2: 算錯
+  why: LDO 是串在中間的電晶體，進來多少電流，出去就是多少；它只擋掉多出來的電壓。33 mA 是以為 LDO 會像變壓器一樣把電流變小；76 mA 是把電壓比倒過來乘。
+- level: 中
+  scene: 兩顆 LDO 都輸出 1.2 V、100 mA。甲的輸入是 1.5 V，乙的輸入是 3.3 V。
+  ask: 哪一顆比較燙？
+  options:
+  - 乙：壓差比較大
+  - 甲：輸入低，電流得變大
+  - 一樣燙：輸出都一樣
+  answer: 0
+  vars:
+    Vout:
+      value: 1.2
+      unit: V
+      from: 情境
+    Il:
+      value: 100
+      unit: mA
+      from: 情境
+    Va:
+      value: 1.5
+      unit: V
+      from: 情境
+    Vb:
+      value: 3.3
+      unit: V
+      from: 情境
+  distractors:
+    1: M1
+    2: M2
+  why: 電流一樣，變成熱的是落在電晶體上的那一截電壓：甲 0.3 V，乙 2.1 V，乙發熱是甲的 7 倍。LDO 不會改變電流；輸出一樣，不代表丟掉的一樣多。
+- level: 難
+  scene: 一顆 LDO 把 5 V 降成 1.0 V，電流 300 mA，燙到不行。採購找來一款標榜「高效率」的 LDO，封裝一樣，接法一樣。
+  ask: 換上之後，發熱會怎樣？
+  options:
+  - 差不多：壓差和電流都沒變
+  - 變少：多的電會存回電池
+  - 變少：新零件讓電流變小
+  answer: 0
+  vars:
+    Vin:
+      value: 5
+      unit: V
+      from: 情境
+    Vout:
+      value: 1.0
+      unit: V
+      from: 情境
+    Il:
+      value: 300
+      unit: mA
+      from: 情境
+  distractors:
+    1: M3
+    2: M1
+  why: 任何 LDO 都是把 4 V 的壓差落在串聯的電晶體上，乘上 300 mA，約 1.2 W 變成熱；效率約 1.0 ÷ 5 = 20%，換哪一顆都一樣。要少發熱，得換架構（例如 buck），不是換一顆 LDO。
+misconceptions:
+- id: M1
+  text: LDO 會改變電流：輸出電壓低了，輸入電流也跟著變小（或變大）。
+  seen_in: u2.see[0].gaps[0].opts[1]
+- id: M2
+  text: LDO 的發熱和壓差無關：輸出一樣，發熱就一樣。
+- id: M3
+  text: LDO 擋掉的能量會存起來或送回電源，不會變成熱。
+  seen_in: u2.proof[0].items.A.opts[2]
+measures_other:
+  reading: 題目一兩句，約 40 到 70 字；不用讀圖表。
+  calc: 易題不用算（看出電流不變）；中題比壓差，心算；難題不用算。
+  background: 只用到頁面教的「LDO 是串聯的電晶體」；「標榜高效率」是情境說法，不需要認識真實產品。
 status: 審核中
 drafted:
   by: Claude（Agent）

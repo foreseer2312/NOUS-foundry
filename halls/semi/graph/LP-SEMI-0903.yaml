@@ -25,8 +25,80 @@ tools:
   conf: 中
 starts: []
 backbone: []
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 探針卡一次測 8 顆。這片 map 上的壞晶粒排得很整齊，全都落在探針卡的同一個位置（site 6）。
+  ask: 這時候該怎麼做？
+  options:
+  - 清潔探針卡，重測這些晶粒
+  - 把 map 交給晶圓廠查製程
+  - 放寬合格標準，讓它們通過
+  answer: 0
+  vars:
+    k:
+      value: 8
+      unit: 顆
+      from: 情境
+    s:
+      value: 6
+      from: 情境
+  distractors:
+    1: M1
+    2: M3
+  why: 規則重複、都對到探針卡的同一個 site，是那個 site 的針髒了或磨損，屬於測試端；這些晶粒很可能是好的，清針重測就救得回來。
+- level: 中
+  scene: 新產品第一批：晶粒 2.2 cm²，這條產線的缺陷密度約 0.1 個／cm²。CP 良率 79%，壞晶粒沒有規則地散在整片。主管問要不要先 hold 住。
+  ask: 你的建議是？
+  options:
+  - 不用 hold：和該有的良率差不多
+  - 要 hold：壞晶粒散在整片，交晶圓廠查
+  - 要 hold：先清針重測，把良率救回來
+  answer: 0
+  vars:
+    A:
+      value: 2.2
+      unit: cm**2
+      from: 情境
+    D:
+      value: 0.1
+      unit: 1/cm**2
+      from: u8.case.data[1][1]
+    y:
+      value: 79
+      unit: '%'
+      from: 情境
+  distractors:
+    1: M4
+    2: M2
+  why: 該有的良率是 e^(−0.1 × 2.2) = e^(−0.22) ≈ 80%，量到 79%，和預期差不多；壞晶粒沒有規則、散在整片，是正常的隨機缺陷，不用 hold，好晶粒照常送去封裝。要先算出該有的良率，才知道是不是異常。
+- level: 難
+  scene: 這片 map 的壞晶粒分成兩群：一群整齊地落在探針卡的 site 2；另一群圍成晶圓邊緣的一圈，前後幾片都一樣。
+  ask: 怎麼處理？
+  options:
+  - 先清針重測，邊緣那圈交晶圓廠查
+  - 全部交給晶圓廠，都是製程造成的
+  - 清針重測就好，邊緣那圈也救得回
+  answer: 0
+  distractors:
+    1: M1
+    2: M2
+  why: 對到同一個 site 的那群是測試端的問題，清針重測救得回來；邊緣一圈、每片都有，是某一站製程在邊緣不均勻，重測救不回，要把 map 交給晶圓廠查。
+misconceptions:
+- id: M1
+  text: 良率低就是晶圓的問題，直接交給晶圓廠查。
+  seen_in: u8.dec.gaps[0].opts[1]
+- id: M2
+  text: 重測可以把良率救回來：多測幾次，總會通過。
+  seen_in: u8.dec.gaps[1].opts[1]
+- id: M3
+  text: 良率不好看，把合格標準放寬就好。
+  seen_in: u8.proof[1].items.C.opts[2]
+- id: M4
+  text: 看到壞晶粒就當成異常，沒有先算這顆晶片該有的良率。
+measures_other:
+  reading: 題目一兩句，描述 wafer map 的樣子，約 40 到 65 字，不用讀圖表。
+  calc: 中題要算該有的良率（相乘、按 e^( 鍵）；其他不用計算。
+  background: 要知道頁面教的三種圖樣各指向哪一端；不需要題目以外的背景知識。
 status: 審核中
 drafted:
   by: Claude（Agent）

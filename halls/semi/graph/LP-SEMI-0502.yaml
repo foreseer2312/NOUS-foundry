@@ -20,10 +20,96 @@ prereqs:
 tools: []
 starts: []
 backbone: []
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 一台假想的曝光機，光的波長 300 nm、NA = 0.5。
+  ask: 光罩上線的週期，最小能做到約幾 nm 還印得出來？
+  answer: 600
+  unit: nm
+  vars:
+    lam:
+      value: 300
+      unit: nm
+      from: 情境
+    NA:
+      value: 0.5
+      from: 情境
+  calc: lam/NA
+  traps:
+  - 150
+  why: 最小週期 p = λ ÷ NA = 300 ÷ 0.5 = 600 nm。把 λ 乘上 NA 會得 150 nm，方向反了：NA 小，鏡頭收得少，能印的週期反而要大。
+- level: 中
+  scene: 193 nm 的機台，k₁ = 0.3。某一層要印 40 nm 的半間距。
+  ask: 鏡頭的 NA 至少要約多少？
+  answer: 1.45
+  vars:
+    lam:
+      value: 193
+      unit: nm
+      from: F-SEMI-0024
+    k1:
+      value: 0.3
+      from: u4.case.data[3][1]
+    R:
+      value: 40
+      unit: nm
+      from: 情境
+  calc: k1*lam/R
+  traps:
+  - 4.83
+  - 0.69
+  why: R = k₁ λ ／ NA，所以 NA = k₁ λ ／ R = 0.3 × 193 ÷ 40 ≈ 1.45，比浸潤式的 1.35 還大，一次曝光做不到。忘了 k₁ 會得約 4.8；把式子倒過來會得約 0.69。
+- level: 難
+  scene: 浸潤式機台 λ = 193 nm、NA = 1.35。製程改良讓 k₁ 從 0.35 降到 0.28。
+  ask: 能印的半間距大約縮小了幾 nm？
+  answer: 10.0
+  unit: nm
+  vars:
+    lam:
+      value: 193
+      unit: nm
+      from: F-SEMI-0024
+    NA:
+      value: 1.35
+      from: F-SEMI-0033
+    a:
+      value: 0.35
+      from: 情境
+    b:
+      value: 0.28
+      from: 情境
+  calc: (a - b)*lam/NA
+  traps:
+  - 40.0
+  - 50.0
+  why: 改良前 0.35 × 193 ÷ 1.35 ≈ 50 nm，改良後 0.28 × 193 ÷ 1.35 ≈ 40 nm，縮小約 10 nm。答 40 或 50 是只算了其中一個半間距。
+misconceptions:
+- id: M1
+  text: 最小週期是 λ × NA。
+  seen_in: u4.num[0].gaps[0].cards[1]
+- id: M2
+  text: 半間距就是最小週期，或忘了乘 k₁。
+- id: M3
+  text: 最小週期是 NA ／ λ。
+  seen_in: u4.num[0].gaps[0].cards[2]
+measures_other:
+  reading: 題目一兩句，約 30 到 50 字；要從情境挑出 λ、NA、k₁；不用讀圖表。
+  calc: 一到三步：乘除、移項、相減；計算機就夠。
+  background: 要記得 p = λ ／ NA 與 R = k₁ λ ／ NA（頁面教的）；題目沒有給。
 status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-17'
 note: 第一版算半間距 k₁λ ／ NA，第二版只算最小週期 λ ／ NA（半間距的中間量）：同一條算式鏈，不拆；請 Fab 確認兩版要驗的是哪一個。λ、週期都用 nm，不用換單位，沒有連工具
+rejected:
+- to: ST-0020
+  kind: 起點
+  why: 模擬專家 B 對。兩版都是把題目標好的 λ、NA、k₁ 代進 0501、0502 教的 R = k₁λ／NA、p = λ／NA；「相鄰兩個波峰的距離」這個定義，在作答的每一步都用不到，不會它也不會卡、不會慢。A 自己也說只看作答步驟可以判無；A 判軟的理由是「公式要自己記、λ 是唯一的物理輸入」，講的是記公式，那是 0501、0502 的內容，不是這個起點。這個起點已經連到真正用到定義的地方：ST-0020 → 0501（sinθ = λ／p，兩家一致、可信度中）。單元 5 開頭的起點確認也照樣會確認它。判無，不畫這條邊。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-004
+    card: e13
+    by: Claude（代敬欽・嚴格）
+    tier: internal
+    at: '2026-12-18'

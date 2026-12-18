@@ -19,8 +19,79 @@ starts:
   source: 兩家一致
   conf: 中
 backbone: []
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 光罩上的線排得更密，週期縮成原來的一半，光的波長不變。
+  ask: 繞射光的 sinθ 會變成原來的幾倍？
+  options:
+  - 兩倍
+  - 一半
+  - 不變
+  answer: 0
+  distractors:
+    1: M2
+    2: M3
+  why: sinθ = λ ／ p：p 變一半，sinθ 變兩倍，光偏得更斜。線越密，繞射光越斜，不是越直；繞射角也不只看波長，和線距有關。
+- level: 中
+  scene: 某一層原本用 193 nm 的光印得出來。有人提議改用波長更長的光，線的週期和鏡頭都不變。
+  ask: 改了之後，這一層會怎樣？
+  options:
+  - 可能印不出：繞射光變得太斜
+  - 更清楚：長波長的光比較亮
+  - 一樣：鏡頭沒換就印得出來
+  answer: 0
+  vars:
+    lam:
+      value: 193
+      unit: nm
+      from: F-SEMI-0024
+  distractors:
+    1: M1
+    2: M4
+  why: sinθ = λ ／ p：λ 變大，同樣的 p，繞射光偏得更斜；斜過 NA，鏡頭就收不到，圖案消失。印不印得出看波長、線距和鏡頭三者，和亮度無關。
+- level: 難
+  scene: 光垂直打進光罩，λ = 193 nm、NA = 0.93。甲層的線週期 250 nm，乙層的線週期 200 nm。
+  ask: 哪幾層印得出圖案？
+  options:
+  - 只有甲
+  - 只有乙
+  - 兩層都可以
+  answer: 0
+  vars:
+    lam:
+      value: 193
+      unit: nm
+      from: F-SEMI-0024
+    NA:
+      value: 0.93
+      from: u4.case.data[1][1]
+    pa:
+      value: 250
+      unit: nm
+      from: 情境
+    pb:
+      value: 200
+      unit: nm
+      from: 情境
+  distractors:
+    1: M2
+    2: 算錯
+  why: 甲：sinθ = 193 ÷ 250 ≈ 0.77，小於 0.93，鏡頭收得到。乙：193 ÷ 200 ≈ 0.97，大於 0.93，繞射光跑出鏡頭，只剩一片均勻的亮。以為越密越好印，是把繞射的方向弄反了。
+misconceptions:
+- id: M1
+  text: 印不出來是因為光不夠亮，或光被光罩擋掉了。
+  seen_in: u4.see[2].gaps[0].opts[1]
+- id: M2
+  text: 線排得越密，繞射光偏得越直（越容易收進鏡頭）。
+  seen_in: u4.see[1].gaps[0].opts[1]
+- id: M3
+  text: 繞射的方向只看波長，和線距無關。
+- id: M4
+  text: 印不印得出只看鏡頭，和波長、線距無關。
+measures_other:
+  reading: 題目一兩句，約 30 到 60 字；不用讀圖表。
+  calc: 易、中不用算；難題兩次除法後和 NA 比大小，可以心算或用計算機。
+  background: 只用到頁面教的 sinθ = λ ／ p 與「鏡頭只收得到 sinθ ≤ NA」；難題寫明光垂直打進光罩，不需要知道斜射照明。
 status: 審核中
 drafted:
   by: Claude（Agent）

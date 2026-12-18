@@ -19,8 +19,92 @@ starts:
   source: 兩家一致
   conf: 中
 backbone: []
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 晶粒和基板用凸塊接在一起，從約 220 °C 冷卻到室溫，兩邊會互相拉扯。
+  ask: 主要的原因是？
+  options:
+  - 兩邊每度縮的比例不一樣
+  - 兩邊冷得一快一慢，溫度不同
+  - 基板比較重，把晶粒往下拉
+  answer: 0
+  vars:
+    T:
+      value: 220
+      unit: delta_degC
+      from: u7.case.body
+  distractors:
+    1: M1
+    2: M2
+  why: 兩邊經歷同樣的溫差，但熱膨脹係數不同，每度縮的比例不一樣，縮的量就不一樣；被凸塊綁在一起，差額就變成拉扯。就算最後溫度一樣，差額還是在。
+- level: 中
+  scene: 基板的熱膨脹係數約 15 ppm/°C，矽是 2.6 ppm/°C。最外圈的凸塊，下端接基板、上端接晶粒。
+  ask: 從接合溫度冷卻到室溫後，凸塊的下端相對於上端，會往哪邊偏？
+  options:
+  - 往晶粒中心的方向
+  - 往晶粒外側的方向
+  - 不會偏，上下一起縮
+  answer: 0
+  vars:
+    ab:
+      value: 15
+      unit: ppm/°C
+      from: u7.case.data[2][1]
+    si:
+      value: 2.6
+      unit: ppm/°C
+      from: F-SEMI-0029
+  distractors:
+    1: M4
+    2: M3
+  why: 基板的係數大，冷卻時縮得比矽多，下端被基板往中心帶得比較多；上端跟著晶粒，縮得少。所以下端相對上端往中心偏，凸塊被扯歪。
+- level: 難
+  scene: 矽晶粒的熱膨脹係數是 2.6 ppm/°C。三種候選基板：甲 0.5、乙 4.0、丙 6.0 ppm/°C，冷卻的溫差都一樣。
+  ask: 接上哪一種基板，凸塊被拉扯得最少？
+  options:
+  - 甲
+  - 乙
+  - 丙
+  answer: 1
+  vars:
+    si:
+      value: 2.6
+      unit: ppm/°C
+      from: F-SEMI-0029
+    a:
+      value: 0.5
+      unit: ppm/°C
+      from: 情境
+    b:
+      value: 4.0
+      unit: ppm/°C
+      from: 情境
+    c:
+      value: 6.0
+      unit: ppm/°C
+      from: 情境
+  distractors:
+    0: M5
+    2: 算錯
+  why: 拉扯看的是基板和矽每度縮的比例差多少：甲差 2.1、乙差 1.4、丙差 3.4 ppm/°C，乙最接近矽，拉扯最少。甲的係數最小，但比矽小了一截，一樣會拉扯，只是方向相反（變成晶粒縮得比基板多）。
+misconceptions:
+- id: M1
+  text: 拉扯是因為兩邊冷得一快一慢；等溫度一樣了，就不會再拉扯。
+- id: M2
+  text: 會不會拉扯，看的是材料硬不硬、重不重，不是熱膨脹係數。
+  seen_in: u7.proof[1].items.A.opts[1]
+- id: M3
+  text: 兩種材料一起冷卻、溫差一樣，就會縮得一樣多。
+  seen_in: u7.see[0].gaps[0].opts[2]
+- id: M4
+  text: 熱膨脹係數小的材料，冷卻時縮得比較多。
+- id: M5
+  text: 伸縮差看的是基板的係數本身（或兩個係數相加），不用減掉矽的係數。
+  seen_in: u7.num[0].gaps[0].cards[1]
+measures_other:
+  reading: 題目一兩句，約 40 到 110 字，不用讀圖表。
+  calc: 易、中題不用計算；難題三個相減比大小，不用特殊鍵。
+  background: 只要頁面教的熱膨脹係數、伸縮差看兩種材料係數的差；中題要想像凸塊上下兩端各跟著誰動，不需要題目以外的背景知識。
 status: 審核中
 drafted:
   by: Claude（Agent）

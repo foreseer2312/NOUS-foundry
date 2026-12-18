@@ -34,10 +34,126 @@ tools:
   source: 規則 GR-03
   conf: 暫定
   ruled_at: '2026-12-18'
-starts: []
+starts:
+- to: ST-0011
+  why: 模擬專家 A 對，B 太鬆。第 1 版的三句是一條鏈：體積 →（密度）→ 質量 →（莫耳、亞佛加厥數）→ 原子數。錯句「1.1 × 10²³ 個」本身不和任何概念矛盾，只是和「53 g」的數字對不上；光看這兩句，分不出是質量錯還是原子數錯（質量若其實是 5.3 g，10²³ 反而是對的）。要分出來，就得拿體積驗質量：2.33 g/cm³ × 22.8 cm³ ≈ 53 g，也就是質量 = 密度 × 體積。B 的做法是「不驗第 2 句，直接拿它的 53 g 往下算」，這是把待查的說法當成對的來推，不算做得出來。B 提的另一條路「每立方公分 5 × 10²² 個 × 22.8 cm³」用的仍是「密度 × 體積」，只是換成個數密度。第 2 版只用 10 的次方，不用密度。兩版取較硬的第 1 版，判硬。這是起點的邊，只在單元開頭確認、不擋學習點；記硬代表單元 1 開頭的確認要涵蓋「質量 = 密度 × 體積」這個變形，不只是除法。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-004
+    card: e1
+    by: Claude（代敬欽・嚴格）
+    tier: internal
+    at: '2026-12-18'
 backbone: []
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 進料紀錄寫：「這塊矽重 56 g，乘上 6.02 × 10²³，約有 3.4 × 10²⁵ 個原子。」矽的原子量 28.09。
+  ask: 這個原子數哪裡不對？
+  options:
+  - 偏大，約是正確值的 28 倍
+  - 沒錯，質量乘一莫耳的個數
+  - 偏小，應該再乘上原子量
+  answer: 0
+  unit: 倍
+  vars:
+    m:
+      value: 56
+      unit: g
+      from: 情境
+    NA:
+      value: 6.02e+23
+      from: u0.num[0].gaps[1].hint.d
+    Nrec:
+      value: 3.4e+25
+      from: 情境
+    M:
+      value: 28.09
+      from: F-SEMI-0029
+  calc: M
+  distractors:
+    1: M1
+    2: M2
+  why: 56 g 要先除以 28.09，約 2 mol，再乘 6.02 × 10²³，約 1.2 × 10²⁴ 個。紀錄直接拿質量乘，少除了 28.09，所以大了約 28 倍；再乘原子量只會錯得更多。
+- level: 中
+  scene: 紀錄寫：「晶粒面積 3 cm²、厚 40 μm，體積 0.12 cm³，約有 6 × 10²¹ 個矽原子。」矽每立方公分約 5 × 10²² 個原子。
+  ask: 照面積和厚度重算，這顆晶粒約有幾個矽原子？
+  answer: 6.0e+20
+  unit: 個
+  vars:
+    A:
+      value: 3
+      unit: cm**2
+      from: 情境
+    h:
+      value: 40
+      unit: μm
+      from: 情境
+    V:
+      value: 0.12
+      unit: cm**3
+      from: 情境
+    Nrec:
+      value: 6.0e+21
+      from: 情境
+    n:
+      value: 5.0e+22
+      unit: 1/cm**3
+      from: u0.num[1].t
+  calc: A*h*n
+  traps:
+  - 6.0e+21
+  why: 40 μm = 0.004 cm，體積 3 × 0.004 = 0.012 cm³，不是 0.12；原子數 0.012 × 5 × 10²² = 6 × 10²⁰ 個。紀錄把 40 μm 當成 0.04 cm，後面整串大了 10 倍。
+- level: 難
+  scene: 紀錄（矽的密度 2.33 g/cm³、原子量 28.09）：甲「這塊矽體積 2 cm³，重約 4.66 g。」乙「約是 0.166 mol。」丙「所以每立方公分約有 1.0 × 10²³ 個矽原子。」
+  ask: 哪一句站不住腳？
+  options:
+  - 甲
+  - 乙
+  - 丙
+  answer: 2
+  vars:
+    rho:
+      value: 2.33
+      unit: g/cm**3
+      from: F-SEMI-0029
+    M:
+      value: 28.09
+      from: F-SEMI-0029
+    V:
+      value: 2
+      unit: cm**3
+      from: 情境
+    m:
+      value: 4.66
+      unit: g
+      from: 情境
+    mol:
+      value: 0.166
+      unit: mol
+      from: 情境
+    n:
+      value: 1.0e+23
+      unit: 1/cm**3
+      from: 情境
+  distractors:
+    0: M2
+    1: 算錯
+  why: 甲：2.33 × 2 = 4.66 g，對。乙：4.66 ÷ 28.09 ≈ 0.166 mol，對。丙：0.166 × 6.02 × 10²³ ≈ 1.0 × 10²³ 是整塊的原子數，還要除以 2 cm³，每立方公分約 5 × 10²² 個。以為甲錯，是把質量算成體積 ÷ 密度。
+misconceptions:
+- id: M1
+  text: 原子數 = 質量 × 6.02 × 10²³，不用先除以原子量。
+- id: M2
+  text: 乘除顛倒：質量 = 體積 ÷ 密度，或莫耳數 = 質量 × 原子量。
+  seen_in: u0.start.o[1]
+- id: M3
+  text: μm 換成 cm 時差了 10 倍（例如把 40 μm 當成 0.04 cm）。
+- id: M4
+  text: 分不清整塊的原子數和每立方公分的原子數（原子密度）。
+measures_other:
+  reading: 題目是一段紀錄（難題三句），約 50 到 100 字，要逐句核對；不用讀圖表。
+  calc: 一到四步：乘除、μm 換成 cm、10 的次方；用 ×10^ 鍵。
+  background: 要記得一莫耳是 6.02 × 10²³ 個（工具教的）；其餘題目都給了。
 status: 審核中
 drafted:
   by: Claude（Agent）

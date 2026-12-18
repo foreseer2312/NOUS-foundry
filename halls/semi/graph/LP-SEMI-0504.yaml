@@ -25,8 +25,95 @@ prereqs:
 tools: []
 starts: []
 backbone: []
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 報告寫：「改用浸潤式，NA 從 0.93 提高到 1.35，所以能印的半間距會變大。」
+  ask: 這句話站得住嗎？
+  options:
+  - 站不住：NA 變大，半間距變小
+  - 站得住：NA 變大，線就變粗
+  - 站不住：NA 和半間距沒關係
+  answer: 0
+  vars:
+    NA1:
+      value: 0.93
+      from: u4.case.data[1][1]
+    NA2:
+      value: 1.35
+      from: F-SEMI-0033
+  distractors:
+    1: M1
+    2: M4
+  why: R = k₁ λ ／ NA：NA 在分母，變大時半間距變小，能印得更細，這正是浸潤式加水的目的。
+- level: 中
+  scene: 報告寫：「193 nm、NA 1.35、k₁ = 0.28，半間距約 143 nm。」
+  ask: 照這些條件重算，半間距其實約幾 nm？
+  answer: 40.0
+  unit: nm
+  vars:
+    lam:
+      value: 193
+      unit: nm
+      from: F-SEMI-0024
+    NA:
+      value: 1.35
+      from: F-SEMI-0033
+    k1:
+      value: 0.28
+      from: 情境
+    rec:
+      value: 143
+      unit: nm
+      from: 情境
+  calc: k1*lam/NA
+  traps:
+  - 143
+  why: R = 0.28 × 193 ÷ 1.35 ≈ 40 nm。報告的 143 nm 是 λ ÷ NA，那是最小週期，忘了乘 k₁。
+- level: 難
+  scene: 假想機台 λ = 220 nm、NA = 0.88。甲「最小週期約 250 nm」。乙「k₁ 取 0.3，半間距約 75 nm」。丙「波長縮短一半，半間距會縮成四分之一」。
+  ask: 哪一句站不住腳？
+  options:
+  - 甲
+  - 乙
+  - 丙
+  answer: 2
+  vars:
+    lam:
+      value: 220
+      unit: nm
+      from: 情境
+    NA:
+      value: 0.88
+      from: 情境
+    p:
+      value: 250
+      unit: nm
+      from: 情境
+    k1:
+      value: 0.3
+      from: u4.case.data[3][1]
+    R:
+      value: 75
+      unit: nm
+      from: 情境
+  distractors:
+    0: M1
+    1: M2
+  why: 甲：220 ÷ 0.88 = 250 nm，對。乙：0.3 × 250 = 75 nm，對。丙：半間距和 λ 成正比，波長一半，半間距也是一半，不是四分之一。以為乙錯，是把半間距當成最小週期的一半（125 nm）。
+misconceptions:
+- id: M1
+  text: 半間距和 NA 成正比：NA 越大，線越粗（或用 λ × NA 算）。
+  seen_in: u4.proof[1].items.D.opts[2]
+- id: M2
+  text: 半間距就是最小週期的一半，不用乘 k₁。
+- id: M3
+  text: 半間距和波長的平方成正比。
+- id: M4
+  text: NA 和能印多細沒有關係。
+measures_other:
+  reading: 題目是一段報告（難題三句），約 40 到 90 字，要逐句核對；不用讀圖表。
+  calc: 易題不用算；中、難題每句一兩步乘除，計算機就夠。
+  background: 要記得 p = λ ／ NA 與 R = k₁ λ ／ NA（頁面教的）；題目沒有給。
 status: 審核中
 drafted:
   by: Claude（Agent）

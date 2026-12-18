@@ -23,21 +23,115 @@ tools:
   why: 每 10 倍要 kT × ln10：要自己用 ln10 ≈ 2.303
   source: 兩家一致
   conf: 中
-- to: TL-0009
-  strength: 軟
-  why: 每個電子 1 V 換 1 eV，79.4 meV 的牆才對應閘極 79.4 mV；不懂這一步，照數字搬過去也答得對
-  source: 起草
-  conf: 低
 - to: TL-0001
   strength: 硬
   why: 8.617 × 10⁻⁵ eV/K × 400 K ≈ 0.0345 eV，乘 2.303 ≈ 0.0794 eV，要換成 79.4 meV、mV
   source: 規則 GR-03
   conf: 暫定
   ruled_at: '2026-12-18'
+- to: TL-0009
+  strength: 軟
+  why: A：作答步驟：kT = 8.617 × 10⁻⁵ × 400 ≈ 0.0345 eV → × ln10 ≈ 79.4 meV → × 5 ≈ 397 meV → 換成閘極電壓 397 mV。最後一步「一個電子經過 1 V 得到 1 eV」就是 TL-0009 的內容，物理上非有不可（看法 1 的理由）。但 k 已經以 eV/K 給出，不必換焦耳，meV 換成 mV 數字完全不變；頁面在 LP-SEMI-0401 也直接寫了「1 V 換 1 eV」，學生照著把 meV 改成 mV 就答對。不會 TL-0009 也做得出來，只是不知道為什麼可以這樣換、會卡，所以判軟。拿不準處：如果規定「只照數字搬、說不出理由的不算做得出來」，就該判硬；而 TL-0009 在地板外（高二到高三），判硬會多一個高一缺口。｜B：第 1 版照題目給的 k 算：kT = 8.617 × 10⁻⁵ × 400 ≈ 0.0345 eV，乘 ln10 ≈ 79.4 meV。要寫成『每 10 倍 79.4 mV』，就要用到 TL-0009 的『一個電子過 1 V 得 1 eV』，再乘 5 ≈ 397 mV。但這一步繞得過去。講解直接示範了『59.5 meV，也就是閘極至少要改 59.5 mV』，照樣把數字搬過去就對。也可以用講解說的『只和溫度有關』：把 300 K 的 59.5 mV 乘 400／300 ≈ 79.3 mV，再乘 5，完全不碰 eV。第 2 版（310 K、10⁴）一樣：59.5 × 310／300 ≈ 61.5 mV，乘 4 ≈ 246 mV。不懂 qV 會在單位上卡一下，但做得出來。而且 TL-0009 在高一地板外，判硬會憑空多一個高一缺口。判軟。
+  source: 判準
+  conf: 暫定
+  judged:
+    batch: graph-004
+    card: e11
+    by: sim:panel
+    tier: sim
+    at: '2026-12-18'
 starts: []
 backbone: []
-measure: []
-misconceptions: []
+measure:
+- level: 易
+  scene: 300 K 時，理想電晶體每 10 倍電流要 59.5 mV。某個感測器開關只要求開、關電流相差 1,000 倍。
+  ask: 從開到關，閘極電壓最少要擺動幾 mV？
+  answer: 178.5
+  unit: mV
+  vars:
+    T:
+      value: 300
+      unit: K
+      from: F-SEMI-0015
+    ss:
+      value: 59.5
+      unit: mV
+      from: F-SEMI-0015
+    x10:
+      value: 10
+      from: u3.targets.A
+    r:
+      value: 1000
+      from: 情境
+  calc: ss*log10(r)
+  traps:
+  - 59500
+  - 238
+  - 119
+  why: 1,000 倍是 3 個 10 倍，每個 10 倍 59.5 mV：3 × 59.5 = 178.5 mV。直接乘 1,000 會大得離譜；數錯 10 倍的個數會差 59.5 mV 的整數倍。
+- level: 中
+  scene: 冷凍倉庫裡的感測晶片在 250 K 工作，待機時關著的電流要比開著小 10⁷ 倍。k = 8.617 × 10⁻⁵ eV/K。
+  ask: 閘極電壓最少得擺動約幾 mV？
+  answer: 347
+  unit: mV
+  vars:
+    T:
+      value: 250
+      unit: K
+      from: 情境
+    r:
+      value: 10000000.0
+      from: 情境
+    k:
+      value: 8.617e-05
+      unit: V/K
+      from: u3.num[0].t
+  calc: k*T*ln(r)
+  traps:
+  - 416.5
+  - 150.8
+  why: kT = 8.617 × 10⁻⁵ × 250 ≈ 0.0215 eV；每 10 倍 kT × ln10 ≈ 49.6 mV；7 個 10 倍約 347 mV。一律用室溫的 59.5 mV 會得 416.5 mV；忘了乘 ln10 會得約 151 mV。
+- level: 難
+  scene: 戶外基地台的晶片約 330 K，電源 0.45 V，待機規格要求開關比 10⁵。k = 8.617 × 10⁻⁵ eV/K。
+  ask: 扣掉關緊所需，還剩約幾 mV 能拿來把電晶體開大？
+  answer: 123
+  unit: mV
+  vars:
+    T:
+      value: 330
+      unit: K
+      from: 情境
+    Vdd:
+      value: 0.45
+      unit: V
+      from: 情境
+    r:
+      value: 100000.0
+      from: 情境
+    k:
+      value: 8.617e-05
+      unit: V/K
+      from: u3.num[0].t
+  calc: Vdd - k*T*ln(r)
+  traps:
+  - 327.4
+  - 152.5
+  - 308
+  why: 每 10 倍 kT × ln10 ≈ 8.617 × 10⁻⁵ × 330 × 2.303 ≈ 65.5 mV；5 個 10 倍約 327 mV；450 − 327 ≈ 123 mV。答 327 是只算了關緊的部分；用室溫的 59.5 mV 會得約 153 mV；忘了 ln10 會得約 308 mV。
+misconceptions:
+- id: M1
+  text: 每 10 倍要的能量就是 kT（忘了乘 ln10），或用錯 ln2、÷ ln10。
+  seen_in: u3.num[0].gaps[0].cards[1]
+- id: M2
+  text: 開關比 10ⁿ 就直接乘 10ⁿ，或 10 倍的個數數錯。
+- id: M3
+  text: 不管溫度，一律用室溫的 59.5 mV。
+- id: M4
+  text: 把關緊所需的電壓，當成剩下能開大的電壓。
+measures_other:
+  reading: 題目一兩句，約 50 到 80 字；要從情境挑出溫度、開關比、電源電壓；不用讀圖表。
+  calc: 一到四步：乘法、ln（或數 10 的次方）、mV 與 V 換算；計算機有 ln 鍵。
+  background: 要記得每 10 倍要 kT × ln10（頁面教的）；中、難題給了 k，易題給了 59.5 mV。
 status: 審核中
 drafted:
   by: Claude（Agent）
