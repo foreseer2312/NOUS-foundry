@@ -1,5 +1,5 @@
 id: LP-SEMI-0802
-name: 算得出晶粒邊緣的伸縮差是多少微米
+name: 算得出晶粒邊緣的伸縮差是多少微米，以及相當於凸塊高度的百分之幾
 type: 能力指標
 hall: semi
 unit: u7
@@ -31,28 +31,24 @@ starts:
 backbone: []
 measure:
 - level: 易
-  scene: 一顆影像感測晶片：晶粒和基板的熱膨脹係數差 8 ppm/°C，冷卻溫差 150 °C。
-  ask: 在離中心 5 mm 處，凸塊的上下兩端會錯開多少？
-  answer: 6
-  unit: μm
+  scene: 一款晶片最外圈的凸塊高 75 μm，冷卻後上下兩端錯開了 9 μm。
+  ask: 錯開的量是凸塊高度的百分之幾？
+  answer: 12
+  unit: '%'
   vars:
-    da:
-      value: 8
-      unit: ppm/°C
+    x:
+      value: 9
+      unit: μm
       from: 情境
-    dT:
-      value: 150
-      unit: delta_degC
+    h:
+      value: 75
+      unit: μm
       from: 情境
-    d:
-      value: 5
-      unit: mm
-      from: 情境
-  calc: da*d*dT
+  calc: x/h
   traps:
-  - 6000
-  - 0.006
-  why: 8 × 10⁻⁶ × 5 mm × 150 = 0.006 mm = 6 μm。ppm 是百萬分之一，1 mm = 1,000 μm。
+  - 833.33
+  - 88
+  why: 錯開量 ÷ 凸塊高度 = 9 ÷ 75 = 0.12，也就是 12%。833% 是比法用反（75 ÷ 9）；88% 是算成剩下沒被錯開的部分。
 - level: 中
   scene: 晶粒邊長 16 mm，接在 12 ppm/°C 的基板上；矽是 2.6 ppm/°C，冷卻溫差 180 °C。
   ask: 四邊中點那幾顆凸塊，上下兩端會錯開多少？
@@ -120,12 +116,20 @@ misconceptions:
   seen_in: u7.num[0].gaps[0].cards[1]
 - id: M4
   text: 算出 mm 之後沒換成 μm，或換錯了 10 倍。
+- id: M5
+  text: 百分比的比法用反：拿凸塊高度除以錯開量。
+- id: M6
+  text: 把「剩下多少」當成「錯開了多少」。
 measures_other:
   reading: 題目一兩句，約 45 到 80 字，不用讀圖表。
-  calc: 兩到四步：ppm 換成 10⁻⁶、相乘、mm 和 μm 互換；難題要反推再乘 2；可用 ×10^ 鍵。
+  calc: 一到四步：ppm 換成 10⁻⁶、相乘、mm 和 μm 互換、相除取百分比；難題要反推再乘 2；可用 ×10^ 鍵。
   background: 中、難題要知道「四邊中點離中心半個邊長」與頁面教的伸縮差算法（題目沒給式子）；不需要題目以外的背景知識。
 status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-17'
-note: 目標 B 寫了「是多少微米、相對於凸塊高度有多大」；兩版都只驗微米數，「相當於凸塊高度的百分之幾」列缺驗收
+note: 目標 B 寫了「是多少微米、相對於凸塊高度有多大」。頁面練習版兩版都只驗微米數；兩件都由標準版 u7.B 驗（第 2 格百分比，R-STD-3 第 3 條併進這個點，不另立學習點：第 2 格是頁面 num[1] 教的一步相除）。
+revised:
+- by: Claude（代敬欽・嚴格）
+  at: '2026-12-18'
+  why: R-STD-3 第 3 條：標準版 B 第 2 格併進這個點

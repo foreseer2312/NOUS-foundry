@@ -605,3 +605,13 @@ def test_std_map_structure_only_and_both_ways(sandbox, tmp_path):
     r = graph.build_std_map('semi', src, sandbox)
     assert r['conflicts'] and 'u5.B#c1' in r['conflicts'][0]
     assert (g / 'std.yaml').read_text(encoding='utf-8') == before
+
+
+def test_unit_of_count_words():
+    """量詞是無因次；「片/小時」這類量詞每單位換成 1/hour；Ω/□ 的因次是歐姆。"""
+    from foundry.graph import unit_of, measure_value
+    assert unit_of('顆') is None and unit_of('片') is None
+    assert unit_of('片/小時') == '1/hour'
+    assert unit_of('Ω/□') == 'ohm'
+    item = {'vars': {'W': {'value': 32, 'unit': '片/小時'}, 'H': {'value': 7.5, 'unit': '小時'}}, 'calc': 'W*H', 'unit': '片'}
+    assert abs(measure_value(item) - 240) < 1e-9

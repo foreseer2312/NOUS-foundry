@@ -1,0 +1,24 @@
+id: F-SEMI-0041
+title: 浸潤式曝光機的 NA 1.2（ASML TWINSCAN XT:1700i，2005 年宣布）
+layer: 原理
+history: true
+type: 事實
+attribution:
+- ASML
+shelf: 長
+next_check: 2027-06
+numbers:
+- 193
+- 0.93
+- 1.2
+- 2005
+- 45
+quote: the NA jumped from 0.93 to 1.2
+url: https://www.asml.com/en/news/press-releases/2005/asml-introduces-the-industry-highest-na-immersion-tool
+snapshot_date: '2026-12-18'
+sources:
+- ASML 新聞稿 2005-07（原文未讀）
+- phys.org 2005-07 轉載（原文未讀）
+notes: 193 nm 浸潤式量產機，NA 從乾式的 0.93 跳到 1.2；2007 年才有 NA 1.35（F-SEMI-0033）。原句取自搜尋結果的摘錄；這個工作環境的網路讀不到 asml.com 與 SPIE 全文，下次重查要開原文核對。用途：標準版 u4.B／u4.D 的機台參數（題目直接給 NA，學生不必記），只保證情境真實；頁面不引用。
+verdict: 正確（搜尋摘錄）
+used_in: []

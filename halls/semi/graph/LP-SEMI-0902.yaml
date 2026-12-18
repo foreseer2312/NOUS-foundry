@@ -1,5 +1,5 @@
 id: LP-SEMI-0902
-name: 算得出一顆晶片該有的良率
+name: 算得出一顆晶片該有的良率，以及一片晶圓能出幾顆好的
 type: 能力指標
 hall: semi
 unit: u8
@@ -27,25 +27,24 @@ starts: []
 backbone: []
 measure:
 - level: 易
-  scene: 一條產線的缺陷密度約 0.08 個／cm²，做一顆面積 2.5 cm² 的晶片。
-  ask: 照這條產線的水準，這顆晶片的良率估計是多少？
-  answer: 81.87
-  unit: '%'
+  scene: 一片晶圓可以切出 640 顆這種晶粒，這款晶片的良率估計是 85%。
+  ask: 這一片大約能出幾顆好的晶粒？
+  answer: 544
+  unit: 顆
   vars:
-    D:
-      value: 0.08
-      unit: 1/cm**2
+    N:
+      value: 640
+      unit: 顆
       from: 情境
-    A:
-      value: 2.5
-      unit: cm**2
+    Y:
+      value: 85
+      unit: '%'
       from: 情境
-  calc: exp(-D*A)
+  calc: N*Y
   traps:
-  - 96.85
-  - 500
-  - 20
-  why: Y = e^(−D × A) = e^(−0.08 × 2.5) = e^(−0.2) ≈ 0.819，約 82%。
+  - 96
+  - 752.94
+  why: 好晶粒數 = 總顆數 × 良率 = 640 × 0.85 = 544 顆。96 是壞的顆數；752.9 是拿總顆數除以良率。
 - level: 中
   scene: 一顆晶片的晶粒是 1.2 cm × 1.5 cm 的長方形，產線的缺陷密度約 0.15 個／cm²。
   ask: 一片晶圓上的這種晶粒，預計約百分之幾是好的？
@@ -101,15 +100,19 @@ misconceptions:
   seen_in: u8.num[0].gaps[0].cards[2]
 - id: M3
   text: 良率提高「幾個百分點」和提高「百分之幾」是同一件事。
+- id: M4
+  text: 好晶粒數用總顆數除以良率。
+- id: M5
+  text: 把壞的顆數當成好的顆數。
 measures_other:
   reading: 題目一兩句，約 35 到 55 字，不用讀圖表。
-  calc: 兩到五步：相乘、按 e^( 鍵；中題先算面積；難題算兩次再相減。
+  calc: 一到五步：相乘、按 e^( 鍵；中題先算面積；難題算兩次再相減。
   background: 要記得頁面教的 Y = e^(−D × A)（題目沒給式子）；不需要題目以外的背景知識。
 status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-17'
-note: 目標 B 的後半「一片能出幾顆好的」兩版都沒驗，列缺驗收
+note: 目標 B 的兩件事（良率、一片能出幾顆好的）由標準版 u8.B 驗（第 2 格好晶粒數，R-STD-3 第 3 條併進這個點，不另立學習點：第 2 格是頁面 num[1] 教的一步相乘）。
 rejected:
 - to: ST-0019
   kind: 起點
@@ -122,3 +125,7 @@ rejected:
     by: sim:panel
     tier: sim
     at: '2026-12-18'
+revised:
+- by: Claude（代敬欽・嚴格）
+  at: '2026-12-18'
+  why: R-STD-3 第 3 條：標準版 B 第 2 格併進這個點

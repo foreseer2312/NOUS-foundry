@@ -1,0 +1,23 @@
+id: F-SEMI-0039
+title: ArF 乾式曝光機的 NA 0.75（ASML PAS 5500/1100，2000 年宣布、2001 年出貨）
+layer: 原理
+history: true
+type: 事實
+attribution:
+- ASML
+shelf: 長
+next_check: 2027-06
+numbers:
+- 193
+- 0.75
+- 2000
+- 2001
+quote: 0.75 NA Starlith 1100 lens
+url: https://www.spiedigitallibrary.org/conference-proceedings-of-spie/4346/0000/ArF-step-and-scan-system-with-075-NA-for-the/10.1117/12.435761.full
+snapshot_date: '2026-12-18'
+sources:
+- SPIE Proc. 4346（2001）論文〈ArF step-and-scan system with 0.75 NA …〉
+- ASML 新聞稿 2000（PAS 5500/1100，原文未讀）
+notes: 193 nm 不加水的掃描式曝光機，NA 0.75，鎖定 100 nm 世代。原句取自搜尋結果的摘錄；這個工作環境的網路讀不到 asml.com 與 SPIE 全文，下次重查要開原文核對。用途：標準版 u4.B／u4.D 的機台參數（題目直接給 NA，學生不必記），只保證情境真實；頁面不引用。
+verdict: 正確（搜尋摘錄）
+used_in: []
