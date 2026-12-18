@@ -221,3 +221,10 @@ def test_proxy_answers_internal_cards_under_owner_principle(sandbox):
     pre = {p['id']: p for p in yamlio.read(sandbox / 'rules/precedents.yaml')}
     assert pre['P-calib-001-c3']['by'] == cfg['by'] and pre['P-calib-001-c3']['status'] == '暫定'
     assert not any(t['by'] == cfg['by'] for t in _times(sandbox))           # 代答不是真人：不記作答時間
+
+
+def test_packet_role_follows_batch_expert():
+    """盲答包開頭的角色跟著批次的判定人走：LXA 的卡不能叫模擬專家扮科學領域專家。"""
+    assert '學習體驗架構師（LXA）' in simulate.packet_md({'id': 'x', 'expert': 'LXA'}, [])
+    assert '科學領域專家' in simulate.packet_md({'id': 'x', 'expert': '領域專家'}, [])
+    assert '學習體驗架構師' not in simulate.packet_md({'id': 'x', 'expert': '領域專家'}, [])

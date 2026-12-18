@@ -154,8 +154,9 @@ def card_text(p: dict, own: dict | None = None) -> str:
 
 
 def packet_md(b: dict, pk: list[dict]) -> str:
+    role = {'LXA': '學習體驗架構師（LXA）'}.get(b.get('expert', ''), '科學領域專家')   # 批次是誰判的，模擬專家就扮誰
     head = (f'# 盲答包：{b.get("title", b["id"])}（{len(pk)} 張）\n\n'
-            '你是模擬專家（科學領域專家）。每張卡獨立判斷；看不到產線建議與起草推理。'
+            f'你是模擬專家（{role}）。每張卡獨立判斷；看不到產線建議與起草推理。'
             '確認規則卡的〔門檻〕，代入你自己在找門檻卡答的結果。\n\n'
             '每張卡回一個物件，全部存成 JSON：{"by": "sim:claude", "answers": {"<編號>": {"answer": …, "reason": "…", '
             '"quote": "…", "url": "…", "confidence": "高|中|低"}}}\n'
