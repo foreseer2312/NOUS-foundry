@@ -450,14 +450,22 @@ def cmd_graph(args):
         day = _dt.date.today().isoformat()
         if not args.file:
             recheck.provider_for('gemini')          # 代答開著：交給 Claude 盲解
-            out = d / f'answers-{day}.json'
-            (d / f'packet-{day}.md').write_text(graph.solve_packet(h, ROOT, args.batches or None, str(out.relative_to(ROOT))), encoding='utf-8')
-            print(f'盲解包 → {(d / f"packet-{day}.md").relative_to(ROOT)}；答案寫到 {out.relative_to(ROOT)} 後，跑 graph solve --file 該檔')
+            tag = day                               # 同一天第二輪起加 b、c…（重解改過的題）
+            for suf in 'bcdefgh':
+                if not (d / f'packet-{tag}.md').exists():
+                    break
+                tag = day + suf
+            out = d / f'answers-{tag}.json'
+            (d / f'packet-{tag}.md').write_text(graph.solve_packet(h, ROOT, args.batches or None, str(out.relative_to(ROOT))), encoding='utf-8')
+            print(f'盲解包 → {(d / f"packet-{tag}.md").relative_to(ROOT)}；答案寫到 {out.relative_to(ROOT)} 後，'
+                  f'跑 graph solve --file 該檔' + (f'（範圍照寫：{" ".join(args.batches)}）' if args.batches else ''))
             return 0
         ans = json.loads(Path(args.file).read_text(encoding='utf-8'))
         meta = ans.pop('_meta', {}) if isinstance(ans, dict) else {}
-        r = graph.solve_compare(h, ans, ROOT, by=meta.get('by', ''))
-        _write_json(str(d / f'result-{day}.json'), r)
+        r = graph.solve_compare(h, ans, ROOT, by=meta.get('by', ''), only=args.batches or None)
+        stem = Path(args.file).stem
+        tag = stem.split('answers-', 1)[1] if stem.startswith('answers-') else day
+        _write_json(str(d / f'result-{tag}.json'), r)
         print(f'{r["total"]} 題：' + '、'.join(f'{k} {v}' for k, v in r['counts'].items()) + f'；題目有問題 {len(r["issues"])}')
         for x in r['mismatch']:
             print(f'  ✗ {x["id"]}（{x["level"]}）正解 {x.get("key")}，盲解 {x.get("got")}：{x["ask"][:40]}')
@@ -600,7 +608,7 @@ def main(argv=None):
     s = sub.add_parser('report', help='儀表板'); s.add_argument('--out', default=str(ROOT / 'dist' / 'report.html')); s.set_defaults(fn=cmd_report)
     s = sub.add_parser('graph', help='知識圖譜：工具與起點、起草骨架、程式檢查、獨立重建、比對分流、缺口、模擬作答回存')
     s.add_argument('action', choices=['tools', 'starts', 'skeleton', 'check', 'rebuild', 'snapshot', 'spec', 'compare', 'gaps', 'cards', 'propose', 'panel', 'settle', 'report', 'solve', 'toolcheck', 'export'])
-    s.add_argument('batches', nargs='*', help='panel／report：判準卡批次（例：graph-001 graph-002）；propose、cards：新批次代號（預設下一個 graph-00N）；spec／solve：單元（例：u4 u7，預設全部）')
+    s.add_argument('batches', nargs='*', help='panel／report：判準卡批次（例：graph-001 graph-002）；propose、cards：新批次代號（預設下一個 graph-00N）；spec：單元（例：u4 u7，預設全部）；solve：單元或題號（例：u4 LP-SEMI-0304.m2）')
     s.add_argument('--hall'); s.add_argument('--file', help='compare：重建結果檔（預設最新一份）'); s.add_argument('--json')
     s.add_argument('--internal', action='store_true', help='panel：意見不一的卡寫成內部裁決批次')
     s.add_argument('-v', '--verbose', action='store_true'); s.set_defaults(fn=cmd_graph)

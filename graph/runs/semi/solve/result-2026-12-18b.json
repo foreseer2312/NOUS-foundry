@@ -1,0 +1,178 @@
+{
+ "hall": "semi",
+ "by": "sim:claude-solver-c",
+ "only": [
+  "LP-SEMI-0304.m2",
+  "LP-SEMI-0605.m2",
+  "LP-SEMI-0804.m2",
+  "LP-SEMI-0904.m2",
+  "LP-SEMI-0504.m2",
+  "LP-SEMI-0102.m2",
+  "LP-SEMI-0104.m0",
+  "LP-SEMI-0205.m0",
+  "LP-SEMI-0404.m2",
+  "LP-SEMI-0502.m0",
+  "LP-SEMI-0502.m1",
+  "LP-SEMI-0604.m0",
+  "LP-SEMI-0202.m0",
+  "LP-SEMI-0202.m1"
+ ],
+ "total": 14,
+ "counts": {
+  "一致": 14
+ },
+ "mismatch": [],
+ "issues": [
+  {
+   "id": "LP-SEMI-0304.m2",
+   "level": "難",
+   "ask": "三句裡，哪一句有問題？",
+   "key": 0,
+   "got": 0,
+   "result": "一致",
+   "sure": "高",
+   "issue": "丙沒寫「電流不變」，要自己補上負載電流不變的假設才能算出約 2.1 倍。"
+  },
+  {
+   "id": "LP-SEMI-0604.m0",
+   "level": "易",
+   "ask": "先查哪一站？",
+   "key": 1,
+   "got": 1,
+   "result": "一致",
+   "sure": "高",
+   "issue": "(0)(2) 都指退火爐 C、只有 (1) 指另一站，選項結構本身就暗示答案。"
+  }
+ ],
+ "missing": [],
+ "rows": [
+  {
+   "id": "LP-SEMI-0102.m2",
+   "level": "難",
+   "ask": "這個推論站得住嗎？",
+   "key": 0,
+   "got": 0,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-0104.m0",
+   "level": "易",
+   "ask": "這批矽可以用在哪一款？",
+   "key": 0,
+   "got": 0,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-0202.m0",
+   "level": "易",
+   "ask": "每次切換的能量變成原來的幾倍？",
+   "key": 2,
+   "got": 2,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-0202.m1",
+   "level": "中",
+   "ask": "每次切換的能量少了百分之幾？",
+   "key": 1,
+   "got": 1,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-0205.m0",
+   "level": "易",
+   "ask": "這句話站得住嗎？",
+   "key": 0,
+   "got": 0,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-0304.m2",
+   "level": "難",
+   "ask": "三句裡，哪一句有問題？",
+   "key": 0,
+   "got": 0,
+   "result": "一致",
+   "sure": "高",
+   "issue": "丙沒寫「電流不變」，要自己補上負載電流不變的假設才能算出約 2.1 倍。"
+  },
+  {
+   "id": "LP-SEMI-0404.m2",
+   "level": "難",
+   "ask": "哪一句站不住腳？",
+   "key": 2,
+   "got": 2,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-0502.m0",
+   "level": "易",
+   "ask": "印在晶圓上的線，週期最小能做到約幾 nm？",
+   "key": 600,
+   "got": 600.0,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-0502.m1",
+   "level": "中",
+   "ask": "鏡頭的 NA 至少要約多少？",
+   "key": 1.29,
+   "got": 1.29,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-0504.m2",
+   "level": "難",
+   "ask": "哪一句站不住腳？",
+   "key": 1,
+   "got": 1,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-0604.m0",
+   "level": "易",
+   "ask": "先查哪一站？",
+   "key": 1,
+   "got": 1,
+   "result": "一致",
+   "sure": "高",
+   "issue": "(0)(2) 都指退火爐 C、只有 (1) 指另一站，選項結構本身就暗示答案。"
+  },
+  {
+   "id": "LP-SEMI-0605.m2",
+   "level": "難",
+   "ask": "哪一句說錯了？",
+   "key": 0,
+   "got": 0,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-0804.m2",
+   "level": "難",
+   "ask": "三句裡，哪一句的說法有問題？",
+   "key": 0,
+   "got": 0,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-0904.m2",
+   "level": "難",
+   "ask": "哪一句的推論有問題？",
+   "key": 0,
+   "got": 0,
+   "result": "一致",
+   "sure": "高"
+  }
+ ]
+}

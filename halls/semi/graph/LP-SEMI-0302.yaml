@@ -1,5 +1,5 @@
 id: LP-SEMI-0302
-name: 算得出 LDO 的發熱功率與接面溫度
+name: 算得出 LDO 的效率、發熱功率與接面溫度
 type: 能力指標
 hall: semi
 unit: u2

@@ -1,0 +1,25 @@
+{
+ "hall": "semi",
+ "by": "sim:claude-solver-e",
+ "only": [
+  "LP-SEMI-0604.m0"
+ ],
+ "total": 1,
+ "counts": {
+  "一致": 1
+ },
+ "mismatch": [],
+ "issues": [],
+ "missing": [],
+ "rows": [
+  {
+   "id": "LP-SEMI-0604.m0",
+   "level": "易",
+   "ask": "先查哪一站？",
+   "key": 1,
+   "got": 1,
+   "result": "一致",
+   "sure": "高"
+  }
+ ]
+}

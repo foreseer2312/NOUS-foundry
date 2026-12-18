@@ -79,10 +79,10 @@ measure:
   scene: 保養後關閥：前 10 分鐘升得快、後來變慢，但之後一直以每分鐘 0.8 mTorr 往上升，沒有變平。規格是每分鐘 0.5 mTorr。
   ask: 你會怎麼處理？
   options:
-  - 找漏：後段的固定上升超過規格
   - 烘烤：前段先快後慢，是釋氣
   - 復機：最快的那一段已經過了
-  answer: 0
+  - 找漏：後段的固定上升超過規格
+  answer: 2
   vars:
     t:
       value: 10
@@ -97,8 +97,8 @@ measure:
       unit: mtorr/分鐘
       from: u6.case.data[3][1]
   distractors:
-    1: M4
-    2: M5
+    0: M4
+    1: M5
   why: 前段先快後慢是釋氣；但後段沒有變平，一直以固定速率上升，代表同時有漏，而且 0.8 超過規格 0.5。烘烤只能處理釋氣，要找漏；修好、重測通過前不能復機。
 misconceptions:
 - id: M1

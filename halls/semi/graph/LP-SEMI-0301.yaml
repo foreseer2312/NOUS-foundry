@@ -35,10 +35,10 @@ measure:
   scene: 一顆 LDO 把 5 V 降成 3.3 V，供應一顆感測器，負載電流 50 mA。
   ask: 電源送進 LDO 的電流大約是多少？
   options:
-  - 約 50 mA
   - 約 33 mA
+  - 約 50 mA
   - 約 76 mA
-  answer: 0
+  answer: 1
   unit: mA
   vars:
     Vin:
@@ -55,17 +55,18 @@ measure:
       from: 情境
   calc: Il
   distractors:
-    1: M1
+    0: M1
     2: 算錯
   why: LDO 是串在中間的電晶體，進來多少電流，出去就是多少；它只擋掉多出來的電壓。33 mA 是以為 LDO 會像變壓器一樣把電流變小；76 mA 是把電壓比倒過來乘。
+  order: fixed
 - level: 中
   scene: 兩顆 LDO 都輸出 1.2 V、100 mA。甲的輸入是 1.5 V，乙的輸入是 3.3 V。
   ask: 哪一顆比較燙？
   options:
-  - 乙：壓差比較大
   - 甲：輸入低，電流得變大
   - 一樣燙：輸出都一樣
-  answer: 0
+  - 乙：壓差比較大
+  answer: 2
   vars:
     Vout:
       value: 1.2
@@ -84,8 +85,8 @@ measure:
       unit: V
       from: 情境
   distractors:
-    1: M1
-    2: M2
+    0: M1
+    1: M2
   why: 電流一樣，變成熱的是落在電晶體上的那一截電壓：甲 0.3 V，乙 2.1 V，乙發熱是甲的 7 倍。LDO 不會改變電流；輸出一樣，不代表丟掉的一樣多。
 - level: 難
   scene: 一顆 LDO 把 5 V 降成 1.0 V，電流 300 mA，燙到不行。採購找來一款標榜「高效率」的 LDO，封裝一樣，接法一樣。

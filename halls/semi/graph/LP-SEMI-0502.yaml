@@ -22,8 +22,8 @@ starts: []
 backbone: []
 measure:
 - level: 易
-  scene: 一台假想的曝光機，光的波長 300 nm、NA = 0.5。
-  ask: 光罩上線的週期，最小能做到約幾 nm 還印得出來？
+  scene: 一台假想的曝光機，光的波長 300 nm、NA = 0.5，光垂直打進光罩。
+  ask: 印在晶圓上的線，週期最小能做到約幾 nm？
   answer: 600
   unit: nm
   vars:
@@ -39,9 +39,9 @@ measure:
   - 150
   why: 最小週期 p = λ ÷ NA = 300 ÷ 0.5 = 600 nm。把 λ 乘上 NA 會得 150 nm，方向反了：NA 小，鏡頭收得少，能印的週期反而要大。
 - level: 中
-  scene: 193 nm 的機台，k₁ = 0.3。某一層要印 40 nm 的半間距。
+  scene: 193 nm 的機台，k₁ = 0.3。某一層要印 45 nm 的半間距。
   ask: 鏡頭的 NA 至少要約多少？
-  answer: 1.45
+  answer: 1.29
   vars:
     lam:
       value: 193
@@ -51,14 +51,14 @@ measure:
       value: 0.3
       from: u4.case.data[3][1]
     R:
-      value: 40
+      value: 45
       unit: nm
       from: 情境
   calc: k1*lam/R
   traps:
-  - 4.83
-  - 0.69
-  why: R = k₁ λ ／ NA，所以 NA = k₁ λ ／ R = 0.3 × 193 ÷ 40 ≈ 1.45，比浸潤式的 1.35 還大，一次曝光做不到。忘了 k₁ 會得約 4.8；把式子倒過來會得約 0.69。
+  - 4.29
+  - 0.78
+  why: R = k₁ λ ／ NA，所以 NA = k₁ λ ／ R = 0.3 × 193 ÷ 45 ≈ 1.29；浸潤式機台的 NA 可到 1.35，做得到。忘了 k₁ 會得約 4.3；把式子倒過來會得約 0.78。
 - level: 難
   scene: 浸潤式機台 λ = 193 nm、NA = 1.35。製程改良讓 k₁ 從 0.35 降到 0.28。
   ask: 能印的半間距大約縮小了幾 nm？

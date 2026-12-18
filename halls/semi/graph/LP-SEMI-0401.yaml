@@ -29,17 +29,17 @@ measure:
   scene: 實驗室把晶片從室溫冷到很低的溫度，閘極控制力不變。
   ask: 要讓電流變 10 倍，閘極電壓要改的量會怎樣？
   options:
-  - 變小
   - 變大
   - 不變
-  answer: 0
+  - 變小
+  answer: 2
   vars:
     x10:
       value: 10
       from: u3.targets.A
   distractors:
-    1: M3
-    2: M4
+    0: M3
+    1: M4
   why: 電子靠熱翻過堤防，每 10 倍要的那一截由熱能 kT 決定；溫度低，kT 小，這一截就變矮。所以低溫下同樣的開關比，用的電壓比較少。
 - level: 中
   scene: 某實驗室宣稱：新的閘極材料讓電晶體在室溫下，每 10 倍電流只要 45 mV；電子仍是靠熱翻過堤防。
@@ -65,10 +65,10 @@ measure:
   scene: 某元件在 300 K 量到每 10 倍電流要 70 mV。伺服器裡熱點約 360 K，閘極控制力不變。
   ask: 在熱點上，每 10 倍電流大約要幾 mV？
   options:
-  - 約 84 mV
-  - 約 70 mV
   - 約 58 mV
-  answer: 0
+  - 約 70 mV
+  - 約 84 mV
+  answer: 2
   unit: mV
   vars:
     T1:
@@ -88,9 +88,10 @@ measure:
       from: 情境
   calc: s0*T2/T1
   distractors:
+    0: M3
     1: M4
-    2: M3
   why: 牆跟著 kT 走，和絕對溫度成正比；控制力不變，量到的數字也跟著溫度放大：70 × 360 ÷ 300 = 84 mV。以為還是 70 mV，是把它當成固定的數；58 mV 是把比例倒過來乘。
+  order: fixed
 misconceptions:
 - id: M1
   text: 閘極材料夠好、電晶體夠小，每 10 倍電流要的電壓就能低於約 60 mV。

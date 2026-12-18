@@ -1,0 +1,17 @@
+{
+  "_meta": {"by": "sim:claude-solver-c"},
+  "LP-SEMI-0102.m2": {"answer": 0, "unit": "", "sure": "高", "issue": ""},
+  "LP-SEMI-0104.m0": {"answer": 0, "unit": "", "sure": "高", "issue": ""},
+  "LP-SEMI-0202.m0": {"answer": 2, "unit": "", "sure": "高", "issue": ""},
+  "LP-SEMI-0202.m1": {"answer": 1, "unit": "", "sure": "高", "issue": ""},
+  "LP-SEMI-0205.m0": {"answer": 0, "unit": "", "sure": "高", "issue": ""},
+  "LP-SEMI-0304.m2": {"answer": 0, "unit": "", "sure": "高", "issue": "丙沒寫「電流不變」，要自己補上負載電流不變的假設才能算出約 2.1 倍。"},
+  "LP-SEMI-0404.m2": {"answer": 2, "unit": "", "sure": "高", "issue": ""},
+  "LP-SEMI-0502.m0": {"answer": 600, "unit": "nm", "sure": "高", "issue": ""},
+  "LP-SEMI-0502.m1": {"answer": 1.29, "unit": "無", "sure": "高", "issue": ""},
+  "LP-SEMI-0504.m2": {"answer": 1, "unit": "", "sure": "高", "issue": ""},
+  "LP-SEMI-0604.m0": {"answer": 1, "unit": "", "sure": "高", "issue": "(0)(2) 都指退火爐 C、只有 (1) 指另一站，選項結構本身就暗示答案。"},
+  "LP-SEMI-0605.m2": {"answer": 0, "unit": "", "sure": "高", "issue": ""},
+  "LP-SEMI-0804.m2": {"answer": 0, "unit": "", "sure": "高", "issue": ""},
+  "LP-SEMI-0904.m2": {"answer": 0, "unit": "", "sure": "高", "issue": ""}
+}

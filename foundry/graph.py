@@ -947,10 +947,12 @@ SOLVE_GUIDE = """\
 def solve_items(hall: str, root: Path = ROOT, only: list[str] | None = None) -> list[dict]:
     """量測題拿掉正解、說明、算式、誘答標註：盲解用。題號＝學習點.m序號。"""
     out = []
+    ids = {o for o in only or [] if '.m' in o}            # 題號（LP-SEMI-0304.m2）：只重解改過的題
+    units = {o for o in only or [] if '.m' not in o}
     for lid, n in sorted(lps(hall, root).items()):
-        if only and n['unit'] not in only:
-            continue
         for k, it in enumerate(n.get('measure') or []):
+            if only and n['unit'] not in units and f'{lid}.m{k}' not in ids:
+                continue
             out.append({'id': f'{lid}.m{k}', 'lp': lid, 'level': it.get('level'), 'scene': it.get('scene', ''),
                         'ask': it.get('ask', ''), 'options': it.get('options') or [],
                         'unit': '' if it.get('options') else it.get('unit', '')})
@@ -979,14 +981,14 @@ def solve_packet(hall: str, root: Path = ROOT, only: list[str] | None = None, ou
     return '\n'.join(lines) + '\n'
 
 
-def solve_compare(hall: str, answers: dict, root: Path = ROOT, by: str = '') -> dict:
+def solve_compare(hall: str, answers: dict, root: Path = ROOT, by: str = '', only: list[str] | None = None) -> dict:
     """盲解的答案對正解：對不上、或解題的人說題目有問題的，列出來回頭改題（或送判準）。"""
     from . import calc
     mc = (spec(root).get('measure') or {})
     tol = mc.get('solve_rel', 0.10)                       # 頁面的填數字容許 ±10%
     nodes = lps(hall, root)
     rows = []
-    for x in solve_items(hall, root):
+    for x in solve_items(hall, root, only):
         it = nodes[x['lp']]['measure'][int(x['id'].rsplit('.m', 1)[1])]
         a = answers.get(x['id'])
         r = {'id': x['id'], 'level': x['level'], 'ask': x['ask']}
@@ -1016,7 +1018,7 @@ def solve_compare(hall: str, answers: dict, root: Path = ROOT, by: str = '') -> 
                 r['issue'] = a['issue'].strip()
         rows.append(r)
     c = Counter(r['result'] for r in rows)
-    return {'hall': hall, 'by': by, 'total': len(rows), 'counts': dict(c),
+    return {'hall': hall, 'by': by, 'only': list(only or []), 'total': len(rows), 'counts': dict(c),
             'mismatch': [r for r in rows if r['result'] == '不一致'],
             'issues': [r for r in rows if r.get('issue')],
             'missing': [r['id'] for r in rows if r['result'] == '沒答'], 'rows': rows}
@@ -1170,6 +1172,33 @@ def check_measures(hall: str, root: Path, nodes: dict, U: dict, cfg: dict) -> li
                     F('G13', 'info', f'題目字面像是用到 {tid}（程式比對字面）')
         for m in sorted(mids - used_m):
             out.append(_f('G12', 'info', lid, f'迷思 {m} 沒有對到任何誘答（填數字的題也會遇到，留著）'))
+    out += answer_spread(hall, nodes, mc)
+    return out
+
+
+def answer_spread(hall: str, nodes: dict, mc: dict) -> list[dict]:
+    """G14 答案位置：全館的選擇題，正解不能集中在同一個位置（只看位置就猜得中）。
+    甲乙丙找錯題另成一組（看的是錯句排在第幾句）；選項數不同的分開算。"""
+    sp_ = mc.get('answer_spread') or {}
+    groups = defaultdict(list)
+    for n in nodes.values():
+        for it in n.get('measure') or []:
+            opts = it.get('options') or []
+            if len(opts) < 2 or not isinstance(it.get('answer'), int):
+                continue
+            g = '甲乙丙找錯' if opts[:3] == ['甲', '乙', '丙'] else f'{len(opts)} 選 1'
+            groups[g].append(it['answer'])
+    out = []
+    for g, ans in sorted(groups.items()):
+        if len(ans) < sp_.get('min_items', 12):
+            continue
+        k = 3 if g == '甲乙丙找錯' else int(g.split()[0])
+        pos, c = Counter(ans).most_common(1)[0]
+        share = c / len(ans)
+        level = 'block' if share > sp_.get('block', 0.5) else 'warn' if share > 1 / k + sp_.get('warn_over', 0.09) else None
+        if level:
+            dist = '、'.join(f'第 {i + 1} 個 {Counter(ans)[i]}' for i in range(k))
+            out.append(_f('G14', level, hall, f'{g}共 {len(ans)} 題，正解在第 {pos + 1} 個的有 {c} 題（{share:.0%}；{dist}）：只看位置就猜得中，重排選項'))
     return out
 
 
@@ -1400,14 +1429,19 @@ def apply_rules(row: dict, rules: dict, nodes: dict | None = None, U: dict | Non
             continue
         if m.get('not_tool_target') and row['kind'] == '工具' and n.get('target') in m['not_tool_target']:
             continue
+        if m.get('not_target') and n.get('target') in m['not_target']:
+            continue                                       # 進這些驗收題型（判斷題、找錯題）的邊，工具與學習點都不歸這條規則
         if m.get('floor_ok') and not row['to'].startswith('LP-') and floor_check(row['to'], _ctry(cfg)):
             continue                                       # 超出或不保證地板的工具、起點不歸這條規則
         if isinstance(then, str):
             return r, then
         if 'same_unit' in then:
             other = nodes.get(row['to']) or {}
-            same = any(a.get('unit') == n.get('unit') for a in (starts_by_id(row['to']) or [])) if row['to'].startswith('ST-') \
-                else other.get('unit') == n.get('unit')
+            # 同一館、同一單元：起點別名記了館（量子館的 u2 和半導體館的 u2 不是同一個單元）
+            hall_of = row['from'].split('-')[1] if row['from'].startswith('LP-') else None
+            same = any(a.get('unit') == n.get('unit') and (hall_of is None or hall_code(a.get('hall', ''), ROOT) == hall_of)
+                       for a in (starts_by_id(row['to']) or [])) if row['to'].startswith('ST-') \
+                else other.get('unit') == n.get('unit') and row['to'].split('-')[1] == row['from'].split('-')[1]
             v = then['same_unit'] if same else then['other_unit']
             if v is None:                                  # 這種情況規則不判（送判準）
                 continue

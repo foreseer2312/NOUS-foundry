@@ -518,3 +518,37 @@ def test_candidate_rules_card_once_across_halls(sandbox):
     c = cards[0]
     graph.decide('quantum', 'graph-009', c, '對', '', 'Claude（代敬欽・嚴格）', 'internal', sandbox, '2026-12-18')
     assert {r['id']: r for r in graph.graph_rules(sandbox)['rules']}[c['graph_rule']]['status'] == '暫定'
+
+
+def test_answer_spread_blocks_position_bias(sandbox):
+    """G14：全館選擇題的正解都排在第一個 → 擋；原本的排法不擋。"""
+    assert not [x for x in graph.check('quantum', sandbox) if x['code'] == 'G14']
+    for p in sorted((sandbox / 'halls/quantum/graph').glob('LP-QC-*.yaml')):
+        n = yamlio.read(p)
+        for it in n.get('measure') or []:
+            opts = it.get('options') or []
+            if not opts or opts[:3] == ['甲', '乙', '丙']:
+                continue
+            a = it['answer']
+            order = [a] + [j for j in range(len(opts)) if j != a]
+            it['options'] = [opts[j] for j in order]
+            it['distractors'] = {order.index(int(k)): v for k, v in (it.get('distractors') or {}).items()}
+            it['answer'] = 0
+        yamlio.write(p, n)
+    f = [x for x in graph.check('quantum', sandbox) if x['code'] == 'G14']
+    assert f and f[0]['level'] == 'block' and '第 1 個' in f[0]['msg']
+
+
+def test_start_same_unit_needs_same_hall_and_not_target():
+    """起點的「同單元」要同一館（量子館 u2 ≠ 半導體館 u2）；not_target 排除進判斷題、找錯題的所有邊。"""
+    nodes = graph.lps('semi')
+    fake = {'rules': [{'id': 'X', 'status': '確認', 'match': {'kind': '起點'}, 'then': {'same_unit': '有', 'other_unit': '沒有'}}]}
+    other_hall = {'from': 'LP-SEMI-0302', 'to': 'ST-0003', 'kind': '起點', 'draft': '有', 'rebuild': '沒有'}
+    own = {'from': 'LP-SEMI-0302', 'to': 'ST-0013', 'kind': '起點', 'draft': '有', 'rebuild': '沒有'}
+    assert graph.apply_rules(other_hall, fake, nodes)[1] == '沒有'
+    assert graph.apply_rules(own, fake, nodes)[1] == '有'
+    soft = {'rules': [{'id': 'Y', 'status': '確認', 'match': {'pair': ['軟', '沒有'], 'not_target': ['C', 'D']}, 'then': '軟'}]}
+    into_d = {'from': 'LP-SEMI-0605', 'to': 'LP-SEMI-0601', 'kind': '先備', 'draft': '軟', 'rebuild': '沒有'}
+    into_b = {'from': 'LP-SEMI-0603', 'to': 'LP-SEMI-0601', 'kind': '先備', 'draft': '軟', 'rebuild': '沒有'}
+    assert graph.apply_rules(into_d, soft, nodes) is None
+    assert graph.apply_rules(into_b, soft, nodes)[1] == '軟'

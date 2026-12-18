@@ -1,0 +1,722 @@
+{
+ "LP-SEMI-0101.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0101.m1": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0101.m2": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0102.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0102.m1": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0102.m2": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": "題幹問「錯在哪裡」已預設推論有錯，選項 (2)「沒有錯」直接被題幹排除，實際只剩兩個選項二選一。"
+ },
+ "LP-SEMI-0103.m0": {
+  "answer": 3e+23,
+  "unit": "個",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0103.m1": {
+  "answer": 4.99e+20,
+  "unit": "個",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0103.m2": {
+  "answer": 1.25e+25,
+  "unit": "個",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0104.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "中",
+  "issue": "題目沒給「雜質要比摻雜少幾倍才能用」的門檻（同一組 m2 有給 10 倍），乙的雜質只比摻雜少 2 倍算不算能用，要靠題目以外的判斷標準。"
+ },
+ "LP-SEMI-0104.m1": {
+  "answer": 60,
+  "unit": "倍",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0104.m2": {
+  "answer": 1,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0105.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0105.m1": {
+  "answer": 6e+20,
+  "unit": "個",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0105.m2": {
+  "answer": 2,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0201.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0201.m1": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0201.m2": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0202.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0202.m1": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0202.m2": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0203.m0": {
+  "answer": 80,
+  "unit": "W",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0203.m1": {
+  "answer": 21.1,
+  "unit": "W",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0203.m2": {
+  "answer": 40.6,
+  "unit": "W",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0204.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0204.m1": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0204.m2": {
+  "answer": 1,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0205.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": "「一次切換」若讀成一次完整的充放電、或只算 0→1 時從電源拿的能量，CV² 也說得通，選項 (1) 不算全錯；要靠頁面「每次切換 ½CV²」的約定才判得出 (0)。"
+ },
+ "LP-SEMI-0205.m1": {
+  "answer": 24,
+  "unit": "W",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0205.m2": {
+  "answer": 2,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0301.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0301.m1": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0301.m2": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0302.m0": {
+  "answer": 0.228,
+  "unit": "W",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0302.m1": {
+  "answer": 75.2,
+  "unit": "°C",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0302.m2": {
+  "answer": 143,
+  "unit": "mA",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0303.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0303.m1": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0303.m2": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0304.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0304.m1": {
+  "answer": 1,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0304.m2": {
+  "answer": 2,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0401.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0401.m1": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0401.m2": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0402.m0": {
+  "answer": 178.5,
+  "unit": "mV",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0402.m1": {
+  "answer": 347,
+  "unit": "mV",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0402.m2": {
+  "answer": 122.6,
+  "unit": "mV",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0403.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0403.m1": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0403.m2": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0404.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0404.m1": {
+  "answer": 400,
+  "unit": "mV",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0404.m2": {
+  "answer": 2,
+  "unit": "",
+  "sure": "高",
+  "issue": "丙沒寫溫度和開關比；若讀成 280 K、開關比 10⁵，450 − 5 × 55.5 ≈ 172 mV，丙其實站得住，三句就都對了，要預設丙接續乙的 10⁶ 才判得出丙錯。"
+ },
+ "LP-SEMI-0501.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0501.m1": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0501.m2": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0502.m0": {
+  "answer": 600,
+  "unit": "nm",
+  "sure": "中",
+  "issue": "沒寫光垂直打進光罩（0501.m2 有寫）；若照 k₁ 公式取下限 0.25、或用斜射照明，最小週期是 λ/(2NA) = 300 nm，兩種讀法答案差一倍。"
+ },
+ "LP-SEMI-0502.m1": {
+  "answer": 1.45,
+  "unit": "無",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0502.m2": {
+  "answer": 10,
+  "unit": "nm",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0503.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0503.m1": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0503.m2": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0504.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0504.m1": {
+  "answer": 40,
+  "unit": "nm",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0504.m2": {
+  "answer": 2,
+  "unit": "",
+  "sure": "高",
+  "issue": "甲說最小週期約 250 nm，乙卻說半間距 75 nm（週期 150 nm，比 250 nm 還小），甲乙彼此矛盾；不知道 k₁ < 0.5 要靠斜射照明等技巧的學生，會覺得甲或乙也站不住。"
+ },
+ "LP-SEMI-0601.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0601.m1": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0601.m2": {
+  "answer": 1.8,
+  "unit": "倍",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0602.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0602.m1": {
+  "answer": 2,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0602.m2": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0603.m0": {
+  "answer": 0.2,
+  "unit": "Ω·cm",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0603.m1": {
+  "answer": 0.651,
+  "unit": "Ω·cm",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0603.m2": {
+  "answer": 1.3e+16,
+  "unit": "cm⁻³",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0604.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "中",
+  "issue": "題目沒給其他站的資料，「是不是最該先查」沒有比較對象；偏高批全走過、正常批只一半走過，退火爐 3 號仍有嫌疑（例如時好時壞），(0) 直接說「不是」講得太滿。"
+ },
+ "LP-SEMI-0604.m1": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0604.m2": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0605.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0605.m1": {
+  "answer": 71.4,
+  "unit": "%",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0605.m2": {
+  "answer": 2,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0701.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0701.m1": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0701.m2": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0702.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0702.m1": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0702.m2": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0703.m0": {
+  "answer": 0.7,
+  "unit": "mtorr/分鐘",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0703.m1": {
+  "answer": 0.8,
+  "unit": "mtorr/分鐘",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0703.m2": {
+  "answer": 0.4,
+  "unit": "mtorr/分鐘",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0704.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0704.m1": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0704.m2": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0705.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0705.m1": {
+  "answer": 0.5,
+  "unit": "mtorr/分鐘",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0705.m2": {
+  "answer": 2,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0801.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0801.m1": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0801.m2": {
+  "answer": 1,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0802.m0": {
+  "answer": 6,
+  "unit": "μm",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0802.m1": {
+  "answer": 13.5,
+  "unit": "μm",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0802.m2": {
+  "answer": 12.1,
+  "unit": "mm",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0803.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0803.m1": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0803.m2": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0804.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0804.m1": {
+  "answer": 9.5,
+  "unit": "μm",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0804.m2": {
+  "answer": 2,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0901.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0901.m1": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0901.m2": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0902.m0": {
+  "answer": 81.9,
+  "unit": "%",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0902.m1": {
+  "answer": 76.3,
+  "unit": "%",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0902.m2": {
+  "answer": 13.8,
+  "unit": "%",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0903.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0903.m1": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0903.m2": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0904.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0904.m1": {
+  "answer": 25,
+  "unit": "%",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-0904.m2": {
+  "answer": 2,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ }
+}
