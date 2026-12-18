@@ -1642,6 +1642,21 @@ def _proof_html(du: dict, paths: list[str]) -> str:
     return ''.join(out)
 
 
+def _rep_html(n: dict) -> str:
+    """只由標準版驗收的點：卡上用量測題當代表題（標準版的題是計分題，不進公開庫、不印在卡上）。"""
+    import html as H
+    if (n.get('proof') or []) or not n.get('std'):
+        return ''
+    out = [f'<p>（頁面沒有這個點的驗收題；隔天驗收的標準版在 {H.escape("、".join(n["std"]))} 驗。下面是量同一件事的題，當作驗收題看。）</p>']
+    for it in n.get('measure') or []:
+        opts = ''.join(f'<li>{"<b>" if i == it.get("answer") else ""}{H.escape(str(o))}{"（答案）</b>" if i == it.get("answer") else ""}</li>'
+                       for i, o in enumerate(it.get('options') or []))
+        ans = '' if opts else f'<br>答案：{H.escape(str(it.get("answer")))} {H.escape(it.get("unit", ""))}'
+        out.append(f'<div class="quote"><b>代表題（{H.escape(str(it.get("level")))}）</b>：{H.escape((it.get("scene", "") + " " + it.get("ask", "")).strip())}'
+                   + (f'<ul>{opts}</ul>' if opts else '') + ans + f'<br>說明：{H.escape(it.get("why", ""))}</div>')
+    return ''.join(out)
+
+
 def edge_cards(hall: str, cmp: dict, root: Path = ROOT) -> list[dict]:
     """送判準的邊 → 判準卡（領域專家，三選一：硬／軟／沒有關係）。兩方看法不標誰畫的，模擬專家盲答時才不會偏向哪一家。"""
     import html as H
@@ -1652,7 +1667,7 @@ def edge_cards(hall: str, cmp: dict, root: Path = ROOT) -> list[dict]:
         du = U[n['unit']]
         views = sorted([(r['draft'], r['draft_why']), (r['rebuild'], r['rebuild_why'])], key=lambda v: '硬軟有沒有'.find(v[0][0]))
         say = lambda v: {'硬': '硬先備', '軟': '軟先備', '沒有': '沒有關係'}.get(v[0], v[0]) + (f'：{v[1]}' if v[1] else '')
-        ctx = (f'<p>學習點：<b>{H.escape(n["name"])}</b>（{n["type"]}）</p>' + _proof_html(du, n.get('proof') or [])
+        ctx = (f'<p>學習點：<b>{H.escape(n["name"])}</b>（{n["type"]}）</p>' + _proof_html(du, n.get('proof') or []) + _rep_html(n)
                + f'<p>要判的邊：{H.escape(_name(r["to"], nodes, root))} → {H.escape(r["from"])}</p>'
                + f'<ul><li>看法 1　{H.escape(say(views[0]))}</li><li>看法 2　{H.escape(say(views[1]))}</li></ul>')
         what = _name(r['to'], nodes, root).split(' ', 1)[-1] if not r['to'].startswith('LP-') else nodes[r['to']]['name']
@@ -1683,7 +1698,7 @@ def proposal_cards(hall: str, root: Path = ROOT) -> list[dict]:
         views = [(now, now_why)] + [(w, (p.get('views') or {}).get(w, p['why'])) for w in want if w != now]   # views：卡上每個看法的理由（不寫就用 why）
         views.sort(key=lambda v: '硬軟無'.find(v[0]))
         say = lambda v: {'硬': '硬先備', '軟': '軟先備', '無': '沒有關係'}[v[0]] + (f'：{v[1]}' if v[1] else '')
-        ctx = (f'<p>學習點：<b>{H.escape(n["name"])}</b>（{n["type"]}）</p>' + _proof_html(du, n.get('proof') or [])
+        ctx = (f'<p>學習點：<b>{H.escape(n["name"])}</b>（{n["type"]}）</p>' + _proof_html(du, n.get('proof') or []) + _rep_html(n)
                + f'<p>要判的邊：{H.escape(_name(p["to"], nodes, root))} → {H.escape(p["from"])}</p>'
                + '<ul>' + ''.join(f'<li>看法 {k}　{H.escape(say(v))}</li>' for k, v in enumerate(views, 1)) + '</ul>')
         what = _name(p['to'], nodes, root).split(' ', 1)[-1] if not p['to'].startswith('LP-') else nodes[p['to']]['name']

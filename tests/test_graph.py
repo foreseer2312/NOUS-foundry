@@ -631,3 +631,11 @@ def test_rule_min_versions_skips_single_version_nodes():
     assert apply_rules(row, rules, one) is None
     std = {'LP-A-0001': {'proof': [], 'std': ['u0.B#c1']}, 'LP-A-0002': {'proof': ['a', 'b']}}
     assert apply_rules(row, rules, std)[1] == '軟'
+
+
+def test_cards_show_representative_items_for_std_only_points(sandbox):
+    """只由標準版驗收的點：卡上用量測題當代表題；有頁面驗收題的點不加。"""
+    nodes = graph.lps('quantum', sandbox)
+    h = graph._rep_html(nodes['LP-QC-0105'])
+    assert '代表題（易）' in h and 'u0.B#c2' in h and '（答案）' in h and '答案：9 倍' in h
+    assert graph._rep_html(nodes['LP-QC-0102']) == ''
