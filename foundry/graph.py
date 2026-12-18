@@ -525,6 +525,102 @@ def gaps(hall: str, root: Path = ROOT, code: str = 'tw', nodes: dict | None = No
     return rows
 
 
+# ---------- 標準版（隔天驗收）對應 ----------
+STD_SLOTS = {'numeric': 'cells', 'find_fix': 'find／fix', 'classify': 'cards', 'multi_select': 'statements'}
+
+
+def std_map(hall: str, root: Path = ROOT) -> dict:
+    """halls/<館>/graph/std.yaml：標準版每一件事、每一格驗哪些學習點（只有結構，沒有題目與答案）。"""
+    return yamlio.read(root / 'halls' / hall / 'graph' / 'std.yaml', {}) or {}
+
+
+def std_slots(m: dict) -> dict[str, list[str]]:
+    """格的代號 → 學習點。數字題 u5.B#c1；找錯 u5.D#find、u5.D#fix；分類 u5.C#cards；多選 u3.A#statements。"""
+    return {f'{ev}#{sid}': list(x.get('lp') or []) for ev, e in (m.get('events') or {}).items()
+            for sid, x in (e.get('slots') or {}).items()}
+
+
+def _std_load(src: Path) -> dict:
+    t = src.read_text(encoding='utf-8')
+    i = t.index('=', t.index('window.EU_'))
+    return json.loads(t[i + 1:].strip().rstrip(';'))
+
+
+def build_std_map(hall: str, src: Path, root: Path = ROOT, at: str | None = None) -> dict:
+    """從原型的標準版檔（window.EU_…_STD = {…};）抽出結構，寫成 std.yaml：每件事的格式、幾版、每一格驗哪些學習點。
+    不寫題目、答案、誘答、容許誤差與錯誤類型（標準版是計分題，不進公開庫）。
+    同一格在各版驗的學習點要一樣；不一樣就列在 conflicts，不寫檔。"""
+    D = _std_load(Path(src))
+    events, conflicts = {}, []
+    for ev in sorted(D):
+        e = D[ev]
+        fmt = e.get('eu_format')
+        if fmt not in STD_SLOTS:
+            conflicts.append(f'{ev}：不認得的格式 {fmt}')
+            continue
+        seen: dict[str, list] = {}
+        for v in e.get('versions') or []:
+            if fmt == 'numeric':
+                got = {c['id']: c.get('lp') or [] for c in v.get('cells') or []}
+            elif fmt == 'find_fix':
+                got = {'find': v.get('find_lp') or [], 'fix': (v.get('fix') or {}).get('lp') or []}
+            elif fmt == 'classify':
+                got = {'cards': sorted({x for c in v.get('cards') or [] for x in c.get('lp') or []})}
+            else:
+                got = {'statements': sorted({x for c in v.get('statements') or [] for x in c.get('lp') or []})}
+            for sid, lp in got.items():
+                lp = sorted(set(lp))
+                if sid in seen and seen[sid] != lp:
+                    conflicts.append(f'{ev}#{sid}：{v.get("version_id")} 驗 {"、".join(lp) or "（沒有）"}，前面的版驗 {"、".join(seen[sid])}')
+                seen.setdefault(sid, lp)
+        events[ev] = {'format': fmt, 'unit': e.get('unit'), 'target': e.get('target'),
+                      'versions': len(e.get('versions') or []), 'lp': sorted(set(e.get('lp') or [])),
+                      'slots': {sid: {'lp': lp} for sid, lp in seen.items()}}
+    out = {'hall': hall, 'note': '標準版（隔天驗收）的結構：每件事有幾版、每一格驗哪些學習點。題目與答案只在原型，不進公開庫。',
+           'built_at': at or dt.date.today().isoformat(), 'events': events}
+    if not conflicts:
+        yamlio.write(root / 'halls' / hall / 'graph' / 'std.yaml', out)
+    return {'events': len(events), 'slots': sum(len(e['slots']) for e in events.values()), 'conflicts': conflicts}
+
+
+def check_std(hall: str, nodes: dict, root: Path = ROOT) -> list[dict]:
+    """G16 標準版對應：學習點的 std 和 std.yaml 兩邊要對得上；缺驗收清單裡標了 covered_by 的格要存在。"""
+    m = std_map(hall, root)
+    out: list[dict] = []
+    if not m:
+        for lid, n in nodes.items():
+            if n.get('std'):
+                out.append(_f('G16', 'block', lid, '寫了標準版的格，但這一館還沒有 std.yaml'))
+        return out
+    slots = std_slots(m)
+    for lid, n in nodes.items():
+        for ref in n.get('std') or []:
+            if ref not in slots:
+                out.append(_f('G16', 'block', lid, f'標準版沒有 {ref} 這一格'))
+            elif lid not in slots[ref]:
+                out.append(_f('G16', 'block', lid, f'{ref} 在標準版裡驗的是 {"、".join(slots[ref]) or "（沒有）"}，不是這個學習點'))
+        if not n.get('proof') and n.get('std'):
+            out.append(_f('G16', 'info', lid, '只有標準版驗收（頁面上的練習版沒有對到這個學習點）'))
+    for ref, lp in slots.items():
+        if not lp:
+            out.append(_f('G16', 'block', ref, '這一格沒有標學習點'))
+        for x in lp:
+            if x not in nodes:
+                out.append(_f('G16', 'block', ref, f'標的學習點 {x} 不存在'))
+            elif ref not in (nodes[x].get('std') or []):
+                out.append(_f('G16', 'block', x, f'標準版 {ref} 驗這個學習點，但學習點的 std 沒有寫'))
+    for ev, e in (m.get('events') or {}).items():
+        union = sorted({x for s in (e.get('slots') or {}).values() for x in s.get('lp') or []})
+        if union != sorted(e.get('lp') or []):
+            out.append(_f('G16', 'warn', ev, f'整件事標的學習點（{"、".join(e.get("lp") or [])}）和各格合起來（{"、".join(union)}）不一樣'))
+    miss = (yamlio.read(root / 'halls' / hall / 'graph' / 'missing.yaml', {}) or {}).get('items', [])
+    for i, it in enumerate(miss):
+        for ref in it.get('covered_by') or []:
+            if ref not in slots:
+                out.append(_f('G16', 'block', f'missing[{i}]', f'covered_by 寫的 {ref} 不在標準版'))
+    return out
+
+
 # ---------- 審核：程式檢查 ----------
 def _f(code: str, level: str, where: str, msg: str, **kw) -> dict:
     return {'code': code, 'level': level, 'where': where, 'msg': msg, **kw}
@@ -617,7 +713,7 @@ def check(hall: str, root: Path = ROOT, code: str = 'tw') -> list[dict]:
         miss = []
         if n.get('type') not in cfg['spec']['types']:
             miss.append('類型')
-        if not n.get('proof'):
+        if not n.get('proof') and not n.get('std'):
             miss.append('驗收題')
         levels = {m.get('level') for m in n.get('measure') or []}
         if not set(cfg['spec']['measure_levels']) <= levels:
@@ -727,6 +823,7 @@ def check(hall: str, root: Path = ROOT, code: str = 'tw') -> list[dict]:
                 out.append(_f('G10', 'info', lid, '兩版驗收用到的工具不一樣：第一版 ' + ('、'.join(sorted(a)) or '無')
                               + '；第二版 ' + ('、'.join(sorted(b)) or '無')))
     out += start_leak(hall, root, st)
+    out += check_std(hall, nodes, root)
     out += check_measures(hall, root, nodes, U, cfg)
     return out
 
@@ -1177,7 +1274,7 @@ def check_measures(hall: str, root: Path, nodes: dict, U: dict, cfg: dict) -> li
 
 
 def answer_spread(hall: str, nodes: dict, mc: dict) -> list[dict]:
-    """G14 答案位置：全館的選擇題，正解不能集中在同一個位置（只看位置就猜得中）。
+    """G15 答案位置：全館的選擇題，正解不能集中在同一個位置（只看位置就猜得中）。
     甲乙丙找錯題另成一組（看的是錯句排在第幾句）；選項數不同的分開算。"""
     sp_ = mc.get('answer_spread') or {}
     groups = defaultdict(list)
@@ -1198,7 +1295,7 @@ def answer_spread(hall: str, nodes: dict, mc: dict) -> list[dict]:
         level = 'block' if share > sp_.get('block', 0.5) else 'warn' if share > 1 / k + sp_.get('warn_over', 0.09) else None
         if level:
             dist = '、'.join(f'第 {i + 1} 個 {Counter(ans)[i]}' for i in range(k))
-            out.append(_f('G14', level, hall, f'{g}共 {len(ans)} 題，正解在第 {pos + 1} 個的有 {c} 題（{share:.0%}；{dist}）：只看位置就猜得中，重排選項'))
+            out.append(_f('G15', level, hall, f'{g}共 {len(ans)} 題，正解在第 {pos + 1} 個的有 {c} 題（{share:.0%}；{dist}）：只看位置就猜得中，重排選項'))
     return out
 
 
@@ -1837,7 +1934,8 @@ def metrics(hall: str, cmp: dict, root: Path = ROOT, batches: list[str] | None =
     return {'hall': hall, 'lps': len(nodes),
             'by_type': {t: sum(1 for n in nodes.values() if n.get('type') == t) for t in ('概念點', '能力指標')},
             'node_status': dict(Counter(n.get('status') for n in nodes.values())),
-            'missing_proofs': len(miss),
+            'missing_proofs': sum(1 for x in miss if not x.get('covered_by')),
+            'missing_covered': sum(1 for x in miss if x.get('covered_by')),
             'first': _route_block(first) if first else None, 'now': _route_block(cmp),
             'rules': {r['id']: r.get('status') for r in rl.get('rules') or []},
             'cards': len(cards), 'seconds': expert.estimate_seconds(cards, root) if cards else 0, 'gaps': gp,

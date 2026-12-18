@@ -436,6 +436,15 @@ def cmd_graph(args):
         print(graph.rebuild(h, ROOT))
     elif a == 'snapshot':
         print(graph.snapshot(h, ROOT))
+    elif a == 'stdmap':
+        if not args.file:
+            print('stdmap 要用 --file 指定原型的標準版檔（例：fab/eu/standard.js）')
+            return 1
+        r = graph.build_std_map(h, Path(args.file), ROOT)
+        print(f'標準版對應：{r["events"]} 件事、{r["slots"]} 格' + ('；已寫入 std.yaml' if not r['conflicts'] else '；有衝突，沒有寫檔'))
+        for c in r['conflicts']:
+            print('  ' + c)
+        return 1 if r['conflicts'] else 0
     elif a == 'spec':
         d = ROOT / 'graph' / 'runs' / h / 'spec'
         d.mkdir(parents=True, exist_ok=True)
@@ -607,9 +616,9 @@ def main(argv=None):
     s = sub.add_parser('rollback', help='一鍵退版'); s.add_argument('hall'); s.add_argument('--to'); s.set_defaults(fn=cmd_rollback)
     s = sub.add_parser('report', help='儀表板'); s.add_argument('--out', default=str(ROOT / 'dist' / 'report.html')); s.set_defaults(fn=cmd_report)
     s = sub.add_parser('graph', help='知識圖譜：工具與起點、起草骨架、程式檢查、獨立重建、比對分流、缺口、模擬作答回存')
-    s.add_argument('action', choices=['tools', 'starts', 'skeleton', 'check', 'rebuild', 'snapshot', 'spec', 'compare', 'gaps', 'cards', 'propose', 'panel', 'settle', 'report', 'solve', 'toolcheck', 'export'])
+    s.add_argument('action', choices=['tools', 'starts', 'skeleton', 'check', 'rebuild', 'snapshot', 'spec', 'compare', 'gaps', 'cards', 'propose', 'panel', 'settle', 'report', 'solve', 'toolcheck', 'export', 'stdmap'])
     s.add_argument('batches', nargs='*', help='panel／report：判準卡批次（例：graph-001 graph-002）；propose、cards：新批次代號（預設下一個 graph-00N）；spec：單元（例：u4 u7，預設全部）；solve：單元或題號（例：u4 LP-SEMI-0304.m2）')
-    s.add_argument('--hall'); s.add_argument('--file', help='compare：重建結果檔（預設最新一份）'); s.add_argument('--json')
+    s.add_argument('--hall'); s.add_argument('--file', help='compare：重建結果檔（預設最新一份）；stdmap：原型的標準版檔'); s.add_argument('--json')
     s.add_argument('--internal', action='store_true', help='panel：意見不一的卡寫成內部裁決批次')
     s.add_argument('-v', '--verbose', action='store_true'); s.set_defaults(fn=cmd_graph)
     args = ap.parse_args(argv)

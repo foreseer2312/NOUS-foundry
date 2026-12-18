@@ -48,7 +48,7 @@ measure:
   hint_words: [提示, 公式是, 先算出, 記得用]
   calc_tools: {exp: TL-0005, ln: TL-0004, log: TL-0004, log10: TL-0004, sqrt: TL-0003}
   similar_to_proof: 0.75       # 題目和驗收題相似度超過這個值 → 擋（驗收題留給隔天）
-  answer_spread: {min_items: 12, block: 0.5, warn_over: 0.09}   # G14：全館選擇題正解集中在同一位置的比例；超過 block 擋，比均勻高 warn_over 提醒；暫定
+  answer_spread: {min_items: 12, block: 0.5, warn_over: 0.09}   # G15：全館選擇題正解集中在同一位置的比例；超過 block 擋，比均勻高 warn_over 提醒；暫定
 
 floor:
   default: 10            # 程度地板：高一（年級）；國家設定檔寫各概念的年級

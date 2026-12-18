@@ -521,8 +521,8 @@ def test_candidate_rules_card_once_across_halls(sandbox):
 
 
 def test_answer_spread_blocks_position_bias(sandbox):
-    """G14：全館選擇題的正解都排在第一個 → 擋；原本的排法不擋。"""
-    assert not [x for x in graph.check('quantum', sandbox) if x['code'] == 'G14']
+    """G15：全館選擇題的正解都排在第一個 → 擋；原本的排法不擋。"""
+    assert not [x for x in graph.check('quantum', sandbox) if x['code'] == 'G15']
     for p in sorted((sandbox / 'halls/quantum/graph').glob('LP-QC-*.yaml')):
         n = yamlio.read(p)
         for it in n.get('measure') or []:
@@ -535,7 +535,7 @@ def test_answer_spread_blocks_position_bias(sandbox):
             it['distractors'] = {order.index(int(k)): v for k, v in (it.get('distractors') or {}).items()}
             it['answer'] = 0
         yamlio.write(p, n)
-    f = [x for x in graph.check('quantum', sandbox) if x['code'] == 'G14']
+    f = [x for x in graph.check('quantum', sandbox) if x['code'] == 'G15']
     assert f and f[0]['level'] == 'block' and '第 1 個' in f[0]['msg']
 
 
@@ -552,3 +552,56 @@ def test_start_same_unit_needs_same_hall_and_not_target():
     into_b = {'from': 'LP-SEMI-0603', 'to': 'LP-SEMI-0601', 'kind': '先備', 'draft': '軟', 'rebuild': '沒有'}
     assert graph.apply_rules(into_d, soft, nodes) is None
     assert graph.apply_rules(into_b, soft, nodes)[1] == '軟'
+
+
+def test_std_map_structure_only_and_both_ways(sandbox, tmp_path):
+    """G16：std.yaml 只有結構（不帶題目、答案）；學習點的 std 和標準版的格兩邊要對得上；各版同一格驗的學習點要一樣。"""
+    g = sandbox / 'halls/semi/graph'
+    (g / 'std.yaml').unlink(missing_ok=True)
+    for p in g.glob('LP-SEMI-*.yaml'):
+        n = yamlio.read(p)
+        if n.pop('std', None) is not None:
+            yamlio.write(p, n)
+    miss = yamlio.read(g / 'missing.yaml')
+    for it in miss['items']:
+        it.pop('covered_by', None)
+    yamlio.write(g / 'missing.yaml', miss)
+
+    def ver(i, c1_lp):
+        return {'version_id': f'u5B-v{i}', 'stem': '祕密題幹 4,321', 'cells': [
+            {'id': 'c1', 'prompt': '祕密小題', 'answer': 98765.4, 'tol': 0.05, 'lp': c1_lp, 'traps': [{'label': 'x', 'value': 11111}]},
+            {'id': 'c2', 'prompt': '祕密小題二', 'answer': 0.83, 'tol': 0.05, 'lp': ['LP-SEMI-0603'], 'traps': []}]}
+    std = {'u5.B': {'eu_format': 'numeric', 'unit': 'u5', 'target': 'B', 'lp': ['LP-SEMI-0603'],
+                    'versions': [ver(1, ['LP-SEMI-0603']), ver(2, ['LP-SEMI-0603'])]},
+           'u5.D': {'eu_format': 'find_fix', 'unit': 'u5', 'target': 'D', 'lp': ['LP-SEMI-0603', 'LP-SEMI-0605'],
+                    'versions': [{'version_id': 'u5D-v1', 'find_lp': ['LP-SEMI-0605'], 'sentences': [{'id': 's1', 'text': '祕密句子', 'truth': False}],
+                                  'fix': {'prompt': '祕密修正', 'value': 777.7, 'lp': ['LP-SEMI-0603'], 'traps': []}}]}}
+    src = tmp_path / 'standard.js'
+    src.write_text('/* x */\nwindow.EU_FAB_STD = ' + json.dumps(std, ensure_ascii=False) + ';\n', encoding='utf-8')
+    r = graph.build_std_map('semi', src, sandbox, at='2026-12-18')
+    assert r == {'events': 2, 'slots': 4, 'conflicts': []}
+    text = (g / 'std.yaml').read_text(encoding='utf-8')
+    for secret in ('祕密', '98765', '11111', '777.7', '0.83', 'tol', 'traps'):
+        assert secret not in text
+    assert graph.std_slots(graph.std_map('semi', sandbox))['u5.D#find'] == ['LP-SEMI-0605']
+    # 學習點沒寫 std → 擋
+    f = [x for x in graph.check('semi', sandbox) if x['code'] == 'G16' and x['level'] == 'block']
+    assert {x['where'] for x in f} == {'LP-SEMI-0603', 'LP-SEMI-0605'}
+    for lid, refs in {'LP-SEMI-0603': ['u5.B#c1', 'u5.B#c2', 'u5.D#fix'], 'LP-SEMI-0605': ['u5.D#find']}.items():
+        n = yamlio.read(g / f'{lid}.yaml'); n['std'] = refs; yamlio.write(g / f'{lid}.yaml', n)
+    assert not [x for x in graph.check('semi', sandbox) if x['code'] == 'G16' and x['level'] != 'info']
+    # 寫錯格、指到別的學習點的格 → 擋
+    n = yamlio.read(g / 'LP-SEMI-0605.yaml'); n['std'] = ['u5.D#find', 'u5.B#c9', 'u5.B#c1']; yamlio.write(g / 'LP-SEMI-0605.yaml', n)
+    msgs = [x['msg'] for x in graph.check('semi', sandbox) if x['code'] == 'G16' and x['level'] == 'block']
+    assert any('沒有 u5.B#c9' in m for m in msgs) and any('u5.B#c1 在標準版裡驗的是 LP-SEMI-0603' in m for m in msgs)
+    # 缺驗收清單 covered_by 指到不存在的格 → 擋
+    miss['items'][0]['covered_by'] = ['u0.B#c1']
+    yamlio.write(g / 'missing.yaml', miss)
+    assert any(x['where'] == 'missing[0]' for x in graph.check('semi', sandbox) if x['code'] == 'G16')
+    # 各版同一格驗的學習點不一樣 → 不寫檔
+    std['u5.B']['versions'][1] = ver(2, ['LP-SEMI-0602'])
+    src.write_text('window.EU_FAB_STD = ' + json.dumps(std, ensure_ascii=False) + ';', encoding='utf-8')
+    before = (g / 'std.yaml').read_text(encoding='utf-8')
+    r = graph.build_std_map('semi', src, sandbox)
+    assert r['conflicts'] and 'u5.B#c1' in r['conflicts'][0]
+    assert (g / 'std.yaml').read_text(encoding='utf-8') == before
