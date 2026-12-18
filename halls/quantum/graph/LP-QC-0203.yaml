@@ -38,8 +38,8 @@ measure:
   ask: 電容改成 120 fF，EC／h 約變成多少？
   options:
   - 約 161 MHz
-  - 約 363 MHz
   - 還是 242 MHz
+  - 約 363 MHz
   answer: 0
   unit: MHz
   vars:
@@ -61,9 +61,10 @@ measure:
       from: 情境
   calc: EC0 * C0 / C
   distractors:
-    1: M1
-    2: M2
+    1: M2
+    2: M1
   why: EC 和電容成反比：電容變 1.5 倍，EC 變成原來的 1 ÷ 1.5，242 ÷ 1.5 ≈ 161 MHz（用 19.4 ÷ 120 ≈ 0.162 GHz 也一樣）。363 是當成正比；EC 由電容決定，換電容一定會變。
+  order: fixed
 - level: 中
   scene: 想讓一顆量子位元的 EC／h 做到 280 MHz。EC／h（GHz）≈ 19.4 ÷ C（fF）。
   ask: 電容要做成約幾 fF？

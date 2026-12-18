@@ -36,9 +36,9 @@ measure:
   ask: 其中 820 次量到 1。還在 1 的機率約是多少？
   options:
   - 約 18%
-  - 約 100%
   - 約 82%
-  answer: 2
+  - 約 100%
+  answer: 1
   unit: '%'
   vars:
     Ntot:
@@ -60,8 +60,9 @@ measure:
   calc: k/Ntot
   distractors:
     0: 算錯
-    1: M1
+    2: M1
   why: 機率是很多次裡量到 1 的比例：820 ÷ 1,000 = 82%。18% 算成了量到 0 的比例；100% 是以為只要量到過 1，就代表一定在 1。
+  order: fixed
 - level: 中
   scene: 推到 1、等一段時間，只量一次，結果是 0。
   ask: 有人據此說：「這顆的 T1 很短。」這樣判斷可以嗎？

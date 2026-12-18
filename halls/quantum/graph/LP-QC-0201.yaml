@@ -49,9 +49,9 @@ measure:
   ask: B 的 0 和 1 兩階的能量差，是 A 的幾倍？
   options:
   - 0.8 倍
-  - 1.56 倍
   - 1.25 倍
-  answer: 2
+  - 1.56 倍
+  answer: 1
   unit: 倍
   vars:
     fA:
@@ -71,8 +71,9 @@ measure:
   calc: fB / fA
   distractors:
     0: M2
-    1: M3
+    2: M3
   why: 能階差 E = h × f，和頻率成正比：6.0 ÷ 4.8 = 1.25 倍。0.8 倍是當成反比；1.56 倍是多取了平方。
+  order: fixed
 - level: 難
   scene: 晶片上有兩顆量子位元：A 的頻率是 4.6 GHz，B 的是 5.5 GHz。
   ask: 對 A 送 5.5 GHz 的微波，A 會從 0 被推到 1 嗎？

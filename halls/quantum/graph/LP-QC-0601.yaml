@@ -41,10 +41,10 @@ measure:
   scene: 一顆量子位元的 T1 是 50 μs。
   ask: 推到 1 之後等 100 μs，還留在 1 的機率約多少？
   options:
-  - 約 25%
   - 約 0%
   - 約 14%
-  answer: 2
+  - 約 25%
+  answer: 1
   unit: '%'
   vars:
     T1:
@@ -61,17 +61,18 @@ measure:
       from: 情境
   calc: exp(-t/T1)
   distractors:
-    0: M3
-    1: M2
+    0: M2
+    2: M3
   why: 100 μs 是兩個 T1：e^(−2) ≈ 0.37 × 0.37 ≈ 14%。25% 是把 T1 當成剩一半的時間；0% 是把 T1 當成到期時間。
+  order: fixed
 - level: 難
   scene: 一顆 T1 = 100 μs 的量子位元，推到 1 後等了 100 μs，量到它還在 1。
   ask: 從這一刻起再等 100 μs，它還在 1 的機率約多少？
   options:
-  - 約 37%
-  - 約 14%
   - 約 0%
-  answer: 0
+  - 約 14%
+  - 約 37%
+  answer: 2
   unit: '%'
   vars:
     T1:
@@ -88,9 +89,10 @@ measure:
       from: 情境
   calc: exp(-t/T1)
   distractors:
+    0: M2
     1: M4
-    2: M2
   why: 每一刻掉下來的機率固定，和它已經撐了多久無關；量到還在 1，就從這一刻重新算：再等一個 T1 剩約 37%。14% 是把前面撐過的時間也算進去；0% 是把 T1 當成到期時間。
+  order: fixed
 misconceptions:
 - id: M1
   text: 留在 1 的比例是直線往下掉，每段時間掉一樣多。

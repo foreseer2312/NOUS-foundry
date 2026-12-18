@@ -40,10 +40,10 @@ measure:
   scene: 這台稀釋冷凍機的混合室，20 mK 時能帶走 19 μW 的熱。
   ask: 混合室在 40 mK 時，大約能帶走多少熱？
   options:
+  - 約 19 μW
   - 約 38 μW
   - 約 76 μW
-  - 約 19 μW
-  answer: 1
+  answer: 2
   unit: μW
   vars:
     P0:
@@ -64,9 +64,10 @@ measure:
       from: 情境
   calc: P0*(T/T0)**2
   distractors:
-    0: M2
-    2: M1
+    0: M1
+    1: M2
   why: 溫度變 2 倍，冷卻功率變 2² = 4 倍：19 × 4 = 76 μW。38 μW 是當成和溫度成正比；19 μW 是以為冷卻功率不隨溫度變。
+  order: fixed
 - level: 難
   scene: 規格書寫：混合室在 100 mK 時，冷卻功率約 475 μW。
   ask: 有人說：「熱負載只要低於 475 μW，混合室就能維持在 20 mK。」這句話對嗎？

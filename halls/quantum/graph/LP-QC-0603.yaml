@@ -60,10 +60,10 @@ measure:
   scene: 一顆量子位元推到 1，等了 35 μs 之後，留在 1 的比例剛好掉到一半。
   ask: 它的 T1 大約是多少？
   options:
-  - 約 50 μs
   - 約 35 μs
+  - 約 50 μs
   - 約 70 μs
-  answer: 0
+  answer: 1
   unit: μs
   vars:
     t:
@@ -79,9 +79,10 @@ measure:
       from: 情境
   calc: -t/ln(P)
   distractors:
-    1: M1
+    0: M1
     2: M2
   why: 剩一半的時間約是 0.69 個 T1，所以 T1 ≈ 35 ÷ 0.69 ≈ 50 μs。35 μs 是把 T1 當成剩一半的時間；70 μs 是以為直線往下掉，兩倍時間就掉光。
+  order: fixed
 - level: 難
   scene: A 顆：等 25 μs 剩 60%（ln 0.6 ≈ −0.51）。B 顆：等 60 μs 剩 40%（ln 0.4 ≈ −0.92）。
   ask: 哪一顆的 T1 比較長？大約多少？

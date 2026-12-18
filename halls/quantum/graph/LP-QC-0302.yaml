@@ -67,9 +67,9 @@ measure:
   scene: 這一批的接面電阻，平均比目標高了 8%。
   ask: 降溫之後，頻率大約會怎樣？
   options:
-  - 低約 8%
-  - 低約 4%
   - 幾乎不變
+  - 低約 4%
+  - 低約 8%
   answer: 1
   unit: '%'
   vars:
@@ -79,9 +79,10 @@ measure:
       from: 情境
   calc: 1 - 1/sqrt(1 + p)
   distractors:
-    0: M1
-    2: M2
+    0: M2
+    2: M1
   why: EJ 和電阻成反比，低約 7%；頻率大約跟著 √EJ 走，只低一半左右，約 4%。8% 的電阻偏差不是小事：5 GHz 的 4% 就是約 200 MHz。
+  order: fixed
 - level: 難
   scene: 這批晶片的接面電阻平均 9.8 kΩ。EJ／h（GHz）≈ 133 ÷ Rn（kΩ），EC／h = 0.242 GHz，f ≈ √(8 × EJ × EC) − EC。
   ask: 降溫後，這批的頻率約幾 GHz？

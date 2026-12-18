@@ -55,10 +55,10 @@ measure:
   scene: 實驗室的機器從 10 個量子位元升級到 20 個。
   ask: 描述狀態要的數字，變成原來的幾倍？
   options:
-  - 1,024 倍
   - 2 倍
   - 20 倍
-  answer: 0
+  - 1,024 倍
+  answer: 2
   unit: 倍
   vars:
     n1:
@@ -71,9 +71,10 @@ measure:
       from: u0.params
   calc: 2**(n2 - n1)
   distractors:
-    1: M1
-    2: 算錯
+    0: M1
+    1: 算錯
   why: 要的數字是 2ⁿ 個：多 10 個量子位元，就乘上 2¹⁰ = 1,024。2 倍是以為數字跟著量子位元數成正比；20 倍是把 2¹⁰ 算成 2 × 10。
+  order: fixed
 - level: 難
   scene: 你的筆電有 16 GB 記憶體。模擬時，每個數字佔 16 bytes（1 GB = 10⁹ bytes）。
   ask: 要存下 32 個量子位元的狀態，需要的記憶體約是筆電的幾倍？

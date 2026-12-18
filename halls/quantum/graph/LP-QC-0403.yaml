@@ -37,10 +37,10 @@ measure:
   scene: 冷卻功率和溫度的平方成正比。
   ask: 熱負載變成原來的 9 倍，混合室的溫度會變成原來的幾倍？
   options:
+  - 約 3 倍
   - 約 9 倍
   - 約 81 倍
-  - 約 3 倍
-  answer: 2
+  answer: 0
   unit: 倍
   vars:
     r:
@@ -51,9 +51,10 @@ measure:
       from: 情境
   calc: sqrt(r)
   distractors:
-    0: M1
-    1: M2
+    1: M1
+    2: M2
   why: 停住時冷卻功率要等於熱負載，冷卻功率要變 9 倍，溫度只要變 √9 = 3 倍。9 倍是當成溫度和熱負載成正比；81 倍是把 9 倍又平方了一次。
+  order: fixed
 - level: 中
   scene: 這台冷凍機在 20 mK 時能帶走 19 μW，冷卻功率和 T² 成正比。
   ask: 熱負載降到 9.5 μW 時，混合室的溫度會是幾 mK？

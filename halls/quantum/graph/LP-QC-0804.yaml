@@ -40,10 +40,10 @@ measure:
   scene: 編譯後的程式一共 150 個雙位元閘，使用者原本只寫了 105 個。
   ask: 編譯器插入了幾個 SWAP？
   options:
-  - 45 個
   - 15 個
+  - 45 個
   - 50 個
-  answer: 1
+  answer: 0
   unit: 個
   vars:
     t0:
@@ -54,9 +54,10 @@ measure:
       from: 情境
   calc: (t0-g)/3
   distractors:
-    0: M1
+    1: M1
     2: 算錯
   why: 多出來的是 150 − 105 = 45 個閘，每個 SWAP 算 3 個，所以是 15 個 SWAP。45 是把一個 SWAP 當一個閘；50 是忘了先扣掉原本的 105 個。
+  order: fixed
 - level: 難
   scene: 兩種排法。甲：保留原本的 100 個雙位元閘，插入 20 個 SWAP。乙：把程式改寫成 130 個雙位元閘，只要插入 6 個 SWAP。
   ask: 哪一種在晶片上要做的雙位元閘比較少？
