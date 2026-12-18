@@ -15,8 +15,8 @@ prereqs:
 - to: LP-QC-0101
   strength: 軟
   why: 要先知道量一次只會落定在一組結果，才問得出「量到這一組的機率」；把振幅平方成 % 本身不靠它
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 tools: []
 starts:
 - to: ST-0001

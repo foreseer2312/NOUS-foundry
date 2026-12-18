@@ -24,7 +24,7 @@ tools:
   why: μW 的加總
   source: 規則 GR-03
   conf: 暫定
-  ruled_at: '2026-12-15'
+  ruled_at: '2026-12-18'
 starts: []
 backbone:
 - PR-01

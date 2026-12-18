@@ -29,7 +29,7 @@ prereqs:
   strength: 硬
   why: 標準版 u5.C 每一版都有掃頻卡：「缺陷今天移到旁邊 → 放行」「同一個缺陷停了好幾天 → 調開」，要懂缺陷頻率會飄、飄開 T1 會回來才分得對；u5.C 也是 0605 的驗收。兩位模擬專家判軟，是因為卡上只看得到頁面兩版
   source: 判準
-  conf: 中
+  conf: 暫定
   judged:
     batch: graph-014
     card: e33

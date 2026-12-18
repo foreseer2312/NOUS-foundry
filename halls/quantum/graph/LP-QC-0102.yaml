@@ -30,9 +30,8 @@ tools:
 - to: TL-0001
   strength: 硬
   why: 2³⁰ ≈ 1.07 × 10⁹、換成 GB，要會 10 的次方與單位換算
-  source: 規則 GR-03
-  conf: 暫定
-  ruled_at: '2026-12-15'
+  source: 兩家一致
+  conf: 中
 starts: []
 backbone:
 - PR-05

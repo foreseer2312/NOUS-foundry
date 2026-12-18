@@ -28,7 +28,7 @@ tools:
   why: 核對審查紀錄中的 EC 數值時需在 GHz 與 MHz 之間切換確認
   source: 規則 GR-03
   conf: 暫定
-  ruled_at: '2026-12-15'
+  ruled_at: '2026-12-18'
 starts: []
 backbone:
 - PR-04

@@ -1902,6 +1902,7 @@ def settle(hall: str, cmp: dict, root: Path = ROOT, at: str = '') -> dict:
             continue
         if r['route'] == '自動通過' and cur:
             cur.update(source='兩家一致', conf='中')
+            cur.pop('returned', None), cur.pop('ruled_at', None)     # 原本照規則寫的邊，兩家各自畫得一樣了：不再掛在規則上
             done['agree'] += 1
         elif r['route'] == '照規則':
             why = r['draft_why'] or r['rebuild_why']

@@ -28,7 +28,6 @@ tools:
   why: 需檢驗次方的開根號計算是否正確
   source: 兩家一致
   conf: 中
-  ruled_at: '2026-12-15'
 starts: []
 backbone:
 - PR-04

@@ -27,7 +27,6 @@ prereqs:
   why: 理解多跑幾次無法改變單次成功率，有助於排除無效對策
   source: 兩家一致
   conf: 中
-  ruled_at: '2026-12-15'
 tools:
 - to: TL-0005
   strength: 軟

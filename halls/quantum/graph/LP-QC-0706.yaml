@@ -22,7 +22,6 @@ prereqs:
   why: 具備估算碼距與壓低錯誤率倍數的能力，能更快驗證簡報中其他倍數與次數的敘述是否正確。
   source: 兩家一致
   conf: 中
-  ruled_at: '2026-12-15'
 tools: []
 starts: []
 backbone:

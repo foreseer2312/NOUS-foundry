@@ -23,7 +23,7 @@ tools:
   why: 1,042 ÷ 10⁵、nW
   source: 規則 GR-03
   conf: 暫定
-  ruled_at: '2026-12-15'
+  ruled_at: '2026-12-18'
 starts:
 - to: ST-0005
   why: 每 10 dB 除以 10，就是連續縮小十倍

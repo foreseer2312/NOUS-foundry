@@ -642,3 +642,13 @@ def test_cards_show_representative_items_for_std_only_points(sandbox):
     h = graph._rep_html(nodes['LP-QC-0105'])
     assert '代表題（易）' in h and 'u0.B#c2' in h and '（答案）' in h and '答案：9 倍' in h
     assert graph._rep_html(nodes['LP-QC-0102']) == ''
+
+
+def test_settle_agreed_edge_drops_rule_marks():
+    """照（後來退回的）規則寫的邊，兩家各自畫得一樣時改成兩家一致，不再帶規則的 returned、ruled_at。"""
+    nodes = graph.lps('quantum')
+    for n in nodes.values():
+        for key in ('prereqs', 'tools', 'starts'):
+            for e in n.get(key) or []:
+                if e.get('source') == '兩家一致':
+                    assert 'returned' not in e and 'ruled_at' not in e, (n['id'], e['to'])

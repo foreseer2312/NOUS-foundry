@@ -15,20 +15,20 @@ prereqs:
 - to: LP-QC-0401
   strength: 硬
   why: 冷卻功率要隨溫度變，才會有「停在兩邊相等那一點」的平衡；「熱負載和冷卻功率相等就停在那裡」這類句子單靠相等也判得出，拿不準，先記硬、可信度低，送判準
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 - to: LP-QC-0402
   strength: 軟
   why: 知道熱是線帶進來的，才懂「拆線、熱負載變小，平衡溫度就降」；判斷平衡本身不必知道熱從哪條路來
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 tools: []
 starts:
 - to: ST-0004
   strength: 軟
   why: 熱會從高溫流向低溫，才懂熱為什麼一直流進混合室；判斷停在哪裡不必用它
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 backbone:
 - PR-01
 - WY-01

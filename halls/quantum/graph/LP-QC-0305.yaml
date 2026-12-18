@@ -15,13 +15,13 @@ prereqs:
 - to: LP-QC-0301
   strength: 軟
   why: 知道室溫量的電阻預測得了降溫後的頻率，才看得懂題目在問什麼；算的時候不必再用它
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 - to: LP-QC-0302
   strength: 硬
   why: 標準版 u2.B 第 1 格只給設計的 EJ/h 和室溫電阻，要先用 EJ ≈ 133 ÷ Rn 換出設計電阻（或這顆的 EJ）才比得出偏了多少，每條算法都要這一步。兩位模擬專家都判軟，是因為卡上只看得到量測題（代表題）、看不到標準版
   source: 判準
-  conf: 中
+  conf: 暫定
   judged:
     batch: graph-014
     card: e10
@@ -39,8 +39,8 @@ tools:
 - to: TL-0003
   strength: 軟
   why: 頻率約跟著 √EJ 走，可以開根號算；用頁面教的「差一半」也估得進容許範圍，不必開根號
-  source: 起草
-  conf: 低
+  source: 兩家一致
+  conf: 中
 starts: []
 backbone:
 - PR-02
