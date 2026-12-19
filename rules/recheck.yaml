@@ -16,7 +16,9 @@ internal_proxy:
   active: true
   by: Claude（代敬欽・嚴格）
   for: 敬欽
-  principle: 嚴格：選嚴謹、嚴格、周全的那個做法
+  principle: 嚴格：嚴在 agent 的形式規範、專家定的規則與學習體驗鐵律；目標 95–99%，不為 99.9% 無限加碼人力與檢查
+  principle_before: 嚴格：選嚴謹、嚴格、周全的那個做法（2026-12-15 到 12-18）
+  principle_since: '2026-12-19'
   since: '2026-12-15'
   why: 使用者最近沒空，測試期由 Claude 代答內部裁決（使用者原話：現在只測試，Claude 答；掌握原則「嚴格」）
 gemini:

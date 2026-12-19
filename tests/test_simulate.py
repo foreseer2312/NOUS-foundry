@@ -208,9 +208,9 @@ def test_proxy_answers_internal_cards_under_owner_principle(sandbox):
     b = expert.load_batch(r['internal'], sandbox)
     ids = {c['id'] for c in b['cards']}
     assert {'c3', 'c5'} <= ids
-    cfg = {'active': True, 'by': 'Claude（代敬欽・嚴格）', 'for': '敬欽', 'principle': '嚴格：選嚴謹、嚴格、周全的那個做法'}
+    cfg = {'active': True, 'by': 'Claude（代敬欽・嚴格）', 'for': '敬欽', 'principle': '嚴格：嚴在形式規範、專家規則與鐵律'}
     pk = simulate.proxy_packet(b, sandbox, skip={'c5'}, cfg=cfg)
-    assert '嚴格：選嚴謹、嚴格、周全的那個做法' in pk and '拿不準是硬還是軟時，選硬' in pk
+    assert '嚴格：嚴在形式規範、專家規則與鐵律' in pk and '拿不準是硬還是軟時，選硬' in pk and '不加碼' in pk
     assert '## c3' in pk and '## c5' not in pk and '模擬專家 B（Gemini）選「要改」' in pk
     res = {'by': cfg['by'], 'answers': {'c3': {'answer': '要改', 'reason': '從嚴'}, 'zz': {'answer': '對'},
                                          'c5': {'answer': '不存在的選項', 'reason': ''}}}
