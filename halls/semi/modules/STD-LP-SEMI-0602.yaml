@@ -1,0 +1,55 @@
+lp: LP-SEMI-0602
+label: 計分題（隔天驗收版）：內部研發與測試階段和學習模組放在一起；上線給使用者前要分開存放
+note: 起草：Claude（A3 出題、A1 證據）；成熟度：假設。
+versions:
+- id: STD-SEMI-0602-1
+  format: two_tier
+  scene: 製程管制圖上，某一層的片電阻這週比上週低了 8%，製程其他設定都沒動。
+  ask: 最可能是哪一件事變了？
+  options:
+  - 打進去的磷變多了
+  - 打進去的磷變少了
+  - 那一層變薄了
+  answer: 0
+  distractors:
+    1: M1
+    2: M3
+  reasons:
+  - 磷多，能導電的電子多，比較好走
+  - 磷多，擋路的原子多，電阻應該變大
+  - 層薄了，電子的路變短，片電阻就低
+  reason_answer: 0
+- id: STD-SEMI-0602-2
+  format: two_tier
+  scene: 客戶抱怨一批電阻元件的阻值全部偏高 12%；這些電阻就是靠一層摻雜層做出來的，圖形尺寸量過都對。
+  ask: 照阻值的方向，這一層的摻雜和設計比？
+  options:
+  - 偏少
+  - 偏多
+  - 跟摻雜無關
+  answer: 0
+  distractors:
+    1: M1
+    2: M2
+  reasons:
+  - 阻值偏高代表能導電的電子偏少
+  - 摻雜多會擋路，阻值才會偏高
+  - 阻值只看電阻的長和寬
+  reason_answer: 0
+- id: STD-SEMI-0602-3
+  format: two_tier
+  scene: 同一片晶圓上，邊緣的片電阻比中心高一截；邊緣和中心的層厚量起來一樣。
+  ask: 邊緣的磷濃度和中心比？
+  options:
+  - 邊緣比較低
+  - 邊緣比較高
+  - 一樣
+  answer: 0
+  distractors:
+    1: M1
+    2: M2
+  reasons:
+  - 厚度一樣時，片電阻高就是能導電的電子少
+  - 磷多才擋路，所以邊緣的磷多
+  - 片電阻的差異和磷無關，是量測誤差
+  reason_answer: 0

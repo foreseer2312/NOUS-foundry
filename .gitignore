@@ -6,4 +6,3 @@ dist/
 recheck/*/*.jsonl
 *.egg-info/
 quality/*/*.jsonl
-private/

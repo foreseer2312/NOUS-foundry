@@ -84,7 +84,7 @@ python -m foundry expert stats                    # 各類別的一致率與放�
   「重查的意見」、「建議改成」（刪掉的字畫線、新加的字標色）、「看來源原句」（收合）；選項附一行「選了會怎樣」，沒有建議改寫時不給「照建議改」。
   給專家看的文字不出現內部代號（A3 改稱 Agent、規範編號拿掉）。
 - 目前的連結：第 1 批判準卡 https://claude.ai/artifact/KBp173f1XEWWSYDXaBJJ61（手工版，程式可重產同一份）；
-  量子館裁決卡 https://claude.ai/artifact/HXXH34giLDs5TqbQeJsiJM；半導體館裁決卡 https://claude.ai/artifact/RK7CBpeLGNUEYEuypMRSAp。
+  量子館裁決卡 https://claude.ai/artifact/HXXH34giLDs5TqbQeJsiJM；半導體館裁決卡 https://claude.ai/artifact/RK7CBpeLGNUEYEuypMRSAp；學習模組判準卡第 1 批（module-001）https://claude.ai/artifact/1mEVipD8Ck5qajKrfx62ML。
 
 ### 內測期：模擬專家先答，MVP 再交外部專家
 
@@ -329,7 +329,7 @@ python -m foundry graph stdmap --hall semi --file <原型>/fab/eu/standard.js  #
 ```bash
 python -m foundry module check semi        # 照 rules/modules.yaml 檢查每個模組與私下保存的隔天驗收版；有「擋」就回 1
 python -m foundry module coverage semi     # 每一型用在哪些學習點、哪些學習點有隔天驗收版
-python -m foundry module solve semi        # 盲解包（拿掉正解；含計分題，寫到 private/，不進公開庫）
+python -m foundry module solve semi        # 盲解包（拿掉正解，含計分題）：寫到 data/solve/<館>/
 python -m foundry module solve semi --file answers.json   # 對答案：一致、不一致、說題目有問題
 ```
 
@@ -337,9 +337,9 @@ python -m foundry module solve semi --file answers.json   # 對答案：一致�
   每個模組寫得出為了哪一種學生的哪一刻、用在哪些任務流程、卡住與解開的條件、兩層提點、送哪些中性事件，
   以及做完接的那一題不提示量測題（`evidence.measure`）。模組裡的互動只當練習訊號，不更新程度。
 - **模組**放 `halls/<館>/modules/MOD-<館>-<學習點四碼>-<型代號>.yaml`（公開）。
-- **隔天驗收版**是計分題，放 `private/<館>/std/<學習點>.yaml`（`.gitignore` 排除，備份在 Drive）：每個學習點至少 3 版、穩定代號 `STD-<館>-<四碼>-<序>`；
+- **隔天驗收版**是計分題。內部研發與測試階段和學習模組放在同一個資料夾 `halls/<館>/modules/STD-<學習點>.yaml`，檔頭 `label` 標明「計分題（隔天驗收版）」（沒標就擋，S7）；要給使用者用之前再分開存放（12-19 決定）。每個學習點至少 3 版、穩定代號 `STD-<館>-<四碼>-<序>`；
   兩段式（選答案＋選理由）、填數字或找錯改正；亂猜兩版都對 ≤ 5%。
-- **檢查**（M1–M9、S1–S6）：欄位、學習點與迷思與事實卡存在、時間上限、提點兩層且不洩答、證據接到量測題、事件只送中性事件（有勝負版只送 `play_`）、
+- **檢查**（M1–M9、S1–S7）：欄位、學習點與迷思與事實卡存在、時間上限、提點兩層且不洩答、證據接到量測題、事件只送中性事件（有勝負版只送 `play_`）、
   各型專屬檢查（講稿每句追得到事實卡或學習點；閱讀標記的標註是原文、有出處與授權；實驗操作全範圍掃描沒有不合物理的讀數、讀數程式算得出；
   解題換數字示範、提點不出現答案；情境決策剛好一個最好、其他對到迷思或後果；探索單一線索不洩答；製作／表達檢核表 3–6 條、只當練習訊號）、
   不和量測題或隔天驗收版太像（相似度 0.75）、隔天驗收版各版換情境、答案程式算得出、誘答對到迷思。

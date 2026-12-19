@@ -81,6 +81,7 @@ def test_decision_cards_read_like_calibration_cards(sandbox):
 def test_artifact_url_from_slug():
     assert expert.artifact_url('eaef00df-502e-4661-90e4-0b8d4e119003') == 'https://claude.ai/artifact/W1cfr4KADv1ShA29cPzLS6'
     assert expert.artifact_url('9346e643-6fda-4438-8ac2-d7decf30b7ee') == 'https://claude.ai/artifact/KBp173f1XEWWSYDXaBJJ61'
+    assert expert.artifact_url('062d0ae6-dfff-430e-b228-8ed3ed153bf7') == 'https://claude.ai/artifact/1mEVipD8Ck5qajKrfx62ML'   # 前面補 1
 
 
 def test_parse_reply_accepts_db_doc_rows_and_copied_text():

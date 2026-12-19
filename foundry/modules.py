@@ -1,7 +1,8 @@
-"""學習模組：七型模組的形式規範檢查、隔天驗收版（私下保存）的檢查、盲解包與帳本。
+"""學習模組：七型模組的形式規範檢查、隔天驗收版的檢查、盲解包與帳本。
 
-規範在 rules/modules.yaml。模組在 halls/<館>/modules/*.yaml（公開）；
-隔天驗收版是計分題，只放在 private/<館>/std/*.yaml（.gitignore 排除，不進公開庫）。
+規範在 rules/modules.yaml。模組和隔天驗收版放在同一個地方：halls/<館>/modules/
+（模組 MOD-*.yaml；隔天驗收版 STD-<學習點>.yaml，檔頭 label 標明「計分題」）。
+內部研發與測試階段先不分開存放；要給使用者用之前再把計分題分出去（見 README）。
 """
 from __future__ import annotations
 
@@ -32,15 +33,22 @@ def load(hall: str, root: Path = ROOT) -> dict[str, dict]:
     return out
 
 
-def private_dir(hall: str, root: Path = ROOT) -> Path:
-    return root / 'private' / hall / 'std'
+STD_LABEL = '計分題（隔天驗收版）：內部研發與測試階段和學習模組放在一起；上線給使用者前要分開存放'
+
+
+def std_dir(hall: str, root: Path = ROOT) -> Path:
+    return root / 'halls' / hall / 'modules'
+
+
+def std_path(hall: str, lid: str, root: Path = ROOT) -> Path:
+    return std_dir(hall, root) / f'STD-{lid}.yaml'
 
 
 def load_std(hall: str, root: Path = ROOT) -> dict[str, dict]:
-    d = private_dir(hall, root)
+    d = std_dir(hall, root)
     out = {}
-    for p in sorted(d.glob('LP-*.yaml')) if d.exists() else []:
-        out[p.stem] = yamlio.read(p, {}) or {}
+    for p in sorted(d.glob('STD-LP-*.yaml')) if d.exists() else []:
+        out[p.stem[len('STD-'):]] = yamlio.read(p, {}) or {}
     return out
 
 
@@ -427,13 +435,15 @@ def check_std(hall: str, nodes: dict, mods: dict, cfg: dict, root: Path = ROOT) 
         for txt in texts_of(m):
             practice.append(((m.get('lp') or [None])[0], mid, txt))
     for lid, d in load_std(hall, root).items():
-        where = f'private/{hall}/std/{lid}'
+        where = f'halls/{hall}/modules/STD-{lid}'
         node = nodes.get(lid)
         if not node:
             out.append(_f('S1', 'block', where, f'學習點 {lid} 不存在'))
             continue
         if d.get('lp') != lid:
             out.append(_f('S1', 'block', where, 'lp 和檔名不一致（一個檔只驗一個學習點）'))
+        if '計分' not in str(d.get('label') or ''):
+            out.append(_f('S7', 'block', where, '檔頭 label 要標明「計分題（隔天驗收版）」，和學習模組放一起時才分得出來'))
         mis = {x['id'] for x in node.get('misconceptions') or []}
         vs = d.get('versions') or []
         if len(vs) < sc.get('min_versions', 3):

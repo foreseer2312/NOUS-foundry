@@ -601,10 +601,10 @@ def cmd_module(args):
                 if r[k]:
                     print(k, M.dumps(r[k]))
         else:
-            out = Path(args.out or ROOT / 'private' / hall / 'solve' / 'packet.md')
+            out = Path(args.out or ROOT / 'data' / 'solve' / hall / 'packet.md')
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(M.solve_packet(hall), encoding='utf-8')
-            print(f'盲解包（含計分題，私下保存）：{out}')
+            print(f'盲解包（拿掉正解，含計分題）：{out}')
     elif args.action == 'ledger':
         print(M.dumps(M.ledger(hall)))
 

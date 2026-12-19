@@ -1,0 +1,25 @@
+{
+  "by": "claude（代另一家，盲解第 1 次）",
+  "answers": {
+    "MOD-SEMI-0601-EX#predict": {"answer": 1},
+    "MOD-SEMI-0601-EX#transfer": {"answer": 0},
+    "MOD-SEMI-0602-EX#predict": {"answer": 1},
+    "MOD-SEMI-0602-EX#transfer": {"answer": 1},
+    "MOD-SEMI-0602-LB#task1": {"answer": 1},
+    "MOD-SEMI-0602-LB#task2": {"answer": 2},
+    "MOD-SEMI-0603-SV#problem": {"answer": 1736},
+    "MOD-SEMI-0604-DC#main": {"answer": 0},
+    "MOD-SEMI-0604-DC#transfer": {"answer": 0, "issue": "題幹已說佈植機丙換瓶前做的批都正常，機台和氣體其實已部分拆開，(1)「先換回舊瓶」本身也是一個合理的對照測試；(0) 較完整（兩邊都驗），但 (1) 不算錯，選項間的區分度偏弱，建議題幹補一句讓 (1) 明確較差的條件（例如換瓶同時也做了機台保養）。"},
+    "MOD-SEMI-0604-XP#question": {"answer": 1},
+    "MOD-SEMI-0605-RM#keys": {"answer": ["片電阻偏高，表示磷打得比目標多，佈植劑量要往下調", "既然高了 30%，實際的劑量就是目標的 70%", "把磷層做厚一點，片電阻自然會降下來"], "issue": "第三句在「遷移率固定」的教學模型下站不住（劑量不變時片電阻與厚度無關），但實際物理中同劑量做厚→濃度降→遷移率升，片電阻會略降；若不另註明採用固定遷移率模型，這句的判定有爭議。（第二句正確值應為 400/520≈77%。）"},
+    "STD-SEMI-0601-1": {"answer": [0, 0]},
+    "STD-SEMI-0601-2": {"answer": [1, 0]},
+    "STD-SEMI-0601-3": {"answer": [0, 0]},
+    "STD-SEMI-0602-1": {"answer": [0, 0]},
+    "STD-SEMI-0602-2": {"answer": [0, 0]},
+    "STD-SEMI-0602-3": {"answer": [0, 0]},
+    "STD-SEMI-0604-1": {"answer": [0, 0]},
+    "STD-SEMI-0604-2": {"answer": [0, 0]},
+    "STD-SEMI-0604-3": {"answer": [0, 0]}
+  }
+}

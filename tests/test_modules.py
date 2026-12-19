@@ -204,9 +204,9 @@ def test_module_text_too_close_to_measure_blocks(root):
 
 
 def std_file(root, versions):
-    d = root / 'private' / 'semi' / 'std'
-    d.mkdir(parents=True, exist_ok=True)
-    yamlio.write(d / f'{LP}.yaml', {'lp': LP, 'versions': versions})
+    p = M.std_path('semi', LP, root)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    yamlio.write(p, {'lp': LP, 'label': M.STD_LABEL, 'versions': versions})
 
 
 def tt(i, scene):
@@ -220,6 +220,17 @@ def test_std_three_parallel_versions_pass(root):
                     tt(2, '醫療感測貼片的電源從 4.2 伏的鋰電池取電，經過一顆線性穩壓器。'),
                     tt(3, '路由器主板用一顆線性穩壓器替記憶體供電，主電源是 12 伏。')])
     assert [f for f in M.check('semi', root) if f['level'] == 'block'] == []
+
+
+def test_std_sits_with_modules_and_must_be_labelled(root):
+    vs = [tt(1, '無人機飛控板上，穩壓晶片把電池的 7.4 伏降成 3.3 伏。'),
+          tt(2, '醫療感測貼片的電源從 4.2 伏的鋰電池取電，經過一顆線性穩壓器。'),
+          tt(3, '路由器主板用一顆線性穩壓器替記憶體供電，主電源是 12 伏。')]
+    std_file(root, vs)
+    assert M.std_path('semi', LP, root).parent == root / 'halls' / 'semi' / 'modules'
+    assert LP in M.load_std('semi', root) and all(k.startswith('MOD-') for k in M.load('semi', root))
+    yamlio.write(M.std_path('semi', LP, root), {'lp': LP, 'versions': vs})
+    assert ('S7', 'block') in {(f['code'], f['level']) for f in M.check('semi', root)}
 
 
 def test_std_checks_versions_similarity_and_guessing(root):

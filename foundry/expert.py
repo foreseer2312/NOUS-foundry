@@ -77,7 +77,7 @@ def artifact_url(slug: str | None) -> str | None:
     while n:
         n, r = divmod(n, 58)
         s = B58[r] + s
-    return f'https://claude.ai/artifact/{s}'
+    return f'https://claude.ai/artifact/{s.rjust(22, B58[0])}'   # 128 位元固定 22 碼，前面補 1
 
 
 # ---------- 批次 ----------

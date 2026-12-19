@@ -1,6 +1,6 @@
 # 學習模組規範（機器版）v0.1｜2026-12-19
 # 起草：A2（流程、提點、事件）、A1（證據與門檻）、A3（內容欄位與檢查）、A5（有勝負版）、A6（統籌）；Claude 代起草，成熟度：假設。
-# 用法：foundry module check <館>  → 程式照這份檢查每個模組（halls/<館>/modules/*.yaml）與私下保存的隔天驗收版（private/<館>/std/*.yaml）。
+# 用法：foundry module check <館>  → 程式照這份檢查每個模組（halls/<館>/modules/*.yaml）與同一個資料夾裡的隔天驗收版（halls/<館>/modules/STD-<學習點>.yaml）。
 #
 # 「嚴格」的意思（12-19 起，見 README）：嚴在這份形式規範一條不少、專家定的規則一定照做、學習體驗鐵律。
 #   擋（block）＝形式規範沒過，不能出貨；提醒（warn）＝不擋，累積成規則問題才開判準卡。
@@ -104,7 +104,8 @@ body:
       checklist: '[{item, look_for}] 3–6 條；每條都判得出有沒有'
       signal: practice_only（作品只當練習訊號；程度仍看量測題）
 
-# 隔天驗收版（計分題，不公開；只放在 private/<館>/std/<學習點>.yaml，不進公開庫）
+# 隔天驗收版（計分題）：內部研發與測試階段和學習模組放在同一個資料夾，halls/<館>/modules/STD-<學習點>.yaml，
+# 檔頭 label 標明「計分題（隔天驗收版）」（S7）。要給使用者用之前再分開存放。
 std:
   min_versions: 3
   formats:
@@ -136,3 +137,4 @@ checks:
   S4: 答案程式算得出、對得上
   S5: 誘答對到迷思
   S6: 亂猜兩題都對 ≤ 5%
+  S7: 檔頭 label 標明計分題（和學習模組放在同一個資料夾）
