@@ -1,0 +1,47 @@
+id: MOD-SEMI-0601-MK
+type: 製作／表達
+hall: semi
+unit: u5
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0601
+moment: 學完劑量與濃度、要自己講得出來的學生：講給別人聽，才知道自己哪裡沒想通
+flows:
+- 講解驗收
+- 目標回推
+minutes: 8
+misconceptions:
+- M1
+- M4
+facts: []
+hints:
+- layer: 1
+  text: 劑量和濃度，各是「每什麼」？
+- layer: 2
+  text: 兩批的佈植設定一樣，後面哪一步會讓磷散開？
+stuck: 做不出來，或版本裡有錯誤觀念
+resolve: 通過檢核表
+evidence:
+  measure: 難
+events:
+- task_completed
+body:
+  prompt: 新來的作業員問你：「兩批的劑量設定一模一樣，為什麼量到的磷濃度差了一倍？」用三到五句話講給他聽，讓他下次自己想得通。
+  scaffold:
+  - 先說劑量和濃度各是「每什麼」
+  - 再說兩者差了哪一個長度
+  - 最後用這兩批說說哪裡不一樣
+  example:
+    case: 同樣 500 公克的麵粉，倒進小碗和大盆，每一匙舀到的不一樣多：總量一樣，攤開的空間不同。
+  checklist:
+  - item: 分清劑量是每平方公分、濃度是每立方公分
+    look_for: 兩個單位，或「面積」「體積」各出現一次
+  - item: 說出缺的是那一層的厚度
+    look_for: 提到「厚度」或「多深」
+  - item: 用這兩批的情況解釋差一倍
+    look_for: 指出其中一批的磷層比較厚（或比較薄）
+  - item: 沒有說成除以整片晶圓
+    look_for: 沒有拿晶圓面積或直徑當分母
+  signal: practice_only

@@ -1,0 +1,53 @@
+id: MOD-SEMI-0604-DC
+type: 情境決策
+hall: semi
+unit: u5
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0604
+moment: 紀錄已經縮到兩台、主管要你今天就處理的學生：在時間壓力下選一個分得出原因的做法
+flows:
+- 講解驗收
+- 複習
+minutes: 6
+misconceptions:
+- M2
+- M3
+facts: []
+hints:
+- layer: 1
+  text: 這份紀錄能把兩台分開嗎？
+- layer: 2
+  text: 有沒有一種做法，下一批就能看出是哪一台？
+stuck: 選了對應迷思的選項
+resolve: 換情境，選對且理由對
+evidence:
+  measure: 難
+events:
+- task_completed
+- stuck_marked
+body:
+  scene: 片電阻偏高的四批，都走過佈植機乙，也都走過退火爐 C；正常的批兩台都沒碰過。產線經理要你今天下午就決定下一步。
+  options:
+  - text: 下一批拆成兩半：一半走佈植機乙＋退火爐 A，一半走佈植機甲＋退火爐 C，看哪一半偏高
+    best: true
+  - text: 直接停掉佈植機乙：片電阻的事一定是打磷那一站
+    mis: M2
+  - text: 停掉退火爐 C：它是最後經過的那一站
+    mis: M3
+  - text: 兩台都停，等廠商來檢查
+    consequence: 一次停兩台，一天少做上百片，還是不知道是哪一台
+  reason_prompt: 為什麼選這個？現在少了哪一個資訊才定不了？
+  transfer:
+    scene: 另一個月，片電阻從週三起偏高約 8%。週三那天，佈植機丙的劑量計重新校正過，退火爐 D 也換了一支新的熱電偶；之後的每一批都走過這兩台。
+    options:
+    - text: 下一批拆成兩半：一半走佈植機丙＋沒動過的退火爐 E，一半走沒動過的佈植機甲＋退火爐 D，看哪一半偏高
+      best: true
+    - text: 把劑量計和熱電偶都改回週三以前的
+      consequence: 偏高消失了，也分不出是劑量計還是熱電偶，下次校正還會再犯
+    - text: 直接停掉佈植機丙
+      consequence: 如果是熱電偶讀得偏高、爐子其實比較冷，停了佈植機丙照樣偏高
+    - text: 照常生產，多量幾批再說
+      consequence: 偏高的貨繼續流出去，報廢更多

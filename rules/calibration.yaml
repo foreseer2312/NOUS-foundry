@@ -68,6 +68,7 @@ categories:
   教學數值:     {now: 要逐筆對文獻, release: 故意放的錯抓到九成以上，連續兩輪, agree: 0.9, rounds: 2, min_n: 3, needs_seeded_errors: true}
   前沿判斷:     {now: 只能整理，不能下結論, release: 維持專家抽查, auto_release: false}
   工作實況:     {now: 沒有來源, release: 交給工程師訪談，不由 Agent（科學領域專家）做, auto_release: false}
+  學習模組:     {now: 試做（12-19 起，半導體館 u5）, release: 連續兩批和教學專家一致 ≥ 90%, agree: 0.9, rounds: 2, min_n: 3}
 
 # 規則的三種性質（守住的原則：偏好不升級成事實）
 rule_kinds: [物理對錯, 教學分寸, 寫作偏好]

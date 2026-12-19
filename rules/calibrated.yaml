@@ -16,3 +16,27 @@ R-teaching-ratio:
   revise_from: calib-001/c2
   reason_needs_check: true
   note: 代答（暫定）照「規則從嚴」先用改寫後的條文：比原條文嚴，只會多送審，不會多放行。程式落地的部分：沒有參考範圍一律送審（P0）、放大或縮小都算倍數、超過門檻時理由要附程式重算（reason_check），扣掉理由造得出的倍數後要回到門檻內。「改用對照值會讓結論翻轉」還沒寫成程式，靠送審時人看。外部專家確認原條文時，這個改寫會被蓋掉。
+R-module-plausible-causes:
+  rule: 情境決策與探索的情境裡，每一個候選原因都要在物理與製程上說得通：真的可能造成題目說的異常。說不通的候選原因不放進情境或選項，免得學生學到錯的因果。
+  status: provisional
+  tier: internal
+  by: Claude（代敬欽・嚴格）
+  confirmed_by: Claude（代敬欽・嚴格）
+  confirmed_at: '2026-12-19'
+  confirm_from: module-001/c1
+R-module-model-premise:
+  rule: 教學模型的簡化前提（例：遷移率固定用 1,200 cm²/(V·s)）會影響對錯判定時，二選一：在題目或閱讀文字裡寫出前提；或改寫成在真實物理下也成立的說法。不能讓一句話在教學模型下錯、在真實物理下對。
+  status: provisional
+  tier: internal
+  by: Claude（代敬欽・嚴格）
+  confirmed_by: Claude（代敬欽・嚴格）
+  confirmed_at: '2026-12-19'
+  confirm_from: module-001/c2
+R-module-one-best:
+  rule: 情境決策的選項裡，只能有一個在專業上說得通的最好做法；其他選項要對到迷思，或寫得出明確較差的後果。題幹不能先替學生排除一部分不確定性，讓次好的做法也變得合理。
+  status: provisional
+  tier: internal
+  by: Claude（代敬欽・嚴格）
+  confirmed_by: Claude（代敬欽・嚴格）
+  confirmed_at: '2026-12-19'
+  confirm_from: module-001/c3

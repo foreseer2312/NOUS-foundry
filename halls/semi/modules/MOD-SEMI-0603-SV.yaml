@@ -1,0 +1,80 @@
+id: MOD-SEMI-0603-SV
+type: 解題
+hall: semi
+unit: u5
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0603
+also:
+- LP-SEMI-0601
+moment: 會背公式、但一串單位換算就卡住的學生：自己從劑量一路算到片電阻
+flows:
+- 講解驗收
+- 卡點解開
+- 複習
+minutes: 8
+misconceptions:
+- M1
+- M3
+facts:
+- F-SEMI-0032
+hints:
+- layer: 1
+  text: 你現在卡在哪一步：濃度、電阻率，還是片電阻？
+- layer: 2
+  text: 先把厚度換成公分，再一步一步代：濃度 → 電阻率 → 片電阻。
+stuck: 錯兩次，或停住超過門檻
+resolve: 換數字的題目不靠提示做對
+evidence:
+  measure: 中
+events:
+- task_completed
+- stuck_marked
+- stuck_resolved
+body:
+  problem:
+    scene: 一層 N 型摻雜層：劑量 3 × 10¹²/cm²，退火後磷分布在約 0.6 μm 深。遷移率用 1,200 cm²/(V·s)，電子電量 1.6 × 10⁻¹⁹ C。
+    ask: 這一層的片電阻約多少？
+    vars:
+      Phi:
+        value: 3000000000000.0
+        unit: 1/cm**2
+      t:
+        value: 0.6
+        unit: um
+      mu: &id001
+        value: 1200
+        unit: cm**2/(V*s)
+        const: true
+      q: &id002
+        value: 1.6e-19
+        unit: C
+        const: true
+    calc: 1/(q*mu*(Phi/t)*t)
+    unit: Ω/□
+    answer: 1736
+    tol: 0.03
+  steps:
+  - 先用劑量 ÷ 厚度算濃度（厚度要換成公分）
+  - 再用 電阻率 = 1 ÷（q × 遷移率 × 濃度）算電阻率
+  - 最後片電阻 = 電阻率 ÷ 厚度（厚度一樣用公分）
+  example:
+    vars:
+      Phi:
+        value: 5000000000000.0
+        unit: 1/cm**2
+      t:
+        value: 0.4
+        unit: um
+      mu: *id001
+      q: *id002
+    calc: 1/(q*mu*(Phi/t)*t)
+  errors:
+  - text: 厚度沒換成公分，答案差了一萬倍
+    mis: 算錯
+  - text: 算完 q × 濃度 × 遷移率就停，忘了取倒數
+    mis: M1
+  - text: 片電阻寫成電阻率乘上厚度
+    mis: M3

@@ -81,7 +81,7 @@ body:
     notes:
       problem: '{scene, ask, vars, calc, unit, answer, tol}'
       steps: 分步提點（文字），不能出現最終答案的數字
-      example: 換數字示範 {vars, calc 同 problem}；每個變數的值都要和 problem 不同
+      example: 換數字示範 {vars, calc 同 problem}；每個變數的值都要和 problem 不同（物理常數在 problem 把 const 設成 true 就不必換）
       errors: '[{text, mis}] 常見錯解'
   情境決策:
     required: [scene, options, reason_prompt, transfer]

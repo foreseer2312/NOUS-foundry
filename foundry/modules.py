@@ -286,6 +286,8 @@ def check_body(t: str, mid: str, b: dict, mis: set, cfg: dict, lp: str) -> list[
             out.append(_f('M7', 'warn', mid, '示範的算式和題目不同'))
         pv, ev = p.get('vars') or {}, ex.get('vars') or {}
         for k, v in pv.items():
+            if isinstance(v, dict) and v.get('const'):      # 物理常數（例：電子電量 q）不必換
+                continue
             a = v.get('value') if isinstance(v, dict) else v
             e = ev.get(k, {}).get('value') if isinstance(ev.get(k), dict) else ev.get(k)
             if e is None:
@@ -538,6 +540,15 @@ def solve_items(hall: str, root: Path = ROOT) -> list[dict]:
             p = b.get('problem') or {}
             items.append({'id': f'{mid}#problem', 'scene': p.get('scene'), 'ask': p.get('ask'), 'unit': p.get('unit'),
                           '_answer': value(p.get('vars'), p['calc'], p.get('unit')), '_tol': p.get('tol', 0.02)})
+        elif t == '閱讀標記':
+            items.append({'id': f'{mid}#keys', 'scene': b.get('text'), 'ask': '照抄原文，列出站不住腳的句子或片段（answer 寫成字串清單）',
+                          '_answer': [k['span'] for k in b.get('keys') or []], '_kind': 'spans'})
+        elif t == '實驗操作':
+            md = b.get('model') or {}
+            for i, tk in enumerate(b.get('tasks') or [], 1):
+                q = tk.get('predict') or {}
+                items.append({'id': f'{mid}#task{i}', 'scene': md.get('premise'), 'ask': q.get('ask'), 'options': q.get('options'),
+                              '_answer': q.get('answer')})
         for key in ('predict', 'transfer') if t == '講解' else ():
             q = b.get(key) or {}
             items.append({'id': f'{mid}#{key}', 'ask': q.get('ask'), 'options': q.get('options'), '_answer': q.get('answer')})
@@ -582,7 +593,12 @@ def solve_compare(hall: str, answers: dict, root: Path = ROOT) -> dict:
             res['missing'].append(iid)
             continue
         want, got = it.get('_answer'), a.get('answer')
-        if isinstance(want, float):
+        if it.get('_kind') == 'spans':
+            got = [str(x) for x in got or []]
+            hit = lambda w: any(w in g or g in w or similarity(w, g) >= 0.6 for g in got)
+            extra = [g for g in got if not any(w in g or g in w or similarity(w, g) >= 0.6 for w in want)]
+            ok = all(hit(w) for w in want) and not extra
+        elif isinstance(want, float):
             ok = _num(got) is not None and _close(float(got), want, it.get('_tol', 0.02))
         else:
             ok = got == want

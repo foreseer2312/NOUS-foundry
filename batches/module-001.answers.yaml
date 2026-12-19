@@ -1,0 +1,29 @@
+- by: Claude（代敬欽・嚴格）
+  tier: internal
+  at: '2026-12-19'
+  uid: ''
+  ans:
+    c1:
+      v: 對
+      r: 候選原因說不通，學生會把錯的因果當成線索學進去；這是正確性問題，照形式規範擋在起草時。
+    c2:
+      v: 對
+      r: 對錯不能取決於學生看不到的簡化前提；寫出前提或改成真實物理下也成立，兩條路都清楚可查。
+    c3:
+      v: 對
+      r: 最好的做法不唯一，量不到「取捨」這個能力，也會讓答對的學生被判錯。
+  sec: {}
+  summary:
+    answered:
+    - c1
+    - c2
+    - c3
+    unanswered: []
+    unsure: []
+    rules:
+    - R-module-plausible-causes：確認（暫定）
+    - R-module-model-premise：確認（暫定）
+    - R-module-one-best：確認（暫定）
+    teaching: []
+    changes: []
+    decided: []

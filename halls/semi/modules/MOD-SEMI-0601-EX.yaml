@@ -1,0 +1,63 @@
+id: MOD-SEMI-0601-EX
+type: 講解
+hall: semi
+unit: u5
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0601
+moment: 剛看到佈植機的數據、以為「劑量就是濃度」的學生，第一次要把面積的量換成體積的量
+flows:
+- 講解驗收
+minutes: 6
+misconceptions:
+- M1
+- M2
+facts: []
+hints:
+- layer: 1
+  text: 劑量的單位是「每平方公分」，濃度是「每立方公分」，兩個差了什麼？
+- layer: 2
+  text: 想像同一把沙子鋪進淺盤和深盤，每舀一杯，舀到的沙一樣多嗎？
+stuck: 預測錯，追問也答不出
+resolve: 換一個例子後的預測題不靠提示答對
+evidence:
+  measure: 中
+events:
+- task_completed
+- stuck_marked
+- stuck_resolved
+body:
+  predict:
+    ask: 同一台佈植機、一樣的劑量：一片的磷擠在 0.2 μm 薄層裡，另一片退火後散到 0.8 μm。哪一片的磷濃度高？
+    options:
+    - 散開的那片：分布得深，磷比較多
+    - 擠在薄層的那片：同樣的磷擠進比較小的空間
+    - 一樣：劑量一樣，濃度就一樣
+    answer: 1
+    distractors:
+      0: M2
+      2: M1
+  script:
+  - say: 劑量是表面每平方公分打進了幾個磷，單位是 /cm²。
+    ref: LP-SEMI-0601
+  - say: 濃度是每立方公分裡有幾個磷，單位是 /cm³；兩個量差了一個長度。
+    ref: LP-SEMI-0601
+  - say: 同一批磷攤在一層裡，那一層有多厚，就是缺的那個長度：濃度約是劑量 ÷ 厚度。
+    ref: LP-SEMI-0601
+  - say: 劑量一樣、層變厚四倍，濃度就變成四分之一：磷沒有變多，只是攤開了。
+    ref: LP-SEMI-0601
+  figure:
+    what: 兩個底面一樣大的方塊：一個薄、一個厚，裡面都畫 100 個點
+    shows: 劑量相同時，厚度決定每立方公分裡有幾個點
+  transfer:
+    ask: 退火讓硼從 0.5 μm 擴散到 1 μm 深，總量沒流失。這一層的硼濃度會？
+    options:
+    - 變成約一半
+    - 變成約兩倍
+    - 不變
+    answer: 0
+    distractors:
+      1: M2
+      2: M1

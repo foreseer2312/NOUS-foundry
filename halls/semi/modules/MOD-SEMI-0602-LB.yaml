@@ -1,0 +1,103 @@
+id: MOD-SEMI-0602-LB
+type: 實驗操作
+hall: semi
+unit: u5
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0602
+also:
+- LP-SEMI-0601
+moment: 背過「片電阻和摻雜成反比」、但不知道為什麼的學生：自己轉旋鈕，看讀數往哪裡走
+flows:
+- 講解驗收
+- 遊戲練習
+minutes: 7
+misconceptions:
+- M1
+- M3
+facts:
+- F-SEMI-0032
+hints:
+- layer: 1
+  text: 片電阻變高，代表電子比較難走，還是比較好走？
+- layer: 2
+  text: 能導電的電子是從哪裡來的？
+stuck: 預測錯兩次，或操作一直繞圈
+resolve: 新的參數組預測對
+evidence:
+  measure: 難
+events:
+- task_completed
+- stuck_marked
+win:
+  rule: 6 次操作以內，把片電阻調進客戶要的目標 ±5%
+  lose_when: 超過 6 次還沒進目標
+  events:
+  - play_started
+  - play_signal
+  - play_ended
+body:
+  model:
+    vars:
+      Phi:
+        min: 100000000000.0
+        max: 5000000000000.0
+        unit: 1/cm**2
+        default: 1000000000000.0
+        log: true
+        label: 劑量
+      t:
+        min: 0.5
+        max: 2
+        unit: um
+        default: 1
+        label: 磷層厚度
+    consts:
+      q:
+        value: 1.6e-19
+        unit: C
+      mu:
+        value: 1200
+        unit: cm**2/(V*s)
+    outputs:
+      N:
+        calc: Phi/t
+        unit: 1/cm**3
+        positive: true
+        label: 濃度
+      Rs:
+        calc: 1/(q*mu*(Phi/t)*t)
+        unit: ohm
+        positive: true
+        label: 片電阻（Ω/□）
+    premise: 遷移率固定用 1,200 cm²/(V·s)（頁面的教學值；濃度很高時實際會變小），每個磷都放出一個能導電的電子
+  tasks:
+  - predict:
+      ask: 把劑量調成兩倍、厚度不動，片電阻會？
+      options:
+      - 變成約兩倍：磷多，擋路的多
+      - 變成約一半：能導電的電子多一倍
+      - 不變：片電阻和磷多少無關
+      answer: 1
+    set:
+      Phi: 2000000000000.0
+      t: 1
+    read: Rs
+    answer: 2604.17
+    tol: 0.01
+  - predict:
+      ask: 劑量固定在 1 × 10¹²/cm²，把磷層從 1 μm 做到 2 μm，片電阻會？
+      options:
+      - 變低：電子走的路比較短
+      - 變高：電子走的路比較長
+      - 幾乎不變：濃度變一半、厚度變兩倍，剛好抵掉
+      answer: 2
+    set:
+      Phi: 1000000000000.0
+      t: 2
+    read: Rs
+    answer: 5208.33
+    tol: 0.01
+  control_hint: 一次只動一個旋鈕：先固定厚度，只調劑量，再反過來。

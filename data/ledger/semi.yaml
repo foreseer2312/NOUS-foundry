@@ -1,0 +1,50 @@
+rows:
+- date: '2026-12-19'
+  batch: u5 試做（第 1 週）
+  lps:
+  - LP-SEMI-0601
+  - LP-SEMI-0602
+  - LP-SEMI-0603
+  - LP-SEMI-0604
+  - LP-SEMI-0605
+  made:
+    modules: 8
+    types: 7
+    std_items: 9
+    std_lps: 3
+  chars:
+    modules: 15739
+    std: 5307
+  check:
+    block: 0
+    warn: 0
+    max_similarity: 0.624
+  blind_solve:
+    rounds: 2
+    items_r1: 20
+    match_r1: 20
+    issues_r1: 2
+    items_r2: 2
+    match_r2: 2
+    issues_r2: 0
+    agent_tokens: 167200
+    note: 照上限：解一次、修一次、重解一次；c1 規則再改的 0604-DC 遷移情境排下一次盲解，不另開一輪
+  expert:
+    batch: module-001
+    rule_cards: 3
+    answered_by: Claude（代敬欽・嚴格）
+    tier: internal
+    status: 暫定
+  session_tokens_est: 約 0.6–0.9M（主 session 起草、檢查、修改；沒有逐筆計量，是估的）
+  per_lp_est:
+    session_tokens: 120k–180k
+    agent_tokens: 約 33k
+    rule_cards: 0.6（會隨規則累積下降）
+  reestimate:
+    remaining_lps: 36
+    batches_of_5: 8
+    session_tokens: 4.5–6.5M
+    agent_tokens: 約 1.2M
+    expert_cards: 10–20 張規則卡（前幾批多，後面靠已定規則少開）
+    calendar: 每批半天到一天；36 個學習點約 1.5–2 週
+    note: 主要不確定：實驗操作型要寫教學模型與掃描範圍，比其他型慢；有勝負版的只給適合的學習點

@@ -1,0 +1,63 @@
+id: MOD-SEMI-0602-EX
+type: 講解
+hall: semi
+unit: u5
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0602
+moment: 剛操作完、看到片電阻跟劑量反著走的學生：把看到的現象講成一句說得出的道理
+flows:
+- 講解驗收
+minutes: 5
+misconceptions:
+- M1
+- M3
+facts: []
+hints:
+- layer: 1
+  text: 電流是靠什麼在走？
+- layer: 2
+  text: 磷進到矽裡，會多出什麼？
+stuck: 預測錯，追問也答不出
+resolve: 換一個例子後的預測題不靠提示答對
+evidence:
+  measure: 易
+events:
+- task_completed
+- stuck_marked
+- stuck_resolved
+body:
+  predict:
+    ask: 工程師把佈植劑量調高了 20%，其他都不動。你猜片電阻會往哪裡走？
+    options:
+    - 往上：多出來的磷會擋住電子
+    - 往下：多出來的磷放出更多電子
+    - 不動：片電阻只看那一層多厚
+    answer: 1
+    distractors:
+      0: M1
+      2: M3
+  script:
+  - say: 片電阻是電流沿著這一層走、每一個正方形的電阻，單位寫成 Ω/□。
+    ref: LP-SEMI-0602
+  - say: 能導電的是磷放出來的電子；磷越多，能動的電子越多，越好走。
+    ref: LP-SEMI-0602
+  - say: 所以片電阻偏低代表摻雜偏多，偏高代表摻雜偏少：兩者反著走。
+    ref: LP-SEMI-0602
+  - say: 同一個劑量，層做厚一點，濃度跟著變稀，兩者大致抵掉，片電阻變化不大。
+    ref: LP-SEMI-0601
+  figure:
+    what: 一條磷層，電流由左往右；上下兩張對照，磷點多的那張電子箭頭比較密
+    shows: 磷多 → 能導電的電子多 → 片電阻低
+  transfer:
+    ask: 一批貨的片電阻比目標高 15%，其他量測都正常。照這個讀數，磷是打多了還是打少了？
+    options:
+    - 打多了
+    - 打少了
+    - 和磷無關，是層太厚
+    answer: 1
+    distractors:
+      0: M1
+      2: M3
