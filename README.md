@@ -349,6 +349,7 @@ python -m foundry module solve semi --file answers.json   # 對答案：一致�
   盲解 140 題：138 題對上；2 題對不上是盲解包沒附課程定義（½CV²），附上後重解對上；1 題補條件（冷卻溫差）。規則層級的 6 個疑問開成判準卡 `batches/module-002.yaml`（https://claude.ai/artifact/3K2JdjC5yPNzt3KLJ5tPvM）。
 - **正解位置**：盲解發現正解多半在第一個選項。`python -m foundry module balance semi` 依代號把正解放到固定但打散的位置（連誘答、理由的對應一起轉，重跑不會再動）；檢查 M10 在同一位置超過一半時提醒。
   S8 提醒：同一學習點的學習模組裡出現計分題正解的帶單位數字。`module solve --only 0101,0102` 只取指定學習點出盲解包。
+- **匯出給原型**：`python -m foundry module export semi` 把整館模組寫成 `dist/modules/semi.js`（`window.NOUS_MODS`）；實驗操作附上預先算好的結果表（`_lab`），解題附上答案（`_answer`），原型不用自己算式子。
 
 ## 名詞與內容正本（2026-12-19 起）
 

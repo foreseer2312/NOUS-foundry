@@ -608,6 +608,13 @@ def cmd_module(args):
             print(f'盲解包（拿掉正解，含計分題）：{out}')
     elif args.action == 'ledger':
         print(M.dumps(M.ledger(hall)))
+    elif args.action == 'export':
+        import subprocess
+        commit = subprocess.run(['git', '-C', str(ROOT), 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True).stdout.strip()
+        out = Path(args.out or ROOT / 'dist' / 'modules' / f'{hall}.js')
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(M.export_js(hall, commit=commit), encoding='utf-8')
+        print(f'學習模組匯出：{out}（{out.stat().st_size} bytes，commit {commit}）')
     elif args.action == 'balance':
         print(f'打散正解位置：{M.dumps(M.balance(hall))}')
         print(M.dumps(M.positions(hall)))
@@ -657,7 +664,7 @@ def main(argv=None):
     s.add_argument('--internal', action='store_true', help='panel：意見不一的卡寫成內部裁決批次')
     s.add_argument('-v', '--verbose', action='store_true'); s.set_defaults(fn=cmd_graph)
     s = sub.add_parser('module', help='學習模組：七型的形式規範檢查、覆蓋、盲解包與比對、帳本')
-    s.add_argument('action', choices=['check', 'coverage', 'solve', 'ledger', 'balance']); s.add_argument('hall')
+    s.add_argument('action', choices=['check', 'coverage', 'solve', 'ledger', 'balance', 'export']); s.add_argument('hall')
     s.add_argument('--file', help='solve：盲解答案 JSON'); s.add_argument('--out'); s.add_argument('--json')
     s.add_argument('--only', help='solve：只取這些學習點四碼，逗號分隔（例 0101,0102）')
     s.add_argument('-v', '--verbose', action='store_true'); s.set_defaults(fn=cmd_module)

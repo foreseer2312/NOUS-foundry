@@ -559,6 +559,59 @@ def coverage(hall: str, root: Path = ROOT) -> dict:
     return {'types': by_type, 'lps': by_lp, 'std': sorted(load_std(hall, root))}
 
 
+# ---------- 匯出給原型（Fab）：學習模組＋實驗操作的讀數表 ----------
+def lab_table(b: dict, lim: dict, cap: int = 2000) -> dict:
+    """實驗操作的每個變數給幾個刻度（掃描點＋預設值＋操作要設的值），把所有組合的讀數先算好，前端不用換單位。"""
+    md = b.get('model') or {}
+    vars_, outs, consts = md.get('vars') or {}, md.get('outputs') or {}, md.get('consts') or {}
+    n = lim.get('sweep_points', 5)
+    stops = {}
+    for k, v in vars_.items():
+        lo, hi = float(v['min']), float(v['max'])
+        g = [lo * (hi / lo) ** (i / (n - 1)) for i in range(n)] if v.get('log') else [lo + (hi - lo) * i / (n - 1) for i in range(n)]
+        extra = [v.get('default')] + [(t.get('set') or {}).get(k) for t in b.get('tasks') or []]
+        g += [float(x) for x in extra if _num(x) is not None]
+        stops[k] = sorted({float(f'{x:.6g}') for x in g})
+    combos = list(itertools.product(*stops.values()))
+    if len(combos) > cap:
+        raise ValueError(f'實驗操作刻度組合太多（{len(combos)} > {cap}）')
+    table = {}
+    for c in combos:
+        env = {k: {'value': x, 'unit': vars_[k].get('unit')} for k, x in zip(stops, c)}
+        env.update(consts)
+        key = ','.join(str(stops[k].index(x)) for k, x in zip(stops, c))
+        table[key] = {o: float(f'{value(env, d["calc"], d.get("unit")):.6g}') for o, d in outs.items()}
+    return {'stops': stops, 'table': table}
+
+
+def export(hall: str, root: Path = ROOT, commit: str = '') -> dict:
+    cfg = spec(root)
+    lim = cfg.get('limits', {})
+    nodes = lps(hall, root)
+    mods, by_lp = {}, {}
+    for mid, m in load(hall, root).items():
+        m = {k: v for k, v in m.items() if not k.startswith('_')}
+        b = m.get('body') or {}
+        if m.get('type') == '實驗操作':
+            b['_lab'] = lab_table(b, lim)
+        if m.get('type') == '解題':
+            for k in ('problem', 'example'):
+                q = b.get(k) or {}
+                if q.get('calc'):
+                    q['_answer'] = float(f'{value(q.get("vars"), q["calc"], q.get("unit") or (b.get("problem") or {}).get("unit")):.6g}')
+        mods[mid] = m
+        by_lp.setdefault(m['lp'][0], []).append(mid)
+    mis = {lid: {x['id']: x.get('text', '') for x in n.get('misconceptions') or []} for lid, n in nodes.items()}
+    return {'hall': hall, 'commit': commit, 'types': {t: v.get('code') for t, v in (cfg.get('types') or {}).items()},
+            'modules': mods, 'by_lp': by_lp, 'misconceptions': mis}
+
+
+def export_js(hall: str, root: Path = ROOT, commit: str = '') -> str:
+    d = export(hall, root, commit)
+    return ('/* 學習模組（練習，不計分）。由 Foundry `foundry module export` 產生，不要手改；正本在 Foundry repo 的 halls/'
+            + hall + '/modules/。 */\nwindow.NOUS_MODS = ' + json.dumps(d, ensure_ascii=False, separators=(',', ':')) + ';\n')
+
+
 # ---------- 正解位置：打散，免得「一律選第一個」就猜得中 ----------
 def _target(key: str, n: int) -> int:
     return int(hashlib.sha1(key.encode('utf-8')).hexdigest(), 16) % n

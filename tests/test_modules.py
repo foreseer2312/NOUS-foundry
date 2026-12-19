@@ -1,5 +1,6 @@
 """學習模組：七型的形式規範檢查（rules/modules.yaml）與隔天驗收版的檢查。"""
 import copy
+import math
 import shutil
 from pathlib import Path
 
@@ -303,3 +304,14 @@ def test_balance_moves_answers_and_keeps_links(root):
     dc = M.load('semi', root)['MOD-SEMI-0301-DC']['body']
     assert sum(1 for o in dc['options'] if o.get('best')) == 1
     assert not [f for f in M.check('semi', root) if f['level'] == 'block']
+
+
+def test_export_has_lab_table_and_solved_answers(root):
+    lab = copy.deepcopy(GOOD['實驗操作'])
+    write(root, lab, GOOD['解題'])
+    d = M.export('semi', root)
+    b = d['modules'][lab['id']]['body']['_lab']
+    assert b['stops'] and len(b['table']) == math.prod(len(v) for v in b['stops'].values())
+    assert all(isinstance(x, float) for row in b['table'].values() for x in row.values())
+    assert d['modules']['MOD-SEMI-0301-SV']['body']['problem']['_answer'] > 0
+    assert d['by_lp'][LP] and 'window.NOUS_MODS' in M.export_js('semi', root)
