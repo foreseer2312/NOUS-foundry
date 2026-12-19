@@ -17,7 +17,8 @@ north_star: 隔一段時間、不靠提示、自己做得出來
 # gemini＝自動跑（目前用這個）；manual＝匯出審查包，由 Claude 工作階段以 A3 身分填答（foundry quality review <館> --provider manual）
 # passes：每個單元獨立審幾次。兩次都提出的問題才進待改（open），只出現一次的進待確認（unconfirmed）。
 # 同一單元兩次審查抓到的不完全一樣，這是 A3 本身的不穩定，不讓它直接變成別人的工作。
-reviewer: {role: A3, provider: gemini, model: gemini-3.8-flash, passes: 2}
+# 12-19 起照「嚴格」的新定義只審一次（不為了壓低 A3 的不穩定多跑一輪）；提出的就進待改，由 agent 照規範改，規則層級的問題才開卡。
+reviewer: {role: A3, provider: gemini, model: gemini-3.8-flash, passes: 1}
 
 # 要審查的頁面（同一館只審最新版）
 pages: [quantum_v3, semi_v3, v3_opening]

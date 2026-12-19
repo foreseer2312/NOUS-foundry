@@ -1,0 +1,138 @@
+# 學習模組規範（機器版）v0.1｜2026-12-19
+# 起草：A2（流程、提點、事件）、A1（證據與門檻）、A3（內容欄位與檢查）、A5（有勝負版）、A6（統籌）；Claude 代起草，成熟度：假設。
+# 用法：foundry module check <館>  → 程式照這份檢查每個模組（halls/<館>/modules/*.yaml）與私下保存的隔天驗收版（private/<館>/std/*.yaml）。
+#
+# 「嚴格」的意思（12-19 起，見 README）：嚴在這份形式規範一條不少、專家定的規則一定照做、學習體驗鐵律。
+#   擋（block）＝形式規範沒過，不能出貨；提醒（warn）＝不擋，累積成規則問題才開判準卡。
+#   不靠多找人、多跑幾輪檢查：盲解一次；對不上的改一次、重解一次；還不行就開判準卡或拿掉。
+#
+# 鐵律落到模組：
+#   1. 先問學生：每個模組寫得出為了哪一種學生的哪一刻（moment）。
+#   2. 說不出怎麼驗證，就還不算數：模組裡的互動只當練習訊號；更新程度的只有模組後接的不提示量測題（evidence.measure）
+#      和隔天驗收版。模組不能拿自己的題當證據。
+#   3. 各守其位：模組只送中性事件；有勝負版只送 play_ 開頭的事件，不送 stuck_marked、stuck_resolved。
+
+version: '0.1'
+maturity: 假設
+
+# 七型：代號用在模組代號的最後一段（MOD-<館>-<學習點四碼>-<型代號>）
+types:
+  講解: {code: EX, verb: 聽懂、預測}
+  閱讀標記: {code: RM, verb: 讀懂、找證據}
+  實驗操作: {code: LB, verb: 操作、看因果}
+  解題: {code: SV, verb: 算出來}
+  情境決策: {code: DC, verb: 取捨}
+  探索: {code: XP, verb: 觀察、歸納}
+  製作／表達: {code: MK, verb: 做出自己的版本}
+
+flows: [卡點解開, 講解驗收, 目標回推, 複習, 遊戲練習]
+
+# 模組可以送的中性事件（學習核心收）；有勝負版只能送 play_ 開頭的
+events: [task_completed, stuck_marked, stuck_resolved, review_completed]
+play_prefix: play_
+
+limits:
+  minutes: 10                # 一般任務不超過 10 分鐘（A2 已定）
+  minutes_frontier: 20       # 進階延伸
+  similarity: 0.75           # 模組文字和量測題、隔天驗收版太像就擋（洩題）
+  hint_layers: 2             # 兩輪提點：第 1 層反問、第 2 層給方向；都不給最終答案
+  sweep_points: 5            # 實驗操作：每個可調變數掃幾個點
+  sweep_max: 400             # 掃描組合上限
+
+# 每個模組都要有的欄位
+common:
+  required: [id, type, hall, unit, lp, moment, flows, minutes, misconceptions, hints, stuck, resolve, evidence, events, body, maturity, by]
+  notes:
+    lp: 主學習點一個（list 只放一個）；also 可以列順帶碰到的
+    moment: 為了哪一種學生的哪一刻（例：第一次碰到片電阻、只會背公式的人）
+    misconceptions: 對到學習點卡上的迷思代號（M1…）；至少一個
+    facts: 用到的事實卡代號（F-…）；講解每一句都要追得到事實卡或學習點
+    hints: '[{layer: 1, text: 反問}, {layer: 2, text: 方向}]'
+    stuck: 卡住的條件（照總圖的學習模組目錄）
+    resolve: 怎樣才算解開（換一個實例、不靠提示做對）
+    evidence: '{measure: 易|中|難}：模組做完接的那一題不提示量測題（學習點卡上的 measure）'
+    win: '有勝負版（選填）：{rule, lose_when, events: [play_…]}'
+
+# 各型的 body 欄位與專屬檢查
+body:
+  講解:
+    required: [predict, script, figure, transfer]
+    notes:
+      predict: '講之前先預測 {ask, options, answer, distractors: {選項序號: 迷思代號}}；只當起點，不計分'
+      script: '[{say, ref}]：一句一個 ref（事實卡 F-… 或學習點 LP-…）'
+      figure: 一個觀念一張圖 {what, shows}
+      transfer: 換一個例子後的預測題（解開條件用）{ask, options, answer, distractors}
+  閱讀標記:
+    required: [text, source, license, keys, followups]
+    notes:
+      text: 要讀的那段資料（學生看得到的全文）
+      source: 出處；license：授權（自撰、CC BY…）
+      keys: '[{span, why}]：標準標註；span 一定是 text 裡的原文'
+      tolerance: 容許範圍（字數），預設 6
+      followups: 追問（「這句在說什麼」）
+  實驗操作:
+    required: [model, tasks, control_hint]
+    notes:
+      model: '{vars: {名: {min, max, unit, default, log}}, consts: {名: {value, unit}}, outputs: {名: {calc, unit, positive}}, premise}'
+      tasks: '[{predict: {ask, options, answer}, set: {名: 值}, read: 輸出名, answer: 數值, tol}]：先預測再操作'
+      control_hint: 提示該控制哪個變數
+  解題:
+    required: [problem, steps, example, errors]
+    notes:
+      problem: '{scene, ask, vars, calc, unit, answer, tol}'
+      steps: 分步提點（文字），不能出現最終答案的數字
+      example: 換數字示範 {vars, calc 同 problem}；每個變數的值都要和 problem 不同
+      errors: '[{text, mis}] 常見錯解'
+  情境決策:
+    required: [scene, options, reason_prompt, transfer]
+    notes:
+      options: '[{text, best: true|false, mis 或 consequence}]：只有一個 best；其他都要對到迷思或後果'
+      reason_prompt: 選完要說理由
+      transfer: 換情境 {scene, options}（同樣只有一個 best）
+  探索:
+    required: [places, question, needs]
+    notes:
+      places: '[{name, clue}]：至少 3 個地點'
+      question: 推論題 {ask, options, answer}
+      needs: 推得出結論要用到的地點（至少 2 個）；單一線索不能洩答
+  製作／表達:
+    required: [prompt, scaffold, example, checklist, signal]
+    notes:
+      prompt: 要做什麼（講給角色聽、做一份自己的版本）
+      scaffold: 骨架（幾個步驟）
+      example: 範例（換一個案例）
+      checklist: '[{item, look_for}] 3–6 條；每條都判得出有沒有'
+      signal: practice_only（作品只當練習訊號；程度仍看量測題）
+
+# 隔天驗收版（計分題，不公開；只放在 private/<館>/std/<學習點>.yaml，不進公開庫）
+std:
+  min_versions: 3
+  formats:
+    two_tier: 選答案＋選理由，兩個都對才算對（3×3，亂猜一題 1/9）
+    numeric: 填數字，照 vars 與 calc 算正解，容許誤差 tol
+    find_fix: 找出站不住腳的說法並改對
+  required: [lp, versions]
+  version_required: [id, format, scene, ask]
+  guess_max: 0.05            # 學會＝兩個不同情境都答對；亂猜兩題都對的機率要 ≤ 5%
+  notes:
+    id: 穩定代號 STD-<館>-<學習點四碼>-<序>，不用位置
+    two_tier: '{options, answer, reasons, reason_answer, distractors: {序號: 迷思}}'
+    numeric: '{vars, calc, unit, tol}'
+
+# 檢查代號
+checks:
+  M1: 欄位齊全
+  M2: 學習點、迷思、事實卡存在
+  M3: 時間上限
+  M4: 提點兩層且不洩答
+  M5: 證據接的是學習點上的不提示量測題
+  M6: 事件只送中性事件；有勝負版只送 play_
+  M7: 各型的專屬檢查
+  M8: 不和量測題、隔天驗收版太像
+  M9: 代號規則
+  S1: 隔天驗收版至少 3 版、穩定代號
+  S2: 各版之間換情境（不太像）
+  S3: 不和練習內容太像
+  S4: 答案程式算得出、對得上
+  S5: 誘答對到迷思
+  S6: 亂猜兩題都對 ≤ 5%

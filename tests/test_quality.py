@@ -19,7 +19,7 @@ def test_standard_is_complete():
         assert c['level'] in std['levels'], c['id']
         assert c['layer'] in layers, f'{c["id"]} 的層「{c["layer"]}」沒有指定誰精進'
     assert {t['id'] for t in std['refine']['triggers']} >= {'R1', 'R2', 'R3', 'R4'}
-    assert std['reviewer']['passes'] >= 2
+    assert std['reviewer']['passes'] == 1      # 12-19 起只審一次（「嚴格」的新定義）
 
 
 def _edit_content(root, hall, page, fn):
@@ -115,7 +115,7 @@ def _a3(findings=(), doubts=(), applied=('LQ-U3', 'LQ-I2')):
                        'student_view': '有點難，但算出來很有成就感'}, ensure_ascii=False)
 
 
-def test_review_sends_each_unit_twice_and_resumes(sandbox, monkeypatch):
+def test_review_sends_each_unit_once_and_resumes(sandbox, monkeypatch):
     monkeypatch.setenv('GEMINI_API_KEY', 'dummy')
     h = load_hall('quantum', sandbox)
     sent = []
@@ -126,12 +126,12 @@ def test_review_sends_each_unit_twice_and_resumes(sandbox, monkeypatch):
         assert 'tools' not in body or not body['tools']          # 審查教學品質，不上網
         return json.dumps({'candidates': [{'content': {'parts': [{'text': _a3()}]}}]})
     p = quality.run(h, 'gemini', ['u3'], transport=fake, root=sandbox)
-    assert len(sent) == 2 and sent[0] == sent[1]                 # 同一份審查包，獨立審兩次
+    assert len(sent) == 1                                        # 12-19 起每個單元只審一次
     assert '±10%' in sent[0] and '計算機' in sent[0]              # 頁面的判分與計算機規則要讓 A3 知道
     quality.run(h, 'gemini', ['u3'], transport=fake, root=sandbox)
-    assert len(sent) == 2                                        # 同一天再跑：已有回覆的不重送
+    assert len(sent) == 1                                        # 同一天再跑：已有回覆的不重送
     rows = [json.loads(l) for l in p.read_text(encoding='utf-8').splitlines()]
-    assert [r['id'] for r in rows] == ['quantum_v3:u3#1', 'quantum_v3:u3#2']
+    assert [r['id'] for r in rows] == ['quantum_v3:u3#1']
     # 匯入之後，內容和標準都沒變的單元，下次整館審查就略過（改版後只重審受影響的）
     quality.import_results(h, p, sandbox)
     p.unlink()

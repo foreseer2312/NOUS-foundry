@@ -1,0 +1,617 @@
+"""學習模組：七型模組的形式規範檢查、隔天驗收版（私下保存）的檢查、盲解包與帳本。
+
+規範在 rules/modules.yaml。模組在 halls/<館>/modules/*.yaml（公開）；
+隔天驗收版是計分題，只放在 private/<館>/std/*.yaml（.gitignore 排除，不進公開庫）。
+"""
+from __future__ import annotations
+
+import itertools
+import json
+import math
+import re
+from pathlib import Path
+
+from . import yamlio
+from .graph import ROOT, lps, similarity, unit_of
+
+ID_RX = re.compile(r'^MOD-([A-Z]+)-(\d{4})-([A-Z]{2})$')
+STD_RX = re.compile(r'^STD-([A-Z]+)-(\d{4})-(\d+)$')
+
+
+def spec(root: Path = ROOT) -> dict:
+    return yamlio.read(root / 'rules' / 'modules.yaml', {}) or {}
+
+
+def load(hall: str, root: Path = ROOT) -> dict[str, dict]:
+    d = root / 'halls' / hall / 'modules'
+    out = {}
+    for p in sorted(d.glob('MOD-*.yaml')) if d.exists() else []:
+        m = yamlio.read(p, {}) or {}
+        m['_file'] = p.name
+        out[m.get('id') or p.stem] = m
+    return out
+
+
+def private_dir(hall: str, root: Path = ROOT) -> Path:
+    return root / 'private' / hall / 'std'
+
+
+def load_std(hall: str, root: Path = ROOT) -> dict[str, dict]:
+    d = private_dir(hall, root)
+    out = {}
+    for p in sorted(d.glob('LP-*.yaml')) if d.exists() else []:
+        out[p.stem] = yamlio.read(p, {}) or {}
+    return out
+
+
+def facts(hall: str, root: Path = ROOT) -> set[str]:
+    d = root / 'halls' / hall / 'cards'
+    return {p.stem for p in d.glob('F-*.yaml')} if d.exists() else set()
+
+
+def _f(code: str, level: str, where: str, msg: str, **kw) -> dict:
+    return {'code': code, 'level': level, 'where': where, 'msg': msg, **kw}
+
+
+def _num(x) -> float | None:
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return None
+
+
+def value(vars_: dict, expr: str, unit: str | None = None) -> float:
+    """照 vars（{名: {value, unit}} 或 {名: 數字}）與算式算出數值，換成 unit。"""
+    from . import calc
+    env = {}
+    for k, v in (vars_ or {}).items():
+        env[k] = calc.q(v['value'], unit_of(v.get('unit'))) if isinstance(v, dict) else calc.q(v, None)
+    r = calc.evaluate(expr, env)
+    q = r if hasattr(r, 'to') else calc.Q_(r, 'dimensionless')
+    want = unit_of(unit) or 'dimensionless'
+    return float(q.to(want).magnitude)
+
+
+def _close(a: float, b: float, tol: float) -> bool:
+    return abs(a - b) <= abs(b) * tol + 1e-12
+
+
+def _numbers(text: str) -> set[str]:
+    return set(re.findall(r'\d+(?:\.\d+)?', text or ''))
+
+
+def _fmt(x: float) -> set[str]:
+    """一個數值常見的寫法（給「提點不洩答」比對）。"""
+    out = set()
+    for nd in range(0, 4):
+        s = f'{x:.{nd}f}'
+        out.add(s.rstrip('0').rstrip('.') if '.' in s else s)
+    return {s for s in out if s not in ('0', '')}
+
+
+def texts_of(m: dict) -> list[str]:
+    """模組裡學生看得到的文字（相似度比對用）。"""
+    out = []
+
+    def walk(x):
+        if isinstance(x, str):
+            out.append(x)
+        elif isinstance(x, dict):
+            for k, v in x.items():
+                if k in ('why', 'by', 'ref', 'mis', 'source', 'license', 'look_for', 'premise', 'calc'):
+                    continue
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+    walk(m.get('body') or {})
+    return [t for t in out if len(t) >= 12]
+
+
+def _mc_ok(q: dict, where: str, code: str, mis: set, out: list, need_mis: bool = True) -> None:
+    opts = q.get('options') or []
+    a = q.get('answer')
+    if len(opts) < 3 or not isinstance(a, int) or not 0 <= a < len(opts):
+        out.append(_f(code, 'block', where, '選擇題要有 ≥ 3 個選項、answer 是選項序號'))
+        return
+    if need_mis:
+        dis = {int(k): v for k, v in (q.get('distractors') or {}).items()}
+        for i in range(len(opts)):
+            if i == a:
+                continue
+            if i not in dis:
+                out.append(_f(code, 'block', where, f'選項 {i} 沒有對到迷思（distractors）'))
+            elif dis[i] not in mis and dis[i] not in ('算錯', '無關'):
+                out.append(_f(code, 'block', where, f'選項 {i} 對到的 {dis[i]} 不在學習點的迷思裡'))
+
+
+def check_module(m: dict, nodes: dict, fact_ids: set, cfg: dict) -> list[dict]:
+    out = []
+    mid = m.get('id') or m.get('_file', '?')
+    lim = cfg.get('limits', {})
+    types = cfg.get('types', {})
+    # M1 欄位
+    miss = [k for k in cfg['common']['required'] if m.get(k) in (None, '', [])]
+    if miss:
+        out.append(_f('M1', 'block', mid, '缺欄位：' + '、'.join(miss)))
+    t = m.get('type')
+    if t not in types:
+        out.append(_f('M1', 'block', mid, f'型別「{t}」不在七型裡'))
+        return out
+    body = m.get('body') or {}
+    bmiss = [k for k in cfg['body'][t]['required'] if body.get(k) in (None, '', [])]
+    if bmiss:
+        out.append(_f('M1', 'block', mid, f'{t}缺欄位：' + '、'.join(bmiss)))
+    # M9 代號
+    mm = ID_RX.match(str(mid))
+    lp_list = m.get('lp') or []
+    lp = lp_list[0] if lp_list else None
+    if not mm:
+        out.append(_f('M9', 'block', mid, '代號要是 MOD-<館>-<學習點四碼>-<型代號>'))
+    else:
+        if mm.group(3) != types[t]['code']:
+            out.append(_f('M9', 'block', mid, f'型代號應為 {types[t]["code"]}'))
+        if lp and not str(lp).endswith(mm.group(2)):
+            out.append(_f('M9', 'block', mid, '代號裡的學習點和 lp 不一致'))
+    if len(lp_list) != 1:
+        out.append(_f('M2', 'block', mid, '主學習點只能一個（其他放 also）'))
+    # M2
+    node = nodes.get(lp)
+    if not node:
+        out.append(_f('M2', 'block', mid, f'學習點 {lp} 不存在'))
+        return out
+    mis = {x['id'] for x in node.get('misconceptions') or []}
+    for x in m.get('misconceptions') or []:
+        if x not in mis:
+            out.append(_f('M2', 'block', mid, f'迷思 {x} 不在 {lp} 上'))
+    for fid in m.get('facts') or []:
+        if fid not in fact_ids:
+            out.append(_f('M2', 'block', mid, f'事實卡 {fid} 不存在'))
+    for x in m.get('also') or []:
+        if x not in nodes:
+            out.append(_f('M2', 'block', mid, f'also 的學習點 {x} 不存在'))
+    # M3
+    cap = lim.get('minutes_frontier', 20) if m.get('frontier') else lim.get('minutes', 10)
+    if not isinstance(m.get('minutes'), (int, float)) or m['minutes'] > cap:
+        out.append(_f('M3', 'block', mid, f'時間要寫數字且 ≤ {cap} 分鐘'))
+    for fl in m.get('flows') or []:
+        if fl not in cfg.get('flows', []):
+            out.append(_f('M1', 'block', mid, f'任務流程「{fl}」不在清單裡'))
+    # M5 證據
+    ev = (m.get('evidence') or {}).get('measure')
+    levels = {x.get('level'): x for x in node.get('measure') or []}
+    if ev not in levels:
+        out.append(_f('M5', 'block', mid, f'evidence.measure 要指到 {lp} 的量測題（易／中／難），現在是 {ev}'))
+    # M6 事件
+    allowed = set(cfg.get('events', []))
+    for e in m.get('events') or []:
+        if e not in allowed:
+            out.append(_f('M6', 'block', mid, f'事件 {e} 不是模組能送的中性事件'))
+    win = m.get('win')
+    if win:
+        for e in win.get('events') or []:
+            if not str(e).startswith(cfg.get('play_prefix', 'play_')):
+                out.append(_f('M6', 'block', mid, f'有勝負版只能送 play_ 開頭的事件（{e}）'))
+    # M4 提點
+    hints = m.get('hints') or []
+    if len(hints) != lim.get('hint_layers', 2) or [h.get('layer') for h in hints] != [1, 2]:
+        out.append(_f('M4', 'block', mid, '提點要剛好兩層（layer 1 反問、layer 2 方向）'))
+    leaks = answer_strings(m)
+    for h in hints:
+        txt = h.get('text', '')
+        for s in leaks:
+            if s and s in txt:
+                out.append(_f('M4', 'block', mid, f'第 {h.get("layer")} 層提點出現答案「{s}」'))
+                break
+    # M7 各型
+    out += check_body(t, mid, body, mis, cfg, lp)
+    # M8 不和量測題太像
+    thr = lim.get('similarity', 0.75)
+    meas = [x for x in node.get('measure') or []]
+    for txt in texts_of(m):
+        for it in meas:
+            s = similarity(txt, (it.get('scene', '') + it.get('ask', '')))
+            if s >= thr:
+                out.append(_f('M8', 'block', mid, f'和 {lp} 的{it.get("level")}量測題太像（{s}）：「{txt[:30]}…」'))
+    return out
+
+
+def answer_strings(m: dict) -> set[str]:
+    """這個模組的最終答案寫法（提點不能出現）。"""
+    b = m.get('body') or {}
+    out = set()
+    t = m.get('type')
+    try:
+        if t == '解題':
+            p = b.get('problem') or {}
+            out |= _fmt(value(p.get('vars'), p['calc'], p.get('unit')))
+        elif t == '實驗操作':
+            for k in b.get('tasks') or []:
+                if _num(k.get('answer')) is not None:
+                    out |= _fmt(float(k['answer']))
+    except Exception:
+        pass
+    for key in ('predict', 'question', 'transfer'):
+        q = b.get(key) or {}
+        if isinstance(q.get('answer'), int) and q.get('options'):
+            out.add(q['options'][q['answer']])
+    for o in b.get('options') or []:
+        if isinstance(o, dict) and o.get('best'):
+            out.add(o.get('text', ''))
+    return {s for s in out if s and len(s) >= 2}
+
+
+def check_body(t: str, mid: str, b: dict, mis: set, cfg: dict, lp: str) -> list[dict]:
+    out = []
+    lim = cfg.get('limits', {})
+    thr = lim.get('similarity', 0.75)
+    if t == '講解':
+        if b.get('predict'):
+            _mc_ok(b['predict'], mid + ' predict', 'M7', mis, out)
+        if b.get('transfer'):
+            _mc_ok(b['transfer'], mid + ' transfer', 'M7', mis, out)
+            if b.get('predict') and similarity(b['predict'].get('ask', ''), b['transfer'].get('ask', '')) >= thr:
+                out.append(_f('M7', 'block', mid, '換例子的預測題和原本的太像'))
+        for i, s in enumerate(b.get('script') or []):
+            if not re.match(r'^(F-|LP-)', str(s.get('ref', ''))):
+                out.append(_f('M7', 'block', mid, f'講稿第 {i + 1} 句追不到事實卡或學習點（ref）'))
+        f = b.get('figure') or {}
+        if not (f.get('what') and f.get('shows')):
+            out.append(_f('M7', 'block', mid, '圖要寫 what 與 shows'))
+    elif t == '閱讀標記':
+        if not str(b.get('license', '')).strip() or not str(b.get('source', '')).strip():
+            out.append(_f('M7', 'block', mid, '要寫出處與授權'))
+        text = b.get('text', '')
+        keys = b.get('keys') or []
+        if len(keys) < 2:
+            out.append(_f('M7', 'warn', mid, '標準標註少於 2 處'))
+        for k in keys:
+            if k.get('span') and k['span'] not in text:
+                out.append(_f('M7', 'block', mid, f'標註「{k["span"][:20]}」不是原文'))
+    elif t == '實驗操作':
+        out += check_lab(mid, b, lim)
+    elif t == '解題':
+        p = b.get('problem') or {}
+        ex = b.get('example') or {}
+        try:
+            got = value(p.get('vars'), p['calc'], p.get('unit'))
+            if _num(p.get('answer')) is not None and not _close(got, float(p['answer']), p.get('tol', 0.02)):
+                out.append(_f('M7', 'block', mid, f'題目寫的答案 {p["answer"]} 和程式算的 {got:.4g} 對不上'))
+            for s in b.get('steps') or []:
+                if _fmt(got) & _numbers(s):
+                    out.append(_f('M7', 'block', mid, f'分步提點出現最終答案的數字：「{s[:30]}」'))
+        except Exception as e:  # noqa: BLE001
+            out.append(_f('M7', 'block', mid, f'題目算不出來：{e}'))
+        if ex.get('calc') and ex.get('calc') != p.get('calc'):
+            out.append(_f('M7', 'warn', mid, '示範的算式和題目不同'))
+        pv, ev = p.get('vars') or {}, ex.get('vars') or {}
+        for k, v in pv.items():
+            a = v.get('value') if isinstance(v, dict) else v
+            e = ev.get(k, {}).get('value') if isinstance(ev.get(k), dict) else ev.get(k)
+            if e is None:
+                out.append(_f('M7', 'block', mid, f'示範缺變數 {k}'))
+            elif _num(a) is not None and _num(e) is not None and float(a) == float(e):
+                out.append(_f('M7', 'block', mid, f'示範的 {k} 和題目一樣（要換數字）'))
+        for er in b.get('errors') or []:
+            if er.get('mis') and er['mis'] not in mis and er['mis'] != '算錯':
+                out.append(_f('M7', 'warn', mid, f'常見錯解對到的 {er["mis"]} 不在學習點的迷思裡'))
+    elif t == '情境決策':
+        for key in ('options',):
+            out += _decide_opts(mid, b.get(key) or [], mis)
+        tr = b.get('transfer') or {}
+        out += _decide_opts(mid + ' transfer', tr.get('options') or [], mis)
+        if similarity(b.get('scene', ''), tr.get('scene', '')) >= thr:
+            out.append(_f('M7', 'block', mid, '換情境的情境和原本的太像'))
+    elif t == '探索':
+        places = b.get('places') or []
+        names = {p.get('name') for p in places}
+        if len(places) < 3:
+            out.append(_f('M7', 'block', mid, '探索至少 3 個地點'))
+        needs = b.get('needs') or []
+        if len(needs) < 2 or any(n not in names for n in needs):
+            out.append(_f('M7', 'block', mid, 'needs 至少 2 個、都要是地點名稱'))
+        q = b.get('question') or {}
+        _mc_ok(q, mid + ' question', 'M7', mis, out)
+        if isinstance(q.get('answer'), int) and q.get('options'):
+            ans = q['options'][q['answer']]
+            for p in places:
+                c = p.get('clue', '')
+                if ans in c or similarity(ans, c) >= thr:
+                    out.append(_f('M7', 'block', mid, f'線索「{p.get("name")}」單獨就洩了結論'))
+    elif t == '製作／表達':
+        cl = b.get('checklist') or []
+        if not 3 <= len(cl) <= 6:
+            out.append(_f('M7', 'block', mid, '檢核表要 3–6 條'))
+        for c in cl:
+            if not (c.get('item') and c.get('look_for')):
+                out.append(_f('M7', 'block', mid, '檢核表每條要有 item 與 look_for（判得出有沒有）'))
+        if b.get('signal') != 'practice_only':
+            out.append(_f('M7', 'block', mid, '作品只當練習訊號：signal 要是 practice_only'))
+        if similarity(b.get('prompt', ''), (b.get('example') or {}).get('case', '') if isinstance(b.get('example'), dict) else str(b.get('example', ''))) >= thr:
+            out.append(_f('M7', 'warn', mid, '範例和要做的題目太像（照範例改字就過）'))
+    return out
+
+
+def _decide_opts(mid: str, opts: list, mis: set) -> list[dict]:
+    out = []
+    if len(opts) < 3:
+        out.append(_f('M7', 'block', mid, '情境決策至少 3 個選項'))
+    best = [o for o in opts if o.get('best')]
+    if len(best) != 1:
+        out.append(_f('M7', 'block', mid, f'要剛好一個 best（現在 {len(best)} 個）'))
+    for i, o in enumerate(opts):
+        if o.get('best'):
+            continue
+        if not (o.get('mis') or o.get('consequence')):
+            out.append(_f('M7', 'block', mid, f'選項 {i} 沒有對到迷思或後果'))
+        elif o.get('mis') and o['mis'] not in mis:
+            out.append(_f('M7', 'block', mid, f'選項 {i} 對到的 {o["mis"]} 不在學習點的迷思裡'))
+    return out
+
+
+def check_lab(mid: str, b: dict, lim: dict) -> list[dict]:
+    out = []
+    md = b.get('model') or {}
+    vars_ = md.get('vars') or {}
+    outs = md.get('outputs') or {}
+    consts = md.get('consts') or {}      # 固定的量（帶單位），例：輸出電壓 {value: 3.3, unit: V}
+    if not vars_ or not outs:
+        return [_f('M7', 'block', mid, '實驗操作要有 model.vars 與 model.outputs')]
+    n = lim.get('sweep_points', 5)
+    grids = {}
+    for k, v in vars_.items():
+        lo, hi = _num(v.get('min')), _num(v.get('max'))
+        if lo is None or hi is None or hi <= lo:
+            out.append(_f('M7', 'block', mid, f'變數 {k} 的範圍要寫 min < max'))
+            return out
+        if v.get('log'):
+            grids[k] = [lo * (hi / lo) ** (i / (n - 1)) for i in range(n)]
+        else:
+            grids[k] = [lo + (hi - lo) * i / (n - 1) for i in range(n)]
+    combos = list(itertools.product(*grids.values()))[: lim.get('sweep_max', 400)]
+    bad = 0
+    for c in combos:
+        env = {k: {'value': x, 'unit': vars_[k].get('unit')} for k, x in zip(grids, c)}
+        env.update(consts)
+        for name, o in outs.items():
+            try:
+                y = value(env, o['calc'], o.get('unit'))
+            except Exception as e:  # noqa: BLE001
+                out.append(_f('M7', 'block', mid, f'輸出 {name} 算不出來：{e}'))
+                return out
+            if not math.isfinite(y) or (o.get('positive') and y <= 0):
+                bad += 1
+    if bad:
+        out.append(_f('M7', 'block', mid, f'全範圍掃描有 {bad} 個不合物理的讀數'))
+    for i, tk in enumerate(b.get('tasks') or []):
+        if not tk.get('predict'):
+            out.append(_f('M7', 'block', mid, f'第 {i + 1} 個操作沒有先預測'))
+        else:
+            q = tk['predict']
+            if not (q.get('options') and isinstance(q.get('answer'), int)):
+                out.append(_f('M7', 'block', mid, f'第 {i + 1} 個操作的預測要是選擇題'))
+        rd = tk.get('read')
+        if rd not in outs:
+            out.append(_f('M7', 'block', mid, f'第 {i + 1} 個操作讀的 {rd} 不是輸出'))
+            continue
+        env = {k: {'value': (tk.get('set') or {}).get(k, v.get('default')), 'unit': v.get('unit')} for k, v in vars_.items()}
+        env.update(consts)
+        for k, v in (tk.get('set') or {}).items():
+            if k not in vars_:
+                out.append(_f('M7', 'block', mid, f'第 {i + 1} 個操作設了不存在的變數 {k}'))
+            elif not (float(vars_[k]['min']) <= float(v) <= float(vars_[k]['max'])):
+                out.append(_f('M7', 'block', mid, f'第 {i + 1} 個操作的 {k}={v} 超出範圍'))
+        try:
+            y = value(env, outs[rd]['calc'], outs[rd].get('unit'))
+        except Exception as e:  # noqa: BLE001
+            out.append(_f('M7', 'block', mid, f'第 {i + 1} 個操作算不出來：{e}'))
+            continue
+        if _num(tk.get('answer')) is None or not _close(y, float(tk['answer']), tk.get('tol', 0.02)):
+            out.append(_f('M7', 'block', mid, f'第 {i + 1} 個操作的讀數寫 {tk.get("answer")}，程式算 {y:.4g}'))
+    return out
+
+
+# ---------- 隔天驗收版（私下保存）----------
+def check_std(hall: str, nodes: dict, mods: dict, cfg: dict, root: Path = ROOT) -> list[dict]:
+    out = []
+    sc = cfg.get('std', {})
+    thr = cfg.get('limits', {}).get('similarity', 0.75)
+    code = None
+    practice = []
+    for lid, n in nodes.items():
+        for it in n.get('measure') or []:
+            practice.append((lid, f'{lid} {it.get("level")}量測題', it.get('scene', '') + it.get('ask', '')))
+    for mid, m in mods.items():
+        for txt in texts_of(m):
+            practice.append(((m.get('lp') or [None])[0], mid, txt))
+    for lid, d in load_std(hall, root).items():
+        where = f'private/{hall}/std/{lid}'
+        node = nodes.get(lid)
+        if not node:
+            out.append(_f('S1', 'block', where, f'學習點 {lid} 不存在'))
+            continue
+        if d.get('lp') != lid:
+            out.append(_f('S1', 'block', where, 'lp 和檔名不一致（一個檔只驗一個學習點）'))
+        mis = {x['id'] for x in node.get('misconceptions') or []}
+        vs = d.get('versions') or []
+        if len(vs) < sc.get('min_versions', 3):
+            out.append(_f('S1', 'block', where, f'至少 {sc.get("min_versions", 3)} 版（現在 {len(vs)}）'))
+        ids = set()
+        for v in vs:
+            vid = v.get('id', '?')
+            miss = [k for k in sc.get('version_required', []) if not v.get(k)]
+            if miss:
+                out.append(_f('S1', 'block', where, f'{vid} 缺欄位：' + '、'.join(miss)))
+            mm = STD_RX.match(str(vid))
+            if not mm or not lid.endswith(mm.group(2)):
+                out.append(_f('S1', 'block', where, f'{vid}：代號要是 STD-<館>-<學習點四碼>-<序>'))
+            if vid in ids:
+                out.append(_f('S1', 'block', where, f'{vid} 重複'))
+            ids.add(vid)
+            fmt = v.get('format')
+            if fmt not in (sc.get('formats') or {}):
+                out.append(_f('S1', 'block', where, f'{vid} 的格式 {fmt} 不在清單裡'))
+            # S4、S5
+            if fmt == 'two_tier':
+                _mc_ok(v, f'{where} {vid}', 'S5', mis, out)
+                rs, ra = v.get('reasons') or [], v.get('reason_answer')
+                if len(rs) < 3 or not isinstance(ra, int) or not 0 <= ra < len(rs):
+                    out.append(_f('S4', 'block', where, f'{vid}：理由要 ≥ 3 個、reason_answer 是序號'))
+            elif fmt == 'numeric':
+                try:
+                    got = value(v.get('vars'), v['calc'], v.get('unit'))
+                    if _num(v.get('answer')) is not None and not _close(got, float(v['answer']), v.get('tol', 0.02)):
+                        out.append(_f('S4', 'block', where, f'{vid}：寫的答案 {v["answer"]} 和程式算的 {got:.4g} 對不上'))
+                except Exception as e:  # noqa: BLE001
+                    out.append(_f('S4', 'block', where, f'{vid}：算不出來 {e}'))
+            # S3 不和練習太像
+            txt = v.get('scene', '') + v.get('ask', '')
+            for _, src, ptxt in practice:
+                s = similarity(txt, ptxt)
+                if s >= thr:
+                    out.append(_f('S3', 'block', where, f'{vid} 和 {src} 太像（{s}）'))
+        # S2 各版換情境
+        for a, b in itertools.combinations(vs, 2):
+            s = similarity(a.get('scene', ''), b.get('scene', ''))
+            if s >= thr:
+                out.append(_f('S2', 'block', where, f'{a.get("id")} 和 {b.get("id")} 情境太像（{s}）'))
+        # S6 亂猜
+        g = guess_rate(vs)
+        if g is not None and g > sc.get('guess_max', 0.05):
+            out.append(_f('S6', 'block', where, f'亂猜兩版都對的機率 {g:.3f} > {sc.get("guess_max", 0.05)}'))
+    return out
+
+
+def guess_rate(vs: list[dict]) -> float | None:
+    """亂猜一版答對的機率，取最容易猜的兩版相乘（學會＝兩個不同情境都答對）。數字題當 0。"""
+    ps = []
+    for v in vs:
+        if v.get('format') == 'two_tier':
+            ps.append(1 / max(1, len(v.get('options') or [])) / max(1, len(v.get('reasons') or [])))
+        elif v.get('format') in ('numeric', 'find_fix'):
+            ps.append(0.0)
+    if len(ps) < 2:
+        return None
+    ps.sort(reverse=True)
+    return ps[0] * ps[1]
+
+
+def check(hall: str, root: Path = ROOT) -> list[dict]:
+    cfg = spec(root)
+    nodes = lps(hall, root)
+    mods = load(hall, root)
+    fids = facts(hall, root)
+    out = []
+    for mid, m in mods.items():
+        out += check_module(m, nodes, fids, cfg)
+    out += check_std(hall, nodes, mods, cfg, root)
+    return out
+
+
+def coverage(hall: str, root: Path = ROOT) -> dict:
+    """每一型用在幾個學習點、每個學習點有哪幾型、哪些學習點有隔天驗收版。"""
+    cfg = spec(root)
+    mods = load(hall, root)
+    by_type = {t: sorted({(m.get('lp') or [None])[0] for m in mods.values() if m.get('type') == t}) for t in cfg.get('types', {})}
+    by_lp: dict[str, list[str]] = {}
+    for m in mods.values():
+        by_lp.setdefault((m.get('lp') or [None])[0], []).append(m.get('type'))
+    return {'types': by_type, 'lps': by_lp, 'std': sorted(load_std(hall, root))}
+
+
+# ---------- 盲解包：拿掉正解，給另一個模型解一次 ----------
+def solve_items(hall: str, root: Path = ROOT) -> list[dict]:
+    items = []
+    for mid, m in load(hall, root).items():
+        b = m.get('body') or {}
+        t = m.get('type')
+        if t == '情境決策':
+            for key, q in (('main', b), ('transfer', b.get('transfer') or {})):
+                items.append({'id': f'{mid}#{key}', 'scene': q.get('scene'), 'ask': '哪一個做法最好？',
+                              'options': [o.get('text') for o in q.get('options') or []],
+                              '_answer': next((i for i, o in enumerate(q.get('options') or []) if o.get('best')), None)})
+        elif t == '探索':
+            q = b.get('question') or {}
+            items.append({'id': f'{mid}#question', 'scene': '；'.join(f'{p["name"]}：{p["clue"]}' for p in b.get('places') or []),
+                          'ask': q.get('ask'), 'options': q.get('options'), '_answer': q.get('answer')})
+        elif t == '解題':
+            p = b.get('problem') or {}
+            items.append({'id': f'{mid}#problem', 'scene': p.get('scene'), 'ask': p.get('ask'), 'unit': p.get('unit'),
+                          '_answer': value(p.get('vars'), p['calc'], p.get('unit')), '_tol': p.get('tol', 0.02)})
+        for key in ('predict', 'transfer') if t == '講解' else ():
+            q = b.get(key) or {}
+            items.append({'id': f'{mid}#{key}', 'ask': q.get('ask'), 'options': q.get('options'), '_answer': q.get('answer')})
+    for lid, d in load_std(hall, root).items():
+        for v in d.get('versions') or []:
+            it = {'id': v['id'], 'scene': v.get('scene'), 'ask': v.get('ask')}
+            if v.get('format') == 'two_tier':
+                it.update(options=v.get('options'), reasons=v.get('reasons'), _answer=[v.get('answer'), v.get('reason_answer')])
+            elif v.get('format') == 'numeric':
+                it.update(unit=v.get('unit'), _answer=value(v.get('vars'), v['calc'], v.get('unit')), _tol=v.get('tol', 0.02))
+            items.append(it)
+    return items
+
+
+def solve_packet(hall: str, root: Path = ROOT) -> str:
+    items = solve_items(hall, root)
+    lines = [f'# 盲解包：{hall}（{len(items)} 題）', '',
+             '你沒看過這些題目的正解。每題自己解一次，選最好的選項（序號從 0 起算）；兩段式的題要同時選答案和理由；數字題寫數字。',
+             '題目本身有問題（沒有唯一正解、題幹不夠、選項兩個都對）就在 issue 寫出來。',
+             '全部存成 JSON：{"by": "…", "answers": {"<題號>": {"answer": 序號或數字或[答案序號, 理由序號], "issue": "…"}}}', '']
+    for it in items:
+        lines.append(f'## {it["id"]}')
+        if it.get('scene'):
+            lines.append(it['scene'])
+        lines.append(f'問：{it.get("ask")}')
+        for i, o in enumerate(it.get('options') or []):
+            lines.append(f'- ({i}) {o}')
+        for i, o in enumerate(it.get('reasons') or []):
+            lines.append(f'- 理由 ({i}) {o}')
+        if it.get('unit'):
+            lines.append(f'（填數字，單位 {it["unit"]}）')
+        lines.append('')
+    return '\n'.join(lines)
+
+
+def solve_compare(hall: str, answers: dict, root: Path = ROOT) -> dict:
+    items = {it['id']: it for it in solve_items(hall, root)}
+    res = {'match': [], 'mismatch': [], 'issue': [], 'missing': []}
+    for iid, it in items.items():
+        a = (answers.get('answers') or {}).get(iid)
+        if a is None:
+            res['missing'].append(iid)
+            continue
+        want, got = it.get('_answer'), a.get('answer')
+        if isinstance(want, float):
+            ok = _num(got) is not None and _close(float(got), want, it.get('_tol', 0.02))
+        else:
+            ok = got == want
+        (res['match'] if ok else res['mismatch']).append(iid)
+        if a.get('issue'):
+            res['issue'].append({'id': iid, 'issue': a['issue']})
+    return res
+
+
+# ---------- 帳本：每個階段的模型字數與時間 ----------
+def ledger_add(hall: str, row: dict, root: Path = ROOT) -> None:
+    p = root / 'data' / 'ledger' / f'{hall}.yaml'
+    d = yamlio.read(p, {}) or {}
+    d.setdefault('rows', []).append(row)
+    yamlio.write(p, d)
+
+
+def ledger(hall: str, root: Path = ROOT) -> dict:
+    p = root / 'data' / 'ledger' / f'{hall}.yaml'
+    return yamlio.read(p, {}) or {}
+
+
+def summary(findings: list[dict]) -> dict:
+    s = {'block': 0, 'warn': 0, 'by_code': {}}
+    for f in findings:
+        s[f['level']] = s.get(f['level'], 0) + 1
+        s['by_code'][f['code']] = s['by_code'].get(f['code'], 0) + 1
+    return s
+
+
+def dumps(x) -> str:
+    return json.dumps(x, ensure_ascii=False, indent=2)

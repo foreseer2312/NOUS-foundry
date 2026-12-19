@@ -578,6 +578,37 @@ def cmd_graph(args):
     return 0
 
 
+def cmd_module(args):
+    """學習模組：七型的形式規範檢查、覆蓋、盲解包與比對、帳本。"""
+    from . import modules as M
+    hall = args.hall
+    if args.action == 'check':
+        f = M.check(hall)
+        s = M.summary(f)
+        for x in f if args.verbose else [x for x in f if x['level'] == 'block']:
+            print(f"{x['code']} {x['level']:5} {x['where']}：{x['msg']}")
+        print(f"{hall} 學習模組：擋 {s['block']}、提醒 {s['warn']}；{s['by_code']}")
+        if args.json:
+            Path(args.json).write_text(M.dumps(f), encoding='utf-8')
+        return 1 if s['block'] else 0
+    if args.action == 'coverage':
+        print(M.dumps(M.coverage(hall)))
+    elif args.action == 'solve':
+        if args.file:
+            r = M.solve_compare(hall, json.loads(Path(args.file).read_text(encoding='utf-8')))
+            print(f"一致 {len(r['match'])}、不一致 {len(r['mismatch'])}、說題目有問題 {len(r['issue'])}、沒答 {len(r['missing'])}")
+            for k in ('mismatch', 'issue', 'missing'):
+                if r[k]:
+                    print(k, M.dumps(r[k]))
+        else:
+            out = Path(args.out or ROOT / 'private' / hall / 'solve' / 'packet.md')
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(M.solve_packet(hall), encoding='utf-8')
+            print(f'盲解包（含計分題，私下保存）：{out}')
+    elif args.action == 'ledger':
+        print(M.dumps(M.ledger(hall)))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='foundry', description='NOUS Foundry：自動化知識產製')
     sub = ap.add_subparsers(dest='cmd', required=True)
@@ -621,6 +652,10 @@ def main(argv=None):
     s.add_argument('--hall'); s.add_argument('--file', help='compare：重建結果檔（預設最新一份）；stdmap：原型的標準版檔'); s.add_argument('--json')
     s.add_argument('--internal', action='store_true', help='panel：意見不一的卡寫成內部裁決批次')
     s.add_argument('-v', '--verbose', action='store_true'); s.set_defaults(fn=cmd_graph)
+    s = sub.add_parser('module', help='學習模組：七型的形式規範檢查、覆蓋、盲解包與比對、帳本')
+    s.add_argument('action', choices=['check', 'coverage', 'solve', 'ledger']); s.add_argument('hall')
+    s.add_argument('--file', help='solve：盲解答案 JSON'); s.add_argument('--out'); s.add_argument('--json')
+    s.add_argument('-v', '--verbose', action='store_true'); s.set_defaults(fn=cmd_module)
     args = ap.parse_args(argv)
     return args.fn(args) or 0
 
