@@ -1,0 +1,57 @@
+id: MOD-SEMI-0303-DC
+type: 情境決策
+unit: u2
+hall: semi
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0303
+also:
+- LP-SEMI-0302
+moment: 背了「大壓差用 buck」口訣的學生：碰到壓差大、電流小的情況，得先算過再決定，不能只看口訣
+flows:
+- 講解驗收
+- 複習
+minutes: 7
+misconceptions:
+- M1
+- M2
+- M3
+- M4
+facts: []
+hints:
+- layer: 1
+  text: 先別看口訣：這顆 LDO 在這裡會發多少熱、接面會到幾度？
+- layer: 2
+  text: 把發熱乘上熱阻、加上環境溫度，和上限比；再想這個負載怕不怕雜訊。
+stuck: 選了對應迷思的選項
+resolve: 換情境，選對且理由對
+evidence:
+  measure: 中
+events:
+- task_completed
+- stuck_marked
+body:
+  scene: 車用倒車雷達模組：電瓶充電時約 14 V，要降成 3.3 V 供應一顆怕雜訊的類比前端，電流 40 mA。手上的 LDO 耐壓夠，封裝熱阻 θJA = 100 °C/W；車內最熱 85 °C，接面上限 150 °C。你要決定這一組電源怎麼做。
+  options:
+  - text: 改用 buck：14 V 降到 3.3 V 壓差太大，LDO 一定不行
+    mis: M2
+  - text: 改用 buck：效率約九成，本來就比 LDO 好
+    mis: M1
+  - text: 先用 buck 降到 4 V 左右，再接 LDO
+    consequence: 多一顆電感和一顆元件，成本和面積都上升，還在怕雜訊的前端旁邊多了一個開關雜訊源；單用 LDO 已經撐得住，換不到東西
+  - text: 用 LDO：發熱和接面溫度都還在範圍內，輸出又乾淨
+    best: true
+  reason_prompt: 為什麼選這個？你用哪幾個數字確認 LDO 撐不撐得住？
+  transfer:
+    scene: 手持條碼掃描器：鋰電池約 3.7 V，要供應影像處理晶片的數位核心 1.2 V、600 mA，核心對雜訊不敏感。LDO 封裝熱阻 θJA = 80 °C/W，機身內最熱 45 °C，接面上限 125 °C。
+    options:
+    - text: 用 buck：LDO 在這裡撐不住，核心又不怕漣波
+      best: true
+    - text: 用 LDO：最便宜、最省面積
+      mis: M3
+    - text: 用 LDO：輸出最乾淨、最穩
+      mis: M4
+    - text: 先用 buck 降到 1.5 V 左右，再接 LDO
+      consequence: 核心不怕雜訊，多一顆 LDO 只多了成本、面積和那一段壓差的損耗，換不到好處

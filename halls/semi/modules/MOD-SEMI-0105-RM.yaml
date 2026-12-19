@@ -1,0 +1,52 @@
+id: MOD-SEMI-0105-RM
+type: 閱讀標記
+hall: semi
+unit: u0
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0105
+also:
+- LP-SEMI-0103
+moment: 第一次要幫別人核對進料紀錄的學生：每一句都自己重算，標出算錯的那幾句
+flows:
+- 講解驗收
+- 複習
+minutes: 8
+misconceptions:
+- M1
+- M3
+- M4
+facts:
+- F-SEMI-0029
+- F-SEMI-0032
+hints:
+- layer: 1
+  text: 每一句都拿題目給的數字自己重算一次，對得上嗎？
+- layer: 2
+  text: 特別注意三件事：單位換對了沒、有沒有先換成莫耳、算的是整塊還是每立方公分。
+stuck: 關鍵句兩次沒標到或標錯
+resolve: 自己重新標對
+evidence:
+  measure: 難
+events:
+- task_completed
+- stuck_marked
+- stuck_resolved
+body:
+  text: 進料檢驗紀錄（第 7 批，矽的密度 2.33 g/cm³、原子量 28.09）：甲片是直徑 50 mm、厚 400 μm 的測試片，紀錄寫「400 μm 等於 0.4 cm，體積約 7.9 cm³」。乙塊重 7 g，紀錄寫「直接乘上 6.02 × 10²³，約 4.2 × 10²⁴ 個原子」。丙塊體積 3 cm³，紀錄寫「重約 7 g，約 0.25 mol，約 1.5 × 10²³ 個原子」，接著寫「所以丙塊每立方公分約 1.5 × 10²³ 個原子」。
+  source: 自撰（依 LP-SEMI-0105 的迷思改寫）
+  license: 自撰
+  keys:
+  - span: 400 μm 等於 0.4 cm
+    why: 400 μm = 0.04 cm，差了 10 倍；甲片體積約 0.79 cm³（M3）
+  - span: 直接乘上 6.02 × 10²³，約 4.2 × 10²⁴ 個原子
+    why: 要先除以原子量：7 ÷ 28.09 ≈ 0.25 mol，約 1.5 × 10²³ 個（M1）
+  - span: 所以丙塊每立方公分約 1.5 × 10²³ 個原子
+    why: 1.5 × 10²³ 是整塊的原子數，還要除以 3 cm³，每立方公分約 5 × 10²² 個（M4）
+  tolerance: 6
+  followups:
+  - 400 μm 換成公分是多少？甲片的體積應該約多少？
+  - 乙塊的原子數少做了哪一步？
+  - 丙塊的 1.5 × 10²³ 是整塊的，還是每立方公分的？

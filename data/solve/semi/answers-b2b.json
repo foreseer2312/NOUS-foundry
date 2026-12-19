@@ -1,0 +1,322 @@
+{
+ "by": "Claude 盲解 B",
+ "answers": {
+  "MOD-SEMI-0501-EX#predict": {
+   "answer": 0
+  },
+  "MOD-SEMI-0501-EX#transfer": {
+   "answer": 0
+  },
+  "MOD-SEMI-0501-LB#task1": {
+   "answer": 0
+  },
+  "MOD-SEMI-0501-LB#task2": {
+   "answer": 0
+  },
+  "MOD-SEMI-0501-LB#task3": {
+   "answer": 0
+  },
+  "MOD-SEMI-0502-SV#problem": {
+   "answer": 68.1
+  },
+  "MOD-SEMI-0503-DC#main": {
+   "answer": 0
+  },
+  "MOD-SEMI-0503-DC#transfer": {
+   "answer": 0
+  },
+  "MOD-SEMI-0504-RM#keys": {
+   "answer": [
+    "半間距會跟著變大，反而更難印",
+    "半間距取它的一半，約 155 nm",
+    "半間距會縮成四分之一",
+    "NA 只影響進光量，和能印多細無關"
+   ]
+  },
+  "MOD-SEMI-0701-EX#predict": {
+   "answer": 0
+  },
+  "MOD-SEMI-0701-EX#transfer": {
+   "answer": 0
+  },
+  "MOD-SEMI-0702-EX#predict": {
+   "answer": 0
+  },
+  "MOD-SEMI-0702-EX#transfer": {
+   "answer": 0
+  },
+  "MOD-SEMI-0702-LB#task1": {
+   "answer": 0
+  },
+  "MOD-SEMI-0702-LB#task2": {
+   "answer": 0
+  },
+  "MOD-SEMI-0702-LB#task3": {
+   "answer": 0
+  },
+  "MOD-SEMI-0703-SV#problem": {
+   "answer": 0.6
+  },
+  "MOD-SEMI-0704-DC#main": {
+   "answer": 0
+  },
+  "MOD-SEMI-0704-DC#transfer": {
+   "answer": 0
+  },
+  "MOD-SEMI-0704-XP#question": {
+   "answer": 0
+  },
+  "MOD-SEMI-0705-RM#keys": {
+   "answer": [
+    "速率每分鐘約 0.73 mTorr",
+    "研判是腔壁釋氣",
+    "速率只比規格 0.5 高一點，不像漏氣那麼大，所以不是漏氣",
+    "烘烤一晚，把漏進來的空氣趕走，明早復機"
+   ]
+  },
+  "MOD-SEMI-0801-EX#predict": {
+   "answer": 0
+  },
+  "MOD-SEMI-0801-EX#transfer": {
+   "answer": 0
+  },
+  "MOD-SEMI-0802-LB#task1": {
+   "answer": 0
+  },
+  "MOD-SEMI-0802-LB#task2": {
+   "answer": 1
+  },
+  "MOD-SEMI-0802-LB#task3": {
+   "answer": 1,
+   "issue": "題幹（含共用說明）沒給冷卻溫差，三個選項差一個數量級，必須自行假設約 195 °C 才算得出約三成"
+  },
+  "MOD-SEMI-0802-SV#problem": {
+   "answer": 21.8
+  },
+  "MOD-SEMI-0803-DC#main": {
+   "answer": 1
+  },
+  "MOD-SEMI-0803-DC#transfer": {
+   "answer": 0
+  },
+  "MOD-SEMI-0804-RM#keys": {
+   "answer": [
+    "晶粒和基板的材料都沒換，所以伸縮差和上一代一樣，可以沿用原來的封裝",
+    "也就是 2.4 μm，不到凸塊高度的 5%",
+    "凸塊受的拉扯和它在晶粒上的位置無關，角落不必特別加強",
+    "改用熔點更高的焊錫、提高接合溫度，伸縮差就會變小"
+   ]
+  },
+  "MOD-SEMI-0901-EX#predict": {
+   "answer": 1
+  },
+  "MOD-SEMI-0901-EX#transfer": {
+   "answer": 0
+  },
+  "MOD-SEMI-0901-LB#task1": {
+   "answer": 1
+  },
+  "MOD-SEMI-0901-LB#task2": {
+   "answer": 0
+  },
+  "MOD-SEMI-0902-SV#problem": {
+   "answer": 522
+  },
+  "MOD-SEMI-0903-DC#main": {
+   "answer": 1
+  },
+  "MOD-SEMI-0903-DC#transfer": {
+   "answer": 2
+  },
+  "MOD-SEMI-0903-XP#question": {
+   "answer": 1
+  },
+  "MOD-SEMI-0904-RM#keys": {
+   "answer": [
+    "本週偏低，主要是因為這顆晶片的晶粒比較大",
+    "所以每顆好晶粒的成本漲了 9%",
+    "預期良率會掉到 45% 左右"
+   ]
+  },
+  "STD-SEMI-0501-1": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0501-2": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0501-3": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0503-1": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0503-2": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0503-3": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0504-1": {
+   "answer": [
+    2,
+    0
+   ]
+  },
+  "STD-SEMI-0504-2": {
+   "answer": [
+    2,
+    0
+   ]
+  },
+  "STD-SEMI-0504-3": {
+   "answer": [
+    1,
+    0
+   ]
+  },
+  "STD-SEMI-0701-1": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0701-2": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0701-3": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0702-1": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0702-2": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0702-3": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0704-1": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0704-2": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0704-3": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0801-1": {
+   "answer": [
+    1,
+    2
+   ]
+  },
+  "STD-SEMI-0801-2": {
+   "answer": [
+    1,
+    2
+   ]
+  },
+  "STD-SEMI-0801-3": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0803-1": {
+   "answer": [
+    2,
+    1
+   ]
+  },
+  "STD-SEMI-0803-2": {
+   "answer": [
+    1,
+    2
+   ]
+  },
+  "STD-SEMI-0803-3": {
+   "answer": [
+    2,
+    0
+   ]
+  },
+  "STD-SEMI-0901-1": {
+   "answer": [
+    1,
+    2
+   ]
+  },
+  "STD-SEMI-0901-2": {
+   "answer": [
+    1,
+    0
+   ]
+  },
+  "STD-SEMI-0901-3": {
+   "answer": [
+    1,
+    1
+   ]
+  },
+  "STD-SEMI-0903-1": {
+   "answer": [
+    2,
+    1
+   ]
+  },
+  "STD-SEMI-0903-2": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0903-3": {
+   "answer": [
+    2,
+    1
+   ]
+  }
+ }
+}

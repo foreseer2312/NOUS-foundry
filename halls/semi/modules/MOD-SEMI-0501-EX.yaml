@@ -1,0 +1,70 @@
+id: MOD-SEMI-0501-EX
+type: 講解
+hall: semi
+unit: u4
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0501
+moment: 以為「印不出來是光不夠亮」的學生，第一次聽到繞射：把「光太暗」換成「光太斜」
+flows:
+- 講解驗收
+minutes: 6
+misconceptions:
+- M1
+- M2
+- M3
+- M4
+facts:
+- F-SEMI-0005
+hints:
+- layer: 1
+  text: 線排得更密時，sinθ = λ／p 裡哪一個數變了？它變大還是變小？
+- layer: 2
+  text: 鏡頭只收得到 sinθ 不超過 NA 的光；想想 p 變小時，sinθ 會往哪裡走。
+stuck: 預測錯，追問也答不出
+resolve: 換一個例子後的預測題不靠提示答對
+evidence:
+  measure: 易
+events:
+- task_completed
+- stuck_marked
+- stuck_resolved
+body:
+  predict:
+    ask: 同一台曝光機、同一種光，光罩上的線從每 400 nm 一條，改成每 250 nm 一條。穿過光罩的繞射光，你猜會？
+    options:
+    - 偏得更直，更容易收進鏡頭
+    - 一樣斜：繞射的方向只看光的波長
+    - 偏得更斜
+    answer: 2
+    distractors:
+      0: M2
+      1: M3
+  script:
+  - say: 光是一種波；光罩上一排排的線像一排狹縫，光穿過去會往兩旁散開，這叫繞射。
+    ref: LP-SEMI-0501
+  - say: 散開的方向是 sinθ = λ ／ p：p 是線的週期（換算成印在晶圓上的大小），λ 是光的波長。
+    ref: LP-SEMI-0501
+  - say: 線越密，p 越小，sinθ 越大，光偏得越斜；波長越長，也越斜。
+    ref: LP-SEMI-0501
+  - say: 圖案長什麼樣子，資訊就在這些斜射的光裡；鏡頭口徑有限，只收得到 sinθ ≤ NA 的光。
+    ref: LP-SEMI-0501
+  - say: 線太密時，斜射的光全跑出鏡頭，晶圓上只剩一片均勻的亮：不是光太暗，是帶圖案的光沒進鏡頭。
+    ref: LP-SEMI-0501
+  - say: 先進的 ArF 曝光機用 193 nm 的光；同樣的週期，波長越短，繞射光越不斜，越收得進鏡頭。
+    ref: F-SEMI-0005
+  figure:
+    what: 兩張剖面圖：上面線疏、下面線密；各畫一道直直穿過的光和左右兩道繞射光，鏡頭畫成寬度固定的開口
+    shows: 線越密，兩旁的繞射光越斜；斜過鏡頭的邊緣，帶圖案的光就收不到
+  transfer:
+    ask: 某層的線距從 300 nm 縮到 220 nm，光源和鏡頭都沒換。晶圓上只剩一片均勻的亮，看不到線。最可能的原因是？
+    options:
+    - 鏡頭壞了，換一顆同規格的新鏡頭就好
+    - 帶圖案的繞射光太斜，跑出鏡頭
+    - 線變密，光罩擋掉太多光，光阻曝不夠
+    answer: 1
+    distractors:
+      2: M1
+      0: M4

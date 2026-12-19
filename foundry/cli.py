@@ -594,8 +594,9 @@ def cmd_module(args):
     if args.action == 'coverage':
         print(M.dumps(M.coverage(hall)))
     elif args.action == 'solve':
+        only = [c.strip() for c in (args.only or '').split(',') if c.strip()] or None
         if args.file:
-            r = M.solve_compare(hall, json.loads(Path(args.file).read_text(encoding='utf-8')))
+            r = M.solve_compare(hall, json.loads(Path(args.file).read_text(encoding='utf-8')), only=only)
             print(f"一致 {len(r['match'])}、不一致 {len(r['mismatch'])}、說題目有問題 {len(r['issue'])}、沒答 {len(r['missing'])}")
             for k in ('mismatch', 'issue', 'missing'):
                 if r[k]:
@@ -603,10 +604,13 @@ def cmd_module(args):
         else:
             out = Path(args.out or ROOT / 'data' / 'solve' / hall / 'packet.md')
             out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(M.solve_packet(hall), encoding='utf-8')
+            out.write_text(M.solve_packet(hall, only=only), encoding='utf-8')
             print(f'盲解包（拿掉正解，含計分題）：{out}')
     elif args.action == 'ledger':
         print(M.dumps(M.ledger(hall)))
+    elif args.action == 'balance':
+        print(f'打散正解位置：{M.dumps(M.balance(hall))}')
+        print(M.dumps(M.positions(hall)))
 
 
 def main(argv=None):
@@ -653,8 +657,9 @@ def main(argv=None):
     s.add_argument('--internal', action='store_true', help='panel：意見不一的卡寫成內部裁決批次')
     s.add_argument('-v', '--verbose', action='store_true'); s.set_defaults(fn=cmd_graph)
     s = sub.add_parser('module', help='學習模組：七型的形式規範檢查、覆蓋、盲解包與比對、帳本')
-    s.add_argument('action', choices=['check', 'coverage', 'solve', 'ledger']); s.add_argument('hall')
+    s.add_argument('action', choices=['check', 'coverage', 'solve', 'ledger', 'balance']); s.add_argument('hall')
     s.add_argument('--file', help='solve：盲解答案 JSON'); s.add_argument('--out'); s.add_argument('--json')
+    s.add_argument('--only', help='solve：只取這些學習點四碼，逗號分隔（例 0101,0102）')
     s.add_argument('-v', '--verbose', action='store_true'); s.set_defaults(fn=cmd_module)
     args = ap.parse_args(argv)
     return args.fn(args) or 0

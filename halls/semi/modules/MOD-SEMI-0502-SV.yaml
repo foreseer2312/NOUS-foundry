@@ -1,0 +1,74 @@
+id: MOD-SEMI-0502-SV
+type: 解題
+hall: semi
+unit: u4
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0502
+also:
+- LP-SEMI-0501
+moment: 背得出瑞利公式、但老是把 NA 放錯位置或忘了 k₁ 的學生：自己從機台規格算到半間距
+flows:
+- 講解驗收
+- 卡點解開
+- 複習
+minutes: 6
+misconceptions:
+- M1
+- M2
+- M3
+facts:
+- F-SEMI-0040
+- F-SEMI-0043
+hints:
+- layer: 1
+  text: 你要的是最小週期，還是半間距？兩個差在哪一個係數？
+- layer: 2
+  text: NA 越大，能印的線應該越細：檢查你的式子裡，NA 是在分子還是分母。
+stuck: 錯兩次，或停住超過門檻
+resolve: 換數字的題目不靠提示做對
+evidence:
+  measure: 中
+events:
+- task_completed
+- stuck_marked
+- stuck_resolved
+body:
+  problem:
+    scene: 一台 ArF 乾式曝光機，光的波長 193 nm，這一代鏡頭的 NA 是 0.85。製程能力 k₁ 取 0.3（教學值）。
+    ask: 這台機台能印的半間距約幾 nm？
+    vars:
+      lam:
+        value: 193
+        unit: nm
+      NA:
+        value: 0.85
+      k1: &id001
+        value: 0.3
+        const: true
+    calc: k1*lam/NA
+    unit: nm
+    answer: 68.1
+    tol: 0.02
+  steps:
+  - 先寫出半間距的式子：R = k₁ × λ ÷ NA（NA 在分母）
+  - 把 k₁、λ、NA 代進去；λ 用 nm，算出來的半間距也是 nm
+  - 驗算：如果換一顆 NA 更大的鏡頭，你的答案應該變小
+  example:
+    vars:
+      lam:
+        value: 248
+        unit: nm
+      NA:
+        value: 0.8
+      k1: *id001
+    calc: k1*lam/NA
+  errors:
+  - text: 把 λ 乘上 NA，得到約 49 nm
+    mis: M1
+  - text: 只算 λ ÷ NA 約 227 nm，把最小週期當成半間距，忘了乘 k₁
+    mis: M2
+  - text: 算成 NA ÷ λ，得到一個很小、單位也不對的數
+    mis: M3

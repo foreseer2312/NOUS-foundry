@@ -1,0 +1,55 @@
+id: MOD-SEMI-0204-DC
+type: 情境決策
+hall: semi
+unit: u1
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0204
+also:
+- LP-SEMI-0201
+- LP-SEMI-0202
+moment: 功耗超標、主管要你今天提對策的學生：在「速度不能掉」的限制下，挑一招不用拿速度去換的
+flows:
+- 講解驗收
+- 複習
+minutes: 7
+misconceptions:
+- M2
+- M3
+- M4
+facts: []
+hints:
+- layer: 1
+  text: 每一招省下的是「每次的能量」還是「切換的次數」？各要付出什麼？
+- layer: 2
+  text: 飛控一拍都不能慢：先看有沒有白做的切換可以省。
+stuck: 選了對應迷思的選項
+resolve: 換情境，選對且理由對
+evidence:
+  measure: 中
+events:
+- task_completed
+- stuck_marked
+body:
+  scene: 你負責一顆無人機飛控晶片。功耗分析 4.8 W，散熱只帶得走 4 W；飛控的運算一拍都不能慢，否則穩不住機身。報告指出：約 40% 的切換發生在相機介面和無線模組，飛行中這兩塊九成時間沒事做，時脈卻一直開著。
+  options:
+  - text: 把電壓調高一點，時序更穩，順便讓功耗分析好看一點
+    mis: M3
+  - text: 先對相機介面和無線模組做時脈閘控，沒事做時把時脈關掉
+    best: true
+  - text: 整顆晶片的時脈降 20%，功耗直接降到 3.84 W
+    mis: M4
+  - text: 電壓直接降 10%，功耗剩八成左右，馬上壓進 4 W
+    mis: M2
+  reason_prompt: 為什麼選這個？其他幾招各要付出什麼？
+  transfer:
+    scene: 一支計步手環的晶片：每秒只要算幾次步數，現在的時脈比需要的快好幾倍；白工的模組早就關了。手環的電幾乎都花在這顆晶片的切換上，電池現在撐 9 天，目標 3 週。實體設計團隊說：時脈降成一半時，電壓可以從 0.8 V 降到 0.65 V，時序照樣過。
+    options:
+    - text: 只把時脈降成一半，電壓不動
+      consequence: 功耗剩一半，電池約撐 18 天，還不到 3 週；電壓沒降，省最多的那一項沒動到
+    - text: 時脈不動，直接把電壓降到 0.65 V
+      mis: M2
+    - text: 時脈降成一半，電壓跟著降到 0.65 V
+      best: true

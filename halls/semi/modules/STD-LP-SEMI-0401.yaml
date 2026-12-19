@@ -1,0 +1,55 @@
+lp: LP-SEMI-0401
+label: 計分題（隔天驗收版）：內部研發與測試階段和學習模組放在一起；上線給使用者前要分開存放
+note: 起草：Claude（A3 出題、A1 證據）；成熟度：假設。
+versions:
+- id: STD-SEMI-0401-1
+  format: two_tier
+  scene: 設計團隊想把手機晶片的工作電壓從 0.9 V 降到 0.6 V，晶片溫度維持不變。
+  ask: 電流每變 10 倍要改的閘極電壓（那道牆）會？
+  options:
+  - 不變
+  - 跟著變小
+  - 跟著變大
+  answer: 0
+  distractors:
+    1: M2
+    2: M2
+  reasons:
+  - 工作電壓低，電子的能量跟著變小
+  - 電壓低，閘極推不動，要更多電壓
+  - 牆由熱能 kT 決定，溫度沒變就不變
+  reason_answer: 2
+- id: STD-SEMI-0401-2
+  format: two_tier
+  scene: 一款車用晶片冬天清晨在約 250 K 啟動，夏天中午在引擎室旁約 400 K 工作，閘極控制力不變。
+  ask: 把電流關小同樣倍數，哪一個時候要的閘極電壓比較多？
+  options:
+  - 冬天清晨
+  - 一樣多
+  - 夏天中午
+  answer: 2
+  distractors:
+    0: M3
+    1: M4
+  reasons:
+  - 熱能 kT 變大，每 10 倍要的那一截跟著變高
+  - 溫度高，電子跑得快，反而比較好控制
+  - 約 60 mV 是物理常數，和季節無關
+  reason_answer: 0
+- id: STD-SEMI-0401-3
+  format: two_tier
+  scene: 一份技術簡報寫：「我們把閘極做得更薄、介電材料更好，閘極控制力已經是理想的 1.00。」電子仍靠熱翻越，晶片在 300 K 工作。
+  ask: 這顆電晶體每 10 倍電流要的閘極電壓，最低大約是？
+  options:
+  - 可以遠低於 60 mV
+  - 要看工作電壓才知道
+  - 約 60 mV
+  answer: 2
+  distractors:
+    0: M1
+    1: M2
+  reasons:
+  - 材料越好，數字就能一直往下降
+  - 工作電壓越高，這道牆越高
+  - 控制力已經理想，剩下的只由室溫的熱能決定
+  reason_answer: 2

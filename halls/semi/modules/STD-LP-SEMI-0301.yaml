@@ -1,0 +1,55 @@
+lp: LP-SEMI-0301
+label: 計分題（隔天驗收版）：內部研發與測試階段和學習模組放在一起；上線給使用者前要分開存放
+note: 起草：Claude（A3 出題、A1 證據）；成熟度：假設。
+versions:
+- id: STD-SEMI-0301-1
+  format: two_tier
+  scene: 網路攝影機的主板用 LDO 把 3.3 V 降成 1.2 V，給影像晶片的核心；核心吃 0.25 A。
+  ask: 3.3 V 那一側流進 LDO 的電流大約多少？
+  options:
+  - 約 0.09 A
+  - 約 0.69 A
+  - 約 0.25 A
+  answer: 2
+  distractors:
+    0: M1
+    1: M1
+  reasons:
+  - 電壓降下來了，電流要放大才補得回來
+  - LDO 是串在中間的電晶體，進出是同一個電流
+  - 電壓高的那一側，電流要按電壓比變小
+  reason_answer: 1
+- id: STD-SEMI-0301-2
+  format: two_tier
+  scene: 同一款 LDO 裝在兩塊板子上，都輸出 3.3 V、0.3 A：A 板的輸入是 3.6 V 的電池，B 板接的是 9 V 的變壓器。
+  ask: 哪一塊板子上的 LDO 比較燙？
+  options:
+  - A 板
+  - B 板
+  - 一樣燙
+  answer: 1
+  distractors:
+    2: M2
+    0: M1
+  reasons:
+  - 輸入電壓低，LDO 要從電池拉更大的電流
+  - B 板落在電晶體上的壓差大得多，乘上同一個電流，熱就多
+  - 輸出一樣，LDO 做的事一樣，發熱就一樣
+  reason_answer: 1
+- id: STD-SEMI-0301-3
+  format: two_tier
+  scene: 電動腳踏車的控制板用 LDO 從 36 V 降到 5 V，電流 50 mA。業務說：「多出來的電壓不會浪費，LDO 會把它存起來再用。」
+  ask: 那 31 V 的壓差帶走的功率，實際上去了哪裡？
+  options:
+  - 在 LDO 的電晶體上變成熱
+  - 存在輸出端的電容裡，之後再用
+  - 送回電池充電
+  answer: 0
+  distractors:
+    1: M3
+    2: M3
+  reasons:
+  - 電容會把多出來的能量一直存下去
+  - LDO 會把擋下來的電壓送回輸入端
+  - 壓差落在串聯的電晶體上，乘上電流就是熱
+  reason_answer: 2

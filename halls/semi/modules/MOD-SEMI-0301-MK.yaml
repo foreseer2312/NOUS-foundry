@@ -1,0 +1,52 @@
+id: MOD-SEMI-0301-MK
+type: 製作／表達
+unit: u2
+hall: semi
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0301
+also:
+- LP-SEMI-0302
+moment: 聽懂了「壓差變成熱」、但還沒有自己講過的學生：寫一封回信給燙到手的客戶，才知道自己講不講得清楚
+flows:
+- 講解驗收
+- 目標回推
+minutes: 8
+misconceptions:
+- M1
+- M3
+facts: []
+hints:
+- layer: 1
+  text: LDO 前後的電流一樣嗎？那少掉的是什麼？
+- layer: 2
+  text: 多出來的那一截電壓落在誰身上？乘上電流會得到什麼？
+stuck: 做不出來，或回信裡有錯誤觀念
+resolve: 通過檢核表
+evidence:
+  measure: 難
+events:
+- task_completed
+body:
+  prompt: 客戶來信：「板子上那顆 LDO 把 12 V 降成 3.3 V，電流 0.3 A，燙到摸不得。規格書不是寫它很省電嗎？多出來的電到底跑去哪了？」寫一段三到五句的回信，讓他看得懂，也知道下一步可以怎麼做。
+  scaffold:
+  - 先說電流：LDO 前後的電流一不一樣
+  - 再說電壓：多出來的那一截落在哪裡
+  - 接著說那一截變成了什麼、大約多少
+  - 最後給一個下一步的建議
+  example:
+    case: 水塔接到三樓的水管上裝了一個半開的閥門，把太高的水壓擋下來：流過閥門的水量前後一樣，被擋掉的那段水壓在閥門裡變成亂流和熱，不會存起來，也不會倒流回水塔。
+  checklist:
+  - item: 說出 LDO 前後的電流一樣
+    look_for: 提到輸入、輸出電流相同，或寫出「串聯」
+  - item: 指出多出來的電壓落在 LDO 的電晶體上
+    look_for: 出現「壓差」，或約 8.7 V 落在電晶體／LDO 上
+  - item: 說出那一截變成熱，並估出大小
+    look_for: 寫出約 2.6 W，或寫出「壓差 × 電流」
+  - item: 沒有說能量被存起來或送回電源
+    look_for: 沒有「存在電容裡」「送回電源」這類說法
+  - item: 給出說得通的下一步
+    look_for: 建議改用 buck、降低輸入電壓、或加強散熱，至少一個
+  signal: practice_only

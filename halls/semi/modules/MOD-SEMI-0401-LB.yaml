@@ -1,0 +1,109 @@
+id: MOD-SEMI-0401-LB
+type: 實驗操作
+unit: u3
+hall: semi
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0401
+moment: 聽過「波茲曼暴政」、但不確定能不能靠材料或降溫打破它的學生：自己轉溫度和閘極控制力，看那道牆在哪裡停住
+flows:
+- 講解驗收
+- 遊戲練習
+minutes: 8
+misconceptions:
+- M1
+- M3
+- M4
+facts:
+- F-SEMI-0015
+hints:
+- layer: 1
+  text: 這道牆是閘極決定的，還是電子身上的熱決定的？
+- layer: 2
+  text: 一次只動一顆旋鈕：先固定溫度只動控制力，再固定控制力只動溫度。
+stuck: 預測錯兩次，或操作一直繞圈
+resolve: 新的參數組預測對
+evidence:
+  measure: 難
+events:
+- task_completed
+- stuck_marked
+body:
+  model:
+    vars:
+      T:
+        min: 77
+        max: 400
+        unit: K
+        default: 300
+        label: 溫度
+      eta:
+        min: 0.5
+        max: 1.0
+        default: 1.0
+        label: 閘極控制力
+      dec:
+        min: 3
+        max: 8
+        default: 6
+        label: 要關小幾個 10 倍
+    consts:
+      k:
+        value: 8.617e-05
+        unit: V/K
+    outputs:
+      SS:
+        calc: k*T*ln(10)/eta
+        unit: mV
+        positive: true
+        label: 每 10 倍電流要改的閘極電壓（mV/dec）
+      Voff:
+        calc: k*T*ln(10)/eta*dec
+        unit: mV
+        positive: true
+        label: 關緊要擺動的閘極電壓
+    premise: 電子靠熱翻過堤防；每 10 倍電流要的能量是 kT × ln10，k = 8.617 × 10⁻⁵ eV/K；閘極控制力 1.00 代表閘極 1 V 正好把堤防壓低 1 eV（理想），控制力越差，要的閘極電壓越多；不考慮穿隧等其他導電機制
+  tasks:
+  - predict:
+      ask: 溫度 300 K，把閘極控制力從 0.7 一路拉到 1.00，每 10 倍要的閘極電壓會？
+      options:
+      - 幾乎不變：那是溫度的事
+      - 一路降，降到約 60 mV 就停住
+      - 一路降到 60 mV 以下
+      answer: 1
+    set:
+      T: 300
+      eta: 1.0
+    read: SS
+    answer: 59.52
+    tol: 0.01
+  - predict:
+      ask: 控制力維持 1.00，把晶片冷到 77 K（液態氮），每 10 倍要的閘極電壓會？
+      options:
+      - 還是約 60 mV：那是常數
+      - 變高：冷了電子比較難翻
+      - 降到約四分之一
+      answer: 2
+    set:
+      T: 77
+      eta: 1.0
+    read: SS
+    answer: 15.28
+    tol: 0.01
+  - predict:
+      ask: 控制力 1.00、要關小 10⁶ 倍。溫度從 300 K 升到 390 K，關緊要擺動的閘極電壓和原本比？
+      options:
+      - 少約三成
+      - 多約三成
+      - 一樣
+      answer: 1
+    set:
+      T: 390
+      eta: 1.0
+      dec: 6
+    read: Voff
+    answer: 464.29
+    tol: 0.01
+  control_hint: 一次只動一顆旋鈕：溫度和控制力分開試，看哪一顆能讓牆低於室溫的值。

@@ -1,0 +1,67 @@
+id: MOD-SEMI-0401-EX
+type: 講解
+unit: u3
+hall: semi
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0401
+moment: 以為「關掉就是一刀切」、也以為 60 mV 是固定常數的學生：先猜溫度會不會改變這道牆，再聽電子怎麼靠熱翻過堤防
+flows:
+- 講解驗收
+minutes: 6
+misconceptions:
+- M1
+- M3
+- M4
+facts:
+- F-SEMI-0015
+hints:
+- layer: 1
+  text: 電子翻過堤防靠的是什麼能量？那種能量和什麼有關？
+- layer: 2
+  text: 想想同一道堤防、水面的浪變高了；堤防每一截要多高，才能讓翻過去的少十倍？
+stuck: 預測錯，追問也答不出
+resolve: 換一個例子後的預測題不靠提示答對
+evidence:
+  measure: 易
+events:
+- task_completed
+- stuck_marked
+- stuck_resolved
+body:
+  predict:
+    ask: 一顆閘極控制已經做到理想的電晶體，從 300 K 的實驗室搬到 400 K 的引擎室旁。電流每變 10 倍要改的閘極電壓會？
+    options:
+    - 變小：熱一點，電子比較好控制
+    - 不變：約 60 mV 是固定的常數
+    - 變大：熱能變大，堤防每一截要更高
+    answer: 2
+    distractors:
+      0: M3
+      1: M4
+  script:
+  - say: 電子要翻過一道能量的堤防，才能從源極流到汲極；閘極電壓把堤防壓低是開，升高是關。
+    ref: LP-SEMI-0401
+  - say: 電子的能量有高有低；溫度越高，典型熱能 kT 越大，翻得過堤防的電子越多。
+    ref: LP-SEMI-0401
+  - say: 堤防每升高固定的一截，翻得過的電子就少 10 倍；這一截是 kT × ln10，只看溫度。
+    ref: LP-SEMI-0401
+  - say: 300 K 時這一截約 59.5 meV；閘極最理想也只能 1 V 換 1 eV，所以每 10 倍至少要改約 59.5 mV。
+    ref: F-SEMI-0015
+  - say: 溫度升高，這一截跟著絕對溫度變高；材料再好、閘極包得再緊，也只能更接近它，不能低於它。
+    ref: LP-SEMI-0401
+  figure:
+    what: 縱軸是電流（對數刻度、每格 10 倍）、橫軸是閘極電壓；畫 300 K 和 400 K 兩條直線，400 K 的線比較平，每爬一格要走比較寬的電壓
+    shows: 溫度越高，電流每變 10 倍要改的閘極電壓越多
+  transfer:
+    ask: 研發團隊把電晶體從鰭式（閘極包三面）改成環繞式（閘極包四面），晶片還是在室溫工作。每 10 倍電流要改的閘極電壓會？
+    options:
+    - 更接近約 60 mV，但不會低於它
+    - 可以壓到遠低於 60 mV
+    - 不變：閘極怎麼包都一樣
+    answer: 0
+    distractors:
+      1: M1
+      2: 無關

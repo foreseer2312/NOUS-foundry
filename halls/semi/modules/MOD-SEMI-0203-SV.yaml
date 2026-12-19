@@ -1,0 +1,88 @@
+id: MOD-SEMI-0203-SV
+type: 解題
+hall: semi
+unit: u1
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0203
+also:
+- LP-SEMI-0202
+moment: 公式都看過、但 fF、GHz、百分比一起出現就亂掉的學生：自己從規格一路算到功耗
+flows:
+- 講解驗收
+- 卡點解開
+- 複習
+minutes: 8
+misconceptions:
+- M1
+- M2
+- M3
+facts: []
+hints:
+- layer: 1
+  text: 功耗是哪兩個量相乘？你現在算到哪一個？
+- layer: 2
+  text: 先把單位換好：fF、GHz、百分比各要換成什麼，再分兩段算。
+stuck: 錯兩次，或停住超過門檻
+resolve: 換數字的題目不靠提示做對
+evidence:
+  measure: 難
+events:
+- task_completed
+- stuck_marked
+- stuck_resolved
+body:
+  problem:
+    scene: 一顆筆電處理器：50 億個電晶體，每一拍約 1.2% 在切換，時脈 2.5 GHz；每個節點電容 1 fF（教學值），電壓 0.75 V。
+    ask: 這顆處理器運算時，切換造成的功耗約幾 W？
+    vars:
+      Nt:
+        value: 5000000000.0
+        unit: ''
+      a:
+        value: 1.2
+        unit: '%'
+      f:
+        value: 2.5
+        unit: GHz
+      C:
+        value: 1
+        unit: fF
+      V:
+        value: 0.75
+        unit: V
+    calc: C*V**2/2*Nt*a*f
+    unit: W
+    tol: 0.03
+    answer: 42.19
+  steps:
+  - 先算一次切換的能量：½ × 電容 × 電壓²（fF 換成 10⁻¹⁵ F）
+  - 再算每秒切換幾次：電晶體數 × 切換比例（百分比換成小數）× 時脈（GHz 換成 10⁹ 次／秒）
+  - 兩個相乘，就是每秒變成熱的能量，也就是功耗
+  example:
+    vars:
+      Nt:
+        value: 2000000000.0
+        unit: ''
+      a:
+        value: 0.8
+        unit: '%'
+      f:
+        value: 1.8
+        unit: GHz
+      C:
+        value: 0.5
+        unit: fF
+      V:
+        value: 0.6
+        unit: V
+    calc: C*V**2/2*Nt*a*f
+  errors:
+  - text: 能量用 CV²，忘了 ½，答案大一倍
+    mis: M2
+  - text: 電壓沒有平方
+    mis: M1
+  - text: 1.2% 直接乘 1.2，答案大 100 倍
+    mis: M3

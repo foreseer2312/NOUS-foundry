@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import itertools
 import json
 import math
@@ -95,6 +96,21 @@ def _fmt(x: float) -> set[str]:
         s = f'{x:.{nd}f}'
         out.add(s.rstrip('0').rstrip('.') if '.' in s else s)
     return {s for s in out if s not in ('0', '')}
+
+
+NUM_RX = re.compile(r'\d+(?:\.\d+)?\s*(?:%|％|倍|°C|mV|V|W|nm|μm|mm|個|顆|片|分鐘|Ω/□)')
+
+
+def numbers_in(text: str) -> set[str]:
+    """帶單位的數字（例：81%、0.67 W），比對「練習洩了計分題的答案數字」用。"""
+    return {re.sub(r'\s+', '', x).replace('％', '%') for x in NUM_RX.findall(text or '')}
+
+
+def std_answer_numbers(v: dict) -> set[str]:
+    if v.get('format') == 'two_tier':
+        opts, a = v.get('options') or [], v.get('answer')
+        return numbers_in(opts[a]) if isinstance(a, int) and 0 <= a < len(opts) else set()
+    return set()
 
 
 def texts_of(m: dict) -> list[str]:
@@ -446,6 +462,11 @@ def check_std(hall: str, nodes: dict, mods: dict, cfg: dict, root: Path = ROOT) 
             out.append(_f('S7', 'block', where, '檔頭 label 要標明「計分題（隔天驗收版）」，和學習模組放一起時才分得出來'))
         mis = {x['id'] for x in node.get('misconceptions') or []}
         vs = d.get('versions') or []
+        mine = ' '.join(t for m in mods.values() if lid in (m.get('lp') or []) for t in texts_of(m))
+        for v in vs:
+            hit = std_answer_numbers(v) & numbers_in(mine)
+            if hit:
+                out.append(_f('S8', 'warn', where, f'{v.get("id")} 的正解數字 {"、".join(sorted(hit))} 也出現在同一學習點的學習模組裡（可能洩題）'))
         if len(vs) < sc.get('min_versions', 3):
             out.append(_f('S1', 'block', where, f'至少 {sc.get("min_versions", 3)} 版（現在 {len(vs)}）'))
         ids = set()
@@ -517,6 +538,13 @@ def check(hall: str, root: Path = ROOT) -> list[dict]:
     for mid, m in mods.items():
         out += check_module(m, nodes, fids, cfg)
     out += check_std(hall, nodes, mods, cfg, root)
+    # M10：正解位置不能擠在同一個（沒打散選項的畫面上，「一律選某一個」就猜得中）
+    share = cfg.get('limits', {}).get('position_share', 0.5)
+    for k, dist in positions(hall, root).items():
+        n = sum(dist.values())
+        if n >= 10 and max(dist.values()) / n > share:
+            i = max(dist, key=dist.get)
+            out.append(_f('M10', 'warn', f'halls/{hall}/modules', f'{k} 的正解有 {dist[i]}/{n} 在第 {i} 個選項；執行 foundry module balance {hall}'))
     return out
 
 
@@ -531,8 +559,119 @@ def coverage(hall: str, root: Path = ROOT) -> dict:
     return {'types': by_type, 'lps': by_lp, 'std': sorted(load_std(hall, root))}
 
 
+# ---------- 正解位置：打散，免得「一律選第一個」就猜得中 ----------
+def _target(key: str, n: int) -> int:
+    return int(hashlib.sha1(key.encode('utf-8')).hexdigest(), 16) % n
+
+
+def _rot(seq: list, k: int) -> list:
+    n = len(seq)
+    out = [None] * n
+    for i, x in enumerate(seq):
+        out[(i + k) % n] = x
+    return out
+
+
+def _balance_mc(d: dict, key: str) -> bool:
+    """選擇題：options（字串）＋ answer（序號），連 distractors、reasons 一起轉；情境決策：options 裡標 best。"""
+    changed = False
+    opts = d.get('options')
+    if isinstance(opts, list) and opts and all(isinstance(o, str) for o in opts) and isinstance(d.get('answer'), int) \
+            and not isinstance(d.get('answer'), bool):
+        n, a = len(opts), d['answer']
+        k = (_target(key, n) - a) % n
+        if k:
+            d['options'] = _rot(opts, k)
+            d['answer'] = (a + k) % n
+            if isinstance(d.get('distractors'), dict):
+                d['distractors'] = {(int(i) + k) % n: v for i, v in d['distractors'].items()}
+            changed = True
+        rs = d.get('reasons')
+        if isinstance(rs, list) and rs and isinstance(d.get('reason_answer'), int):
+            n, a = len(rs), d['reason_answer']
+            k = (_target(key + '#reason', n) - a) % n
+            if k:
+                d['reasons'] = _rot(rs, k)
+                d['reason_answer'] = (a + k) % n
+                if isinstance(d.get('reason_distractors'), dict):
+                    d['reason_distractors'] = {(int(i) + k) % n: v for i, v in d['reason_distractors'].items()}
+                changed = True
+    elif isinstance(opts, list) and opts and all(isinstance(o, dict) for o in opts):
+        best = [i for i, o in enumerate(opts) if o.get('best')]
+        if len(best) == 1:
+            k = (_target(key, len(opts)) - best[0]) % len(opts)
+            if k:
+                d['options'] = _rot(opts, k)
+                changed = True
+    return changed
+
+
+def _walk_balance(x, key: str) -> int:
+    n = 0
+    if isinstance(x, dict):
+        n += _balance_mc(x, key)
+        for k, v in x.items():
+            n += _walk_balance(v, f'{key}.{k}')
+    elif isinstance(x, list):
+        for i, v in enumerate(x):
+            n += _walk_balance(v, f'{key}[{i}]')
+    return n
+
+
+def balance(hall: str, root: Path = ROOT) -> dict:
+    """把每題的正解放到由代號決定的位置（重跑不會再動）。回傳改了幾題。"""
+    res = {'modules': 0, 'std': 0}
+    d = root / 'halls' / hall / 'modules'
+    for p in sorted(d.glob('MOD-*.yaml')) if d.exists() else []:
+        m = yamlio.read(p, {}) or {}
+        c = _walk_balance(m.get('body') or {}, m.get('id') or p.stem)
+        if c:
+            yamlio.write(p, m)
+            res['modules'] += c
+    for p in sorted(d.glob('STD-LP-*.yaml')) if d.exists() else []:
+        s = yamlio.read(p, {}) or {}
+        c = sum(_balance_mc(v, v.get('id', '')) for v in s.get('versions') or [])
+        if c:
+            yamlio.write(p, s)
+            res['std'] += c
+    return res
+
+
+def positions(hall: str, root: Path = ROOT) -> dict:
+    """正解在第幾個選項的分布：模組選擇題、隔天驗收版的答案與理由。"""
+    out = {'modules': {}, 'std_answer': {}, 'std_reason': {}}
+
+    def add(k, i):
+        out[k][i] = out[k].get(i, 0) + 1
+
+    def walk(x):
+        if isinstance(x, dict):
+            o = x.get('options')
+            if isinstance(o, list) and o and all(isinstance(v, str) for v in o) and isinstance(x.get('answer'), int):
+                add('modules', x['answer'])
+            elif isinstance(o, list) and o and all(isinstance(v, dict) for v in o):
+                for i, v in enumerate(o):
+                    if v.get('best'):
+                        add('modules', i)
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+    for m in load(hall, root).values():
+        walk(m.get('body') or {})
+    for s in load_std(hall, root).values():
+        for v in s.get('versions') or []:
+            if isinstance(v.get('answer'), int):
+                add('std_answer', v['answer'])
+            if isinstance(v.get('reason_answer'), int):
+                add('std_reason', v['reason_answer'])
+    return out
+
+
 # ---------- 盲解包：拿掉正解，給另一個模型解一次 ----------
-def solve_items(hall: str, root: Path = ROOT) -> list[dict]:
+def solve_items(hall: str, root: Path = ROOT, only: list[str] | None = None) -> list[dict]:
+    """only：只取這些學習點四碼（例 ['0101', '0102']）的題，給分批盲解用。"""
     items = []
     for mid, m in load(hall, root).items():
         b = m.get('body') or {}
@@ -570,11 +709,13 @@ def solve_items(hall: str, root: Path = ROOT) -> list[dict]:
             elif v.get('format') == 'numeric':
                 it.update(unit=v.get('unit'), _answer=value(v.get('vars'), v['calc'], v.get('unit')), _tol=v.get('tol', 0.02))
             items.append(it)
+    if only:
+        items = [it for it in items if any(f'-{c}-' in it['id'] for c in only)]
     return items
 
 
-def solve_packet(hall: str, root: Path = ROOT) -> str:
-    items = solve_items(hall, root)
+def solve_packet(hall: str, root: Path = ROOT, only: list[str] | None = None) -> str:
+    items = solve_items(hall, root, only)
     lines = [f'# 盲解包：{hall}（{len(items)} 題）', '',
              '你沒看過這些題目的正解。每題自己解一次，選最好的選項（序號從 0 起算）；兩段式的題要同時選答案和理由；數字題寫數字。',
              '題目本身有問題（沒有唯一正解、題幹不夠、選項兩個都對）就在 issue 寫出來。',
@@ -594,8 +735,8 @@ def solve_packet(hall: str, root: Path = ROOT) -> str:
     return '\n'.join(lines)
 
 
-def solve_compare(hall: str, answers: dict, root: Path = ROOT) -> dict:
-    items = {it['id']: it for it in solve_items(hall, root)}
+def solve_compare(hall: str, answers: dict, root: Path = ROOT, only: list[str] | None = None) -> dict:
+    items = {it['id']: it for it in solve_items(hall, root, only)}
     res = {'match': [], 'mismatch': [], 'issue': [], 'missing': []}
     for iid, it in items.items():
         a = (answers.get('answers') or {}).get(iid)

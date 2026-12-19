@@ -1,0 +1,56 @@
+id: MOD-SEMI-0403-DC
+type: 情境決策
+unit: u3
+hall: semi
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0403
+also:
+- LP-SEMI-0402
+moment: 以為「降電壓的代價就是關不住」的學生：先算關緊要多少，再看這個產品付不付得起變慢
+flows:
+- 講解驗收
+- 複習
+minutes: 7
+misconceptions:
+- M1
+- M3
+- M5
+facts: []
+hints:
+- layer: 1
+  text: 先算：照這個開關比，關緊要多少電壓？新的電壓夠不夠？
+- layer: 2
+  text: 關得住之後，剩下能開大的電壓變多還是變少？這個產品在不在乎速度？
+stuck: 選了對應迷思的選項
+resolve: 換情境，選對且理由對
+evidence:
+  measure: 中
+events:
+- task_completed
+- stuck_marked
+body:
+  scene: 超市的電子紙價簽靠一顆鈕扣電池撐好幾年，一天只更新幾次價格。晶片在約 300 K 工作，待機要關小 10⁵ 倍（關緊約需 0.3 V）。團隊想把電壓從 0.75 V 往下降來延長電池壽命（簡化估算：電源電壓扣掉關緊所需，剩下的才能拿來把電晶體開大；耗電大致和電壓平方成正比）。
+  options:
+  - text: 只降到 0.6 V，把速度保住
+    consequence: 耗電約剩原本的 64%，降到 0.4 V 約剩 28%；價簽用不到保住的速度，電池卻少撐很多
+  - text: 改用更小的電晶體，直接降到 0.25 V：做小以後牆會變矮
+    mis: M1
+  - text: 降到 0.4 V，接受運算變慢
+    best: true
+  - text: 維持 0.75 V：降到 0.4 V 一定關不住，待機漏電會超標
+    mis: M5
+  reason_prompt: 為什麼選這個？降下去之後付出的是什麼，這個產品為什麼付得起（或付不起）？
+  transfer:
+    scene: 一顆插電使用、一直開著聽喚醒詞的語音偵測晶片，運算量很小。團隊想用 0.33 V 供電降低功耗；晶片約 300 K，原本規格要關著的電晶體比開著小 10⁶ 倍（關緊約需 357 mV）。
+    options:
+    - text: 規格不動，把電晶體做小，讓牆跟著降
+      mis: M1
+    - text: 把開關比放寬到 10⁴（關緊約需 240 mV），接受關著的電晶體多漏一點電
+      best: true
+    - text: 規格不動，改用閘極包得更緊的電晶體，讓每 10 倍低於 60 mV
+      mis: M3
+    - text: 規格不動，0.33 V 照用
+      consequence: 關緊要約 357 mV，0.33 V 不夠，關著的電晶體漏電直接超標，也沒有電壓能開大

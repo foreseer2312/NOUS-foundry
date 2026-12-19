@@ -1,0 +1,58 @@
+id: MOD-SEMI-0704-XP
+type: 探索
+hall: semi
+unit: u6
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0704
+also:
+- LP-SEMI-0702
+moment: 只看曲線前段、看到「變慢了」就鬆一口氣的學生：自己把幾份紀錄湊起來，看出釋氣底下還藏著漏
+flows:
+- 講解驗收
+- 遊戲練習
+minutes: 8
+misconceptions:
+- M3
+- M4
+facts: []
+hints:
+- layer: 1
+  text: 把每 5 分鐘升的量列出來：後段還在變小嗎？
+- layer: 2
+  text: 把今天和昨天的後段斜率放在一起比；兩天之間，機台動過哪裡？
+stuck: 推論錯，或蒐集停住
+resolve: 到新的機台推論對
+evidence:
+  measure: 難
+events:
+- task_completed
+- stuck_marked
+body:
+  places:
+  - name: 今天的測試
+    clue: 保養後關閥，每 5 分鐘：1.0、8.0、12.8、16.6、20.2、23.7、27.2 mTorr。
+  - name: 昨天的測試
+    clue: 保養前同一台：前段很平，之後每 5 分鐘只升約 0.5 mTorr，一直如此。
+  - name: 保養單
+    clue: 今天白天開蓋清潔內壁，並更換側面觀察窗的 O 形環；其他零件沒動。
+  - name: 壓力計校正
+    clue: 壓力計上週剛校正；旁邊的參考壓力計讀數和它一致。
+  - name: 規格表
+    clue: 這台保養後的壓升規格：每分鐘不超過 0.5 mTorr。
+  needs:
+  - 今天的測試
+  - 昨天的測試
+  - 保養單
+  question:
+    ask: 這台腔體的狀況，下一步最該做什麼？
+    options:
+    - 釋氣之外還多了漏：先查今天換的觀察窗 O 形環
+    - 只是開蓋後的釋氣：前段已經變慢，再烤一晚就好
+    - 壓力計在飄：換一顆再測
+    answer: 0
+    distractors:
+      1: M4
+      2: M3

@@ -1,0 +1,55 @@
+lp: LP-SEMI-0901
+label: 計分題（隔天驗收版）：內部研發與測試階段和學習模組放在一起；上線給使用者前要分開存放
+note: 起草：Claude（A3 出題、A1 證據）；成熟度：假設。
+versions:
+- id: STD-SEMI-0901-1
+  format: two_tier
+  scene: 一家公司同一條產線做兩款晶片：手錶用的晶粒 0.3 cm²，伺服器用的晶粒 3 cm²；兩款用同一台測試機、同樣嚴的測試標準。
+  ask: 哪一款的良率比較低？
+  options:
+  - 兩款差不多
+  - 手錶用的
+  - 伺服器用的
+  answer: 2
+  distractors:
+    1: M4
+    0: M3
+  reasons:
+  - 晶粒越大，平均罩到的缺陷越多
+  - 一個缺陷佔小晶粒的比例大，比較致命
+  - 缺陷密度一樣，良率就一樣
+  reason_answer: 0
+- id: STD-SEMI-0901-2
+  format: two_tier
+  scene: 一款晶片原本晶粒 1 cm²，良率約 90%。下一代把晶粒做到 2 cm²，產線和缺陷密度都不變。
+  ask: 下一代的良率大約？
+  options:
+  - 約 45%
+  - 約 81%
+  - 約 90%
+  answer: 1
+  distractors:
+    0: M5
+    2: M3
+  reasons:
+  - 面積加倍，良率就減半
+  - 產線沒變，良率就不會變
+  - 面積在指數裡，加倍後良率變成原來的平方
+  reason_answer: 2
+- id: STD-SEMI-0901-3
+  format: two_tier
+  scene: A 廠的缺陷密度是 0.1 個／cm²，做 2 cm² 的晶粒；B 廠的缺陷密度是 0.15 個／cm²，做 0.5 cm² 的晶粒。
+  ask: 哪一廠的良率比較高？
+  options:
+  - A 廠
+  - B 廠
+  - 一樣
+  answer: 1
+  distractors:
+    0: M6
+    2: 算錯
+  reasons:
+  - 要比的是每顆平均罩到的缺陷數 D × A
+  - 兩廠的條件各有好壞，會抵消
+  - 缺陷密度低的那一廠，良率一定比較高
+  reason_answer: 0

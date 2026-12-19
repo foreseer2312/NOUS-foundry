@@ -1,0 +1,118 @@
+id: MOD-SEMI-0203-LB
+type: 實驗操作
+hall: semi
+unit: u1
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0203
+also:
+- LP-SEMI-0202
+- LP-SEMI-0204
+moment: 算過一次 73.5 W、但還不知道三個旋鈕各省多少的學生：自己轉電壓、切換比例、時脈，看功耗往哪裡走
+flows:
+- 講解驗收
+- 遊戲練習
+minutes: 8
+misconceptions:
+- M1
+- M3
+facts: []
+hints:
+- layer: 1
+  text: 這個旋鈕改的是「每次的能量」，還是「每秒切換幾次」？
+- layer: 2
+  text: 功耗 = 每次的能量 × 每秒的次數；看看哪一項會跟著平方走。
+stuck: 預測錯兩次，或操作一直繞圈
+resolve: 新的參數組預測對
+evidence:
+  measure: 中
+events:
+- task_completed
+- stuck_marked
+win:
+  rule: 速度不能掉（時脈固定 3 GHz）：4 次操作以內，把功耗從 73.5 W 壓到 60 W 以下，電壓不能低於 0.65 V（再低時序不過）
+  lose_when: 超過 4 次還沒壓到 60 W 以下，或動了時脈，或電壓低於 0.65 V
+  events:
+  - play_started
+  - play_signal
+  - play_ended
+body:
+  model:
+    vars:
+      V:
+        min: 0.5
+        max: 0.9
+        unit: V
+        default: 0.7
+        label: 電壓
+      a:
+        min: 0.5
+        max: 1.5
+        unit: '%'
+        default: 1
+        label: 每一拍在切換的比例
+      f:
+        min: 1
+        max: 3
+        unit: GHz
+        default: 3
+        label: 時脈
+    consts:
+      C:
+        value: 1
+        unit: fF
+      Nt:
+        value: 10000000000.0
+        unit: ''
+    outputs:
+      E:
+        calc: C*V**2/2
+        unit: J
+        positive: true
+        label: 一次切換的能量
+      P:
+        calc: C*V**2/2*Nt*a*f
+        unit: W
+        positive: true
+        label: 整顆晶片的功耗
+    premise: 節點電容 1 fF（教學值）、電晶體 100 億個固定；只算切換造成的功耗，不算漏電；電壓能降多低、時序過不過，模型本身不管（有勝負版另外規定）
+  tasks:
+  - predict:
+      ask: 時脈從 3 GHz 降到 1.5 GHz、其他不動，一次切換的能量會？
+      options:
+      - 不變：時脈只改每秒切換幾次
+      - 變成四分之一
+      - 變成一半
+      answer: 0
+    set:
+      f: 1.5
+    read: E
+    answer: 2.45e-16
+    tol: 0.01
+  - predict:
+      ask: 電壓從 0.7 V 降到 0.63 V（降一成），時脈和切換比例不動，功耗約剩原來的多少？
+      options:
+      - 不變
+      - 約 90%
+      - 約 81%
+      answer: 2
+    set:
+      V: 0.63
+    read: P
+    answer: 59.54
+    tol: 0.01
+  - predict:
+      ask: 切換比例從 1% 降到 0.8%（關掉一部分白工），功耗會？
+      options:
+      - 不變：沒在工作的電路本來就不耗電
+      - 約剩 80%
+      - 約剩 64%
+      answer: 1
+    set:
+      a: 0.8
+    read: P
+    answer: 58.8
+    tol: 0.01
+  control_hint: 一次只動一個旋鈕，動完記下功耗剩原來的幾成，再換下一個。

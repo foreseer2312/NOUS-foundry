@@ -1,0 +1,59 @@
+id: MOD-SEMI-0104-DC
+type: 情境決策
+hall: semi
+unit: u0
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0104
+also:
+- LP-SEMI-0101
+moment: 採購等著下單、要你在幾種等級的矽之間挑一種的新進工程師：算清楚差幾倍，再看錢
+flows:
+- 講解驗收
+- 複習
+minutes: 7
+misconceptions:
+- M1
+- M2
+- M3
+- M4
+facts:
+- F-SEMI-0006
+- F-SEMI-0029
+hints:
+- layer: 1
+  text: 每一種的雜質，和這款的摻雜比起來，各差幾倍？
+- layer: 2
+  text: 比的時候前面的數字也要算進去；先挑出合格的，再看哪一種便宜。
+stuck: 選了對應迷思的選項
+resolve: 換情境，選對且理由對
+evidence:
+  measure: 難
+events:
+- task_completed
+- stuck_marked
+body:
+  scene: 你負責一款高壓功率元件的進料。它最淡的那一層只摻每立方公分 2 × 10¹⁴ 個磷，廠規要雜質至少比摻雜少 10 倍。倉庫可以叫的貨有三種：8N（雜質約 5 × 10¹⁴／cm³）、9N（約 5 × 10¹³）、11N（約 5 × 10¹¹），越純越貴。採購問你下週要下哪一種。
+  options:
+  - text: 下 9N：10¹³ 比 10¹⁴ 少一個 10 倍，剛好合格又比較便宜
+    mis: M2
+  - text: 下 8N：這款摻得特別少，對純度的要求可以放寬
+    mis: M4
+  - text: 先拿 9N 試做一批，電性不行再換
+    consequence: 算一下就知道 9N 的雜質只比摻雜少 4 倍，這批註定報廢，白白燒掉一批晶圓和兩週
+  - text: 下 11N：三種裡只有它比摻雜少 10 倍以上
+    best: true
+  reason_prompt: 為什麼選這個？另外幾種各差在哪裡？
+  transfer:
+    scene: 換成一款影像感測器：最淡的那一層摻雜 5 × 10¹⁴／cm³，廠規更嚴，要雜質至少少 20 倍。供應商報了 9N（雜質約 5 × 10¹³／cm³）、10N（約 5 × 10¹²）、11N（約 5 × 10¹¹）三種價錢，越純越貴。
+    options:
+    - text: 先用倉庫剩下的 9N 做，看良率再說
+      consequence: 9N 只比摻雜少 10 倍，達不到 20 倍的廠規；良率出來前，這批已經流到下一站
+    - text: 選 10N：少 100 倍，合格裡最便宜
+      best: true
+    - text: 選 11N：越純越保險
+      mis: M3
+    - text: 選 9N：雜質已經比摻雜少了
+      mis: M1

@@ -1,0 +1,89 @@
+id: MOD-SEMI-0302-SV
+type: 解題
+unit: u2
+hall: semi
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0302
+also:
+- LP-SEMI-0301
+moment: 知道「壓差變成熱」、但一要算到接面溫度就漏步驟的學生：從電壓、電流一路算到晶片裡面有多燙
+flows:
+- 講解驗收
+- 卡點解開
+- 複習
+minutes: 7
+misconceptions:
+- M1
+- M2
+- M3
+facts: []
+hints:
+- layer: 1
+  text: 變成熱的是哪一段電壓？流過它的電流換成安培是多少？
+- layer: 2
+  text: 先算發熱，再乘熱阻得到溫升，最後別忘了加上環境溫度。
+stuck: 錯兩次，或停住超過門檻
+resolve: 換數字的題目不靠提示做對
+evidence:
+  measure: 中
+events:
+- task_completed
+- stuck_marked
+- stuck_resolved
+body:
+  problem:
+    scene: 一個用 USB 供電的小風扇控制板：LDO 把 5 V 降成 2.5 V 給控制晶片，電流 200 mA。LDO 的封裝熱阻 θJA = 70 °C/W，盒子裡最熱時 45 °C。
+    ask: 這顆 LDO 的接面溫度最高約幾 °C？
+    vars:
+      Vin:
+        value: 5
+        unit: V
+      Vout:
+        value: 2.5
+        unit: V
+      I:
+        value: 200
+        unit: mA
+      th:
+        value: 70
+        unit: °C/W
+      Ta:
+        value: 45
+        unit: °C
+    calc: Ta + (Vin - Vout)*I*th
+    unit: °C
+    answer: 80
+    tol: 0.02
+  steps:
+  - 先找出落在電晶體上的那一截電壓（輸入減輸出）
+  - 把電流換成安培，乘上那一截電壓，得到發熱功率（W）
+  - 發熱乘上熱阻，得到接面比環境高了幾度
+  - 再加上環境溫度，才是接面溫度
+  example:
+    vars:
+      Vin:
+        value: 3.6
+        unit: V
+      Vout:
+        value: 1.8
+        unit: V
+      I:
+        value: 120
+        unit: mA
+      th:
+        value: 150
+        unit: °C/W
+      Ta:
+        value: 35
+        unit: °C
+    calc: Ta + (Vin - Vout)*I*th
+  errors:
+  - text: 發熱用輸入電壓乘電流（5 V × 電流），算得太熱
+    mis: M1
+  - text: 只算到溫升就停，忘了加上環境溫度
+    mis: M2
+  - text: 200 mA 直接當 200 A 乘，溫度大到不合理
+    mis: M3

@@ -1,0 +1,79 @@
+id: MOD-SEMI-0703-SV
+type: 解題
+hall: semi
+unit: u6
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0703
+moment: 會說「速率 = 變化量 ÷ 時間」、但讀數表一亂就直接拿最後的數去除的學生
+flows:
+- 講解驗收
+- 卡點解開
+- 複習
+minutes: 5
+misconceptions:
+- M1
+- M2
+facts: []
+hints:
+- layer: 1
+  text: 「升了多少」是哪兩個讀數相減？「經過多久」又是哪兩個時間相減？
+- layer: 2
+  text: 開始記錄的那一刻不是關閥的那一刻：起點的壓力和時間都要扣掉。
+stuck: 錯兩次，或停住超過門檻
+resolve: 換數字的題目不靠提示做對
+evidence:
+  measure: 中
+events:
+- task_completed
+- stuck_marked
+- stuck_resolved
+body:
+  problem:
+    scene: 一台沉積機做壓升測試。關閥 30 秒後開始記錄，讀到 1.8 mTorr；之後一直線上升，到關閥後第 12.5 分鐘讀到 9.0 mTorr。
+    ask: 壓力上升的速率是每分鐘幾 mTorr？
+    vars:
+      p1:
+        value: 1.8
+        unit: mtorr
+      p2:
+        value: 9.0
+        unit: mtorr
+      t1:
+        value: 0.5
+        unit: 分鐘
+      t2:
+        value: 12.5
+        unit: 分鐘
+    calc: (p2-p1)/(t2-t1)
+    unit: mtorr/分鐘
+    answer: 0.6
+    tol: 0.02
+  steps:
+  - 先算升了多少：後面的讀數減掉前面的讀數
+  - 再算經過了幾分鐘：兩個讀數的時間相減，不是直接用「第幾分鐘」
+  - 最後相除，單位是 mTorr／分鐘
+  example:
+    vars:
+      p1:
+        value: 2.0
+        unit: mtorr
+      p2:
+        value: 6.5
+        unit: mtorr
+      t1:
+        value: 1
+        unit: 分鐘
+      t2:
+        value: 10
+        unit: 分鐘
+    calc: (p2-p1)/(t2-t1)
+  errors:
+  - text: 直接用 9.0 ÷ 12.5，沒有減掉起始的壓力
+    mis: M1
+  - text: 升了 7.2 mTorr，卻除以 12.5 分鐘，忘了扣掉開始記錄前的半分鐘
+    mis: M2
+  - text: 把 30 秒當成 30 分鐘，時間差變成負的
+    mis: 算錯

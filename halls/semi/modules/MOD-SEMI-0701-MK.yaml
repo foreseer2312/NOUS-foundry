@@ -1,0 +1,51 @@
+id: MOD-SEMI-0701-MK
+type: 製作／表達
+hall: semi
+unit: u6
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0701
+also:
+- LP-SEMI-0704
+moment: 懂了「真空是為了控制成分」、要講給趕產能的人聽的學生：講得讓對方接受，才知道自己真的想通
+flows:
+- 講解驗收
+- 目標回推
+minutes: 8
+misconceptions:
+- M2
+- M3
+facts: []
+hints:
+- layer: 1
+  text: 壓力計看得到什麼、看不到什麼？
+- layer: 2
+  text: 漏進來的是空氣；空氣裡哪些成分會跟著進到電漿裡？
+stuck: 做不出來，或版本裡有錯誤觀念
+resolve: 通過檢核表
+evidence:
+  measure: 難
+events:
+- task_completed
+body:
+  prompt: 產線的值班主管在電話裡問你：「才漏一點點，壓力也都還在設定值，為什麼不能先跑貨？」用三到五句話回他，讓他聽得懂為什麼這不是小事。
+  scaffold:
+  - 先說抽真空是為了控制什麼
+  - 再說壓力計看得到什麼、看不到什麼
+  - 最後說漏進來的空氣會讓製程哪裡跑掉、可能賠掉什麼
+  example:
+    case: 煮高湯前要把鍋子洗乾淨：水加到刻度線，不代表湯裡沒有混進前一鍋的油。刻度量的是多少，看不出是什麼。
+  checklist:
+  - item: 說出抽真空是為了讓腔體裡只剩要的氣體
+    look_for: 提到「成分」或「只剩製程氣體」
+  - item: 分清壓力和成分
+    look_for: 說出壓力計只量總量、看不出是哪種氣體
+  - item: 說出漏氣影響的是製程本身
+    look_for: 提到氧氣或水氣混進電漿，蝕刻速率或均勻度跑掉
+  - item: 沒有把後果講成只是幫浦多耗電
+    look_for: 後果不是只有耗電、幫浦負擔
+  - item: 說出損失的大小
+    look_for: 提到整批晶圓可能報廢，或比停機的損失大
+  signal: practice_only

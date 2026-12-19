@@ -1,0 +1,15 @@
+{"by": "Claude 盲解 r2", "answers": {
+  "MOD-SEMI-0203-LB#task1": {"answer": 0, "issue": ""},
+  "MOD-SEMI-0203-LB#task2": {"answer": 2, "issue": ""},
+  "MOD-SEMI-0203-LB#task3": {"answer": 1, "issue": ""},
+  "MOD-SEMI-0203-SV#problem": {"answer": 42.2, "issue": ""},
+  "MOD-SEMI-0205-RM#keys": {"answer": [
+    "一次切換的能量是 CV²，約 3.9 × 10⁻¹⁶ J。",
+    "每秒切換次數 = 60 億 × 1 × 2 GHz，約 1.2 × 10¹⁹ 次。",
+    "下一版把時脈降到 1 GHz，每次切換的能量也會減半。"
+  ], "issue": ""},
+  "MOD-SEMI-0802-LB#task1": {"answer": 2, "issue": ""},
+  "MOD-SEMI-0802-LB#task2": {"answer": 1, "issue": ""},
+  "MOD-SEMI-0802-LB#task3": {"answer": 1, "issue": ""},
+  "MOD-SEMI-0802-SV#problem": {"answer": 21.8, "issue": ""}
+}}

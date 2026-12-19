@@ -1,0 +1,57 @@
+id: MOD-SEMI-0503-DC
+type: 情境決策
+hall: semi
+unit: u4
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0503
+also:
+- LP-SEMI-0502
+moment: 算得出各台機台的極限、但一到會議上就想「排最先進的最保險」或「加光就好」的學生：在成本和可行之間選一條路
+flows:
+- 講解驗收
+- 複習
+minutes: 7
+misconceptions:
+- M1
+- M2
+- M3
+facts:
+- F-SEMI-0043
+hints:
+- layer: 1
+  text: 每一種做法先問：印得出這個半間距嗎？印得出的裡面，哪一個最省？
+- layer: 2
+  text: 半間距只看 λ、NA、k₁，光多光少不在式子裡；印得出的做法再比成本和排程。
+stuck: 選了對應迷思的選項
+resolve: 換情境，選對且理由對
+evidence:
+  measure: 難
+events:
+- task_completed
+- stuck_marked
+body:
+  scene: 一顆新晶片有一層金屬線要 55 nm 的半間距（k₁ 取 0.3）。廠裡的 ArF 乾式（193 nm、NA 0.93）約到 62 nm；浸潤式（NA 1.35）約到 43 nm，每片成本比乾式高；EUV 最貴、排程最滿。產線經理要你今天決定這一層排哪裡。
+  options:
+  - text: 排浸潤式：一次曝光就印得出，又比 EUV 便宜
+    best: true
+  - text: 留在乾式，把曝光劑量加大，讓線印得更細
+    mis: M1
+  - text: 排 EUV：最先進的機台最保險
+    mis: M2
+  - text: 留在乾式，把線拆到兩張光罩各印一半
+    consequence: 每張的線距放寬，乾式印得出；但多一張光罩、多一輪曝光和蝕刻，兩次還要對得很準。浸潤式一次就夠時，這樣更貴、良率風險更高
+  reason_prompt: 為什麼選這個？其他做法各差在哪：是印不出來，還是太貴？
+  transfer:
+    scene: 下一代產品有一層要 30 nm 的半間距（k₁ 取 0.3），下個月就要試產。浸潤式一次曝光約到 43 nm；EUV 這一季已經排滿，最快三個月後才有空檔；廠裡有一套在浸潤式上用過的兩次圖案流程（兩張光罩，每張只印隔一條的線）。
+    options:
+    - text: 拆成兩次也沒用，每次都受同一個極限，只能等 EUV
+      mis: M3
+    - text: 浸潤式一次曝光，同一張光罩多曝幾次讓線條清楚
+      consequence: 同一張光罩的線一樣密，每次都一樣印不出，只是多花機台時間
+    - text: 用浸潤式做兩次圖案：每張光罩的線距放寬成兩倍，一次印得出
+      best: true
+    - text: 浸潤式一次曝光，把劑量加大
+      mis: M1

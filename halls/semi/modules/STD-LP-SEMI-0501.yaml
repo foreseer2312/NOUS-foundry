@@ -1,0 +1,55 @@
+lp: LP-SEMI-0501
+label: 計分題（隔天驗收版）：內部研發與測試階段和學習模組放在一起；上線給使用者前要分開存放
+note: 起草：Claude（A3 出題、A1 證據）；成熟度：假設。
+versions:
+- id: STD-SEMI-0501-1
+  format: two_tier
+  scene: 一台舊機台原本把週期 360 nm 的線印得很清楚。新產品把同一層的週期縮到 240 nm，光源和鏡頭都沒換，晶圓上只剩一片均勻的亮。
+  ask: 圖案消失最主要的原因是？
+  options:
+  - 帶圖案資訊的繞射光偏得太斜，跑出鏡頭
+  - 線太密，光罩把大部分的光擋掉，光阻曝不夠
+  - 鏡頭老化了，換一顆同規格的新鏡頭就會好
+  answer: 0
+  distractors:
+    1: M1
+    2: M4
+  reasons:
+  - 印不印得出只看鏡頭的狀況
+  - 週期變小，sinθ = λ／p 變大
+  - 線越密，透過光罩的光越少
+  reason_answer: 1
+- id: STD-SEMI-0501-2
+  format: two_tier
+  scene: 物理課用紅色雷射筆照一片光柵，屏幕上中央亮點的兩旁各有一個亮點。換成刻線更密的光柵，雷射筆不變。
+  ask: 兩旁的亮點會？
+  options:
+  - 位置不變
+  - 離中央更遠
+  - 離中央更近
+  answer: 1
+  distractors:
+    2: M2
+    0: M3
+  reasons:
+  - 繞射角只由光的顏色（波長）決定
+  - 線距變小，繞射角變大
+  - 線越密，光被擠得越集中
+  reason_answer: 1
+- id: STD-SEMI-0501-3
+  format: two_tier
+  scene: 同一組週期 280 nm 的線，光垂直打進光罩，兩台的鏡頭 NA 都是 0.8：甲台用 193 nm 的光，乙台用 248 nm 的光。
+  ask: 哪一台印得出這組線？
+  options:
+  - 兩台都可以
+  - 兩台都不行
+  - 只有甲
+  answer: 2
+  distractors:
+    0: M4
+    1: 算錯
+  reasons:
+  - 乙的繞射光 sinθ ≈ 0.89，超過 NA
+  - 鏡頭一樣，印得出的就一樣
+  - 波長越長的光，繞射得越小
+  reason_answer: 0

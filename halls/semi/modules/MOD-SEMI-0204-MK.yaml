@@ -1,0 +1,53 @@
+id: MOD-SEMI-0204-MK
+type: 製作／表達
+hall: semi
+unit: u1
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0204
+also:
+- LP-SEMI-0201
+- LP-SEMI-0202
+moment: 學完三個槓桿、要講給不懂電路的人聽的學生：講得出各省什麼、各付什麼，才算真的會取捨
+flows:
+- 講解驗收
+- 目標回推
+minutes: 8
+misconceptions:
+- M1
+- M2
+- M4
+facts: []
+hints:
+- layer: 1
+  text: 降時脈，少掉的是每次的能量，還是每秒的次數？
+- layer: 2
+  text: 先列出三招各動到哪個量，再看哪一招不影響速度。
+stuck: 做不出來，或版本裡有錯誤觀念
+resolve: 通過檢核表
+evidence:
+  measure: 易
+events:
+- task_completed
+body:
+  prompt: 產品經理問你：「功耗超標，為什麼不直接把時脈降下來就好？」用三到五句話回他：降時脈、降電壓、時脈閘控各省下什麼、各付出什麼，以及在速度不能掉的條件下，你建議先做哪一招。
+  scaffold:
+  - 先說功耗是哪兩個量相乘
+  - 再說三招各動到哪一個量、各付出什麼
+  - 最後說你選哪一招，理由要扣到「速度不能掉」
+  example:
+    case: 一間餐廳電費太高，老闆想了三招：少營業幾小時（客人跟著少接）、把冷氣調弱（要先確認客人不會太熱）、把沒人坐的區域燈關掉（客人不受影響）。客人不能少接，就先關沒人坐區的燈。
+  checklist:
+  - item: 說出功耗是每次切換的能量乘上每秒切換的次數
+    look_for: 兩個量都出現
+  - item: 降時脈省的是次數，代價是變慢
+    look_for: 提到降時脈會讓運算變慢，而且沒有說它省了每次的能量
+  - item: 降電壓省得最多，但要先確認時序
+    look_for: 提到平方或「省最多」，也提到變慢或時序
+  - item: 時脈閘控只關白做的切換，速度不變
+    look_for: 提到關掉沒在工作的模組的時脈
+  - item: 結論選時脈閘控，理由扣到速度
+    look_for: 建議先做時脈閘控，並提到速度不能掉
+  signal: practice_only

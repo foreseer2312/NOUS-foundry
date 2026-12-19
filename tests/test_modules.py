@@ -264,3 +264,42 @@ def test_solve_packet_hides_answers_and_compare(root):
     r = M.solve_compare('semi', ans, root)
     assert sorted(r['match']) == ['MOD-SEMI-0301-DC#main', 'MOD-SEMI-0301-SV#problem']
     assert r['mismatch'] == ['MOD-SEMI-0301-DC#transfer']
+
+
+def test_solve_only_takes_the_named_learning_points(root):
+    write(root, GOOD['情境決策'], GOOD['解題'])
+    assert len(M.solve_items('semi', root, only=['0301'])) == 3
+    assert M.solve_items('semi', root, only=['0999']) == []
+
+
+def test_std_answer_number_inside_module_text_is_warned(root):
+    m = copy.deepcopy(GOOD['講解'])
+    m['body']['script'][0]['say'] = m['body']['script'][0]['say'] + '例如發熱少了 30%。'
+    write(root, m)
+    vs = [tt(i, s) for i, s in enumerate(['無人機飛控板上，穩壓晶片把電池的 7.4 伏降成 3.3 伏。',
+                                         '醫療感測貼片的電源從 4.2 伏的鋰電池取電，經過一顆線性穩壓器。',
+                                         '路由器主板用一顆線性穩壓器替記憶體供電，主電源是 12 伏。'], 1)]
+    vs[0]['options'] = ['少了 30%', '差不多', '變多']
+    vs[0]['answer'] = 0
+    vs[0]['distractors'] = {1: 'M1', 2: '算錯'}
+    std_file(root, vs)
+    assert ('S8', 'warn') in {(f['code'], f['level']) for f in M.check('semi', root)}
+
+
+def test_balance_moves_answers_and_keeps_links(root):
+    write(root, GOOD['講解'], GOOD['情境決策'])
+    vs = [tt(i, s) for i, s in enumerate(['無人機飛控板上，穩壓晶片把電池的 7.4 伏降成 3.3 伏。',
+                                         '醫療感測貼片的電源從 4.2 伏的鋰電池取電，經過一顆線性穩壓器。',
+                                         '路由器主板用一顆線性穩壓器替記憶體供電，主電源是 12 伏。'], 1)]
+    std_file(root, vs)
+    before = {v['id']: (v['options'][v['answer']], v['reasons'][v['reason_answer']],
+                        {v['options'][int(i)]: x for i, x in v['distractors'].items()}) for v in vs}
+    M.balance('semi', root)
+    after = M.load_std('semi', root)[LP]['versions']
+    for v in after:
+        assert before[v['id']] == (v['options'][v['answer']], v['reasons'][v['reason_answer']],
+                                   {v['options'][int(i)]: x for i, x in v['distractors'].items()})
+    assert M.balance('semi', root) == {'modules': 0, 'std': 0}          # 重跑不再動
+    dc = M.load('semi', root)['MOD-SEMI-0301-DC']['body']
+    assert sum(1 for o in dc['options'] if o.get('best')) == 1
+    assert not [f for f in M.check('semi', root) if f['level'] == 'block']

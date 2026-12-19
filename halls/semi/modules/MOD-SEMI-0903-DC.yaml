@@ -1,0 +1,56 @@
+id: MOD-SEMI-0903-DC
+type: 情境決策
+hall: semi
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+unit: u8
+lp:
+- LP-SEMI-0903
+also:
+- LP-SEMI-0901
+moment: 剛接手 CP、看到良率掉就想「先重測再說」的學生：先讀圖樣，再決定交給誰
+flows:
+- 講解驗收
+- 複習
+minutes: 6
+misconceptions:
+- M1
+- M2
+- M3
+facts: []
+hints:
+- layer: 1
+  text: 這張 map 的壞晶粒排得有規則嗎？和探針卡的 site 對得上嗎？
+- layer: 2
+  text: 先問測試端排除了沒有；排除了，壞的晶粒再測幾次也不會變好。
+stuck: 選了對應迷思的選項
+resolve: 換情境，選對且理由對
+evidence:
+  measure: 難
+events:
+- task_completed
+- stuck_marked
+body:
+  scene: 這批 CP 良率 71%，這顆晶片平常約 88%。壞晶粒圍成晶圓邊緣的一圈，連續四片都一樣；按 site 分開看，四個 site 的不良率差不多。探針卡上週剛保養過。封裝廠在等貨。
+  options:
+  - text: 先換一張探針卡，整批全部重測一次再決定
+    consequence: 各 site 不良率差不多、探針卡剛保養過，測試端已經排除；多花一整輪測試時間，邊緣那圈真的壞的還是救不回來
+  - text: 清針後把不合格的晶粒重測幾次，直到通過為止
+    mis: M2
+  - text: 合格的晶粒照常送封裝，把 map 和不良分類交給晶圓廠查邊緣的製程
+    best: true
+  - text: 把這幾片的合格標準放寬一點，先讓良率回到平常
+    mis: M3
+  reason_prompt: 為什麼選這個？這張 map 的哪一個特徵讓你這樣判斷？
+  transfer:
+    scene: 另一顆晶片的 CP 良率從 90% 掉到 78%。按 site 分開看，site 1 到 site 3 都約 90%，只有 site 4 掉到約 42%；壞晶粒在 map 上每隔四顆出現一次。
+    options:
+    - text: 先不處理，78% 也還算可以出貨
+      consequence: 每片多丟掉約一成二的晶粒，其中多半其實是好的，只是被 site 4 誤判
+    - text: 把 map 交給晶圓廠查是哪一站出問題
+      mis: M1
+    - text: 放寬 site 4 的合格標準
+      mis: M3
+    - text: 清潔或更換探針卡，把不合格的晶粒重測一次
+      best: true

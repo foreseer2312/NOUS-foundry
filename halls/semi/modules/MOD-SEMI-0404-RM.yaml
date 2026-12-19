@@ -1,0 +1,51 @@
+id: MOD-SEMI-0404-RM
+type: 閱讀標記
+unit: u3
+hall: semi
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0404
+also:
+- LP-SEMI-0402
+moment: 要審元件報告的學生：報告裡的數字看起來都很專業，逐句用「牆跟著絕對溫度走」核對，標出站不住腳的那幾句
+flows:
+- 講解驗收
+- 複習
+minutes: 8
+misconceptions:
+- M1
+- M2
+- M3
+facts:
+- F-SEMI-0015
+hints:
+- layer: 1
+  text: 每一句都問自己：溫度變了，那道牆會怎樣？控制力能把它推到哪裡為止？
+- layer: 2
+  text: 牆和絕對溫度成正比：換溫度就乘上溫度比；控制力最好就是 1.00，那時的值就是那個溫度的牆。
+stuck: 關鍵句兩次沒標到或標錯
+resolve: 自己重新標對
+evidence:
+  measure: 難
+events:
+- task_completed
+- stuck_marked
+- stuck_resolved
+body:
+  text: 元件報告（第 7 版）：本元件在 300 K 量到每 10 倍電流要 66 mV，閘極控制力約 0.9。開關比 10⁵ 時，300 K 下關緊約需 330 mV。搬到 360 K 的伺服器熱點後，熱能變大、電子更活潑，每 10 倍會降到約 55 mV。反過來，冷到 77 K 也沒有用：靠熱翻越的電晶體，每 10 倍至少都要約 60 mV。至於高溫的問題，只要把控制力做到 1.00，360 K 時就能回到 66 mV。
+  source: 自撰（依 LP-SEMI-0404 的迷思改寫）
+  license: 自撰
+  keys:
+  - span: 每 10 倍會降到約 55 mV
+    why: 溫度高，牆變高：66 × 360 ÷ 300 ≈ 79 mV（M3）
+  - span: 每 10 倍至少都要約 60 mV
+    why: 約 60 mV 只在 300 K 成立；77 K 時約 66 × 77 ÷ 300 ≈ 17 mV（M2）
+  - span: 360 K 時就能回到 66 mV
+    why: 控制力 1.00 時，360 K 的牆是 59.5 × 360 ÷ 300 ≈ 71 mV，材料再好也回不到 66 mV（M1）
+  tolerance: 6
+  followups:
+  - 第二句的 330 mV，你怎麼確認它是對的？
+  - 360 K 時，這顆元件每 10 倍其實約要幾 mV？
+  - 控制力做到最好之後，牆由什麼決定？

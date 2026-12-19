@@ -1,0 +1,54 @@
+id: MOD-SEMI-0705-RM
+type: 閱讀標記
+hall: semi
+unit: u6
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0705
+also:
+- LP-SEMI-0703
+- LP-SEMI-0704
+moment: 要簽核夜班紀錄的學生：在一段口氣很肯定的異常紀錄裡，標出站不住腳的那幾句
+flows:
+- 講解驗收
+- 複習
+minutes: 7
+misconceptions:
+- M1
+- M2
+- M3
+- M4
+facts: []
+hints:
+- layer: 1
+  text: 速率那一句，自己用讀數重算一次：有沒有減掉起點？
+- layer: 2
+  text: 來源看曲線的樣子，不看速率的大小；烘烤對哪一種來源有用？
+stuck: 關鍵句兩次沒標到或標錯
+resolve: 自己重新標對
+evidence:
+  measure: 難
+events:
+- task_completed
+- stuck_marked
+- stuck_resolved
+body:
+  text: 異常紀錄（夜班）：保養後關閥 15 分鐘，壓力從 2.0 升到 11.0 mTorr，速率每分鐘約 0.73 mTorr。壓力計和參考計讀數一致，讀數可信。每 5 分鐘升的量都差不多，曲線一直線，研判是腔壁釋氣。速率只比規格 0.5 高一點，不像漏氣那麼大，所以不是漏氣。處理：烘烤一晚，把漏進來的空氣趕走，明早復機。
+  source: 自撰（依 LP-SEMI-0705 的迷思改寫）
+  license: 自撰
+  keys:
+  - span: 速率每分鐘約 0.73 mTorr
+    why: (11.0 − 2.0) ÷ 15 = 0.6；0.73 是 11 ÷ 15，忘了減起點（M3）
+  - span: 研判是腔壁釋氣
+    why: 一直線、不變慢是漏氣；釋氣會越來越慢（M2）
+  - span: 不像漏氣那麼大，所以不是漏氣
+    why: 速率大小決定能不能復機，不決定來源（M4）
+  - span: 把漏進來的空氣趕走
+    why: 烘烤只讓內壁的水氣加速跑掉，對漏氣沒用（M1）
+  tolerance: 6
+  followups:
+  - 照讀數重算，速率是多少？超出規格嗎？
+  - 「每 5 分鐘升的量都差不多」說的是哪一種來源？
+  - 這台下一步應該做什麼，才可能復機？

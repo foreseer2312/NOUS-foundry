@@ -54,10 +54,10 @@ body:
   transfer:
     ask: 一批貨的片電阻比目標高 15%，其他量測都正常。照這個讀數，磷是打多了還是打少了？
     options:
-    - 打多了
     - 打少了
     - 和磷無關，是層太厚
-    answer: 1
+    - 打多了
+    answer: 0
     distractors:
-      0: M1
-      2: M3
+      2: M1
+      1: M3

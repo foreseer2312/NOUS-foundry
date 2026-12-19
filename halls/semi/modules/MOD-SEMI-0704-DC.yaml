@@ -1,0 +1,56 @@
+id: MOD-SEMI-0704-DC
+type: 情境決策
+hall: semi
+unit: u6
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0704
+also:
+- LP-SEMI-0702
+moment: 半夜值班、主管催著復機的學生：從壓升讀數判斷是哪一種問題，選一個對得上原因的下一步
+flows:
+- 講解驗收
+- 複習
+minutes: 7
+misconceptions:
+- M1
+- M2
+- M3
+facts: []
+hints:
+- layer: 1
+  text: 把相鄰兩次讀數相減：每一段升的量是固定的，還是越來越少？
+- layer: 2
+  text: 固定上升代表來源用不完；再想想今天動過哪裡。
+stuck: 選了對應迷思的選項
+resolve: 換情境，選對且理由對
+evidence:
+  measure: 中
+events:
+- task_completed
+- stuck_marked
+body:
+  scene: 凌晨兩點，一台白天剛換過抽氣管路接頭的蝕刻機做壓升測試。每 5 分鐘記一次：1.0、4.0、7.0、10.0、13.0 mTorr。規格是每分鐘不超過 0.5 mTorr。值班主管希望天亮前復機。
+  options:
+  - text: 先換一顆壓力計再測，讀數可能在飄
+    mis: M3
+  - text: 只比規格高一點，先復機跑貨，下次保養再修
+    consequence: 帶著漏氣跑貨，空氣混進電漿，整批晶圓可能報廢，損失比停機幾小時大
+  - text: 找漏：先查白天換過的管路接頭，再用氦氣測漏儀確認
+    best: true
+  - text: 繼續抽氣、烘烤一晚，明早再測
+    mis: M2
+  reason_prompt: 為什麼選這個？這組讀數的哪一個特徵讓你排除其他做法？
+  transfer:
+    scene: 另一台沉積機白天開蓋清潔過內壁，沒有換任何零件。關閥後每 5 分鐘記一次：1.0、4.0、5.5、6.2、6.5、6.6 mTorr。規格是每分鐘不超過 0.5 mTorr。
+    options:
+    - text: 判為釋氣：曲線已經趨於平緩、速率也在規格內，可以復機
+      best: true
+    - text: 壓力會升就是有地方在漏：用氦氣測漏儀一處一處找
+      mis: M1
+    - text: 壓力計可能在飄，換一顆再測
+      mis: M3
+    - text: 拆開腔體，把密封圈全部換新
+      consequence: 沒有證據指向漏氣；拆開又讓內壁重新吸水氣，多停好幾個小時，還得再等一次釋氣

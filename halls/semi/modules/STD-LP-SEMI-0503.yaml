@@ -1,0 +1,55 @@
+lp: LP-SEMI-0503
+label: 計分題（隔天驗收版）：內部研發與測試階段和學習模組放在一起；上線給使用者前要分開存放
+note: 起草：Claude（A3 出題、A1 證據）；成熟度：假設。
+versions:
+- id: STD-SEMI-0503-1
+  format: two_tier
+  scene: 某一層只要 75 nm 的半間距（k₁ 取 0.3）。KrF（248 nm、NA 0.80）約到 93 nm；ArF 乾式（193 nm、NA 0.93）約到 62 nm；浸潤式約到 43 nm，每片成本更高。
+  ask: 這一層排哪一台最划算？
+  options:
+  - 浸潤式
+  - ArF 乾式
+  - KrF，把曝光劑量加大
+  answer: 1
+  distractors:
+    2: M1
+    0: M2
+  reasons:
+  - 越先進越保險，不用看成本
+  - 印得出的機台裡成本最低
+  - 劑量夠大，線就能印得更細
+  reason_answer: 1
+- id: STD-SEMI-0503-2
+  format: two_tier
+  scene: 目標是 28 nm 的半間距，浸潤式一次曝光約到 43 nm。工程師甲說：「同一張光罩曝兩次，劑量加倍，就能印更密。」工程師乙說：「把密的線拆到兩張光罩，各印一半。」
+  ask: 誰的做法行得通？
+  options:
+  - 兩個都不行
+  - 乙
+  - 甲
+  answer: 1
+  distractors:
+    2: M1
+    0: M3
+  reasons:
+  - 劑量加倍，線就能變細
+  - 不管怎麼曝，每次的極限都是 43 nm
+  - 拆開後每張的線距放寬成兩倍，每張的半間距約 56 nm
+  reason_answer: 2
+- id: STD-SEMI-0503-3
+  format: two_tier
+  scene: 一家做電源管理晶片的工廠，產品最細的一層半間距 180 nm。廠裡有 KrF 機台（k₁ 取 0.3 時約到 93 nm）。業務主管提議買一台 EUV，說「最先進的最保險」。
+  ask: 這一層該怎麼做？
+  options:
+  - 買 EUV 來做
+  - 用 KrF，但要先換更亮的光源才夠細
+  - 用現有的 KrF 機台
+  answer: 2
+  distractors:
+    0: M2
+    1: M1
+  reasons:
+  - 先進機台的良率一定比較高，貴也值得
+  - 光源夠亮，線才印得細
+  - KrF 的極限已經比 180 nm 細很多，夠用就好
+  reason_answer: 2

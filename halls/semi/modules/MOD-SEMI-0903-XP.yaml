@@ -1,0 +1,64 @@
+id: MOD-SEMI-0903-XP
+type: 探索
+hall: semi
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+unit: u8
+lp:
+- LP-SEMI-0903
+also:
+- LP-SEMI-0901
+- LP-SEMI-0902
+moment: 習慣只看一張報表就下結論的學生：自己到各處把線索收齊，先排除測試端，再把良率的落差算出來
+flows:
+- 講解驗收
+- 遊戲練習
+minutes: 8
+misconceptions:
+- M1
+- M2
+- M3
+- M4
+facts: []
+hints:
+- layer: 1
+  text: 測試端排除了沒有？哪兩條線索能幫你排除？
+- layer: 2
+  text: 把缺陷密度變成兩倍代進 e^(−D × A)，看預期良率會掉到哪裡，和這批對得上嗎？
+stuck: 推論錯，或蒐集停住
+resolve: 到新的情境推論對
+evidence:
+  measure: 中
+events:
+- task_completed
+- stuck_marked
+body:
+  places:
+  - name: 產品規格
+    clue: 晶粒面積 1.2 cm²；這條產線平常的缺陷密度約 0.1 個／cm²（教學值），平常的 CP 良率約 88%。
+  - name: 良率報表
+    clue: 這一批的 CP 良率 77%，比平常低了十多個百分點。
+  - name: wafer map
+    clue: 壞晶粒零散分布在整片，沒有排成規則，也沒有集中在邊緣或某一區。
+  - name: site 統計
+    clue: 四個 site 的不良率分別是 22%、24%、23%、23%。
+  - name: 另一台測試機
+    clue: 同一批抽兩片改在另一台測試機、另一張探針卡上測，良率也在 77% 上下。
+  - name: 晶圓廠通報
+    clue: 這一批在晶圓廠的某一道清洗之後，微粒計數大約是平常的兩倍。
+  needs:
+  - wafer map
+  - site 統計
+  - 另一台測試機
+  - 晶圓廠通報
+  question:
+    ask: 這批良率掉下來，下一步該怎麼做？
+    options:
+    - 放寬合格標準，讓良率回到平常
+    - 先清針，把不合格的晶粒重測到通過
+    - 合格的照常送封裝，map 和微粒紀錄交給晶圓廠查那道清洗
+    answer: 2
+    distractors:
+      1: M2
+      0: M3

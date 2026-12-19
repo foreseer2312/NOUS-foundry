@@ -48,3 +48,44 @@ rows:
     expert_cards: 10–20 張規則卡（前幾批多，後面靠已定規則少開）
     calendar: 每批半天到一天；36 個學習點約 1.5–2 週
     note: 主要不確定：實驗操作型要寫教學模型與掃描範圍，比其他型慢；有勝負版的只給適合的學習點
+- date: '2026-12-19'
+  batch: 第 2 批：剩下 36 個學習點（u0–u4、u6–u8、0606）
+  made:
+    modules: 51
+    std_lps: 20
+    std_items: 60
+    hall_total:
+      modules: 59
+      std_lps: 23
+      lps_with_module: 41
+  chars:
+    modules_and_std: 95000
+  drafting:
+    agents: 4
+    agent_tokens: 823405
+    wall_minutes: 6–10（四批同時跑）
+  check:
+    block: 0
+    warn: 2
+    warn_note: S8 兩筆看過：一筆數字角色不同、一筆是學習點本身的概念數字（60 mV），都不是洩題
+  blind_solve:
+    rounds: 2
+    items_r1: 140
+    match_r1: 138
+    mismatch_r1: 2
+    issues_r1: 3
+    mismatch_cause: 盲解包沒有附課程定義（½CV²），不是題目錯；不改內容，r2 附上定義重解
+    fixed: MOD-SEMI-0802-LB 第 3 題補上冷卻溫差
+    items_r2: 9
+    match_r2: 9
+    issues_r2: 0
+    agent_tokens: 277628
+  found_by_solver: 正解位置擠在第一個（驗收版答案 55/69、理由 61/69 在第 0 個）→ 加 M10 檢查與 foundry module balance，全館打散（模組 50 題、驗收版 64 題）
+  expert:
+    batch: module-002
+    rule_cards: 6
+    answered_by: Claude（代敬欽・嚴格）
+    tier: internal
+    status: 暫定
+  session_tokens_est: 約 0.4–0.6M（主 session：分工、檢查、修改、判準卡；估的）
+  vs_estimate: 原估主 session 4.5–6.5M、agent 約 1.2M、1.5–2 週；實際 agent 約 1.1M，主 session 因為分給 4 個起草 agent 少很多，同一天做完

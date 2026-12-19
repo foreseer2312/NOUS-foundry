@@ -1,0 +1,68 @@
+id: MOD-SEMI-0701-EX
+type: 講解
+hall: semi
+unit: u6
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0701
+moment: 以為「真空」只是把東西抽乾淨、說不出製程為什麼在乎的學生：第一次分清「壓力」和「成分」
+flows:
+- 講解驗收
+minutes: 5
+misconceptions:
+- M1
+- M2
+- M3
+facts: []
+hints:
+- layer: 1
+  text: 壓力計上的數字，告訴你腔體裡「有多少」氣體，還是「有哪些」氣體？
+- layer: 2
+  text: 想想空氣裡除了氮氣，還有哪些會參與化學反應的成分。
+stuck: 預測錯，追問也答不出
+resolve: 換一個例子後的預測題不靠提示答對
+evidence:
+  measure: 易
+events:
+- task_completed
+- stuck_marked
+- stuck_resolved
+body:
+  predict:
+    ask: 電漿蝕刻機每次開始前，都要先把腔體抽到只剩幾 mTorr，才通入反應氣體。如果省掉這一步、直接通氣，你猜會怎樣？
+    options:
+    - 腔體裡原本的空氣和水氣混進電漿，蝕刻跑掉
+    - 沒差：只要壓力調到設定值就好
+    - 沒差：抽氣只是讓機械手臂搬晶圓比較省力
+    answer: 0
+    distractors:
+      1: M3
+      2: M1
+  script:
+  - say: 腔體一開始裝滿空氣：氮氣、氧氣，還有水氣。
+    ref: LP-SEMI-0701
+  - say: 電漿蝕刻要的是特定的反應氣體，點成電漿，去吃掉晶圓上不要的材料。
+    ref: LP-SEMI-0701
+  - say: 先抽到接近真空，再通入製程氣體，腔體裡的成分才是你要的。
+    ref: LP-SEMI-0701
+  - say: 壓力計量的是所有氣體加起來的總壓力，看不出裡面是哪幾種氣體。
+    ref: LP-SEMI-0701
+  - say: 所以有漏時，壓力也許還在設定值，氧氣和水氣卻一直混進電漿，蝕刻速率和均勻度跟著跑掉。
+    ref: LP-SEMI-0701
+  - say: 抽真空控制的是成分，不是為了搬運或省電；漏氣賠掉的是整批貨，不只是幫浦多抽一點。
+    ref: LP-SEMI-0701
+  figure:
+    what: 兩個腔體，壓力計指在同一個數字；左邊裡面只有製程氣體分子，右邊混了氧氣和水氣分子
+    shows: 總壓力一樣，成分可以不一樣；製程結果看的是成分
+  transfer:
+    ask: 兩個實驗箱：甲箱先抽到很低，再充純氮氣到一大氣壓；乙箱不抽，壓力計也讀一大氣壓。兩箱裡的氣體成分一樣嗎？
+    options:
+    - 一樣：壓力都是一大氣壓
+    - 一樣：抽不抽只影響幫浦和機台，不影響箱裡的氣體
+    - 不一樣：乙箱裡大部分還是原本的空氣
+    answer: 2
+    distractors:
+      0: M3
+      1: M1

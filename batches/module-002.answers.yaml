@@ -1,0 +1,44 @@
+- by: Claude（代敬欽・嚴格）
+  tier: internal
+  at: '2026-12-19'
+  uid: ''
+  ans:
+    c1:
+      v: 對
+      r: 每題至少一個誘答對到迷思就保留了迷思證據；硬湊會產生不自然的選項。
+    c2:
+      v: 對
+      r: 隔天驗收要量的是同一能力換情境還做得出來；只換數字不換情境就變成記答案。
+    c3:
+      v: 對
+      r: 真實工作的取捨多是代價不同；代價寫具體、題幹給得出比較依據時，最好的做法仍唯一。
+    c4:
+      v: 對
+      r: 趨勢相同且寫明簡化，學生的判斷不受影響；會改變結論的簡化不能用。
+    c5:
+      v: 對
+      r: 寫成已知前提才能一題只量一個學習點，不量到別的能力。
+    c6:
+      v: 對
+      r: 示範只展示算法；同量級即可，登記每個示範數字不增加正確性。
+  sec: {}
+  summary:
+    answered:
+    - c1
+    - c2
+    - c3
+    - c4
+    - c5
+    - c6
+    unanswered: []
+    unsure: []
+    rules:
+    - R-module-distractor-map：確認（暫定）
+    - R-module-std-same-skill：確認（暫定）
+    - R-module-costlier-option：確認（暫定）
+    - R-module-lab-simplify：確認（暫定）
+    - R-module-given-relation：確認（暫定）
+    - R-module-demo-number：確認（暫定）
+    teaching: []
+    changes: []
+    decided: []

@@ -1,0 +1,55 @@
+id: MOD-SEMI-0504-RM
+type: 閱讀標記
+hall: semi
+unit: u4
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0504
+also:
+- LP-SEMI-0502
+moment: 要審新人報告的學生：在一段有算式、讀起來很專業的文字裡，標出站不住腳的那幾句
+flows:
+- 講解驗收
+- 複習
+minutes: 8
+misconceptions:
+- M1
+- M2
+- M3
+- M4
+facts:
+- F-SEMI-0042
+- F-SEMI-0033
+hints:
+- layer: 1
+  text: 每一句都拿 R = k₁ × λ ÷ NA 對一下：哪個量在分子、哪個在分母？
+- layer: 2
+  text: 有數字的句子自己重算一次；沒有數字的句子，問它說的方向和式子一致嗎？
+stuck: 關鍵句兩次沒標到或標錯
+resolve: 自己重新標對
+evidence:
+  measure: 難
+events:
+- task_completed
+- stuck_marked
+- stuck_resolved
+body:
+  text: 微影評估報告（某金屬層，要求半間距 45 nm，k₁ 取 0.3）：ArF 乾式機台 λ = 193 nm、NA = 0.93，正射的最小週期約 208 nm，半間距約 62 nm，印不出。改用浸潤式，NA 提高到 1.35，半間距會跟著變大，反而更難印。備用的 KrF 機台（248 nm、NA 0.80）最小週期約 310 nm，半間距取它的一半，約 155 nm。如果改用波長只有一半的光，半間距會縮成四分之一。結論：NA 只影響進光量，和能印多細無關。
+  source: 自撰（依 LP-SEMI-0504 的迷思改寫）
+  license: 自撰
+  keys:
+  - span: 半間距會跟著變大，反而更難印
+    why: NA 在分母：0.3 × 193 ÷ 1.35 ≈ 43 nm，變小了，45 nm 印得出（M1）
+  - span: 半間距取它的一半，約 155 nm
+    why: 半間距是 k₁ × λ ÷ NA = 0.3 × 248 ÷ 0.80 ≈ 93 nm，不是最小週期的一半（M2）
+  - span: 半間距會縮成四分之一
+    why: 半間距和 λ 成正比：波長一半，半間距也一半（M3）
+  - span: NA 只影響進光量，和能印多細無關
+    why: NA 決定鏡頭收得到多斜的繞射光，在式子的分母（M4）
+  tolerance: 6
+  followups:
+  - 浸潤式那一句，照式子重算，半間距其實約多少？印得出 45 nm 嗎？
+  - KrF 那一句，最小週期和半間距各應該怎麼算？
+  - 波長變一半，半間距變多少？為什麼不是四分之一？

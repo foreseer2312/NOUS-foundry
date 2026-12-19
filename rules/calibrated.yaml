@@ -40,3 +40,51 @@ R-module-one-best:
   confirmed_by: Claude（代敬欽・嚴格）
   confirmed_at: '2026-12-19'
   confirm_from: module-001/c3
+R-module-distractor-map:
+  rule: 選擇題每題至少要有一個誘答對到這個學習點登記的迷思；其餘誘答可以標「算錯」（常見的計算錯）或「無關」，兩個誘答也可以對到同一個迷思。
+  status: provisional
+  tier: internal
+  by: Claude（代敬欽・嚴格）
+  confirmed_by: Claude（代敬欽・嚴格）
+  confirmed_at: '2026-12-19'
+  confirm_from: module-002/c1
+R-module-std-same-skill:
+  rule: 隔天驗收版可以和量測題考同一個觀念或判斷，只要換了情境與數字、文字相似度低於 0.75；不能只換數字、情境不變。
+  status: provisional
+  tier: internal
+  by: Claude（代敬欽・嚴格）
+  confirmed_by: Claude（代敬欽・嚴格）
+  confirmed_at: '2026-12-19'
+  confirm_from: module-002/c2
+R-module-costlier-option:
+  rule: 情境決策裡「做得到、但比最好的做法更貴、風險更高或更慢」的選項，可以當較差的選項，條件是後果要寫出具體代價（多少成本、哪種風險、慢多少），而且題幹給得出比較的依據。
+  status: provisional
+  tier: internal
+  by: Claude（代敬欽・嚴格）
+  confirmed_by: Claude（代敬欽・嚴格）
+  confirmed_at: '2026-12-19'
+  confirm_from: module-002/c3
+R-module-lab-simplify:
+  rule: 實驗操作的教學模型可以和真實物理的形狀不同，只要學生要判斷的趨勢（變大或變小、先快後慢、哪個因素影響大）相同，並在 premise 寫明簡化了什麼；如果簡化會讓學生要判斷的結論改變，就不能用。
+  status: provisional
+  tier: internal
+  by: Claude（代敬欽・嚴格）
+  confirmed_by: Claude（代敬欽・嚴格）
+  confirmed_at: '2026-12-19'
+  confirm_from: module-002/c4
+R-module-given-relation:
+  rule: 情境需要用到這個學習點沒教、學生不一定會的關係時，要寫在題幹裡當已知前提；不能讓學生必須先會另一個學習點才答得出來（除非那是這個學習點登記的先備）。
+  status: provisional
+  tier: internal
+  by: Claude（代敬欽・嚴格）
+  confirmed_by: Claude（代敬欽・嚴格）
+  confirmed_at: '2026-12-19'
+  confirm_from: module-002/c5
+R-module-demo-number:
+  rule: 示範用的數字只要量級合理（和登記的教學值同一個數量級），可以不登記成教學值；題目本身與計分題用到的教學值才要登記並寫明「教學值」。
+  status: provisional
+  tier: internal
+  by: Claude（代敬欽・嚴格）
+  confirmed_by: Claude（代敬欽・嚴格）
+  confirmed_at: '2026-12-19'
+  confirm_from: module-002/c6

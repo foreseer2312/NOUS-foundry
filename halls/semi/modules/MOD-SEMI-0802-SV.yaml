@@ -1,0 +1,85 @@
+id: MOD-SEMI-0802-SV
+type: 解題
+hall: semi
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+unit: u7
+lp:
+- LP-SEMI-0802
+also:
+- LP-SEMI-0801
+moment: 知道公式長什麼樣、但 ppm、半個邊長、mm 換 μm 一串下來就算錯的學生：自己從規格一路算到微米
+flows:
+- 講解驗收
+- 卡點解開
+- 複習
+minutes: 7
+misconceptions:
+- M1
+- M2
+- M3
+- M4
+facts:
+- F-SEMI-0029
+hints:
+- layer: 1
+  text: 你現在卡在哪一步：距離、係數差，還是單位？
+- layer: 2
+  text: 距離是離晶粒中心多遠；係數差是兩個相減再乘 10⁻⁶；算出來是 mm，最後換成 μm。
+stuck: 錯兩次，或停住超過門檻
+resolve: 換數字的題目不靠提示做對
+evidence:
+  measure: 中
+events:
+- task_completed
+- stuck_marked
+- stuck_resolved
+body:
+  problem:
+    scene: 客戶新晶粒是 18 mm × 18 mm 的正方形，用凸塊接在有機基板上，基板係數 15 ppm/°C（教學值），矽 2.6 ppm/°C。接合時約 220 °C，之後冷卻到 25 °C。
+    ask: 晶粒每一邊正中間那顆凸塊，上下兩端會被錯開幾 μm？
+    vars:
+      a_s:
+        value: 1.5e-05
+        unit: 1/K
+      a_si: &id001
+        value: 2.6e-06
+        unit: 1/K
+        const: true
+      L:
+        value: 18
+        unit: mm
+      dT:
+        value: 195
+        unit: K
+    calc: (a_s-a_si)*(L/2)*dT
+    unit: μm
+    answer: 21.76
+    tol: 0.03
+  steps:
+  - 先找距離：每一邊正中間離晶粒中心是半個邊長
+  - 係數差 = 基板係數 − 矽係數，再乘上 10⁻⁶（ppm 是百萬分之一）
+  - 係數差 × 距離 × 溫差，得到的單位是 mm，乘 1,000 換成 μm
+  example:
+    vars:
+      a_s:
+        value: 1.2e-05
+        unit: 1/K
+      a_si: *id001
+      L:
+        value: 14
+        unit: mm
+      dT:
+        value: 180
+        unit: K
+    calc: (a_s-a_si)*(L/2)*dT
+  errors:
+  - text: 用整個邊長當距離，答案大了一倍
+    mis: M2
+  - text: 係數用 15 + 2.6，或只用基板的 15
+    mis: M3
+  - text: 忘了 ppm 是 10⁻⁶，答案大了一百萬倍
+    mis: M1
+  - text: mm 換 μm 只乘 100，答案小了 10 倍
+    mis: M4

@@ -1,0 +1,122 @@
+id: MOD-SEMI-0302-LB
+type: 實驗操作
+unit: u2
+hall: semi
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0302
+also:
+- LP-SEMI-0301
+moment: 背過「效率約 Vout ÷ Vin」、但不相信它和電流無關的學生：自己轉輸入電壓和電流兩顆旋鈕，看效率、發熱、接面溫度各跟著誰走
+flows:
+- 講解驗收
+- 遊戲練習
+minutes: 8
+misconceptions:
+- M1
+- M2
+facts: []
+hints:
+- layer: 1
+  text: 效率、發熱、接面溫度，各和哪一顆旋鈕有關？
+- layer: 2
+  text: 一次只動一顆旋鈕：先固定電流只動輸入電壓，再反過來，看哪個讀數沒有動。
+stuck: 預測錯兩次，或操作一直繞圈
+resolve: 新的參數組預測對
+evidence:
+  measure: 難
+events:
+- task_completed
+- stuck_marked
+win:
+  rule: 輸入固定在 12 V，8 次操作以內找出接面溫度不超過 125 °C 的最大負載電流（差 5 mA 以內）
+  lose_when: 超過 8 次，或交出的電流讓接面溫度超過 125 °C
+  events:
+  - play_started
+  - play_signal
+  - play_ended
+body:
+  model:
+    vars:
+      Vin:
+        min: 3.6
+        max: 12
+        unit: V
+        default: 5
+        label: 輸入電壓
+      I:
+        min: 10
+        max: 300
+        unit: mA
+        default: 100
+        label: 負載電流
+    consts:
+      Vout:
+        value: 3.3
+        unit: V
+      th:
+        value: 100
+        unit: delta_degC/W
+      Ta:
+        value: 40
+        unit: delta_degC
+    outputs:
+      P:
+        calc: (Vin - Vout)*I
+        unit: W
+        positive: true
+        label: 發熱功率
+      eff:
+        calc: Vout/Vin
+        unit: percent
+        positive: true
+        label: 效率
+      Tj:
+        calc: Ta + (Vin - Vout)*I*th
+        unit: delta_degC
+        positive: true
+        label: 接面溫度（°C）
+    premise: 輸出固定 3.3 V；LDO 自己用的電流忽略不計，輸入電流等於負載電流；封裝熱阻 θJA 固定 100 °C/W（教學值），環境 40 °C，接面上限 125 °C；不考慮熱阻隨溫度改變
+  tasks:
+  - predict:
+      ask: 輸入 5 V 不動，把負載電流從 100 mA 調到 200 mA，效率會？
+      options:
+      - 變高：電流大，用得比較充分
+      - 變低：電流大，浪費得多
+      - 不變：效率只看輸入、輸出兩個電壓
+      answer: 2
+    set:
+      Vin: 5
+      I: 200
+    read: eff
+    answer: 66.0
+    tol: 0.01
+  - predict:
+      ask: 電流固定 100 mA，把輸入從 5 V 拉到 10 V，發熱會變成原本的大約幾倍？
+      options:
+      - 約兩倍：輸入電壓變兩倍
+      - 約四倍：落在電晶體上的壓差變成約四倍
+      - 不變：輸出和電流都沒變
+      answer: 1
+    set:
+      Vin: 10
+      I: 100
+    read: P
+    answer: 0.67
+    tol: 0.01
+  - predict:
+      ask: 輸入 12 V、電流 100 mA，接面溫度會不會超過上限 125 °C？
+      options:
+      - 不會，接面溫度只看熱阻，不看電流
+      - 會，稍微超過
+      - 不會，還差得很遠
+      answer: 1
+    set:
+      Vin: 12
+      I: 100
+    read: Tj
+    answer: 127.0
+    tol: 0.01
+  control_hint: 一次只動一顆旋鈕：先固定電流、只調輸入電壓，看效率和發熱；再固定輸入電壓、只調電流。

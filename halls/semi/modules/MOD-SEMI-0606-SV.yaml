@@ -1,0 +1,69 @@
+id: MOD-SEMI-0606-SV
+type: 解題
+unit: u5
+hall: semi
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0606
+also:
+- LP-SEMI-0602
+moment: 知道片電阻和摻雜反著走、但一要寫「少了幾 %」就直接拿百分比相減的學生：自己從兩個電阻值算出真正少掉的那一截
+flows:
+- 卡點解開
+- 複習
+minutes: 6
+misconceptions:
+- M1
+- M2
+- M3
+facts: []
+hints:
+- layer: 1
+  text: 片電阻變高，代表能導電的摻雜是變多還是變少？量到的是設計的幾倍？
+- layer: 2
+  text: 先寫出「實際摻雜量 ÷ 設計摻雜量」等於哪兩個片電阻相除，再和 100% 比。
+stuck: 錯兩次，或停住超過門檻
+resolve: 換數字的題目不靠提示做對
+evidence:
+  measure: 中
+events:
+- task_completed
+- stuck_marked
+- stuck_resolved
+body:
+  problem:
+    scene: 客戶退回一批精密電阻。這種電阻靠一層 P 型摻雜做成，設計的片電阻是 500 Ω/□，抽量這批是 625 Ω/□。圖形尺寸、層厚和退火都查過沒變；濃度不高，遷移率可以當成不變。
+    ask: 和設計比，這批真正打進去的摻雜量短少了約百分之幾？
+    vars:
+      r0:
+        value: 500
+        unit: Ω
+      r1:
+        value: 625
+        unit: Ω
+    calc: 1 - r0/r1
+    unit: '%'
+    answer: 20
+    tol: 0.02
+  steps:
+  - 先看量到的片電阻是設計的幾倍
+  - 片電阻和摻雜量反著走：實際摻雜量是設計的「那個倍數的倒數」
+  - 最後用 100% 減掉剩下的比例，才是短少的
+  example:
+    vars:
+      r0:
+        value: 300
+        unit: Ω
+      r1:
+        value: 400
+        unit: Ω
+    calc: 1 - r0/r1
+  errors:
+  - text: 把「片電阻高了幾 %」直接當成「摻雜量少了幾 %」
+    mis: M2
+  - text: 算出剩下的比例就停，把剩下的當成少掉的
+    mis: M3
+  - text: 把片電阻的倍數直接當成摻雜量的倍數，以為打多了
+    mis: M1

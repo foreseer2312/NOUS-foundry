@@ -1,0 +1,126 @@
+id: MOD-SEMI-0802-LB
+type: 實驗操作
+hall: semi
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+unit: u7
+lp:
+- LP-SEMI-0802
+also:
+- LP-SEMI-0801
+- LP-SEMI-0803
+moment: 算得出一個數字、但沒感覺哪個旋鈕影響最大的學生：自己調晶粒大小、基板和溫差，看最外圈的錯開量怎麼走
+flows:
+- 講解驗收
+- 遊戲練習
+minutes: 8
+misconceptions:
+- M2
+- M3
+- M5
+facts:
+- F-SEMI-0029
+hints:
+- layer: 1
+  text: 錯開量的式子裡，邊長、係數差、溫差各在分子還是分母？
+- layer: 2
+  text: 一次只動一個旋鈕；看讀數變成幾倍，再對照你動的那個量變成幾倍。
+stuck: 預測錯兩次，或操作一直繞圈
+resolve: 新的參數組預測對
+evidence:
+  measure: 難
+events:
+- task_completed
+- stuck_marked
+win:
+  rule: 晶粒邊長固定 20 mm、溫差固定 195 °C，只能換基板係數：4 次操作以內，把錯開量壓到凸塊高度的 15% 以下
+  lose_when: 超過 4 次還沒壓到 15% 以下
+  events:
+  - play_started
+  - play_signal
+  - play_ended
+body:
+  model:
+    vars:
+      L:
+        min: 5
+        max: 30
+        unit: mm
+        default: 10
+        label: 晶粒邊長
+      a_s:
+        min: 3.0e-06
+        max: 1.7e-05
+        unit: 1/K
+        default: 1.5e-05
+        label: 基板係數（×10⁻⁶/°C）
+      dT:
+        min: 100
+        max: 250
+        unit: K
+        default: 195
+        label: 冷卻溫差（°C）
+    consts:
+      a_si:
+        value: 2.6e-06
+        unit: 1/K
+      h:
+        value: 80
+        unit: um
+    outputs:
+      dx:
+        calc: (a_s-a_si)*(L/2)*dT
+        unit: um
+        positive: true
+        label: 邊上正中間凸塊的錯開量（μm）
+      ratio:
+        calc: (a_s-a_si)*(L/2)*dT/h
+        unit: '%'
+        positive: true
+        label: 錯開量是凸塊高度的幾 %
+    premise: 最簡單的伸縮差模型：晶粒和基板在接合溫度時沒有受力，冷卻後的錯開量 = 係數差 × 離中心距離 × 溫差；不算翹曲、底部填膠與焊錫本身的變形。矽 2.6 ppm/°C；凸塊高度 80 μm 是教學值。
+  tasks:
+  - predict:
+      ask: 基板和溫差都不動，晶粒邊長從 10 mm 做到 20 mm。邊上正中間凸塊的錯開量會？
+      options:
+      - 約變成四倍：面積變成四倍
+      - 不變：材料沒有換
+      - 約變成兩倍：離中心的距離加倍
+      answer: 2
+    set:
+      L: 20
+      a_s: 1.5e-05
+      dT: 195
+    read: dx
+    answer: 24.18
+    tol: 0.01
+  - predict:
+      ask: 晶粒維持 20 mm，基板從 15 換成 8.8 ppm/°C 的材料。錯開量會？
+      options:
+      - 約剩 8.8 ÷ 15，看基板係數本身
+      - 約剩一半：和矽的係數差從 12.4 變 6.2
+      - 不變：晶粒大小沒變
+      answer: 1
+    set:
+      L: 20
+      a_s: 8.8e-06
+      dT: 195
+    read: dx
+    answer: 12.09
+    tol: 0.01
+  - predict:
+      ask: 回到 15 ppm/°C 的基板、20 mm 的晶粒，從接合溫度冷卻 195 °C。凸塊高 80 μm，這時的錯開量大約是凸塊高度的幾成？
+      options:
+      - 約百分之三
+      - 約三成
+      - 約三倍
+      answer: 1
+    set:
+      L: 20
+      a_s: 1.5e-05
+      dT: 195
+    read: ratio
+    answer: 30.23
+    tol: 0.01
+  control_hint: 一次只動一個旋鈕：先固定基板和溫差只調邊長，再固定邊長換基板。

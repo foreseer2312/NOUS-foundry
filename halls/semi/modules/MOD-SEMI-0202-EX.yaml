@@ -1,0 +1,65 @@
+id: MOD-SEMI-0202-EX
+type: 講解
+hall: semi
+unit: u1
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0202
+moment: 會背 ½CV²、但直覺還是「電壓降一成就省一成」的學生，第一次想通平方從哪裡來
+flows:
+- 講解驗收
+minutes: 6
+misconceptions:
+- M1
+- M2
+facts: []
+hints:
+- layer: 1
+  text: 電壓高一倍，推進電容的電荷變多了嗎？每一份電荷帶的能量呢？
+- layer: 2
+  text: 兩個效果都跟著電壓變，合起來是電壓的幾次方？
+stuck: 預測錯，追問也答不出
+resolve: 換一個例子後的預測題不靠提示答對
+evidence:
+  measure: 易
+events:
+- task_completed
+- stuck_marked
+- stuck_resolved
+body:
+  predict:
+    ask: 兩個一樣大的電容，一個充到 0.4 V、一個充到 0.8 V。放電時，0.8 V 那個變成熱的能量，是另一個的幾倍？
+    options:
+    - 4 倍
+    - 一樣多：電容一樣大
+    - 2 倍：電壓是 2 倍
+    answer: 0
+    distractors:
+      1: M2
+      2: M1
+  script:
+  - say: 電容充到電壓 V，存了 ½CV² 的能量；每切換一次，就有這麼一份變成熱。
+    ref: LP-SEMI-0202
+  - say: 為什麼是平方？電壓高一倍，推進去的電荷多一倍，每一份電荷平均帶的能量也高一倍，兩個乘起來就是四倍。
+    ref: LP-SEMI-0202
+  - say: 所以電壓變成 k 倍，能量變成 k² 倍：電壓變一半，能量剩四分之一。
+    ref: LP-SEMI-0202
+  - say: 電容變成 k 倍，能量只變成 k 倍；同樣的比例，動電壓省得比動電容多。
+    ref: LP-SEMI-0202
+  - say: 例：這個單元的晶片，電容 1 fF（教學值）、電壓 0.7 V，一次切換是 ½ × 10⁻¹⁵ × 0.7² ≈ 2.45 × 10⁻¹⁶ J。
+    ref: LP-SEMI-0202
+  figure:
+    what: 橫軸電壓、縱軸每次切換的能量，一條往上彎的曲線；在 0.35 V 和 0.7 V 各標一點，高度差 4 倍，旁邊再畫一條直線當「正比」的對照
+    shows: 能量跟著電壓的平方走，不是直線
+  transfer:
+    ask: 甲、乙兩顆晶片的節點電容一樣：甲跑 0.9 V，乙跑 0.3 V。甲每切換一次花的能量，約是乙的幾倍？
+    options:
+    - 3 倍
+    - 9 倍
+    - 一樣：電容一樣就一樣
+    answer: 1
+    distractors:
+      0: M1
+      2: M2

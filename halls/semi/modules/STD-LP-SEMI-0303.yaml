@@ -1,0 +1,55 @@
+lp: LP-SEMI-0303
+label: 計分題（隔天驗收版）：內部研發與測試階段和學習模組放在一起；上線給使用者前要分開存放
+note: 起草：Claude（A3 出題、A1 證據）；成熟度：假設。
+versions:
+- id: STD-SEMI-0303-1
+  format: two_tier
+  scene: 一張繪圖卡上的記憶體需要 1.35 V、8 A，從 12 V 降下來；對雜訊的要求普通。
+  ask: 這組記憶體電源該用哪一種？
+  options:
+  - Buck
+  - LDO
+  - Buck 後面再接 LDO
+  answer: 0
+  distractors:
+    1: M3
+    2: M4
+  reasons:
+  - 輸出越乾淨越好，多接一級 LDO 總是比較保險
+  - LDO 要把 80 多 W 變成熱；這組不怕雜訊，效率高的 buck 才合理
+  - LDO 便宜、不用電感，能用就先用
+  reason_answer: 1
+- id: STD-SEMI-0303-2
+  format: two_tier
+  scene: 戶外監視器：12 V 供電，要給影像感測器的類比電源 5 V、0.5 A，感測器很怕雜訊。LDO 封裝熱阻 θJA = 50 °C/W，箱內最熱 60 °C，接面上限 125 °C。
+  ask: 這組電源怎麼搭最合理？
+  options:
+  - 只用 buck
+  - 先 buck 降到略高於 5 V，再接 LDO
+  - 只用 LDO
+  answer: 1
+  distractors:
+    2: M4
+    0: M1
+  reasons:
+  - buck 效率最高，一顆就夠
+  - 只用 LDO 會熱到撐不住，只用 buck 的漣波又會干擾感測器
+  - 感測器怕雜訊，輸出乾淨比什麼都重要
+  reason_answer: 1
+- id: STD-SEMI-0303-3
+  format: two_tier
+  scene: 48 V 的伺服器電源背板上，有一顆一直醒著的 3.3 V 監控晶片，只吃 1 mA，對雜訊的要求普通。
+  ask: 這顆監控晶片的電源該用哪一種？
+  options:
+  - LDO
+  - Buck
+  - Buck 後面再接 LDO
+  answer: 0
+  distractors:
+    1: M2
+    2: M1
+  reasons:
+  - 壓差有 40 幾 V，再小的電流也一定要用 buck
+  - buck 效率高，所以每一組都該先用 buck 降
+  - 電流只有 1 mA，發熱約 45 mW；LDO 又小又便宜
+  reason_answer: 2

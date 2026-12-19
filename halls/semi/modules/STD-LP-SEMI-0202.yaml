@@ -1,0 +1,55 @@
+lp: LP-SEMI-0202
+label: 計分題（隔天驗收版）：內部研發與測試階段和學習模組放在一起；上線給使用者前要分開存放
+note: 起草：Claude（A3 出題、A1 證據）；成熟度：假設。
+versions:
+- id: STD-SEMI-0202-1
+  format: two_tier
+  scene: 十年前的一款手機晶片跑 1.0 V，現在的跑 0.7 V；假設節點電容一樣。
+  ask: 現在每次切換花的能量，約是十年前的多少？
+  options:
+  - 一樣
+  - 約一半
+  - 70%
+  answer: 1
+  distractors:
+    2: M1
+    0: M2
+  reasons:
+  - 能量跟著電壓的平方走：0.7² ≈ 0.49
+  - 能量和電壓成正比
+  - 能量只看電容大小
+  reason_answer: 0
+- id: STD-SEMI-0202-2
+  format: two_tier
+  scene: 設計團隊比較兩招，其他都不動：甲把節點電容做小 25%，乙把電壓降 25%。
+  ask: 單看每次切換的能量，哪一招省得多？
+  options:
+  - 甲
+  - 兩招一樣
+  - 乙
+  answer: 2
+  distractors:
+    0: M2
+    1: M1
+  reasons:
+  - 電壓降 25%，能量剩 0.75² ≈ 0.56，省了四成多
+  - 能量主要看電容，電壓影響不大
+  - 兩個都降 25%，能量都少 25%
+  reason_answer: 0
+- id: STD-SEMI-0202-3
+  format: two_tier
+  scene: 一位工程師在會議上說：「我們把電壓降了 10%，每次切換的能量應該也就少 10%。」
+  ask: 這句話對嗎？
+  options:
+  - 不對：電壓和能量無關，不會少
+  - 不對：少了約 19%
+  - 對：能量和電壓同比例
+  answer: 1
+  distractors:
+    2: M1
+    0: M2
+  reasons:
+  - 能量和電壓成正比
+  - 每次切換的能量只看電容
+  - 0.9² = 0.81，能量剩 81%
+  reason_answer: 2

@@ -1,0 +1,83 @@
+id: MOD-SEMI-0902-SV
+type: 解題
+hall: semi
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+unit: u8
+lp:
+- LP-SEMI-0902
+also:
+- LP-SEMI-0901
+moment: 背得出 e^(−D × A)、但長方形面積、按 e 鍵、再乘顆數一串下來就亂掉的學生：自己從規格算到一片出幾顆好的
+flows:
+- 講解驗收
+- 卡點解開
+- 複習
+minutes: 7
+misconceptions:
+- M1
+- M2
+- M4
+- M5
+facts: []
+hints:
+- layer: 1
+  text: 你現在卡在哪一步：面積、良率，還是好晶粒數？
+- layer: 2
+  text: 面積是長乘寬；D × A 放進 e 的負指數；最後拿總顆數去乘良率。
+stuck: 錯兩次，或停住超過門檻
+resolve: 換數字的題目不靠提示做對
+evidence:
+  measure: 中
+events:
+- task_completed
+- stuck_marked
+- stuck_resolved
+body:
+  problem:
+    scene: 一款網通晶片的晶粒是 1.4 cm × 1.0 cm，產線的缺陷密度約 0.1 個／cm²（教學值）。一片 12 吋晶圓扣掉邊緣，切得出 600 顆。
+    ask: 照最簡單的良率模型，一片大約能出幾顆好的晶粒？
+    vars:
+      N:
+        value: 600
+      D:
+        value: 0.1
+        unit: 1/cm**2
+      a:
+        value: 1.4
+        unit: cm
+      b:
+        value: 1.0
+        unit: cm
+    calc: N*exp(-D*a*b)
+    unit: 顆
+    answer: 521.6
+    tol: 0.02
+  steps:
+  - 先算晶粒面積 A = 長 × 寬（單位 cm²）
+  - 再算 D × A，用計算機的 e^( 鍵算出良率 e^(−D × A)
+  - 好晶粒數 = 一片的總顆數 × 良率
+  example:
+    vars:
+      N:
+        value: 450
+      D:
+        value: 0.2
+        unit: 1/cm**2
+      a:
+        value: 1.2
+        unit: cm
+      b:
+        value: 1.1
+        unit: cm
+    calc: N*exp(-D*a*b)
+  errors:
+  - text: 把面積放到分母，算 e^(−D ÷ A)
+    mis: M1
+  - text: 良率寫成 1 ÷ (D × A)
+    mis: M2
+  - text: 好晶粒數用總顆數除以良率，比總顆數還多
+    mis: M4
+  - text: 算成總顆數 × (1 − 良率)，那是壞的顆數
+    mis: M5

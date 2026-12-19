@@ -1,0 +1,57 @@
+id: MOD-SEMI-0803-DC
+type: 情境決策
+hall: semi
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+unit: u7
+lp:
+- LP-SEMI-0803
+also:
+- LP-SEMI-0801
+moment: 三種對策都背得出來、但碰到真的產品就想選「最先進的」的學生：在預算和需求之間選一個剛好的
+flows:
+- 講解驗收
+- 複習
+minutes: 6
+misconceptions:
+- M1
+- M2
+- M3
+- M5
+facts: []
+hints:
+- layer: 1
+  text: 這個產品最在意的是什麼：成本、接點有多細密，還是晶粒太大？
+- layer: 2
+  text: 每一種對策各解決什麼、各要多付什麼？先刪掉解決不了這個產品問題的，再刪掉付出遠超過需要的。
+stuck: 選了對應迷思的選項
+resolve: 換情境，選對且理由對
+evidence:
+  measure: 中
+events:
+- task_completed
+- stuck_marked
+body:
+  scene: 一款 AI 加速器要把一顆大處理器和四疊高頻寬記憶體並排封在一起，彼此之間要拉上萬條又細又密的線。客戶付得起高成本，最在意的是晶粒之間的頻寬和接點可靠度。
+  options:
+  - text: 覆晶的凸塊撐得住，不必另外做對策
+    mis: M2
+  - text: 只做底部填膠，再把接點做得更細更密
+    mis: M3
+  - text: 加一片矽中介層：處理器和記憶體都先接在矽上，再接到基板
+    best: true
+  - text: 把處理器拆成更多小晶粒，直接並排接在一般有機基板上
+    consequence: 每顆的伸縮差變小，但一般有機基板拉不出那麼細密的線，晶粒之間的頻寬不夠
+  reason_prompt: 為什麼選這個？它解決了哪一件事、多付出了什麼？
+  transfer:
+    scene: 一款手機處理器，晶粒邊長 11 mm，接點間距是一般覆晶的尺寸，用凸塊直接接在有機基板上。試產版為了省一道製程什麼對策都沒做，冷熱循環測試後角落的凸塊出現裂紋。手機出貨量大，每顆成本要壓低。
+    options:
+    - text: 把晶粒拆成兩顆小的再一起封裝
+      mis: M5
+    - text: 凸塊做大一點，繼續不做其他對策
+      mis: M2
+    - text: 加做底部填膠，把受力分散到整個面
+      best: true
+    - text: 改用矽中介層
+      mis: M1

@@ -1,0 +1,69 @@
+id: MOD-SEMI-0702-EX
+type: 講解
+hall: semi
+unit: u6
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0702
+moment: 看到「關閥了壓力還在升」就以為是儀器壞了或閥門壓縮氣體的學生：第一次把壓力上升連到「氣體變多」
+flows:
+- 講解驗收
+minutes: 6
+misconceptions:
+- M1
+- M2
+- M3
+- M4
+facts: []
+hints:
+- layer: 1
+  text: 閥門關上之後，腔體的空間變小了嗎？那多出來的壓力是從哪裡來的？
+- layer: 2
+  text: 一種來源在腔體外面、一種在腔體裡面；想想哪一種的量用不完。
+stuck: 預測錯，追問也答不出
+resolve: 換一個例子後的預測題不靠提示答對
+evidence:
+  measure: 易
+events:
+- task_completed
+- stuck_marked
+- stuck_resolved
+body:
+  predict:
+    ask: 一座剛保養完的腔體，抽完氣、把閥門關上；十分鐘後，壓力計的讀數比剛關時高。腔體裡為什麼會這樣？
+    options:
+    - 關閥那一下把裡面的氣體壓縮了
+    - 沒有多出氣體，是壓力計的讀數在飄
+    - 有氣體跑進來了：可能從外面漏進來，也可能從內壁跑出來
+    answer: 2
+    distractors:
+      0: M2
+      1: M3
+  script:
+  - say: 容器大小不變、裡面的氣體變多，壓力就會上升；關閥後壓力升，代表有氣體跑進腔體。
+    ref: LP-SEMI-0702
+  - say: 關閥不會壓縮氣體：閥門只是把出口關起來，腔體的空間沒有變小。
+    ref: LP-SEMI-0702
+  - say: 第一種來源是漏氣：外面的空氣從密封不良的地方，持續漏進來。
+    ref: LP-SEMI-0702
+  - say: 外面約一大氣壓（約 760,000 mTorr），腔體裡只有幾十 mTorr，壓差幾乎不變，所以漏的速率固定，壓力一直線上升。
+    ref: LP-SEMI-0702
+  - say: 第二種來源是釋氣：腔體打開時，內壁吸附了空氣中的水氣，抽真空後慢慢跑出來。
+    ref: LP-SEMI-0702
+  - say: 吸附的水氣量有限，越放越少，所以釋氣一開始快、後來越來越慢，最後趨於平緩。
+    ref: LP-SEMI-0702
+  figure:
+    what: 同一張圖上，兩條「壓力對時間」的曲線：一條是斜直線，一條先陡後平
+    shows: 漏氣的來源用不完，速率固定；釋氣的來源有限，越來越慢
+  transfer:
+    ask: 一座確定不漏的腔體，昨天開蓋清潔過。今天關閥後的前 5 分鐘，壓力升了 3 mTorr。再接下來的 5 分鐘，大概會升多少？
+    options:
+    - 少於 3 mTorr：水氣越放越少
+    - 剛好 3 mTorr：內壁的水氣會一直等速放出
+    - 一點都不升：不漏就不會升
+    answer: 0
+    distractors:
+      1: M4
+      2: M1

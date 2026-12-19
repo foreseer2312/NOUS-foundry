@@ -1,0 +1,118 @@
+id: MOD-SEMI-0501-LB
+type: 實驗操作
+hall: semi
+unit: u4
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0501
+also:
+- LP-SEMI-0502
+moment: 聽過「線太密印不出來」、但不知道界線在哪裡的學生：自己把週期拉小，看圖案在哪一刻消失
+flows:
+- 講解驗收
+- 遊戲練習
+minutes: 8
+misconceptions:
+- M2
+- M3
+- M4
+facts:
+- F-SEMI-0005
+hints:
+- layer: 1
+  text: 圖案消失的那一刻，sinθ 和 NA 誰比較大？
+- layer: 2
+  text: 把週期慢慢拉小，盯著 sinθ 和 NA 兩個數，看哪一個先追過另一個。
+stuck: 預測錯兩次，或操作一直繞圈
+resolve: 新的參數組預測對
+evidence:
+  measure: 難
+events:
+- task_completed
+- stuck_marked
+win:
+  rule: 系統隨機給一組波長和鏡頭 NA，6 次調整週期以內，找出圖案剛好消失的週期（±3%）
+  lose_when: 超過 6 次還沒找到
+  events:
+  - play_started
+  - play_signal
+  - play_ended
+body:
+  model:
+    vars:
+      lam:
+        min: 190
+        max: 250
+        unit: nm
+        default: 193
+        label: 光的波長
+      p:
+        min: 260
+        max: 600
+        unit: nm
+        default: 400
+        label: 線的週期（晶圓上）
+      NA:
+        min: 0.5
+        max: 0.93
+        default: 0.93
+        label: 鏡頭的 NA
+    consts: {}
+    outputs:
+      s:
+        calc: lam/p
+        unit: ''
+        positive: true
+        label: 第一道繞射光的 sinθ
+      pmin:
+        calc: lam/NA
+        unit: nm
+        positive: true
+        label: 這顆鏡頭印得出的最小週期
+    premise: 光垂直打進光罩（正射），只看第一道繞射光；週期都換算成印在晶圓上的大小；鏡頭在空氣中（乾式），NA 不超過 0.93；這個範圍內 sinθ 都小於 1。sinθ ≤ NA 就印得出，超過就只剩一片均勻的亮（教學模型，不管斜射照明與光罩修正）
+  tasks:
+  - predict:
+      ask: 波長 193 nm、鏡頭 NA 0.93，把週期從 400 nm 縮到 300 nm，繞射光的 sinθ 會？
+      options:
+      - 變大：光偏得更斜
+      - 變小：光偏得更直
+      - 不變：方向只看波長
+      answer: 0
+    set:
+      lam: 193
+      p: 300
+      NA: 0.93
+    read: s
+    answer: 0.64333
+    tol: 0.01
+  - predict:
+      ask: 週期留在 300 nm、波長 193 nm，把鏡頭換成 NA 0.6 的舊鏡頭，還印得出嗎？
+      options:
+      - 印得出：週期和波長都沒變
+      - 印得出，只是比較暗
+      - 印不出：這顆鏡頭能印的最小週期比 300 nm 大
+      answer: 2
+    set:
+      lam: 193
+      p: 300
+      NA: 0.6
+    read: pmin
+    answer: 321.67
+    tol: 0.01
+  - predict:
+      ask: 鏡頭換回 NA 0.93、週期 300 nm，把光換成 248 nm，印得出嗎？
+      options:
+      - 印不出：波長長的光比較暗
+      - 印得出：sinθ 變大了，但還在 NA 以內
+      - 印不出：波長變長就一定印不出
+      answer: 1
+    set:
+      lam: 248
+      p: 300
+      NA: 0.93
+    read: s
+    answer: 0.82667
+    tol: 0.01
+  control_hint: 一次只動一個旋鈕：先固定波長和鏡頭，只把週期拉小，找圖案消失的地方；再換鏡頭或波長，看那個地方往哪裡移。

@@ -1,0 +1,74 @@
+id: MOD-SEMI-0402-SV
+type: 解題
+unit: u3
+hall: semi
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0402
+also:
+- LP-SEMI-0401
+moment: 會背 59.5 mV、但溫度一換就不知道從哪裡算起的學生：從 k 和溫度一路算到關緊要的電壓
+flows:
+- 講解驗收
+- 卡點解開
+- 複習
+minutes: 7
+misconceptions:
+- M1
+- M2
+- M3
+facts:
+- F-SEMI-0015
+hints:
+- layer: 1
+  text: 你卡在哪一步：熱能、每 10 倍要的電壓，還是 10 倍的個數？
+- layer: 2
+  text: 先算這個溫度的 kT，乘上 ln10 得每 10 倍；再數開關比是幾個 10 倍。
+stuck: 錯兩次，或停住超過門檻
+resolve: 換數字的題目不靠提示做對
+evidence:
+  measure: 中
+events:
+- task_completed
+- stuck_marked
+- stuck_resolved
+body:
+  problem:
+    scene: 南極觀測站的戶外感測器，冬天晶片只有約 220 K。待機時，關著的電晶體電流要比開著小 10⁶ 倍。把它當成理想電晶體（閘極控制力 1.00），k = 8.617 × 10⁻⁵ eV/K。
+    ask: 要把它關緊，閘極電壓至少要擺動約幾 mV？
+    vars:
+      k: &id001
+        value: 8.617e-05
+        unit: V/K
+        const: true
+      T:
+        value: 220
+        unit: K
+      r:
+        value: 1000000.0
+    calc: k*T*ln(r)
+    unit: mV
+    answer: 261.9
+    tol: 0.02
+  steps:
+  - 先算這個溫度的熱能 kT（單位 eV）
+  - 乘上 ln10（約 2.303），得到每 10 倍要的能量；一個電子 1 eV 對應閘極 1 V，換成 mV
+  - 數一數開關比是幾個 10 倍，再相乘
+  example:
+    vars:
+      k: *id001
+      T:
+        value: 350
+        unit: K
+      r:
+        value: 10000.0
+    calc: k*T*ln(r)
+  errors:
+  - text: 算完 kT 就乘 10 倍的個數，忘了乘 ln10
+    mis: M1
+  - text: 開關比 10⁶ 直接乘一百萬，或把 10 倍的個數數錯
+    mis: M2
+  - text: 不管溫度，直接用室溫的 59.5 mV 去乘
+    mis: M3

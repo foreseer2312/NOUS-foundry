@@ -1,0 +1,116 @@
+id: MOD-SEMI-0702-LB
+type: 實驗操作
+hall: semi
+unit: u6
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0702
+also:
+- LP-SEMI-0704
+moment: 知道有漏氣和釋氣兩種、但想像不出曲線各長怎樣的學生：自己開關兩個來源，看曲線的形狀
+flows:
+- 講解驗收
+- 遊戲練習
+minutes: 8
+misconceptions:
+- M4
+- M5
+- M6
+facts: []
+hints:
+- layer: 1
+  text: 曲線往上走的斜率，後段還跟前段一樣嗎？
+- layer: 2
+  text: 問自己：這個來源的氣體用得完嗎？用得完的，後面就越來越慢。
+stuck: 預測錯兩次，或操作一直繞圈
+resolve: 新的參數組預測對
+evidence:
+  measure: 中
+events:
+- task_completed
+- stuck_marked
+body:
+  model:
+    vars:
+      L:
+        min: 0
+        max: 1
+        unit: mtorr/min
+        default: 0.5
+        label: 漏率
+      A:
+        min: 0
+        max: 10
+        unit: mtorr
+        default: 6
+        label: 內壁吸附水氣的總量（全部放出時多出的壓力）
+      t:
+        min: 1
+        max: 30
+        unit: min
+        default: 10
+        label: 關閥後經過的時間
+    consts:
+      P0:
+        value: 1
+        unit: mtorr
+      tau:
+        value: 5
+        unit: min
+    outputs:
+      P:
+        calc: P0 + L*t + A*(1 - exp(-t/tau))
+        unit: mtorr
+        positive: true
+        label: 壓力
+      rate:
+        calc: L + A/tau*exp(-t/tau)
+        unit: mtorr/min
+        label: 這一刻的上升速率
+    premise: 起始壓力 1 mTorr，溫度不變。漏氣：外面約一大氣壓、腔體裡只有幾十 mTorr，壓差幾乎不變，漏率當成固定。釋氣：內壁吸附的水氣總量有限，用「時間常數 5 分鐘、越放越少」的指數曲線當簡化模型；真實的釋氣通常衰減得更慢、拖得更久，但「先快後慢、最後變平」的樣子相同（教學模型）
+  tasks:
+  - predict:
+      ask: 只有漏氣（漏率每分鐘 0.5 mTorr，內壁乾淨），第 20 分鐘的上升速率和剛關閥時比？
+      options:
+      - 一樣：外面的空氣幾乎用不完
+      - 變慢：裡面越擠，空氣越漏不進來
+      - 變慢：漏著漏著，能漏的空氣就少了
+      answer: 0
+    set:
+      L: 0.5
+      A: 0
+      t: 20
+    read: rate
+    answer: 0.5
+    tol: 0.01
+  - predict:
+      ask: 不漏、只有釋氣（內壁吸了水氣），第 20 分鐘的上升速率和第 2 分鐘比？
+      options:
+      - 慢很多：水氣越放越少
+      - 一樣快：水氣會一直等速放出
+      - 變快：越放越多
+      answer: 0
+    set:
+      L: 0
+      A: 6
+      t: 20
+    read: rate
+    answer: 0.02198
+    tol: 0.01
+  - predict:
+      ask: 漏率每分鐘 0.3 mTorr，同時也有釋氣。到第 25 分鐘，曲線會變平嗎？
+      options:
+      - 會：漏氣也會越漏越少
+      - 不會：釋氣退了，漏氣的那條直線還在
+      - 會：釋氣退了，曲線就平了
+      answer: 1
+    set:
+      L: 0.3
+      A: 6
+      t: 25
+    read: rate
+    answer: 0.3081
+    tol: 0.01
+  control_hint: 先把水氣量調成零，只看漏氣的線；再把漏率調成零，只看釋氣的線；最後兩個一起開，看後段剩下哪一條。

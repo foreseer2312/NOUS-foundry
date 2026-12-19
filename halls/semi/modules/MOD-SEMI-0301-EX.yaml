@@ -1,0 +1,66 @@
+id: MOD-SEMI-0301-EX
+type: 講解
+unit: u2
+hall: semi
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0301
+moment: 第一次看到 LDO、以為「穩壓器會把電流變小、把多的電存起來」的學生：先猜電去了哪裡，再聽它其實是一顆串在中間的電晶體
+flows:
+- 講解驗收
+minutes: 6
+misconceptions:
+- M1
+- M2
+- M3
+facts: []
+hints:
+- layer: 1
+  text: LDO 和負載是串在一起的。串聯電路裡，前後的電流會不一樣嗎？
+- layer: 2
+  text: 電流前後一樣，電壓卻少了一截。那一截電壓落在誰身上？電壓乘電流是什麼？
+stuck: 預測錯，追問也答不出
+resolve: 換一個例子後的預測題不靠提示答對
+evidence:
+  measure: 中
+events:
+- task_completed
+- stuck_marked
+- stuck_resolved
+body:
+  predict:
+    ask: 一顆 LDO 把 5 V 降成 2.5 V，負載拿走 0.2 A。電池送出的功率，有沒有一部分沒到負載手上？去了哪裡？
+    options:
+    - 幾乎都到了：LDO 把電流放大，補回少掉的電壓
+    - 約一半沒到，先存在 LDO 裡，之後再送給負載
+    - 約一半沒到，在 LDO 裡的電晶體上變成熱
+    answer: 2
+    distractors:
+      0: M1
+      1: M3
+  script:
+  - say: LDO 的做法是在輸入和輸出之間串一顆電晶體，把它當成一顆會自動調整的可變電阻。
+    ref: LP-SEMI-0301
+  - say: 因為是串聯，負載拿多少電流，輸入就送多少電流；LDO 不會把電流變大或變小。
+    ref: LP-SEMI-0301
+  - say: 電流沒變，電壓卻少了一截：Vin − Vout 這一截就落在那顆電晶體上。
+    ref: LP-SEMI-0301
+  - say: 落在電晶體上的電壓乘上流過的電流，就是在那裡變成熱的功率；它不會存起來，也不會送回電池。
+    ref: LP-SEMI-0301
+  - say: 所以輸出和電流都一樣時，壓差越大，LDO 越燙。
+    ref: LP-SEMI-0301
+  figure:
+    what: 電池 → 電晶體 → 負載串成一條線；上方畫電壓從 Vin 掉到 Vout 的階梯，掉下來那一階正好在電晶體上，冒出熱的波紋；下方同一個電流箭頭從頭貫穿到尾
+    shows: 電流前後一樣，掉下來的那一截電壓在電晶體上變成熱
+  transfer:
+    ask: 一台設備原本用 4 V 電源，改接 12 V 的變壓器；裡面那顆 LDO 照樣輸出 3.3 V，負載電流也沒變。手摸 LDO 會覺得？
+    options:
+    - 差不多：輸出和電流都沒變，它做的事一樣
+    - 比較涼：多出來的電會送回變壓器
+    - 燙很多：落在它身上的壓差變成好幾倍
+    answer: 2
+    distractors:
+      0: M2
+      1: M3

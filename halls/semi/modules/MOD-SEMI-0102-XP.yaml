@@ -1,0 +1,54 @@
+id: MOD-SEMI-0102-XP
+type: 探索
+hall: semi
+unit: u0
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0102
+moment: 第一次拿到一片「怪怪的」晶圓、只想到「是不是不夠純」的學生：走一圈蒐集紀錄，自己把原因排除到剩一個
+flows:
+- 講解驗收
+- 遊戲練習
+minutes: 7
+misconceptions:
+- M1
+- M2
+facts: []
+hints:
+- layer: 1
+  text: 純度報告排除了哪一種可能？
+- layer: 2
+  text: 顯微鏡看到的東西，和那些表現不同的電晶體散落的樣子，對得起來嗎？
+stuck: 推論錯，或蒐集停住
+resolve: 換一片晶圓的紀錄推論對
+evidence:
+  measure: 中
+events:
+- task_completed
+- stuck_marked
+body:
+  places:
+  - name: 電性測試站
+    clue: 這片晶圓上 400 顆一樣的測試電晶體，有 70 顆的開啟電壓（開始導通的電壓）和其他顆差了一截；這 70 顆散在晶圓各處，不是集中在邊緣。
+  - name: 材料分析室
+    clue: 這片的純度報告是九個 9，和同一批表現正常的晶圓一樣。
+  - name: 顯微鏡室
+    clue: 把表面蝕刻一下再放大看，看得到許多不規則的區塊，邊界彎彎曲曲地交錯；同批正常的晶圓蝕刻後，一整片看不到任何邊界。
+  - name: 拉晶紀錄
+    clue: 這片切自一根晶棒的尾段；紀錄寫著拉到尾段時，爐溫曾經不穩。
+  needs:
+  - 電性測試站
+  - 材料分析室
+  - 顯微鏡室
+  question:
+    ask: 這片晶圓上的電晶體表現不一致，最可能的原因是？
+    options:
+    - 研磨時傷到表面，靠邊緣的電晶體壞掉
+    - 這片長成了多晶，落在晶粒交界附近的電晶體表現不同
+    - 這片的矽混進了雜質，讓一部分電晶體變差
+    answer: 1
+    distractors:
+      2: M1
+      0: M2

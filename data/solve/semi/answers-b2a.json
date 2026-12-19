@@ -1,0 +1,326 @@
+{
+ "by": "Claude 盲解 A",
+ "answers": {
+  "MOD-SEMI-0101-EX#predict": {
+   "answer": 1
+  },
+  "MOD-SEMI-0101-EX#transfer": {
+   "answer": 0
+  },
+  "MOD-SEMI-0102-EX#predict": {
+   "answer": 0
+  },
+  "MOD-SEMI-0102-EX#transfer": {
+   "answer": 0
+  },
+  "MOD-SEMI-0102-XP#question": {
+   "answer": 0
+  },
+  "MOD-SEMI-0103-LB#task1": {
+   "answer": 1
+  },
+  "MOD-SEMI-0103-LB#task2": {
+   "answer": 1
+  },
+  "MOD-SEMI-0103-SV#problem": {
+   "answer": 2.06e+23
+  },
+  "MOD-SEMI-0104-DC#main": {
+   "answer": 0
+  },
+  "MOD-SEMI-0104-DC#transfer": {
+   "answer": 0
+  },
+  "MOD-SEMI-0105-RM#keys": {
+   "answer": [
+    "400 μm 等於 0.4 cm，體積約 7.9 cm³",
+    "直接乘上 6.02 × 10²³，約 4.2 × 10²⁴ 個原子",
+    "所以丙塊每立方公分約 1.5 × 10²³ 個原子"
+   ]
+  },
+  "MOD-SEMI-0201-EX#predict": {
+   "answer": 0
+  },
+  "MOD-SEMI-0201-EX#transfer": {
+   "answer": 0
+  },
+  "MOD-SEMI-0202-EX#predict": {
+   "answer": 2
+  },
+  "MOD-SEMI-0202-EX#transfer": {
+   "answer": 1
+  },
+  "MOD-SEMI-0203-LB#task1": {
+   "answer": 1
+  },
+  "MOD-SEMI-0203-LB#task2": {
+   "answer": 1
+  },
+  "MOD-SEMI-0203-LB#task3": {
+   "answer": 0
+  },
+  "MOD-SEMI-0203-SV#problem": {
+   "answer": 84.4,
+   "issue": "題幹沒說一次切換的能量算 CV² 還是 ½CV²（題包裡 STD-SEMI-0204-2 用 ½CV²、MOD-SEMI-0205-RM 用 CV²），答案會差兩倍：約 84 W 或約 42 W；此處用 P = αNCV²f"
+  },
+  "MOD-SEMI-0204-DC#main": {
+   "answer": 0
+  },
+  "MOD-SEMI-0204-DC#transfer": {
+   "answer": 0
+  },
+  "MOD-SEMI-0205-RM#keys": {
+   "answer": [
+    "每秒切換次數 = 60 億 × 1 × 2 GHz，約 1.2 × 10¹⁹ 次",
+    "下一版把時脈降到 1 GHz，每次切換的能量也會減半"
+   ],
+   "issue": "「一次切換的能量是 CV²」對不對取決於課程定義：STD-SEMI-0204-2 寫 ½CV²，若以 ½CV² 為準，這句也該算錯；題包內定義不一致"
+  },
+  "MOD-SEMI-0301-EX#predict": {
+   "answer": 0
+  },
+  "MOD-SEMI-0301-EX#transfer": {
+   "answer": 0
+  },
+  "MOD-SEMI-0302-LB#task1": {
+   "answer": 1
+  },
+  "MOD-SEMI-0302-LB#task2": {
+   "answer": 1
+  },
+  "MOD-SEMI-0302-LB#task3": {
+   "answer": 0
+  },
+  "MOD-SEMI-0302-SV#problem": {
+   "answer": 80
+  },
+  "MOD-SEMI-0303-DC#main": {
+   "answer": 0
+  },
+  "MOD-SEMI-0303-DC#transfer": {
+   "answer": 0
+  },
+  "MOD-SEMI-0304-RM#keys": {
+   "answer": [
+    "下一版負載降到 75 mA，效率會提高到八成以上",
+    "發熱也大約變 2.4 倍，還撐得住",
+    "熱阻減半，接面溫度也減半，約 40 °C",
+    "散熱變好，LDO 的效率也會跟著提高"
+   ]
+  },
+  "MOD-SEMI-0401-EX#predict": {
+   "answer": 0
+  },
+  "MOD-SEMI-0401-EX#transfer": {
+   "answer": 0
+  },
+  "MOD-SEMI-0401-LB#task1": {
+   "answer": 0
+  },
+  "MOD-SEMI-0401-LB#task2": {
+   "answer": 0
+  },
+  "MOD-SEMI-0401-LB#task3": {
+   "answer": 0
+  },
+  "MOD-SEMI-0402-SV#problem": {
+   "answer": 262
+  },
+  "MOD-SEMI-0403-DC#main": {
+   "answer": 0
+  },
+  "MOD-SEMI-0403-DC#transfer": {
+   "answer": 0
+  },
+  "MOD-SEMI-0404-RM#keys": {
+   "answer": [
+    "熱能變大、電子更活潑，每 10 倍會降到約 55 mV",
+    "冷到 77 K 也沒有用：靠熱翻越的電晶體，每 10 倍至少都要約 60 mV",
+    "只要把控制力做到 1.00，360 K 時就能回到 66 mV"
+   ]
+  },
+  "MOD-SEMI-0606-SV#problem": {
+   "answer": 20
+  },
+  "STD-SEMI-0101-1": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0101-2": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0101-3": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0102-1": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0102-2": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0102-3": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0104-1": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0104-2": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0104-3": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0201-1": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0201-2": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0201-3": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0202-1": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0202-2": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0202-3": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0204-1": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0204-2": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0204-3": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0301-1": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0301-2": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0301-3": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0303-1": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0303-2": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0303-3": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0401-1": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0401-2": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0401-3": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0403-1": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0403-2": {
+   "answer": [
+    0,
+    0
+   ]
+  },
+  "STD-SEMI-0403-3": {
+   "answer": [
+    0,
+    0
+   ]
+  }
+ }
+}

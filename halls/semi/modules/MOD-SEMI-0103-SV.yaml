@@ -1,0 +1,88 @@
+id: MOD-SEMI-0103-SV
+type: 解題
+hall: semi
+unit: u0
+maturity: 假設
+by: Claude（起草：A2・A3・A1・A5）
+drafted: '2026-12-19'
+lp:
+- LP-SEMI-0103
+moment: 會背「質量 → 莫耳 → 個數」、但一碰到 μm 和 mm 就卡住的學生：自己從尺寸一路算到原子數
+flows:
+- 講解驗收
+- 卡點解開
+- 複習
+minutes: 8
+misconceptions:
+- M1
+- M2
+- M3
+- M4
+facts:
+- F-SEMI-0029
+- F-SEMI-0032
+hints:
+- layer: 1
+  text: 你卡在哪一步：體積、質量、莫耳數，還是個數？
+- layer: 2
+  text: 先把所有長度都換成公分，再照「體積 → 質量 → 莫耳數 → 個數」一步一步走。
+stuck: 錯兩次，或停住超過門檻
+resolve: 換數字的題目不靠提示做對
+evidence:
+  measure: 中
+events:
+- task_completed
+- stuck_marked
+- stuck_resolved
+body:
+  problem:
+    scene: 一片 4 吋晶圓：直徑 100 mm、厚 525 μm。矽的密度 2.33 g/cm³、原子量 28.09 g/mol，一莫耳有 6.02 × 10²³ 個原子。
+    ask: 這片晶圓約有幾個矽原子？
+    vars:
+      D:
+        value: 100
+        unit: mm
+      t:
+        value: 525
+        unit: um
+      rho: &id001
+        value: 2.33
+        unit: g/cm**3
+        const: true
+      M: &id002
+        value: 28.09
+        unit: g/mol
+        const: true
+      NA: &id003
+        value: 6.02e+23
+        unit: 1/mol
+        const: true
+    calc: rho*pi*(D/2)**2*t/M*NA
+    unit: 個
+    tol: 0.03
+    answer: 2.059e+23
+  steps:
+  - 直徑先換成半徑，長度都換成公分（厚度的 μm 要換兩次單位：μm → mm → cm）
+  - 體積 = π × 半徑² × 厚度；質量 = 密度 × 體積
+  - 莫耳數 = 質量 ÷ 原子量，再乘上一莫耳的個數
+  example:
+    vars:
+      D:
+        value: 150
+        unit: mm
+      t:
+        value: 675
+        unit: um
+      rho: *id001
+      M: *id002
+      NA: *id003
+    calc: rho*pi*(D/2)**2*t/M*NA
+  errors:
+  - text: 直接拿質量乘 6.02 × 10²³，忘了先除以原子量
+    mis: M1
+  - text: 莫耳數寫成質量 × 原子量
+    mis: M2
+  - text: 525 μm 當成 0.525 cm，答案大了 10 倍
+    mis: M3
+  - text: 質量寫成體積 ÷ 密度
+    mis: M4
