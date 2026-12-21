@@ -78,3 +78,67 @@ body:
     mis: M1
   - text: 片電阻寫成電阻率乘上厚度
     mis: M3
+  problem_easy:
+    scene: 一層 N 型摻雜層：劑量 1 × 10¹³/cm²，磷分布在約 1 μm 深。遷移率用 1,200 cm²/(V·s)，電子電量 1.6 × 10⁻¹⁹ C。
+    ask: 這一層的片電阻約多少？
+    vars:
+      Phi:
+        value: 10000000000000.0
+        unit: 1/cm**2
+      t:
+        value: 1
+        unit: um
+      mu: *id001
+      q: *id002
+    calc: 1/(q*mu*(Phi/t)*t)
+    unit: Ω/□
+    answer: 521
+    tol: 0.03
+  problem_hard:
+    scene: 客戶要一層 N 型層：劑量 4.5 × 10¹²/cm²，退火後磷分布在約 0.35 μm 深。遷移率用 1,200 cm²/(V·s)，電子電量 1.6 × 10⁻¹⁹ C。
+    ask: 先算濃度和電阻率，再求這一層的片電阻約多少？
+    vars:
+      Phi:
+        value: 4500000000000.0
+        unit: 1/cm**2
+      t:
+        value: 0.35
+        unit: um
+      mu: *id001
+      q: *id002
+    calc: 1/(q*mu*(Phi/t)*t)
+    unit: Ω/□
+    answer: 1157
+    tol: 0.03
+steps:
+- part: example
+  quad: Q1
+  use: 練習
+  est_sec: 120
+  m:
+  - 低
+- part: errors
+  quad: Q2
+  use: 練習
+  est_sec: 60
+  m:
+  - 低
+  - 中
+- part: problem_easy
+  quad: Q3
+  use: 練習
+  est_sec: 150
+  m:
+  - 低
+- part: problem
+  quad: Q4
+  use: 練習
+  est_sec: 150
+  m:
+  - 中
+- part: problem_hard
+  quad: Q4
+  use: 練習
+  est_sec: 180
+  m:
+  - 高

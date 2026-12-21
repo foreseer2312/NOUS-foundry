@@ -105,6 +105,60 @@ body:
       checklist: '[{item, look_for}] 3–6 條；每條都判得出有沒有'
       signal: practice_only（作品只當練習訊號；程度仍看量測題）
 
+# 學習工具箱（四象限，2026-12-21 起；成熟度：假設，等模擬和實測校準）
+# 兩軸：passive（接收）／active（輸出）× 有引導／自己來 → Q1 看示範、Q2 自己看、Q3 跟著做、Q4 自己做。
+# 每一步標四個欄位：quad、use、est_sec、lp（lp 沒寫就是模組的主學習點）；m 段寫這一步預設在哪幾段出現（沒寫＝三段都出現）。
+# 引導層級（成功率抓 85%）在執行時由引擎調，不寫在這裡；驗收門檻的實際值在引擎，不寫進這個公開 repo。
+# 只檢查有 steps 的模組（其他單元還沒改造）。
+toolbox:
+  quads: {Q1: passive, Q2: passive, Q3: active, Q4: active}
+  module_use: 練習            # 模組裡的步驟只當練習，不更新 m（鐵律 2）；量測只在模組後接的量測題和驗收題
+  bands: [低, 中, 高]         # 低：m ≤ 0.4；高：m 達驗收門檻
+  segment_sec: 120            # 講解每段不超過 2 分鐘
+  unit_passive_pct: {低: 70, 中: 55, 高: 40}   # 整個單元（各模組按時間合計）的 passive 占比：m ≤ 0.4 為 70，達驗收門檻為 40，中段取中間
+  ratio_tol: 15               # 單元的 passive 占比和上面差超過 15 個百分點就提醒（T4）
+  passive_pct:                # 參考，不檢查：七型在各 m 段的 passive 時間占比（估計值；盤點表「模組類型改法」）
+    講解: {低: 75, 中: 50, 高: 0}
+    探索: {中: 80, 高: 85}    # 低 m 不主動推，驗收過後才開放
+    解題: {低: 60, 中: 20, 高: 0}
+    實驗操作: {低: 50, 中: 20, 高: 10}
+    製作／表達: {低: 40, 中: 15, 高: 5}
+    情境決策: {低: 50, 中: 20, 高: 10}
+    閱讀標記: {低: 50, 中: 30, 高: 30}
+  parts:                      # 有 steps 時，各型要補的段落
+    講解: [segments, transfer_easy, transfer_hard]
+    情境決策: [demo, scaffold]
+    閱讀標記: [demo, range_hints, long_text, long_keys]
+    解題: [problem_easy, problem_hard]
+    實驗操作: [goals]
+    探索: [guide]
+    製作／表達: []
+  notes:
+    steps: '[{part, quad, use, est_sec, m, lp}]：part 指到 body 的段落（可加序號，例 segments.0、segments.0.check）'
+    segments: '[{lines: [講稿句序號…], key: 中 m 也要看就寫 true, check: {ask, options, answer, distractors, hint}}]：每句講稿剛好在一段裡；每段後接一題有提示的確認題（Q3）'
+    transfer_easy: 低 m 用的遷移題（格式同 transfer）；transfer 給中 m，transfer_hard 給高 m
+    demo: '情境決策：示範決策 {scene, criteria: [判準…], choice, why}（Q1）；閱讀標記：示範標記一句 {text, span, why}（Q1，span 是 text 的原文）'
+    scaffold: '附判準步驟的決策 {scene, criteria: [{ask, options, answer, hint}…], options}（Q3）：先一步步判，再選做法'
+    range_hints: '[{key: 序號, within: 原文裡包住那處錯的一段}]（Q3：指出錯在哪一段）；每處 keys 一條'
+    long_text: 高 m 用的加長報告，不說有幾處錯；long_keys 格式同 keys
+    problem_easy: 低 m 用的易版、problem_hard 高 m 用的難版（格式同 problem；數字都要和 problem 不同）
+    goals: '[{ask, lock: [不能動的變數], read: 輸出名, min, max}]：有目標的任務；預設值時不能已經達標，掃描的刻度裡要調得到'
+    guide: '{text, places: [先看哪幾站]}（Q3，低 m 用）；places 要在 needs 裡'
+    checklist: '有 steps 時每條再加 pass、fail 兩句學生寫法的例子，給 AI 依檢核表逐項判對錯'
+  # 單元題卡 halls/<館>/modules/UNIT-<單元>.yaml：原型的單元題（內容在 content/<頁面>.json 快照）標用途，
+  # 再加每個學習點一題起點題（估這個學習點的 m 起點）。起點題和驗收題一樣是計分題，檔頭要有 label。
+  unit_roles:                 # 用途 → 象限、用法（照盤點表「用途」欄）
+    起點: {quad: Q4, use: 量測}       # 不提示
+    先猜: {quad: Q4, use: 先猜}       # 不計成功率
+    練習: {quad: Q4, use: 練習}       # 有分層提示；看了提示轉 Q3，成功率只算第一次作答
+    驗收: {quad: Q4, use: 量測}       # 隔天驗收，不提示
+    極限挑戰: {quad: Q4, use: 練習}
+    牆: {quad: Q4, use: 挑戰}         # 不提示
+  unit_lp_optional: [起點, 先猜, 極限挑戰, 牆]   # 原型的這幾種題不屬於單一學習點，可以不標 lp
+  unit_notes:
+    items: '[{from: 快照的題目路徑, role, lp, quad, use, est_sec}]：快照裡這個單元的每一題剛好標一次（變體 @v 不另標）'
+    start: '[{id: START-<館>-<學習點四碼>-<序>, lp, scene, ask, options, answer, distractors, est_sec}]：每個學習點剛好一題，誘答對到迷思，不和量測題、驗收版太像'
+
 # 隔天驗收版（計分題）：內部研發與測試階段和學習模組放在同一個資料夾，halls/<館>/modules/STD-<學習點>.yaml，
 # 檔頭 label 標明「計分題（隔天驗收版）」（S7）。要給使用者用之前再分開存放。
 std:
@@ -141,3 +195,11 @@ checks:
   S6: 亂猜兩題都對 ≤ 5%
   S7: 檔頭 label 標明計分題（和學習模組放在同一個資料夾）
   S8: 同一學習點的學習模組裡，出現計分題正解的帶單位數字（提醒；相似度抓不到的洩題）
+  T1: 工具箱步驟的四個欄位與 m 段（part 指得到段落、use 只能是練習）
+  T2: 各型要補的段落齊全、格式對
+  T3: 講解每段不超過 2 分鐘、確認題有提示
+  T4: 單元的 passive 時間占比落在 m 曲線附近（提醒）
+  T5: 實驗操作的目標任務調得到、預設值時還沒達標
+  U1: 單元題的用途標記：快照裡有這一題、用途對得上象限與用法、學習點屬於這個單元且和學習點卡的 proof 一致
+  U2: 快照裡這個單元的每一題都標到、只標一次
+  U3: 每個學習點剛好一題起點題，誘答對到迷思，不和量測題、驗收版太像

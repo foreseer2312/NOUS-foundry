@@ -101,3 +101,43 @@ body:
     answer: 5208.33
     tol: 0.01
   control_hint: 一次只動一個旋鈕：先固定厚度，只調劑量，再反過來。
+  goals:
+  - ask: 厚度鎖住不動，只調劑量，把片電阻調進 2,400 到 2,800 Ω/□
+    lock:
+    - t
+    read: Rs
+    min: 2400
+    max: 2800
+  - ask: 劑量鎖住不動，只調厚度，把濃度調到 1.5 × 10¹⁶/cm³ 以上；調好後看看片電阻變了沒
+    lock:
+    - Phi
+    read: N
+    min: 1.5e+16
+steps:
+- part: model
+  quad: Q2
+  use: 練習
+  est_sec: 90
+  m:
+  - 低
+  - 中
+- part: control_hint
+  quad: Q1
+  use: 練習
+  est_sec: 30
+  m:
+  - 低
+- part: tasks
+  quad: Q3
+  use: 練習
+  est_sec: 180
+  m:
+  - 低
+  - 中
+- part: goals
+  quad: Q4
+  use: 練習
+  est_sec: 180
+  m:
+  - 中
+  - 高

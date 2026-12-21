@@ -38,10 +38,45 @@ body:
   checklist:
   - item: 分清劑量是每平方公分、濃度是每立方公分
     look_for: 兩個單位，或「面積」「體積」各出現一次
+    pass: 劑量是每平方公分打進幾個磷，濃度是每立方公分裡有幾個磷
+    fail: 劑量就是濃度，只是換個說法
   - item: 說出缺的是那一層的厚度
     look_for: 提到「厚度」或「多深」
+    pass: 兩個差了一個長度，就是那一層磷有多厚
+    fail: 只說「單位不一樣」，沒說差的是什麼
   - item: 用這兩批的情況解釋差一倍
     look_for: 指出其中一批的磷層比較厚（或比較薄）
+    pass: 濃度高的那批，磷層大概只有另一批的一半厚
+    fail: 可能是機台不準，劑量其實不一樣
   - item: 沒有說成除以整片晶圓
     look_for: 沒有拿晶圓面積或直徑當分母
+    pass: 濃度約是劑量除以磷層的厚度
+    fail: 把劑量除以整片晶圓的面積，就是濃度
   signal: practice_only
+steps:
+- part: example
+  quad: Q1
+  use: 練習
+  est_sec: 90
+  m:
+  - 低
+- part: checklist
+  quad: Q2
+  use: 練習
+  est_sec: 90
+  m:
+  - 低
+  - 中
+- part: scaffold
+  quad: Q3
+  use: 練習
+  est_sec: 240
+  m:
+  - 低
+  - 中
+- part: prompt
+  quad: Q4
+  use: 練習
+  est_sec: 240
+  m:
+  - 高

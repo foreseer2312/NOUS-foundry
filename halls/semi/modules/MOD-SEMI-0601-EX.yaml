@@ -61,3 +61,108 @@ body:
     distractors:
       2: M2
       0: M1
+  segments:
+  - lines:
+    - 0
+    - 1
+    key: true
+    check:
+      ask: 劑量和濃度的單位，差了什麼？
+      options:
+      - 差了一個長度
+      - 差了一段時間
+      - 沒有差，只是寫法不同
+      answer: 0
+      hint: 把 /cm² 和 /cm³ 並排寫出來，多出來的是哪一個 cm？
+  - lines:
+    - 2
+    - 3
+    key: true
+    check:
+      ask: 劑量不變，磷層的厚度變成原來的三分之一，濃度會？
+      options:
+      - 不變
+      - 變成約三分之一
+      - 變成約三倍
+      answer: 2
+      hint: 厚度是在分子還是分母？
+  transfer_easy:
+    ask: 兩包各 100 克的鹽，一包倒進 1 公升的水，另一包倒進 2 公升的水。哪一杯比較鹹？
+    options:
+    - 一樣鹹：鹽一樣多
+    - 2 公升那杯：水多，裝得下的鹽多
+    - 1 公升那杯
+    answer: 2
+    distractors:
+      0: M1
+      1: M2
+  transfer_hard:
+    ask: A 片打了 2 × 10¹⁵/cm²，磷散在 1 μm 深；B 片打了 1 × 10¹⁵/cm²，磷擠在 0.25 μm 裡。哪一片的磷濃度高？
+    options:
+    - B 片，約是 A 片的兩倍
+    - A 片：劑量是 B 片的兩倍
+    - A 片：磷分布得比較深
+    answer: 0
+    distractors:
+      1: M1
+      2: M2
+steps:
+- part: predict
+  quad: Q4
+  use: 練習
+  est_sec: 30
+  m:
+  - 低
+  - 中
+  - 高
+- part: segments.0
+  quad: Q1
+  use: 練習
+  est_sec: 60
+  m:
+  - 低
+  - 中
+- part: segments.0.check
+  quad: Q3
+  use: 練習
+  est_sec: 30
+  m:
+  - 低
+- part: segments.1
+  quad: Q1
+  use: 練習
+  est_sec: 70
+  m:
+  - 低
+  - 中
+- part: segments.1.check
+  quad: Q3
+  use: 練習
+  est_sec: 30
+  m:
+  - 低
+- part: figure
+  quad: Q2
+  use: 練習
+  est_sec: 40
+  m:
+  - 低
+  - 中
+- part: transfer_easy
+  quad: Q4
+  use: 練習
+  est_sec: 40
+  m:
+  - 低
+- part: transfer
+  quad: Q4
+  use: 練習
+  est_sec: 40
+  m:
+  - 中
+- part: transfer_hard
+  quad: Q4
+  use: 練習
+  est_sec: 60
+  m:
+  - 高

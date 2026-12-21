@@ -1,0 +1,203 @@
+unit: u5
+label: 計分題（起點題）＋單元題用途標記：內部研發與測試階段和學習模組放在一起；上線給使用者前要分開存放
+note: 起草：Claude（A2 標用途、A3 出起點題）；成熟度：假設。原型單元題的內容在 content/semi_v3.json 快照，這裡只標用途；快照沒擷取到「修得正」（u5.fix）和「牆」（u5.frontier.q），要先補擷取再標。
+drafted: '2026-12-21'
+content: semi_v3
+start:
+- id: START-SEMI-0601-1
+  lp: LP-SEMI-0601
+  ask: 佈植機的劑量寫成 1 × 10¹⁵/cm²，指的是什麼？
+  options:
+  - 晶圓表面每平方公分，總共打進 10¹⁵ 個原子
+  - 佈植機每秒打進 10¹⁵ 個原子
+  - 矽裡每立方公分有 10¹⁵ 個原子
+  answer: 0
+  distractors:
+    1: M3
+    2: M1
+  est_sec: 30
+- id: START-SEMI-0602-1
+  lp: LP-SEMI-0602
+  scene: 兩片晶圓的磷層一樣厚，A 片打進去的磷是 B 片的兩倍。
+  ask: 哪一片的片電阻比較高？
+  options:
+  - 一樣：片電阻和磷的多少無關
+  - B 片
+  - A 片：磷多，擋住電子的原子也多
+  answer: 1
+  distractors:
+    2: M1
+    0: M2
+  est_sec: 30
+- id: START-SEMI-0603-1
+  lp: LP-SEMI-0603
+  ask: 一層摻雜層的電阻率是 ρ、厚度是 t，它的片電阻是？
+  options:
+  - ρ × t
+  - 1 ÷ (ρ × t)
+  - ρ ÷ t
+  answer: 2
+  distractors:
+    0: M3
+    1: 算錯
+  est_sec: 30
+- id: START-SEMI-0604-1
+  lp: LP-SEMI-0604
+  scene: 片電阻突然偏高，產線經理要你判斷先查哪一台機台。
+  ask: 要決定先查哪一台機台，最該先做的是？
+  options:
+  - 比對異常批和正常批各走過哪些機台
+  - 直接查佈植機：片電阻出問題一定是打磷那一站
+  - 查最後經過的那一站
+  answer: 0
+  distractors:
+    1: M2
+    2: M3
+  est_sec: 30
+- id: START-SEMI-0605-1
+  lp: LP-SEMI-0605
+  scene: 報告寫：「這一層的濃度沒變，只是做厚了一倍，所以片電阻也變成兩倍。」
+  ask: 這句話站得住嗎？
+  options:
+  - 站不住：片電阻和層的厚度無關
+  - 站不住：濃度不變、層變厚，片電阻會變小
+  - 站得住：層越厚，電子要走的路越長
+  answer: 1
+  distractors:
+    2: M4
+    0: 無關
+  est_sec: 30
+- id: START-SEMI-0606-1
+  lp: LP-SEMI-0606
+  scene: 一層摻雜層的片電阻量到比目標高 25%；厚度、退火都照舊，濃度也不高。
+  ask: 照這個讀數，摻雜量大約是目標的多少？
+  options:
+  - 目標的 75%
+  - 目標的 125%
+  - 目標的 80%
+  answer: 2
+  distractors:
+    0: M2
+    1: M1
+  est_sec: 30
+items:
+- from: u5.start
+  role: 起點
+  quad: Q4
+  use: 量測
+  est_sec: 20
+- from: u5.guess
+  role: 先猜
+  quad: Q4
+  use: 先猜
+  est_sec: 20
+- from: u5.see[0].gaps[0]
+  role: 練習
+  lp: LP-SEMI-0603
+  quad: Q4
+  use: 練習
+  est_sec: 30
+- from: u5.see[1].gaps[0]
+  role: 練習
+  lp: LP-SEMI-0602
+  quad: Q4
+  use: 練習
+  est_sec: 30
+- from: u5.num[0].gaps[0]
+  role: 練習
+  lp: LP-SEMI-0603
+  quad: Q4
+  use: 練習
+  est_sec: 30
+- from: u5.num[0].gaps[1]
+  role: 練習
+  lp: LP-SEMI-0603
+  quad: Q4
+  use: 練習
+  est_sec: 60
+- from: u5.num[1].gaps[0]
+  role: 練習
+  lp: LP-SEMI-0606
+  quad: Q4
+  use: 練習
+  est_sec: 45
+- from: u5.dec.gaps[0]
+  role: 練習
+  lp: LP-SEMI-0604
+  quad: Q4
+  use: 練習
+  est_sec: 45
+- from: u5.dec.gaps[1]
+  role: 練習
+  lp: LP-SEMI-0604
+  quad: Q4
+  use: 練習
+  est_sec: 40
+- from: u5.proof[0].items.A
+  role: 驗收
+  lp: LP-SEMI-0602
+  quad: Q4
+  use: 量測
+  est_sec: 30
+- from: u5.proof[0].items.B
+  role: 驗收
+  lp: LP-SEMI-0603
+  quad: Q4
+  use: 量測
+  est_sec: 60
+- from: u5.proof[0].items.C
+  role: 驗收
+  lp: LP-SEMI-0604
+  quad: Q4
+  use: 量測
+  est_sec: 45
+- from: u5.proof[0].items.D
+  role: 驗收
+  lp: LP-SEMI-0605
+  quad: Q4
+  use: 量測
+  est_sec: 45
+- from: u5.proof[1].items.A
+  role: 驗收
+  lp: LP-SEMI-0601
+  quad: Q4
+  use: 量測
+  est_sec: 30
+- from: u5.proof[1].items.B
+  role: 驗收
+  lp: LP-SEMI-0603
+  quad: Q4
+  use: 量測
+  est_sec: 60
+- from: u5.proof[1].items.C
+  role: 驗收
+  lp: LP-SEMI-0604
+  quad: Q4
+  use: 量測
+  est_sec: 45
+- from: u5.proof[1].items.D
+  role: 驗收
+  lp: LP-SEMI-0605
+  quad: Q4
+  use: 量測
+  est_sec: 45
+- from: u5.frontier.steps[0].gaps[0]
+  role: 極限挑戰
+  quad: Q4
+  use: 練習
+  est_sec: 45
+- from: u5.frontier.steps[1].gaps[0]
+  role: 極限挑戰
+  quad: Q4
+  use: 練習
+  est_sec: 60
+- from: u5.frontier.steps[2].gaps[0]
+  role: 極限挑戰
+  quad: Q4
+  use: 練習
+  est_sec: 45
+- from: u5.frontier.steps[3].gaps[0]
+  role: 極限挑戰
+  quad: Q4
+  use: 練習
+  est_sec: 30

@@ -61,3 +61,108 @@ body:
     distractors:
       2: M1
       1: M3
+  segments:
+  - lines:
+    - 0
+    - 1
+    key: true
+    check:
+      ask: 在這一層裡，真正帶著電流走的是什麼？
+      options:
+      - 磷原子本身
+      - 矽原子
+      - 磷放出來的電子
+      answer: 2
+      hint: 磷打進矽之後，多出了什麼會動的東西？
+  - lines:
+    - 2
+    - 3
+    key: true
+    check:
+      ask: 片電阻量到比目標低，摻雜量多半是？
+      options:
+      - 偏少
+      - 剛好，只是層太薄
+      - 偏多
+      answer: 2
+      hint: 片電阻和摻雜是同向走，還是反著走？
+  transfer_easy:
+    ask: 兩片的磷層一樣厚：A 片的片電阻 300 Ω/□，B 片 600 Ω/□。哪一片的磷比較多？
+    options:
+    - A 片
+    - B 片：磷多，擋住電子的多
+    - 一樣多：片電阻只看層有多厚
+    answer: 0
+    distractors:
+      1: M1
+      2: M3
+  transfer_hard:
+    ask: 一批的片電阻從 400 Ω/□ 降到 320 Ω/□，同一週磷層也從 0.6 μm 改成 0.5 μm。組長說：「層變薄，電子走的路短，片電阻就低了。」比較站得住的說法是？
+    options:
+    - 組長說得對：層變薄，片電阻本來就會變低
+    - 磷多半打少了：磷少，擋住電子的就少
+    - 磷多半打多了：劑量不變時，層變薄對片電阻影響不大
+    answer: 2
+    distractors:
+      0: M3
+      1: M1
+steps:
+- part: predict
+  quad: Q4
+  use: 練習
+  est_sec: 30
+  m:
+  - 低
+  - 中
+  - 高
+- part: segments.0
+  quad: Q1
+  use: 練習
+  est_sec: 60
+  m:
+  - 低
+  - 中
+- part: segments.0.check
+  quad: Q3
+  use: 練習
+  est_sec: 30
+  m:
+  - 低
+- part: segments.1
+  quad: Q1
+  use: 練習
+  est_sec: 60
+  m:
+  - 低
+  - 中
+- part: segments.1.check
+  quad: Q3
+  use: 練習
+  est_sec: 30
+  m:
+  - 低
+- part: figure
+  quad: Q2
+  use: 練習
+  est_sec: 40
+  m:
+  - 低
+  - 中
+- part: transfer_easy
+  quad: Q4
+  use: 練習
+  est_sec: 40
+  m:
+  - 低
+- part: transfer
+  quad: Q4
+  use: 練習
+  est_sec: 40
+  m:
+  - 中
+- part: transfer_hard
+  quad: Q4
+  use: 練習
+  est_sec: 60
+  m:
+  - 高

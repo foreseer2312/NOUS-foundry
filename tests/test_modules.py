@@ -315,3 +315,240 @@ def test_export_has_lab_table_and_solved_answers(root):
     assert all(isinstance(x, float) for row in b['table'].values() for x in row.values())
     assert d['modules']['MOD-SEMI-0301-SV']['body']['problem']['_answer'] > 0
     assert d['by_lp'][LP] and 'window.NOUS_MODS' in M.export_js('semi', root)
+
+
+# ---------- 學習工具箱（四象限）：steps 四欄位與各型要補的段落 ----------
+def tb_steps(*rows):
+    return [{'part': p, 'quad': q, 'use': '練習', 'est_sec': s, 'm': list(b)} for p, q, s, b in rows]
+
+
+def tb(t: str) -> dict:
+    """GOOD 的模組補上工具箱的段落與 steps（各型一個好例子）。"""
+    m = copy.deepcopy(GOOD[t])
+    b = m['body']
+    if t == '情境決策':
+        b['demo'] = {'scene': '手機充電板上的 LDO 把 5 V 降到 1.2 V、0.5 A，摸起來很燙。',
+                     'criteria': ['先算壓差乘電流是多少瓦', '再看封裝散得掉幾瓦'], 'choice': '改用切換式降壓',
+                     'why': '壓差 3.8 V 乘 0.5 A 約 1.9 W，小封裝散不掉'}
+        b['scaffold'] = {'scene': '藍牙耳機的 LDO 從 3.7 V 降到 1.8 V、電流 0.2 A，外殼發燙。',
+                         'criteria': [{'ask': '落在 LDO 上的電壓是多少？', 'options': ['1.8 V', '1.9 V', '3.7 V'], 'answer': 1, 'hint': '輸入減輸出'},
+                                      {'ask': '變成熱的功率大約？', 'options': ['0.04 W', '0.38 W', '0.74 W'], 'answer': 1, 'hint': '壓差乘電流'}],
+                         'options': [{'text': '改用切換式降壓', 'best': True}, {'text': '換高效率 LDO', 'mis': 'M1'},
+                                     {'text': '電流減半', 'consequence': '功能變差'}]}
+        m['steps'] = tb_steps(('demo', 'Q1', 90, '低'), ('scaffold', 'Q3', 120, '低'),
+                              ('scene', 'Q4', 120, '中高'), ('transfer', 'Q4', 90, '高'))
+    elif t == '講解':
+        chk = {'ask': '電晶體吃掉的是什麼？', 'options': ['電流', '電壓', '電阻'], 'answer': 1, 'hint': '進出的電流一樣嗎？'}
+        b['segments'] = [{'lines': [0], 'key': True, 'check': chk},
+                         {'lines': [1], 'check': {'ask': '晶圓厚還是薄？', 'options': ['很厚', '很薄', '看廠牌'], 'answer': 1, 'hint': '回頭看第二句'}}]
+        b['transfer_easy'] = {'ask': '手電筒的燈泡和電阻串在一起，流過兩者的電流哪個大？', 'options': ['燈泡', '一樣', '電阻'],
+                              'answer': 1, 'distractors': {0: 'M1', 2: '算錯'}}
+        b['transfer_hard'] = {'ask': '兩顆串聯的穩壓器從 12 V 一路降到 1 V，最後一顆送出 2 A，第一顆吃進多少電流？',
+                              'options': ['大約 2 A', '超過 20 A', '不到 0.2 A'], 'answer': 0, 'distractors': {1: '算錯', 2: 'M1'}}
+        m['steps'] = tb_steps(('predict', 'Q4', 30, '低中高'), ('segments.0', 'Q1', 100, '低中'), ('segments.0.check', 'Q3', 30, '低'),
+                              ('segments.1', 'Q1', 100, '低'), ('segments.1.check', 'Q3', 30, '低'),
+                              ('transfer_easy', 'Q4', 40, '低'), ('transfer', 'Q4', 40, '中'), ('transfer_hard', 'Q4', 40, '高'))
+    elif t == '閱讀標記':
+        b['demo'] = {'text': '報告：穩壓器把 9 V 降到 5 V，所以電流也少了四成。', 'span': '電流也少了四成', 'why': '串聯的電流不變'}
+        b['range_hints'] = [{'key': 0, 'within': '主管說：LDO 可以把電流變小'}, {'key': 1, 'within': '工程師回：電流不變，壓差變成熱'}]
+        b['long_text'] = '週報：LDO 可以把電流變小，所以效率很高。換成 buck 之後電流也變小。測得外殼 70 度，壓差變成熱。'
+        b['long_keys'] = [{'span': 'LDO 可以把電流變小', 'why': '迷思'}, {'span': '換成 buck 之後電流也變小', 'why': '輸入電流其實變小但原因不同'}]
+        m['steps'] = tb_steps(('demo', 'Q1', 60, '低'), ('range_hints', 'Q3', 120, '低'), ('text', 'Q4', 120, '中'), ('long_text', 'Q4', 180, '高'))
+    elif t == '解題':
+        v = lambda vin, vo, i: {'Vin': {'value': vin, 'unit': 'V'}, 'Vo': {'value': vo, 'unit': 'V'}, 'I': {'value': i, 'unit': 'A'}}
+        b['problem_easy'] = {'scene': 'LDO 把 4 V 降成 3 V，電流 1 A。', 'ask': '發熱多少 W？', 'vars': v(4, 3, 1),
+                             'calc': '(Vin - Vo) * I', 'unit': 'W', 'answer': 1}
+        b['problem_hard'] = {'scene': 'LDO 把 9 V 降成 1.8 V，電流 0.35 A。', 'ask': '發熱多少 W？', 'vars': v(9, 1.8, 0.35),
+                             'calc': '(Vin - Vo) * I', 'unit': 'W', 'answer': 2.52}
+        m['steps'] = tb_steps(('example', 'Q1', 90, '低'), ('problem_easy', 'Q3', 120, '低'), ('problem', 'Q4', 120, '中'), ('problem_hard', 'Q4', 150, '高'))
+    elif t == '實驗操作':
+        b['goals'] = [{'ask': '只動電流，把發熱調到 1 W 以上', 'lock': ['Vin'], 'read': 'P', 'min': 1, 'max': 5}]
+        m['steps'] = tb_steps(('model', 'Q2', 90, '低'), ('tasks', 'Q3', 120, '低中'), ('goals', 'Q4', 120, '中高'))
+    elif t == '探索':
+        b['guide'] = {'text': '先看電源輸入和電流表兩站', 'places': ['電源輸入', '電流表']}
+        m['steps'] = tb_steps(('guide', 'Q3', 30, '低'), ('places', 'Q2', 240, '低中高'), ('question', 'Q4', 60, '低中高'))
+    elif t == '製作／表達':
+        for c in b['checklist']:
+            c.update({'pass': f'有寫到{c["item"][2:]}', 'fail': '只寫了它很燙'})
+        m['steps'] = tb_steps(('example', 'Q1', 60, '低'), ('scaffold', 'Q3', 240, '低中'), ('prompt', 'Q4', 240, '高'))
+    return m
+
+
+def blocks(root, code):
+    return [f for f in M.check('semi', root) if f['code'] == code and f['level'] == 'block']
+
+
+@pytest.mark.parametrize('t', list(GOOD))
+def test_toolbox_module_of_each_type_passes(root, t):
+    write(root, tb(t))
+    assert [x for x in M.check('semi', root) if x['level'] == 'block'] == []
+
+
+@pytest.mark.parametrize('field,bad', [('quad', 'Q5'), ('use', '量測'), ('part', 'nope'), ('est_sec', 0), ('m', ['超高']),
+                                       ('lp', 'LP-SEMI-0101')])
+def test_step_fields_block(root, field, bad):
+    m = tb('情境決策')
+    m['steps'][0][field] = bad
+    write(root, m)
+    assert blocks(root, 'T1')
+
+
+@pytest.mark.parametrize('t,key', [('情境決策', 'scaffold'), ('講解', 'segments'), ('閱讀標記', 'long_text'),
+                                   ('解題', 'problem_hard'), ('實驗操作', 'goals'), ('探索', 'guide')])
+def test_toolbox_parts_required_when_steps(root, t, key):
+    m = tb(t)
+    del m['body'][key]
+    m['steps'] = [s for s in m['steps'] if not s['part'].startswith(key)]
+    write(root, m)
+    assert blocks(root, 'T2')
+
+
+def test_explain_segment_too_long_or_check_without_hint_blocks(root):
+    m = tb('講解')
+    m['steps'][1]['est_sec'] = 150
+    write(root, m)
+    assert blocks(root, 'T3')
+    m = tb('講解')
+    del m['body']['segments'][1]['check']['hint']
+    write(root, m)
+    assert blocks(root, 'T3')
+    m = tb('講解')
+    m['body']['segments'][1]['lines'] = []          # 第二句講稿不在任何一段
+    write(root, m)
+    assert blocks(root, 'T2')
+
+
+def test_scaffold_and_versions_are_checked(root):
+    m = tb('情境決策')
+    m['body']['scaffold']['options'][1]['best'] = True
+    write(root, m)
+    assert blocks(root, 'T2')
+    m = tb('閱讀標記')
+    m['body']['range_hints'][0]['within'] = '工程師回：電流不變'     # 沒包住第 0 處錯
+    write(root, m)
+    assert blocks(root, 'T2')
+    m = tb('解題')
+    m['body']['problem_easy']['answer'] = 3
+    write(root, m)
+    assert blocks(root, 'T2')
+    m = tb('探索')
+    m['body']['guide']['places'] = ['輸出端']                     # 不在 needs
+    write(root, m)
+    assert blocks(root, 'T2')
+    m = tb('製作／表達')
+    del m['body']['checklist'][0]['fail']
+    write(root, m)
+    assert blocks(root, 'T2')
+
+
+def test_lab_goal_must_be_reachable_and_not_met_at_default(root):
+    m = tb('實驗操作')
+    m['body']['goals'][0].update(min=50, max=60)                 # 刻度裡調不到
+    write(root, m)
+    assert blocks(root, 'T5')
+    m = tb('實驗操作')
+    m['body']['goals'][0].update(min=0, max=1)                   # 預設值（0.17 W）就已達標
+    write(root, m)
+    assert blocks(root, 'T5')
+
+
+def test_unit_passive_share_far_from_curve_warns(root):
+    write(root, tb('情境決策'))                                  # 低 m 只有 43% passive，曲線要 70%
+    assert any(f['code'] == 'T4' and f['level'] == 'warn' for f in M.check('semi', root))
+
+
+def test_new_parts_go_into_blind_solve_and_export_fills_lp(root):
+    write(root, tb('解題'))
+    ids = {it['id'] for it in M.solve_items('semi', root)}
+    assert {'MOD-SEMI-0301-SV#problem_easy', 'MOD-SEMI-0301-SV#problem_hard'} <= ids
+    st = M.export('semi', root)['modules']['MOD-SEMI-0301-SV']['steps']
+    assert all(s['lp'] == LP for s in st)
+
+
+# ---------- 單元題卡（UNIT-<單元>）：原型單元題的用途標記＋每個學習點一題起點題 ----------
+U5 = ['LP-SEMI-0601', 'LP-SEMI-0602', 'LP-SEMI-0603', 'LP-SEMI-0604', 'LP-SEMI-0605', 'LP-SEMI-0606']
+
+
+def unit_root(root):
+    """快照放兩題 u5 的原型題（一題驗收、一題練習），單元題卡標好、每個學習點一題起點題。"""
+    import json
+    c = root / 'halls' / 'semi' / 'content'
+    c.mkdir(parents=True, exist_ok=True)
+    items = [{'path': 'u5.proof[1].items.A', 'stem': '同樣的劑量，分布得深，濃度？'},
+             {'path': 'u5.see[1].gaps[0]', 'stem': '片電阻偏高，摻雜怎麼了？'},
+             {'path': 'u5.frontier.steps[0].gaps[0]@v1', 'stem': '變體不另標'}]
+    (c / 'semi_v3.json').write_text(json.dumps({'items': items}, ensure_ascii=False), encoding='utf-8')
+    start = [{'id': f'START-SEMI-{lid[-4:]}-1', 'lp': lid, 'ask': f'起點題 {i}：第 {i} 種完全不一樣的問法，和量測題不像',
+              'options': ['對', '錯', '看情況'], 'answer': 0, 'distractors': {1: 'M1', 2: 'M2'}, 'est_sec': 30}
+             for i, lid in enumerate(U5)]
+    u = {'unit': 'u5', 'label': '計分題（起點題）', 'content': 'semi_v3', 'start': start,
+         'items': [{'from': 'u5.proof[1].items.A', 'role': '驗收', 'lp': 'LP-SEMI-0601', 'quad': 'Q4', 'use': '量測', 'est_sec': 40},
+                   {'from': 'u5.see[1].gaps[0]', 'role': '練習', 'lp': 'LP-SEMI-0602', 'quad': 'Q4', 'use': '練習', 'est_sec': 40}]}
+    d = root / 'halls' / 'semi' / 'modules'
+    d.mkdir(parents=True, exist_ok=True)
+    yamlio.write(d / 'UNIT-u5.yaml', u)
+    return u
+
+
+def write_unit(root, u):
+    yamlio.write(root / 'halls' / 'semi' / 'modules' / 'UNIT-u5.yaml', u)
+
+
+def test_unit_card_good_passes_and_start_items_go_into_blind_solve(root):
+    unit_root(root)
+    assert [f for f in M.check('semi', root) if f['code'].startswith('U')] == []
+    ids = {it['id'] for it in M.solve_items('semi', root, only=['0601'])}
+    assert 'START-SEMI-0601-1' in ids
+
+
+@pytest.mark.parametrize('field,bad', [('from', 'u5.nope'), ('role', '暖身'), ('use', '練習'), ('quad', 'Q3'),
+                                       ('est_sec', 0), ('lp', 'LP-SEMI-0101'), ('lp', 'LP-SEMI-0603')])
+def test_unit_item_tags_block(root, field, bad):
+    u = unit_root(root)
+    u['items'][0][field] = bad                                   # 0601 的驗收題：lp 要和學習點卡的 proof 一致
+    write_unit(root, u)
+    assert blocks(root, 'U1')
+
+
+def test_unit_item_without_lp_blocks_unless_role_allows(root):
+    u = unit_root(root)
+    del u['items'][1]['lp']
+    write_unit(root, u)
+    assert blocks(root, 'U1')
+    u['items'][1].update(role='先猜', use='先猜')
+    write_unit(root, u)
+    assert not blocks(root, 'U1')
+
+
+def test_every_prototype_item_of_the_unit_is_tagged_once(root):
+    u = unit_root(root)
+    u['items'].pop()
+    write_unit(root, u)
+    assert blocks(root, 'U2')
+    u = unit_root(root)
+    u['items'].append(dict(u['items'][0]))
+    write_unit(root, u)
+    assert blocks(root, 'U2')
+
+
+def test_start_items_one_per_lp_with_mapped_distractors(root):
+    u = unit_root(root)
+    u['start'].pop()                                             # 0606 沒有起點題
+    write_unit(root, u)
+    assert blocks(root, 'U3')
+    u = unit_root(root)
+    u['start'][0]['distractors'] = {1: 'M9', 2: 'M2'}            # M9 不在學習點的迷思裡
+    write_unit(root, u)
+    assert blocks(root, 'U3')
+    u = unit_root(root)
+    lp = __import__('foundry.graph', fromlist=['lps']).lps('semi', root)['LP-SEMI-0601']
+    u['start'][0]['ask'] = lp['measure'][0]['ask']               # 和量測題一樣：起點題會洩題
+    write_unit(root, u)
+    assert blocks(root, 'U3')
+
+
+def test_unit_card_without_scoring_label_blocks(root):
+    u = unit_root(root)
+    del u['label']
+    write_unit(root, u)
+    assert blocks(root, 'U1')

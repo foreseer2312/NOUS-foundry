@@ -54,3 +54,32 @@ body:
     distractors:
       1: M1
       0: M3
+  guide:
+    text: 先到量測室看是哪幾批偏低，再到佈植區和退火區，對照偏低的批和正常的批各走過哪一台。
+    places:
+    - 量測室
+    - 佈植區
+    - 退火區
+steps:
+- part: guide
+  quad: Q3
+  use: 練習
+  est_sec: 30
+  m:
+  - 低
+- part: places
+  quad: Q2
+  use: 練習
+  est_sec: 240
+  m:
+  - 低
+  - 中
+  - 高
+- part: question
+  quad: Q4
+  use: 練習
+  est_sec: 60
+  m:
+  - 低
+  - 中
+  - 高

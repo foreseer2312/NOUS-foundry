@@ -67,3 +67,63 @@ body:
     mis: M3
   - text: 把片電阻的倍數直接當成摻雜量的倍數，以為打多了
     mis: M1
+  problem_easy:
+    scene: 一層 P 型電阻層，設計的片電阻是 400 Ω/□，這批量到 800 Ω/□。層厚、圖形和退火都沒變，遷移率當成不變。
+    ask: 和設計比，這批的摻雜量短少了約百分之幾？
+    vars:
+      r0:
+        value: 400
+        unit: Ω
+      r1:
+        value: 800
+        unit: Ω
+    calc: 1 - r0/r1
+    unit: '%'
+    answer: 50
+    tol: 0.02
+  problem_hard:
+    scene: 一批感測電阻的設計片電阻是 350 Ω/□，抽量五片平均 434 Ω/□。層厚、圖形和退火都查過沒變；濃度不高，遷移率可以當成不變。
+    ask: 和設計比，這批真正打進去的摻雜量短少了約百分之幾（算到小數一位）？
+    vars:
+      r0:
+        value: 350
+        unit: Ω
+      r1:
+        value: 434
+        unit: Ω
+    calc: 1 - r0/r1
+    unit: '%'
+    answer: 19.4
+    tol: 0.02
+steps:
+- part: example
+  quad: Q1
+  use: 練習
+  est_sec: 120
+  m:
+  - 低
+- part: errors
+  quad: Q2
+  use: 練習
+  est_sec: 60
+  m:
+  - 低
+  - 中
+- part: problem_easy
+  quad: Q3
+  use: 練習
+  est_sec: 150
+  m:
+  - 低
+- part: problem
+  quad: Q4
+  use: 練習
+  est_sec: 150
+  m:
+  - 中
+- part: problem_hard
+  quad: Q4
+  use: 練習
+  est_sec: 180
+  m:
+  - 高
