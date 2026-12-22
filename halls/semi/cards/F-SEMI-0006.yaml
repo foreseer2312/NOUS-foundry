@@ -15,4 +15,7 @@ forbidden:
 - 顆原子
 used_in:
 - g17
+- u0.v4.wall
+- u0.v4.0101.case
+- u0.v4.0104.case
 imported_from: 半導體｜事實卡表與依賴表（試跑 2026-12-12）／事實卡（2026-12-12）

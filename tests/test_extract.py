@@ -1,11 +1,10 @@
 """抽取：Git 裡的內容快照要和頁面原始檔重抽的結果一致（改了頁面卻忘了重抽，CI 會擋）。需要 Node 版 Playwright。"""
-import hashlib
 import json
 import shutil
 
 import pytest
 
-from foundry.extract import MissingPrivate, extract_page, split_by_hall
+from foundry.extract import MissingPrivate, extract_spec, source_sha, split_by_hall
 from foundry.model import ROOT, load_config
 
 pytestmark = pytest.mark.skipif(shutil.which('node') is None, reason='沒有 node')
@@ -16,10 +15,10 @@ CFG = load_config()
 def test_snapshot_matches_source(page):
     spec = CFG['pages'][page]
     try:
-        data = extract_page(ROOT / spec['file'], spec.get('proto_dir', ''))
+        data = extract_spec(ROOT, spec)
     except MissingPrivate as e:
         # 公開 repo 沒有私有檔（學習引擎、驗收題），重抽不了：至少核對內容快照是從這一份頁面原始檔抽的
-        sha = hashlib.sha256((ROOT / spec['file']).read_bytes()).hexdigest()
+        sha = source_sha(ROOT / spec['file'], spec)
         halls = spec['split'].values() if 'split' in spec else [spec['hall']]
         for hall in halls:
             f = ROOT / 'halls' / hall / 'content' / f'{page}.json'

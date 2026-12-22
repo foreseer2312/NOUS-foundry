@@ -88,6 +88,29 @@ def extract_page(html: Path, proto_dir: str = '') -> dict:
     return out
 
 
+def station_files(html: Path) -> list[Path]:
+    """V4 的題庫檔：內容由這幾個檔決定，指紋也只看這幾個檔。"""
+    d = html.parent
+    return [d / 'items.js', *sorted((d / 'st').glob('u*.js'), key=lambda p: int(re.sub(r'\D', '', p.stem)))]
+
+
+def source_sha(src: Path, spec: dict) -> str:
+    files = station_files(src) if spec.get('kind') == 'stations' else [src]
+    return hashlib.sha256(b''.join(f.read_bytes() for f in files)).hexdigest()
+
+
+def extract_stations(html: Path) -> dict:
+    """V4：不開瀏覽器，直接用 node 讀題庫檔攤平。"""
+    import subprocess
+    res = subprocess.run(['node', str(HERE / 'extract_stations.js'), str(html.parent)], capture_output=True, text=True, check=True)
+    return dict(json.loads(res.stdout), sha256=source_sha(html, {'kind': 'stations'}))
+
+
+def extract_spec(root: Path, spec: dict) -> dict:
+    src = root / spec['file']
+    return extract_stations(src) if spec.get('kind') == 'stations' else extract_page(src, spec.get('proto_dir', ''))
+
+
 def split_by_hall(out: dict, page: str, halls: dict[str, str]) -> dict[str, dict]:
     """開場頁的每日一猜一題一館、阿光的牆歸半導體館；hall 代號（semi、qc…）對應到 repo 的館名。"""
     res: dict[str, dict] = {}
@@ -119,7 +142,7 @@ def extract_all(root: Path, only: list[str] | None = None) -> list[tuple[str, st
         if only and page not in only:
             continue
         src = root / spec['file']
-        data = extract_page(src, spec.get('proto_dir', ''))
+        data = extract_spec(root, spec)
         if data.get('errors'):
             raise RuntimeError(f'{page} 抽取有錯：{data["errors"][:3]}')
         if 'split' in spec:

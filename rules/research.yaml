@@ -27,7 +27,8 @@ strong_verbs: [證明, 寫下, 發明, 率先, 首次, 首度, 最早, 第一個
 # C1：選項等長（全形 1、英數 0.5）
 options_max_width_diff: 1
 # V2 全題檢查第 6 項：公式卡（G1）長短本來就不一；判斷表格（GJ）的選項是做法名稱
-options_exempt_types: [G1, GJ]
+# V4M（V4 的找錯題）的「選項」是紀錄裡的一句一句話，不是選項
+options_exempt_types: [G1, GJ, V4M]
 
 # C5：題目裡的數字要對得到事實卡。這些數字不必有卡
 c5_ignore:

@@ -119,6 +119,22 @@ def cmd_recheck(args):
     from . import recheck, triage
     from .gate import today
     h = load_hall(args.hall)
+    if args.page:   # V4 工作站：盲答包＋內容核對包
+        from collections import Counter
+        from . import stations
+        d = Path(args.dir) if args.dir else ROOT / 'recheck' / h.key / f'{today().isoformat()}-{args.page}'
+        if not (d / 'key.json').exists():
+            only = args.only.split(',') if args.only else None   # 修題之後只重問改過的
+            n = stations.export(h, args.page, d, **({'n_blind': 2, 'n_text': 2, 'only': only} if only else {}))
+            print(f'盲答 {n["blind"]} 題、內容核對 {n["text"]} 塊，存到 {d}；答完再跑一次同一個指令判讀')
+            return
+        r = stations.judge(d)
+        print('盲答', dict(Counter(x['result'] for x in r['blind'])), '｜內容核對', dict(Counter(x['verdict'] for x in r['text'])))
+        for x in r['blind']:
+            if x['result'] in ('differ', 'flag'):
+                print(f'  {x["result"]} {x["id"]}：{x["why"]}' + (f'｜{x["flag"]}' if x['flag'] else ''))
+        _write_json(str(d / 'judged.json'), r)
+        return
     if args.retry:
         n, left = recheck.retry(Path(args.retry))
         print(f'重送 {n} 包失敗的，還剩 {left} 包沒拿到回覆' + ('（再跑一次 --retry，或隔天額度重置後再補）' if left else ''))
@@ -632,7 +648,8 @@ def main(argv=None):
     s.add_argument('--issue', help='待辦寫到哪個檔（可用 {hall}）'); s.add_argument('--arxiv', action='store_true'); s.set_defaults(fn=cmd_due)
     s = sub.add_parser('recheck', help='獨立重查'); s.add_argument('hall'); s.add_argument('--provider', choices=['gemini', 'manual'])
     s.add_argument('--blind-all', action='store_true'); s.add_argument('--judge', help='判讀重查結果 JSONL'); s.add_argument('--save', action='store_true')
-    s.add_argument('--retry', help='只重送這個結果檔裡失敗的包（例如免費額度回 429）'); s.set_defaults(fn=cmd_recheck)
+    s.add_argument('--retry', help='只重送這個結果檔裡失敗的包（例如免費額度回 429）')
+    s.add_argument('--page', help='V4 工作站的頁（fab_v4）：第一次匯出盲答包與內容核對包，答完再跑就判讀'); s.add_argument('--dir'); s.add_argument('--only', help='配合 --page：只匯出這幾題（路徑，逗號分隔）'); s.set_defaults(fn=cmd_recheck)
     s = sub.add_parser('decide', help='決策卡'); s.add_argument('action', choices=['build', 'import']); s.add_argument('file', nargs='?'); s.add_argument('--hall'); s.set_defaults(fn=cmd_decide)
     s = sub.add_parser('quality', help='學習品質：程式檢查、A3 審查、精進單'); s.add_argument('action', choices=['check', 'review', 'import', 'refine', 'judge', 'close'])
     s.add_argument('hall', nargs='?'); s.add_argument('file', nargs='?'); s.add_argument('--provider', choices=['gemini', 'manual'])

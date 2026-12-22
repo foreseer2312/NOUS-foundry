@@ -351,6 +351,33 @@ python -m foundry module solve semi --file answers.json   # 對答案：一致�
   S8 提醒：同一學習點的學習模組裡出現計分題正解的帶單位數字。`module solve --only 0101,0102` 只取指定學習點出盲解包。
 - **匯出給原型**：`python -m foundry module export semi` 把整館模組寫成 `dist/modules/semi.js`（`window.NOUS_MODS`）；實驗操作附上預先算好的結果表（`_lab`），解題附上答案（`_answer`），原型不用自己算式子。
 
+## Fab V4 工作站：登記、必過檢查、盲答（2026-12-22）
+
+V4 的題目寫在 `sources/prototypes/fab_v4/`（序章 `items.js`、九站 `st/u*.js`）。先前只過了頁面自己的檢查，這一輪起登記進 Foundry，照其他頁一樣走。
+
+```bash
+python -m foundry extract fab_v4                      # 攤平成 halls/semi/content/fab_v4.json：每題兩組數字各算一題
+python -m foundry gate --hall semi                    # 必過檢查
+python -m foundry recheck semi --page fab_v4 --dir D  # D 沒有 key.json：匯出 4 本盲答＋5 本內容核對；有：判讀，寫 judged.json
+python -m foundry recheck semi --page fab_v4 --dir D --only u4.v4.0504.prac[4]   # 修題之後只重問這幾題
+```
+
+- 五種題型對應：pick→G4（選項全是算式→G1）、num→G2、dnum→V4D、tier→V4T、mark→V4M。
+- 盲答：選項打亂；重查者拿不到正解，也看不到講解；數值題要交算式，由程式算出來再比。給重查者之前，把 `key.json` 移到別處。同一題的兩組數字放在不同本。
+- V4 還在內測，不凍結、不收進正式版。
+
+**第一輪結果。** 重查由另一個 Claude 型號做（和起草的不是同一個型號，但同一家），Gemini 恢復後重做。
+
+| 項目 | 結果 |
+|---|---|
+| 登記 | 614 題（495 題＋119 份第二組數字）、4,663 段文字 |
+| 必過檢查 | 第一次擋 1（事實卡禁用寫法），約 100 個選項長短不齊；改完擋 0 |
+| 算式重算 | 半導體館 744 條，算錯 0 |
+| 盲答 | 614 題，1 題和頁面不同（0504 找錯題：把「半間距是週期的一半」標成錯，這句照定義是對的）；14 題答案一致但指出題幹不清楚 |
+| 內容核對 | 51 塊，「錯」0、「不精確」4（3 處和上面同一個說法、1 處把 ASML 的兩件事併成一句），其他是小事 |
+| 修正 | 27 題（16 題動到題幹、選項或條件）＋講解與牆 |
+| 修後重查 | 動到的 15 題重新盲答、相關 21 塊重新核對：答案全部一致，「錯」「不精確」都是 0（0701 第二題驗收只補「密封面」三個字，沒有重答） |
+
 ## 名詞與內容正本（2026-12-19 起）
 
 - **名詞**照《NOUS Foundry 命名規範 v1》：卡、庫、包（交付包、作業包）、規範、規則、清單、單、訊息、紀錄（學生的）、日誌（Foundry 自己的）。

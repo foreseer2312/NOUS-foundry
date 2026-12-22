@@ -65,6 +65,11 @@ def kind_of(path: str) -> str:
     rest = p.split('.', 1)[1] if '.' in p else ''
     if re.match(r'g\d+', p):
         return 'daily'
+    if rest.startswith('v4.') or p.startswith('p4.'):   # V4 的工作站與序章
+        k = re.sub(r'\[\d+\]$', '', rest.split('.')[2]) if re.match(r'v4\.\d{4}\.', rest) else rest.replace('v4.', '', 1)
+        if k.startswith('wall.') and not k.startswith('wall.item'):
+            return 'challenge'
+        return {'proof': 'proof', 'case': 'case'}.get(k.split('.')[0], 'lesson')
     table = [
         (r'^role\.', 'work'), (r'^field$', 'field'), (r'^research$', 'research'),
         (r'^frontier\.hero', 'bio'), (r'^frontier\.(hook|name|intro|why)', 'challenge'),
@@ -120,6 +125,7 @@ class Item:
     why: str = ''
     sci: bool = False          # 數值題用「□ × 10^□」兩格輸入
     tol: float | None = None   # 另設的容許誤差（None＝頁面預設）
+    more: dict = field(default_factory=dict)   # V4：數值＋判斷的 choice、選項＋理由的 reasons 與 reason
 
     @property
     def unit(self) -> str:
@@ -175,7 +181,7 @@ def load_hall(key: str, root: Path = ROOT) -> Hall:
         h.pages[page] = {k: v for k, v in d.items() if k not in ('segments', 'items', 'params')}
         h.segments += [Segment(s['path'], s['text'], page, key) for s in d['segments']]
         h.items += [Item(i['path'], i.get('type', ''), i.get('stem', ''), i.get('options', []), i.get('answer'),
-                         page, key, i.get('unit', ''), i.get('why', ''), bool(i.get('sci')), i.get('tol')) for i in d['items']]
+                         page, key, i.get('unit', ''), i.get('why', ''), bool(i.get('sci')), i.get('tol'), i.get('more') or {}) for i in d['items']]
         h.params += [dict(p, page=page) for p in d.get('params', [])]
     h.teaching = _yaml(hroot / 'teaching.yaml', []) or []
     h.formulas = _yaml(hroot / 'formulas.yaml', []) or []
