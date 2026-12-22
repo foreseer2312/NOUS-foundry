@@ -73,3 +73,12 @@ dialog{border:3px solid var(--ink);border-radius:20px;background:var(--bg);color
 @media(max-width:380px){.box{grid-template-columns:72px minmax(0,1fr)}.box img{width:72px;height:72px}.box p{font-size:17.5px}.st{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .scene.low{max-height:22vh}.scene.low img{object-position:50% 60%}@media(min-width:1000px){.wide .scene.low{max-height:none}}
+
+/* 工作站 */
+.tx{font-size:17.5px;line-height:1.85;margin:12px 0}.q2{font-weight:700;margin:14px 0 0}.q3{font-weight:500}.yr{display:block;font-size:14px;font-weight:500;color:var(--muted)}
+.tw{overflow-x:auto;margin:12px 0}.ft{background:var(--paper);border:2px solid var(--line);font-size:15.5px}.ft th{text-align:left;font-size:14px;padding:8px 12px;background:#efe8d8}.ft td{padding:8px 12px;border-top:1px solid var(--line)}.ft td:last-child{text-align:left;font-weight:700}
+.aid{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:10px 16px;margin:10px 0}.aid summary{font-weight:700;cursor:pointer;min-height:32px}.aid .eg{border:0;padding:0;margin:4px 0}.aid ol{margin:6px 0;padding-left:22px}.aid.st2{border-color:var(--blue);background:var(--blue-bg)}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0}.outs div{background:var(--bg);border-radius:10px;padding:6px 12px}.outs span{display:block;font-size:14px;color:var(--muted)}.outs b{font-size:20px}
+.tasks{display:grid;gap:8px;margin:14px 0}.task{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;border:2px solid var(--line);border-radius:14px;background:var(--paper);padding:10px 14px;min-height:58px}.task small{font-size:13.5px;color:var(--muted);font-weight:700}.task span{font-size:13.5px;color:var(--muted)}.task.on{border-color:var(--teal)}.task.ct{background:var(--amber-bg);border-color:#a87a1c}
+.st:disabled{opacity:.6;cursor:default}
+.hd{display:flex;align-items:center;gap:10px}.hd img{width:46px;height:46px}
