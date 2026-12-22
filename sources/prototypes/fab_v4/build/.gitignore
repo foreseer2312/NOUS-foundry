@@ -1,0 +1,5 @@
+# build/art.js、sound.py 可以重新產生
+png/
+frames/
+sound.wav
+*.log

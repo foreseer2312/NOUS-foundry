@@ -1,0 +1,115 @@
+/* 序章 Go To Fab｜題庫 v4（2026-12-22）
+   每題標：lp 學習點、quad 象限（Q1 看示範 Q2 自己看 Q3 跟著做 Q4 自己做）、use 用途、est 預估秒數。
+   use：predict＝先猜（不計分）；practice＝練習（可提示、不更新程度）；start＝第一次不看提示的作答，拿來估 m 起點；proof＝隔天驗收（計分題）。
+   mis：選項序號 → 學習點卡上的迷思代號；「算錯」「無關」照 R-module-distractor-map。
+   calc：答案由 build/check.js 重算。原型階段答案放在前端；上線時 start、proof 的答案要移到後端。 */
+const K1 = 0.3;   // 教學值；實務範圍見 F-SEMI-0043
+const ITEMS = {
+  /* ── 門 A ── */
+  a_mask: { lp: 'LP-SEMI-0501', quad: 'Q4', use: 'predict', est: 25, type: 'pick',
+    q: '上一代每 130 nm 排一條線，這次每 90 nm 一條。線變密，穿過光罩的光會怎麼走？',
+    opts: ['散得更斜', '走得更直', '方向不變'], ans: 0, mis: { 1: 'M2', 2: 'M3' },
+    why: '光是波，穿過一排細縫會往兩旁散開。縫排得越密，散得越斜。' },
+  a_focus: { lp: null, gap: '焦距與製程裕度：圖譜還沒有這個學習點', quad: 'Q4', use: 'predict', est: 20, type: 'pick',
+    q: '機台的焦距偏了一點點。上一代的粗線和這次的細線，哪一種先糊掉？',
+    opts: ['粗線先糊', '細線先糊', '一起糊掉'], ans: 1, mis: { 0: '無關', 2: '無關' },
+    why: '線越細，能容忍的偏差越小。同樣偏一點，粗線還看得清楚，細線已經連成一片。' },
+  a_layer: { lp: null, also: ['LP-SEMI-0903'], gap: '從分層數據找出壞在哪一層：圖譜還沒有這個學習點', quad: 'Q4', use: 'predict', est: 20, type: 'pick',
+    q: '200 顆壞掉的晶片，照「壞在哪一層」分開數。你猜會怎麼分布？',
+    opts: ['每層都差不多', '集中在某一層', '越上層壞越多'], ans: 1, mis: { 0: '無關', 2: '無關' },
+    why: '機台整台出問題，通常好幾層一起壞。集中在一層，就要問那一層有什麼不一樣。' },
+  a_share: { lp: null, also: ['LP-SEMI-0903'], quad: 'Q3', use: 'practice', est: 25, type: 'num', data: { bad: 180, all: 200 },
+    q: '200 顆裡有 180 顆壞在線寬 45 nm 那一層。占百分之幾？', unit: '%', calc: d => d.bad / d.all * 100, tol: 0.01,
+    hints: ['先想：180 是全部的幾分之幾？', '180 除以 200，再換成百分比。'], why: '180 ÷ 200 ＝ 90%。十顆壞的，九顆壞在同一層。' },
+  a_deduce: { lp: 'LP-SEMI-0503', quad: 'Q4', use: 'practice', est: 40, type: 'pick',
+    q: '哪一個解釋，和你手上的線索都對得上？',
+    opts: ['機台有零件壞了', '曝光的光不夠亮', '線太靠近光的極限'], ans: 2, mis: { 0: '無關', 1: 'M1' },
+    against: { 0: '零件壞了，粗的線也該出事。可是同一台機器印的粗線都好好的。', 1: '光不夠亮，粗線細線都會受影響，不會只挑最細的。' },
+    why: '同一台機器，粗的線都印得好，只有最細的線會壞。線越細，越靠近光能印的極限，一點點偏差就過不了。' },
+  a_guess: { lp: 'LP-SEMI-0502', quad: 'Q4', use: 'predict', est: 20, type: 'pick',
+    q: '3 號機用的光，波長是 193 nm。這次的線寬只有 45 nm。印得出來嗎？',
+    opts: ['印不出來，線比光還細', '勉強印得出來', '很輕鬆，還有餘裕'], ans: 1, mis: { 0: '無關', 2: '無關' }, late: true },
+  a_example: { lp: 'LP-SEMI-0502', quad: 'Q1', use: 'practice', est: 45, type: 'example', data: { lam: 248, NA: 0.8, k1: K1 }, calc: d => d.k1 * d.lam / d.NA },
+  a_s1: { lp: 'LP-SEMI-0502', quad: 'Q3', use: 'practice', est: 25, type: 'pick', data: { lam: 193, NA: 1.35, k1: K1 },
+    q: '換成 3 號機：波長 193 nm，NA 1.35。式子怎麼排？',
+    opts: ['0.3 × 193 × 1.35', '193 ÷ 1.35', '0.3 × 193 ÷ 1.35'], ans: 2, mis: { 0: 'M1', 1: 'M2' },
+    hints: ['NA 越大，鏡頭收的光越多。線應該印得更細還是更粗？', '想讓 NA 越大、線越細，NA 要放在除號後面。0.3 也別漏掉。'],
+    why: 'NA 在除號後面：鏡頭收得越多，能印的線越細。' },
+  a_s2: { lp: 'LP-SEMI-0502', quad: 'Q3', use: 'practice', est: 25, type: 'num', data: { lam: 193, k1: K1 }, q: '先算前半：0.3 × 193 ＝ ？', unit: 'nm', calc: d => d.k1 * d.lam, tol: 0.01,
+    hints: ['193 的十分之三，大約比 60 小一點。', '193 × 3，再除以 10。'], why: '0.3 × 193 ＝ 57.9。' },
+  a_s3: { lp: 'LP-SEMI-0502', quad: 'Q3', use: 'practice', est: 30, type: 'num', data: { lam: 193, NA: 1.35, k1: K1 }, q: '再除以 NA：57.9 ÷ 1.35 ＝ ？', unit: 'nm', calc: d => d.k1 * d.lam / d.NA, tol: 0.02,
+    hints: ['除以比 1 大的數，答案會比 57.9 小。', '用下面的計算機，照式子打進去。'], why: '57.9 ÷ 1.35 ≈ 42.9。3 號機最細大約印到 43 nm。' },
+  a_direct: { lp: 'LP-SEMI-0502', quad: 'Q4', use: 'practice', est: 60, type: 'num', data: { lam: 193, NA: 1.35, k1: K1 },
+    q: '3 號機：波長 193 nm，NA 1.35，k₁ 取 0.3。最細大約印得出幾 nm 的線？', unit: 'nm', calc: d => d.k1 * d.lam / d.NA, tol: 0.02, traps: { 78.2: 'M1', 143: 'M2' },
+    hints: ['波長越長，線越粗；NA 越大，線越細。誰該放在除號後面？', '三個數都要用到：k₁ 乘上波長，再除以 NA。'], why: '0.3 × 193 ÷ 1.35 ≈ 42.9 nm。' },
+  a_solo: { lp: 'LP-SEMI-0502', quad: 'Q4', use: 'start', est: 90, type: 'dnum', data: { lam: 193, NA: 0.93, k1: K1, need: 45 },
+    ctx: '2 號機剛好空著', q: '2 號機的光也是 193 nm，鏡頭的 NA 是 0.93，k₁ 一樣取 0.3。它最細大約印到幾 nm？線寬 45 nm 的新設計，能搬過去印嗎？',
+    unit: 'nm', calc: d => d.k1 * d.lam / d.NA, tol: 0.02, traps: { 53.8: 'M1', 207.5: 'M2' }, opts: ['可以搬', '不能搬'], judge: d => (d.k1 * d.lam / d.NA <= d.need ? 0 : 1),
+    why: '0.3 × 193 ÷ 0.93 ≈ 62 nm，比 45 nm 粗。2 號機印不出這次的線，搬過去只會更糟。' },
+  a_again: { lp: 'LP-SEMI-0502', quad: 'Q4', use: 'practice', est: 75, type: 'dnum', data: { lam: 248, NA: 0.93, k1: K1, need: 90 },
+    ctx: '換一台再試', q: '1 號機的光是 248 nm，NA 0.93，k₁ 取 0.3。最細大約印到幾 nm？另一個產品的線寬是 90 nm，能給它印嗎？',
+    unit: 'nm', calc: d => d.k1 * d.lam / d.NA, tol: 0.02, opts: ['可以', '不行'], judge: d => (d.k1 * d.lam / d.NA <= d.need ? 0 : 1),
+    why: '0.3 × 248 ÷ 0.93 ＝ 80 nm，比 90 nm 細，印得出來。' },
+  /* ── 下一個班（故事的下一段） ── */
+  n_plan: { lp: 'LP-SEMI-0503', quad: 'Q4', use: 'practice', est: 80, type: 'pick',
+    q: '下一代產品的線寬是 30 nm，下個月試產。3 號機一次最細約 43 nm。你會怎麼排？',
+    opts: ['加大光量，一次就印完', '同一張光罩，多曝幾次', '拆成兩張光罩，分次印', '等 EUV 機台有空檔'], ans: 2, mis: { 0: 'M1', 1: '後果', 3: '後果' },
+    against: { 0: '光多只會曝得快一點。能印多細看波長、NA 和 k₁，式子裡沒有亮度。', 1: '同一張光罩，線一樣密。曝再多次，每一次都一樣印不出來。', 3: 'EUV 印得出來，可是最快三個月後才有空檔，趕不上下個月試產。' },
+    why: '拆成兩張光罩，每張只印隔一條的線，線距放寬成兩倍，3 號機就印得出來。代價是多一張光罩、多一輪製程，兩次還要對得很準。' },
+  /* ── 牆・第一輪 ── */
+  w_wall: { lp: 'LP-SEMI-0502', quad: 'Q4', use: 'practice', est: 80, type: 'num', data: { lam: 193, NA: 1.35, k1: 0.25 },
+    q: '線和間隔一樣寬、只曝光一次時，k₁ 在理論上最低是 0.25。3 號機（193 nm、NA 1.35）的牆，在幾 nm？', unit: 'nm', calc: d => d.k1 * d.lam / d.NA, tol: 0.02, traps: { 42.9: '算錯' },
+    why: '0.25 × 193 ÷ 1.35 ≈ 35.7 nm。人再厲害，這台機器一次曝光也過不了這條線。' },
+  w_wall2: { lp: 'LP-SEMI-0502', quad: 'Q4', use: 'practice', est: 80, type: 'num', data: { lam: 193, NA: 0.93, k1: 0.25 },
+    q: '換一台：波長 193 nm，NA 0.93，k₁ 用理論最低的 0.25。它的牆在幾 nm？', unit: 'nm', calc: d => d.k1 * d.lam / d.NA, tol: 0.02, why: '0.25 × 193 ÷ 0.93 ≈ 51.9 nm。' },
+  w_push: { lp: 'LP-SEMI-0503', quad: 'Q4', use: 'practice', est: 45, type: 'pick',
+    q: '想把牆往更細的地方推。下面哪一招，牆真的會動？',
+    opts: ['換波長更短的光', '把光源亮度加倍', '把曝光時間加倍'], ans: 0, mis: { 1: 'M1', 2: 'M1' },
+    against: { 1: '亮度不在式子裡。牆看的是波長、NA 和 k₁。', 2: '曝光久一點，光比較多。可是光多不會讓線變細。' },
+    why: '波長變短，牆就往前退。EUV 用 13.5 nm 的光，NA 0.33 的機台，牆大約在 10 nm。' },
+  /* ── 門 B ── */
+  b_nines: { lp: 'LP-SEMI-0101', quad: 'Q4', use: 'predict', est: 20, type: 'pick',
+    q: '做晶片用的矽，要純到幾個 9？', opts: ['大約 3 個 9', '大約 6 個 9', '9 到 11 個 9'], ans: 2, mis: { 0: 'M3', 1: 'M1' },
+    why: '兩個 9 是 99%，每 100 個原子有 1 個雜質。晶片用的矽大約 9 到 11 個 9：每十億個原子，雜質最多 1 個。' },
+  b_read: { lp: 'LP-SEMI-0104', quad: 'Q3', use: 'practice', est: 25, type: 'num', data: { per: 1e5 },
+    q: '一批料，每 100,000 個原子有 1 個雜質。它是幾個 9？', unit: '個 9', calc: d => Math.log10(d.per), tol: 0,
+    hints: ['每 100 個有 1 個雜質，是 2 個 9。每 1,000 個有 1 個呢？', '數一數 100,000 有幾個 0。'], why: '100,000 有五個 0，所以是 5 個 9。每多一個 9，雜質就再少成十分之一。' },
+  b_forge: { lp: 'LP-SEMI-0104', quad: 'Q3', use: 'practice', est: 150, type: 'forge', goal: 9, base: 2, slots: 3,
+    tools: { D: { name: '蒸餾塔', plus: 3, tip: '雜質剩千分之一', note: '先把矽變成液體，沸點不同的雜質就分得開。' }, Z: { name: '區熔爐', plus: 2, tip: '雜質剩百分之一', note: '讓一小段熔化的區域慢慢走過矽棒，把雜質帶到尾端。' }, W: { name: '水洗槽', plus: 0, tip: '只洗表面', note: '洗得掉沙粒表面的泥，洗不掉混在裡面的雜質。' } } },
+  b_solo: { lp: 'LP-SEMI-0104', quad: 'Q4', use: 'start', est: 90, type: 'dnum', data: { imp: 2e-8, dop: 1e-6, rule: 100 },
+    ctx: '城裡來了一張訂單', q: '這批料每 1 億個原子有 2 個雜質。客戶的晶片，每 100 萬個原子會刻意加 1 個別的原子（叫摻雜），用來控制導電。雜質比摻雜少幾倍？廠規是至少少 100 倍，這批料能交嗎？',
+    unit: '倍', calc: d => d.dop / d.imp, tol: 0.01, traps: { 100: 'M2', 200: '算錯' }, opts: ['可以交', '不能交'], judge: d => (d.dop / d.imp >= d.rule - 1e-6 ? 0 : 1),
+    why: '換成同樣的一億個原子來比：摻雜有 100 個，雜質有 2 個，只少 50 倍。聽起來很純，對這張訂單還不夠。' },
+  b_again: { lp: 'LP-SEMI-0104', quad: 'Q4', use: 'practice', est: 75, type: 'dnum', data: { imp: 5e-9, dop: 1e-6, rule: 100 },
+    ctx: '換一批再試', q: '另一批料，每 10 億個原子有 5 個雜質。訂單一樣：每 100 萬個原子加 1 個摻雜，雜質至少少 100 倍。少幾倍？能交嗎？',
+    unit: '倍', calc: d => d.dop / d.imp, tol: 0.01, opts: ['可以交', '不能交'], judge: d => (d.dop / d.imp >= d.rule - 1e-6 ? 0 : 1),
+    why: '同樣的十億個原子裡，摻雜有 1,000 個，雜質有 5 個，少 200 倍，可以交。' },
+  /* ── 隔天驗收（計分題）：換情境、不給提示、不給式子；兩題都對才算 ── */
+  p_a1: { lp: 'LP-SEMI-0502', quad: 'Q4', use: 'proof', est: 90, type: 'dnum', data: { lam: 13.5, NA: 0.33, k1: 0.35, need: 16 }, ctx: '新情境：剛裝好的 EUV 機台',
+    q: '這台機器用 13.5 nm 的光，NA 0.33，k₁ 取 0.35。最細大約印到幾 nm？有一層的線寬是 16 nm，排給它可以嗎？', unit: 'nm', calc: d => d.k1 * d.lam / d.NA, tol: 0.02, opts: ['可以', '不行'], judge: d => (d.k1 * d.lam / d.NA <= d.need ? 0 : 1), why: '0.35 × 13.5 ÷ 0.33 ≈ 14.3 nm，比 16 nm 細，可以。' },
+  p_a2: { lp: 'LP-SEMI-0502', quad: 'Q4', use: 'proof', est: 90, type: 'dnum', data: { lam: 248, NA: 0.8, k1: 0.35, need: 90 }, ctx: '新情境：車用晶片的老產線',
+    q: '老產線的機台用 248 nm 的光，NA 0.8，k₁ 取 0.35。最細大約印到幾 nm？客戶要的線寬是 90 nm，接得下來嗎？', unit: 'nm', calc: d => d.k1 * d.lam / d.NA, tol: 0.02, opts: ['接得下', '接不下'], judge: d => (d.k1 * d.lam / d.NA <= d.need ? 0 : 1), why: '0.35 × 248 ÷ 0.8 ＝ 108.5 nm，比 90 nm 粗，接不下。' },
+  p_b1: { lp: 'LP-SEMI-0104', quad: 'Q4', use: 'proof', est: 90, type: 'dnum', data: { imp: 2e-9, dop: 1e-7, rule: 20 }, ctx: '新情境：充電器裡的功率元件',
+    q: '一批矽，每 10 億個原子有 2 個雜質。這款元件每 1,000 萬個原子刻意加 1 個摻雜，雜質至少要少 20 倍。少幾倍？能用嗎？', unit: '倍', calc: d => d.dop / d.imp, tol: 0.01, opts: ['能用', '不能用'], judge: d => (d.dop / d.imp >= d.rule - 1e-6 ? 0 : 1), why: '同樣的十億個原子裡，摻雜 100 個、雜質 2 個，少 50 倍，超過 20 倍，能用。' },
+  p_b2: { lp: 'LP-SEMI-0104', quad: 'Q4', use: 'proof', est: 90, type: 'dnum', data: { imp: 5e-8, dop: 4e-6, rule: 100 }, ctx: '新情境：相機的影像感測器',
+    q: '一批矽，每 1 億個原子有 5 個雜質。感測器每 100 萬個原子刻意加 4 個摻雜，雜質至少要少 100 倍。少幾倍？能用嗎？', unit: '倍', calc: d => d.dop / d.imp, tol: 0.01, opts: ['能用', '不能用'], judge: d => (d.dop / d.imp >= d.rule - 1e-6 ? 0 : 1), why: '同樣的一億個原子裡，摻雜 400 個、雜質 5 個，少 80 倍，不到 100 倍，不能用。' },
+  /* ── 讓偏好卡更準：兩個現象（不計分，沿用每日一猜 g6、g18） ── */
+  x_time: { lp: null, quad: 'Q2', use: 'predict', est: 20, type: 'pick', q: '一片晶圓從開始做到完成，大約要多久？', opts: ['大約三天', '大約三週', '大約三個月'], ans: 2, mis: {}, why: '晶圓要重複曝光、蝕刻、鍍膜，最多上千道步驟，平均大約 12 週。', field: 'integ' },
+  x_name: { lp: null, quad: 'Q2', use: 'predict', est: 20, type: 'pick', q: '「3 奈米製程」的電晶體，真的有 3 奈米寬嗎？', opts: ['是，剛好三奈米', '不是，是代號', '是，最窄三奈米'], ans: 1, mis: {}, why: '它是製程世代的名稱，不是電晶體上量得到的尺寸。真正在比的是密度、耗電和速度。', field: 'device' }
+};
+/* 三處調查的分層數據（教學值）：加起來 200 */
+const LAYERS = [['45 nm', 180], ['65 nm', 11], ['90 nm', 6], ['130 nm', 3]];
+/* 畫面上出現的事實與出處；數字改了這裡也要改 */
+const FACTS = [
+  { t: '一款 2023 年的手機處理器約有 190 億個電晶體', src: 'Apple 2023-09-12 發表會的說法', card: 'F-SEMI-0001', st: '有卡' },
+  { t: '流感病毒直徑約 80–120 nm', src: 'NCBI Bookshelf《Medical Microbiology》流感病毒章', url: 'https://www.ncbi.nlm.nih.gov/books/NBK8611/', card: '新卡草稿', st: '待建卡' },
+  { t: '平均一個電晶體占的面積約 70 nm 見方，比流感病毒小', src: '推估：N3E 高密度單元約每平方毫米 2.156 億個電晶體（WikiChip Fuse 估計），換算約 68 nm 見方', url: 'https://fuse.wikichip.org/?p=7375', card: '新卡草稿', st: '推估，待專家確認' },
+  { t: '晶片用的矽純度約 9 到 11 個 9', src: '電子級多晶矽的分級說法，各來源略有出入', card: 'F-SEMI-0006', st: '有卡' },
+  { t: '曝光機的波長、NA 與 k₁ 範圍；k₁ 理論下限 0.25', src: 'ASML；k₁ 取 0.3、0.35 是教學值，在實務範圍內', card: 'F-SEMI-0005、0033、0043', st: '有卡' },
+  { t: 'EUV（13.5 nm、NA 0.33）的牆約 10 nm', src: '0.25 × 13.5 ÷ 0.33 ≈ 10.2 nm，程式重算；機台標示的解析度是 13 nm', card: 'F-SEMI-0016', st: '有卡' },
+  { t: '瑞利 1879 年提出判斷兩個光點能不能分開的標準', src: 'Lord Rayleigh, “Investigations in Optics”, Phil. Mag., 1879 年 10 月', url: 'https://zenodo.org/records/1431143/files/article.pdf', card: '新卡草稿', st: '待建卡' },
+  { t: '無塵衣由上往下穿，最後換乾淨手套', src: '各廠順序不同，例如 IBM 的說明把手套放在前面；這裡用較常見的一種', url: 'https://www.pblprojects.org/wp-content/uploads/2019/03/IBM_CleanroomGowningInstructions.pdf', card: '新卡草稿', st: '待專家確認' },
+  { t: '蒸餾塔補 3 個 9、區熔爐補 2 個 9', src: '教學值：真實的效果看雜質種類，例如硼就很難用區熔去掉', card: '教學值清單', st: '待專家確認數量級' },
+  { t: '三塊線索的數字（200 顆、180 顆、90 與 130 nm 線距）', src: '教學情境，不是真實產線數據', card: '教學值清單', st: '待專家確認' }
+];
+if (typeof module !== 'undefined') module.exports = { ITEMS, LAYERS, FACTS };

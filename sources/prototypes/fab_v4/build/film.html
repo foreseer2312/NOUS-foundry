@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><style>*{margin:0}body{width:720px;height:900px;overflow:hidden;background:#07080f;position:relative}
+.s{position:absolute;inset:0;opacity:0;overflow:hidden}.s img{position:absolute;width:1200px;height:900px;left:-240px;top:0;transform-origin:600px 450px;will-change:transform}
+#v{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,transparent 52%,rgba(8,8,20,.62))}#k{position:absolute;inset:0;background:#07080f}#sw{position:absolute;inset:-200px;background:linear-gradient(105deg,transparent 44%,rgba(255,255,255,.55) 50%,transparent 56%);mix-blend-mode:screen}
+.fog{position:absolute;width:900px;height:200px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,250,244,.85),transparent 68%)}.p{position:absolute;border-radius:50%;background:#ffe9b0}</style>
+<div class=s id=phone><img src=png/f_phone.png></div><div class=s id=chip><img src=png/f_chip.png></div><div class=s id=virus><img src=png/f_virus.png></div><div class=s id=dunes><img src=png/f_dunes.png></div><div class=s id=ingot><img src=png/f_ingot.png></div><div class=s id=wafer><img src=png/f_wafer.png><div id=sw></div></div>
+<div class=s id=cor><img src=png/f_corridor.png><img id=back src=png/f_back.png><img id=per src=png/f_person.png></div><div class=s id=city><img src=png/f_city.png><div class=fog id=f1></div><div class=fog id=f2></div></div><div class=s id=doors><img src=png/f_doors.png></div><div id=mo></div><div id=v></div><div id=k></div>
+<script>{const $=i=>document.getElementById(i),c=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),e=x=>{x=c(x);return x*x*(3-2*x)},pr=(t,a,b)=>c((t-a)/(b-a));
+const sh=(id,t,a,b,fi,fo,f)=>{const o=e((t-a)/fi)*(1-e((t-b)/fo));$(id).style.opacity=o;if(o>0)$(id).firstElementChild.style.transform=f(pr(t,a,b+fo))};
+$('mo').innerHTML=Array.from({length:26},(_,i)=>`<i class=p style="left:${(i*97)%720}px;top:${(i*173)%900}px;width:${3+i%4}px;height:${3+i%4}px"></i>`).join('');const ps=[...$('mo').children];
+window.draw=t=>{
+sh('phone',t,0,3.7,1.4,.6,p=>`scale(${1+Math.pow(p,2.6)*4.6}) translateY(${-10*p}px)`);
+sh('chip',t,3.6,6.3,.6,.6,p=>`scale(${1.1+Math.pow(p,2.2)*3.6}) rotate(${p*5}deg)`);
+sh('virus',t,6.2,8.9,.6,.5,p=>`translateX(${-20-85*e(p)}px) scale(${1.38-.36*e(p)})`);
+sh('dunes',t,8.9,10.7,.5,.5,p=>`scale(${1.05+p*.14}) translateY(${-30*p}px)`);
+sh('ingot',t,10.6,12.3,.5,.5,p=>`scale(${1.12-p*.06}) translateY(${60-90*p}px)`);
+sh('wafer',t,12.2,13.9,.5,.5,p=>`scale(${1.2+p*.12}) rotate(${-7+p*13}deg)`);$('sw').style.transform=`translateX(${-560+1120*pr(t,12.3,14.2)}px)`;
+sh('cor',t,13.9,19.9,.6,.6,p=>`scale(${1.02+p*.3})`);{const z=1.02+.3*pr(t,13.9,20.5)+.1*e(pr(t,16,20)),tr=pr(t,15.9,17.1),sx=Math.cos(tr*Math.PI);$('back').style.transform=`translateY(${60}px) scale(${z*Math.max(.04,sx)},${z})`;$('back').style.opacity=sx>0?1:0;$('per').style.transform=`translateY(${60}px) scale(${z*Math.max(.04,-sx)},${z})`;$('per').style.opacity=sx>0?0:1}
+sh('city',t,19.8,24.7,.7,.6,p=>`translateY(${-150+330*e(p*1.15)}px) scale(${1.42+.1*p})`);$('f1').style.cssText=`left:${-260+(t-20)*34}px;top:${120+90*e(pr(t,20,24))}px`;$('f2').style.cssText=`left:${120-(t-20)*30}px;top:${210+90*e(pr(t,20,24))}px;opacity:.8`;
+sh('doors',t,24.6,99,.8,1,p=>`scale(${1.02+.08*e(pr(t,24.6,30))})`);
+ps.forEach((q,i)=>{const y=((i*173)-t*(14+i%5*6))%900;q.style.transform=`translate(${Math.sin(t*.8+i)*14}px,${(y+900)%900-(i*173)%900}px)`;q.style.opacity=.25+.35*Math.abs(Math.sin(t*1.3+i*2))});
+$('k').style.opacity=1-e(t/1.1)}}
+draw(0)</script>
