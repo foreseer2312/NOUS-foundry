@@ -72,7 +72,7 @@ function next(p, r, L, bal) {
   if (!r.did.includes('enter')) return { k: 'enter' };
   if (!r.did.includes('start')) return { k: 'start', it: p.start };
   const mm = m(L, p.id).v, m0 = r.m0 === undefined ? mm : r.m0, n = need(m0), pn = r.done?.prac || 0, mn = r.done?.meas || 0;
-  const k = queue(p, r, band(m0))[0], s = k && step(p, r, k), fit = s && bal < 0 && (r.run + s.e.recv <= P.runMax || r.run < 20) && (r.sec || 0) + s.e.recv + s.e.out <= P.taskMax - 60 * (n.meas - mn) - 45 * Math.max(0, n.prac - pn);
+  const k = queue(p, r, band(m0))[0], s = k && step(p, r, k), fit = s && bal < 0 && (r.run + s.e.recv <= P.runMax || r.run < 20) && (r.sec || 0) + s.e.recv + s.e.out <= P.taskMax - 100 * (n.meas - mn) - 90 * Math.max(0, n.prac - pn);
   if (fit && (mn < n.meas || bal < -15)) return s;
   if (pn < n.prac) { const c = choose(p.prac, ver(mm), r.used, 'p'); if (c) return { k: 'prac', it: c.it, u: 'p' + c.i }; }
   if (mn < n.meas) { const c = choose(p.meas, ver(mm), r.used, 'q'); if (c) return { k: 'meas', it: c.it, u: 'q' + c.i }; }
