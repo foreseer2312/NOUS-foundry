@@ -1,11 +1,11 @@
 /* 劇本：第一案（3 號機之謎）、第二案（沙之謎）、三個加碼。流程在 case.js，題目在 items.js，程式畫的圖在 views.js。
    一幕是 { w 地點, img 場景圖, s 一步一步 }。一步可以是：
    '角色.心情 台詞'（* 旁白、你 自己說的話、tel 電話）｜{ do, t } 動手｜{ view } 看圖｜{ ev } 收證據卡｜{ stamp } 結案章｜{ q } 題目，each／ok／no 是作答後的反應｜
-   { by, o } 對照先前的猜測說話｜{ c, o } 選一句回應｜{ pic } 換一張場景圖（有新圖才換）｜{ first, again } 第一次與再來一次｜{ proof } 證明題，一次換一組｜{ note } 字條｜{ cert } 證明｜{ bye } 今天的結尾。
+   { by, o } 對照先前的猜測說話｜{ c, o } 選一句回應｜{ pic } 換一張場景圖（有新圖才換）｜{ first, again } 第一次與再來一次｜{ proof } 證明題，一次換一組｜{ note } 字條｜{ cert, sign } 證明，sign 是真的發證明時才說的話｜{ bye } 今天的結尾。
    寫法：一行 25 字內，題目和證明的畫面不放劇情。 */
 /* 已經有的新圖。把檔名加進來，遊戲就改用新圖；沒有的先用現有的圖或程式畫的圖代替。
    可以加的名稱：zoom film_a film_b badge book night dust tear phone m5 grain rod，角色表情 c_名字_心情，電話 c_tel；影片 film_a.mp4 film_b.mp4 */
-const ART = new Set(['bay', 'zoom', 'badge', 'book', 'night', 'dust', 'tear', 'phone', 'm5', 'grain', 'rod', 'c_tel', 'c_k_happy', 'c_k_mad', 'c_k_tense', 'c_k_soft', 'c_k_wow', 'c_guang_happy', 'c_guang_mad', 'c_guang_tense', 'c_guang_soft', 'c_guang_wow', 'c_shen_happy', 'c_shen_mad', 'c_shen_tense', 'c_shen_soft', 'c_shen_wow', 'c_kui_happy', 'c_kui_mad', 'c_kui_tense', 'c_kui_soft', 'c_kui_wow', 'c_yan_happy', 'c_yan_mad', 'c_yan_tense', 'c_yan_soft', 'c_yan_wow', 'c_ma_happy', 'c_ma_mad', 'c_ma_tense', 'c_ma_soft', 'c_ma_wow', 'c_bo_happy', 'c_bo_mad', 'c_bo_tense', 'c_bo_soft', 'c_bo_wow', 'c_zha_happy', 'c_zha_mad', 'c_zha_tense', 'c_zha_soft', 'c_zha_wow', 'c_feng_happy', 'c_feng_mad', 'c_feng_tense', 'c_feng_soft', 'c_feng_wow', 'film_d.mp4', 'film_e.mp4', 'film_f.mp4']);
+const ART = new Set(['bay', 'zoom', 'badge', 'book', 'night', 'dust', 'tear', 'phone', 'm5', 'grain', 'rod', 'c_tel', 'c_k_happy', 'c_k_mad', 'c_k_tense', 'c_k_soft', 'c_k_wow', 'c_guang_happy', 'c_guang_mad', 'c_guang_tense', 'c_guang_soft', 'c_guang_wow', 'c_shen_happy', 'c_shen_mad', 'c_shen_tense', 'c_shen_soft', 'c_shen_wow', 'c_kui_happy', 'c_kui_mad', 'c_kui_tense', 'c_kui_soft', 'c_kui_wow', 'c_yan_happy', 'c_yan_mad', 'c_yan_tense', 'c_yan_soft', 'c_yan_wow', 'c_ma_happy', 'c_ma_mad', 'c_ma_tense', 'c_ma_soft', 'c_ma_wow', 'c_bo_happy', 'c_bo_mad', 'c_bo_tense', 'c_bo_soft', 'c_bo_wow', 'c_zha_happy', 'c_zha_mad', 'c_zha_tense', 'c_zha_soft', 'c_zha_wow', 'c_feng_happy', 'c_feng_mad', 'c_feng_tense', 'c_feng_soft', 'c_feng_wow', 'film_c.mp4', 'film_d.mp4', 'film_e.mp4', 'film_f.mp4']);
 /* 證據卡 */
 const EV = { 1: '只有細線糊，粗線很清楚', 2: '粗線晶片也在 3 號機印，三天都正常', 3: '一大片晶片裡，糊的都擠在右上角', 4: '線越密，光散得越斜，鏡頭越難收到', 5: '3 號機現在最細印 43，細線晶片要 45', 6: '糊的那一區，焦距偏了兩格', 7: '三片晶圓，都糊在同一個位置', 8: '老 K 說，它的聲音很有精神' };
 /* 章節：每次回來走一章。alarm 是提醒上的那句話，bet 是今晚的賭注 */
@@ -26,8 +26,14 @@ const MORE = {
 };
 /* 還沒畫好的圖。場景的 img 可以寫「新圖|代替圖」，新圖進了 ART 才會用 */
 const SOON = new Set(['bay', 'zoom', 'film_a', 'film_b', 'badge', 'night', 'tear', 'phone', 'm5', 'rod']);
-/* 開場：影片還沒到之前，用圖和字幕演 */
-const OPEN = [['film_a|W4', '* 黃光區。<br>老 K 擋在 3 號機前面。'], ['film_a|W4', 'k 誰要拆它，先拆我。'], ['film_a|bay|W4', 'shen 這台印手機裡的晶片。<br>印糊三天了。'], ['film_a|bay|W4', 'shen 明天早上十點，拆。'], ['film_b|W4', 'shen 你，新來的。<br>你怎麼看？']];
+/* 序幕：還沒進廠之前，先知道晶片是什麼、晶圓廠在做什麼、自己是誰 */
+const INTRO = [
+  { clip: 'film_c', cap: [[0, '你手上的手機，裡面有一顆晶片。'], [2.6, '晶片上有上百億條線，<br>比頭髮細上千倍。'], [5.3, '這些線，是用光一層一層<br>「印」上去的。<br><small>手機、電腦、汽車，都靠它在算。</small>']] },
+  ['park', '* 科學園區。<br>晶圓廠，就是印晶片的工廠，日夜不停。'],
+  ['W0', '* 一片晶圓上能做出幾百顆晶片。<br>哪一步出錯，整片都可能報廢。'],
+  ['park', '* 今天，是你來實習的第一天。<br>你的編號：R-27。']];
+/* 3 號機出事：換好無塵衣、走進黃光區時看到的那一幕 */
+const OPEN = [['film_a|W4', '* 黃光區。<br>老 K 擋在 3 號機前面。'], ['film_a|W4', 'k 誰要拆它，先拆我。'], ['film_a|bay|W4', 'shen 這台印手機裡的晶片。<br>印糊三天了。'], ['film_a|bay|W4', 'shen 明天早上十點，拆。'], ['film_a|bay|W4', '* 拆掉重裝，這條線要停好幾個禮拜。<br>手機的晶片，就出不了貨。'], ['film_b|W4', 'shen 你，新來的。<br>你怎麼看？']];
 const SCENES = {
   '1-2': { w: '更衣室', img: 'badge|locker', s: [
     '* 阿光遞來識別證。你放進胸前的口袋。編號 R-27。',
@@ -36,8 +42,16 @@ const SCENES = {
     { c: '你怎麼回？', o: [['有差嗎？', ['guang.happy 有。你現在很像一顆水餃。']], ['（默默轉回來）', ['guang.soft 我第一天也戴反，在這裡站了十分鐘。', 'guang.happy 沒有一個人告訴我。']]] },
     'guang 進門前，先吹風。',
     { do: 'blow', t: '進門前，先吹風' },
-    'guang 一粒灰塵，在這裡都是大事。'] },
+    'guang 一粒灰塵，在這裡都是大事。',
+    'guang 走，帶你進黃光區。',
+    'guang 那裡有一排曝光機：把電路的圖案，用光印到晶圓上。',
+    'guang.tense 其中一台叫 3 號機。它印的線，糊了三天。',
+    'guang 今天大家都在吵它。你跟緊我。',
+    { reel: 'OPEN' }] },
   '1-3': { w: '3 號機前面', img: 'bay|W4', s: [
+    'k.mad 一個第一天來的，懂什麼？',
+    'shen 就是因為第一天。還沒被誰說服過。',
+    'shen 看完再說。拆不拆，明早十點前要有證據。',
     'guang 手機不能帶進來，看平板。一直放大。',
     { do: 'zoom', t: '點一下，一直放大' },
     'guang 這些線，就是它印的。',
@@ -57,7 +71,7 @@ const SCENES = {
     'shen 其他都不准動。明天看結果。',
     { q: 'b_bulb', each: ['kui.happy 我押變清楚！輸的請飲料！', 'k 我也押。它只是需要亮一點。'] }] },
   '1-4': { w: '去問老 K', img: 'drawer', s: [
-    'shen 拆機單今天要簽。除非有人拿得出證據。',
+    'shen 拆機單明早要簽。除非有人拿得出證據。',
     'k.mad 三組人都說老三壞了。沒有人先問我。',
     { c: '你怎麼開口？', o: [['我是來聽你講的', ['k.wow ……', 'k.soft 坐。你是第一個。']], ['它真的壞了嗎？', ['* 老 K 把手放在機台上。', 'k.soft 沒有。我聽得出來。']]] },
     'k 你聽，它聲音多有精神。',
@@ -71,7 +85,7 @@ const SCENES = {
     'shen 三組人都說機台壞了。你呢？',
     'shen 先放一張證據，再說話。',
     { q: 'c_case1' },
-    '你 粗線晶片也在這台印，三天都正常。',
+    '你 同一台機器，粗線都印得很清楚。',
     'k.wow 你……再說一次。',
     '你 它沒有明顯壞掉。',
     '* 老 K 轉過去擦白板，擦了很久。',
@@ -109,7 +123,7 @@ const SCENES = {
     { q: 'a_mask', ok: ['guang.happy 對！斜到鏡頭收不到，就印不出來。'], no: ['guang.soft 看，它往旁邊跑了。', 'guang 斜到鏡頭收不到，就印不出來。'] },
     'guang.happy 光跟我一樣。越擠，越想往旁邊逃。',
     { ev: 4 },
-    { c: '你怎麼回？', o: [['光那段，再講一次', ['guang.wow 真的？！', 'guang.happy 從來沒有人叫我再講一次！']], ['所以細線比較難印？', ['guang.happy 對！那最細能印到多少？去轉轉看！']]] }] },
+    { c: '你怎麼回？', o: [['光那段，再講一次', ['guang.wow 真的？！', 'guang.happy 從來沒有人叫我再講一次！']], ['所以細線比較難印？', ['guang.happy 對！最細能印到多少？之後你自己轉轉看！']]] }] },
   '2-3': { w: '3 號機的模擬畫面', img: '', s: [
     'k.soft 這是它的模擬畫面。平常不給別人碰。',
     'k 亮度昨晚試過了，沒有用。',
@@ -166,9 +180,10 @@ const SCENES = {
     { view: 'lift' },
     'guang 晶圓被墊高，那一區就對不到焦。',
     'guang 粗線撐得住，細線撐不住。',
-    'kui.mad 為了一粒灰塵，要拆三天？！',
+    'kui.mad 為了一粒灰塵，要停好幾個禮拜？！',
     'guang.happy 灰塵個子小，脾氣很大。',
     'k 清台子就好，四個小時。不用拆整台。',
+    'kui 等等！先讓我採一點樣本。',
     { do: 'stone', t: '拿清潔石，先磨那個位置，再推過整面' },
     { c: '你想起第一天的一句話', o: [['一粒灰塵，都是大事', ['guang.wow 你還記得！']], ['我那天帽子戴反了', ['guang.happy 那個也是大事。']]] },
     { pic: 'tear' },
@@ -184,19 +199,19 @@ const SCENES = {
     'kui.happy 又是灰塵！我先說的！',
     { q: 'b_five' },
     'shen 明天你自己接。我們不提示。',
-    { bye: { t: '3 號機在重印，5 號機在等你', a: '解開了：一粒灰塵，把晶圓墊高了。', b: '還沒解開：5 號機連粗線都糊，又是誰？', bet: '今晚的賭注：和 3 號機「〈你的選擇〉」', btn: ['明天叫我', '下班'], more: '解開 5 號機，就拿到證明。' } }] },
+    { bye: { t: '3 號機在重印，5 號機在等你', a: '解開了：一粒灰塵，把晶圓墊高了。', b: '還沒解開：5 號機連粗線都糊，又是誰？', bet: '今晚的賭注：和 3 號機「〈你的選擇〉」', btn: ['明天叫我', '下班'], more: '電話那頭的案子，換你自己解。' } }] },
   '4-1': { w: '3 號機，重印的照片', img: 'bay|W4', s: [
     { do: 'cmpB', t: '左右拉，看清掉灰塵的前後' },
     'k.soft 老三，乖。',
     'kui 你在跟誰說話？',
     'k 老三。不然跟你？'] },
-  '4-2': { w: '5 號機的案子', img: 'm5|W4', s: [
-    { first: ['tel 資料都傳過去了。拜託你了。', '* 同事都退到旁邊，沒有人說話。'], again: ['tel 7 號機也有狀況。這次再麻煩你。'] },
-    { proof: [['p_five1', 'p_five2'], ['p_sev1', 'p_sev2']], ok: ['tel 查到了！焦距整個跑掉了！', 'tel 謝謝。你幫了大忙。'], no: ['tel 好像不太對。我再查一下。', 'shen 不急。破案紀錄都留著。', 'shen 下次回來，換一個新案子再解。'] }] },
+  '4-2': { w: '電話那頭的案子', img: 'm5|W4', s: [
+    { first: ['tel 資料都傳過去了。拜託你了。', '* 同事都退到旁邊，沒有人說話。'], again: ['tel 5 號機查到了，整台的焦距跑掉。', 'tel 可是 7 號機也糊了。再麻煩你。'] },
+    { proof: [['p_five1', 'p_five2'], ['p_sev1', 'p_sev2']], ok: ['tel 查到了！跟你說的一樣！', 'tel 謝謝。你幫了大忙。'], no: ['tel 好像不太對。我再查一下。', 'shen 不急。破案紀錄都留著。', 'shen 下次回來，換一個新案子再解。'] }] },
   '4-3': { w: '解開的證明', img: '', s: [
+    { by: ['b_five', [1, 0]], o: [['kui.wow 5 號機真的不是灰塵！你早就猜到了！'], ['kui 5 號機不是灰塵。我也猜錯了。']] },
     'shen.wow 換了機器，沒有人提示，你還是解得開。',
-    'shen.happy 這張，我簽。',
-    { cert: 1 }] },
+    { cert: 1, sign: ['shen.happy 這張，我簽。'] }] },
   '4-4': { w: 'R. 是誰', img: ART.has('book') ? 'book' : 'book3', s: [
     'guang.tense 那本第一頁……是我寫的。',
     'guang 我四十歲才當新人。那年它也糊過。',
@@ -217,7 +232,7 @@ const SCENES = {
     'shen 晶片，也是從石英來的。要很純的那種。',
     'kui.wow 蛤？一粒弄壞晶片，一堆變成晶片？',
     { q: 'b_sand' },
-    { bye: { t: '礦場有個人，專門挑石英', a: '解開了：3 號機之謎。證明在你手上。', b: '還沒解開：一堆沙，怎麼變成晶片？', bet: '今晚的賭注：〈你的選擇〉', btn: ['明天去找', '下班'], more: '不急。那堆沙，哪天去都在。' } }] },
+    { bye: { t: '礦場有個人，專門挑石英', a: '解開了：3 號機之謎，還有電話那頭的案子。', b: '還沒解開：一堆沙，怎麼變成晶片？', bet: '今晚的賭注：〈你的選擇〉', btn: ['明天去找', '下班'], more: '不急。那堆沙，哪天去都在。' } }] },
   '5-1': { w: '石英礦場的炎叔', img: 'quarry', s: [
     '* 一個老人蹲在石英砂旁邊，一粒一粒挑。',
     'yan 別踩。那堆我挑了三天。',
@@ -237,7 +252,7 @@ const SCENES = {
   '5-3': { w: '今晚的賭注', img: 'grow', s: [
     'yan 爐子今晚走一趟。走得比我還慢。',
     { q: 'b_rod', each: ['yan 記下了。對不對，爐子會說。'] },
-    { bye: { t: '爐子還在走', a: '解開了：沙要煉過，才會夠純。', b: '還沒解開：趕不走的雜質，躲在哪裡？', bet: '今晚的賭注：在「〈你的選擇〉」', btn: ['明天叫我', '回去'], more: '下次把這根矽棒量完，就解第二張證明。' } }] },
+    { bye: { t: '爐子還在走', a: '解開了：石英要煉過，才會夠純。', b: '還沒解開：趕不走的雜質，躲在哪裡？', bet: '今晚的賭注：在「〈你的選擇〉」', btn: ['明天叫我', '回去'], more: '下次把這根矽棒量完，就換你自己判。' } }] },
   '6-1': { w: '量一量那根矽棒', img: 'rod|grow', s: [
     { do: 'rod', t: '從頭點到尾，一段一段量' },
     { by: ['b_rod', [1, 1, 0, 1]], o: [['yan.wow ……你第一次就猜對。'], ['yan 眼睛看不出來吧。我第一次也猜錯。']] },
@@ -246,12 +261,12 @@ const SCENES = {
   '6-2': { w: '第二張證明', img: 'grow', s: [
     { first: ['yan 又到了三批料。這次，我不看。'], again: ['yan 又來三批新的。這次，我也不看。'] },
     '* 炎叔轉過身，背對著你。',
-    { proof: [['p_b1', 'p_b2'], ['p_b3', 'p_b4']], ok: ['yan （還是沒轉過來）……行。', 'yan.happy 證明，我按手印。'], no: ['yan.soft 不急。明天的沙，還是沙。', 'yan 下次換三批新的，再排一次。'] },
+    { proof: [['p_b1', 'p_b2'], ['p_b3', 'p_b4']], ok: ['yan （還是沒轉過來）……行。'], no: ['yan.soft 不急。明天的沙，還是沙。', 'yan 下次換三批新的，再排一次。'] },
     { film: 'film_f', cap: [[0, '切好、磨亮的晶圓，是空白的。'], [1.1, '做好電路，才會有彩光。']] },
-    { cert: 2 },
-    'yan 弄髒晶片的，像沙。變成晶片的，是沙。',
+    { cert: 2, sign: ['yan.happy 證明，我按手印。'] },
+    'yan 弄髒晶片的，是石英。', 'yan 變成晶片的，也是石英。',
     'yan 差在有沒有人，肯花時間把它煉乾淨。',
-    { c: '你想問什麼？', o: [['然後呢？沙變成矽，再去哪？', ['yan 進園區。有九個地方，九件怪事。', 'yan 都在等一個會查的人。']], ['炎叔，你不進園區嗎？', ['yan 我去過。電梯太快了。', 'yan 你去。那裡有九件怪事，在等人查。']]] }] },
+    { c: '你想問什麼？', o: [['然後呢？石英變成矽，再去哪？', ['yan 進園區。有九個地方，九件怪事。', 'yan 都在等一個會查的人。']], ['炎叔，你不進園區嗎？', ['yan 我去過。電梯太快了。', 'yan 你去。那裡有九件怪事，在等人查。']]] }] },
   'X-1': { w: '小葵的兩個賭注', img: 'test', s: [
     'kui.happy 我出題，很少有新人兩題都對！',
     { q: 'x_time', ok: ['kui.wow 你怎麼知道！我當年猜三天！'], no: ['kui 我當年猜三天！大家都猜太短。'] },
@@ -264,9 +279,9 @@ const SCENES = {
     { q: 'a_again', ok: ['shen 嗯。'], no: ['shen 對一下算式。哪一步不一樣？'], when: 1 }] },
   'X-3': { w: '那道牆', img: 'sem', s: [
     '* 示意圖：線越來越密，最後糊在一起。', 'guang 每台機器都有一道牆。過不去，可是可以繞。',
-    { q: 'n_plan', ok: ['guang.wow 拆成兩張！你怎麼想到的！'], no: ['guang 線一樣密，再曝也一樣糊。想想怎麼變疏。'] },
+    { q: 'n_plan', ok: ['guang.wow 拆成兩張！你怎麼想到的！'], no: ['guang 牆管的是線排得多密。想想怎麼變疏。'] },
     { q: 'w_wall', ok: ['* 螢幕上跳出一行數字：35.7 奈米。'], no: ['guang 這次 k₁ 是 0.25。已經低到底了。'] },
     { q: 'w_wall2', ok: ['guang.happy 找到了。'], no: ['guang.soft 先 0.25 乘 193，再除以 0.93。'], when: 1 },
     { q: 'w_push', ok: ['guang.happy 對！光一換，牆就動了。'], no: ['guang 看看式子裡有誰。沒有它，牆就不會動。'] }] }
 };
-if (typeof module !== 'undefined') module.exports = { ART, SOON, EV, CHAP, MORE, OPEN, SCENES };
+if (typeof module !== 'undefined') module.exports = { ART, SOON, EV, CHAP, MORE, INTRO, OPEN, SCENES };

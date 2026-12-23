@@ -125,3 +125,6 @@ a.btn{text-align:center;text-decoration:none}.rem{border-top:1px solid var(--lin
 .shot{position:absolute;inset:0;background:#07080f;overflow:hidden}.shot .in,.shot img,.shot svg,.shot video{width:100%;height:100%;object-fit:cover;display:block}.shot .pan{animation:pan 6s ease-out both}@keyframes pan{from{transform:scale(1.02)}to{transform:scale(1.16)}}.gate .btn{font-size:20px;min-height:60px}
 .nb{white-space:nowrap}.panel .btn+h3{margin-top:22px}
 .scene+.panel>h2:first-child{margin-top:16px}
+
+.btn small{display:block;font-weight:500;font-size:13.5px;line-height:1.4;opacity:.85;margin-top:2px}h3.pick{margin:18px 0 6px}
+.gate .gcap{font-size:clamp(19px,5vw,24px);font-weight:700;line-height:1.5;color:#fff;margin:0 0 16px;text-shadow:0 2px 12px #000}.gate .gcap small{display:block;font-size:14px;font-weight:500}
