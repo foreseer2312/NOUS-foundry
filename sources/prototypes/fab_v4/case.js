@@ -41,6 +41,7 @@ const scene = async id => { const s = SCENES[id], ch = chapOf(id), n = S.try[id]
   const flush = async () => { const b = buf; buf = []; if (b.length) { if (!$('.scene')) stage(s.img); await lines(b); } };
   for (const x of flat) { if (typeof x === 'string') { buf.push(x); continue; } await flush(); if (!x) break;
     if (x.do) { if (!$('.scene')) stage(s.img); await OPS[x.do](x.t); log({ ev: 'op', name: x.do }); }
+    else if (x.film) { if (ART.has(x.film + '.mp4')) { stage(s.img); await clip(x.film, x.cap); } }
     else if (x.pic) { if (ART.has(x.pic)) stage(x.pic); }
     else if (x.view) { stage(''); await press(V[x.view](), '繼續', 1); }
     else if (x.ev) { const neu = !S.card.includes(x.ev); if (neu) { S.card.push(x.ev); S.card.sort(); save(); $('#b-log').classList.add('new'); } stage(''); await press(`<p class="ft0">拿到一張證據卡</p>${evCard(x.ev)}`, '放進案件本', 1); }
@@ -56,6 +57,12 @@ const scene = async id => { const s = SCENES[id], ch = chapOf(id), n = S.try[id]
     else if (x.bye) { S.sc[id] = now(); finish(ch); return go('bye:' + ch); } }
   S.sc[id] = now(); save(); if (isMore(id)) return go('home'); const L = CHAP[ch].s; let i = L.indexOf(id) + 1; while (L[i] && MORE[L[i]] && S.sc[L[i]]) i++; if (L[i]) return go(L[i]); finish(ch); go('home');
   async function flushWith(ls) { if (ls && ls.length) { if (!$('.scene')) stage(s.img); await lines(ls); } } };
+/* 過場影片：沒有聲音，字幕跟著時間走；隨時可以跳過，放不出來也不會卡住 */
+const clip = (f, caps) => wait(done => { const el = document.createElement('div'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches; el.className = 'film clip';
+  el.innerHTML = `<div class="fr"><div class="shot"><video src="film/${f}.mp4" muted playsinline preload="auto" ${calm ? 'controls' : 'autoplay'}></video></div><div class="cap" aria-live="polite">${caps[0][1]}</div><button type="button" class="fbtn" id="next">跳過</button></div>`; app.append(el);
+  const v = $('video', el), b = $('.fbtn', el), cap = $('.cap', el), end = () => { cap.textContent = caps[caps.length - 1][1]; b.textContent = '繼續 ▸'; b.classList.add('on'); };
+  v.ontimeupdate = () => { const t = caps.filter(c => c[0] <= v.currentTime).pop()[1]; if (cap.textContent !== t) cap.textContent = t; }; v.onended = end; v.onerror = end; if (!calm) v.play().catch(end);
+  b.onclick = () => { log({ ev: 'clip', name: f, at: Math.round(v.currentTime) }); el.remove(); done(); }; });
 const finish = ch => { S.fin[ch] = now(); S.due = CHAP[ch].next ? { ch: CHAP[ch].next, day: now() } : null; save(); log({ ev: 'chapter_done', ch, min: +(S.act / 60).toFixed(1) }); };
 
 /* ── 證明 ── */

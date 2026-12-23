@@ -5,7 +5,7 @@
    寫法：一行 25 字內，題目和證明的畫面不放劇情。 */
 /* 已經有的新圖。把檔名加進來，遊戲就改用新圖；沒有的先用現有的圖或程式畫的圖代替。
    可以加的名稱：zoom film_a film_b badge book night dust tear phone m5 grain rod，角色表情 c_名字_心情，電話 c_tel；影片 film_a.mp4 film_b.mp4 */
-const ART = new Set(['c_tel', 'c_k_happy', 'c_k_mad', 'c_k_tense', 'c_k_soft', 'c_k_wow', 'c_guang_happy', 'c_guang_mad', 'c_guang_tense', 'c_guang_soft', 'c_guang_wow', 'c_shen_happy', 'c_shen_mad', 'c_shen_tense', 'c_shen_soft', 'c_shen_wow', 'c_kui_happy', 'c_kui_mad', 'c_kui_tense', 'c_kui_soft', 'c_kui_wow', 'c_yan_happy', 'c_yan_mad', 'c_yan_tense', 'c_yan_soft', 'c_yan_wow', 'c_ma_happy', 'c_ma_mad', 'c_ma_tense', 'c_ma_soft', 'c_ma_wow', 'c_bo_happy', 'c_bo_mad', 'c_bo_tense', 'c_bo_soft', 'c_bo_wow', 'c_zha_happy', 'c_zha_mad', 'c_zha_tense', 'c_zha_soft', 'c_zha_wow', 'c_feng_happy', 'c_feng_mad', 'c_feng_tense', 'c_feng_soft', 'c_feng_wow']);
+const ART = new Set(['bay', 'zoom', 'badge', 'book', 'night', 'dust', 'tear', 'phone', 'm5', 'grain', 'rod', 'c_tel', 'c_k_happy', 'c_k_mad', 'c_k_tense', 'c_k_soft', 'c_k_wow', 'c_guang_happy', 'c_guang_mad', 'c_guang_tense', 'c_guang_soft', 'c_guang_wow', 'c_shen_happy', 'c_shen_mad', 'c_shen_tense', 'c_shen_soft', 'c_shen_wow', 'c_kui_happy', 'c_kui_mad', 'c_kui_tense', 'c_kui_soft', 'c_kui_wow', 'c_yan_happy', 'c_yan_mad', 'c_yan_tense', 'c_yan_soft', 'c_yan_wow', 'c_ma_happy', 'c_ma_mad', 'c_ma_tense', 'c_ma_soft', 'c_ma_wow', 'c_bo_happy', 'c_bo_mad', 'c_bo_tense', 'c_bo_soft', 'c_bo_wow', 'c_zha_happy', 'c_zha_mad', 'c_zha_tense', 'c_zha_soft', 'c_zha_wow', 'c_feng_happy', 'c_feng_mad', 'c_feng_tense', 'c_feng_soft', 'c_feng_wow', 'film_d.mp4', 'film_e.mp4', 'film_f.mp4']);
 /* 證據卡 */
 const EV = { 1: '只有細線糊，粗線很清楚', 2: '粗線晶片也在 3 號機印，三天都正常', 3: '一大片晶片裡，糊的都擠在右上角', 4: '線越密，光散得越斜，鏡頭越難收到', 5: '3 號機現在最細印 43，細線晶片要 45', 6: '糊的那一區，焦距偏了兩格', 7: '三片晶圓，都糊在同一個位置', 8: '老 K 說，它的聲音很有精神' };
 /* 章節：每次回來走一章。alarm 是提醒上的那句話，bet 是今晚的賭注 */
@@ -30,7 +30,7 @@ const SOON = new Set(['bay', 'zoom', 'film_a', 'film_b', 'badge', 'night', 'tear
 const OPEN = [['film_a|W4', '* 黃光區。<br>老 K 擋在 3 號機前面。'], ['film_a|W4', 'k 誰要拆它，先拆我。'], ['film_a|bay|W4', 'shen 這台印手機裡的晶片。<br>印糊三天了。'], ['film_a|bay|W4', 'shen 明天早上十點，拆。'], ['film_b|W4', 'shen 你，新來的。<br>你怎麼看？']];
 const SCENES = {
   '1-2': { w: '更衣室', img: 'badge|locker', s: [
-    '* 阿光把識別證放進你胸前的口袋。編號 R-27。',
+    '* 阿光遞來識別證。你放進胸前的口袋。編號 R-27。',
     'guang.happy 我叫阿光，管光的。我媽很有遠見。',
     'guang 對了，照一下鏡子。你帽子戴反了。',
     { c: '你怎麼回？', o: [['有差嗎？', ['guang.happy 有。你現在很像一顆水餃。']], ['（默默轉回來）', ['guang.soft 我第一天也戴反，在這裡站了十分鐘。', 'guang.happy 沒有一個人告訴我。']]] },
@@ -230,6 +230,7 @@ const SCENES = {
     { by: ['b_sand', [1, 1, 0]], o: [['yan.wow 嗯？你偷看過？'], ['yan.soft 很多人都猜太少。我年輕時也是。']] }] },
   '5-2': { w: '把石英煉成純矽', img: 'refine', s: [
     'yan 進爐用的不是沙，是拳頭大的石英塊。',
+    { film: 'film_e', cap: [[0, '石英塊從礦場運出來。'], [2.5, '進電爐，煉成粗矽。'], [5.1, '粗矽還不夠純。接下來，你排。']] },
     'yan 先煉成粗矽，兩個 9。再來三座工具，你排。',
     { q: 'b_forge', ok: ['yan.wow 過了。', 'yan 還有別的排法。想找就找，我不急。'], no: ['yan 還差幾個 9？缺多少，補多少。'] },
     { by: ['wash', [0, 1]], o: [['yan 我年輕的時候，也先放它。', 'yan.happy 得到一堆，很乾淨的髒沙。'], ['yan 你沒放水洗槽？這件事我花了兩年。']] }] },
@@ -246,6 +247,7 @@ const SCENES = {
     { first: ['yan 又到了三批料。這次，我不看。'], again: ['yan 又來三批新的。這次，我也不看。'] },
     '* 炎叔轉過身，背對著你。',
     { proof: [['p_b1', 'p_b2'], ['p_b3', 'p_b4']], ok: ['yan （還是沒轉過來）……行。', 'yan.happy 證明，我按手印。'], no: ['yan.soft 不急。明天的沙，還是沙。', 'yan 下次換三批新的，再排一次。'] },
+    { film: 'film_f', cap: [[0, '切好、磨亮的晶圓，是空白的。'], [1.1, '做好電路，才會有彩光。']] },
     { cert: 2 },
     'yan 弄髒晶片的，像沙。變成晶片的，是沙。',
     'yan 差在有沒有人，肯花時間把它煉乾淨。',
@@ -253,7 +255,8 @@ const SCENES = {
   'X-1': { w: '小葵的兩個賭注', img: 'test', s: [
     'kui.happy 我出題，很少有新人兩題都對！',
     { q: 'x_time', ok: ['kui.wow 你怎麼知道！我當年猜三天！'], no: ['kui 我當年猜三天！大家都猜太短。'] },
-    { q: 'x_name', ok: ['kui.happy 對！名字超會騙人！'], no: ['kui 對吧！名字超會騙人！'] }] },
+    { q: 'x_name', ok: ['kui.happy 對！名字超會騙人！'], no: ['kui 對吧！名字超會騙人！'] },
+    { film: 'film_d', cap: [[0, '示意圖：灰的是 3 號機印的線。'], [2.7, '紅的是一顆病毒，顏色是加上去的。'], [5.4, '一條線加一道縫，跟它差不多寬。']] }] },
   'X-2': { w: '把 43 算出來', img: '', s: [
     'shen 報告上的數字，要自己算得出來。',
     { q: 'a_example' },

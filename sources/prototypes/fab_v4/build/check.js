@@ -41,6 +41,7 @@ console.log('正解位置', pos.join('/')); if (Math.max(...pos) > .5 * pos.redu
   OPEN.forEach(([p, l]) => { art('開場', p); if (/—/.test(l)) no('開場用了破折號'); });
   for (const id of order) { if (id === '1-1') continue; const c = SCENES[id]; if (!c) { no(`沒有這一幕 ${id}`); continue; } if (!c.w) no(`${id} 沒有名稱`); art(id, c.img || '');
     c.s.forEach((x, n) => { const w = `${id}#${n}`; if (typeof x === 'string') return line(w, x);
+      if (x.film) { if (!ART.has(x.film + '.mp4')) no(`${w} 影片 ${x.film} 沒有登記`); if (!x.cap?.length || x.cap[0][0] !== 0) no(`${w} 影片字幕要從 0 秒開始`); all(w, (x.cap || []).map(c => '* ' + c[1])); }
       if (x.do && !new RegExp(`^  ${x.do}: t =>`, 'm').test(ops)) no(`${w} 沒有動手操作 ${x.do}`); if (x.view && !views.includes(`  ${x.view}: `)) no(`${w} 沒有這張圖 ${x.view}`); if (x.ev) { if (!EV[x.ev]) no(`${w} 沒有證據卡 ${x.ev}`); cards.add(x.ev); }
       for (const q of [x.q, ...(x.proof || []).flat()].filter(Boolean)) { used.add(q); const it = ITEMS[q]; if (!it) { no(`${w} 沒有題目 ${q}`); continue; } if (!it.why && !['tune', 'forge', 'example'].includes(it.type)) no(`${q} 沒有說明`); if (it.fig && !views.includes(`  ${it.fig}: `)) no(`${q} 沒有這張圖 ${it.fig}`);
         if (it.type === 'close') { const have = it.good.filter(g => cards.has(g)); if (have.length < it.need) no(`${q} 走到這裡還拿不到足夠的證據卡`); it.opts.forEach((_, i) => { if (i !== it.ans) line(`${q}.bad${i}`, it.bad[i] || ''); }); line(q + '.badEv', it.badEv); if (it.good.length === it.ev.length) no(`${q} 每張證據卡都對，等於沒問`); } }

@@ -18,7 +18,7 @@ const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('
 const gain = (kind, name) => { if (!S.bag.includes(name)) { S.bag.push(name); $('#b-log').classList.add('new'); toast(kind === '金環' ? `拿到${name}` : `${kind}：${name}`); save(); } };
 
 const WHO = { guang: '阿光', shen: '沈課長', kui: '小葵', k: '老 K', yan: '炎叔', tel: '電話' };
-const PIC = { locker: '更衣室', bay: '黃光區的 3 號機', mask: '阿光的光罩工作台', drawer: '老 K 打開的抽屜', test: '測試區', report: '會議室', sem: '示意圖：電子顯微鏡下的密線，越來越密，最後糊在一起', quarry: '露天石英礦場，前面有兩堆石英砂', refine: '左邊是蒸餾塔，右邊是區熔爐的觀察窗', grow: '長晶廠，前面放著一根矽棒', park: '科學園區裡的晶圓廠', W4: '3 號機', badge: '阿光幫你放好識別證', book: '案件本', night: '夜裡還在運轉的機台', dust: '台子上的一粒灰塵', tear: '沈課長把拆機單畫掉', phone: '牆上的電話', m5: '5 號機', grain: '放大的灰塵', rod: '一根矽棒' };
+const PIC = { locker: '更衣室', bay: '黃光區的 3 號機', mask: '阿光的光罩工作台', drawer: '老 K 打開的抽屜', test: '測試區', report: '會議室', sem: '示意圖：電子顯微鏡下的密線，越來越密，最後糊在一起', quarry: '露天石英礦場，前面有兩堆石英砂', refine: '左邊是蒸餾塔，右邊是區熔爐的觀察窗', grow: '長晶廠，前面放著一根矽棒', park: '科學園區裡的晶圓廠', W4: '3 號機', badge: '把識別證放進左胸口袋', book: '案件本', night: '夜裡還在運轉的機台', dust: '台子上的一粒灰塵', tear: '沈課長把拆機單畫掉', phone: '牆上的電話', m5: '5 號機', grain: '放大的灰塵', rod: '一根矽棒' };
 const ST = [['mat', '入門：從沙子到晶圓'], ['digital', '數位 IC 設計工程師'], ['analog', '類比 IC 設計工程師'], ['device', '元件工程師'], ['litho', '製程工程師（微影）'], ['integ', '製程整合工程師'], ['equip', '設備工程師'], ['pack', '封裝工程師'], ['test', '測試工程師']];
 
 /* ── 畫面 ── */
