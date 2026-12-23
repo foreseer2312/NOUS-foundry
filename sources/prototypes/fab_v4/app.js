@@ -18,7 +18,7 @@ const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('
 const gain = (kind, name) => { if (!S.bag.includes(name)) { S.bag.push(name); $('#b-log').classList.add('new'); toast(kind === '金環' ? `拿到${name}` : `${kind}：${name}`); save(); } };
 
 const WHO = { guang: '阿光', shen: '沈課長', kui: '小葵', k: '老 K', yan: '炎叔', tel: '電話' };
-const PIC = { locker: '更衣室', bay: '黃光區，鏡頭對著一片晶圓', mask: '阿光的光罩工作台', drawer: '老 K 打開的抽屜', test: '測試區', report: '會議室', wall: '一道高牆', dunes: '白沙熔原，遠方有一座塔', forge: '煉沙的爐子', gate: '晶圓城的城門', W4: '3 號機', badge: '阿光掛上識別證', book: '案件本', night: '夜裡還在運轉的機台', dust: '台子上的一粒灰塵', tear: '沈課長撕掉拆機單', phone: '老 K 接起電話', m5: '5 號機', grain: '放大的灰塵', rod: '一根矽棒' };
+const PIC = { locker: '更衣室', bay: '黃光區的 3 號機', mask: '阿光的光罩工作台', drawer: '老 K 打開的抽屜', test: '測試區', report: '會議室', sem: '示意圖：電子顯微鏡下的密線，越來越密，最後糊在一起', quarry: '露天石英礦場，前面有兩堆石英砂', refine: '左邊是蒸餾塔，右邊是區熔爐的觀察窗', grow: '長晶廠，前面放著一根矽棒', park: '科學園區裡的晶圓廠', W4: '3 號機', badge: '阿光幫你放好識別證', book: '案件本', night: '夜裡還在運轉的機台', dust: '台子上的一粒灰塵', tear: '沈課長把拆機單畫掉', phone: '牆上的電話', m5: '5 號機', grain: '放大的灰塵', rod: '一根矽棒' };
 const ST = [['mat', '入門：從沙子到晶圓'], ['digital', '數位 IC 設計工程師'], ['analog', '類比 IC 設計工程師'], ['device', '元件工程師'], ['litho', '製程工程師（微影）'], ['integ', '製程整合工程師'], ['equip', '設備工程師'], ['pack', '封裝工程師'], ['test', '測試工程師']];
 
 /* ── 畫面 ── */
@@ -85,7 +85,7 @@ async function sheet(id, o = {}) {
 
 /* ── 煉沙：先排、再猜、才啟動 ── */
 async function forge() {
-  const it = ITEMS.b_forge, T = it.tools; stage('forge'); $('.scene').classList.add('low'); let sl = [], guess = null, hintN = 0;
+  const it = ITEMS.b_forge, T = it.tools; stage('refine'); $('.scene').classList.add('low'); let sl = [], guess = null, hintN = 0;
   await wait(done => { const draw = (msg = '', bar = 0) => { const y = scrollY;
     const p = $('#panel'); p.className = 'panel'; p.innerHTML = `<p class="q">把矽煉到 ${it.goal} 個 9。最多放三座工具。</p>
       <div class="slots"><div class="slot fix" style="display:grid;place-items:center;text-align:center">粗煉的矽<br>${it.base} 個 9</div>${[0, 1, 2].map(i => `<button type="button" class="slot ${sl[i] ? 'on' : ''}" data-i="${i}" ${sl[i] ? `aria-label="拿掉${T[sl[i]].name}"` : 'disabled'}>${sl[i] ? T[sl[i]].name + '<br>✕' : i + 1}</button>`).join('')}</div>

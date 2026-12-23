@@ -385,6 +385,8 @@ python -m foundry recheck semi --page fab_v4 --dir D --only u4.v4.0504.prac[4]  
 新增的題型：close（結案單：選結論、放證據卡；登記時只考結論）。證據卡、對白、九站的案名與過夜賭注也一起登記，共 630 份，必過檢查擋 0。
 頁面自己的檢查：`node sources/prototypes/fab_v4/build/check.js`（題目＋劇本）、`build/check_st.js`（九站）。**這一輪的新題還沒有盲答重查。**
 
+**場景擬真（2026-12-23）。** 畫風規則：頭像 Q 版，場景、過場與影片擬真寫實。每個場景先蒐證（120 條）再逐張審計，紀錄在 `sources/prototypes/fab_v4/realism/`；沒過的圖先換成 `build/sketch.js` 畫的簡圖，等新圖。待生的圖與影片在 `assets-gemini.md`（C1–C30、V1–V6）。
+
 ## 名詞與內容正本（2026-12-19 起）
 
 - **名詞**照《NOUS Foundry 命名規範 v1》：卡、庫、包（交付包、作業包）、規範、規則、清單、單、訊息、紀錄（學生的）、日誌（Foundry 自己的）。

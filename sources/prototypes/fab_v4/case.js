@@ -66,8 +66,8 @@ const cert = n => wait(done => { stage(''); const p = panel(`${certHTML(n)}<butt
 
 /* ── 下班、案件本 ── */
 const byeOf = ch => { const x = SCENES[CHAP[ch].s[CHAP[ch].s.length - 1]].s.find(x => x.bye); return x && x.bye; };
-const alarm = () => { const c = S.due && CHAP[S.due.ch], prev = S.due && Object.keys(CHAP).find(k => CHAP[k].next === S.due.ch), b = prev && chose(CHAP[prev].bet); return S.due?.at ? ['有新案子等你解', '破案紀錄都留著，接著解。'] : c ? [c.alarm, b ? `你猜「${b}」。打開看看。` : '打開看看。'] : ['案件本還開著', '城裡有九件怪事在等人查。']; };
-const bye = ch => wait(done => { const b = byeOf(ch), my = chose(CHAP[ch].bet); stage(ch[0] === 'S' ? 'forge' : ch === 'D4' ? 'dunes' : 'night|W4'); $('.scene').classList.add('low');
+const alarm = () => { const c = S.due && CHAP[S.due.ch], prev = S.due && Object.keys(CHAP).find(k => CHAP[k].next === S.due.ch), b = prev && chose(CHAP[prev].bet); return S.due?.at ? ['有新案子等你解', '破案紀錄都留著，接著解。'] : c ? [c.alarm, b ? `你猜「${b}」。打開看看。` : '打開看看。'] : ['案件本還開著', '園區有九件怪事在等人查。']; };
+const bye = ch => wait(done => { const b = byeOf(ch), my = chose(CHAP[ch].bet); stage(ch[0] === 'S' ? 'grow' : ch === 'D4' ? 'quarry' : 'night|W4'); $('.scene').classList.add('low');
   const p = panel(`<div class="bye"><h2>${b.t}</h2><p class="a">${b.a}</p><p class="b">${b.b}</p>${my ? `<p class="t">${b.bet.replace('〈你的選擇〉', my)}</p>` : ''}</div><div id="rm"><button type="button" class="btn gold" id="rmb">${b.btn[0]}</button></div><button type="button" class="btn sec" data-g="off">${b.btn[1]}</button><p class="more">${b.more}<button type="button" class="lnk" data-g="home">打開案件本</button></p>`);
   $('#rmb').onclick = () => { $('#rm').innerHTML = remind(...alarm()); wireRemind(); }; $$('[data-g]', p).forEach(x => x.onclick = () => done(x.dataset.g)); }).then(go);
 const off = () => wait(done => { stage(''); const p = panel(`<h2>進度都存好了，可以關掉</h2><p>${S.due ? '下次打開，直接看結果。隔幾天回來都一樣，什麼都不會少。' : '案件本會一直在這裡。'}</p><form id="why"><h3>今天為什麼停在這裡？</h3><div class="chips">${['時間到了', '累了', '這裡剛好一段落', '有點難', '沒那麼想看'].map(x => `<button type="button">${x}</button>`).join('')}</div><label for="tx"><b>用一句話說，你剛才在做什麼？</b></label><textarea id="tx" maxlength="200"></textarea><button class="btn">送出</button></form><button type="button" class="lnk" id="rt">回案件本</button>`, 1); let y = null;
@@ -82,7 +82,7 @@ const caseHome = async () => { if (S.act - S.rest > 2700) { S.rest = S.act; log(
   const c0 = Object.keys(CHAP).find(k => !S.fin[k]), on = !S.due && c0 && CHAP[c0].s.find(x => !S.sc[x] && !MORE[x]);   // 主線走到一半（或還沒開始）
   const main = on ? `<button type="button" class="btn gold" data-g="${on === '1-1' ? 'film' : on}">${on === '1-1' ? '開始查' : '接著查'}</button>` : dueOut() ? `<button type="button" class="btn gold" data-g="due">${al}</button>` : wait1 ? `<p class="t">${S.due.at ? '下次回來，換一個新案子。' : al.replace('了', '以後，再接著查。')}</p>` : '';
   const r = await wait(done => { const p = panel(`<h2>案件本</h2><section class="cs1"><p class="ft0">${two ? '第二案' : '第一案'}</p><h3>${two ? '沙之謎' : '3 號機之謎'}</h3>${two ? `<p>${S.cert[2] ? '解開了。' : '還沒解開：一堆沙，怎麼變成晶片？'}</p>` : `<ul>${sol.map(x => `<li>${x}</li>`).join('')}</ul>`}${main}</section>
-    ${S.cert[1] ? `<button type="button" class="btn sec" data-g="cert">看解開的證明</button>` : ''}<h3>${wait1 ? '結果要等一晚。這些現在就能做' : '還可以做的'}</h3>${m.map(([k, x]) => row(k, x.pic, x.t, x.d)).join('')}${st ? row(st[0], st[1], st[2], st[3]) : ''}${row('map', 'gate', '城裡的九件怪事', '九個工作站，每站一個案子。')}<button type="button" class="btn sec" data-g="off">下班</button>`, 1); $$('[data-g]', p).forEach(b => b.onclick = () => done(b.dataset.g)); });
+    ${S.cert[1] ? `<button type="button" class="btn sec" data-g="cert">看解開的證明</button>` : ''}<h3>${wait1 ? '結果要等一晚。這些現在就能做' : '還可以做的'}</h3>${m.map(([k, x]) => row(k, x.pic, x.t, x.d)).join('')}${st ? row(st[0], st[1], st[2], st[3]) : ''}${row('map', 'park', '園區的九件怪事', '九個工作站，每站一個案子。')}<button type="button" class="btn sec" data-g="off">下班</button>`, 1); $$('[data-g]', p).forEach(b => b.onclick = () => done(b.dataset.g)); });
   log({ ev: 'stop_pick', n: S.stops, pick: r }); if (r === 'cert') { for (const n of [1, 2]) if (S.cert[n]) await cert(n); return go('home'); } go(r === 'due' ? dueAt() : r); };
 /* 過了一夜，上次停在工作站：先說故事有結果了，也可以接著做 */
 const back = () => wait(done => { stage('W4'); const p = panel(`<h2>${alarm()[0]}</h2><p>${alarm()[1]}</p><button type="button" class="btn gold" data-g="${dueAt()}">去看結果</button><button type="button" class="btn sec" data-g="${S.mid}">先接著「${N[S.mid].w.split('　')[0]}」</button>`); $$('[data-g]', p).forEach(b => b.onclick = () => { log({ ev: 'back_pick', pick: b.dataset.g }); done(b.dataset.g); }); }).then(go);
@@ -94,9 +94,9 @@ function film() { app.innerHTML = ''; app.className = ''; const calm = matchMedi
   const show = () => { if (++i >= OPEN.length) return gate(); const [im, l] = OPEN[i], [w, t] = line(l), v = vid && (i === 0 ? 'film_a' : i === OPEN.length - 1 ? 'film_b' : ''); if (v) shot.innerHTML = `<video src="film/${v}.mp4" muted playsinline autoplay></video>`; else if (!vid && shot.dataset.p !== im) { shot.dataset.p = im; shot.innerHTML = `<div class="in ${calm ? '' : 'pan'}">${art(im)}</div>`; }
     cap.innerHTML = w === '*' ? t : `<small>${WHO[w]}</small>「${t}」`; if (i === OPEN.length - 1) return gate(); tm = setTimeout(show, 2600); };
   $('.fr', el).onclick = e => { if (!end && e.target.id !== 'skip') { clearTimeout(tm); show(); } }; $('#skip').onclick = () => { i = OPEN.length - 2; clearTimeout(tm); show(); }; show();
-  setTimeout(() => ['locker', 'bay', 'drawer', 'c_guang', 'c_kui', 'c_shen', 'c_k'].forEach(n => { new Image().src = `img/${n}.webp`; }), 800); }
+  setTimeout(() => ['locker', 'W4', 'drawer', 'c_guang', 'c_kui', 'c_shen', 'c_k'].forEach(n => { new Image().src = `img/${n}.webp`; }), 800); }
 
-Object.assign(N, { film: { w: 'Go To Fab', f: film }, home: { w: '案件本', f: caseHome }, off: { w: '下班', f: off }, back: { w: '歡迎回來', f: back }, map: { w: '城裡的九件怪事' } });
+Object.assign(N, { film: { w: 'Go To Fab', f: film }, home: { w: '案件本', f: caseHome }, off: { w: '下班', f: off }, back: { w: '歡迎回來', f: back }, map: { w: '園區的九件怪事' } });
 Object.keys(SCENES).forEach(id => { N[id] = { w: SCENES[id].w, f: () => scene(id) }; });
 Object.keys(CHAP).filter(byeOf).forEach(ch => { N['bye:' + ch] = { w: '下班', f: () => bye(ch) }; });
 

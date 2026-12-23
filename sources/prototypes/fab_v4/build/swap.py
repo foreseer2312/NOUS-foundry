@@ -1,7 +1,7 @@
 """把生成的圖換進遊戲：python3 build/swap.py 名稱 圖檔 [名稱 圖檔 …]
 場景裁成 1600×1200；兩扇門與開場影片的第一張圖 1080×1920；放大手機的三連圖 2400×1600（三欄等寬）；角色（c_ 開頭）800×800，畫面會自己裁圓。原圖比較小就不放大。
 表情圖（三欄兩列）寫成 'c_名字*'，會切成六格：平常、開心、生氣、緊張、溫柔、驚訝。
-新的名稱（story.js 的 SOON 那幾個、c_名字_心情）換好之後會自動加進 story.js 的 ART，遊戲就會改用新圖。
+新的名稱（story.js 的 SOON 那幾個、目前由程式畫的 book dust grain、c_名字_心情）換好之後會自動加進 story.js 的 ART，遊戲就會改用新圖。
 只裁切和縮放，不改圖的內容。"""
 import re, sys, pathlib
 from PIL import Image, ImageOps
@@ -11,7 +11,7 @@ SIZE = {'doors': (1080, 1920), 'film_a': (1080, 1920), 'film_b': (1080, 1920), '
 MOOD = ['', '_happy', '_mad', '_tense', '_soft', '_wow']
 def swap(name, src, box=None):
     out = IMG / f'{name}.webp'
-    s = STORY.read_text(); soon = re.search(r'const SOON = new Set\(\[(.*?)\]\)', s).group(1); new = f"'{name}'" in soon or re.fullmatch(r'c_[a-z]+_[a-z]+', name)
+    s = STORY.read_text(); soon = re.search(r'const SOON = new Set\(\[(.*?)\]\)', s).group(1); new = f"'{name}'" in soon or name in ('book', 'dust', 'grain') or re.fullmatch(r'c_[a-z]+_[a-z]+', name)
     if not out.exists() and not new: sys.exit(f'沒有這個名稱：{name}。可用：' + '、'.join(sorted(p.stem for p in IMG.glob('*.webp'))))
     im = ImageOps.exif_transpose(Image.open(src)).convert('RGB'); ch = name.startswith('c_'); want = (800, 800) if ch else SIZE.get(name, (1600, 1200))
     if box: im = im.crop([round(v * (im.width / 3, im.height / 2)[i % 2]) for i, v in enumerate(box)])
