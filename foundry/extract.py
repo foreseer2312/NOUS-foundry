@@ -91,7 +91,7 @@ def extract_page(html: Path, proto_dir: str = '') -> dict:
 def station_files(html: Path) -> list[Path]:
     """V4 的題庫檔：內容由這幾個檔決定，指紋也只看這幾個檔。"""
     d = html.parent
-    return [d / 'items.js', *sorted((d / 'st').glob('u*.js'), key=lambda p: int(re.sub(r'\D', '', p.stem)))]
+    return [d / 'items.js', d / 'story.js', *sorted((d / 'st').glob('u*.js'), key=lambda p: int(re.sub(r'\D', '', p.stem)))]
 
 
 def source_sha(src: Path, spec: dict) -> str:
