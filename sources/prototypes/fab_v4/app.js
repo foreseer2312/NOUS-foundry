@@ -26,7 +26,10 @@ let run = 0;
 /* 場景圖：「新圖|代替圖」，選第一個真的有的 */
 const art = p => { const n = (p || '').split('|').find(x => x && (ART.has(x) || !SOON.has(x))); return !n ? '' : !ART.has(n) && pics[n] ? pics[n] : `<img src="img/${n}.webp" alt="${PIC[n] || ''}">`; };
 function stage(p) { const h = art(p); app.className = h ? 'wide' : ''; app.innerHTML = (h ? `<div class="scene">${h}</div>` : '') + '<div class="panel" id="panel"></div>'; if (h) $('.scene').onclick = () => $('.box#next')?.click(); }
-function panel(html, plain) { const p = $('#panel'); p.className = 'panel' + (plain ? ' plain' : ''); p.innerHTML = `<div class="in">${html}</div>`; if (scrollY > 60) scrollTo(0, 0); return p; }
+/* 手快連點兩下：新畫面剛出來的四分之一秒內，第二下不算，才不會漏看一句或誤答 */
+let drawn = 0; addEventListener('dragstart', e => e.preventDefault());   // 反白的字、圖片被瀏覽器拖走，操作就斷了
+ addEventListener('click', e => { if (e.isTrusted && e.detail && Date.now() - drawn < 250 && e.target.closest?.('#app')) { e.preventDefault(); e.stopPropagation(); } }, true);
+function panel(html, plain) { drawn = Date.now(); getSelection()?.removeAllRanges(); const p = $('#panel'); p.className = 'panel' + (plain ? ' plain' : ''); p.innerHTML = `<div class="in">${html}</div>`; if (scrollY > 60) scrollTo(0, 0); return p; }
 /* 所有等待都綁在這一輪；跳到別的節點後，舊的等待不再回應 */
 const wait = f => { const id = run; return new Promise(r => f(v => { if (id === run) r(v); })); };
 /* 誰在說話：名字.心情；* 是旁白，你 是玩家 */
@@ -86,7 +89,7 @@ async function sheet(id, o = {}) {
 /* ── 煉沙：先排、再猜、才啟動 ── */
 async function forge() {
   const it = ITEMS.b_forge, T = it.tools; stage('refine'); $('.scene').classList.add('low'); let sl = [], guess = null, hintN = 0;
-  await wait(done => { const draw = (msg = '', bar = 0) => { const y = scrollY;
+  await wait(done => { const draw = (msg = '', bar = 0) => { const y = scrollY; drawn = Date.now();
     const p = $('#panel'); p.className = 'panel'; p.innerHTML = `<p class="q">把矽煉到 ${it.goal} 個 9。最多放三座工具。</p>
       <div class="slots"><div class="slot fix" style="display:grid;place-items:center;text-align:center">粗煉的矽<br>${it.base} 個 9</div>${[0, 1, 2].map(i => `<button type="button" class="slot ${sl[i] ? 'on' : ''}" data-i="${i}" ${sl[i] ? `aria-label="拿掉${T[sl[i]].name}"` : 'disabled'}>${sl[i] ? T[sl[i]].name + '<br>✕' : i + 1}</button>`).join('')}</div>
       <div class="tools">${Object.entries(T).map(([k, t]) => `<button type="button" class="tool" data-k="${k}" ${sl.length > 2 ? 'disabled' : ''}><b>${t.name}</b><span>${t.tip}</span><small>${t.note}</small></button>`).join('')}</div>
@@ -98,10 +101,11 @@ async function forge() {
     $$('.tool', p).forEach(b => b.onclick = () => { sl.push(b.dataset.k); guess = null; draw(); }); $$('button.slot', p).forEach(b => b.onclick = () => { sl.splice(+b.dataset.i, 1); guess = null; draw(); });
     $$('.chips button', p).forEach(b => b.onclick = () => { guess = +b.dataset.n; draw(msg, bar); });
     $('#call').onclick = () => { const h = ['還差幾個 9？先看哪一座去得最多。', '一座去到千分之一，等於多幾個 9？', '蒸餾塔吃液體，區熔爐吃矽棒。誰先？'][Math.min(hintN++, 2)]; log({ ev: 'hint', id: 'b_forge', n: hintN }); draw(boxed('yan', h)); };
+    if ($('#clr')) $('#clr').onclick = () => { sl = []; guess = null; draw(); $('.slots').scrollIntoView({ block: 'center', behavior: 'smooth' }); };
     if ($('#next')) $('#next').onclick = () => done();
     $('#fire').onclick = () => { if (sl.includes('W')) S.wash = 1; const bad = sl.some((k, i) => k === 'D' && sl.slice(0, i).includes('Z')), out = it.base + sl.reduce((a, k) => a + T[k].plus, 0), key = [...sl].join(''), hit = guess === out && !bad, win = hit && out >= it.goal;
       log({ ev: 'forge', id: 'b_forge', lp: it.lp, quad: it.quad, use: it.use, set: key, guess, out: bad ? null : out, ok: win }); let m;
-      if (bad) m = '<div class="fb hint"><b>爐子停住了</b>矽已經長成棒子，進不了蒸餾塔。換一下順序。</div>';
+      if (bad) m = '<div class="fb hint"><b>爐子停住了</b>矽已經長成棒子，進不了蒸餾塔。換一下順序。<button type="button" class="btn sec" id="clr">清空重排</button></div>';
       else if (win) { const neu = !S.ways.includes(key); if (neu) { S.ways.push(key); } m = `<div class="fb ok"><b>${out} 個 9，猜得準，也過了。</b>${neu ? (S.ways.length < 3 ? '還有別的過法，想找就繼續。' : '三種過法都找到了。') : '這種過法找過了。'}</div>`; }
       else if (out >= it.goal) m = `<div class="fb hint"><b>到了 ${out} 個 9，你猜 ${guess} 個。</b>每一座各多了幾個 9？再猜一次，猜準才算。</div>`;
       else m = `<div class="fb hint"><b>${guess === out ? '猜得準，' : ''}出來是 ${out} 個 9。</b>離 ${it.goal} 個 9 還差 ${it.goal - out} 個。</div>`;

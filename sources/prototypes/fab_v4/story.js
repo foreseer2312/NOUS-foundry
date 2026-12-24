@@ -1,11 +1,11 @@
 /* 劇本：第一案（3 號機之謎）、第二案（沙之謎）、三個加碼。流程在 case.js，題目在 items.js，程式畫的圖在 views.js。
    一幕是 { w 地點, img 場景圖, s 一步一步 }。一步可以是：
    '角色.心情 台詞'（* 旁白、你 自己說的話、tel 電話）｜{ do, t } 動手｜{ view } 看圖｜{ ev } 收證據卡｜{ stamp } 結案章｜{ q } 題目，each／ok／no 是作答後的反應｜
-   { by, o } 對照先前的猜測說話｜{ c, o } 選一句回應｜{ pic } 換一張場景圖（有新圖才換）｜{ first, again } 第一次與再來一次｜{ proof } 證明題，一次換一組｜{ note } 字條｜{ cert, sign } 證明，sign 是真的發證明時才說的話｜{ bye } 今天的結尾。
+   { by, o } 對照先前的猜測說話｜{ c, o } 選一句回應｜{ pic } 換一張場景圖（有新圖才換）｜{ first, again } 第一次與再來一次｜{ proof } 證明題，一次換一組｜{ note } 字條｜{ real } 真的工廠怎麼做，一張小卡｜{ cert, sign } 證明，sign 是真的發證明時才說的話｜{ bye } 今天的結尾。
    寫法：一行 25 字內，題目和證明的畫面不放劇情。 */
 /* 已經有的新圖。把檔名加進來，遊戲就改用新圖；沒有的先用現有的圖或程式畫的圖代替。
    可以加的名稱：zoom film_a film_b badge book night dust tear phone m5 grain rod，角色表情 c_名字_心情，電話 c_tel；影片 film_a.mp4 film_b.mp4 */
-const ART = new Set(['bay', 'zoom', 'badge', 'book', 'night', 'dust', 'tear', 'phone', 'm5', 'grain', 'rod', 'c_tel', 'c_k_happy', 'c_k_mad', 'c_k_tense', 'c_k_soft', 'c_k_wow', 'c_guang_happy', 'c_guang_mad', 'c_guang_tense', 'c_guang_soft', 'c_guang_wow', 'c_shen_happy', 'c_shen_mad', 'c_shen_tense', 'c_shen_soft', 'c_shen_wow', 'c_kui_happy', 'c_kui_mad', 'c_kui_tense', 'c_kui_soft', 'c_kui_wow', 'c_yan_happy', 'c_yan_mad', 'c_yan_tense', 'c_yan_soft', 'c_yan_wow', 'c_ma_happy', 'c_ma_mad', 'c_ma_tense', 'c_ma_soft', 'c_ma_wow', 'c_bo_happy', 'c_bo_mad', 'c_bo_tense', 'c_bo_soft', 'c_bo_wow', 'c_zha_happy', 'c_zha_mad', 'c_zha_tense', 'c_zha_soft', 'c_zha_wow', 'c_feng_happy', 'c_feng_mad', 'c_feng_tense', 'c_feng_soft', 'c_feng_wow', 'film_c.mp4', 'film_d.mp4', 'film_e.mp4', 'film_f.mp4']);
+const ART = new Set(['bay', 'zoom', 'badge', 'book', 'night', 'dust', 'tear', 'phone', 'm5', 'grain', 'rod', 'c_tel', 'c_k_happy', 'c_k_mad', 'c_k_tense', 'c_k_soft', 'c_k_wow', 'c_guang_happy', 'c_guang_mad', 'c_guang_tense', 'c_guang_soft', 'c_guang_wow', 'c_shen_happy', 'c_shen_mad', 'c_shen_tense', 'c_shen_soft', 'c_shen_wow', 'c_kui_happy', 'c_kui_mad', 'c_kui_tense', 'c_kui_soft', 'c_kui_wow', 'c_yan_happy', 'c_yan_mad', 'c_yan_tense', 'c_yan_soft', 'c_yan_wow', 'c_ma_happy', 'c_ma_mad', 'c_ma_tense', 'c_ma_soft', 'c_ma_wow', 'c_bo_happy', 'c_bo_mad', 'c_bo_tense', 'c_bo_soft', 'c_bo_wow', 'c_zha_happy', 'c_zha_mad', 'c_zha_tense', 'c_zha_soft', 'c_zha_wow', 'c_feng_happy', 'c_feng_mad', 'c_feng_tense', 'c_feng_soft', 'c_feng_wow', 'film_a.mp4', 'film_b.mp4', 'film_c.mp4', 'film_d.mp4', 'film_e.mp4', 'film_f.mp4']);
 /* 證據卡 */
 const EV = { 1: '只有細線糊，粗線很清楚', 2: '粗線晶片也在 3 號機印，三天都正常', 3: '一大片晶片裡，糊的都擠在右上角', 4: '線越密，光散得越斜，鏡頭越難收到', 5: '3 號機現在最細印 43，細線晶片要 45', 6: '糊的那一區，焦距偏了兩格', 7: '三片晶圓，都糊在同一個位置', 8: '老 K 說，它的聲音很有精神' };
 /* 章節：每次回來走一章。alarm 是提醒上的那句話，bet 是今晚的賭注 */
@@ -80,7 +80,8 @@ const SCENES = {
     { q: 'c_same', ok: ['k.soft 那你翻開看。'], no: ['k 同一雙手印的。手壞了，兩樣都會歪。'] },
     { do: 'days', t: '把三天的紀錄翻開' },
     '* 三天，三張，全都清清楚楚。',
-    { ev: 2 }] },
+    { ev: 2 },
+    { real: ['工廠會定期用監控片量機台。', '偏得太多，系統會先警告。'] }] },
   '1-5': { w: '第一次結案', img: 'report', s: [
     'shen 三組人都說機台壞了。你呢？',
     'shen 先放一張證據，再說話。',
@@ -108,6 +109,8 @@ const SCENES = {
     { do: 'book', t: '翻開第一頁' },
     { note: '3 號機又糊了。我覺得它沒壞。可是沒有人信。', d: '藍色原子筆，字很潦草' },
     { c: '你想問什麼？', o: [['R. 是誰？', ['k 不知道。用過這本的新人，太多了。']], ['跟我今天說的一樣', ['k 對。差在一件事。', 'k.soft 你有證據。']]] },
+    'k 後面還有圖解，畫的是真的工廠。',
+    'k.happy 真的工廠，沒有我們這麼迷糊。',
     { bye: { t: '3 號機今晚還在印', a: '解開了：它沒有明顯壞掉。', b: '還沒解開：那是誰弄糊的？', bet: '今晚的賭注：燈亮一倍，細線會「〈你的選擇〉」', btn: ['明天叫我', '下班'], more: '還想查？阿光的光罩桌還開著，今天就能先去。' } }] },
   '2-1': { w: '昨晚的結果', img: 'bay|W4', s: [
     { do: 'cmpA', t: '左右拉，比比看昨天和燈亮一倍' },
@@ -126,6 +129,7 @@ const SCENES = {
     { c: '你怎麼回？', o: [['光那段，再講一次', ['guang.wow 真的？！', 'guang.happy 從來沒有人叫我再講一次！']], ['所以細線比較難印？', ['guang.happy 對！最細能印到多少？之後你自己轉轉看！']]] }] },
   '2-3': { w: '3 號機的模擬畫面', img: '', s: [
     'k.soft 這是它的模擬畫面。平常不給別人碰。',
+    { real: ['新人要先受訓、考試，才能操作機台。', '所以這裡，你轉的是模擬畫面。'] },
     'k 亮度昨晚試過了，沒有用。',
     'k 左邊管光的波長，右邊管鏡頭。你轉。',
     { q: 'a_tune' },
@@ -180,6 +184,7 @@ const SCENES = {
     { view: 'lift' },
     'guang 晶圓被墊高，那一區就對不到焦。',
     'guang 粗線撐得住，細線撐不住。',
+    { real: ['真的工程師，靠的也是這條線索：', '好幾片都錯在同一個位置，就查台子。'] },
     'kui.mad 為了一粒灰塵，要停好幾個禮拜？！',
     'guang.happy 灰塵個子小，脾氣很大。',
     'k 清台子就好，四個小時。不用拆整台。',

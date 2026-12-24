@@ -2,12 +2,12 @@
 const act = (t, html, wire) => wait(done => { $('.scene')?.classList.add('low'); const p = panel(`<p class="op1">${t}</p><div class="hand">${html}</div><div id="tail" aria-live="polite"></div>`); let over = false;
   const end = (msg, label = '繼續') => { if (over) return; over = true; $('#tail').innerHTML = `${msg ? `<div class="fb ok">${msg}</div>` : ''}<button type="button" class="btn" id="next">${label}</button>`; $('#next').onclick = () => done(); $('#next').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
   wire(p, end); });
-const slider = (label, v = 50) => `<input type="range" id="sl" min="0" max="100" value="${v}" aria-label="${label}">`;
+const slider = (label, v = 50) => track(`id="sl" min="0" max="100" value="${v}" aria-label="${label}"`);
 /* 圖上直接拖，等於拉滑桿 */
-const dragOn = (el, sl) => { const mv = e => { if (e.type === 'pointermove' && e.pointerType !== 'mouse' && !e.buttons) return; const b = el.getBoundingClientRect(); sl.value = (e.clientX - b.left) / b.width * 100; sl.oninput(); }; el.onpointerdown = el.onpointermove = mv; };
+const dragOn = (el, sl) => { const mv = e => { if (e.type === 'pointermove' && e.pointerType !== 'mouse' && !e.buttons) return; const b = el.getBoundingClientRect(); sl.value = (e.clientX - b.left) / b.width * 100; sl.oninput(); }; el.onpointermove = mv; el.onpointerdown = e => { el.setPointerCapture(e.pointerId); mv(e); }; };
 
-const compare = (t, a, b, qa, qb, msg) => act(t, `<div class="cmp" id="cm"><i style="background:${stripes(26, qa)}"></i><i id="cy" style="background:${stripes(26, qb)}"></i><b class="l">${a}</b><b class="r">${b}</b><u id="cbar"></u></div>${slider('左右拉，比較兩張')}`, (p, end) => { const s = $('#sl'), seen = {};
-  s.oninput = () => { const v = +s.value; $('#cy').style.clipPath = `inset(0 0 0 ${v}%)`; $('#cbar').style.left = v + '%'; if (v < 25) seen.a = 1; if (v > 75) seen.b = 1; if (seen.a && seen.b) end(msg); }; dragOn($('#cm'), s); $('#cy').style.clipPath = 'inset(0 0 0 50%)'; });
+const compare = (t, a, b, qa, qb, msg) => act(t, `<div class="cmp" id="cm"><i style="background:${stripes(26, qa)}"></i><i id="cy" style="background:${stripes(26, qb)}"></i><b class="l">${a}</b><b class="r">${b}</b><u id="cbar"></u></div>${slider('左右拉，比較兩張')}<p class="read" id="cmh" aria-live="polite"></p>`, (p, end) => { const s = $('#sl'), seen = {};
+  s.oninput = () => { const v = +s.value; $('#cy').style.clipPath = `inset(0 0 0 ${v}%)`; $('#cbar').style.left = v + '%'; if (v < 30) seen.a = 1; if (v > 70) seen.b = 1; $('#cmh').textContent = seen.a && !seen.b ? `再拉到右邊，看「${a}」` : seen.b && !seen.a ? `再拉到左邊，看「${b}」` : ''; if (seen.a && seen.b) end(msg); }; dragOn($('#cm'), s); $('#cy').style.clipPath = 'inset(0 0 0 50%)'; });
 
 const OPS = {
   blow: t => act(t, `<div class="blow" id="bl"><svg viewBox="0 0 120 150" aria-hidden="true"><path d="M60 14c-15 0-23 11-23 25 0 9 4 15 8 18-15 5-23 16-25 34l-4 45h88l-4-45c-2-18-10-29-25-34 4-3 8-9 8-18 0-14-8-25-23-25Z" fill="#fff" stroke="#22303f" stroke-width="4" stroke-linejoin="round"/><path d="M42 36h36v13c0 5-4 8-8 8H50c-4 0-8-3-8-8Z" fill="#cfe3e8" stroke="#22303f" stroke-width="3"/></svg>${Array.from({ length: 16 }, (_, i) => `<i style="left:${32 + (i * 37) % 38}%;top:${14 + (i * 53) % 74}%;--d:${(i % 5) * .08}s"></i>`).join('')}</div><button type="button" class="btn gold" id="bb">吹風</button>`, (p, end) => { $('#bb').onclick = () => { $('#bb').hidden = true; $('#bl').classList.add('go'); setTimeout(() => end('<b>乾淨了。</b>'), 900); }; }),
@@ -20,8 +20,8 @@ const OPS = {
 
   print: t => act(t, '<div class="prs"><figure><div class="pr" id="p0"></div><figcaption>粗線晶片</figcaption></figure><figure><div class="pr" id="p1"></div><figcaption>細線晶片</figcaption></figure><div class="lp" id="lp" hidden><i></i><i></i></div></div><div id="ctl"><button type="button" class="btn gold" id="pb">印粗線晶片</button></div>', (p, end) => { let n = 0;
     $('#pb').onclick = () => { const x = $('#p' + n); x.classList.add('on'); if (++n === 1) { $('#pb').textContent = '印細線晶片'; return; }
-      $('.op1').textContent = '遠看都一樣。拖著放大鏡，看清楚'; $('#ctl').innerHTML = slider('移動放大鏡'); const s = $('#sl'), lp = $('#lp'), seen = {}; lp.hidden = false;
-      s.oninput = () => { const v = +s.value; lp.style.left = v + '%'; lp.classList.toggle('b', v > 50); if (v > 12 && v < 42) seen.a = 1; if (v > 58 && v < 90) seen.b = 1; if (seen.a && seen.b) end(); }; dragOn($('.prs'), s); s.value = 8; s.oninput(); }; }),
+      $('.op1').textContent = '遠看都一樣。拖著放大鏡，看清楚'; $('#ctl').innerHTML = slider('移動放大鏡') + '<p class="read" id="cmh" aria-live="polite"></p>'; const s = $('#sl'), lp = $('#lp'), seen = {}; lp.hidden = false;
+      s.oninput = () => { const v = +s.value; lp.style.left = v + '%'; lp.classList.toggle('b', v > 50); if (v > 12 && v < 42) seen.a = 1; if (v > 58) seen.b = 1; $('#cmh').textContent = seen.a && seen.b ? '' : seen.b ? '也看看左邊的粗線' : v > 30 ? '再往右，看細線' : ''; if (seen.a && seen.b) end(); }; dragOn($('.prs'), s); s.value = 8; s.oninput(); }; }),
 
   days: t => act(t, `<div class="flips">${['第一天', '第二天', '第三天'].map(d => `<button type="button" class="flip"><b>${d}</b><i></i><span>粗線：清楚</span></button>`).join('')}</div>`, (p, end) => { const f = $$('.flip', p); f.forEach(b => b.onclick = () => { b.classList.add('on'); b.disabled = true; if (f.every(x => x.disabled)) end(); }); }),
 
@@ -38,7 +38,7 @@ const OPS = {
 
   stack: t => act(t, `<div class="deck">${[1, 2, 3].map(i => `<button type="button" data-s="${i}" aria-label="把第 ${i} 片疊上去">${wafer(0, i + 2)}<span>第 ${i} 片</span></button>`).join('')}</div><div class="pile" id="pl"></div>`, (p, end) => { let n = 0; $$('[data-s]', p).forEach(b => b.onclick = () => { b.disabled = true; $('#pl').insertAdjacentHTML('beforeend', wafer(0, +b.dataset.s + 2)); if (++n === 3) end(); }); }),
 
-  lamp: t => act(t, `<div class="tbl" id="tb"><i class="lt" id="lt"></i><i class="gr" id="gr"></i></div>${slider('移動光', 12)}<p class="small">示意圖。真的灰塵小很多，要放大才看得到。</p>`, (p, end) => { const s = $('#sl'); s.oninput = () => { const v = +s.value; $('#lt').style.left = v + '%'; if (Math.abs(v - 70) < 7) { $('#gr').classList.add('on'); end('<b>找到了。</b>就在右上角。'); } }; dragOn($('#tb'), s); s.oninput(); }),
+  lamp: t => act(t, `<div class="tbl" id="tb"><i class="lt" id="lt"></i><i class="gr" id="gr"></i></div>${slider('移動光', 12)}<p class="small">示意圖。真的灰塵小很多，要放大才看得到。</p>`, (p, end) => { const s = $('#sl'); s.oninput = () => { const v = +s.value; $('#lt').style.left = v + '%'; if (Math.abs(v - 70) < 9) { $('#gr').classList.add('on'); end('<b>找到了。</b>就在右上角。'); } }; dragOn($('#tb'), s); s.oninput(); }),
 
   stone: t => act(t, `<div class="tbl on" id="tb"><i class="gr on" id="gr"></i><i class="sn" id="sn"></i></div>${slider('推清潔石', 20)}`, (p, end) => { const s = $('#sl'); s.oninput = () => { const v = +s.value; $('#sn').style.left = v + '%'; if (v > 82) { $('#gr').classList.remove('on'); end('<b>台子乾淨了。</b>重新校正以後，就能再印。'); } }; dragOn($('#tb'), s); s.oninput(); }),
 

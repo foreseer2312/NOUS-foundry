@@ -3,10 +3,31 @@ const INK = '#22303f';
 /* 示意模型：焦距偏 d 時，線寬 w 還剩多少清楚程度 */
 const sharp = (w, d) => Math.exp(-d * d * Math.pow(67.3 / w, 4)), clear = c => c > .62 ? '看得清楚' : c > .32 ? '開始糊了' : '連成一片';
 const stripes = (w, c) => { const g = v => { const k = Math.round(150 + v * 95); return `rgb(${k},${k - 6},${k - 22})`; }, a = g(-1.15 * c), b = g(c), u = w * .42; return `repeating-linear-gradient(90deg,${a} 0,${a} ${u * (.5 + .3 * c)}px,${b} ${u}px,${b} ${u * (1.5 + .3 * c)}px,${a} ${u * 2}px)`; };
+/* 滑桿：按在軌道哪裡都拖得動（手機內建的要剛好抓到小圓點）。k 有給，就加左右微調鈕，一次一小格 */
+const track = (at, k) => { const pm = (d, t, a) => k ? `<button type="button" class="pm" data-m="${k}|${d}" aria-label="${a}">${t}</button>` : ''; return `<span class="sld">${pm(-1, '−', '少一格')}<span class="tk"><input type="range" ${at}></span>${pm(1, '＋', '多一格')}</span>`; };
+const THUMB_R = 15;
+const slide = (i, v) => { const b = i.value; i.value = v; if (i.value !== b) i.dispatchEvent(new Event('input', { bubbles: true })); };
+addEventListener('pointerdown', e => {
+  const t = e.target.closest?.('.tk'), m = e.target.closest?.('.pm');
+  if (t) { const i = t.firstElementChild; if (i.disabled) return; e.preventDefault(); i.focus({ preventScroll: true }); t.setPointerCapture(e.pointerId); const rtl = getComputedStyle(i).direction === 'rtl';
+    const mv = ev => { const b = t.getBoundingClientRect(), f = Math.min(1, Math.max(0, (ev.clientX - b.left - THUMB_R) / (b.width - 2 * THUMB_R))); slide(i, +i.min + (rtl ? 1 - f : f) * (i.max - i.min)); };
+    mv(e); t.onpointermove = mv; t.onpointerup = t.onpointercancel = () => { t.onpointermove = null; }; }
+  /* 微調鈕：點一下一格，按住會連續走 */
+  if (m) { clearTimeout(slide.h); const go = () => { slide.held = 1; step(m); slide.h = setTimeout(go, 90); }; slide.held = 0; slide.h = setTimeout(go, 450); const stop = () => { clearTimeout(slide.h); ['pointerup', 'pointercancel'].forEach(n => removeEventListener(n, stop)); }; ['pointerup', 'pointercancel'].forEach(n => addEventListener(n, stop)); } });
+const step = m => { const i = m.closest('.sld').querySelector('input'); if (!i.disabled) slide(i, +i.value + m.dataset.m.split('|')[1] * i.step); };
+addEventListener('click', e => { const m = e.target.closest?.('.pm'); if (!m) return; e.preventDefault(); if (slide.held) slide.held = 0; else step(m); });
+/* 旋鈕：轉過去、點一下，或點兩旁的數字都可以 */
+const TURN = 48;
+const dial = (now, was) => `<span class="dial" style="--a:${now ? TURN : -TURN}deg;--f:${was ? TURN : -TURN}deg"><i></i></span>`;
+const wireDial = (el, now, set) => { let x0, y0, mv = 0, v = now; const face = el.firstElementChild;
+  el.onpointerdown = e => { e.preventDefault(); el.setPointerCapture(e.pointerId); x0 = e.clientX; y0 = e.clientY; mv = 0; };
+  el.onpointermove = e => { if (x0 === undefined || !e.buttons) return; if (!mv && Math.hypot(e.clientX - x0, e.clientY - y0) < 8) return; mv = 1; const b = el.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2, deg = (x, y) => Math.atan2(y - cy, x - cx) * 180 / Math.PI,   // 手指繞中心轉了幾度；從正中間開始拖就看左右
+      d = Math.hypot(x0 - cx, y0 - cy) < 16 ? e.clientX - x0 : (deg(e.clientX, e.clientY) - deg(x0, y0) + 540) % 360 - 180, a = Math.max(-TURN, Math.min(TURN, (now ? TURN : -TURN) + d * 1.4)); face.style.animation = 'none'; face.style.transform = `rotate(${a}deg)`; v = a > 0 ? 1 : 0; };
+  el.onpointerup = () => { if (x0 === undefined) return; x0 = undefined; if (!mv) v = 1 - now; if (v !== now) set(v); else { face.style.transform = ''; } }; el.onpointercancel = () => { x0 = undefined; face.style.transform = ''; v = now; }; };
 const LABS = {
   /* 繞射：線距越小，兩旁的光越斜；斜過鏡頭邊緣就收不到。86 nm ＝ 2 × 43 nm（k₁ 0.3 時的極限） */
   diffraction(el, done) {
-    el.innerHTML = `<div class="lab"><svg viewBox="0 0 400 300" role="img" aria-label="光穿過光罩、進入鏡頭的示意圖"></svg><div class="rng"><span>疏</span><input type="range" id="lab-pitch" min="70" max="130" step="2" value="130" aria-label="線距" style="direction:rtl"><span>密</span></div><div class="ticks"><span>粗線晶片</span><span>細線晶片</span></div><p class="read" aria-live="polite"></p><p class="small">示意圖。實際機台會讓光斜著打，多收一點光。</p></div>`;
+    el.innerHTML = `<div class="lab"><svg viewBox="0 0 400 300" role="img" aria-label="光穿過光罩、進入鏡頭的示意圖"></svg><div class="rng"><span>疏</span>${track('id="lab-pitch" min="70" max="130" step="2" value="130" aria-label="線距" style="direction:rtl"')}<span>密</span></div><div class="ticks"><span>粗線晶片</span><span>細線晶片</span></div><p class="read" aria-live="polite"></p><p class="small">示意圖。實際機台會讓光斜著打，多收一點光。</p></div>`;
     const svg = el.querySelector('svg'), r = el.querySelector('input'), t = el.querySelector('.read'); let ok = false;
     const draw = () => { const p = +r.value, off = 92 * 86 / p, inn = p >= 86, near = inn && p <= 92, n = Math.round(22 * 86 / p), w = 200 / n, c = inn ? '#7a55c7' : '#b8432b';
       svg.innerHTML = `<rect x="100" y="42" width="200" height="16" fill="#cfe3e8" stroke="${INK}" stroke-width="2"/>${Array.from({ length: n }, (_, i) => `<rect x="${100 + i * w + w * .2}" y="44" width="${w * .5}" height="12" fill="${INK}"/>`).join('')}<path d="M170 6v30M200 6v30M230 6v30" stroke="#7a55c7" stroke-width="7" opacity=".5"/>
@@ -25,14 +46,16 @@ const LABS = {
   },
   /* 調機台：旋鈕一次出現一個，先猜再轉；兩個都轉過、極限到目標以下才算完成 */
   tune(el, done, log) {
-    const it = ITEMS.a_tune, v = { lam: 0, NA: 0 }, g = {}, tried = {}; let fin = false, last = '';
+    const it = ITEMS.a_tune, v = { lam: 0, NA: 0 }, g = {}, tried = {}; let fin = false, last = '', turned = null;
     const kn = k => it.knobs.find(x => x.k === k), lim = () => it.k1 * kn('lam').vals[v.lam] / kn('NA').vals[v.NA];
     el.innerHTML = `<div class="lab"><div class="wafer" role="img" aria-label="照這個設定印出來的線條"></div><p class="lim">最細能印 <b></b> 奈米</p><div class="gauge"><i></i><span>要印 45</span></div></div><div id="knobs"></div>`;
     const draw = () => { const L = lim(), c = L <= it.goal ? .95 : L < 60 ? .45 : L < 80 ? .14 : .04, w = el.querySelector('.wafer'); w.style.background = stripes(45, c); el.querySelector('.lim b').textContent = Math.round(L); el.querySelector('.lim').classList.toggle('hit', L <= it.goal); el.querySelector('.gauge i').style.left = (L - 40) / 60 * 100 + '%';
-      const n = it.knobs.filter(k => tried[k.k]).length, cur = it.knobs[n], seg = (k, i) => `<div class="knob"><b>${k.name}</b><div class="seg ${tried[k.k] ? '' : 'go'}" role="group" aria-label="${k.name}">${k.show.map((x, m) => `<button type="button" data-t="${i}-${m}" aria-pressed="${v[k.k] === m}">${x}</button>`).join('')}</div></div>`;
+      const n = it.knobs.filter(k => tried[k.k]).length, cur = it.knobs[n], seg = (k, i) => `<div class="knob"><b>${k.name}</b><div class="turn ${tried[k.k] ? '' : 'go'}" role="group" aria-label="${k.name}">${k.show.map((x, m) => `<button type="button" data-t="${i}-${m}" aria-pressed="${v[k.k] === m}">${x}</button>`).join(`<span class="dw" data-d="${i}">${dial(v[k.k], turned === k.k ? 1 - v[k.k] : v[k.k])}</span>`)}</div></div>`;
       el.querySelector('#knobs').innerHTML = it.knobs.slice(0, n).map(seg).join('') + `<p class="read" id="tm" aria-live="polite">${last}</p>` + (!cur ? '' : g[cur.k] === undefined ? `<p class="q">${cur.ask}</p><div class="tri">${DIR.map((x, i) => `<button type="button" class="opt" data-g="${i}">${x}</button>`).join('')}</div>` : seg(cur, n));
       el.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { const i = +b.dataset.g; g[cur.k] = i; log({ ev: 'answer', id: 'a_tune.' + cur.k, lp: null, quad: 'Q3', use: 'predict', try: 1, ok: i === cur.ans, ans: DIR[i], mis: null }); last = `你猜${DIR[i]}。轉過去看看。`; draw(); });
-      el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { const [m, i] = b.dataset.t.split('-').map(Number), k = it.knobs[m]; if (v[k.k] === i) return; v[k.k] = i; if (!tried[k.k]) { tried[k.k] = 1; last = (g[k.k] === k.ans ? '猜對了。' : '和你猜的不一樣。') + k.why; } else last = ''; const all = it.knobs.every(k => tried[k.k]), hit = lim() <= it.goal;
+      turned = null; el.querySelectorAll('[data-d]').forEach(d => { const m = +d.dataset.d; wireDial(d.firstElementChild, v[it.knobs[m].k], i => el.querySelector(`[data-t="${m}-${i}"]`).click()); });
+      if (last) el.querySelector('.tri,.turn.go')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });   // 下一步要按的東西自己捲出來，手指落在旋鈕上時頁面滑不動
+      el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { const [m, i] = b.dataset.t.split('-').map(Number), k = it.knobs[m]; if (v[k.k] === i) return; v[k.k] = i; turned = k.k; if (!tried[k.k]) { tried[k.k] = 1; last = (g[k.k] === k.ans ? '猜對了。' : '和你猜的不一樣。') + k.why; } else last = ''; const all = it.knobs.every(k => tried[k.k]), hit = lim() <= it.goal;
         if (all && !hit) last = '再調調看，讓它印得到 45。'; draw(); if (hit && all && !fin) { fin = true; done(); } }); };
     draw();
   },

@@ -43,6 +43,7 @@ console.log('正解位置', pos.join('/')); if (Math.max(...pos) > .5 * pos.redu
   for (const id of order) { if (id === '1-1') continue; const c = SCENES[id]; if (!c) { no(`沒有這一幕 ${id}`); continue; } if (!c.w) no(`${id} 沒有名稱`); art(id, c.img || '');
     c.s.forEach((x, n) => { const w = `${id}#${n}`; if (typeof x === 'string') return line(w, x);
       if (x.film) { if (!ART.has(x.film + '.mp4')) no(`${w} 影片 ${x.film} 沒有登記`); if (!x.cap?.length || x.cap[0][0] !== 0) no(`${w} 影片字幕要從 0 秒開始`); all(w, (x.cap || []).map(c => '* ' + c[1])); }
+      if (x.real) all(w + '.real', x.real.map(t => '* ' + t));
       if (x.reel && x.reel !== 'OPEN') no(`${w} 沒有這段過場 ${x.reel}`);
       if (x.do && !new RegExp(`^  ${x.do}: t =>`, 'm').test(ops)) no(`${w} 沒有動手操作 ${x.do}`); if (x.view && !views.includes(`  ${x.view}: `)) no(`${w} 沒有這張圖 ${x.view}`); if (x.ev) { if (!EV[x.ev]) no(`${w} 沒有證據卡 ${x.ev}`); cards.add(x.ev); }
       for (const q of [x.q, ...(x.proof || []).flat()].filter(Boolean)) { used.add(q); const it = ITEMS[q]; if (!it) { no(`${w} 沒有題目 ${q}`); continue; } if (!it.why && !['tune', 'forge', 'example'].includes(it.type)) no(`${q} 沒有說明`); if (it.fig && !views.includes(`  ${it.fig}: `)) no(`${q} 沒有這張圖 ${it.fig}`);
@@ -51,4 +52,9 @@ console.log('正解位置', pos.join('/')); if (Math.max(...pos) > .5 * pos.redu
       if (x.by) x.o.forEach(o => all(w, o)); if (x.c) x.o.forEach(o => { if (len(o[0]) > 25) no(`${w} 選項太長`); all(w, o[1]); }); for (const k of ['each', 'ok', 'no', 'first', 'again', 'sign']) all(`${w}.${k}`, x[k]); if (x.proof && (x.proof.length !== 2 || x.proof.some(p => p.length !== 2))) no(`${w} 證明題要兩組，每組兩題`); }); }
   for (const [k, c] of Object.entries(CHAP)) { if (c.next && !CHAP[c.next]) no(`${k} 下一章不存在`); if (c.bet && (!ITEMS[c.bet] || !c.s.some(i => SCENES[i]?.s.some(x => x.q === c.bet)))) no(`${k} 的賭注沒有出現在這一章`); }
   for (const id of Object.keys(SCENES)) if (!order.includes(id)) no(`${id} 沒有章節用到`); for (const q of Object.keys(ITEMS)) if (!used.has(q)) no(`${q} 沒有被劇本用到`); for (const n of Object.keys(EV)) if (!cards.has(+n)) no(`證據卡 ${n} 拿不到`); }
+// 案件本的圖解：一行 25 字內、圖上的編號和步驟一樣多、圖找得到或還在提示詞清單裡
+{ const { GUIDE } = require('../guide.js'), g = fs.readFileSync(path.join(__dirname, '../guide.js'), 'utf8'), md = fs.readFileSync(path.join(__dirname, '../assets-gemini-guide.md'), 'utf8'), figs = { tool: 8, build: 7, flow: 10 };
+  for (const P of GUIDE) { if (P.fig && P.s.length !== figs[P.fig]) no(`圖解「${P.k}」步驟 ${P.s.length} 個，圖上 ${figs[P.fig]} 個`);
+    for (const x of P.s) for (const t of [x.a, ...x.l, ...(x.pre || []), ...(x.more || []), ...(P.i || [])].filter(Boolean)) if (len(t) > 25 || /—|–|他(?!們)|她/.test(t)) no(`圖解「${P.k}」文字太長或用字不對：${t}`);
+    for (const n of [P.pic, ...P.s.map(x => x.pic)].filter(Boolean)) if (!fs.existsSync(path.join(__dirname, `../img/${n}.webp`)) && !md.includes('`' + n + '`')) no(`圖解「${P.k}」找不到圖 ${n}`); } }
 console.log(bad ? `${bad} 項要改` : `✓ ${Object.keys(ITEMS).length} 題全部通過`); process.exit(bad ? 1 : 0);
