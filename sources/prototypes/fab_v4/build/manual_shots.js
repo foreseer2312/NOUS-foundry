@@ -17,7 +17,7 @@ const SHOTS = [
   ['cert', `${SOL}S.try={'4-2':1};S.cert={1:now()};cert(1)`, null, 900],
   ['forge', `play('b_forge')`, null, 900],
   ['map', `${SOL}go('map')`, null, 1200],
-  ['room', `stage('test');OPS.room('兩種房間都試一次')`, `document.querySelector('[data-r="25"]').click();setTimeout(()=>document.querySelector('[data-r="35"]').click(),1900)`, 4200],
+  ['room', `stage('lab3');OPS.room('兩種房間都試一次')`, `document.querySelector('[data-r="25"]').click();setTimeout(()=>document.querySelector('[data-r="35"]').click(),1900)`, 4200],
   ['combo', `stage('');OPS.combo('兩個開關，四種組合都試一次')`, `{const s=[...document.querySelectorAll('.sw')],r=()=>$('#cb').click();r();s[0].click();r();s[1].click();r();s[0].click();r()}`, 600],
   ['id', `${BADGE}go('id')`, null, 900],
   ['dir', `${BADGE}go('dir')`, null, 900]];

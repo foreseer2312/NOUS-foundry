@@ -31,7 +31,7 @@ const MORE = {
   'X-4': { after: 'T4', night: 1, t: '有一封回信', d: '信封上貼滿了貼紙。', pic: 'parcel|book' }
 };
 /* 還沒畫好的圖。場景的 img 可以寫「新圖|代替圖」，新圖進了 ART 才會用 */
-const SOON = new Set(['bay', 'zoom', 'film_a', 'film_b', 'badge', 'night', 'tear', 'phone', 'm5', 'rod', 'parcel', 'lab3', 'oven', 'csam', 'lid', 'form', 'dusk', 'kid']);
+const SOON = new Set(['bay', 'zoom', 'film_a', 'film_b', 'badge', 'night', 'tear', 'phone', 'm5', 'rod', 'parcel', 'lab3', 'oven', 'csam', 'lid', 'form', 'form2', 'dusk', 'kid']);
 /* 第三案的圖：開關在 art-new.js */
 (typeof require === 'function' && typeof module !== 'undefined' ? require('./art-new.js').NEW_ART : NEW_ART).forEach(n => ART.add(n));
 /* 序幕：還沒進廠之前，先知道晶片是什麼、晶圓廠在做什麼、自己是誰 */
@@ -317,6 +317,7 @@ const SCENES = {
     { do: 'room', t: '兩種房間都試一次' },
     '* 螢幕黑了。',
     'kui.wow 關了！！！',
+    'shen 這裡沒有櫃子悶著，一樣關機。',
     'k.soft 阿哲沒有亂講。',
     { ev: 10 },
     { real: ['有的遊戲機寫明，適合 5 到 35 度的房間。', '太熱會自己關機，保護裡面的晶片。'] }] },
@@ -341,6 +342,7 @@ const SCENES = {
     { q: 'b_leak', each: ['kui.happy 我押 2 倍！熱一點而已！', 'zha 不只。'] },
     { bye: { t: '溫控箱今晚不關', a: '解開了：房間一熱，它就關機。', b: '還沒解開：一熱，晶片裡面變了什麼？', bet: '今晚的賭注：漏的電「〈你的選擇〉」', btn: ['明天叫我', '下班'], more: '阿閘的站就在查漏電，現在去也可以。' } }] },
   '8-1': { w: '溫控箱的結果', img: 'oven|W3', s: [
+    '* 裝好散熱片，關上門，才開始加熱。',
     { do: 'leak', t: '從 25 度拉到 85 度，看漏了多少電' },
     { by: ['b_leak', [0, 0, 1]], o: [['kui 才熱一點，怎麼差這麼多！', 'zha 很多人都猜太少。'], ['zha.happy 嗯。你適合來元件。', '* 阿閘第一次開口邀人。小葵差點跌倒。']] },
     'zha 漏掉的電，也會變成熱。',
@@ -377,9 +379,11 @@ const SCENES = {
     'shen 回去看你的晶片。',
     { bye: { t: '超音波今晚慢慢掃', a: '解開了：越熱越漏電，散熱追不上。', b: '還沒解開：為什麼偏偏是這一台？', bet: '今晚的賭注：蓋子下面「〈你的選擇〉」', btn: ['明天叫我', '下班'], more: '那張單子的事，沈課長一個字都不說。' } }] },
   '9-1': { w: '蓋子下面', img: 'csam|W7', s: [
+    'feng 晶片先取下來，泡進水裡，再掃。',
     { do: 'scan', t: '左右拉，把蓋子下面掃出來' },
     { by: ['b_scan', [0, 1, 0]], o: [['feng.tense 真的缺了一塊。'], ['feng.soft 你猜到了。……是我的。']] },
     { real: ['超音波碰到空隙，幾乎全部彈回來。', '所以不用拆開，就看得出哪裡是空的。'] },
+    'feng 掃完了，再打開蓋子對一次。',
     { pic: 'lid' },
     'feng 規格說，最多可以缺 5%。',
     'feng 這一顆，缺 4%。',
@@ -423,7 +427,7 @@ const SCENES = {
   '10-3': { w: '第三張證明', img: '', s: [
     'shen.wow 每一站都說沒問題，你還是查出來了。',
     { cert: 3, sign: ['shen.happy 這張，我簽。', 'zha 我也簽。', 'feng.happy 還有我。手上有奶油，等一下。'] }] },
-  '10-4': { w: '那張單子', img: 'form|report', s: [
+  '10-4': { w: '那張單子', img: 'form2|report', s: [
     '* 沈課長把那張單子，推到你面前。',
     'shen 上半張是你做到的。我們填好了。',
     'shen 下半張，我不能填。',
@@ -443,7 +447,7 @@ const SCENES = {
     'shen 第十格，留給去碰牆的人。',
     'guang.happy 牆明天還在。先吃飯，我請。',
     'k 你上次也這樣講。',
-    '* 大家一起走出大門。天邊還亮著。'] },
+    '* 走出大門，大家回頭看了一眼。天邊還亮著。'] },
   'X-4': { w: '有一封回信', img: 'parcel|book', s: [
     '* 信封上貼滿了貼紙。',
     { note: '「你說得對」那句，我拿給全班看。謝謝你相信我。我長大也要當查案的人。', from: '小六，阿哲', d: '這次用原子筆，一個字都沒擦' },
