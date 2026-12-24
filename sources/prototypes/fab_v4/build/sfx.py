@@ -39,12 +39,9 @@ t = tt(1.3); glide = 300 + 40 * np.sin(np.pi * np.clip(t / 1.1, 0, 1)); ph = 2 *
 # ── 介面音效（不代表真實物件）──
 S['dial'] = tick(.09, [(1250, .6), (2480, .35), (430, .5)], .010, .35, 3500)
 x = np.zeros(int(SR * .42)); put(x, noise(.22, lambda f: band(f, 3400, .8)) * env(.22, .05, .12), 0, .5); S['card'] = put(x, tick(.12, [(330, 1), (640, .3)], .02, .4, 1500), .2, .8)
-S['stamp'] = tick(.4, [(110, .8), (196, .8), (330, .5), (560, .25)], .06, .6, 900)
 bell = lambda f, T, d: sum(g * np.sin(2 * np.pi * f * k * tt(T)) * np.exp(-tt(T) / (d / k ** .7)) for k, g in ((1, 1), (2, .28), (3, .10))) * np.clip(tt(T) / .006, 0, 1)
-x = np.zeros(int(SR * .8)); put(x, bell(587.3, .7, .16), 0, .8); S['ok'] = put(x, bell(880, .65, .2), .1)
-S['hint'] = bell(392, .5, .14) * .9 + 0
 # 響度：環境音最低，擬真音效居中，介面音效短而輕（dBFS，方均根取最響的 0.4 秒）
-LV = dict(amb_fab=-31, amb_grow=-34, amb_wind=-31, m3=-24, blow=-23, fire=-24, ring=-26, stone=-28, print=-27, dial=-30, card=-28, stamp=-23, ok=-25, hint=-28)
+LV = dict(amb_fab=-31, amb_grow=-34, amb_wind=-31, m3=-24, blow=-23, fire=-24, ring=-26, stone=-28, print=-27, dial=-30, card=-28)
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     for k, x in S.items():

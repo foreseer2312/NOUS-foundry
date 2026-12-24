@@ -4,7 +4,9 @@ const Snd = (() => {
   const KEY = 'nous.fab.v4.sound', AC = window.AudioContext || window.webkitAudioContext, FAB = ['amb_fab', 1], HALF = ['amb_fab', .5], GROW = ['amb_grow', 1];
   /* 場景圖 → 環境音。沒列到的場景沒有環境音 */
   const AMB = { badge: HALF, locker: HALF, bay: FAB, film_a: FAB, film_b: FAB, mask: FAB, drawer: FAB, test: FAB, dust: FAB, m5: FAB, grow: GROW, rod: GROW, quarry: ['amb_wind', 1] };
-  const tune = n => n === 'film' ? 'mus_open' : /^(home|off|back|map|bye:)/.test(n) ? 'mus_night' : /^([1-6X]-)/.test(n) ? 'mus_case' : null;
+  const tune = n => n === 'film' ? 'mus_open' : /^(home|off|back|map|bye:)/.test(n) ? 'mus_night' : n === '1-3' ? 'mus_alarm' : /^[56]-/.test(n) ? 'mus_sand' : /^[1-4X]-/.test(n) ? 'mus_case' : /^(st|rep|rev):/.test(n) ? 'mus_base' : null;
+  const PAIR = ['mus_case', 'mus_case2']; let turn = 0;      // 查案有兩首，輪流播
+  const PRE = n => n === '3-4' ? 'mus_found' : /^prf:/.test(n) ? 'mus_fan' : null;      // 要準時響的，進場就先載
   const VOL = { mus: .5, amb: 1, fx: 1 }, REST = 150;      // 一首播完，至少安靜 150 秒才再播
   let on = null, ctx, bg, fx, mus, amb, now = {}, want = {}, ended = {}, quiet = false, timer, buf = {}; try { on = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
   const get = n => buf[n] = buf[n] || fetch(`snd/${n}.mp3`).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => new Promise((y, n) => ctx.decodeAudioData(b, y, n))).catch(() => null);      // 載不到就安靜，不影響玩
@@ -12,13 +14,13 @@ const Snd = (() => {
   const node = (v, out) => { const g = ctx.createGain(); g.gain.value = v; g.connect(out); return g; };
   const start = () => { if (ctx || !AC) return; ctx = new AC(); bg = node(quiet ? 0 : 1, ctx.destination); mus = node(VOL.mus, bg); amb = node(VOL.amb, bg); fx = node(VOL.fx, ctx.destination); ['ok', 'hint', 'card', 'stamp', 'dial', 'blow', 'print', 'stone', 'fire', 'm3', 'ring'].forEach(get); };
   const drop = k => { const o = now[k]; if (!o) return; now[k] = null; to(o.g, 0, k === 'mus' ? .5 : .3); if (o.s) o.s.onended = null; try { o.s.stop(ctx.currentTime + 3); } catch (e) {} if (k === 'mus') delete buf[o.n]; };
-  const lay = async (k, n, v, out) => { const o = now[k] = { n, v, g: node(0, out) }, b = await get(n); if (!b || now[k] !== o) { if (now[k] === o) now[k] = null; return; }
-    const s = o.s = ctx.createBufferSource(); s.buffer = b; if (k === 'amb') { s.loop = true; s.loopStart = .25; s.loopEnd = .25 + Math.round(b.duration - .5); } else s.onended = () => { ended[n] = Date.now(); if (now[k] === o) now[k] = null; }; s.connect(o.g); s.start(0, k === 'amb' ? .25 : 0); to(o.g, v, k === 'amb' ? .6 : .2); };
+  const lay = async (k, n, v, out, key = n) => { const o = now[k] = { n, v, k: key, g: node(0, out) }, b = await get(n); if (!b || now[k] !== o) { if (now[k] === o) now[k] = null; return; }
+    const s = o.s = ctx.createBufferSource(); s.buffer = b; if (k === 'amb') { s.loop = true; s.loopStart = .25; s.loopEnd = .25 + Math.round(b.duration - .5); } else s.onended = () => { ended[o.k] = Date.now(); if (now[k] === o) now[k] = null; }; s.connect(o.g); s.start(0, k === 'amb' ? .25 : 0); to(o.g, v, k === 'amb' ? .6 : .2); };
   const same = (k, n, v) => now[k]?.n === n && now[k]?.v === v;
   /* 換幕時圖和節點會連續改幾次，等定下來再換聲音 */
   const settle = () => { clearTimeout(timer); timer = setTimeout(() => { if (!on || !ctx) return;
     const a = want.amb; if (!a) drop('amb'); else if (!same('amb', ...a)) { drop('amb'); lay('amb', a[0], a[1], amb); }
-    const m = want.mus; if (!m) drop('mus'); else if (now.mus?.n !== m) { drop('mus'); if (!(Date.now() - ended[m] < REST * 1000)) lay('mus', m, 1, mus); } }, 60); };
+    const m = want.mus; if (!m) drop('mus'); else if (now.mus?.k !== m) { drop('mus'); if (!(Date.now() - ended[m] < REST * 1000)) lay('mus', m === PAIR[0] ? PAIR[turn++ % 2] : m, 1, mus, m); } }, 60); };
   const icon = () => { document.querySelectorAll('.b-snd').forEach(b => { b.setAttribute('aria-pressed', !!on); b.setAttribute('aria-label', on ? '聲音：開，點一下關掉' : '聲音：關，點一下打開'); b.innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path d="${on ? 'M15 9a4 4 0 0 1 0 6M17.5 6.5a7.5 7.5 0 0 1 0 11' : 'M15.5 9.5l5 5M20.5 9.5l-5 5'}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`; }); };
   const set = v => { on = v ? 1 : 0; try { localStorage.setItem(KEY, on); } catch (e) {} icon(); if (on) { start(); ctx?.resume(); settle(); } else if (ctx) { drop('amb'); drop('mus'); ctx.suspend(); } };
   /* 瀏覽器規定：點過畫面才能出聲。每次點都確認一下，切回分頁也接得回來 */
@@ -29,9 +31,9 @@ const Snd = (() => {
     const s = ctx.createBufferSource(); s.buffer = b; s.connect(back ? bg : fx); try { last[n]?.stop(); } catch (e) {} last[n] = s; s.start(); if (back) { to(mus, VOL.mus * .15, .2); to(amb, 0, .2); setTimeout(() => { to(mus, VOL.mus, .8); to(amb, VOL.amb, .8); }, b.duration * 1000 - 900); } };
   const api = { get on() { return on; }, get state() { return { on, ctx: ctx?.state, quiet, mus: now.mus?.n || null, amb: now.amb?.n || null }; }, play,
     hush: q => { if (q === quiet) return; quiet = q; if (ctx) to(bg, q ? 0 : 1, .3, q ? 0 : .6); },
-    node: n => { want = { mus: tune(n), amb: null }; api.hush(false); settle(); },
+    node: n => { want = { mus: tune(n), amb: null }; if (ctx && on && PRE(n)) get(PRE(n)); api.hush(false); settle(); },
     place: p => { const k = (p || '').split('|').find(x => x in AMB || /^(night|park|report|phone)$/.test(x)); if (!p) return; want.amb = AMB[k] || null; settle(); },
-    music: n => { want.mus = n; delete ended[n]; settle(); },
+    music: n => { want.mus = n; delete ended[n]; quiet = false; if (ctx) to(bg, 1, .1); settle(); },
     ask: () => new Promise(done => { const el = document.createElement('div'); el.className = 'film ask'; el.innerHTML = '<div class="fr"><div class="gate in"><span></span><div><h2>要打開聲音嗎？</h2><p>有音樂、機台聲和音效。<br>不開也能玩，畫面上什麼都不會少。</p><div class="two"><button type="button" data-v="1">打開聲音</button><button type="button" data-v="0">先不要</button></div><p>之後隨時可以按喇叭切換。</p></div><span></span></div></div>';
       document.body.append(el); el.querySelectorAll('button').forEach(b => b.onclick = () => { set(+b.dataset.v); el.remove(); done(); }); }) };
   document.querySelectorAll('.b-snd').forEach(b => { b.onclick = () => set(!on); }); icon();

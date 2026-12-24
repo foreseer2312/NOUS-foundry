@@ -38,7 +38,7 @@ const OPS = {
 
   stack: t => act(t, `<div class="deck">${[1, 2, 3].map(i => `<button type="button" data-s="${i}" aria-label="把第 ${i} 片疊上去">${wafer(0, i + 2)}<span>第 ${i} 片</span></button>`).join('')}</div><div class="pile" id="pl"></div>`, (p, end) => { let n = 0; $$('[data-s]', p).forEach(b => b.onclick = () => { b.disabled = true; $('#pl').insertAdjacentHTML('beforeend', wafer(0, +b.dataset.s + 2)); if (++n === 3) end(); }); }),
 
-  lamp: t => act(t, `<div class="tbl" id="tb"><i class="lt" id="lt"></i><i class="gr" id="gr"></i></div>${slider('移動光', 12)}<p class="small">示意圖。真的灰塵小很多，要放大才看得到。</p>`, (p, end) => { const s = $('#sl'); s.oninput = () => { const v = +s.value; $('#lt').style.left = v + '%'; if (Math.abs(v - 70) < 9) { $('#gr').classList.add('on'); end('<b>找到了。</b>就在右上角。'); } }; dragOn($('#tb'), s); s.oninput(); }),
+  lamp: t => act(t, `<div class="tbl" id="tb"><i class="lt" id="lt"></i><i class="gr" id="gr"></i></div>${slider('移動光', 12)}<p class="small">示意圖。真的灰塵小很多，要放大才看得到。</p>`, (p, end) => { const s = $('#sl'); s.oninput = () => { const v = +s.value; $('#lt').style.left = v + '%'; if (Math.abs(v - 70) < 9) { if (!$('#gr').classList.contains('on')) Snd.music('mus_found'); $('#gr').classList.add('on'); end('<b>找到了。</b>就在右上角。'); } }; dragOn($('#tb'), s); s.oninput(); }),
 
   stone: t => act(t, `<div class="tbl on" id="tb"><i class="gr on" id="gr"></i><i class="sn" id="sn"></i></div>${slider('推清潔石', 20)}`, (p, end) => { const s = $('#sl'); let rub = 0; s.oninput = () => { const v = +s.value; if (v > 24 && !rub++) Snd.play('stone'); $('#sn').style.left = v + '%'; if (v > 82) { $('#gr').classList.remove('on'); end('<b>台子乾淨了。</b>重新校正以後，就能再印。'); } }; dragOn($('#tb'), s); s.oninput(); }),
 

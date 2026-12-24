@@ -1,20 +1,26 @@
 # NOUS Fab V4：還缺的音樂與音效，提示詞清單
 
-2026-12-24。遊戲已經有聲音了，這份是「再補會更好」的部分，沒補也能玩。
-
-**先做這四首音樂：M1 到 M4。** 音效 E1 到 E5 可以慢慢來，現在先用程式合成的頂著。
+2026-12-24。**四首音樂 M1 到 M4 都到了，已放進遊戲，不用再生。** 只剩音效 E1 到 E5，有空再做，現在用程式合成的頂著，沒補也能玩。
 
 ## 一、現在用了什麼
 
 | 放在哪裡 | 檔名 | 來源 |
 |---|---|---|
 | 序幕 | `mus_open` | The Threshold at Dusk，開頭 52 秒 |
-| 查案的對話 | `mus_case` | 星空閣樓，整首 90 秒 |
+| 查案的對話，兩首輪流 | `mus_case`、`mus_case2` | 星空閣樓 90 秒；Between the Pages（M2）90 秒 |
+| 3 號機出事 | `mus_alarm` | Unfinished Inventory（M1），64 秒 |
+| 第二案，沙之謎 | `mus_sand` | The Logic of Sand（M3），90 秒 |
+| 照到灰塵的那一刻 | `mus_found` | The Last Hidden Key（M4），第 14.4 到 30.6 秒接上原曲的尾音，20 秒 |
+| 九站的對話 | `mus_base` | V3 的 base，58 秒 |
+| 九站的證明 | `mus_fan` | V3 的 fanfare，9 秒 |
 | 案件本、下班 | `mus_night` | Open Books at Midnight，69 秒 |
 | 拿到證明 | `mus_cert` | 乘風旅行，後段 33 秒 |
 | 黃光區、長晶廠、礦場的底聲 | `amb_fab`、`amb_grow`、`amb_wind` | 程式合成 |
 | 吹風、印晶片、清潔石、電話、爐子、3 號機 | `blow`、`print`、`stone`、`ring`、`fire`、`m3` | 程式合成 |
-| 旋鈕、證據卡、結案章、答對、提示 | `dial`、`card`、`stamp`、`ok`、`hint` | 程式合成 |
+| 旋鈕、證據卡 | `dial`、`card` | 程式合成 |
+| 答對、提示、結案章 | `ok`、`hint`、`stamp` | V3 的 X04、X05、X03 接 X02 |
+
+剪輯設定在 `build/mix.py`。V3 還沒用到的：`theme`（序幕已經有曲子）、`focus`（作答時不放音樂）、`X08`（沒有對應的畫面）。
 
 音樂只在劇情、過場和案件本播。計算、實驗、結案單、證明題都沒有音樂。
 
@@ -27,7 +33,7 @@
 
 長度不用剛好，多的我會剪掉。
 
-## 三、音樂四首（先做）
+## 三、音樂四首（都到了，提示詞留著備查）
 
 ### M1　`mus_alarm`　3 號機出事
 
@@ -69,7 +75,7 @@ Instrumental background music for the second chapter of a science mystery: an ol
 A short instrumental musical cue for the moment a detective finally spots the tiny clue. Begins with two seconds of a quiet held string note, then a rising celesta and harp figure opens into one warm major chord with soft strings, and rings out naturally. Delight and relief, small and intimate, not a fanfare. 10 seconds with a clear ending. No vocals, no drums, no brass, no cymbal crash.
 ```
 
-## 四、音效五個（有空再做）
+## 四、音效五個（還缺，有空再做）
 
 這些要像真的，放進遊戲前我會先查證、審過，再換掉合成的版本。
 生成工具要選能做「音效」的。每個請生 2 到 3 個版本讓我挑。
