@@ -31,7 +31,7 @@ const MORE = {
   'X-4': { after: 'T4', night: 1, t: '有一封回信', d: '信封上貼滿了貼紙。', pic: 'parcel|book' }
 };
 /* 還沒畫好的圖。場景的 img 可以寫「新圖|代替圖」，新圖進了 ART 才會用 */
-const SOON = new Set(['bay', 'zoom', 'film_a', 'film_b', 'badge', 'night', 'tear', 'phone', 'm5', 'rod', 'parcel', 'lab3', 'oven', 'csam', 'lid', 'form', 'form2', 'dusk', 'kid']);
+const SOON = new Set(['bay', 'zoom', 'film_a', 'film_b', 'badge', 'night', 'tear', 'phone', 'm5', 'rod', 'parcel', 'lab3', 'lab3off', 'oven', 'csam', 'lid', 'form', 'form2', 'dusk', 'kid']);
 /* 第三案的圖：開關在 art-new.js */
 (typeof require === 'function' && typeof module !== 'undefined' ? require('./art-new.js').NEW_ART : NEW_ART).forEach(n => ART.add(n));
 /* 序幕：還沒進廠之前，先知道晶片是什麼、晶圓廠在做什麼、自己是誰 */
@@ -315,11 +315,13 @@ const SCENES = {
     'guang.wow 那我們呢？',
     'shen 一起熱。',
     { do: 'room', t: '兩種房間都試一次' },
+    { pic: 'lab3off' },
     '* 螢幕黑了。',
     'kui.wow 關了！！！',
     'shen 這裡沒有櫃子悶著，一樣關機。',
     'k.soft 阿哲沒有亂講。',
     { ev: 10 },
+    { pic: 'lab3off' },
     { real: ['有的遊戲機寫明，適合 5 到 35 度的房間。', '太熱會自己關機，保護裡面的晶片。'] }] },
   '7-3': { w: '第四次結案', img: 'report', s: [
     'shen 它為什麼每天三點關機？',
