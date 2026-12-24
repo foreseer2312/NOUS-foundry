@@ -28,6 +28,7 @@ const art = p => { const n = (p || '').split('|').find(x => x && (ART.has(x) || 
 function stage(p) { const h = art(p); app.className = h ? 'wide' : ''; app.innerHTML = (h ? `<div class="scene">${h}</div>` : '') + '<div class="panel" id="panel"></div>'; if (h) $('.scene').onclick = () => $('.box#next')?.click(); }
 /* 手快連點兩下：新畫面剛出來的四分之一秒內，第二下不算，才不會漏看一句或誤答 */
 let drawn = 0; addEventListener('dragstart', e => e.preventDefault());   // 反白的字、圖片被瀏覽器拖走，操作就斷了
+addEventListener('focusin', e => { if (e.target.id !== 'n' || !matchMedia('(pointer:coarse)').matches) return; e.target.form.parentElement.style.paddingBottom = '50vh'; setTimeout(() => e.target.scrollIntoView({ block: 'start', behavior: 'smooth' }), 350); });   // 手機鍵盤升起時，把輸入框捲到上面，送出鈕才不會被蓋住
  addEventListener('click', e => { if (e.isTrusted && e.detail && Date.now() - drawn < 250 && e.target.closest?.('#app')) { e.preventDefault(); e.stopPropagation(); } }, true);
 function panel(html, plain) { drawn = Date.now(); getSelection()?.removeAllRanges(); const p = $('#panel'); p.className = 'panel' + (plain ? ' plain' : ''); p.innerHTML = `<div class="in">${html}</div>`; if (scrollY > 60) scrollTo(0, 0); return p; }
 /* 所有等待都綁在這一輪；跳到別的節點後，舊的等待不再回應 */
