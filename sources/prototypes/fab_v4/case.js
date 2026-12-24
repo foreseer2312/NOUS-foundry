@@ -2,7 +2,7 @@
    每走完一章就下班，下一章要過一夜才開（now() 比 due.day 大）。 */
 const N = {};
 const go = async n => { run++; S.node = n; S.day = now(); if (n !== 'film' && !S.days.includes(now())) { S.days.push(now()); log({ ev: 'visit', n: S.days.length, gap: Math.round((new Date(now()) - new Date(S.days[0])) / 864e5) }); }
-  log({ ev: 'enter' }); $('#bar').hidden = n === 'film'; $('.film')?.remove(); $('#where').textContent = N[n].w; if (dlg.open) dlg.close(); scrollTo(0, 0); await N[n].f(); };
+  log({ ev: 'enter' }); Snd.node(n); $('#bar').hidden = n === 'film'; $('.film')?.remove(); $('#where').textContent = N[n].w; if (dlg.open) dlg.close(); scrollTo(0, 0); await N[n].f(); };
 const chapOf = id => Object.keys(CHAP).find(k => CHAP[k].s.includes(id)), isMore = id => MORE[id] && !(id === '2-2' && S.sc['2-1']);
 const dueOut = () => S.due && S.due.day < now(), dueAt = () => S.due.at || CHAP[S.due.ch].s[1] && CHAP[S.due.ch].s[0];
 const chose = id => S.bet[id] === undefined ? '' : ITEMS[id].opts[S.bet[id]];
@@ -12,10 +12,10 @@ const chose = id => S.bet[id] === undefined ? '' : ITEMS[id].opts[S.bet[id]];
 const pick = (id, o) => wait(done => { const it = ITEMS[id], t0 = Date.now(), bet = it.use === 'bet', again = it.use === 'practice' && it.opts.length > 2, low = $('.scene'); if (it.fig) stage(''); else low?.classList.add('low'); let first = null, tries = 0, api;
   const opts = `<div class="reply">${it.opts.map((x, i) => `<button type="button" class="opt" data-i="${i}">${x}</button>`).join('')}</div>`, lab = it.lab ? '<div id="lab"></div>' : '';
   const p = panel(`<span class="kind">${bet ? '今晚的賭注' : again ? '想一想' : '先猜'}</span>${it.fig ? V[it.fig]() : ''}<p class="q">${it.q}</p>${it.lab === 'piles' ? lab + opts : opts + lab}<div id="fb" aria-live="polite"></div>${bet ? '<p class="small">不計分。猜錯也沒關係，明天看結果。</p>' : ''}`, !!it.fig), B = $$('[data-i]', p);
-  const end = res => { const fb = bet ? '<b>記下來了。</b>明天看結果。' : res === it.ans && first ? `<b>${again ? '就是這個。' : '猜對了。'}</b>${it.why}` : it.why; $('#fb').innerHTML = `<div class="fb ok">${fb}</div><button type="button" class="btn" id="next">繼續</button>`; $('#next').onclick = () => done(first); $('#next').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+  const end = res => { if (!bet && res === it.ans && first) Snd.play('ok'); const fb = bet ? '<b>記下來了。</b>明天看結果。' : res === it.ans && first ? `<b>${again ? '就是這個。' : '猜對了。'}</b>${it.why}` : it.why; $('#fb').innerHTML = `<div class="fb ok">${fb}</div><button type="button" class="btn" id="next">繼續</button>`; $('#next').onclick = () => done(first); $('#next').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
   if (it.lab === 'piles') api = LABS.piles($('#lab'), () => end(S.tmp));
   B.forEach(b => b.onclick = () => { const i = +b.dataset.i, ok = i === it.ans; tries++; if (first === null) first = ok; log({ ev: 'answer', id, lp: it.lp, quad: it.quad, use: it.use, try: tries, ok, ans: it.opts[i], mis: it.mis?.[i] || null, hints: 0, sec: Math.round((Date.now() - t0) / 1000) });
-    if (again && !ok) { b.classList.add('no'); b.disabled = true; $('#fb').innerHTML = (it.against?.[i] ? `<div class="fb hint">${it.against[i]}</div>` : '') + (o.no || []).map(l => boxed(...line(l))).join('') + '<p class="read">再選一次。</p>'; $('#fb').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+    if (again && !ok) { Snd.play('hint'); b.classList.add('no'); b.disabled = true; $('#fb').innerHTML = (it.against?.[i] ? `<div class="fb hint">${it.against[i]}</div>` : '') + (o.no || []).map(l => boxed(...line(l))).join('') + '<p class="read">再選一次。</p>'; $('#fb').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
     B.forEach(x => { x.disabled = true; }); b.classList.add('sel'); if (bet) { S.bet[id] = i; save(); return end(i); } if (!it.lab) { B[it.ans].classList.add('ok'); return end(i); }
     B.forEach(x => { if (x !== b) x.hidden = true; }); S.tmp = i; if (api) api.unlock(); else LABS[it.lab]($('#lab'), () => { log({ ev: 'lab', name: it.lab }); end(i); }); $('#lab').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }); });
 
@@ -26,7 +26,7 @@ const closing = id => wait(done => { const it = ITEMS[id], t0 = Date.now(); let 
   const p = panel(`<div class="form"><p class="ft0">結案單</p><p class="q">${it.q}</p><div class="reply">${it.opts.map((x, i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="false">${x}</button>`).join('')}</div><p class="ctx">${it.need > 1 ? '放兩張證據卡' : '放一張證據卡'}</p><div class="evs">${ids.map(n => evCard(n, 'button', `type="button" data-e="${n}" aria-pressed="false"`)).join('')}</div><button type="button" class="btn" id="ok" disabled>交出去</button><div id="fb" aria-live="polite"></div></div>`, 1);
   const draw = () => { $$('[data-i]', p).forEach(b => { b.classList.toggle('sel', +b.dataset.i === c); b.setAttribute('aria-pressed', +b.dataset.i === c); }); $$('[data-e]', p).forEach(b => { const on = sel.includes(+b.dataset.e); b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); }); $('#ok').disabled = c === null || sel.length !== it.need; };
   $$('[data-i]', p).forEach(b => b.onclick = () => { c = +b.dataset.i; draw(); }); $$('[data-e]', p).forEach(b => b.onclick = () => { const n = +b.dataset.e; sel = sel.includes(n) ? sel.filter(x => x !== n) : [...sel, n].slice(-it.need); draw(); });
-  $('#ok').onclick = () => { const a = c === it.ans, e = sel.every(n => it.good.includes(n)), ok = a && e; tries++; if (first === null) first = ok; log({ ev: 'answer', id, lp: it.lp, quad: it.quad, use: it.use, try: tries, ok, ans: `${it.opts[c]}／${sel.join('、')}`, mis: ok ? null : a ? '證據' : '結論', hints: 0, sec: Math.round((Date.now() - t0) / 1000) });
+  $('#ok').onclick = () => { const a = c === it.ans, e = sel.every(n => it.good.includes(n)), ok = a && e; tries++; if (first === null) first = ok; Snd.play(ok ? 'ok' : 'hint'); log({ ev: 'answer', id, lp: it.lp, quad: it.quad, use: it.use, try: tries, ok, ans: `${it.opts[c]}／${sel.join('、')}`, mis: ok ? null : a ? '證據' : '結論', hints: 0, sec: Math.round((Date.now() - t0) / 1000) });
     if (!ok) { $('#fb').innerHTML = boxed(...line(a ? it.badEv : it.bad[c])); $('#fb').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
     $$('.opt,.evc', p).forEach(b => { b.disabled = true; }); $('#ok').hidden = true; $('#fb').innerHTML = `<div class="fb ok"><b>站得住。</b>${it.why}</div><button type="button" class="btn" id="next">繼續</button>`; $('#next').onclick = () => done(first); $('#next').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }; });
 
@@ -40,14 +40,15 @@ const lines = async ls => { for (let i = 0; i < ls.length; i++) { const [w, t] =
 const scene = async id => { const s = SCENES[id], ch = chapOf(id), n = S.try[id] || 0; stage(s.img); let last = true, buf = []; const flat = [...s.s, null];
   const flush = async () => { const b = buf; buf = []; if (b.length) { if (!$('.scene')) stage(s.img); await lines(b); } };
   for (const x of flat) { if (typeof x === 'string') { buf.push(x); continue; } await flush(); if (!x) break;
-    if (x.do) { if (!$('.scene')) stage(s.img); await OPS[x.do](x.t); log({ ev: 'op', name: x.do }); }
+    if (x.snd) Snd.play(x.snd, 1);
+    else if (x.do) { if (!$('.scene')) stage(s.img); await OPS[x.do](x.t); log({ ev: 'op', name: x.do }); }
     else if (x.reel) { await reel(REELS[x.reel], '走近看看'); }
     else if (x.film) { if (ART.has(x.film + '.mp4')) { stage(s.img); await clip(x.film, x.cap); } }
     else if (x.pic) { if (ART.has(x.pic)) stage(x.pic); }
     else if (x.real) { log({ ev: 'real', scene: id }); if (!$('.scene')) stage(s.img); $('.scene')?.classList.add('low'); await press(`<div class="real"><b>真的工廠</b>${x.real.map(t => `<p>${t}</p>`).join('')}</div>`, '繼續'); }
     else if (x.view) { stage(''); await press(V[x.view](), '繼續', 1); }
-    else if (x.ev) { const neu = !S.card.includes(x.ev); if (neu) { S.card.push(x.ev); S.card.sort(); save(); $('#b-log').classList.add('new'); } stage(''); await press(`<p class="ft0">拿到一張證據卡</p>${evCard(x.ev)}`, '放進案件本', 1); }
-    else if (x.stamp) { S.sol[x.stamp[0]] = x.stamp[1]; save(); log({ ev: 'solved', n: x.stamp[0] }); stage(''); await press(`<div class="stamp"><b>解開 ${x.stamp[0]}</b><span>${x.stamp[1]}</span></div>`, '繼續', 1); }
+    else if (x.ev) { const neu = !S.card.includes(x.ev); if (neu) { S.card.push(x.ev); S.card.sort(); save(); $('#b-log').classList.add('new'); } stage(''); Snd.play('card'); await press(`<p class="ft0">拿到一張證據卡</p>${evCard(x.ev)}`, '放進案件本', 1); }
+    else if (x.stamp) { S.sol[x.stamp[0]] = x.stamp[1]; save(); log({ ev: 'solved', n: x.stamp[0] }); stage(''); Snd.play('stamp'); await press(`<div class="stamp"><b>解開 ${x.stamp[0]}</b><span>${x.stamp[1]}</span></div>`, '繼續', 1); }
     else if (x.q) { if (x.when && last) continue; const ok = last = await play(x.q, x); if (x.each) await flushWith(x.each); else if (ITEMS[x.q].type !== 'pick' || ITEMS[x.q].use !== 'practice' || ITEMS[x.q].opts.length < 3 || ok) await flushWith(ok ? x.ok : x.no); }
     else if (x.by) { const v = x.by[0] === 'wash' ? (S.wash ? 0 : 1) : S.bet[x.by[0]]; if (v !== undefined) await flushWith(x.o[x.by[1][v]]); }
     else if (x.c) { if (!$('.scene')) stage(s.img); const r = await say('*', x.c, x.o.map(o => o[0])); await lines(x.o[r][1]); }
@@ -74,7 +75,7 @@ const finish = ch => { S.fin[ch] = now(); S.due = CHAP[ch].next ? { ch: CHAP[ch]
 /* ── 證明 ── */
 const CERTS = { 1: ['3 號機之謎', () => [1, 2, 3].map(n => S.sol[n]).filter(Boolean), () => `換了 ${(S.try['4-2'] || 1) % 2 ? 5 : 7} 號機，沒有提示，也解開了。`, '沈課長 簽'], 2: ['沙之謎', () => ['比純度，先換成一樣多', '石英要煉過，才會夠純', '雜質大多擠在尾端，切掉就好'], () => '沒看過的三批矽，沒有提示，也排出來了。', '炎叔 手印'] };
 const certHTML = n => { const [t, li, d, by] = CERTS[n]; return `<figure class="cert"><p>解開的證明</p><h2>R-27 親手解開了<br>${t}</h2><ol>${li().map(x => `<li>${x}</li>`).join('')}</ol><p>${d()}</p><footer><b>${by}</b><span class="small">${S.cert[n] || ''}　原型測試用</span></footer></figure>`; };
-const cert = n => wait(done => { stage(''); const p = panel(`${certHTML(n)}<button type="button" class="btn" id="next">收進案件本</button><button type="button" class="btn sec" id="sh">給別人看</button>`, 1); $('#next').onclick = () => done();
+const cert = n => wait(done => { stage(''); Snd.music('mus_cert'); const p = panel(`${certHTML(n)}<button type="button" class="btn" id="next">收進案件本</button><button type="button" class="btn sec" id="sh">給別人看</button>`, 1); $('#next').onclick = () => done();
   $('#sh').onclick = async () => { const t = `我親手解開了${CERTS[n][0]}。\n${CERTS[n][1]().map((x, i) => `${i + 1}. ${x}`).join('\n')}\n${CERTS[n][2]()}\n${PAGE}`; log({ ev: 'share', n }); try { if (navigator.share) await navigator.share({ text: t }); else { await navigator.clipboard.writeText(t); $('#sh').textContent = '複製好了，貼給想給的人'; } } catch (e) {} }; });
 
 /* ── 下班、案件本 ── */
@@ -118,7 +119,7 @@ const reel = (seq, btn, h1) => wait(done => { const calm = matchMedia('(prefers-
   const show = () => { clearTimeout(tm); if (++i >= seq.length) return fin(); const x = seq[i]; quiet();
     if (x.clip) { if (!ART.has(x.clip + '.mp4')) return show(); shot.dataset.p = x.clip; swap(`<video src="film/${x.clip}.mp4" muted playsinline autoplay></video>`); const v = $('video', shot); k = 0; cap.innerHTML = x.cap[0][1];
       v.ontimeupdate = () => { const n = x.cap.filter(c => c[0] <= v.currentTime).length - 1; if (n > k) cap.innerHTML = x.cap[k = n][1]; }; v.onended = () => { if (seq[i] === x) show(); }; v.onerror = () => { if (seq[i] === x) show(); }; v.play().catch(() => {}); return; }
-    const [im, l] = x, [w, t] = line(l), tok = im.split('|')[0], mv = /^film_/.test(tok) && ART.has(tok + '.mp4');
+    const [im, l] = x; Snd.place(im); const [w, t] = line(l), tok = im.split('|')[0], mv = /^film_/.test(tok) && ART.has(tok + '.mp4');
     if (mv) { if (shot.dataset.p !== tok) { shot.dataset.p = tok; swap(`<video src="film/${tok}.mp4" muted playsinline autoplay></video>`); } }
     else if (shot.dataset.p !== im) { shot.dataset.p = im; swap(`<div class="in ${calm ? '' : 'pan'}">${art(im)}</div>`); }
     cap.innerHTML = w === '*' ? t : `<small>${WHO[w]}</small>「${t}」`; if (i === seq.length - 1) return fin(); tm = setTimeout(show, 3400); };

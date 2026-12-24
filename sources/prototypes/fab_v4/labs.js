@@ -55,7 +55,7 @@ const LABS = {
       el.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { const i = +b.dataset.g; g[cur.k] = i; log({ ev: 'answer', id: 'a_tune.' + cur.k, lp: null, quad: 'Q3', use: 'predict', try: 1, ok: i === cur.ans, ans: DIR[i], mis: null }); last = `你猜${DIR[i]}。轉過去看看。`; draw(); });
       turned = null; el.querySelectorAll('[data-d]').forEach(d => { const m = +d.dataset.d; wireDial(d.firstElementChild, v[it.knobs[m].k], i => el.querySelector(`[data-t="${m}-${i}"]`).click()); });
       if (last) el.querySelector('.tri,.turn.go')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });   // 下一步要按的東西自己捲出來，手指落在旋鈕上時頁面滑不動
-      el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { const [m, i] = b.dataset.t.split('-').map(Number), k = it.knobs[m]; if (v[k.k] === i) return; v[k.k] = i; turned = k.k; if (!tried[k.k]) { tried[k.k] = 1; last = (g[k.k] === k.ans ? '猜對了。' : '和你猜的不一樣。') + k.why; } else last = ''; const all = it.knobs.every(k => tried[k.k]), hit = lim() <= it.goal;
+      el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { const [m, i] = b.dataset.t.split('-').map(Number), k = it.knobs[m]; if (v[k.k] === i) return; Snd.play('dial'); v[k.k] = i; turned = k.k; if (!tried[k.k]) { tried[k.k] = 1; last = (g[k.k] === k.ans ? '猜對了。' : '和你猜的不一樣。') + k.why; } else last = ''; const all = it.knobs.every(k => tried[k.k]), hit = lim() <= it.goal;
         if (all && !hit) last = '再調調看，讓它印得到 45。'; draw(); if (hit && all && !fin) { fin = true; done(); } }); };
     draw();
   },

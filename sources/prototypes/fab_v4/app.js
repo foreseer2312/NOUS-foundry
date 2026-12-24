@@ -25,12 +25,12 @@ const ST = [['mat', '入門：從沙子到晶圓'], ['digital', '數位 IC 設�
 let run = 0;
 /* 場景圖：「新圖|代替圖」，選第一個真的有的 */
 const art = p => { const n = (p || '').split('|').find(x => x && (ART.has(x) || !SOON.has(x))); return !n ? '' : !ART.has(n) && pics[n] ? pics[n] : `<img src="img/${n}.webp" alt="${PIC[n] || ''}">`; };
-function stage(p) { const h = art(p); app.className = h ? 'wide' : ''; app.innerHTML = (h ? `<div class="scene">${h}</div>` : '') + '<div class="panel" id="panel"></div>'; if (h) $('.scene').onclick = () => $('.box#next')?.click(); }
+function stage(p) { const h = art(p); Snd.place(p); app.className = h ? 'wide' : ''; app.innerHTML = (h ? `<div class="scene">${h}</div>` : '') + '<div class="panel" id="panel"></div>'; if (h) $('.scene').onclick = () => $('.box#next')?.click(); }
 /* 手快連點兩下：新畫面剛出來的四分之一秒內，第二下不算，才不會漏看一句或誤答 */
 let drawn = 0; addEventListener('dragstart', e => e.preventDefault());   // 反白的字、圖片被瀏覽器拖走，操作就斷了
 addEventListener('focusin', e => { if (e.target.id !== 'n' || !matchMedia('(pointer:coarse)').matches) return; e.target.form.parentElement.style.paddingBottom = '50vh'; setTimeout(() => e.target.scrollIntoView({ block: 'start', behavior: 'smooth' }), 350); });   // 手機鍵盤升起時，把輸入框捲到上面，送出鈕才不會被蓋住
  addEventListener('click', e => { if (e.isTrusted && e.detail && Date.now() - drawn < 250 && e.target.closest?.('#app')) { e.preventDefault(); e.stopPropagation(); } }, true);
-function panel(html, plain) { drawn = Date.now(); getSelection()?.removeAllRanges(); const p = $('#panel'); p.className = 'panel' + (plain ? ' plain' : ''); p.innerHTML = `<div class="in">${html}</div>`; if (scrollY > 60) scrollTo(0, 0); return p; }
+function panel(html, plain) { drawn = Date.now(); getSelection()?.removeAllRanges(); const p = $('#panel'); p.className = 'panel' + (plain ? ' plain' : ''); p.innerHTML = `<div class="in">${html}</div>`; Snd.hush(!!$('.kind,.form,form,.lab,#lab,.eg,.slots', p)); if (scrollY > 60) scrollTo(0, 0); return p; }
 /* 所有等待都綁在這一輪；跳到別的節點後，舊的等待不再回應 */
 const wait = f => { const id = run; return new Promise(r => f(v => { if (id === run) r(v); })); };
 /* 誰在說話：名字.心情；* 是旁白，你 是玩家 */
@@ -60,7 +60,7 @@ async function ask(id) {
       <form id="f" autocomplete="off"><div class="num"><input id="n" inputmode="decimal" aria-label="你的答案，單位 ${it.unit}" placeholder="你的答案"><label for="n">${it.unit}</label></div>${it.type === 'dnum' ? `<div class="two">${it.opts.map((x, i) => `<button type="button" class="opt" aria-pressed="false" data-i="${i}">${x}</button>`).join('')}</div>` : ''}<button class="btn" id="ok" disabled>看看對不對</button></form>
       <div id="fb" aria-live="polite"></div>${CALC}${solo ? '<p class="small">這題不給提示，照你現在會的做。</p>' : ''}`, 1);
     wireCalc(); const f = $('#f'), n = $('#n'); let j = null; const chk = () => { $('#ok').disabled = num(n.value) === null || (it.type === 'dnum' && j === null); }; n.oninput = chk;
-    const end = (cls, t) => { $$('input,button', f).forEach(x => x.disabled = true); $('#ok').hidden = $('.calc').hidden = true; $('#fb').innerHTML = `<div class="fb ${cls}">${t}</div><button type="button" class="btn" id="next">繼續</button>`; $('#next').onclick = () => done(); $('#next').scrollIntoView({ block: 'nearest' }); };
+    const end = (cls, t) => { Snd.play(cls); $$('input,button', f).forEach(x => x.disabled = true); $('#ok').hidden = $('.calc').hidden = true; $('#fb').innerHTML = `<div class="fb ${cls}">${t}</div><button type="button" class="btn" id="next">繼續</button>`; $('#next').onclick = () => done(); $('#next').scrollIntoView({ block: 'nearest' }); };
     $$('.two .opt', f).forEach(b => b.onclick = () => { j = +b.dataset.i; $$('.two .opt', f).forEach(x => { x.classList.toggle('sel', x === b); x.setAttribute('aria-pressed', x === b); }); chk(); });
     f.onsubmit = e => { e.preventDefault(); if ($('#ok').disabled) return; const v = num(n.value), nOk = near(v, it.calc(it.data), it.tol), jOk = it.type !== 'dnum' || j === it.judge(it.data), trap = Object.entries(it.traps || {}).find(([k]) => near(v, +k, .01)); first = nOk && jOk;
       log({ ev: 'answer', id, lp: it.lp, quad: it.quad, use: it.use, try: 1, ok: first, ans: it.type === 'dnum' ? `${v}／${it.opts[j]}` : v, mis: first ? null : trap?.[1] || (nOk ? '判斷' : '算錯'), hints: 0, sec: Math.round((Date.now() - t0) / 1000) });
@@ -91,7 +91,7 @@ async function sheet(id, o = {}) {
 async function forge() {
   const it = ITEMS.b_forge, T = it.tools; stage('refine'); $('.scene').classList.add('low'); let sl = [], guess = null, hintN = 0;
   await wait(done => { const draw = (msg = '', bar = 0) => { const y = scrollY; drawn = Date.now();
-    const p = $('#panel'); p.className = 'panel'; p.innerHTML = `<p class="q">把矽煉到 ${it.goal} 個 9。最多放三座工具。</p>
+    Snd.hush(true); const p = $('#panel'); p.className = 'panel'; p.innerHTML = `<p class="q">把矽煉到 ${it.goal} 個 9。最多放三座工具。</p>
       <div class="slots"><div class="slot fix" style="display:grid;place-items:center;text-align:center">粗煉的矽<br>${it.base} 個 9</div>${[0, 1, 2].map(i => `<button type="button" class="slot ${sl[i] ? 'on' : ''}" data-i="${i}" ${sl[i] ? `aria-label="拿掉${T[sl[i]].name}"` : 'disabled'}>${sl[i] ? T[sl[i]].name + '<br>✕' : i + 1}</button>`).join('')}</div>
       <div class="tools">${Object.entries(T).map(([k, t]) => `<button type="button" class="tool" data-k="${k}" ${sl.length > 2 ? 'disabled' : ''}><b>${t.name}</b><span>${t.tip}</span><small>${t.note}</small></button>`).join('')}</div>
       ${sl.length ? `<p class="ctx" style="margin-bottom:0">啟動前先猜：出來是幾個 9？</p><div class="chips">${[2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(n => `<button type="button" data-n="${n}" class="${guess === n ? 'sel' : ''}" aria-pressed="${guess === n}">${n}</button>`).join('')}</div>` : ''}
@@ -104,7 +104,7 @@ async function forge() {
     $('#call').onclick = () => { const h = ['還差幾個 9？先看哪一座去得最多。', '一座去到千分之一，等於多幾個 9？', '蒸餾塔吃液體，區熔爐吃矽棒。誰先？'][Math.min(hintN++, 2)]; log({ ev: 'hint', id: 'b_forge', n: hintN }); draw(boxed('yan', h)); };
     if ($('#clr')) $('#clr').onclick = () => { sl = []; guess = null; draw(); $('.slots').scrollIntoView({ block: 'center', behavior: 'smooth' }); };
     if ($('#next')) $('#next').onclick = () => done();
-    $('#fire').onclick = () => { if (sl.includes('W')) S.wash = 1; const bad = sl.some((k, i) => k === 'D' && sl.slice(0, i).includes('Z')), out = it.base + sl.reduce((a, k) => a + T[k].plus, 0), key = [...sl].join(''), hit = guess === out && !bad, win = hit && out >= it.goal;
+    $('#fire').onclick = () => { if (sl.includes('W')) S.wash = 1; const bad = sl.some((k, i) => k === 'D' && sl.slice(0, i).includes('Z')), out = it.base + sl.reduce((a, k) => a + T[k].plus, 0), key = [...sl].join(''), hit = guess === out && !bad, win = hit && out >= it.goal; Snd.play(bad ? 'hint' : sl.includes('Z') ? 'fire' : 'dial');   // 有區熔爐才有爐子聲
       log({ ev: 'forge', id: 'b_forge', lp: it.lp, quad: it.quad, use: it.use, set: key, guess, out: bad ? null : out, ok: win }); let m;
       if (bad) m = '<div class="fb hint"><b>爐子停住了</b>矽已經長成棒子，進不了蒸餾塔。換一下順序。<button type="button" class="btn sec" id="clr">清空重排</button></div>';
       else if (win) { const neu = !S.ways.includes(key); if (neu) { S.ways.push(key); } m = `<div class="fb ok"><b>${out} 個 9，猜得準，也過了。</b>${neu ? (S.ways.length < 3 ? '還有別的過法，想找就繼續。' : '三種過法都找到了。') : '這種過法找過了。'}</div>`; }

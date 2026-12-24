@@ -1,0 +1,28 @@
+// 聲音測試（要有 Playwright）：node build/check_snd.js A|B|C|D。詢問、各場景放什麼、作答時量到的音量、靜音、載不到檔
+const { chromium } = require('playwright'), path=require('path'),http=require('http'),fs=require('fs');const G=path.join(__dirname,'..');
+const T={js:'text/javascript',css:'text/css',html:'text/html',webp:'image/webp',mp4:'video/mp4',mp3:'audio/mpeg'};let block=false;
+const srv=http.createServer((q,r)=>{const f=path.join(G,q.url.replace(/\?.*/,'').replace(/\/$/,'/index.html'));if(!fs.existsSync(f)||(block&&/mp3/.test(f))){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':T[f.split('.').pop()]||'text/plain'});fs.createReadStream(f).pipe(r)}).listen(0);
+let bad=0;const ck=(n,ok,x='')=>{if(!ok)bad++;console.log(ok?'✓':'✗',n,x)};
+(async()=>{const b=await chromium.launch({args:['--autoplay-policy=user-gesture-required']});const U=`http://localhost:${srv.address().port}/`;
+const mk=async()=>{const c=await b.newContext({viewport:{width:390,height:664},hasTouch:true,isMobile:true});const p=await c.newPage();p.er=[];p.on('pageerror',e=>p.er.push(e.message));
+ await p.addInitScript(()=>{const o=AudioNode.prototype.connect;AudioNode.prototype.connect=function(d,...a){if(d instanceof AudioDestinationNode){const an=window.__an||(window.__an=this.context.createAnalyser());an.fftSize=16384;an.smoothingTimeConstant=0;if(!window.__c){window.__c=1;o.call(an,d)}return o.call(this,an)}return o.call(this,d,...a)};window.__db=()=>{if(!window.__an)return -999;const x=new Float32Array(16384);__an.getFloatTimeDomainData(x);let s=0;for(const v of x)s+=v*v;return Math.round(10*Math.log10(s/16384+1e-12))}});return p};
+const st=p=>p.evaluate(()=>({...Snd.state,db:__db()}));
+const jump=async(p,id,ms=2600)=>{await p.evaluate(id=>{document.querySelectorAll('.film').forEach(e=>e.remove());go(id)},id);await p.touchscreen.tap(25,30);await p.waitForTimeout(ms);return st(p)};
+const A=async()=>{const p=await mk();await p.goto(U);await p.waitForTimeout(500);ck('第一次會問',await p.isVisible('.ask'));await p.tap('[data-v="1"]');await p.waitForTimeout(2500);let s=await st(p);ck('序幕有音樂',s.mus==='mus_open'&&s.db>-60,JSON.stringify(s));ck('序幕上有喇叭',await p.isVisible('.b-snd.fl'));
+ await p.tap('.b-snd.fl');await p.waitForTimeout(400);s=await st(p);ck('按喇叭就靜音',s.on===0&&s.ctx==='suspended',JSON.stringify(s));await p.tap('.b-snd.fl');await p.waitForTimeout(1200);
+ for(const [id,m,a] of [['1-2','mus_case','amb_fab'],['1-4','mus_case','amb_fab'],['5-1','mus_case','amb_wind'],['5-3','mus_case','amb_grow'],['5-2','mus_case',null],['home','mus_night',null],['map','mus_night',null]]){s=await jump(p,id);ck(`${id} 音樂與環境音`,s.mus===m&&s.amb===a&&s.db>-70,JSON.stringify(s))}
+ ck('頁面沒有錯誤',!p.er.length,p.er.join())};
+const B=async()=>{const p=await mk();await p.addInitScript(()=>localStorage.setItem('nous.fab.v4.sound','1'));await p.goto(U);await p.waitForTimeout(400);let s=await st(p);ck('還沒點之前不出聲、不報錯',s.ctx===undefined&&!p.er.length,JSON.stringify(s));
+ s=await jump(p,'1-3');const loud=s.db;
+ for(const [n,f] of [['算式題',"ask('n_wall')"],['結案單','closing(Object.keys(ITEMS).find(k=>ITEMS[k].type==="close"))'],['證明題',"sheet('p_five1')"],['調機台','tune()'],['煉沙','forge()'],['看示範',"example('x')"]]){await p.evaluate(f=>{const id=Object.keys(ITEMS).find(k=>/num$/.test(ITEMS[k].type));eval(f.replace('n_wall',id))},f);await p.waitForTimeout(2600);s=await st(p);ck(`${n}安靜`,s.quiet&&s.db<-75,`${s.db} dB（場景 ${loud}）`)}
+ const lp=await p.evaluate(()=>Object.keys(N).find(k=>/^lp:/.test(k)));s=await jump(p,lp,4500);ck('工作站沒有音樂',!s.mus&&!s.amb&&s.db<-75,JSON.stringify(s));
+ s=await jump(p,'1-3');ck('回到場景又有聲音',s.db>-60,JSON.stringify(s));
+ const ov=await p.evaluate(()=>[document.documentElement.scrollWidth-innerWidth,...[...document.querySelectorAll('#bar button')].map(b=>{const r=b.getBoundingClientRect();return Math.round(r.width)+'x'+Math.round(r.height)})]);ck('標頭不溢出',ov[0]<=0,ov.join(' '));
+ await p.reload();await p.waitForTimeout(500);ck('重新整理不再問',!(await p.isVisible('.ask'))&&await p.evaluate(()=>Snd.on===1));ck('頁面沒有錯誤',!p.er.length,p.er.join())};
+const D=async()=>{const p=await mk();await p.addInitScript(()=>localStorage.setItem('nous.fab.v4.sound','1'));await p.goto(U);await p.waitForTimeout(300);await jump(p,'2-3',1500);
+ for(const n of ['blow','fire','m3','ring','stone','print','dial','card','stamp','ok','hint']){await p.evaluate(()=>Snd.hush(true));await p.waitForTimeout(700);await p.evaluate(n=>{Snd.hush(false);Snd.hush(true);window.__m=-999;const t=setInterval(()=>__m=Math.max(__m,__db()),40);setTimeout(()=>clearInterval(t),900);if(n==='m3'||n==='ring'){Snd.hush(false)}Snd.play(n)},n);await p.waitForTimeout(950);const m=await p.evaluate(()=>__m);ck(`音效 ${n}`,m>-55,m+' dB')}
+ck('頁面沒有錯誤',!p.er.length,p.er.join())};
+const C=async()=>{const p=await mk();await p.goto(U);await p.waitForTimeout(300);await p.tap('[data-v="0"]');let s=await jump(p,'1-2');ck('選先不要：沒有聲音也沒有載入',s.on===0&&s.ctx===undefined,JSON.stringify(s));await p.tap('#bar .b-snd');await p.waitForTimeout(2500);s=await st(p);ck('之後打開就有',s.mus==='mus_case'&&s.db>-70,JSON.stringify(s));
+ await p.evaluate(()=>{cert(1)});await p.waitForTimeout(2500);s=await st(p);ck('拿到證明換音樂',s.mus==='mus_cert'&&s.db>-60,JSON.stringify(s));ck('頁面沒有錯誤',!p.er.length,p.er.join())};
+const w=process.argv[2];if(w==='A')await A();if(w==='B')await B();if(w==='D')await D();if(w==='C'){await C();block=true;const p=await mk();await p.goto(U);await p.tap('[data-v="1"]');const s=await jump(p,'1-2',1200);ck('聲音檔載不到，遊戲照常',!p.er.length&&await p.isVisible('#next'),JSON.stringify(s))}
+console.log(bad?bad+' 項沒過':'全部通過');await b.close();process.exit(bad?1:0)})();

@@ -43,6 +43,7 @@ console.log('正解位置', pos.join('/')); if (Math.max(...pos) > .5 * pos.redu
   for (const id of order) { if (id === '1-1') continue; const c = SCENES[id]; if (!c) { no(`沒有這一幕 ${id}`); continue; } if (!c.w) no(`${id} 沒有名稱`); art(id, c.img || '');
     c.s.forEach((x, n) => { const w = `${id}#${n}`; if (typeof x === 'string') return line(w, x);
       if (x.film) { if (!ART.has(x.film + '.mp4')) no(`${w} 影片 ${x.film} 沒有登記`); if (!x.cap?.length || x.cap[0][0] !== 0) no(`${w} 影片字幕要從 0 秒開始`); all(w, (x.cap || []).map(c => '* ' + c[1])); }
+      if (x.snd && !fs.existsSync(path.join(__dirname, `../snd/${x.snd}.mp3`))) no(`${w} 沒有這個音效 ${x.snd}`);
       if (x.real) all(w + '.real', x.real.map(t => '* ' + t));
       if (x.reel && x.reel !== 'OPEN') no(`${w} 沒有這段過場 ${x.reel}`);
       if (x.do && !new RegExp(`^  ${x.do}: t =>`, 'm').test(ops)) no(`${w} 沒有動手操作 ${x.do}`); if (x.view && !views.includes(`  ${x.view}: `)) no(`${w} 沒有這張圖 ${x.view}`); if (x.ev) { if (!EV[x.ev]) no(`${w} 沒有證據卡 ${x.ev}`); cards.add(x.ev); }

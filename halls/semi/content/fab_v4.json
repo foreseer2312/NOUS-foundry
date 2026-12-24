@@ -2,9 +2,9 @@
  "page": "fab_v4",
  "source": "sources/prototypes/fab_v4/index.html",
  "artifact": "3c87e36d-79e6-4c34-97fb-897009a5ae46",
- "sha256": "8a556565354c7acca951ebd210466ed19e5eb2ace4575e97415dc6c521e5c1ee",
+ "sha256": "e2360674907e954aaf326ca84ef0c49a76cd0849da8bae69abb0b1488e0ea530",
  "counts": {
-  "segments": 5228,
+  "segments": 5230,
   "items": 630
  },
  "segments": [
@@ -770,7 +770,7 @@
   },
   {
    "path": "p4.intro[0][1]",
-   "text": "晶片上有上百億條線，比頭髮細上千倍。"
+   "text": "晶片裡最細的線，比頭髮細上千倍。"
   },
   {
    "path": "p4.intro[0][2]",
@@ -969,31 +969,31 @@
    "text": "沒有。我聽得出來。"
   },
   {
-   "path": "p4.story.1-4[3]",
+   "path": "p4.story.1-4[4]",
    "text": "你聽，它聲音多有精神。"
   },
   {
-   "path": "p4.story.1-4[5]",
+   "path": "p4.story.1-4[6]",
    "text": "這三天，粗線晶片也是它印的。"
   },
   {
-   "path": "p4.story.1-4[6].ok[0]",
+   "path": "p4.story.1-4[7].ok[0]",
    "text": "那你翻開看。"
   },
   {
-   "path": "p4.story.1-4[6].no[0]",
+   "path": "p4.story.1-4[7].no[0]",
    "text": "同一雙手印的。手壞了，兩樣都會歪。"
   },
   {
-   "path": "p4.story.1-4[8]",
+   "path": "p4.story.1-4[9]",
    "text": "三天，三張，全都清清楚楚。"
   },
   {
-   "path": "p4.story.1-4[10].real[0]",
+   "path": "p4.story.1-4[11].real[0]",
    "text": "工廠會定期用監控片量機台。"
   },
   {
-   "path": "p4.story.1-4[10].real[1]",
+   "path": "p4.story.1-4[11].real[1]",
    "text": "偏得太多，系統會先警告。"
   },
   {
@@ -1429,23 +1429,23 @@
    "text": "校正完，今晚再印。印出來才算數。"
   },
   {
-   "path": "p4.story.3-5[0]",
+   "path": "p4.story.3-5[1]",
    "text": "電話響了。"
   },
   {
-   "path": "p4.story.3-5[1]",
+   "path": "p4.story.3-5[2]",
    "text": "你們那個會破案的新人，在嗎？"
   },
   {
-   "path": "p4.story.3-5[2]",
+   "path": "p4.story.3-5[3]",
    "text": "5 號機也糊了。整片，連粗線都糊。"
   },
   {
-   "path": "p4.story.3-5[3]",
+   "path": "p4.story.3-5[4]",
    "text": "又是灰塵！我先說的！"
   },
   {
-   "path": "p4.story.3-5[5]",
+   "path": "p4.story.3-5[6]",
    "text": "明天你自己接。我們不提示。"
   },
   {
@@ -1738,11 +1738,19 @@
   },
   {
    "path": "p4.story.6-2[3].cap[0]",
-   "text": "切好、磨亮的晶圓，是空白的。"
+   "text": "線圈熔化一小段，矽棒慢慢穿過去。"
   },
   {
    "path": "p4.story.6-2[3].cap[1]",
-   "text": "做好電路，才會有彩光。"
+   "text": "雜質大多跟著熔化的地方，走到尾端。"
+  },
+  {
+   "path": "p4.story.6-2[3].cap[2]",
+   "text": "一排細鋼線，把矽棒切成一片一片。"
+  },
+  {
+   "path": "p4.story.6-2[3].cap[3]",
+   "text": "磨亮的晶圓是空白的，做好電路才有彩光。"
   },
   {
    "path": "p4.story.6-2[4].sign[0]",
