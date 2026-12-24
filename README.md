@@ -411,7 +411,7 @@ python -m foundry recheck semi --page fab_v4 --dir D --only u4.v4.0504.prac[4]  
 | 轉旋鈕 | 只有數字鈕，沒有旋鈕 | 上下左右拖、點旋鈕、點數字都會動 |
 
 鍵盤那一項是跑完 100 位之後才修的，最後的版本另由 12 位重跑（含原本卡住的 7 位），全部走完。
-案件本新增「真實的晶圓廠」圖解（`guide.js`：機台、搭建、製程、真相），劇情裡有三處「真的工廠」小卡。蒐證與審計在 `realism/evidence_guide_*.md`、`realism/audit_guide_*.md`；待生的七張圖在 `assets-gemini-guide.md`，沒有圖時只顯示程式畫的圖解。
+案件本新增「真實的晶圓廠」圖解（`guide.js`：機台、搭建、製程、真相），劇情裡有三處「真的工廠」小卡。蒐證與審計在 `realism/evidence_guide_*.md`、`realism/audit_guide_*.md`；七張實景圖（提示詞在 `assets-gemini-guide.md`）已放進遊戲並逐張審過；`g_fit` 的紙箱和木色寫字板是無塵室不能有的東西，改成塑膠色後才放。
 
 ## 名詞與內容正本（2026-12-19 起）
 
