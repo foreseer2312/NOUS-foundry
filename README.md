@@ -421,6 +421,8 @@ python -m foundry recheck semi --page fab_v4 --dir D --only u4.v4.0504.prac[4]  
 - 測試：`node build/check_snd.js A|B|C|D|E`，直接量瀏覽器輸出的音量。沒有人耳聽過，也沒有用真手機測。
 - 還缺的擬真音效 5 個（可做可不做），提示詞在 `assets-gemini-sound.md`。
 
+**遊戲說明書（2026-12-24）。** `sources/prototypes/fab_v4/manual.html`，三個頁籤：一頁看懂、遊戲過程（12 張真實畫面輪播，含謎底）、機制與圖解。圖解直接讀遊戲的 `guide.js`；畫面改了就重跑 `node build/manual_shots.js 暫存資料夾`，再轉成 `manual/*.webp`。
+
 ## 名詞與內容正本（2026-12-19 起）
 
 - **名詞**照《NOUS Foundry 命名規範 v1》：卡、庫、包（交付包、作業包）、規範、規則、清單、單、訊息、紀錄（學生的）、日誌（Foundry 自己的）。

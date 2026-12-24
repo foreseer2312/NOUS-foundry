@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOUS Fab 遊戲說明書</title>
+<meta name="claude:search" content="NOUS Fab V4 半導體館的遊戲說明書，三個頁籤：一頁看懂（主軸、玩法、規則、角色）、遊戲過程（十二張真實畫面的輪播，含謎底）、機制與圖解（一個學習點怎麼學、可以點的曝光機、機台搭建與晶片製程圖）。紙米色底、墨藍字、水彩實景圖。也叫玩法說明、遊戲手冊。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f2ea;--paper:#fffdf8;--ink:#22303f;--muted:#55606f;--line:#ddd4c2;--teal:#14776b;--teal-bg:#e0f3ef;--amber:#f0a83a;--amber-ink:#80500a;--amber-bg:#fdeecb;--night:#1b2342}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,figure{margin:0}h1,h2,h3{font-weight:900;line-height:1.3;text-wrap:balance}h2{font-size:clamp(24px,3.4vw,32px)}h3{font-size:19px}
+img{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid #2f6fb3;outline-offset:2px}
+.w{max-width:1120px;margin:0 auto;padding:clamp(30px,5vw,56px) max(16px,3vw)}.w>h2+*{margin-top:20px}.sub{color:var(--muted);max-width:42em}
+nav{position:sticky;top:0;z-index:9;background:var(--ink)}nav div{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 max(8px,2vw)}
+nav button{min-height:54px;border:0;background:none;color:#fff;font-weight:700;border-bottom:4px solid transparent;border-top:4px solid transparent;padding:0 4px}nav [aria-selected=true]{color:var(--amber);border-bottom-color:var(--amber)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch;background:var(--night);color:#fff}.hero .t{align-self:center;padding:36px 32px 36px max(16px,3vw,calc((100vw - 1120px)/2 + 3vw))}.hero>img{width:100%;height:100%;max-height:560px;aspect-ratio:4/3;object-fit:cover}
+h1{font-size:clamp(32px,5.6vw,52px);line-height:1.12}.hero p{font-size:clamp(17px,2.2vw,21px);font-weight:500;margin:10px 0 18px;max-width:30em}
+.btn{display:inline-flex;align-items:center;min-height:48px;border-radius:14px;padding:0 22px;font-weight:700;background:var(--amber);color:var(--ink);text-decoration:none;border:0}
+.core{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.core h3{font-size:22px;margin-bottom:6px}
+.dark{background:var(--night);color:#fff}.dark .sub{color:#cdd3e6}
+.loop{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.loop li{position:relative;background:#2a3460;border-radius:14px;padding:16px 14px}.loop b{display:block;font-size:19px;color:var(--amber)}.loop p{font-size:15.5px;line-height:1.6}
+.loop li:not(:last-child)::after{content:"";position:absolute;right:-11px;top:26px;border:7px solid transparent;border-left-color:var(--amber);z-index:1}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.cases figure{background:var(--paper);border:2px solid var(--ink);border-radius:16px;overflow:hidden}.cases img{width:100%;aspect-ratio:16/9;object-fit:cover}.cases figcaption{padding:14px 16px 18px}.cases small{display:block;font-size:14.5px;font-weight:700;color:var(--amber-ink)}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;padding:0;list-style:none}.rules li{border-top:2px solid var(--line);padding:13px 0}.rules b{display:block;font-size:18px}
+.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:14px 18px}.who div{display:grid;grid-template-columns:68px minmax(0,1fr);gap:12px;align-items:center;font-size:15px;line-height:1.5}.who img{width:68px;height:68px;border-radius:50%;background:var(--paper)}.who b{display:block;font-size:17px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.chips button{min-height:44px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);padding:0 16px;font-weight:700;font-size:15px}.chips [aria-pressed=true],.chips [aria-selected=true]{background:var(--ink);color:#fff}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:var(--paper);border:2px solid var(--ink);border-radius:20px;scrollbar-width:none}.car::-webkit-scrollbar{display:none}
+.car article{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(22px,5vw,60px);align-items:center;padding:clamp(18px,3vw,34px) clamp(18px,5vw,60px)}
+.car .ph{border:8px solid var(--ink);border-radius:30px;overflow:hidden;background:var(--ink)}.car .ph img{width:100%;height:auto;aspect-ratio:390/690;border-radius:22px}
+.car .d{font-weight:700;color:var(--amber-ink)}.car h3{font-size:clamp(23px,3.4vw,32px);margin:2px 0 14px}.car dl{margin:0;display:grid;gap:12px}.car dt{font-weight:900;font-size:15px;color:var(--teal)}.car dd{margin:0;max-width:30em}
+.ctl{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;gap:12px;margin-top:14px;text-align:center;font-weight:700}.ctl button{min-height:52px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-size:18px}.ctl button:disabled{opacity:.25}.bar{height:8px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--amber);transition:width .25s}
+.path{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.path li{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:14px;font-size:15.5px;line-height:1.6}.path b{display:block;font-size:17px}.path li.night{background:var(--night);border-color:var(--night);color:#fff}
+.lay{display:grid;gap:8px;margin-top:20px}.lay div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center}.lay b{text-align:right}.lay span{background:var(--teal-bg);border-left:6px solid var(--teal);border-radius:6px;padding:7px 14px;font-size:15.5px;line-height:1.5}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px)}
+.gfig{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:8px}.gfig svg{display:block;width:100%;height:auto}.gfig [data-n]{cursor:pointer;outline:0}.gfig .hit{fill:transparent}.gfig .n circle{fill:#fffdf8;stroke:#22303f;stroke-width:2}.gfig .n text{text-anchor:middle;font-size:15px;font-weight:900;fill:#22303f}.gfig .on .n circle{fill:var(--amber);stroke-width:3}.gfig [data-n]:focus-visible .n circle{stroke:#2f6fb3;stroke-width:4}
+.gbox{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start;background:var(--paper);border:2px solid var(--ink);border-radius:20px;padding:clamp(14px,2.4vw,26px)}.gbox .ctl{margin:0 0 10px;font-size:20px}.gt{min-height:120px}.gt img{border-radius:12px;margin-top:10px;width:100%;aspect-ratio:16/9;object-fit:cover}.small{font-size:14.5px;color:var(--muted)}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.vs div{border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--teal-bg)}.vs>:last-child:nth-child(odd){grid-column:1/-1}.vs h3{font-size:16.5px;background:var(--amber-bg);padding:11px 16px}.vs p{padding:0 16px}.vs p:first-of-type{padding-top:10px}.vs p:last-child{padding-bottom:12px}
+.now li{margin:6px 0}
+@media(max-width:820px){.loop,.path{grid-template-columns:minmax(0,1fr)}.loop li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:center;padding:12px 14px}.loop li:not(:last-child)::after{right:auto;left:32px;top:auto;bottom:-13px;border-color:var(--amber) transparent transparent}.cases,.core,.gbox,.two{grid-template-columns:minmax(0,1fr)}.core{gap:18px}.cases figure{display:grid;grid-template-columns:36% minmax(0,1fr)}.cases img{height:100%;aspect-ratio:auto}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.hero>img{order:-1;max-height:42vh}.hero .t{padding:22px 16px 28px}.rules,.vs{grid-template-columns:minmax(0,1fr)}.car article{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;gap:16px}.car .ph{width:min(220px,62vw)}.car .x{width:100%}nav button{font-size:15.5px}.who{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 10px}.who div{grid-template-columns:52px minmax(0,1fr);gap:9px}.who img{width:52px;height:52px}.lay div{grid-template-columns:76px minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.car{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<nav><div role="tablist" aria-label="說明書頁籤">
+<button type="button" role="tab" id="t-overview" aria-controls="overview" aria-selected="true">一頁看懂</button>
+<button type="button" role="tab" id="t-play" aria-controls="play" aria-selected="false" tabindex="-1">遊戲過程</button>
+<button type="button" role="tab" id="t-how" aria-controls="how" aria-selected="false" tabindex="-1">機制與圖解</button>
+</div></nav>
+
+<main id="overview" role="tabpanel" aria-labelledby="t-overview">
+<header class="hero"><div class="t"><h1>NOUS Fab 遊戲說明書</h1><p>你是第一天來實習的新人 R-27。親手解開晶圓廠的謎團，帶走解開的證明。</p><a class="btn" href="https://claude.ai/artifact/8UXZjdkhwBZNZyy6JLrBmo">打開遊戲</a></div><img src="img/bay.webp" alt="黃光區裡的 3 號機"></header>
+<section class="w"><div class="core">
+<div><h3>主軸：親手解開</h3><p>同事只給線索，不給答案。每個結論，都要自己放上證據。</p></div>
+<div><h3>學的就是解謎的工具</h3><p>看懂光怎麼散開、線為什麼會糊，謎團才解得開。</p></div>
+<div><h3>帶走的是證明</h3><p>換一個沒看過的案子，沒有提示，還解得開，才拿得到。</p></div></div></section>
+<section class="dark"><div class="w"><h2>每一次回來，都走這一圈</h2><ol class="loop">
+<li><b>遇到怪事</b><p>出現一件說不通的事，大家各說各話。</p></li>
+<li><b>動手查</b><p>放大、轉旋鈕、疊圖、打光，查到就收一張證據卡。</p></li>
+<li><b>結案</b><p>選一個結論，放上撐得住它的證據。</p></li>
+<li><b>下注</b><p>猜今晚的實驗結果。猜錯沒關係。</p></li>
+<li><b>隔天揭曉</b><p>看結果，又冒出下一個疑點。</p></li></ol></div></section>
+<section class="w"><h2>兩個案子，加上九件怪事</h2><div class="cases">
+<figure><img src="img/W4.webp" alt="黃光區的工作站"><figcaption><small>第一案，分四天</small><h3>3 號機之謎</h3><p>它印糊三天，明早要拆。它真的壞了嗎？</p></figcaption></figure>
+<figure><img src="img/quarry.webp" alt="石英礦場"><figcaption><small>第二案，再分兩天</small><h3>沙之謎</h3><p>一堆石英，怎麼變成能做晶片的矽？</p></figcaption></figure>
+<figure><img src="img/park.webp" alt="科學園區"><figcaption><small>九個工作站，順序自己選</small><h3>園區的九件怪事</h3><p>每站一個案子，合起來 41 個學習點，從材料走到測試。</p></figcaption></figure></div></section>
+<section class="w" style="padding-top:0"><h2>玩的規則</h2><ul class="rules">
+<li><b>結案要有證據</b>結論和證據對不上，單子會退回來，附上理由，再放一次。</li>
+<li><b>猜錯不扣分</b>先猜和下注都不計分，只讓你更想知道結果。</li>
+<li><b>等一晚，或現在就看</b>等一晚的案子才發證明。現在就看，案子照樣解得開。</li>
+<li><b>證明題沒有提示</b>兩題都對才拿到。沒過就先看懂，下次換新的題目。</li>
+<li><b>隔幾天回來都一樣</b>沒有連續天數、沒有倒數，進度不會少。</li>
+<li><b>做題時很安靜</b>作答畫面不放劇情和玩笑，音樂也會停。</li>
+<li><b>聲音可以關</b>關掉也能完整玩完，上方的喇叭隨時能切換。</li>
+<li><b>玩久了會請你休息</b>大約 45 分鐘，案件本會提醒起來走走。</li></ul></section>
+<section class="w" style="padding-top:0"><h2>陪你查案的人</h2><div class="who" id="who"></div></section>
+</main>
+
+<main id="play" role="tabpanel" aria-labelledby="t-play" hidden><section class="w"><h2>從第一天報到，到拿下證明</h2><p class="sub" style="margin-top:6px">十二張都是遊戲裡的真實畫面。這一頁有謎底，還沒玩的人先別看。</p>
+<div class="chips" id="days" aria-label="跳到哪一段"></div><div class="car" id="car" tabindex="0" role="region" aria-label="遊戲過程輪播"></div>
+<div class="ctl"><button type="button" id="prev" aria-label="上一張">◀</button><div><span id="pos" aria-live="polite"></span><div class="bar"><i id="bar"></i></div></div><button type="button" id="next" aria-label="下一張">▶</button></div></section></main>
+
+<main id="how" role="tabpanel" aria-labelledby="t-how" hidden>
+<section class="w"><h2>一個學習點，怎麼學會</h2><p class="sub" style="margin-top:6px">九個工作站都用這套方法，一個學習點大約 8 分鐘。</p><ol class="path" style="margin-top:20px">
+<li><b>自己試一題</b>先看你現在會多少。</li><li><b>看懂</b>講解、示範、實驗，照你的程度給。</li><li><b>練習</b>提示一層一層收掉。</li><li><b>不看提示做</b>確認是你自己做出來的。</li><li class="night"><b>隔一天，拿證明</b>換兩個新情境，兩題都對。</li></ol>
+<div class="two" style="margin-top:36px"><div><h3>提示有四層，越會就越少</h3><div class="lay">
+<div><b>跟著做</b><span>有示範，也有步驟</span></div><div><b>照步驟做</b><span style="margin-right:12%">只留步驟</span></div><div><b>一起想</b><span style="margin-right:24%">想要時，才給一點方向</span></div><div><b>換你做</b><span style="margin-right:36%">全部自己來</span></div></div></div>
+<div><h3>遊戲怎麼決定給多少</h3><ul style="padding-left:1.2em;margin-top:12px"><li>最近 5 題都對，收掉一層。</li><li>最近 5 題裡錯 2 題，加回一層。</li><li>剛開始，約七成時間在看、三成在做。</li><li>越熟，就換成四成看、六成做。</li><li>只有沒提示的題目，才拿來判斷你會不會。</li></ul><p class="small" style="margin-top:10px">比例和門檻是設計值，等真的學生玩過再校準。</p></div></div></section>
+<section style="background:var(--amber-bg)"><div class="w"><h2>圖解：真實的晶圓廠</h2><p class="sub" style="margin-top:6px">遊戲的案件本裡也有這份圖解。點圖上的號碼，或按箭頭往下看。</p><div class="chips" id="gtab" role="tablist" aria-label="選一張圖"></div>
+<div class="gbox"><div><h3 id="gh" style="margin-bottom:10px"></h3><div class="gfig" id="gfig"></div><p class="small" id="gf" style="margin-top:8px"></p></div><div><div class="ctl"><button type="button" id="gp" aria-label="上一步">◀</button><span id="gn-t" aria-live="polite"></span><button type="button" id="gn" aria-label="下一步">▶</button></div><div class="gt" id="gt"></div></div></div></div></section>
+<section class="w"><h2>故事和真的工廠，差在哪</h2><p class="sub" style="margin-top:6px">科學是真的，人物是編的。為了好玩，故事把大家寫得迷糊一點。</p><div class="vs" id="vs" style="margin-top:20px"></div></section>
+<section class="dark"><div class="w now"><h2>現在做到哪</h2><ul style="padding-left:1.2em"><li>內測原型，進度只存在自己的裝置上，換一台要重來。</li><li>100 位虛擬學生用觸控或滑鼠操作，修正後全部走完。</li><li>還沒有真的學生玩過，也還沒用真的 iPhone 測過。</li></ul></div></section>
+</main>
+
+<script src="guide.js"></script>
+<script>
+{
+const q = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)], calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* 角色 */
+q('#who').innerHTML = [['shen', '沈課長', '只看證據，簽結案單'], ['k', '老 K', '顧機台，叫 3 號機「老三」'], ['guang', '阿光', '管光的，愛講冷笑話'], ['kui', '小葵', '畫紅點圖，什麼都想賭'], ['yan', '炎叔', '在礦場挑石英'], ['ma', '阿碼', '數位電路，打電動'], ['bo', '小波', '類比電路，像在看病'], ['zha', '阿閘', '電晶體，話很少'], ['feng', '阿封', '封裝，愛烤餅乾']]
+  .map(([k, n, t]) => `<div><img src="img/c_${k}.webp" alt="" loading="lazy"><p><b>${n}</b>${t}</p></div>`).join('');
+
+/* 遊戲過程：[哪一段, 圖, 標題, 學生做什麼, 得到什麼] */
+const P = [
+  ['第一天', 'film', '開場：你走進晶圓廠', '看短片，知道晶片的線是用光印的。換上無塵衣，走進黃光區。', '老 K 擋在 3 號機前面：明早十點，這台要拆。'],
+  ['第一天', 'print', '印兩張，拿放大鏡看', '同一台機器，各印一張粗線和細線，再拖放大鏡比。', '粗線清楚，只有細線糊。收下第一張證據卡。'],
+  ['第一天', 'case', '第一次結案', '選「沒有明顯壞掉」，放上一張證據卡，交出去。', '感覺不能當證據。老 K 說聲音很有精神，這張放了會被退回。'],
+  ['第一天', 'bye', '下班前，押一個注', '猜「燈亮一倍，細線會怎樣」，再選明天看、現在看，或先停。', '等一晚的案子才發證明。還沒解開的問題，留到下一次。'],
+  ['第二天', 'cmp', '昨晚的結果出來了', '左右拉，比昨天和燈亮一倍的照片。', '還是一樣糊。不是光不夠亮，刪掉一個答案。'],
+  ['第二天', 'tune', '轉旋鈕，找出極限', '先猜，再轉波長和鏡頭，看最細能印到多少。', '3 號機最細印到 43 奈米，細線要印 45，只差 2。餘裕很小。'],
+  ['第三天', 'stack', '把三片晶圓疊起來', '三片來自不同盒子，把壞掉的紅點疊在一起。', '都糊在同一個位置。晶圓天天換，沒換過的是台子。'],
+  ['第三天', 'lamp', '打光，找到那粒灰塵', '照著紅點的位置，一點一點找，再用清潔石清掉。', '一粒灰塵把晶圓墊高，那一區對不到焦。清台子四小時，不用拆。'],
+  ['第四天', 'proof', '電話來了，換你自己解', '5 號機也糊了，連粗線都糊。兩題，沒有人提示。', '原因和 3 號機不同，背答案沒有用，要重新看證據。'],
+  ['第四天', 'cert', '解開的證明', '兩題都對，沈課長簽名。可以收進案件本，也可以給別人看。', '證明上寫著你解開了什麼。那粒灰塵像沙，帶出第二案。'],
+  ['第二案', 'forge', '把石英煉成純矽', '從兩個 9 開始，最多排三座工具，煉到九個 9。', '洗得掉表面，洗不掉裡面。解法不只一種，最後再拿第二張證明。'],
+  ['九件怪事', 'map', '園區還有九個案子', '挑一件想查的，一站一站解。第一天下班後就能去。', '每個學習點都有自己的證明，隔一天回來拿。']];
+const car = q('#car'), D = [...new Set(P.map(x => x[0]))]; let at = 0;
+car.innerHTML = P.map((x, i) => `<article aria-label="第 ${i + 1} 張，共 ${P.length} 張"><div class="ph"><img src="manual/${x[1]}.webp" alt="遊戲畫面：${x[2]}" width="780" height="1380"></div><div class="x"><p class="d">${x[0]}</p><h3>${x[2]}</h3><dl><div><dt>你要做的</dt><dd>${x[3]}</dd></div><div><dt>你會發現</dt><dd>${x[4]}</dd></div></dl></div></article>`).join('');
+q('#days').innerHTML = D.map(d => `<button type="button" data-d="${d}">${d}</button>`).join('');
+const mark = i => { at = i; q('#pos').textContent = `${i + 1}／${P.length}`; q('#bar').style.width = (i + 1) / P.length * 100 + '%'; q('#prev').disabled = !i; q('#next').disabled = i === P.length - 1; qa('[data-d]').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === P[i][0])); };
+const to = i => { i = Math.max(0, Math.min(P.length - 1, i)); car.scrollTo({ left: i * car.clientWidth, behavior: calm ? 'auto' : 'smooth' }); mark(i); };
+let tm; car.addEventListener('scroll', () => { clearTimeout(tm); tm = setTimeout(() => car.clientWidth && mark(Math.round(car.scrollLeft / car.clientWidth)), 90); }, { passive: true });
+q('#prev').onclick = () => to(at - 1); q('#next').onclick = () => to(at + 1); qa('[data-d]').forEach(b => b.onclick = () => to(P.findIndex(x => x[0] === b.dataset.d)));
+car.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); to(at + d); } };
+addEventListener('resize', () => { car.scrollTo({ left: at * car.clientWidth, behavior: 'instant' }); }); mark(0);
+
+/* 圖解：文字和圖都用遊戲裡那一份（guide.js）；會洩漏謎底的（key: dust、more）不放 */
+const G = GUIDE.filter(g => g.fig), PIC = { mask: 1, bay: 1, W0: 1, W8: 1 }; let pg = 0, st = 0;
+const draw = () => { const g = G[pg], x = g.s[st]; q('#gh').textContent = g.t; q('#gf').textContent = g.f; if (q('#gfig').dataset.p !== g.fig) { q('#gfig').dataset.p = g.fig; q('#gfig').innerHTML = GFIG[g.fig];
+    qa('#gfig [data-n]').forEach(e => { const n = +e.dataset.n - 1; e.setAttribute('tabindex', 0); e.setAttribute('role', 'button'); e.setAttribute('aria-label', `${n + 1} ${g.s[n].t}`); e.onclick = () => { st = n; draw(); }; e.onkeydown = v => { if (v.key === 'Enter' || v.key === ' ') { v.preventDefault(); e.onclick(); } }; }); }
+  qa('#gfig [data-n]').forEach(e => e.classList.toggle('on', +e.dataset.n - 1 === st)); qa('[data-g]').forEach((b, i) => b.setAttribute('aria-selected', i === pg));
+  q('#gn-t').textContent = `${st + 1}　${x.t}`; q('#gt').innerHTML = x.l.map(t => `<p>${t}</p>`).join('') + (x.pic ? `<img src="img/${x.pic}.webp" alt="${x.t}">` : ''); q('#gp').disabled = !st; q('#gn').disabled = st === g.s.length - 1; };
+q('#gtab').innerHTML = ['曝光機裡面', '機台怎麼蓋', '晶片怎麼做'].map((t, i) => `<button type="button" role="tab" data-g="${i}">${t}</button>`).join('');
+qa('[data-g]').forEach(b => b.onclick = () => { pg = +b.dataset.g; st = 0; draw(); }); q('#gp').onclick = () => { st--; draw(); }; q('#gn').onclick = () => { st++; draw(); }; draw();
+q('#vs').innerHTML = GUIDE.find(g => !g.fig).s.filter(x => x.key !== 'dust').map(x => `<div><h3>故事裡：${x.a}</h3>${x.l.map(t => `<p>${t}</p>`).join('')}</div>`).join('');
+
+/* 頁籤 */
+const T = ['overview', 'play', 'how'], show = (id, user) => { if (!T.includes(id)) id = T[0]; T.forEach(t => { q('#' + t).hidden = t !== id; const b = q('#t-' + t); b.setAttribute('aria-selected', t === id); b.tabIndex = t === id ? 0 : -1; }); if (user) { if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id); scrollTo(0, 0); } if (id === 'play') car.scrollTo({ left: at * car.clientWidth, behavior: 'instant' }); };
+T.forEach((t, i) => { const b = q('#t-' + t); b.onclick = () => show(t, 1); b.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const n = T[(i + d + 3) % 3]; show(n, 1); q('#t-' + n).focus(); } }; });
+addEventListener('hashchange', () => show(location.hash.slice(1), 1)); show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
