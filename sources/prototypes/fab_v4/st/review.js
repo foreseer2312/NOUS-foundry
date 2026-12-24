@@ -12,7 +12,7 @@ function rules() { const lps = K.flatMap(k => STN[k].lps), all = lps.flatMap(p =
     ['比例的下端', 'm ≤ 0.4：看／做 70／30', ok, SM ? `固定 m ＝ 0.2 走九站，看的時間 ${pc(SM.curve.find(c => c[0] === .2)[1])}` : ''],
     ['比例的上端', '到驗收門檻：40／60，中間直線變化', ok, SM ? `m 0.6 該有 ${pc(SM.curve.find(c => c[0] === .6)[2])}，排出來 ${pc(SM.curve.find(c => c[0] === .6)[1])}；m 0.8 該有 ${pc(SM.curve.find(c => c[0] === .8)[2])}，排出來 ${pc(SM.curve.find(c => c[0] === .8)[1])}` : ''],
     ['驗收門檻的 m', '規劃案還沒定', tp, `先放 ${P.mGate}。隔天兩題都對要 ≥ 60%，每題約要 77%，取 80%`],
-    ['比例用什麼算', '時間，不是題數', ok, '每一步都有預估秒數；網頁同時記實際秒數，測試面板可以對照'],
+    ['比例用什麼算', '時間，不是題數', ok, '每一步都有預估秒數；網頁同時記實際秒數，內測面板可以對照'],
     ['練習成功率', '抓 85%，只算第一次作答', ok, SM ? `${SM.n} 位模擬學生：平均 ${pc(SM.prac.mean)}，落在 75–95% 的有 ${pc(SM.prac.inb)}。「5 題錯 2 題就加一層」自然停在八成上下，要正好 85% 得改次數規則` : ''],
     ['引導怎麼動', '連續 5 題都對撤一層；5 題錯 2 題加一層', ok, '四層：附示範 → 附步驟 → 可要提示 → 自己來'],
     ['第一天', '從多一層引導開始', ok, `平常第 ${P.layerStart} 層，第一天第 ${P.layerStart + 1} 層；隔天拿掉`],
@@ -23,7 +23,7 @@ function rules() { const lps = K.flatMap(k => STN[k].lps), all = lps.flatMap(p =
     ['判斷類補引導', '補示範與附判準步驟的版本', ok, `${J} 個判斷類學習點都有示範，每題練習都附判準步驟`],
     ['一次多久', '一段 ≤ 10 分鐘，約 5 分鐘一個停點', ok, SM ? `一段中位 ${(SM.sec.p50 / 60).toFixed(1)} 分，最長 ${(SM.sec.max / 60).toFixed(1)} 分；走到一半會問要不要停` : ''],
     ['只看不做', '不連續超過約 2 分鐘', ok, SM ? `最長 ${s2(SM.run)} 秒` : ''],
-    ['四個標記', 'quad、use、est_sec、lp', ok, '每一步都寫進紀錄，測試面板可以複製'],
+    ['四個標記', 'quad、use、est_sec、lp', ok, '每一步都寫進紀錄，內測面板可以複製'],
     ['看講解的速度', '沒有規則', tp, '一分鐘 300 字。說明文的 400 字是既有假設，看講解要邊想，先放慢；用實際秒數校準']];
   return `<h2>設定，一條一條核對</h2><div class="big"><div><b>${lps.length}</b><span>學習點</span></div><div><b>${all.length + K.length * 2}</b><span>題（含先猜與牆）</span></div>${SM ? `<div><b>${pc(SM.near)}</b><span>站次的比例落在目標 ±5 個百分點內</span></div><div><b>${pc(SM.prac.mean)}</b><span>模擬的練習第一次成功率</span></div>` : ''}</div><div class="tw"><table class="sp ft rt"><tr><th>設定</th><th>規則</th><th>狀態</th><th>做成什麼、查到什麼</th></tr>${T.map(r => `<tr>${r.map((c, i) => `<td>${i ? c : `<b>${c}</b>`}</td>`).join('')}</tr>`).join('')}</table></div>${SM ? `<h3>比例曲線：該有的和排出來的</h3><div class="tw"><table class="sp ft"><tr><th>m</th><th>該有（看／做）</th><th>排出來（看／做）</th></tr>${SM.curve.map(c => `<tr><td>${c[0] === null ? '還沒有證據' : c[0]}</td><td>${s2(c[2] * 100)}／${100 - s2(c[2] * 100)}</td><td>${s2(c[1] * 100)}／${100 - s2(c[1] * 100)}</td></tr>`).join('')}</table></div>` : ''}<p>模擬學生的能力、學習速度與提示的效果都是假設，只用來檢查規則有沒有照設計運作。真正的成功率，要等真人試走才知道。</p>`; }
 const show = k => { document.getElementById('app2').innerHTML = `<h1>九個工作站：設定核對與題目總覽</h1><p>這一頁有答案，給審題的人看。${parent === self ? '<a href="index.html">回到遊戲</a>' : ''}</p><nav>${[['rules', '設定核對'], ...K.map(x => [x, STN[x].name])].map(x => `<button type="button" class="${x[0] === k ? 'on' : ''}" data-k="${x[0]}">${x[1]}</button>`).join('')}</nav>${k === 'rules' ? rules() : station(k)}`; document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { location.hash = b.dataset.k; }); scrollTo(0, 0); };

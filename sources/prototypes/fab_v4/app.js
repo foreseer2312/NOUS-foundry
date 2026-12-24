@@ -1,6 +1,7 @@
 /* 共用函式：狀態、畫面、對話框、出題。故事流程在 case.js，九個工作站在 st/play.js。 */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const KEY = 'nous.fab.v4.prologue', app = $('#app'), dlg = $('#dlg'), din = $('#dlg-in');
+/* 重新開始：換新的存檔名稱，從序幕走起。舊存檔 nous.fab.v4.prologue 沒有刪，留在瀏覽器裡 */
+const KEY = 'nous.fab.v4.prologue.k7m2xq', app = $('#app'), dlg = $('#dlg'), din = $('#dlg-in');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 /* sc 走過的幕、card 證據卡、sol 結案章、fin 走完的章、due 下一章（過一夜才開）、cert 解開的證明、try 證明題做過幾次 */
 const fresh = () => ({ v: 3, node: 'film', sc: {}, card: [], sol: {}, fin: {}, due: null, cert: {}, try: {}, bet: {}, bag: [], ways: [], m: {}, ev: [], act: 0, day: today(), days: [], shift: 0, stops: 0, rest: 0 });

@@ -136,7 +136,7 @@ Object.assign(N, { film: { w: 'Go To Fab', f: film }, home: { w: '案件本', f:
 Object.keys(SCENES).forEach(id => { N[id] = { w: SCENES[id].w, f: () => scene(id) }; });
 Object.keys(CHAP).filter(byeOf).forEach(ch => { N['bye:' + ch] = { w: '下班', f: () => bye(ch) }; });
 
-/* ── 案件本小視窗與測試面板 ── */
+/* ── 案件本小視窗與內測面板 ── */
 /* 學生在每章結束時怎麼選：明天再來、現在就看、先停 */
 const choiceSum = () => { const P = S.ev.filter(e => e.ev === 'bye_pick'), R = S.ev.filter(e => e.ev === 'rush'), W = S.ev.filter(e => e.ev === 'bye' && e.why), nm = { wait: '明天再來', rush: '現在就看', off: '先停', home: '回案件本' };
   return `<h3>學生的選擇</h3>${P.length ? `<ul>${P.map(e => `<li>${e.ch}：${nm[e.pick] || e.pick}</li>`).join('')}</ul>` : '<p class="small">還沒走完任何一章。</p>'}<p class="small">選「現在就看」${R.length} 次${W.length ? `；停下來的原因：${W.map(e => e.why).join('、')}` : ''}。</p>`; };
@@ -145,7 +145,7 @@ $('#b-log').onclick = () => { $('#b-log').classList.remove('new'); const sol = O
   $('#gd2').onclick = () => guide(); if ($('#idb')) $('#idb').onclick = showBack;
   $('#pz').onclick = () => { log({ ev: 'pause' }); $('#pzz').innerHTML = `<p>線索都幫你留著，隨時接著走。</p>${remind('案子查到一半', '線索都留著，接著走。')}`; wireRemind(); $('#pz').hidden = true; $('#pzz').scrollIntoView({ block: 'nearest' }); }; };
 $('#b-dev').onclick = () => { const a = S.ev.filter(e => e.ev === 'answer' && e.try === 1), used = { predict: '先猜', practice: '練習', start: '起點', proof: '證明題', bet: '賭注' };
-  open(`<h2>測試面板</h2><p>給內測的人用的工具，學生的正式版看不到這一塊。可以：<b>跳過等待</b>（模擬過了一夜，直接看結果）、<b>跳到任一段</b>不用照順序玩、看這台裝置留下的紀錄。</p><button type="button" class="btn gold" id="d-day2">跳到明天：模擬過了一夜</button>${choiceSum()}<h3>這次的紀錄</h3><p>玩了 ${(S.act / 60).toFixed(1)} 分鐘，來過 ${S.days.length} 天，第一次作答對 ${a.filter(e => e.ok).length}/${a.length} 題。</p><div class="dev"><button type="button" id="d-day">模擬隔天回來</button><button type="button" id="d-copy">複製紀錄</button><button type="button" id="d-new">全部重來</button></div><textarea id="d-json" readonly aria-label="紀錄 JSON" style="margin-top:8px;font-size:12.5px">${esc(JSON.stringify(S))}</textarea>
+  open(`<h2>內測面板</h2><p>給內測的人用的工具，學生的正式版看不到這一塊。可以：<b>跳過等待</b>（模擬過了一夜，直接看結果）、<b>跳到任一段</b>不用照順序玩、看這台裝置留下的紀錄。</p><button type="button" class="btn gold" id="d-day2">跳到明天：模擬過了一夜</button>${devModel()}${choiceSum()}<h3>這次的紀錄</h3><p>玩了 ${(S.act / 60).toFixed(1)} 分鐘，來過 ${S.days.length} 天，第一次作答對 ${a.filter(e => e.ok).length}/${a.length} 題。</p><div class="dev"><button type="button" id="d-day">模擬隔天回來</button><button type="button" id="d-copy">複製紀錄</button><button type="button" id="d-new">全部重來</button></div><textarea id="d-json" readonly aria-label="紀錄 JSON" style="margin-top:8px;font-size:12.5px">${esc(JSON.stringify(S))}</textarea>
   <h3>跳到</h3>${[...Object.entries(CHAP).map(([k, c], i) => [i ? `第 ${i} 次回來` : '第一天', c.s]), ['加碼', ['X-1', 'X-2', 'X-3', 'X-4']]].map(([t, s]) => `<p class="small">${t}</p><div class="dev">${s.map(x => `<button type="button" data-j="${x === '1-1' ? 'film' : x}">${x === '1-1' ? '開場' : SCENES[x].w}</button>`).join('')}</div>`).join('')}<div class="dev" style="margin-top:8px"><button type="button" data-j="home">案件本</button><button type="button" data-j="map">九件怪事</button></div>
   ${devRules()}
   <h3>故事裡的題目標記</h3><ul class="src">${Object.entries(ITEMS).map(([k, i]) => `<li><b>${k}</b>　${i.quad}　${used[i.use]}　約 ${i.est} 秒　${i.lp || i.gap || '不連學習點'}</li>`).join('')}</ul>
