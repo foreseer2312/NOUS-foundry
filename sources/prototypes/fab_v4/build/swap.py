@@ -7,6 +7,8 @@ import re, sys, pathlib
 from PIL import Image, ImageOps
 IMG = pathlib.Path(__file__).resolve().parent.parent / 'img'
 STORY = IMG.parent / 'story.js'
+NEW = IMG.parent / 'art-new.js'   # 第三案的圖，開關獨立成一個小檔
+CASE3 = ('parcel', 'lab3', 'oven', 'csam', 'lid', 'form', 'dusk', 'kid')
 SIZE = {'doors': (1080, 1920), 'film_a': (1080, 1920), 'film_b': (1080, 1920), 'zoom': (2400, 1600)}
 MOOD = ['', '_happy', '_mad', '_tense', '_soft', '_wow']
 def swap(name, src, box=None):
@@ -19,7 +21,10 @@ def swap(name, src, box=None):
     k = min(1, max(im.width / want[0], im.height / want[1])); want = (round(want[0] * k), round(want[1] * k))
     im = ImageOps.fit(im, want, Image.LANCZOS, centering=(.5, .35 if ch else .5))
     im.save(out, quality=86, method=6)
-    if new and f"'{name}'" not in (art := re.search(r'const ART = new Set\(\[(.*?)\]\)', s)).group(1):
+    if name in CASE3:
+        t = NEW.read_text(); m = re.search(r'const NEW_ART = \[(.*?)\]', t)
+        if f"'{name}'" not in m.group(1): NEW.write_text(t[:m.start(1)] + ', '.join(filter(None, [m.group(1), f"'{name}'"])) + t[m.end(1):])
+    elif new and f"'{name}'" not in (art := re.search(r'const ART = new Set\(\[(.*?)\]\)', s)).group(1):
         STORY.write_text(s[:art.start(1)] + ', '.join(filter(None, [art.group(1), f"'{name}'"])) + s[art.end(1):])
     print(f'{name}: {out.stat().st_size // 1024} KB' + ('' if .87 < ratio < 1.15 else '（比例差很多，裁掉不少，請看一眼）'))
 a = sys.argv[1:]
