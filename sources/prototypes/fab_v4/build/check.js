@@ -31,8 +31,16 @@ const F = ITEMS.b_forge, ok = []; for (const a of 'DZW') for (const b of 'DZW') 
 { const e = fs.readFileSync(path.join(__dirname, '../app.js'), 'utf8').split('const example')[1].split('const tune')[0]; if (/\b(248|193|93|1\.35|0\.8)\b/.test(e)) no('示範把數字寫死了'); }
 console.log('煉沙過法', ok.join(' ')); if (ok.length < 2) no('過法少於兩種');
 console.log('正解位置', pos.join('/')); if (Math.max(...pos) > .5 * pos.reduce((a, b) => a + b)) no('正解擠在同一個位置');
+// 第三案：教學模型另外算一次（不用 HEAT 的程式），台詞和題目裡的度數要對得上
+{ const { HEAT: H } = require('../items.js'), e = (room, L, R) => { let T = room; for (let i = 0; i < 4000; i++) { T += .05 * (room + R * (50 + L * Math.pow(2, (T - 25) / 18)) - T); if (T >= 100) return 100; } return T; }, W = [[25, 0, 0, 59.5], [25, 1, 1, 72.3], [35, 0, 0, 72.5], [35, 1, 0, 79.9], [35, 0, 1, 81.8], [35, 1, 1, 100]];
+  for (const [r, l, g, v] of W) { const a = e(r, l ? 3 : 2, g ? .69 : .6), b = H.end(r, +!!l, +!!g); if (Math.abs(a - v) > .1 || Math.abs(b - v) > .1) no(`第三案溫度 ${r}/${l}/${g}：${a.toFixed(1)}、${b.toFixed(1)}，應為 ${v}`); }
+  if (e(35, 3.2, .6) >= 100) no('漏電到規格上限 3.2，單獨在 35 度也關機，和故事不合'); if (e(35, 2, .6 * 1.15 * 1.05) >= 100) no('缺口單獨就關機'); if (Math.abs(2 ** (60 / H.dbl) - 10) > .2) no('漏電不是約 10 倍'); if (H.run(35, 1, 1).length >= 60) no('35 度沒有在一小時內關機');
+  if (ITEMS.b_leak.opts[ITEMS.b_leak.ans] !== '約 10 倍' || ITEMS.b_fix.opts[ITEMS.b_fix.ans] !== '約 80 度') no('第三案賭注的答案和模型不合'); }
+// 徽章：41 個學習點都有一句「能……」，和工作站的學習點對得起來
+{ const b = fs.readFileSync(path.join(__dirname, '../badge.js'), 'utf8'), can = Object.fromEntries([...b.matchAll(/'(\d{4})': '([^']+)'/g)].map(m => [m[1], m[2]])), ids = fs.readdirSync(path.join(__dirname, '../st')).filter(f => /^u\d/.test(f)).flatMap(f => [...fs.readFileSync(path.join(__dirname, '../st', f), 'utf8').matchAll(/\bid: ?'(\d{4})'/g)].map(m => m[1]));
+  if (ids.length !== 41) no(`學習點 ${ids.length} 個`); for (const i of ids) if (!can[i]) no(`徽章少一句 ${i}`); for (const [i, t] of Object.entries(can)) if (!ids.includes(i) || !/^能/.test(t) || len(t) > 25 || /—|他|她/.test(t)) no(`徽章這句不行 ${i} ${t}`); }
 // 劇本：對白長度與標點、題目都接得上、圖找得到、結案單放得出證據、每一章走得完
-{ const { ART, SOON, EV, CHAP, MORE, INTRO, OPEN, SCENES } = Y, IMG = path.join(__dirname, '../img'), plain = t => t.replace(/<[^>]+>/g, ''), WHO = /^(guang|shen|kui|k|yan|tel|你|\*)(\.[a-z]+)?$/, used = new Set(), src = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), ops = src('ops.js'), app = src('app.js'), views = src('views.js');
+{ const { ART, SOON, EV, CHAP, MORE, INTRO, OPEN, SCENES } = Y, IMG = path.join(__dirname, '../img'), plain = t => t.replace(/<[^>]+>/g, ''), WHO = /^(guang|shen|kui|k|yan|zha|feng|tel|你|\*)(\.[a-z]+)?$/, used = new Set(), src = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), ops = src('ops.js'), app = src('app.js'), views = src('views.js');
   const art = (w, p) => { for (const n of p.split('|').filter(Boolean)) if (!SOON.has(n) && !ART.has(n) && !new RegExp(`^  ${n}: \``, 'm').test(views) && !fs.existsSync(`${IMG}/${n}.webp`)) no(`${w} 找不到圖 ${n}`); if (p && p.split('|').every(n => SOON.has(n) && !ART.has(n))) no(`${w} 沒有代替圖 ${p}`); };
   for (const n of ART) if (!fs.existsSync(/mp4$/.test(n) ? path.join(__dirname, '../film', n) : `${IMG}/${n}.webp`)) no(`ART 有 ${n}，但檔案不在`);
   const line = (w, l) => { if (typeof l !== 'string') return no(`${w} 台詞不是字串 ${JSON.stringify(l)}`); const i = l.indexOf(' '), who = l.slice(0, i), t = plain(l.slice(i + 1)); if (!WHO.test(who)) no(`${w} 不知道誰在說話：${l}`); if (len(t) > 25) no(`${w} 台詞 ${len(t)} 字：${t}`); if (/—|–/.test(t)) no(`${w} 用了破折號：${t}`); if (/他|她/.test(t.replace(/其他|他們/g, ''))) no(`${w} 用了性別代名詞：${t}`); };
@@ -44,6 +52,7 @@ console.log('正解位置', pos.join('/')); if (Math.max(...pos) > .5 * pos.redu
     c.s.forEach((x, n) => { const w = `${id}#${n}`; if (typeof x === 'string') return line(w, x);
       if (x.film) { if (!ART.has(x.film + '.mp4')) no(`${w} 影片 ${x.film} 沒有登記`); if (!x.cap?.length || x.cap[0][0] !== 0) no(`${w} 影片字幕要從 0 秒開始`); all(w, (x.cap || []).map(c => '* ' + c[1])); }
       if (x.snd && !fs.existsSync(path.join(__dirname, `../snd/${x.snd}.mp3`))) no(`${w} 沒有這個音效 ${x.snd}`);
+      if (x.write) all(w, ['* ' + x.pre]);
       if (x.real) all(w + '.real', x.real.map(t => '* ' + t));
       if (x.reel && x.reel !== 'OPEN') no(`${w} 沒有這段過場 ${x.reel}`);
       if (x.do && !new RegExp(`^  ${x.do}: t =>`, 'm').test(ops)) no(`${w} 沒有動手操作 ${x.do}`); if (x.view && !views.includes(`  ${x.view}: `)) no(`${w} 沒有這張圖 ${x.view}`); if (x.ev) { if (!EV[x.ev]) no(`${w} 沒有證據卡 ${x.ev}`); cards.add(x.ev); }

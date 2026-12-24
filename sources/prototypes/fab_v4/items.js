@@ -10,6 +10,11 @@ const K1 = 0.3;   // 教學值；實務範圍見 F-SEMI-0043
 const LIM = '看得出機台的極限由什麼決定：圖譜還沒有這個學習點', CMP = '比純度前先換成一樣多：圖譜還沒有這個學習點';
 const FOC = '焦距與製程裕度：圖譜還沒有這個學習點';
 const DIR = ['變細', '變粗', '不變'];
+const COND = '在出事的條件下重做一次：圖譜還沒有這個學習點', LOOP = '漏電和溫度互相推高：圖譜還沒有這個學習點', STACK = '兩個合格的偏差疊在一起：圖譜還沒有這個學習點';
+/* 第三案的教學模型：晶片溫度 ＝ 房間 ＋ 散熱難度 ×（工作的電 ＋ 漏的電），漏電每 18 度變兩倍，到 100 度關機。leak、gap 表示有沒有那個偏差 */
+const HEAT = { P: 50, L: [2, 3], R: [.6, .69], dbl: 18, off: 100, next: (T, room, leak, gap) => room + HEAT.R[+gap] * (HEAT.P + HEAT.L[+leak] * 2 ** ((T - 25) / HEAT.dbl)),
+  run: (room, leak, gap, n = 60) => { const a = [room]; while (a.length < n) { const T = a[a.length - 1], x = T + .12 * (HEAT.next(T, room, leak, gap) - T); if (x >= HEAT.off) { a.push(HEAT.off); break; } a.push(x); } return a; },
+  end: (room, leak, gap) => { const a = HEAT.run(room, leak, gap, 900); return a[a.length - 1]; } };
 const ITEMS = {
   /* ── 第一案：3 號機之謎 ── */
   b_bulb: { lp: null, gap: '劑量和解析度分開看：圖譜還沒有這個學習點', quad: 'Q4', use: 'bet', est: 25, type: 'pick',
@@ -122,6 +127,47 @@ const ITEMS = {
     why: '都換成 10 億個原子來比：丙 60 個、甲 300 個、乙 1,000 個。' },
   p_b4: { lp: null, also: ['LP-SEMI-0104'], gap: CMP, quad: 'Q4', use: 'proof', est: 55, type: 'pack', base: 2, goal: 8, max: 3,
     q: '粗矽 2 個 9，這次要剛好 8 個 9。用最少的工具，要放哪幾座？', set: 'DD', flat: { opts: ['蒸餾塔兩座', '蒸餾塔、區熔爐各一座', '區熔爐三座', '蒸餾塔、水洗槽各一座'], ans: 0 }, why: '雜質剩千分之一，就多 3 個 9。放兩座蒸餾塔，2 ＋ 3 ＋ 3 ＝ 8。' },
+  /* ── 第三案：下午三點之謎（溫度由 HEAT 算，build/check.js 重算） ── */
+  b_ghost: { lp: null, gap: COND, quad: 'Q4', use: 'bet', est: 20, type: 'pick',
+    q: '明天下午三點，我們在實驗室打開它。你猜會怎樣？', opts: ['會自己關掉', '不會關掉'], ans: 1, mis: {}, why: '實驗室一直是 25 度，它玩一整天都沒關。' },
+  c_where: { lp: null, gap: COND, quad: 'Q4', use: 'practice', est: 25, type: 'pick',
+    q: '阿哲家的客廳和這間實驗室，哪一點不一樣，又和下午三點有關？', opts: ['玩哪一款遊戲', '房間有多熱', '時鐘準不準'], ans: 1, mis: {},
+    against: { 0: '我們玩的是同一款，存檔都一起寄來了。', 2: '時鐘差幾分鐘，遊戲機也不會知道。' },
+    why: '沒開冷氣的房間，下午三點前後常常最熱。實驗室有冷氣，一直是 25 度。' },
+  c_case4: { lp: null, gap: COND, quad: 'Q4', use: 'practice', est: 50, type: 'close',
+    q: '它為什麼總在下午三點關機？', opts: ['那時候房間最熱', '裡面設了鬧鐘', '送修的人偷懶沒修'], ans: 0, ev: [9, 10, 11], good: [9, 10], need: 2,
+    bad: { 1: 'kui 那在我們這裡，三點怎麼沒關？', 2: 'k 送修的房間是涼的。涼的時候它真的沒事。' }, badEv: 'shen 放兩張：一張沒關，一張關了。才能比。',
+    why: '同一台機器，25 度沒事，35 度就關機。只改了一件事，結果就變了。' },
+  b_leak: { lp: null, also: ['LP-SEMI-0401'], gap: '漏電隨溫度變化的倍數：圖譜還沒有這個學習點', quad: 'Q4', use: 'bet', est: 25, type: 'pick',
+    q: '電晶體關了，還是會漏一點電。從 25 度加熱到 85 度，漏的電會變成幾倍？', opts: ['差不多一樣', '約 2 倍', '約 10 倍'], ans: 2, mis: {}, why: '這裡用的教學值，是每熱 18 度漏電變兩倍。熱 60 度，約變成 10 倍。' },
+  c_loop: { lp: null, gap: LOOP, quad: 'Q4', use: 'practice', est: 20, type: 'pick',
+    q: '漏掉的電也會變成熱。那接下來會怎樣？', opts: ['更熱，就漏更多', '漏完就沒有了', '熱會把漏的補好'], ans: 0, mis: {},
+    against: { 1: '只要還插著電，就會一直漏。', 2: '剛才量過了，越熱漏越多。' }, why: '更熱就漏更多，漏更多又更熱。兩件事會互相推著走。' },
+  c_case5: { lp: null, gap: LOOP, quad: 'Q4', use: 'practice', est: 45, type: 'close',
+    q: '為什麼一熱，它就停不下來？', opts: ['越熱越漏電，越漏電越熱', '房間太小，熱散不出去', '遊戲太難，晶片算太久'], ans: 0, ev: [9, 11, 12, 13], good: [12, 13], need: 1,
+    bad: { 1: 'k 兩台放在同一間。另一台沒事。', 2: 'kui 兩台玩的是同一關耶。' }, badEv: 'zha 這張沒有說到漏電。',
+    why: '漏電讓它更熱，更熱又漏更多。散熱追不上，溫度就一直往上。到了 100 度，它就自己關機。' },
+  b_scan: { lp: null, gap: '封裝的散熱路徑：圖譜還沒有這個學習點', quad: 'Q4', use: 'bet', est: 20, type: 'pick',
+    q: '今晚用超音波掃描金屬蓋下面。你猜會看到什麼？', opts: ['膠鋪得好好的', '膠缺了一小塊', '晶片裂成兩半'], ans: 1, mis: {}, why: '晶片沒有裂，還能動。是導熱的膠缺了一小塊。' },
+  c_case6: { lp: null, gap: STACK, quad: 'Q4', use: 'practice', est: 60, type: 'close',
+    q: '是誰讓它在 35 度關機的？', opts: ['漏電偏多，加上膠缺一塊', '全都怪漏電偏多', '全都怪膠缺一塊'], ans: 0, ev: [9, 11, 13, 14, 15], good: [13, 14, 15], need: 2,
+    bad: { 1: 'zha 只有漏電偏多，它停在 80 度。', 2: 'feng 只有膠缺一塊，它停在 82 度。' }, badEv: 'shen 有一張說的是 25 度，換掉它。',
+    why: '只有漏電偏多，它撐得住。只有膠缺一塊，它也撐得住。兩個湊在一起，又遇上 35 度的房間，就撐不住了。' },
+  b_fix: { lp: null, gap: STACK, quad: 'Q4', use: 'bet', est: 30, type: 'pick',
+    q: '膠補好了，漏電一樣偏多。今晚在 35 度跑一整夜，它會停在幾度？', opts: ['約 60 度', '約 80 度', '到 100 度關機'], ans: 1, mis: {}, why: '只剩漏電偏多一個偏差，散熱追得上，所以停在約 80 度。' },
+  /* 證明題：第一次山上的氣象站，沒解開的人下次換停車繳費機 */
+  p_cold1: { lp: null, gap: COND, quad: 'Q4', use: 'proof', est: 55, type: 'tier',
+    q: '山上的氣象站，清晨最冷時常開不了機，回溫就好了。三份檢查報告都合格，都是在 25 度的房間量的。先做哪一件事？', opts: ['整台換新的，再看看', '照清晨的低溫，再量一次', '把合格的標準訂得更嚴'], ans: 1, reasons: ['報告合格，機器就一定沒壞', '標準太鬆，才會量不出來', '出事時的溫度，報告沒量過'], rans: 2, mis: {},
+    why: '它只在冷的時候出事，三份報告都沒有在冷的時候量過。先把出事的條件做出來，才看得到問題。' },
+  p_cold2: { lp: null, gap: STACK, quad: 'Q4', use: 'proof', est: 60, type: 'tier',
+    q: '放進 0 度的箱子，它真的開不了機。只換電池，好了。裝回舊電池，又壞了。再只換電路板，也好了。兩個舊零件單獨量，都合格。最可能是什麼原因？', opts: ['只怪舊電池', '只怪舊電路板', '兩個小偏差湊在一起'], ans: 2, reasons: ['改掉其中一個，它就撐得住', '換電池會好，就是電池壞了', '兩個都合格，就都沒有關係'], rans: 0, mis: {},
+    why: '只換任何一個都會好，表示要兩個舊的湊在一起，才會出事。' },
+  p_pay1: { lp: null, gap: COND, quad: 'Q4', use: 'proof', est: 55, type: 'tier',
+    q: '路邊的停車繳費機，每次下大雨就當機，雨停就好了。四份檢查報告都合格，都是在晴天量的。先做哪一件事？', opts: ['在實驗室模擬下雨，再量', '把當機的紀錄刪掉重來', '再找一個晴天，重量一次'], ans: 0, reasons: ['多量幾次，平均會更準', '報告沒量過下雨的時候', '四份都合格，就不用再查'], rans: 1, mis: {},
+    why: '它只在下大雨時出事，四份報告都是晴天量的。先做出下雨的條件，才看得到問題。' },
+  p_pay2: { lp: null, gap: STACK, quad: 'Q4', use: 'proof', est: 60, type: 'tier',
+    q: '模擬下雨時，它真的當機了。只換外殼的膠條，還是當機。裝回舊膠條，只換電源板，就好了。再裝回舊電源板，又當機。最可能是什麼原因？', opts: ['膠條', '電源板', '兩個湊在一起'], ans: 1, reasons: ['兩個都換過，所以都有關係', '膠條擋雨，一定是它的問題', '只換它就好，裝回去又壞'], rans: 2, mis: {},
+    why: '換膠條沒有用。換電源板就好，裝回去又壞，原因就在電源板。' },
   /* ── 加碼：小葵的兩個賭注（不計分） ── */
   x_time: { lp: null, quad: 'Q2', use: 'predict', est: 20, type: 'pick', q: '手機晶片用的晶圓，從開始做到完成，大約要多久？', opts: ['大約三天', '大約三週', '大約三個月'], ans: 2, mis: {}, why: '晶圓要重複曝光、蝕刻、鍍膜，步驟可到上千道。平均大約 12 週，先進製程常常更久。', field: 'integ' },
   x_name: { lp: null, quad: 'Q2', use: 'predict', est: 20, type: 'pick', q: '「3 奈米製程」的電晶體，真的有 3 奈米寬嗎？', opts: ['是，剛好三奈米', '不是，是代號', '是，最窄三奈米'], ans: 1, mis: {}, why: '它是製程世代的名稱，不是電晶體上量得到的尺寸。', field: 'device' }
@@ -140,6 +186,11 @@ const FACTS = [
   { t: '台子上的微粒會把晶圓局部墊高，那一區失焦；位置每片都一樣就先查台子', src: '晶圓台熱點的專利說明；3 µm 微粒可讓正面局部升高約 50 nm', url: 'https://patents.google.com/patent/US6968288B2/en', card: '新卡草稿', st: '待建卡' },
   { t: '清潔石可以磨掉台子上的微粒，不用拆機', src: '晶圓台清潔的專利說明', url: 'https://patents.google.com/patent/US11016402B2/en', card: '新卡草稿', st: '待建卡' },
   { t: '灰塵約頭髮的二十分之一粗', src: '頭髮約 60 到 80 µm，換算 3 到 4 µm', url: 'https://bionumbers.hms.harvard.edu/bionumber.aspx?id=114258', card: '新卡草稿', st: '待建卡' },
+  { t: '越熱越漏電，漏電又變成熱；散熱追不上，溫度就停不下來', src: '漏電功率與溫度的正回授可能造成熱失控（Purdue，ICCAD；arXiv 1806.06180）', url: 'https://arxiv.org/pdf/1806.06180', card: '新卡草稿', st: '待建卡' },
+  { t: '第三案的溫度、漏電、4% 與 5% 的缺口', src: '教學值，由程式的簡化模型算出；缺口正好在最熱的地方，讓散熱難度多 15%', card: '教學值清單', st: '待專家確認數量級' },
+  { t: '超音波碰到空隙幾乎全部彈回來，不拆也看得到', src: '超音波掃描顯微鏡用來找封裝裡的空隙；畫面用什麼顏色依設定而定', card: '新卡草稿', st: '待建卡' },
+  { t: '有的遊戲機寫明適合 5 到 35 度的房間，太熱會自己關機', src: '維修指南與支援頁的轉述', url: 'https://www.ifixit.com/Wiki/Xbox_Series_X_Overheating', card: '新卡草稿', st: '待建卡' },
+  { t: '遊戲機、九份 25 度的報告、氣象站、停車繳費機', src: '故事裡的教學情境，不是真實產品', card: '敘事', st: '虛構' },
   { t: '灰塵只弄糊一區；3 號機、5 號機、7 號機的狀況', src: '故事裡的教學情境，不是真實產線數據', card: '敘事', st: '虛構' }
 ];
-if (typeof module !== 'undefined') module.exports = { ITEMS, FACTS };
+if (typeof module !== 'undefined') module.exports = { ITEMS, FACTS, HEAT };

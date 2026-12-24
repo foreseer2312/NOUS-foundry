@@ -9,6 +9,7 @@ const now = () => { const d = new Date(Date.now() + S.shift * 864e5); return d.t
 let S; try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
 if (S && S.v < 3) { const o = S; S = { ...fresh(), node: /^(lp:|rep:|map$)/.test(o.node) ? o.node : 'film' }; for (const k of ['st', 'L', 'm', 'days', 'act', 'ev', 'shift']) if (o[k]) S[k] = o[k]; }   // 舊版的故事從頭走；工作站的紀錄都留著
 if (!S || S.v !== 3) S = fresh();
+if (S.fin.S2 && !S.sc['6-3']) { delete S.fin.S2; S.due = null; }   // 第三案上線以前就走完第二案的人，從「有人寄來一個箱子」接著走
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const log = o => { S.ev.push({ t: new Date().toISOString(), node: S.node, act: Math.round(S.act), ...o }); if (S.ev.length > 2500) S.ev.shift(); save(); };
 /* 實際在玩的時間：畫面開著、60 秒內有動作才算 */

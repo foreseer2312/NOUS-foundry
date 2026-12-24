@@ -4,7 +4,7 @@ const Snd = (() => {
   const KEY = 'nous.fab.v4.sound', AC = window.AudioContext || window.webkitAudioContext, FAB = ['amb_fab', 1], HALF = ['amb_fab', .5], GROW = ['amb_grow', 1];
   /* 場景圖 → 環境音。沒列到的場景沒有環境音 */
   const AMB = { badge: HALF, locker: HALF, bay: FAB, film_a: FAB, film_b: FAB, mask: FAB, drawer: FAB, test: FAB, dust: FAB, m5: FAB, grow: GROW, rod: GROW, quarry: ['amb_wind', 1] };
-  const tune = n => n === 'film' ? 'mus_open' : /^(home|off|back|map|bye:)/.test(n) ? 'mus_night' : n === '1-3' ? 'mus_alarm' : /^[56]-/.test(n) ? 'mus_sand' : /^[1-4X]-/.test(n) ? 'mus_case' : /^(st|rep|rev):/.test(n) ? 'mus_base' : null;
+  const tune = n => n === 'film' ? 'mus_open' : /^(home|off|back|map|id|dir|give|10-5|bye:)/.test(n) ? 'mus_night' : n === '1-3' ? 'mus_alarm' : /^[56]-/.test(n) ? 'mus_sand' : /^([1-4789X]|10)-/.test(n) ? 'mus_case' : /^(st|rep|rev):/.test(n) ? 'mus_base' : null;
   const PAIR = ['mus_case', 'mus_case2']; let turn = 0;      // 查案有兩首，輪流播
   const PRE = n => n === '3-4' ? 'mus_found' : /^prf:/.test(n) ? 'mus_fan' : null;      // 要準時響的，進場就先載
   const VOL = { mus: .5, amb: 1, fx: 1 }, REST = 150;      // 一首播完，至少安靜 150 秒才再播
