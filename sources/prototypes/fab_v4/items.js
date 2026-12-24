@@ -18,8 +18,8 @@ const HEAT = { P: 50, L: [2, 3], R: [.6, .69], dbl: 18, off: 100, next: (T, room
 const ITEMS = {
   /* ── 第一案：3 號機之謎 ── */
   b_bulb: { lp: null, gap: '劑量和解析度分開看：圖譜還沒有這個學習點', quad: 'Q4', use: 'bet', est: 25, type: 'pick',
-    q: '燈亮一倍，明天細線會怎樣？', opts: ['變清楚', '好一點點', '還是一樣糊'], ans: 2, mis: {},
-    why: '機器會照到光夠了才停。燈再亮，也只是比較快照完，細線還是糊。' },
+    q: '光亮一倍，明天細線會怎樣？', opts: ['變清楚', '好一點點', '還是一樣糊'], ans: 2, mis: {},
+    why: '機器會照到光夠了才停。光再亮，也只是比較快照完，細線還是糊。' },
   c_same: { lp: null, gap: '用對照排除原因：圖譜還沒有這個學習點', quad: 'Q4', use: 'practice', est: 20, type: 'pick',
     q: '3 號機要是真的壞了，這三天的粗線晶片會怎樣？', opts: ['多半也會糊', '不受影響'], ans: 0, mis: {},
     why: '同一台機器印的。它要是壞得明顯，粗線晶片多半也逃不掉。' },
@@ -30,7 +30,7 @@ const ITEMS = {
     why: '要是壞得明顯，粗線晶片多半也會糊。可是它三天都正常。' },
   c_cross: { lp: null, gap: '劑量和解析度分開看：圖譜還沒有這個學習點', quad: 'Q4', use: 'practice', est: 20, type: 'pick',
     q: '案件本上，哪一句可以劃掉？', opts: ['今天光線不好', '3 號機沒有明顯壞掉', '兩句都不能劃'], ans: 0, mis: {},
-    why: '亮了一倍還是糊，就不是燈不夠亮。機器會照到光夠了才停，燈再亮，只是比較快照完。' },
+    why: '亮了一倍還是糊，就不是光不夠亮。機器會照到光夠了才停，光再亮，只是比較快照完。' },
   a_mask: { lp: 'LP-SEMI-0501', quad: 'Q4', use: 'predict', est: 35, type: 'pick', who: 'guang', lab: 'diffraction',
     q: '線排得更密，穿過去的光會怎麼走？',
     opts: ['散得更斜', '走得更直', '方向不變'], ans: 0, mis: { 1: 'M2', 2: 'M3' }, why: '線越密，光散得越斜。斜到鏡頭收不到，就印不出圖案。' },
@@ -128,6 +128,8 @@ const ITEMS = {
   p_b4: { lp: null, also: ['LP-SEMI-0104'], gap: CMP, quad: 'Q4', use: 'proof', est: 55, type: 'pack', base: 2, goal: 8, max: 3,
     q: '粗矽 2 個 9，這次要剛好 8 個 9。用最少的工具，要放哪幾座？', set: 'DD', flat: { opts: ['蒸餾塔兩座', '蒸餾塔、區熔爐各一座', '區熔爐三座', '蒸餾塔、水洗槽各一座'], ans: 0 }, why: '雜質剩千分之一，就多 3 個 9。放兩座蒸餾塔，2 ＋ 3 ＋ 3 ＝ 8。' },
   /* ── 第三案：下午三點之謎（溫度由 HEAT 算，build/check.js 重算） ── */
+  b_letter: { lp: null, gap: '故事用，不連學習點', quad: 'Q4', use: 'bet', est: 15, type: 'pick',
+    q: '阿哲收到你的信，會回信。你猜，第一句寫什麼？', opts: ['「謝謝你。」', '「我就說吧！」', '「再寄一台。」'], ans: 1, mis: {}, why: '阿哲第一句寫的是「我就說吧！」' },
   b_ghost: { lp: null, gap: COND, quad: 'Q4', use: 'bet', est: 20, type: 'pick',
     q: '明天下午三點，我們在實驗室打開它。你猜會怎樣？', opts: ['會自己關掉', '不會關掉'], ans: 1, mis: {}, why: '實驗室一直是 25 度，它玩一整天都沒關。' },
   c_where: { lp: null, gap: COND, quad: 'Q4', use: 'practice', est: 25, type: 'pick',
@@ -182,7 +184,7 @@ const FACTS = [
   { t: '亮度、曝光時間不影響極限', src: '極限指 k₁·λ/NA；光量會影響實際線寬，所以只說「極限」', card: 'F-SEMI-0005、0033、0043', st: '說法待專家確認' },
   { t: '試片：每格錯開焦距，細線 3 格清楚、粗線 5 格', src: '示意模型，每格錯開 0.25；不是量測', card: '教學值清單', st: '待專家確認' },
   { t: '區熔後雜質多半集中在尾端', src: '多數雜質如此；硼的效果很弱，所以寫「大多數」', card: '新卡草稿', st: '待專家確認' },
-  { t: '燈變亮，細線照樣糊：機器照到目標光量才停', src: '曝光機依目標劑量控制，光源變亮只會縮短時間', url: 'https://patents.google.com/patent/US5986742', card: '新卡草稿', st: '待建卡' },
+  { t: '光變亮，細線照樣糊：機器照到目標光量才停', src: '曝光機依目標劑量控制，光源變亮只會縮短時間', url: 'https://patents.google.com/patent/US5986742', card: '新卡草稿', st: '待建卡' },
   { t: '台子上的微粒會把晶圓局部墊高，那一區失焦；位置每片都一樣就先查台子', src: '晶圓台熱點的專利說明；3 µm 微粒可讓正面局部升高約 50 nm', url: 'https://patents.google.com/patent/US6968288B2/en', card: '新卡草稿', st: '待建卡' },
   { t: '清潔石可以磨掉台子上的微粒，不用拆機', src: '晶圓台清潔的專利說明', url: 'https://patents.google.com/patent/US11016402B2/en', card: '新卡草稿', st: '待建卡' },
   { t: '灰塵約頭髮的二十分之一粗', src: '頭髮約 60 到 80 µm，換算 3 到 4 µm', url: 'https://bionumbers.hms.harvard.edu/bionumber.aspx?id=114258', card: '新卡草稿', st: '待建卡' },

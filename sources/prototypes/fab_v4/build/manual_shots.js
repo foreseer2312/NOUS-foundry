@@ -2,7 +2,7 @@
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
 const G = path.join(__dirname, '..'), out = process.argv[2], T = { js: 'text/javascript', css: 'text/css', html: 'text/html', webp: 'image/webp', mp4: 'video/mp4' };
 const srv = http.createServer((q, r) => { const f = path.join(G, q.url.replace(/\?.*/, '').replace(/\/$/, '/index.html')); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[f.split('.').pop()] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0);
-const SOL = "S.sc['1-6']=now();S.card=[1,2,3,8];S.sol={1:'3 號機沒有明顯壞掉',2:'細線離極限只差 2 奈米',3:'台子上的一粒灰塵，把晶圓墊高了'};", TX = { print: '按「印」，兩張都印出來', cmpA: '左右拉，比比看昨天和燈亮一倍', stack: '把三片疊起來', lamp: '照著紅點的位置，用強光和放大鏡頭找' };
+const SOL = "S.sc['1-6']=now();S.card=[1,2,3,8];S.sol={1:'3 號機沒有明顯壞掉',2:'細線離極限只差 2 奈米',3:'台子上的一粒灰塵，把晶圓墊高了'};", TX = { print: '按「印」，兩張都印出來', cmpA: '左右拉，比比看昨天和光亮一倍', stack: '把三片疊起來', lamp: '照著紅點的位置，用強光和放大鏡頭找' };
 const BADGE = `{const d='2026-12-01',C={litho:['0501','0502','0503','0504'],mat:['0101','0103'],test:['0901','0902','0903'],device:['0401']};S.sc['7-3']=S.sc['10-4']=d;S.cert={1:d,2:d,3:d};S.st={};for(const k in C){S.st[k]={lp:{}};C[k].forEach(i=>S.st[k].lp[i]={n:1,done:d,cert:d});}Object.assign(S.st.litho.lp['0501'],{gold:d,gd:12});Object.assign(S.st.litho.lp['0502'],{gold:d,gd:12});S.like={litho:0,test:1};S.dir=[{d:now(),fun:['動手做實驗','去問別人'],go:['litho','device'],why:'做的時候會忘記時間',say:'線越細越想看',next:'找做這份工作的人，問一個問題'}];}`;
 const SHOTS = [
   ['film', `go('film')`, null, 2200],
