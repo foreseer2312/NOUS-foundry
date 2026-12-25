@@ -1,6 +1,6 @@
 /* 故事裡的動手操作。每個都是 t => Promise，t 是畫面上那句指示。滑鼠、手指、鍵盤都能做。 */
 const act = (t, html, wire) => wait(done => { $('.scene')?.classList.add('low'); const p = panel(`<p class="op1">${t}</p><div class="hand">${html}</div><div id="tail" aria-live="polite"></div>`); let over = false;
-  const end = (msg, label = '繼續') => { if (over) return; over = true; $('#tail').innerHTML = `${msg ? `<div class="fb ok">${msg}</div>` : ''}<button type="button" class="btn" id="next">${label}</button>`; $('#next').onclick = () => done(); $('#next').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+  const end = (msg, label = '繼續') => { if (over) return; over = true; $('#tail').innerHTML = `${msg ? `<div class="fb ok">${msg}</div>` : ''}<button type="button" class="btn" id="next">${label}</button>`; $('#next').onclick = () => done(); bring($('#next')); };
   wire(p, end); });
 const slider = (label, v = 50) => track(`id="sl" min="0" max="100" value="${v}" aria-label="${label}"`);
 /* 圖上直接拖，等於拉滑桿 */
@@ -41,7 +41,10 @@ const OPS = {
 
   strip: t => act(t, `<div class="lab"><b>細線晶片</b><div class="cells">${OFF.map((_, i) => `<button type="button" data-c="${i}" aria-label="翻開第 ${i + 1} 格"></button>`).join('')}</div><b>粗線晶片</b><div class="cells">${OFF.map((_, i) => `<button type="button" data-c="${i}" aria-label="翻開第 ${i + 1} 格"></button>`).join('')}</div><div class="offs">${OFF.map(x => `<span>${x ? '偏 ' + x : '對準'}</span>`).join('')}</div></div><button type="button" class="btn sec" id="all">全部翻開</button>`, (p, end) => { const open = new Set();
     const flip = i => { if (open.has(i)) return; open.add(i); $$(`[data-c="${i}"]`, p).forEach((b, r) => { b.outerHTML = cell(r ? 65 : 45, i); }); if (open.size === 9) { $('#all').hidden = true; end('細線：<b class="il">3 格</b>清楚。粗線：<b class="il">5 格</b>清楚。'); } };
-    $$('[data-c]', p).forEach(b => b.onclick = () => flip(+b.dataset.c)); $('#all').onclick = () => { $('#all').disabled = true; OFF.forEach((_, i) => setTimeout(() => flip(i), i * 90)); }; }),
+    /* 按在那一欄哪裡都算，也可以一路滑過去 */
+    const lab = $('.lab', p), at = e => { const r = $('.cells', p).getBoundingClientRect(); flip(Math.max(0, Math.min(8, Math.floor((e.clientX - r.left) / r.width * 9)))); };
+    lab.onclick = e => { const c = e.target.closest('[data-c]'); if (c && !e.detail) flip(+c.dataset.c); else at(e); }; lab.onpointerdown = e => lab.setPointerCapture(e.pointerId); lab.onpointermove = e => { if (e.buttons) at(e); };
+    $('#all').onclick = () => { $('#all').disabled = true; OFF.forEach((_, i) => setTimeout(() => flip(i), i * 90)); }; }),
 
   stack: t => act(t, `<div class="deck">${[1, 2, 3].map(i => `<button type="button" data-s="${i}" aria-label="把第 ${i} 片疊上去">${wafer(0, i + 2)}<span>第 ${i} 片</span></button>`).join('')}</div><div class="pile" id="pl"></div>`, (p, end) => { let n = 0; $$('[data-s]', p).forEach(b => b.onclick = () => { b.disabled = true; $('#pl').insertAdjacentHTML('beforeend', wafer(0, +b.dataset.s + 2)); if (++n === 3) end(); }); }),
 

@@ -29,6 +29,10 @@ let run = 0;
 const art = p => { const n = (p || '').split('|').find(x => x && (ART.has(x) || !SOON.has(x))); return !n ? '' : !ART.has(n) && pics[n] ? pics[n] : `<img src="img/${n}.webp" alt="${PIC[n] || ''}">`; };
 function stage(p) { const h = art(p); Snd.place(p); app.className = h ? 'wide' : ''; app.innerHTML = (h ? `<div class="scene">${h}</div>` : '') + '<div class="panel" id="panel"></div>'; if (h) $('.scene').onclick = () => $('.box#next')?.click(); }
 /* 手快連點兩下：新畫面剛出來的四分之一秒內，第二下不算，才不會漏看一句或誤答 */
+/* 把下一步捲出來；手指還按著（正在拖）就等放開再捲 */
+const UP = ['pointerup', 'pointercancel']; let held = 0, later = null;
+addEventListener('pointerdown', () => { held = 1; }, true); UP.forEach(n => addEventListener(n, () => { held = 0; const f = later; later = null; f?.(); }));
+const bring = el => { const go = () => { if (el.isConnected) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }; if (held) later = go; else go(); };
 let drawn = 0; addEventListener('dragstart', e => e.preventDefault());   // 反白的字、圖片被瀏覽器拖走，操作就斷了
 addEventListener('focusin', e => { if (e.target.id !== 'n' || !matchMedia('(pointer:coarse)').matches) return; e.target.form.parentElement.style.paddingBottom = '50vh'; setTimeout(() => e.target.scrollIntoView({ block: 'start', behavior: 'smooth' }), 350); });   // 手機鍵盤升起時，把輸入框捲到上面，送出鈕才不會被蓋住
  addEventListener('click', e => { if (e.isTrusted && e.detail && Date.now() - drawn < 250 && e.target.closest?.('#app')) { e.preventDefault(); e.stopPropagation(); } }, true);
