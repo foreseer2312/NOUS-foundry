@@ -1,13 +1,13 @@
 /* 劇本：第一案（3 號機之謎）、第二案（沙之謎）、第三案（下午三點之謎）、四個加碼。流程在 case.js，題目在 items.js，程式畫的圖在 views.js。
    一幕是 { w 地點, img 場景圖, s 一步一步 }。一步可以是：
-   '角色.心情 台詞'（* 旁白、你 自己說的話、tel 電話）｜{ do, t } 動手｜{ view } 看圖｜{ ev } 收證據卡｜{ stamp } 結案章｜{ q } 題目，each／ok／no 是作答後的反應｜
+   '角色.心情 台詞'（* 旁白、你 自己說的話、tel 電話）｜{ do, t } 動手｜{ view } 看圖｜{ ev } 收證據卡，有 say 就把那句話放在同一個畫面，by 是照先前的選擇挑一句｜{ stamp } 結案章｜{ q } 題目，each／ok／no 是作答後的反應｜
    { by, o } 對照先前的猜測說話｜{ c, o } 選一句回應，有 who 就是那個人說的｜{ pic } 換一張場景圖（有新圖才換）｜{ c, save } 選的那一句要記住，{ by } 用同一個名字接回來｜{ first, again } 第一次與再來一次｜{ proof } 證明題，一次換一組｜{ note } 字條｜{ real } 真的工廠怎麼做，一張小卡｜{ write } 自己寫一句｜{ dir } 填方向卡｜{ cert, sign } 證明，sign 是真的發證明時才說的話｜{ bye } 今天的結尾。
    寫法：一行 25 字內，題目和證明的畫面不放劇情。 */
 /* 已經有的新圖。把檔名加進來，遊戲就改用新圖；沒有的先用現有的圖或程式畫的圖代替。
    可以加的名稱：zoom film_a film_b badge book night dust tear phone m5 grain rod，角色表情 c_名字_心情，電話 c_tel；影片 film_a.mp4 film_b.mp4 */
 const ART = new Set(['bay', 'zoom', 'badge', 'book', 'night', 'dust', 'tear', 'phone', 'm5', 'grain', 'rod', 'c_tel', 'c_k_happy', 'c_k_mad', 'c_k_tense', 'c_k_soft', 'c_k_wow', 'c_guang_happy', 'c_guang_mad', 'c_guang_tense', 'c_guang_soft', 'c_guang_wow', 'c_shen_happy', 'c_shen_mad', 'c_shen_tense', 'c_shen_soft', 'c_shen_wow', 'c_kui_happy', 'c_kui_mad', 'c_kui_tense', 'c_kui_soft', 'c_kui_wow', 'c_yan_happy', 'c_yan_mad', 'c_yan_tense', 'c_yan_soft', 'c_yan_wow', 'c_ma_happy', 'c_ma_mad', 'c_ma_tense', 'c_ma_soft', 'c_ma_wow', 'c_bo_happy', 'c_bo_mad', 'c_bo_tense', 'c_bo_soft', 'c_bo_wow', 'c_zha_happy', 'c_zha_mad', 'c_zha_tense', 'c_zha_soft', 'c_zha_wow', 'c_feng_happy', 'c_feng_mad', 'c_feng_tense', 'c_feng_soft', 'c_feng_wow', 'film_a.mp4', 'film_b.mp4', 'film_c.mp4', 'film_d.mp4', 'film_e.mp4', 'film_f.mp4', 'g_track', 'g_base', 'g_crate', 'g_fit', 'g_align', 'g_dice', 'g_team']);
 /* 證據卡 */
-const EV = { 1: '只有細線糊，粗線很清楚', 2: '粗線晶片也在 3 號機印，三天都正常', 3: '一大片晶片裡，糊的都擠在右上角', 4: '線越密，光散得越斜，鏡頭越難收到', 5: '3 號機現在最細印 43，細線晶片要 45', 6: '糊的那一區，焦距偏了兩格', 7: '三片晶圓，都糊在同一個位置', 8: '老 K 說，它的聲音很有精神',
+const EV = { 1: '只有細線糊，粗線很清楚', 2: '粗線晶片也在 3 號機印，三天都清楚', 3: '一大片晶片裡，糊的都擠在右上角', 4: '線越密，光散得越斜，鏡頭越難收到', 5: '3 號機現在最細印 43，細線晶片要 45', 6: '糊的那一區，焦距偏了兩格', 7: '三片晶圓，都糊在同一個位置', 8: '老 K 說，它的聲音很有精神',
   9: '實驗室 25 度，玩一整天都沒關機', 10: '房間 35 度，不到一小時就自己關機', 11: '九份報告，都是在 25 度量的', 12: '越熱越漏電，越漏電越熱', 13: '這顆晶片漏電偏多，可是還合格', 14: '導熱的膠缺了一小塊，可是還合格', 15: '35 度時，只有一個偏差都撐得住' };
 /* 章節：每次回來走一章。alarm 是提醒上的那句話，bet 是今晚的賭注 */
 const CHAP = {
@@ -69,11 +69,10 @@ const SCENES = {
     'shen 其他都不准動。明天看結果。',
     { q: 'b_bulb', each: ['kui.happy 我押變清楚！輸的請飲料！', 'k 我也押。它只是需要亮一點。'] }] },
   '1-4': { w: '去問老 K', img: 'drawer', s: [
-    { who: 'k.mad', c: '三組人都說老三壞了。沒有人先問我。', save: 'ask', o: [['我是來聽你講的', ['k.soft 坐。你是第一個。']], ['它真的壞了嗎？', ['k.soft 沒有。我聽得出來。']]] },
+    { who: 'k.mad', c: '三組人都說老三壞了。沒有人先問我。', save: 'ask', o: [['我是來聽你講的', []], ['它真的壞了嗎？', []]] },
     { snd: 'm3' },
-    { ev: 8, say: 'k 你聽，它聲音多有精神。' },
-    { q: 'c_same' },
-    { do: 'days', t: '老 K 閉上眼睛。一天一天翻開', card: 2 }] },
+    { ev: 8, by: 'ask', say: ['k.soft 坐。你是第一個。<br>你聽，它聲音多有精神。', 'k.soft 沒有。我聽得出來。<br>你聽，它聲音多有精神。'], go: '看這三天的紀錄' },
+    { do: 'days', t: '兩疊都是老三印的。先翻哪一疊？', card: 2 }] },
   '1-5': { w: '第一次結案', img: 'report', s: [
     { by: ['side', [0, 1, 2]], o: [['shen 早上你說，信那三組人。現在呢？'], ['shen 早上你說，信老 K。現在呢？'], ['shen 早上你說，想先看東西。看完了？']] },
     'shen 先放一張證據，再說話。',
