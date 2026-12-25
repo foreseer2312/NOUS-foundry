@@ -14,17 +14,18 @@ const heatSvg = (rs, n) => { const X = i => 54 + i * 7.2, Y = t => 214 - (t - 20
 const heatRun = (el, rs, done) => { const calm = matchMedia('(prefers-reduced-motion: reduce)').matches; let n = calm ? 59 : 0; const f = () => { if (!el.isConnected) return; el.innerHTML = heatSvg(rs, n); if (n >= 59) return done(); n = Math.min(59, n + 2); setTimeout(f, 45); }; f(); };
 const NINE = ['材料', '數位', '類比', '元件', '微影', '整合', '設備', '封裝', '測試'], TEN = c => `<p class="small">${c || ''}溫度是教學值，由簡化的算式算出。</p>`;
 
-const OPS = {
-  zoom: t => act(t, '<button type="button" class="zm" id="zm"></button><p class="small" id="zt"></p>', (p, end) => { let n = -1, d0 = 0; const b = $('#zm'), pts = new Map();
-    const next = () => { if (n > 1) return; n++; b.innerHTML = `<span class="zi">${ART.has('zoom') ? `<span class="zp" role="img" aria-label="${ZOOM[n][0]}" style="background-image:url(img/zoom.webp);background-position:${n * 50}% 50%"></span>` : ZOOM[n][1]}</span><b>${ZOOM[n][0]}</b>`; $('#zt').textContent = n < 2 ? '點圖就會放大。' : ''; if (n === 2) { b.disabled = true; end(); } };
-    b.onclick = next; b.onwheel = e => { e.preventDefault(); if (e.deltaY < 0 && Date.now() - d0 > 500) { d0 = Date.now(); next(); } };
-    const gap = () => { const [a, c] = [...pts.values()]; return Math.hypot(a.x - c.x, a.y - c.y); }; let g0 = 0; b.onpointerdown = e => { pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (pts.size === 2) g0 = gap(); }; b.onpointermove = e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (pts.size === 2 && gap() > g0 * 1.35) { g0 = 1e9; next(); } }; b.onpointerup = b.onpointercancel = b.onpointerleave = e => pts.delete(e.pointerId);
-    next(); }),
+/* 放大看印出來的線：粗的三條分開；細的邊緣糊、好幾處連在一起。光點沿中間那條跑，細線會岔到隔壁 */
+const lineSvg = (thin, calm) => { const Y = thin ? [12, 28, 44, 60, 76, 92, 108] : [24, 60, 96], h = thin ? 8 : 18, J = [[112, 20], [38, 36], [84, 68], [26, 84], [104, 100]], d = thin ? 'M8 60H84V76H142' : 'M8 60H142';
+  return `<svg viewBox="0 0 150 120" preserveAspectRatio="none" role="img" aria-label="${thin ? '細線邊緣糊掉，好幾處黏在一起' : '粗線一條一條分開'}"><defs><filter id="fz"><feGaussianBlur stdDeviation="1.5"/></filter></defs><g fill="#33405e" ${thin ? 'filter="url(#fz)"' : ''}>${Y.map(y => `<rect x="-4" y="${y - h / 2}" width="158" height="${h}"/>`).join('')}${thin ? J.map(([x, y]) => `<rect x="${x - 7}" y="${y - 7}" width="14" height="14"/>`).join('') : ''}</g><path d="${d}" fill="none" stroke="#f0a733" stroke-width="3.5" stroke-dasharray="160" stroke-dashoffset="${calm ? 0 : 160}">${calm ? '' : '<animate attributeName="stroke-dashoffset" from="160" to="0" begin=".5s" dur="1.4s" fill="freeze"/>'}</path><circle r="6" fill="#f0a733" stroke="#fff" stroke-width="2" ${calm ? `cx="142" cy="${thin ? 76 : 60}"` : ''}>${calm ? '' : `<animateMotion path="${d}" begin=".5s" dur="1.4s" fill="freeze"/>`}</circle></svg>`; };
 
-  print: t => act(t, '<div class="prs"><figure><div class="pr" id="p0"></div><figcaption>粗線晶片</figcaption></figure><figure><div class="pr" id="p1"></div><figcaption>細線晶片</figcaption></figure><div class="lp" id="lp" hidden><i></i><i></i></div></div><div id="ctl"><button type="button" class="btn gold" id="pb">印粗線晶片</button></div>', (p, end) => { let n = 0;
-    $('#pb').onclick = () => { Snd.play('print'); const x = $('#p' + n); x.classList.add('on'); if (++n === 1) { $('#pb').textContent = '印細線晶片'; return; }
-      $('.op1').textContent = '遠看都一樣。拖著放大鏡，看清楚'; $('#ctl').innerHTML = slider('移動放大鏡') + '<p class="read" id="cmh" aria-live="polite"></p>'; const s = $('#sl'), lp = $('#lp'), seen = {}; lp.hidden = false;
-      s.oninput = () => { const v = +s.value; lp.style.left = v + '%'; lp.classList.toggle('b', v > 50); if (v > 12 && v < 42) seen.a = 1; if (v > 58) seen.b = 1; $('#cmh').textContent = seen.a && seen.b ? '' : seen.b ? '也看看左邊的粗線' : v > 30 ? '再往右，看細線' : ''; if (seen.a && seen.b) end(); }; dragOn($('.prs'), s); s.value = 8; s.oninput(); }; }),
+const OPS = {
+  /* 照兩次光：先只照一點點，再照今天的量。印好以後，一個光點沿著線跑，看電走去哪 */
+  print: (t, card) => (stage(''), act(t, `<div id="ctl">${boxed('k.soft', '它叫老三。輕輕按。')}</div><div class="prs">${['粗線晶片', '細線晶片'].map(c => `<figure><div class="pr"></div><figcaption>${c}<em></em></figcaption></figure>`).join('')}</div><p class="small" id="pz2">它印兩種晶片，線粗的和線細的。</p><button type="button" class="btn gold" id="pb">只照一點點光</button>`, (p, end) => { const R = $$('.pr', p), M = $$('em', p), b = $('#pb'); let n = 0;
+    const say = (i, m) => { M[i].textContent = m; };
+    b.onclick = () => { Snd.play('print'); R.forEach(r => { r.classList.remove('on'); void r.offsetWidth; r.classList.add('on'); });
+      if (++n === 1) { say(0, '印不出來'); say(1, '印不出來'); $('.op1').textContent = '光只有一點點，兩種都印不出來'; $('#ctl').innerHTML = boxed('k.wow', '才照一下，老三哪看得到！'); b.textContent = '照今天的光'; return; }
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches; b.hidden = true; $('#ctl').innerHTML = ''; $('.op1').textContent = '線就是電走的路。看電怎麼跑'; $('#pz2').textContent = '示意動畫：假設照這形狀做成金屬線。'; say(0, ''); say(1, ''); $('.prs', p).classList.add('lit'); R.forEach((r, i) => { r.innerHTML = lineSvg(i, calm); });
+      setTimeout(() => { if (!p.isConnected || !b.isConnected) return; say(0, '電走到底了！'); say(1, '黏住了，電跑到隔壁！'); take(card); end('', '怎麼會黏住？'); $('#tail').insertAdjacentHTML('afterbegin', `<p class="ft0">拿到一張證據卡</p>${evCard(card)}${boxed('k.happy', '粗線很漂亮啊！你們看粗線啊！')}`); bring($('#next')); }, calm ? 0 : 2100); }; })),
 
   days: (t, card) => act(t, `${boxed('k.tense', '你翻。我不敢看。')}<div class="heap">${[['n', '細線，今天糊的就是它'], ['w', '粗線：老三要是壞得很明顯，粗線也會糊吧？']].map(([k, c]) => `<button type="button" class="daypile ${k}" data-p="${k}"><b>${c}</b><span class="dd">${['第一天', '第二天', '第三天'].map(d => `<span>${d}<i></i><em>${k === 'n' ? '糊' : '清楚'}</em></span>`).join('')}</span></button>`).join('')}</div>`, (p, end) => { const P = $$('.daypile', p), [n, w] = P; let first = 0;
     const open = b => { b.classList.add('on'); b.disabled = true; };
@@ -36,7 +37,7 @@ const OPS = {
 
   book: t => press('', t),
 
-  cmpA: t => compare(t, '昨天', '光亮一倍', .22, .22, ''),
+  cmpA: t => compare(t, '昨天', '光源亮一倍', .22, .22, ''),
   cmpB: t => compare(t, '清掉以前', '清掉以後', .22, .95, '<b>清楚了。</b>同一台機器，同一個位置。'),
 
   strip: t => act(t, `<div class="lab"><b>細線晶片</b><div class="cells">${OFF.map((_, i) => `<button type="button" data-c="${i}" aria-label="翻開第 ${i + 1} 格"></button>`).join('')}</div><b>粗線晶片</b><div class="cells">${OFF.map((_, i) => `<button type="button" data-c="${i}" aria-label="翻開第 ${i + 1} 格"></button>`).join('')}</div><div class="offs">${OFF.map(x => `<span>${x ? '偏 ' + x : '對準'}</span>`).join('')}</div></div><button type="button" class="btn sec" id="all">全部翻開</button>`, (p, end) => { const open = new Set();

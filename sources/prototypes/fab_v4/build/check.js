@@ -55,7 +55,7 @@ console.log('正解位置', pos.join('/')); if (Math.max(...pos) > .5 * pos.redu
       if (x.write) all(w, ['* ' + x.pre]);
       if (x.real) all(w + '.real', x.real.map(t => '* ' + t));
       if (x.by === 'ask' && x.say?.length !== 2) no(`${w} ask 的回話對不上選項`); if (Array.isArray(x.by) && ['side', 'ask'].includes(x.by[0])) { const c = Object.values(SCENES).flatMap(s => s.s).find(y => y.save === x.by[0]); if (!c || c.o.length !== x.by[1].length) no(`${w} ${x.by[0]} 的回應對不上選項`); }
-      if (x.who) line(w, `${x.who} ${x.c}`); if (x.say) [].concat(x.say).forEach(l => l.split('<br>').forEach((t, i) => line(w, i ? '* ' + t : t))); if (x.card) { if (!EV[x.card]) no(`${w} 沒有證據卡 ${x.card}`); cards.add(x.card); }
+      if (x.who) line(w, `${x.who} ${x.c}`); for (const l of [x.say, x.talk]) if (Array.isArray(l?.find?.(Array.isArray)) && l.find(Array.isArray).length !== 3) no(`${w} 挑一句的那格要有三句`); [x.say || [], x.talk || [], x.top || []].flat(3).forEach(l => l.split('<br>').forEach((t, i) => line(w, i ? '* ' + t : t))); if (x.card) { if (!EV[x.card]) no(`${w} 沒有證據卡 ${x.card}`); cards.add(x.card); }
       if (x.pic) art(w, x.pic); if (x.reel && x.reel !== 'OPEN') no(`${w} 沒有這段過場 ${x.reel}`);
       if (x.do && !new RegExp(`^  ${x.do}: (t|\\(t, card\\)) =>`, 'm').test(ops)) no(`${w} 沒有動手操作 ${x.do}`); if (x.view && !views.includes(`  ${x.view}: `)) no(`${w} 沒有這張圖 ${x.view}`); if (x.ev) { if (!EV[x.ev]) no(`${w} 沒有證據卡 ${x.ev}`); cards.add(x.ev); }
       for (const q of [x.q, ...(x.proof || []).flat()].filter(Boolean)) { used.add(q); const it = ITEMS[q]; if (!it) { no(`${w} 沒有題目 ${q}`); continue; } if (!it.why && !['tune', 'forge', 'example'].includes(it.type)) no(`${q} 沒有說明`); if (it.fig && !views.includes(`  ${it.fig}: `)) no(`${q} 沒有這張圖 ${it.fig}`);
