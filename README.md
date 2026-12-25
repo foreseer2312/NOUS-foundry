@@ -353,6 +353,8 @@ python -m foundry module solve semi --file answers.json   # 對答案：一致�
 
 ## Fab V4 工作站：登記、必過檢查、盲答（2026-12-22）
 
+V4 到 2026-12-25 收尾。要接著做 V5，先讀 `sources/prototypes/fab_v4/HANDOFF_V5.md`。
+
 V4 的題目寫在 `sources/prototypes/fab_v4/`（序章 `items.js`、九站 `st/u*.js`）。先前只過了頁面自己的檢查，這一輪起登記進 Foundry，照其他頁一樣走。
 
 ```bash
