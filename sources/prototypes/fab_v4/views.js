@@ -6,9 +6,9 @@ const wafer = (mode, sd = 7) => { const r = seed(sd); let o = ''; for (let y = 0
 const OFF = [4, 3, 2, 1, 0, 1, 2, 3, 4];
 const cell = (w, i) => { const c = sharp(w, (i - 4) * .25); return `<i class="${clear(c) === '看得清楚' ? 'on' : ''}" style="background:${stripes(w * .55, c)}"></i>`; };
 /* 放大手機的三格 */
+const ZOOM = (() => { let l = ''; for (let i = 0; i < 9; i++) l += `<path d="M${20 + i * 20} 20V${i % 3 ? 180 : 110}${i % 3 ? '' : 'h10v70'}" fill="none" stroke="#2d3350" stroke-width="7"/>`;
+  return [['你的手機', '<rect x="62" y="22" width="76" height="156" rx="12" fill="#2d3350"/><rect x="69" y="34" width="62" height="126" rx="4" fill="#a9c3d8"/>'], ['裡面的晶片', '<rect x="50" y="50" width="100" height="100" rx="6" fill="#2d3350"/><rect x="74" y="74" width="52" height="52" rx="3" fill="#d9a441"/><path d="M60 40v10M80 40v10M100 40v10M120 40v10M140 40v10M60 150v10M80 150v10M100 150v10M120 150v10M140 150v10M40 60h10M40 80h10M40 100h10M40 120h10M40 140h10M150 60h10M150 80h10M150 100h10M150 120h10M150 140h10" stroke="#8a93a6" stroke-width="6"/>'], ['晶片上的線', l]].map(([t, x]) => [t, `<svg viewBox="0 0 200 200" role="img" aria-label="${t}"><rect width="200" height="200" rx="8" fill="#f6efdf"/>${x}</svg>`]); })();
 const V = {
-  /* 今晚只動光源：同一台，燈亮一倍 */
-  lamps: () => `<svg class="lamps" viewBox="0 0 340 128" role="img" aria-label="今天，光源照著細線晶片，線黏住了。今晚，光源亮一倍，細線晶片會怎樣？"><g text-anchor="middle" font-weight="700" fill="#22303f" font-size="16">${[[85, 13, '今天', .3], [255, 21, '今晚，亮一倍', .6]].map(([x, r, t, o], i) => `<path d="M${x} 44L${x - 42} 84H${x + 42}Z" fill="#f0a83a" opacity="${o}"/><circle cx="${x}" cy="40" r="${r}" fill="#f0a83a" stroke="#22303f" stroke-width="2.5"/><text x="${x}" y="14">${t}</text><rect x="${x - 42}" y="84" width="84" height="40" rx="6" fill="#fbefcf" stroke="#22303f" stroke-width="2.5"/>${i ? `<text x="${x}" y="112" font-size="24">？</text>` : `<g fill="#33405e">${[91, 99, 107, 115].map(y => `<rect x="${x - 38}" y="${y}" width="76" height="3.6"/>`).join('')}<rect x="${x - 6}" y="91" width="12" height="11"/></g>`}`).join('')}</g></svg>`,
   back: () => backHTML(),
   lines: v => `<div class="pair">${pn(v.a)}${pn(v.b)}</div>`,
   map: v => `<div class="maps n${v.n}">${v.at.map((a, i) => `<figure>${wafer(a, i + 3)}<figcaption>${v.n > 1 ? '第 ' + (i + 1) + ' 片' : '紅點是壞掉的晶片'}</figcaption></figure>`).join('')}</div>`,
