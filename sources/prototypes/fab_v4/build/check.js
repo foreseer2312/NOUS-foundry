@@ -54,12 +54,13 @@ console.log('正解位置', pos.join('/')); if (Math.max(...pos) > .5 * pos.redu
       if (x.snd && !fs.existsSync(path.join(__dirname, `../snd/${x.snd}.mp3`))) no(`${w} 沒有這個音效 ${x.snd}`);
       if (x.write) all(w, ['* ' + x.pre]);
       if (x.real) all(w + '.real', x.real.map(t => '* ' + t));
-      if (x.by?.[0] === 'side') { const c = Object.values(SCENES).flatMap(s => s.s).find(y => y.save === 'side'); if (!c || c.o.length !== x.by[1].length) no(`${w} 你信誰的回應對不上選項`); }
+      if (['side', 'ask'].includes(x.by?.[0])) { const c = Object.values(SCENES).flatMap(s => s.s).find(y => y.save === x.by[0]); if (!c || c.o.length !== x.by[1].length) no(`${w} ${x.by[0]} 的回應對不上選項`); }
+      if (x.who) line(w, `${x.who} ${x.c}`); if (x.say) line(w, x.say); if (x.card) { if (!EV[x.card]) no(`${w} 沒有證據卡 ${x.card}`); cards.add(x.card); }
       if (x.pic) art(w, x.pic); if (x.reel && x.reel !== 'OPEN') no(`${w} 沒有這段過場 ${x.reel}`);
-      if (x.do && !new RegExp(`^  ${x.do}: t =>`, 'm').test(ops)) no(`${w} 沒有動手操作 ${x.do}`); if (x.view && !views.includes(`  ${x.view}: `)) no(`${w} 沒有這張圖 ${x.view}`); if (x.ev) { if (!EV[x.ev]) no(`${w} 沒有證據卡 ${x.ev}`); cards.add(x.ev); }
+      if (x.do && !new RegExp(`^  ${x.do}: (t|\\(t, card\\)) =>`, 'm').test(ops)) no(`${w} 沒有動手操作 ${x.do}`); if (x.view && !views.includes(`  ${x.view}: `)) no(`${w} 沒有這張圖 ${x.view}`); if (x.ev) { if (!EV[x.ev]) no(`${w} 沒有證據卡 ${x.ev}`); cards.add(x.ev); }
       for (const q of [x.q, ...(x.proof || []).flat()].filter(Boolean)) { used.add(q); const it = ITEMS[q]; if (!it) { no(`${w} 沒有題目 ${q}`); continue; } if (!it.why && !['tune', 'forge', 'example'].includes(it.type)) no(`${q} 沒有說明`); if (it.fig && !views.includes(`  ${it.fig}: `)) no(`${q} 沒有這張圖 ${it.fig}`);
         if (it.type === 'close') { const have = it.good.filter(g => cards.has(g)); if (have.length < it.need) no(`${q} 走到這裡還拿不到足夠的證據卡`); it.opts.forEach((_, i) => { if (i !== it.ans) line(`${q}.bad${i}`, it.bad[i] || ''); }); line(q + '.badEv', it.badEv); if (it.good.length === it.ev.length) no(`${q} 每張證據卡都對，等於沒問`); } }
-      if (x.by && !['wash', 'side'].includes(x.by[0])) { const it = ITEMS[x.by[0]]; if (!it) no(`${w} 沒有賭注 ${x.by[0]}`); else if (it.opts.length !== x.by[1].length || x.by[1].some(i => !x.o[i])) no(`${w} 賭注的回應對不上選項`); }
+      if (x.by && !['wash', 'side', 'ask'].includes(x.by[0])) { const it = ITEMS[x.by[0]]; if (!it) no(`${w} 沒有賭注 ${x.by[0]}`); else if (it.opts.length !== x.by[1].length || x.by[1].some(i => !x.o[i])) no(`${w} 賭注的回應對不上選項`); }
       if (x.by) x.o.forEach(o => all(w, o)); if (x.c) x.o.forEach(o => { if (len(o[0]) > 25) no(`${w} 選項太長`); all(w, o[1]); }); for (const k of ['each', 'ok', 'no', 'first', 'again', 'sign']) all(`${w}.${k}`, x[k]); if (x.proof && (x.proof.length !== 2 || x.proof.some(p => p.length !== 2))) no(`${w} 證明題要兩組，每組兩題`); }); }
   for (const [k, c] of Object.entries(CHAP)) { if (c.next && !CHAP[c.next]) no(`${k} 下一章不存在`); if (c.bet && (!ITEMS[c.bet] || !c.s.some(i => SCENES[i]?.s.some(x => x.q === c.bet)))) no(`${k} 的賭注沒有出現在這一章`); }
   for (const id of Object.keys(SCENES)) if (!order.includes(id)) no(`${id} 沒有章節用到`); for (const q of Object.keys(ITEMS)) if (!used.has(q)) no(`${q} 沒有被劇本用到`); for (const n of Object.keys(EV)) if (!cards.has(+n)) no(`證據卡 ${n} 拿不到`); }

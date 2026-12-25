@@ -12,7 +12,7 @@ const chose = id => S.bet[id] === undefined ? '' : ITEMS[id].opts[S.bet[id]];
 const pick = (id, o) => wait(done => { const it = ITEMS[id], t0 = Date.now(), bet = it.use === 'bet', again = it.use === 'practice' && it.opts.length > 2, low = $('.scene'); if (it.fig) stage(''); else low?.classList.add('low'); let first = null, tries = 0, api;
   const opts = `<div class="reply">${it.opts.map((x, i) => `<button type="button" class="opt" data-i="${i}">${x}</button>`).join('')}</div>`, lab = it.lab ? '<div id="lab"></div>' : '';
   const p = panel(`<span class="kind">${bet ? '今晚的賭注' : again ? '想一想' : '先猜'}</span>${it.fig ? V[it.fig]() : ''}<p class="q">${it.q}</p>${it.lab === 'piles' ? lab + opts : opts + lab}<div id="fb" aria-live="polite"></div>${bet ? '<p class="small">不計分。猜錯也沒關係，明天看結果。</p>' : ''}`, !!it.fig), B = $$('[data-i]', p);
-  const end = res => { if (!bet && res === it.ans && first) Snd.play('ok'); const fb = bet ? '<b>記下來了。</b>明天看結果。' : res === it.ans && first ? `<b>${again ? '就是這個。' : '猜對了。'}</b>${it.why}` : it.why; $('#fb').innerHTML = `<div class="fb ok">${fb}</div><button type="button" class="btn" id="next">繼續</button>`; $('#next').onclick = () => done(first); $('#next').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+  const end = res => { if (!bet && res === it.ans && first) Snd.play('ok'); const fb = bet ? '<b>記下來了。</b>明天看結果。' : res === it.ans && first ? `<b>${again ? '就是這個。' : '猜對了。'}</b>${it.why}` : it.why; $('#fb').innerHTML = `<div class="fb ok">${fb}</div><button type="button" class="btn" id="next">${it.next || '繼續'}</button>`; $('#next').onclick = () => done(first); $('#next').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
   if (it.lab === 'piles') api = LABS.piles($('#lab'), () => end(S.tmp));
   B.forEach(b => b.onclick = () => { const i = +b.dataset.i, ok = i === it.ans; tries++; if (first === null) first = ok; log({ ev: 'answer', id, lp: it.lp, quad: it.quad, use: it.use, try: tries, ok, ans: it.opts[i], mis: it.mis?.[i] || null, hints: 0, sec: Math.round((Date.now() - t0) / 1000) });
     if (again && !ok) { Snd.play('hint'); b.classList.add('no'); b.disabled = true; $('#fb').innerHTML = (it.against?.[i] ? `<div class="fb hint">${it.against[i]}</div>` : '') + (o.no || []).map(l => boxed(...line(l))).join('') + '<p class="read">再選一次。</p>'; $('#fb').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
@@ -37,21 +37,22 @@ const play = async (id, o = {}) => { const it = ITEMS[id]; if (it.type === 'pick
 const line = l => { if (l.startsWith('* ')) return ['*', l.slice(2)]; const i = l.indexOf(' '); return [l.slice(0, i), l.slice(i + 1)]; };
 /* 同一個人、同一個表情連續兩句，放在同一格 */
 const lines = async ls => { for (let i = 0; i < ls.length; i++) { const [w, t] = line(ls[i]), n = ls[i + 1] && line(ls[i + 1]); if (n && n[0] === w && w !== '*' && (t + n[1]).length < 34) { i++; await say(w, `${t}<br>${n[1]}`); } else await say(w, t); } };
+const take = n => { if (!S.card.includes(n)) { S.card.push(n); S.card.sort((a, b) => a - b); save(); $('#b-log').classList.add('new'); } Snd.play('card'); };
 const scene = async id => { const s = SCENES[id], ch = chapOf(id), n = S.try[id] || 0; stage(s.img); let last = true, buf = []; const flat = [...s.s, null];
   const flush = async () => { const b = buf; buf = []; if (b.length) { if (!$('.scene')) stage(s.img); await lines(b); } };
   for (const x of flat) { if (typeof x === 'string') { buf.push(x); continue; } await flush(); if (!x) break;
     if (x.snd) Snd.play(x.snd, 1);
-    else if (x.do) { if (!$('.scene')) stage(s.img); await OPS[x.do](x.t); log({ ev: 'op', name: x.do }); }
+    else if (x.do) { if (!$('.scene')) stage(s.img); await OPS[x.do](x.t, x.card); log({ ev: 'op', name: x.do }); }
     else if (x.reel) { await reel(REELS[x.reel], '走近看看'); }
     else if (x.film) { if (ART.has(x.film + '.mp4')) { stage(s.img); await clip(x.film, x.cap); } }
     else if (x.pic) { if (ART.has(x.pic) || !SOON.has(x.pic)) stage(x.pic); }
     else if (x.real) { log({ ev: 'real', scene: id }); if (!$('.scene')) stage(s.img); $('.scene')?.classList.add('low'); await press(`<div class="real"><b>真的工廠</b>${x.real.map(t => `<p>${t}</p>`).join('')}</div>`, '繼續'); }
     else if (x.view) { stage(''); await press(V[x.view](x), '繼續', 1); }
-    else if (x.ev) { const neu = !S.card.includes(x.ev); if (neu) { S.card.push(x.ev); S.card.sort((a, b) => a - b); save(); $('#b-log').classList.add('new'); } stage(''); Snd.play('card'); await press(`<p class="ft0">拿到一張證據卡</p>${evCard(x.ev)}`, '放進案件本', 1); }
+    else if (x.ev) { take(x.ev); stage(''); await press(`${x.say ? boxed(...line(x.say)) : ''}<p class="ft0">拿到一張證據卡</p>${evCard(x.ev)}`, '放進案件本', 1); }
     else if (x.stamp) { S.sol[x.stamp[0]] = x.stamp[1]; save(); log({ ev: 'solved', n: x.stamp[0] }); stage(''); Snd.play('stamp'); await press(`<div class="stamp"><b>解開 ${x.stamp[0]}</b><span>${x.stamp[1]}</span></div>`, '繼續', 1); }
     else if (x.q) { if (x.when && last) continue; const ok = last = await play(x.q, x); if (x.each) await flushWith(x.each); else if (ITEMS[x.q].type !== 'pick' || ITEMS[x.q].use !== 'practice' || ITEMS[x.q].opts.length < 3 || ok) await flushWith(ok ? x.ok : x.no); }
-    else if (x.by) { const v = x.by[0] === 'wash' ? (S.wash ? 0 : 1) : x.by[0] === 'side' ? S.side : S.bet[x.by[0]]; if (v !== undefined) await flushWith(x.o[x.by[1][v]]); }
-    else if (x.c) { if (!$('.scene')) stage(s.img); const r = await say('*', x.c, x.o.map(o => o[0])); if (x.save) { S[x.save] = r; log({ ev: 'side', pick: x.o[r][0] }); save(); } await lines(x.o[r][1]); }
+    else if (x.by) { const v = x.by[0] === 'wash' ? (S.wash ? 0 : 1) : ['side', 'ask'].includes(x.by[0]) ? S[x.by[0]] : S.bet[x.by[0]]; if (v !== undefined) await flushWith(x.o[x.by[1][v]]); }
+    else if (x.c) { if (!$('.scene')) stage(s.img); const r = await say(x.who || '*', x.c, x.o.map(o => o[0])); if (x.save) { S[x.save] = r; log({ ev: x.save, pick: x.o[r][0] }); save(); } await lines(x.o[r][1]); }
     else if (x.first) await flushWith(n ? (n % 2 ? x.again : x.first) : x.first);
     else if (x.proof) { const set = x.proof[n % x.proof.length], a = await sheet(set[0]), b = await sheet(set[1], { last: 1 }), ok = a && b; S.try[id] = n + 1; save(); log({ ev: 'proof', scene: id, ok, n: n + 1 }); await flushWith(ok ? x.ok : x.no);
       if (!ok) { S.due = { ch, day: now(), at: id }; save(); stage(''); await press(`<h2>這次先看懂這兩題</h2>${set.map((q, i) => `<div class="fb ${[a, b][i] ? 'ok' : 'hint'}"><b>第 ${i + 1} 題${[a, b][i] ? '，對了' : ''}</b>${ITEMS[q].why}</div>`).join('')}<p>下次回來，換一個新案子再解。</p>`, '放進案件本', 1); return go('home'); } }
