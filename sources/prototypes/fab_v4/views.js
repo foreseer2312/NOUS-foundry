@@ -6,8 +6,6 @@ const wafer = (mode, sd = 7) => { const r = seed(sd); let o = ''; for (let y = 0
 const OFF = [4, 3, 2, 1, 0, 1, 2, 3, 4];
 const cell = (w, i) => { const c = sharp(w, (i - 4) * .25); return `<i class="${clear(c) === '看得清楚' ? 'on' : ''}" style="background:${stripes(w * .55, c)}"></i>`; };
 /* 放大手機的三格 */
-const ZOOM = (() => { let l = ''; for (let i = 0; i < 9; i++) l += `<path d="M${20 + i * 20} 20V${i % 3 ? 180 : 110}${i % 3 ? '' : 'h10v70'}" fill="none" stroke="#2d3350" stroke-width="7"/>`;
-  return [['你的手機', '<rect x="62" y="22" width="76" height="156" rx="12" fill="#2d3350"/><rect x="69" y="34" width="62" height="126" rx="4" fill="#a9c3d8"/>'], ['裡面的晶片', '<rect x="50" y="50" width="100" height="100" rx="6" fill="#2d3350"/><rect x="74" y="74" width="52" height="52" rx="3" fill="#d9a441"/><path d="M60 40v10M80 40v10M100 40v10M120 40v10M140 40v10M60 150v10M80 150v10M100 150v10M120 150v10M140 150v10M40 60h10M40 80h10M40 100h10M40 120h10M40 140h10M150 60h10M150 80h10M150 100h10M150 120h10M150 140h10" stroke="#8a93a6" stroke-width="6"/>'], ['晶片上的線', l]].map(([t, x]) => [t, `<svg viewBox="0 0 200 200" role="img" aria-label="${t}"><rect width="200" height="200" rx="8" fill="#f6efdf"/>${x}</svg>`]); })();
 const V = {
   back: () => backHTML(),
   lines: v => `<div class="pair">${pn(v.a)}${pn(v.b)}</div>`,
