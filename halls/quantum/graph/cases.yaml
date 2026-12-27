@@ -1,0 +1,227 @@
+hall: quantum
+page: qc_box
+note: 由 halls/quantum/cases/ 匯出（foundry cases build），不要手改。items 依序是第一次、重考、隔週。
+events:
+  c0.p:
+    format: proof
+    target: 案
+    versions: 3
+    lp:
+    - LP-QC-0101
+    - LP-QC-0105
+    can:
+    - text: 我能說出：量完馬上再量，結果不變。
+      lp: LP-QC-0101
+    - text: 我能用振幅的平方算出機率。
+      lp: LP-QC-0105
+    slots:
+      settle:
+        lp:
+        - LP-QC-0101
+        taught:
+        - 0-5
+        items:
+        - qc.proof.q0a_0101
+        - qc.proof.q0b_0101
+        - qc.proof.q0w_0101
+      square:
+        lp:
+        - LP-QC-0105
+        taught:
+        - 0-6
+        items:
+        - qc.proof.q0a_0105
+        - qc.proof.q0b_0105
+        - qc.proof.q0w_0105
+  c1.p:
+    format: proof
+    target: 案
+    versions: 3
+    lp:
+    - LP-QC-0401
+    - LP-QC-0408
+    can:
+    - text: 我能算出：溫度變幾倍，冷卻功率變幾倍。
+      lp: LP-QC-0401
+    - text: 我能算出每條新線的熱預算。
+      lp: LP-QC-0408
+    slots:
+      cooling:
+        lp:
+        - LP-QC-0401
+        taught:
+        - 1-3
+        items:
+        - qc.proof.q1a_0401
+        - qc.proof.q1b_0401
+        - qc.proof.q1w_0401
+      budget:
+        lp:
+        - LP-QC-0408
+        taught:
+        - 1-4
+        items:
+        - qc.proof.q1a_0408
+        - qc.proof.q1b_0408
+        - qc.proof.q1w_0408
+  c2.p:
+    format: proof
+    target: 案
+    versions: 3
+    lp:
+    - LP-QC-0501
+    - LP-QC-0502
+    can:
+    - text: 我能說明衰減器為什麼要分層放。
+      lp: LP-QC-0501
+    - text: 我能算出經過幾 dB 衰減後剩多少。
+      lp: LP-QC-0502
+    slots:
+      layers:
+        lp:
+        - LP-QC-0501
+        taught:
+        - 2-3
+        - 2-4
+        items:
+        - qc.proof.q2a_0501
+        - qc.proof.q2b_0501
+        - qc.proof.q2w_0501
+      db:
+        lp:
+        - LP-QC-0502
+        taught:
+        - 2-2
+        items:
+        - qc.proof.q2a_0502
+        - qc.proof.q2b_0502
+        - qc.proof.q2w_0502
+  c3.p:
+    format: proof
+    target: 案
+    versions: 3
+    lp:
+    - LP-QC-0201
+    - LP-QC-0305
+    can:
+    - text: 我能判斷：頻率高過頭，功率再大也幾乎推不動。
+      lp: LP-QC-0201
+    - text: 我能從室溫電阻的偏差，估出頻率偏移。
+      lp: LP-QC-0305
+    slots:
+      pitch:
+        lp:
+        - LP-QC-0201
+        taught:
+        - 3-2
+        items:
+        - qc.proof.q3a_0201
+        - qc.proof.q3b_0201
+        - qc.proof.q3w_0201
+      ohm:
+        lp:
+        - LP-QC-0305
+        taught:
+        - 3-3
+        - 3-7
+        items:
+        - qc.proof.q3a_0305
+        - qc.proof.q3b_0305
+        - qc.proof.q3w_0305
+  c4.p:
+    format: proof
+    target: 案
+    versions: 3
+    lp:
+    - LP-QC-0601
+    - LP-QC-0607
+    can:
+    - text: 我能算出：撐過一個 T1 的，再過一個 T1 約剩 37%。
+      lp: LP-QC-0601
+    - text: 我能判斷：只有一顆變差，多半是缺陷頻率對上。
+      lp: LP-QC-0607
+    slots:
+      decay:
+        lp:
+        - LP-QC-0601
+        taught:
+        - 4-2
+        - 4-3
+        items:
+        - qc.proof.q4a_0601
+        - qc.proof.q4b_0601
+        - qc.proof.q4w_0601
+      defect:
+        lp:
+        - LP-QC-0607
+        taught:
+        - 4-5
+        items:
+        - qc.proof.q4a_0607
+        - qc.proof.q4b_0607
+        - qc.proof.q4w_0607
+  c5.p:
+    format: proof
+    target: 案
+    versions: 3
+    lp:
+    - LP-QC-0701
+    - LP-QC-0702
+    can:
+    - text: 我能說明：為什麼不能直接量資料位元抓錯。
+      lp: LP-QC-0701
+    - text: 我能從碼距和錯誤率，判斷在門檻哪邊。
+      lp: LP-QC-0702
+    slots:
+      noread:
+        lp:
+        - LP-QC-0701
+        taught:
+        - 5-2
+        items:
+        - qc.proof.q5a_0701
+        - qc.proof.q5b_0701
+        - qc.proof.q5w_0701
+      threshold:
+        lp:
+        - LP-QC-0702
+        taught:
+        - 5-4
+        items:
+        - qc.proof.q5a_0702
+        - qc.proof.q5b_0702
+        - qc.proof.q5w_0702
+  c6.p:
+    format: proof
+    target: 案
+    versions: 3
+    lp:
+    - LP-QC-0905
+    can:
+    - text: 我能說明：疊加直接量，只隨機得到一個。
+      lp: LP-QC-0905
+    - text: 我能說明：步數多過頭，找對的機會反而變低。
+      lp: LP-QC-0905
+    slots:
+      shuffle:
+        lp:
+        - LP-QC-0905
+        taught:
+        - 6-2
+        - 6-3
+        - 6-4
+        items:
+        - qc.proof.q6a_0905_shuffle
+        - qc.proof.q6b_0905_shuffle
+        - qc.proof.q6w_0905_shuffle
+      over:
+        lp:
+        - LP-QC-0905
+        taught:
+        - 6-2
+        - 6-3
+        - 6-4
+        items:
+        - qc.proof.q6a_0905_over
+        - qc.proof.q6b_0905_over
+        - qc.proof.q6w_0905_over

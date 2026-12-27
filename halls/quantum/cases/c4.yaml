@@ -1,0 +1,113 @@
+id: c4
+tag: 四
+name: 掉回 0
+year: 1972
+order: 4
+odd: 同一顆，一夜之間 T1 少一半。
+wrong: 它壞了，換掉。
+truth: 晶片表面的缺陷頻率飄過來對上，接走能量；飄開了常會回來。
+facts: [F-QC-0018, F-QC-0045, F-QC-0003, F-QC-0037]
+cards:
+  c4.t1:
+    name: T1
+    lp: [LP-QC-0601]
+    lines: [剩 37% 的那個時間，就是 T1。, 每過一個 T1，還在 1 的約剩 37%。, 先掉得快，後來越掉越慢。, 沒有到期的那一刻。]
+  c4.young:
+    name: 不會老
+    lp: [LP-QC-0601]
+    lines: [撐過一段的，下一段的機會照舊。, '剩一半的時間，約是 0.69 個 T1。']
+  c4.tls:
+    name: 缺陷
+    fig: days
+    lp: [LP-QC-0607]
+    lines: [晶片表面的氧化層裡，有會穿隧的缺陷。, 缺陷也有自己的頻率，而且會飄。, 頻率對上量子位元，才接得走能量。, 飄開了，T1 常會回來。]
+scenes:
+- id: 4-1
+  art: [timewin, '1972', tubes, 2]
+  steps:
+  - ['*', 1972 年，安德森和同事提出：]
+  - ['*', 玻璃在極低溫的怪熱，來自會穿隧的小東西。]
+  - ['*', 同一年，菲利普斯也獨立提出。]
+  - ['*', 2004 到 2005 年，有人發現：]
+  - ['*', 同類的小東西，也會偷量子位元的能量。]
+  - [貓, 玻璃裡有小偷？聽起來像推理小說。]
+  - ['*', 玻璃裡的小東西，晶片上也有嗎？]
+- id: 4-2
+  art: [fridge, 4]
+  steps:
+  - ['*', 計時鈕：推到 1 後，等多久再量。]
+  - [貓, 你的那顆。你調的頻率還記得吧。]
+  - pick: {item: c4.shape, kind: guess, lp: LP-QC-0601, q: 留在 1 的比例，會怎麼隨時間變？, opts: [直線往下, 撐到某個時間一次掉光, 越掉越慢], ans: 2, cls: [line, expiry, ok]}
+  - bench: {use: timer, name: 1 號, T1: 100, t: 50, text: 換不同的時間，跑四個點以上。, curve: true, goal: pts4, say: 等很久了，還有一些在 1？}
+  - art: [fridge, 4]
+  - re: c4.shape
+    ok: [[貓:哼, 又讓你猜到。無聊。]]
+    expiry: [[貓, 我也以為有到期日。沒有。]]
+    line: [[貓, 直線？看點，越來越平。]]
+  - card: c4.t1
+  - bench: {use: timer, name: 1 號, T1: 100, t: 60, line37: true, text: 找出剩 37% 的時間。, goal: left >= 330 & left <= 405, say: 100 左右。你讀圖比我快。}
+- id: 4-3
+  art: [fridge, 4]
+  steps:
+  - [貓, 撐過 100 微秒的，一定快不行了吧。]
+  - pick: {item: c4.memory, kind: pred, lp: LP-QC-0601, ctx0: 1 號的 T1 是 100 微秒。, q: 撐過 100 微秒的，再等 100 微秒，還在的機會？, opts: [約 0%, 約 14%, 約 37%], ans: 2, cls: [expiry, total, ok]}
+  - bench: {use: mid, T1: 100, text: 只留下撐過 100 微秒的，再等一段。, goal: t = 100}
+  - pick: {item: c4.memory.see, kind: guess, q: 撐過的那些，又過 100 微秒，剩幾成？, opts: [全掉光, 不到兩成, 將近四成], lock: 就是這樣}
+  - card: c4.young
+  - art: [fridge, 4]
+  - re: c4.memory
+    ok: [[貓:哼, 哼。你連這個都想到。]]
+    total: [[貓, 那是從頭算兩段。撐過的重新算。]]
+    expiry: [[貓, 我也以為快到期了。它不會。]]
+  - [貓, 它不會老。每段都在重新擲骰子。]
+- id: 4-4
+  art: [fridge, 4]
+  steps:
+  - [貓, 序章的鐵盒。打開。]
+  - [貓, '你當時猜：「{c0.capsule}」。']
+  - ['*', 這顆是模擬的：平均 530 微秒掉回 0。]
+  - bench: {use: timer, name: 模擬, T1: 530, t: 300, max: 1000, text: 等滿 530 微秒，再量。, goal: t = 530, say: 等滿 530 微秒，還剩約 37%。}
+  - art: [fridge, 4]
+  - [貓, 剩一半，要在約 367 微秒。]
+  - [貓:服, 我當時說全掉光。我收回。]
+- id: 4-5
+  art: [fridge, 4]
+  steps:
+  - ['*', 第 2 天，1 號的 T1 少了一半。]
+  - ['*', 溫度正常，線也正常。]
+  - [貓, 壞了吧。換一顆。]
+  - card: c4.tls
+  - art: [fridge, 4]
+  - [貓, 你教過我，要對上頻率才推得動。]
+  - [貓, 原來小偷也要對頻率。]
+  - pick: {item: c4.day, kind: pred, lp: LP-QC-0607, fig: days, q: 哪一天，1 號的 T1 最短？, opts: [第 1 天, 第 2 天, 第 3 天], ans: 1, cls: [other, ok, other]}
+  - bench: {use: timer, name: 1 號, days: [30, 0, -25], t: 100, text: 三天都量一次，等 100 微秒。, goal: day3}
+  - pick: {item: c4.day.see, kind: guess, q: 哪一天剩得最少？, opts: [第 1 天, 第 2 天, 第 3 天], lock: 就是這天}
+  - art: [fridge, 4]
+  - re: c4.day
+    ok: [[貓:哼, 哼。你比我懂小偷。]]
+    other: [[貓, 看哪天小點落在線上。]]
+  - ['*', 第 2 天，旁邊的 2 號 T1 照舊。]
+  - [貓, 只有 1 號掉。是它身邊那個缺陷。]
+- id: 4-6
+  art: [fridge, 4]
+  steps:
+  - cat:
+      item: c4.cat
+      lp: LP-QC-0607
+      say: [第 2 天它壞了，換掉。, 第 3 天也會一樣短。]
+      conds: [[選第 3 天, day = 2], [等 100 微秒, t = 100]]
+      bet: 剩 20% 以下。
+      predict:
+        pick: {item: c4.cat.guess, kind: pred, lp: LP-QC-0607, fig: days, q: 照貓的條件做，還剩幾成？, opts: [約 14%, 約 37%, 約 0%], ans: 1, cls: [broken, ok, broken]}
+      bench: {use: timer, name: 1 號, days: [30, 0, -25], day: 1, t: 50}
+      broke: left > 200
+      see: {q: 你看到了什麼？, opts: [第 3 天更短了, 第 3 天回來了, 第 3 天全掉光], ans: 1, why: 第 3 天等 100 微秒，還剩將近四成。}
+      win: [回來了？好，它沒壞。]
+      tip: 點第 3 天，等待時間調到 100 微秒，再量。
+door:
+  art: [fridge, 4, {door: '1952'}]
+  q: [抄三份，壞一份也不怕？]
+  steps: [[貓, 抄作業誰不會。下一層我來。]]
+  bye: [去吧。這裡什麼都不會少。]
+redo: {decay: [4-3], defect: [4-6]}

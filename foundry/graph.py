@@ -541,12 +541,14 @@ def std_map(hall: str, root: Path = ROOT) -> dict:
 def check_cases(hall: str, root: Path = ROOT) -> list[dict]:
     """案子的證明題（core.md 規則 3、5）。
     G16 每一題剛好對到一個學習點；G17 每一格寫哪幾幕教的（taught），幕要在內容裡；
+    G17、G20–G25 見 foundry/cases.py 的 check；
     G18 證明上的句子（can）每句指到一個學習點，那個學習點要有證明題驗。"""
+    from . import cases
     c = yamlio.read(root / 'halls' / hall / 'graph' / 'cases.yaml', {}) or {}
     if not c.get('events'):
         return []
     content = _content(hall, c['page'], root)
-    have = {i['path'] for i in content['items'] if i['path'].startswith('p4.proof.')}
+    have = {i['path'] for i in content['items'] if re.match(r'\w+\.proof\.', i['path'])}
     scenes = {m.group(1) for s in content['segments'] for m in [re.search(r'\.story\.([^.\[]+)', s['path'])] if m}
     owner, out = defaultdict(list), []
     for ev, e in c['events'].items():
@@ -564,7 +566,7 @@ def check_cases(hall: str, root: Path = ROOT) -> list[dict]:
                 for x in e.get('can') or [] if x.get('lp') not in tested]
     return ([_f('G16', 'block', p, f'證明題 {p} 不在內容裡') for p in sorted(set(owner) - have)]
             + [_f('G16', 'block', p, f'證明題 {p} 對到 {len(owner[p])} 個學習點（要剛好 1 個）') for p in sorted(have) if len(owner[p]) != 1]
-            + out + check_naive(hall, c, content, root))
+            + out + cases.check(hall, root) + check_naive(hall, c, content, root))
 
 
 # ---------- 靠常識答對（G19）----------
@@ -575,7 +577,7 @@ NAIVE_BRIEF = '''# 沒學過的人做題
 - 照每個人的條件答：國三到大一的課本學過的可以用；科學興趣低、數理底子弱、閱讀耐心低的人，會看錯、會猜、會選看起來順的。
 - 不要用你自己的專業知識替他們答。題目看起來能靠常識推出來，就照常識推；推不出來，就照這個人的習慣猜。
 - 兩題是同一個人連著做，沒有提示，也不會知道對錯。
-- 兩段式的題要選答案和理由。選項從 0 開始數。
+- 兩段式的題要選答案和理由。選項從 0 開始數。填數字的題，直接寫你會填的數字；完全不會就猜一個。
 
 ## 學生
 {students}
@@ -623,6 +625,8 @@ def naive_packs(hall: str, root: Path = ROOT, n: int | None = None) -> dict[str,
             it = items[p]
             q = f'### {p}\n{it["stem"]}\n' + '\n'.join(f'- 答案 {i}：{o}' for i, o in enumerate(it['options']))
             rs = (it.get('more') or {}).get('reasons')
+            if it['type'] == 'G2':
+                q += f'- 填一個數字（單位：{it["unit"] or "無"}）'
             qs.append(q + ('\n' + '\n'.join(f'- 理由 {i}：{o}' for i, o in enumerate(rs)) if rs else ''))
         out[pk] = NAIVE_BRIEF.format(n=n, students='\n'.join(_naive_students(n, f'{hall}:{pk}')), items='\n\n'.join(qs))
     return out
@@ -638,6 +642,8 @@ def naive_import(hall: str, answers: dict, root: Path = ROOT, at: str | None = N
 
     def right(p, a):
         it, r = items[p], (items[p].get('more') or {}).get('reason')
+        if it['type'] == 'G2':
+            return bool(a) and isinstance(a[0], (int, float)) and abs(a[0] - it['answer']) <= max(abs(it['answer']) * it['tol'], 1e-9)
         return bool(a) and a[0] == it['answer'] and (r is None or (len(a) > 1 and a[1] == r))
     for pk, studs in answers.items():
         ids = vers[pk]

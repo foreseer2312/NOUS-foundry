@@ -1,0 +1,28 @@
+id: F-QC-0045
+title: 雙能階缺陷連到超導量子位元的退相干：2004 年 Simmonds 等（PRL 93, 077003）、2005 年 Martinis 等（PRL 95, 210503）
+layer: 原理
+history: true
+type: 事實
+shelf: 長
+next_check: 2029-12
+numbers:
+- 2004
+- 2005
+- 20
+quote: Dielectric loss from two-level states is shown to be a dominant decoherence source in superconducting quantum bits.
+url: https://export.arxiv.org/abs/cond-mat/0507622
+snapshot_date: '2026-12-27'
+sources:
+- Martinis 等，Decoherence in Josephson Qubits from Dielectric Loss，arXiv:cond-mat/0507622；PRL 95, 210503 (2005)（卷頁由 Barends arXiv:1304.2322 的參考文獻確認）
+- Simmonds 等，Decoherence in Josephson Qubits from Junction Resonances，arXiv:cond-mat/0402470：「These resonators arise from changes in the junction critical current produced by two-level states in the tunnel barrier」；PRL 93, 077003 (2004)（卷頁由 Devoret arXiv:cond-mat/0411174 確認）
+notes: '- 回答「雙能階缺陷何時連到 T1」：2004 到 2005 年。距離安德森 1972 年三十多年。
+
+  - 2005 年那篇寫重新設計後「energy relaxation rate has been improved by a factor of 20」，直接談到 T1。
+
+  - 「T1 一天一天飄」另見 F-QC-0037 的預印本與 Barends 2013（缺陷在頻譜上看得到）。
+
+  '
+verdict: 正確
+used_in:
+- 第四章時光窗
+verdict_note: 可上畫面

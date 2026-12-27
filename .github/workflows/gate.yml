@@ -19,10 +19,16 @@ jobs:
           npx playwright install --with-deps chromium
       - name: 內容快照和頁面一致、回歸測試、注入錯誤測試
         run: pytest -q
+      - name: 兩館共用的學習者模型、護照、證明（node 內建測試）
+        run: node --test tests/shared/*.test.js tests/quantum/*.test.js
       - name: 必過關卡
         run: python -m foundry gate --json dist/gate.json
-      - name: 知識圖譜程式檢查（量子館；有 block 就失敗）
-        run: python -m foundry graph check --hall quantum --json dist/graph-check-quantum.json
+      - name: 案子與證明題的檢查（兩館；有 block 就失敗）
+        run: python -m foundry cases check
+      - name: 知識圖譜程式檢查（兩館；有 block 就失敗）
+        run: |
+          python -m foundry graph check --hall quantum --json dist/graph-check-quantum.json
+          python -m foundry graph check --hall semi --json dist/graph-check-semi.json
       - name: 風險分流與報告
         if: always()
         run: |

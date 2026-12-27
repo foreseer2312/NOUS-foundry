@@ -1,0 +1,89 @@
+id: c5
+tag: 五
+name: 不能抄
+year: 1952
+order: 5
+odd: 加了更多備份，錯得更兇。
+wrong: 抄三份，投票就好。
+truth: 一讀疊加就毀，只能問一不一致；每顆的錯誤率要先低過門檻，加碼距才有用。
+facts: [F-QC-0023, F-QC-0042, F-QC-0043, F-QC-0044, F-QC-0008, F-QC-0016, F-QC-0007]
+cards:
+  c5.peek:
+    name: 不能偷看
+    lp: [LP-QC-0701]
+    lines: [一讀，疊加就毀。, 要抓錯，只能問一不一致。]
+  c5.compare:
+    name: 比一致
+    lp: [LP-QC-0701]
+    lines: [不讀資料，只問兩顆一不一致。, 回報一致或不一致，疊加還在。]
+  c5.gate:
+    name: 門檻
+    lp: [LP-QC-0702]
+    lines: [碼距：一份資料分給多少顆一起守。, 門檻比的是每顆的錯誤率。, 在門檻下面，碼距越大越好。, 在門檻上面，越大越糟。]
+scenes:
+- id: 5-1
+  art: [timewin, '1952', cards]
+  steps:
+  - ['*', 1952 年，馮紐曼在講座裡說：]
+  - ['*', 用多數決，不太可靠的零件也能算得可靠。]
+  - ['*', 那是一般電路。]
+  - [貓, 抄三份，投票，少數服從多數。簡單。]
+  - ['*', 搬到量子位元，行嗎？]
+  - ['*', 1982 年，有人證明：未知的量子狀態不能複製。]
+  - ['*', 1990 年代後期，好幾組人證明：]
+  - ['*', 每步錯誤率夠低，量子計算也能越做越準。]
+  - ['*', 2024 年，表面碼第一次跨過門檻。]
+  - [貓:疑, 不能抄，還能越做越準？]
+- id: 5-2
+  art: [fridge, 4]
+  steps:
+  - [貓, 先讀出來，壞的改回去。]
+  - pick: {item: c5.read, kind: guess, lp: LP-QC-0701, q: 每幾步把資料全量一遍，壞的改回來，行嗎？, opts: [行, 不行，會量壞, 不行，疊加會毀掉], ans: 2, cls: [harmless, wear, ok]}
+  - bench: {use: check, read: 直接讀第 1 顆, one: true, noReset: true, goal: ruin, say: 你教過我，量完就落定。}
+  - art: [fridge, 4]
+  - re: c5.read
+    ok: [[貓:哼, 你又知道了。]]
+    harmless: [[貓, 檢查一下會壞？會。]]
+    wear: [[貓, 不會量壞。是疊加沒了。]]
+  - card: c5.peek
+  - card: c5.compare
+  - bench: {use: check, point: true, text: 有一顆偷偷翻了。連續找對三次。, goal: win3, say: 兩盞燈一夾，就抓到了。}
+- id: 5-3
+  art: [fridge, 4]
+  steps:
+  - cat:
+      item: c5.cat
+      lp: LP-QC-0701
+      say: [剛剛只讀一顆。我讀三顆，再投票。]
+      conds: [[三顆都直接讀, act = read]]
+      bet: 保護的狀態還在。
+      predict:
+        pick: {item: c5.cat.guess, kind: pred, lp: LP-QC-0701, q: 照貓的條件做，保護的狀態會怎樣？, opts: [還在，投票能救回來, 還在，只是要多讀幾次, 毀掉了，投票也救不回來], ans: 2, cls: [vote, vote, ok]}
+      bench: {use: check, read: 三顆都直接讀，再投票}
+      broke: ruined = true
+      see: {q: 你看到了什麼？, opts: [花紋還在, 三顆都變成確定的數, 只有一顆變了], ans: 1, why: 三顆的花紋都不見了，疊加沒了。}
+      win: [好啦。抄不了，也偷看不得。]
+      tip: 按下面那顆直接讀的鈕。
+- id: 5-4
+  art: [fridge, 4]
+  steps:
+  - [貓, 三顆不夠就用更多顆。人多好辦事。]
+  - pick: {item: c5.more, kind: guess, lp: LP-QC-0702, ctx0: 碼距越大，用越多顆一起守一份資料。現在每顆的錯誤率是 1.5%。, q: 碼距從 3 加到 7，錯誤率會？, opts: [變小, 不變, 變大], ans: 2, cls: [safer, flat, ok]}
+  - bench: {use: dist, p: 1.5, lock: true, goal: ran}
+  - art: [fridge, 4]
+  - re: c5.more
+    ok: [[貓:哼, 沒錯。加人反而添亂。]]
+    safer: [[貓, 我也以為人越多越安全。這次不是。]]
+    flat: [[貓, 看長條，它在長。]]
+  - card: c5.gate
+  - bench: {use: dist, p: 1.5, text: '把滑桿拉到 0.5%，再跑一次。', goal: p <= 0.5, say: 每一顆先做好，加人才有用。}
+  - art: [fridge, 4]
+  - [貓, '開場你選了「{c0.door}」。我記著。']
+  - [貓, 量一下就落定，所以抄不了。]
+  - [貓:疑, 那開之前到底定了沒？終章見。]
+door:
+  art: [fridge, 4, {door: '1996'}]
+  q: [四個盒子藏一隻貓，要找幾次？]
+  steps: [[貓, 這題我熟。我負責躲。]]
+  bye: [去吧。這裡什麼都不會少。]
+redo: {noread: [5-3], threshold: [5-4]}

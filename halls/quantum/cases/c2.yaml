@@ -1,0 +1,98 @@
+id: c2
+tag: 二
+name: 削掉一百萬倍
+year: 1928
+order: 2
+odd: 削了一百萬倍，晶片上還是吵。
+wrong: 全放最下面就好。
+truth: 衰減器自己有溫度，也會發熱；要分層放，雜訊才低、熱才帶得走。
+facts: [F-QC-0041, F-QC-0028, F-QC-0013]
+cards:
+  c2.db:
+    name: dB
+    lp: [LP-QC-0502]
+    lines: [每 10 dB，功率剩十分之一。, 串在一起，dB 相加。, 60 dB，剩一百萬分之一。]
+  c2.noisy:
+    name: 衰減器也會吵
+    lp: [LP-QC-0501]
+    lines: [衰減器自己也有溫度。, 4 K 的那顆，自己就吵約 16 個。]
+  c2.heat:
+    name: 削掉的去哪
+    lp: [LP-QC-0501]
+    lines: [削掉的功率，在那一層變成熱。, 混合室每條線，只能多約 50 nW。]
+  c2.layer:
+    name: 分層
+    fig: atten
+    lp: [LP-QC-0501]
+    lines: [上層帶得走的熱多，大部分削在上面。, 最下面只削剩下的，熱很少。]
+scenes:
+- id: 2-1
+  art: [timewin, '1928', resistor]
+  steps:
+  - ['*', 1928 年，詹森量到：]
+  - ['*', 導體自己就會發出雜訊，越熱越大。]
+  - ['*', 同一年，奈奎斯特給出了理論。]
+  - [貓, 線自己會吵？那室溫的線吵翻了。]
+  - ['*', 室溫拉下來的線，會帶什麼下去？]
+  - art: [fridge, 3]
+  - ['*', '室溫的線上，5 GHz 約 1,250 個雜訊光子。']
+  - ['*', 晶片上要 0.01 個以下。]
+  - [貓, 削掉就好。削掉不就沒了？]
+- id: 2-2
+  art: [fridge, 3]
+  steps:
+  - pick: {item: c2.dB, kind: guess, lp: LP-QC-0502, ctx0: 衰減器：把訊號削小的零件，用 dB 標大小。10 dB 剩十分之一。, q: 20 dB 加 20 dB 加 20 dB，剩多少？, opts: [百萬分之一, 六十分之一, 六千分之一], ans: 0, cls: [ok, linear, mix]}
+  - card: c2.db
+  - art: [fridge, 3]
+  - re: c2.dB
+    ok: [[貓:哼, 行。算你會用 dB。]]
+    linear: [[貓, dB 當倍數？我也差點這樣。]]
+    mix: [[貓, 差得遠。看卡。]]
+- id: 2-3
+  art: [fridge, 2]
+  steps:
+  - pick: {item: c2.noise, kind: guess, lp: LP-QC-0501, q: 60 dB 全放 4 K 層，晶片上剩幾個？, opts: [約 0.001, 約 0.4, 約 16, '約 1,250'], ans: 2, cls: [quiet, other, ok, other]}
+  - bench: {use: atten, text: 把 60 dB 全放 4 K 層，送一個脈衝。, goal: dB.0 = 60 & up = 60 & dB.2 = 0, say: 削了一百萬倍，還這麼吵？}
+  - card: c2.noisy
+  - art: [fridge, 2]
+  - re: c2.noise
+    ok: [[貓:哼, 你早知道它自己會吵？]]
+    quiet: [[貓, 以為 4 K 很安靜？它不安靜。]]
+    other: [[貓, 讀數比你猜的誠實。]]
+  - pick: {item: c2.heat, kind: guess, lp: LP-QC-0501, q: 60 dB 全放混合室，每條線多幾 nW 的熱？, opts: [約 0, 約 25, '約 2,500', '約 250,000'], ans: 3, cls: [gone, other, other, ok]}
+  - bench: {use: atten, text: 換成 60 dB 全放混合室，再送一次。, goal: dB.2 = 60 & up = 0, say: 雜訊是最低。可是混合室燙到冒紅字。}
+  - card: c2.heat
+  - art: [fridge, 4]
+  - re: c2.heat
+    ok: [[貓:哼, 這你也猜到？]]
+    gone: [[貓, 以為削掉就消失了？它變成熱。]]
+    other: [[貓, 熱得比你猜的多。]]
+- id: 2-4
+  art: [fridge, 3]
+  steps:
+  - [貓, 你教過我，越冷的越扛不住熱。]
+  - [貓, 那熱要往上面丟，對吧？]
+  - bench: {use: atten, text: 配出一組：雜訊夠低，每層都不變紅。, goal: atten, say: 真的機器，也常這樣配。}
+  - card: c2.layer
+- id: 2-5
+  art: [fridge, 4]
+  steps:
+  - cat:
+      item: c2.cat
+      lp: LP-QC-0501
+      say: [60 太多。我改成最下面 50、上面 10。, 這樣雜訊最低，混合室也撐得住。]
+      conds: [[混合室 50 dB 以上, dB.2 >= 50], [其他兩層合計 10 dB 以下, up <= 10]]
+      bet: 混合室多的熱在 50 nW 以內。
+      predict:
+        pick: {item: c2.cat.guess, kind: pred, lp: LP-QC-0501, q: 照貓的條件做，混合室多幾 nW？, opts: [約 25, 約 50, '約 25,000'], ans: 2, cls: [small, small, ok]}
+      bench: {use: atten, dB: [20, 20, 20]}
+      broke: heat.2 > 50
+      see: {q: 你看到了什麼？, opts: [混合室的熱超過很多, 混合室的熱剛好, 混合室沒有變熱], ans: 0, why: 看混合室那一格：它變紅了。}
+      win: [好啦。雜訊確實最低，熱卻帶不走。]
+      tip: 混合室調到 50 dB，上面兩層合計 10 dB 以下。
+door:
+  art: [fridge, 4, {door: '1985'}]
+  q: [照設計值送，它卻不動？]
+  steps: [[貓, 到底了。最底下那顆，交給你。]]
+  bye: [去吧。這裡什麼都不會少。]
+redo: {db: [2-2], layers: [2-5]}

@@ -11,6 +11,7 @@ proof:
 - u5.proof[0].items.A
 std:
 - u5.A#statements
+- c4.p#decay
 floor: 高一
 prereqs:
 - to: LP-QC-0101

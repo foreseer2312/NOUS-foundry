@@ -1,0 +1,35 @@
+id: F-QC-0037
+title: 中研院團隊 2026 年預印本：同一顆超導量子位元量 2000 次，T1 平均 402 μs、最長 600 μs；各顆平均 200 到 400 μs
+layer: 現況
+history: false
+type: 事實
+attribution:
+- 中研院團隊預印本
+shelf: 短
+next_check: 2027-03
+numbers:
+- 402
+- 60.7
+- 600
+- 200
+- 400
+- 2000
+quote: The averaged T1 values of different qubits range from 200 to 400 µs. ... The distribution has an average value of 402 µs with a standard deviation of 60.7 µs. The longest T1 observed in this dataset reaches 600 µs
+url: https://export.arxiv.org/pdf/2606.07339
+snapshot_date: '2026-12-27'
+sources:
+- Lin 等（中研院關鍵議題中心、物理所等），Suppression of Quasiparticle Poisoning to 10^-11 Levels in Superconducting Qubits via Infrared Shielding，arXiv:2606.07339v2（2026-11-29，預印本，還沒經過同儕審查）
+notes: '- 530 微秒是最好的一顆、平均，還是單次量測的最長值：查不到，不能上畫面當成「平均」。中研院新聞稿主機在本環境不能連，F-QC-0003 的原句只有「推升至530微秒」，沒寫是哪一種。
+
+  - 這篇預印本是三顆量子位元的晶片，不是 20 位元系統，不能拿來代替 530。它能說明的是：每顆的平均 T1 落在 200 到 400 μs；同一顆（Q2）量 2000 次，平均 402 μs、標準差 60.7 μs、最長 600 μs。新聞上的單一數字，可能是最好的那一次。
+
+  - 文中也寫 T1 的「sharp jumps are likely associated with two-level-system」，可以當第四章（0607）的旁證。
+
+  - 時光膠囊建議收斂成假設句：「中研院 2026 年公布的數字是 530 微秒。」「假設有一顆，推到 1 後平均 530 微秒掉回 0。」「那等滿 530 微秒，就全掉光了吧？」37% 的答案對任何 T1 都成立，不受 530 是哪一種影響。
+
+  '
+verdict: 有條件
+used_in:
+- 序章時光膠囊
+- 第四章
+verdict_note: 查不到（530 是哪一種）；預印本數字可作旁證，要標預印本

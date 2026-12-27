@@ -639,6 +639,31 @@ python -m foundry graph check --hall semi -v               # G17 教過才能考
 - 第二案第一次測，兩組都超過 35%。常見的路線是「換成同一個分母」和「千分之一多 3 個 9」，國中數學就推得出來。要不要換題由人決定（core.md 規則 14：不要一直改）。
 - 限制：每組 25 位，扮演的是同一家模型，只能找明顯的問題；門檻 35% 照 core.md，先寫好、不移動。
 
+## 案子、證明、護照：三條線怎麼接（2026-12-27）
+
+`halls/<館>/cases/` 是案子的正本，一次改、三條線一起更新：
+
+| 線 | 這次加了什麼 |
+|---|---|
+| 結構線 | 每一格證明題對一個學習點；學習點的 `std` 寫回 `c3.p#pitch` 這種格；教了沒考的列進 `missing.yaml`；跨館能力在 `rules/skills.yaml` |
+| 內容線 | 每章一個 yaml（故事、動手、先猜、貓的說法），`proof.yaml` 證明題三版，`challenge.yaml` 極限挑戰，`stations.yaml` 圓章的名稱和句子；抽成快照 `qc_box`，照樣過必過檢查 |
+| 測量線 | 作答都記成共用護照的一筆紀錄，程度、證明、徽章從紀錄重算（`sources/prototypes/shared/learner.js`、`proof.js`），規則正本 `rules/proof.yaml` |
+
+```bash
+python -m foundry cases build    # yaml → 遊戲讀的 cases.js、proof.data.js、catalog.data.js，和 graph/cases.yaml
+python -m foundry cases check    # G17 教過才能考、G20–G25：欄位、算式重算、一行 25 字、每格三版情境都不同、挑戰、先猜後面要有「看到了什麼」
+python -m foundry extract qc_box fab_v4
+python -m foundry graph naive --hall quantum            # 匯出「沒學過的人」作答包
+python -m foundry graph naive --hall quantum --file 資料夾  # 匯入，超過 35% 會提醒；匯完再 cases build 一次
+node --test tests/shared/*.test.js tests/quantum/*.test.js
+```
+
+這一輪的結果：
+- 獨立盲解 108 題（證明題、挑戰題 64，工作站第二版算式題 44），答案全部和正本一致；挑出的歧義已改。
+- 沒學過的人（模擬）：第一次考的題，第三案（40%）和量子館終章（48%）超過 35%；改題後是 12%、4%。作答在 `graph/runs/<館>/naive/answers-2026-12-27-v2.json`。隔週題有 4 組超過（44%、44%、56%、72%），照規則仍算金色，但不列進給別人看的那頁。
+- 跨館能力獨立重標：算倍數 17／20 格一致，找原因 20／20。門檻 80%，都過。
+- 限制：盲解、重標、扮演學生的都是同一家模型；沒有真的學生。答案在公開 repo 裡看得到，和之前的快照一樣，內測可以，要計分就得搬走。
+
 ## 名詞與內容正本（2026-12-19 起）
 
 - **名詞**照《NOUS Foundry 命名規範 v1》：卡、庫、包（交付包、作業包）、規範、規則、清單、單、訊息、紀錄（學生的）、日誌（Foundry 自己的）。

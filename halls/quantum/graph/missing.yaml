@@ -44,3 +44,32 @@ items:
   seen_in: （兩版驗收題都把碼距給了：加到 15、加到 23，實際只驗 2d² − 1，是 LP-QC-0703。graph-003 兩位模擬專家與內部裁決 internal-002 r4、internal-003 e2 都指出；2026-12-15）
   covered_by:
   - u6.B#c2
+# 《打開盒子之前》教了、隔天那兩題沒考的點：不印「我能……」，圓章不畫這一段。之後補題再移走。
+- unit: u2
+  target: A
+  what: 說得出非簡諧性為什麼重要（LP-QC-0202）
+  seen_in: qc_box 第三章（只在故事裡碰到，沒有證明題）
+- unit: u4
+  target: A
+  what: 說得出混合室的溫度由熱負載和冷卻功率的平衡決定（LP-QC-0407）
+  seen_in: qc_box 第一章（只在故事裡碰到，沒有證明題）
+- unit: u5
+  target: A
+  what: 說得出為什麼同一個等待時間要重複量幾千次（LP-QC-0602）
+  seen_in: qc_box 第四章（只在故事裡碰到，沒有證明題）
+- unit: u5
+  target: B
+  what: 讀得出 T1（LP-QC-0603）
+  seen_in: qc_box 第四章（只在故事裡碰到，沒有證明題）
+- unit: u6
+  target: A
+  what: 說得出為什麼閘越多，結果越差（LP-QC-0801）
+  seen_in: qc_box 終章（只在故事裡碰到，沒有證明題）
+- unit: u0
+  target: B
+  what: 算得出 n 個量子位元要幾個數字（LP-QC-0102）
+  seen_in: qc_box 終章（只在故事裡碰到，沒有證明題）
+- unit: u2
+  target: B
+  what: 算得出接面電阻對應的頻率（LP-QC-0302）
+  seen_in: qc_box 第三章（只在故事裡碰到，沒有證明題）

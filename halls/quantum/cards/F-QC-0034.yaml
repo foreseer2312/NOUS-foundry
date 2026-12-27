@@ -1,0 +1,34 @@
+id: F-QC-0034
+title: 薛丁格 1935 年原文的貓：鋼箱、一小時、活貓和死貓「混在一起或抹開」；他自己稱為「荒唐的例子」，用來說明不能天真地把模糊模型當成實在
+layer: 原理
+history: true
+type: 事實
+shelf: 長
+next_check: 2029-12
+numbers:
+- 1935
+- 1
+quote: One can even set up quite ridiculous cases. A cat is penned up in a steel chamber ... The wavefunction of the entire system would express this by having in it the living and the dead cat (pardon my expression) mixed or smeared out in equal parts. ... That prevents us from so naively accepting as valid a “blurred model” for representing reality.
+url: https://export.arxiv.org/pdf/2107.10241
+snapshot_date: '2026-12-27'
+sources:
+- Schrödinger, Die gegenwärtige Situation in der Quantenmechanik, Naturwissenschaften 23(48), 807–812 (1935), doi 10.1007/BF01491891（貓在第一部分；德文原文本次沒讀到）
+- Trimmer 英譯，Proc. Am. Philos. Soc. 124, 323–338 (1980)；上面的英譯是 Unnikrishnan, arXiv:2107.10241 轉引的 Trimmer 譯文（括號原樣作 “pardon my expression”）
+notes: '- 「論文寫死或活」站得住：原文寫活貓和死貓（the living and the dead cat）。
+
+  - 原文是鋼箱（steel chamber），不是紙箱。時光窗 1935 宜畫鋼箱；開場的舊紙箱屬虛構，可以留。
+
+  - 「荒謬」：Trimmer 把原文 burlesk 譯成 ridiculous，Unnikrishnan 寫明 “burlesque” (translated as ‘ridiculous’)。中文寫「荒唐」或「荒謬」都可以。
+
+  - 動機：原文說，這個例子讓我們不能「天真地」把模糊模型當成實在。不能寫成「嘲笑量子怪事」或「嘲笑量子力學」。
+
+  - 德文原句（記憶：Man kann auch ganz burleske Fälle konstruieren；die lebende und die tote Katze … gemischt oder verschmiert）：待對原文，現在不能引。掃描檔所在主機被擋。
+
+  '
+verdict: 有條件
+used_in:
+- 序章時光窗
+- 開場
+- 主軸
+- 結局
+verdict_note: 有條件（英譯可引；德文待對原文；主軸「嘲笑」要改字）

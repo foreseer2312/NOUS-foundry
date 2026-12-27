@@ -91,11 +91,11 @@ def extract_page(html: Path, proto_dir: str = '') -> dict:
 def station_files(html: Path) -> list[Path]:
     """V4 的題庫檔：內容由這幾個檔決定，指紋也只看這幾個檔。"""
     d = html.parent
-    return [d / 'items.js', d / 'story.js', *sorted((d / 'st').glob('u*.js'), key=lambda p: int(re.sub(r'\D', '', p.stem)))]
+    return [d / 'items.js', d / 'story.js', *[p for p in [d / 'proof.data.js'] if p.exists()], *sorted((d / 'st').glob('u*.js'), key=lambda p: int(re.sub(r'\D', '', p.stem)))]
 
 
 def source_sha(src: Path, spec: dict) -> str:
-    files = station_files(src) if spec.get('kind') == 'stations' else [src]
+    files = (station_files(src) if spec.get('kind') == 'stations' else sorted(src.glob('*.yaml')) if spec.get('kind') == 'cases' else [src])
     return hashlib.sha256(b''.join(f.read_bytes() for f in files)).hexdigest()
 
 
@@ -107,8 +107,14 @@ def extract_stations(html: Path) -> dict:
 
 
 def extract_spec(root: Path, spec: dict) -> dict:
+    from . import cases
     src = root / spec['file']
-    return extract_stations(src) if spec.get('kind') == 'stations' else extract_page(src, spec.get('proto_dir', ''))
+    if spec.get('kind') == 'cases':          # 內容正本就是案子檔，不必開網頁
+        return dict(cases.snapshot(spec['hall'], root), sha256=source_sha(src, spec))
+    if spec.get('kind') == 'stations':       # 案子的證明題與極限挑戰在 halls/<館>/cases/
+        a, b = extract_stations(src), cases.snapshot(spec['hall'], root)
+        return {**a, 'segments': a['segments'] + b['segments'], 'items': a['items'] + b['items']}
+    return extract_page(src, spec.get('proto_dir', ''))
 
 
 def split_by_hall(out: dict, page: str, halls: dict[str, str]) -> dict[str, dict]:

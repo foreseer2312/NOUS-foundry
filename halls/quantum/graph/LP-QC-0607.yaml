@@ -11,6 +11,7 @@ proof: []
 std:
 - u5.A#statements
 - u5.C#cards
+- c4.p#defect
 floor: 高一
 prereqs:
 - to: LP-QC-0601

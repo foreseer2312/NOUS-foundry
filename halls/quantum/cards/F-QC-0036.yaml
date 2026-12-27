@@ -1,0 +1,32 @@
+id: F-QC-0036
+title: 1999 年 NEC 中村泰信、Pashkin、蔡兆申在「單庫柏對盒」看到量子位元隨時間的同調變化（Nature 398, 786）；盒子本身 1997 年由法國薩克雷團隊先做出
+layer: 原理
+history: true
+type: 事實
+shelf: 長
+next_check: 2029-12
+numbers:
+- 1999
+- 1997
+- 398
+- 786
+quote: Our results demonstrate coherent operation and measurement of a quantum state of a single two-level system, i.e. a qubit, in a solid-state electronic device.
+url: https://export.arxiv.org/abs/cond-mat/9904003
+snapshot_date: '2026-12-27'
+sources:
+- Nakamura, Pashkin, Tsai, Coherent control of macroscopic quantum states in a single-Cooper-pair box, Nature 398, 786–788 (1999)；arXiv:cond-mat/9904003（預印本註明 to be published in Nature）
+- Devoret, Wallraff, Martinis, arXiv:cond-mat/0411174：「It was first realized experimentally by the Saclay group in 1997 [19]. Quantum dynamics in the time domain were first seen by the NEC group in 1999 [20].」
+- You, arXiv:2510.19846：「The first major breakthrough came with the implementation of a charge qubit ... [4]」，並寫退相干時間約 10 ns
+notes: '- 卷頁 398, 786 由三篇（You、Devoret、Krantz arXiv:1904.06560）的參考文獻互證；Nature 頁面沒打開。
+
+  - 「第一個超導量子位元」要加限定。寫法建議：「1999 年，第一次在超導電路裡操控量子位元」。不寫「發明了第一個」，因為盒子 1997 年就有了。
+
+  - 盒電極只有 700 × 50 × 15 nm（論文原文），和今天約 0.75 mm 的量子位元差很多（見 F-QC-0040）。
+
+  - 蔡兆申的中文名沒有讀到原句，待查證；畫面寫「NEC 團隊」最安全。
+
+  '
+verdict: 有條件
+used_in:
+- 第三章時光窗
+verdict_note: 有條件（照限定寫法）

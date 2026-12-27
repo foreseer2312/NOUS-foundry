@@ -1,0 +1,255 @@
+hall: quantum
+note: 沒學過的人（模擬）做案子的證明題：兩題都對的比例（G19，core.md 規則 1、2）。只有比例，沒有作答。
+runs:
+  c0.p#1:
+    items:
+    - qc.proof.q0a_0101
+    - qc.proof.q0a_0105
+    sig: 384654ef8091
+    n: 25
+    both: 0.04
+    each:
+      qc.proof.q0a_0101: 0.2
+      qc.proof.q0a_0105: 0.04
+    by: Claude 扮演
+    at: '2026-12-27'
+  c0.p#2:
+    items:
+    - qc.proof.q0b_0101
+    - qc.proof.q0b_0105
+    sig: 8b297f3ff54b
+    n: 25
+    both: 0.04
+    each:
+      qc.proof.q0b_0101: 0.6
+      qc.proof.q0b_0105: 0.04
+    by: Claude 扮演
+    at: '2026-12-27'
+  c0.p#3:
+    items:
+    - qc.proof.q0w_0101
+    - qc.proof.q0w_0105
+    sig: d4d1569677cb
+    n: 25
+    both: 0.08
+    each:
+      qc.proof.q0w_0101: 0.4
+      qc.proof.q0w_0105: 0.08
+    by: Claude 扮演
+    at: '2026-12-27'
+  c1.p#1:
+    items:
+    - qc.proof.q1a_0401
+    - qc.proof.q1a_0408
+    sig: 38d4c4735d17
+    n: 25
+    both: 0.0
+    each:
+      qc.proof.q1a_0401: 0.0
+      qc.proof.q1a_0408: 0.0
+    by: Claude 扮演
+    at: '2026-12-27'
+  c1.p#2:
+    items:
+    - qc.proof.q1b_0401
+    - qc.proof.q1b_0408
+    sig: a8e18429d6b7
+    n: 25
+    both: 0.0
+    each:
+      qc.proof.q1b_0401: 0.04
+      qc.proof.q1b_0408: 0.0
+    by: Claude 扮演
+    at: '2026-12-27'
+  c1.p#3:
+    items:
+    - qc.proof.q1w_0401
+    - qc.proof.q1w_0408
+    sig: e3c57caa074a
+    n: 25
+    both: 0.0
+    each:
+      qc.proof.q1w_0401: 0.0
+      qc.proof.q1w_0408: 0.4
+    by: Claude 扮演
+    at: '2026-12-27'
+  c2.p#1:
+    items:
+    - qc.proof.q2a_0501
+    - qc.proof.q2a_0502
+    sig: 40bc7327af80
+    n: 25
+    both: 0.04
+    each:
+      qc.proof.q2a_0501: 0.04
+      qc.proof.q2a_0502: 0.12
+    by: Claude 扮演
+    at: '2026-12-27'
+  c2.p#2:
+    items:
+    - qc.proof.q2b_0501
+    - qc.proof.q2b_0502
+    sig: 568dababd442
+    n: 25
+    both: 0.12
+    each:
+      qc.proof.q2b_0501: 0.12
+      qc.proof.q2b_0502: 0.12
+    by: Claude 扮演
+    at: '2026-12-27'
+  c2.p#3:
+    items:
+    - qc.proof.q2w_0501
+    - qc.proof.q2w_0502
+    sig: 9fbbd01a927e
+    n: 25
+    both: 0.16
+    each:
+      qc.proof.q2w_0501: 0.24
+      qc.proof.q2w_0502: 0.24
+    by: Claude 扮演
+    at: '2026-12-27'
+  c3.p#1:
+    items:
+    - qc.proof.q3a_0201
+    - qc.proof.q3a_0305
+    sig: 5afe1ddd4d15
+    n: 25
+    both: 0.0
+    each:
+      qc.proof.q3a_0201: 0.24
+      qc.proof.q3a_0305: 0.0
+    by: Claude 扮演
+    at: '2026-12-27'
+  c3.p#2:
+    items:
+    - qc.proof.q3b_0201
+    - qc.proof.q3b_0305
+    sig: 5e30df898a9c
+    n: 25
+    both: 0.0
+    each:
+      qc.proof.q3b_0201: 0.68
+      qc.proof.q3b_0305: 0.0
+    by: Claude 扮演
+    at: '2026-12-27'
+  c3.p#3:
+    items:
+    - qc.proof.q3w_0201
+    - qc.proof.q3w_0305
+    sig: d7f90a1934c0
+    n: 25
+    both: 0.0
+    each:
+      qc.proof.q3w_0201: 0.36
+      qc.proof.q3w_0305: 0.0
+    by: Claude 扮演
+    at: '2026-12-27'
+  c4.p#1:
+    items:
+    - qc.proof.q4a_0601
+    - qc.proof.q4a_0607
+    sig: 4d58971889a7
+    n: 25
+    both: 0.16
+    each:
+      qc.proof.q4a_0601: 0.16
+      qc.proof.q4a_0607: 0.76
+    by: Claude 扮演
+    at: '2026-12-27'
+  c4.p#2:
+    items:
+    - qc.proof.q4b_0601
+    - qc.proof.q4b_0607
+    sig: ba0c5c0846ad
+    n: 25
+    both: 0.28
+    each:
+      qc.proof.q4b_0601: 0.6
+      qc.proof.q4b_0607: 0.28
+    by: Claude 扮演
+    at: '2026-12-27'
+  c4.p#3:
+    items:
+    - qc.proof.q4w_0601
+    - qc.proof.q4w_0607
+    sig: b15a47ec0547
+    n: 25
+    both: 0.08
+    each:
+      qc.proof.q4w_0601: 0.08
+      qc.proof.q4w_0607: 0.6
+    by: Claude 扮演
+    at: '2026-12-27'
+  c5.p#1:
+    items:
+    - qc.proof.q5a_0701
+    - qc.proof.q5a_0702
+    sig: c9f930ae2f05
+    n: 25
+    both: 0.28
+    each:
+      qc.proof.q5a_0701: 0.44
+      qc.proof.q5a_0702: 0.32
+    by: Claude 扮演
+    at: '2026-12-27'
+  c5.p#2:
+    items:
+    - qc.proof.q5b_0701
+    - qc.proof.q5b_0702
+    sig: 86f8e673e026
+    n: 25
+    both: 0.28
+    each:
+      qc.proof.q5b_0701: 0.32
+      qc.proof.q5b_0702: 0.4
+    by: Claude 扮演
+    at: '2026-12-27'
+  c5.p#3:
+    items:
+    - qc.proof.q5w_0701
+    - qc.proof.q5w_0702
+    sig: cea40b10fc7e
+    n: 25
+    both: 0.44
+    each:
+      qc.proof.q5w_0701: 0.44
+      qc.proof.q5w_0702: 0.64
+    by: Claude 扮演
+    at: '2026-12-27'
+  c6.p#1:
+    items:
+    - qc.proof.q6a_0905_shuffle
+    - qc.proof.q6a_0905_over
+    sig: 3dfae900de16
+    n: 25
+    both: 0.04
+    each:
+      qc.proof.q6a_0905_shuffle: 0.8
+      qc.proof.q6a_0905_over: 0.04
+    by: Claude 扮演
+    at: '2026-12-27'
+  c6.p#2:
+    items:
+    - qc.proof.q6b_0905_shuffle
+    - qc.proof.q6b_0905_over
+    sig: 3707c168916a
+    n: 25
+    both: 0.32
+    each:
+      qc.proof.q6b_0905_shuffle: 0.36
+      qc.proof.q6b_0905_over: 0.64
+    by: Claude 扮演
+    at: '2026-12-27'
+  c6.p#3:
+    items:
+    - qc.proof.q6w_0905_shuffle
+    - qc.proof.q6w_0905_over
+    sig: 50e50192cb48
+    n: 25
+    both: 0.44
+    each:
+      qc.proof.q6w_0905_shuffle: 0.68
+      qc.proof.q6w_0905_over: 0.52
+    by: Claude 扮演
+    at: '2026-12-27'

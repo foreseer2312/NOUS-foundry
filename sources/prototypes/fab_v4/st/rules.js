@@ -1,7 +1,8 @@
 /* 九個工作站的規則：m、接收／輸出比例、85% 引導控制、題目版本、每一步的時間。
-   只有純計算，不碰畫面；瀏覽器、檢查器、模擬共用同一份。
+   只有純計算，不碰畫面；瀏覽器、檢查器、模擬共用同一份。程度 m 用兩館共用的 shared/learner.js，這裡不另算。
    from：規劃案（V4 整體規劃）、LQ（rules/learning_quality.yaml）、V3（V3 引擎參數）、暫定（還沒有依據，等封閉測試校準）。 */
 (function (root) {
+const LM = typeof module !== 'undefined' ? require('../../shared/learner.js') : root.NOUS_LEARNER;
 const P = {
   mLow: .4,          // 規劃案（暫定錨點）：m ≤ 0.4 時接收／輸出＝70／30
   mGate: .8,         // 暫定：驗收門檻的 m。推法：隔天兩題都對要 ≥60%，每題約要 √0.6 ≈ 0.77，取 0.8
@@ -10,8 +11,6 @@ const P = {
   up: 5, winN: 5, downWrong: 2,  // 規劃案：連續 5 題都對撤一層；5 題錯 2 題以上加一層
   layerStart: 1, firstDayPlus: 1, layerMax: 3, // 平常從第 1 層開始；第一天多一層
   verCut: [.4, .65], // 暫定：m < 0.4 易；0.4–0.65 中；≥ 0.65 難
-  b: { 易: -1, 中: 0, 難: 1 }, // 暫定難度
-  prior: { mean: -.6, sd: 1.3, k: 3 }, slip: .08, numGuess: .045, // V3：k、數值題猜中 0.045、失手 0.08；mean、sd 暫定
   cps: 400 / 60,     // LQ：高中生讀說明文每分鐘約 400 字
   cpsLearn: 300 / 60, // 暫定：看講解、示範要邊看邊想，比讀說明文慢；上線後用實際秒數校準
   think: { pick: 20, tier: 45, num: 45, dnum: 60, mark: 45 }, // LQ：20–60 秒
@@ -24,18 +23,11 @@ const recv = m => m === null || m <= P.mLow ? P.recvLow : m >= P.mGate ? P.recvG
 const ver = m => m === null || m <= P.verCut[0] ? '易' : m < P.verCut[1] ? '中' : '難';
 const band = m => m === null || m <= P.mLow ? 'low' : m < P.mGate ? 'mid' : 'high';
 
-/* m：格點貝氏。證據＝[難度 b, 猜中率 g, 對錯]；只收起點題與量測題 */
-const GRID = Array.from({ length: 33 }, (_, i) => -4 + i * .25), sig = x => 1 / (1 + Math.exp(-x));
-function post(ev, mean) { let w = GRID.map(t => Math.exp(-.5 * ((t - mean) / P.prior.sd) ** 2)); for (const [b, g, ok] of ev) w = w.map((x, i) => { const p = g + (1 - g - P.slip) * sig(1.4 * (GRID[i] - b)); return x * (ok ? p : 1 - p); }); const s = w.reduce((a, x) => a + x); return w.map(x => x / s); }
-const theta = (ev, mean) => post(ev, mean).reduce((a, w, i) => a + w * GRID[i], 0);
-const mOf = (ev, mean) => post(ev, mean).reduce((a, w, i) => a + w * sig(GRID[i]), 0);
-/* 同一站其他學習點的證據，往平均拉回 k 份 */
-const priorMean = (L, id) => { const xs = Object.entries(L.ev || {}).filter(([k, e]) => k !== id && k.slice(0, 2) === id.slice(0, 2) && e.length).map(([, e]) => theta(e, P.prior.mean)); return (P.prior.k * P.prior.mean + xs.reduce((a, x) => a + x, 0)) / (P.prior.k + xs.length); };
-const m = (L, id) => { if ('fix' in L) return { v: L.fix, guess: false }; const e = (L.ev || {})[id] || [], pm = priorMean(L, id), any = e.length || Object.keys(L.ev || {}).some(k => k.slice(0, 2) === id.slice(0, 2)); return any ? { v: mOf(e, pm), guess: !e.length } : { v: null, guess: true }; };
-const gRate = it => it.type === 'pick' ? 1 / it.opts.length : it.type === 'tier' ? 1 / (it.opts.length * it.reasons.length) : it.type === 'num' ? P.numGuess : it.type === 'dnum' ? P.numGuess / it.opts.length : 1 / (2 ** it.lines.length - 1);
+/* m：讀護照的紀錄（L.led）。L.fix 是內測面板固定的值 */
+const m = (L, id) => 'fix' in L ? { v: L.fix, guess: false } : LM.m(L.led || [], 'LP-SEMI-' + id), gRate = LM.gRate;
 
 /* 引導層級：3 示範＋步驟、2 步驟、1 可以要提示、0 自己來。只看練習的第一次作答 */
-const fresh = () => ({ ev: {}, win: [], layer: Math.min(P.layerMax, P.layerStart + P.firstDayPlus), hist: [], first: null });
+const fresh = () => ({ win: [], layer: Math.min(P.layerMax, P.layerStart + P.firstDayPlus), hist: [], first: null });
 function practiced(L, ok) { L.win.push(ok ? 1 : 0); if (L.win.length > P.winN) L.win.shift(); L.hist.push([L.layer, ok ? 1 : 0]);
   const wrong = L.win.filter(x => !x).length; let d = 0; if (wrong >= P.downWrong) d = 1; else if (L.win.length === P.up && !wrong) d = -1;
   if (d) { const n = Math.max(0, Math.min(P.layerMax, L.layer + d)); d = n - L.layer; L.layer = n; L.win = []; } return d; }
@@ -82,10 +74,8 @@ function next(p, r, L, bal) {
 function did(p, r, L, B, s) { const mm = m(L, p.id).v, e = s.k === 'enter' ? est('say', p.enter) : s.e || est(s.k, s.it || p[s.k], s.k === 'prac' ? L.layer : 0), rr = recv(mm); r.did.push(s.q || s.k); if (s.u) r.used.push(s.u); (r.done = r.done || {})[s.k] = (r.done[s.k] || 0) + 1;
   if (e.out) r.run = e.recv; else r.run = (r.run || 0) + e.recv; B.recv += e.recv; B.out += e.out; B.want += rr * (e.recv + e.out); r.sec = (r.sec || 0) + e.recv + e.out; r.recv = (r.recv || 0) + e.recv; return e; }
 const bal = B => B.recv - B.want;
-/* 作答後：起點與量測更新 m；練習更新引導層級 */
-function answered(L, p, s, ok) { if (s.k === 'start' || s.k === 'meas') { (L.ev[p.id] = L.ev[p.id] || []).push([P.b[s.it.lv || '中'], gRate(s.it), ok ? 1 : 0]); return 0; } if (s.k === 'prac') return practiced(L, ok); return 0; }
 /* 四個標記 */
 function tag(p, s, L) { const q = { enter: 'Q1', start: 'Q4', prac: L.layer ? 'Q3' : 'Q4', meas: 'Q4', demo: 'Q1', we: 'Q1', lab: 'Q2', case: 'Q2' }[s.k] || 'Q1', u = { start: 'start', prac: 'practice', meas: 'measure' }[s.k] || 'read', e = s.k === 'enter' ? est('say', p.enter) : s.e || est(kd(s.k), s.it || part(p, s.k, { used: [] }), s.k === 'prac' ? L.layer : 0); return { quad: q, use: u, est_sec: Math.round(e.recv + e.out), lp: 'LP-SEMI-' + p.id }; }
-const R = { P, recv, ver, band, m, theta, recvOf: recv, gRate, fresh, practiced, newDay, tx, plain, read, est, next, did, bal, answered, tag, sig, need, itemText, weOf, step, part, kd };
+const R = { P, recv, ver, band, m, recvOf: recv, gRate, fresh, practiced, newDay, tx, plain, read, est, next, did, bal, tag, need, itemText, weOf, step, part, kd };
 if (typeof module !== 'undefined') module.exports = R; else root.RULES = R;
 })(this);

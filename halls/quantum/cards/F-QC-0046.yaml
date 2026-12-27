@@ -1,0 +1,20 @@
+id: F-QC-0046
+title: 2025 年預印本：超導量子位元（含約瑟夫森接面）可以在代工廠試產線的無塵室裡，用和 CMOS 相容的製程做在 200 mm 晶圓上，並先在室溫量接面電阻推算頻率
+layer: 現況
+type: 事實
+shelf: 長
+next_check: 2029-12
+numbers:
+- 200
+- 92.8
+quote: Our analysis highlight the great potential of CMOS-compatible industry-style fabrication of superconducting qubits for scalable quantum computing in a foundry pilot line cleanroom. ... the qubit frequency can be derived on wafer-level applying the Ambegaokar-Baratoff model before low temperature measurements.
+url: https://export.arxiv.org/abs/2504.18173
+snapshot_date: '2026-12-27'
+sources:
+- arXiv:2504.18173，CMOS-compatible processing and room-temperature characterization on wafer-level for scalable quantum computing（2025-04，預印本；本次只讀摘要）
+notes: '- 支持第三章「這顆的接面，是在無塵室做的。」：故事裡那顆是虛構的，但真的有人這樣做。
+
+  - 不能寫成「所有量子位元都在晶圓廠做」。'
+verdict: 站得住
+used_in:
+- 第三章製程紀錄

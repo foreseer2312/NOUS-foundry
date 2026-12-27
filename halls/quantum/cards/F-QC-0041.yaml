@@ -1,0 +1,29 @@
+id: F-QC-0041
+title: 1928 年詹森量到導體裡的熱雜訊、奈奎斯特同年給出理論（Phys. Rev. 32, 97 與 110）；雜訊功率和溫度成正比
+layer: 原理
+history: true
+type: 事實
+shelf: 長
+next_check: 2029-12
+numbers:
+- 1928
+- 32
+- 97
+- 110
+quote: 126 J. B. Johnson, “Thermal agitation of electricity in conductors,” Phys. Rev. 32, 97–109 (1928). / 125 H. Nyquist, “Thermal agitation of electric charge in conductors,” Phys. Rev. 32, 110–113 (1928).
+url: https://export.arxiv.org/pdf/1904.06560
+snapshot_date: '2026-12-27'
+sources:
+- Krantz 等，A Quantum Engineer's Guide to Superconducting Qubits，Appl. Phys. Rev. 6, 021318 (2019)，arXiv:1904.06560（參考文獻）
+- Krinner 等 arXiv:1806.07862：「This one-dimensional blackbody radiation in cables is known as Johnson-Nyquist noise」，公式 S = 2kBTR（隨溫度成正比）；「a total attenuation of at least ∼ 60 dB is required to reduce room temperature blackbody radiation ... to a level corresponding to a thermal photon occupation number of a few 10−3」
+notes: '- 出處、年份、題名由二手參考文獻確認；兩篇原文本次沒讀到。
+
+  - 「沒接電源」這個實驗細節沒讀到原句。畫面先寫：「1928 年，詹森量到導體自己就會發出雜訊，越熱越大。」等原文讀到再加「沒接電源」。
+
+  - Krinner 的 60 dB 和千分之幾個光子，直接支持第二章的設定（F-QC-0013、0028）。
+
+  '
+verdict: 有條件
+used_in:
+- 第二章時光窗
+verdict_note: 有條件（照上面寫法）

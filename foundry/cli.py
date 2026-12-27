@@ -30,6 +30,19 @@ def cmd_extract(args):
         print(f'{page} → {hall}：{n["segments"]} 段、{n["items"]} 題')
 
 
+def cmd_cases(args):
+    from . import cases
+    if args.action == 'build':
+        for p in cases.build(ROOT):
+            print(p.relative_to(ROOT))
+        return 0
+    f = [x for h in ([args.hall] if args.hall else cases.PAGE) for x in cases.check(h, ROOT)]
+    for x in f:
+        print(f'  [{x["code"]} {x["level"]}] {x["where"]}：{x["msg"]}')
+    print(f'{len(f)} 個問題')
+    return 1 if any(x['level'] == 'block' for x in f) else 0
+
+
 def cmd_import_cards(args):
     from .importers.sheets import import_cards
     h = load_hall(args.hall)
@@ -657,6 +670,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog='foundry', description='NOUS Foundry：自動化知識產製')
     sub = ap.add_subparsers(dest='cmd', required=True)
     s = sub.add_parser('extract', help='從原型頁面抽出內容'); s.add_argument('pages', nargs='*'); s.set_defaults(fn=cmd_extract)
+    s = sub.add_parser('cases', help='案子檔：匯出網頁資料與 graph/cases.yaml（build）、只跑案子檔的檢查（check）'); s.add_argument('action', choices=['build', 'check']); s.add_argument('--hall'); s.set_defaults(fn=cmd_cases)
     s = sub.add_parser('import-cards', help='試算表事實卡 → YAML'); s.add_argument('hall'); s.set_defaults(fn=cmd_import_cards)
     s = sub.add_parser('gate', help='必過關卡'); s.add_argument('--hall'); s.add_argument('--json'); s.add_argument('-v', '--verbose', action='store_true'); s.set_defaults(fn=cmd_gate)
     s = sub.add_parser('triage', help='風險分流'); s.add_argument('--hall'); s.add_argument('--json'); s.set_defaults(fn=cmd_triage)

@@ -13,10 +13,8 @@ for (const [id, q] of Object.entries(ITEMS)) {
   if (q.judge) { const j = q.opts[q.judge(q.data)]; if (j !== wantJ[id]) no(`${id} 判斷 ${j} ≠ ${wantJ[id]}`); }
   if (q.type === 'pick') { pos[q.ans]++; const L = q.opts.map(len); if (Math.max(...L) - Math.min(...L) > 5) no(`${id} 選項長短差太多 ${L}`); if (L[q.ans] === Math.max(...L) && L.filter(x => x === L[q.ans]).length === 1 && L[q.ans] - [...L].sort((a, b) => b - a)[1] > 1.5) no(`${id} 正解特別長`); q.opts.forEach((o, i) => { if (i !== q.ans && q.lp && q.use !== 'bet' && !(q.mis || {})[i]) no(`${id} 選項 ${i} 沒標迷思`); }); }
   if (!q.lp && !q.gap && !['x_time', 'x_name'].includes(id)) no(`${id} 沒有學習點，也沒標缺口`);
-  if (['proof', 'start', 'bet'].includes(q.use) && q.hints) no(`${id} 不能有提示`);
-  if (q.type === 'rank') { const s = q.data.map((d, i) => [q.key(d), i]).sort((a, b) => a[0] - b[0]); if (s.map(x => x[1]).join() !== q.ans.join()) no(`${id} 排序應為 ${s.map(x => x[1])}`); if (s.some((x, i) => i && x[0] / s[i - 1][0] < 1.1)) no(`${id} 相鄰兩項太接近`); if (q.ans.join() === '0,1,2') no(`${id} 照原順序就對`); }
+  if (['start', 'bet'].includes(q.use) && q.hints) no(`${id} 不能有提示`);
   if (q.type === 'each') q.sets.forEach((s, i) => { const d = { ...q.base, ...s }, r = lim(d) / lim(q.base), a = r < .99 ? 0 : r > 1.01 ? 1 : 2; if (a !== q.ans[i]) no(`${id} 第 ${i + 1} 項應為 ${q.opts[a]}`); });
-  if (q.type === 'tier' && Math.max(...q.reasons.map(len)) - Math.min(...q.reasons.map(len)) > 3) no(`${id} 理由長短差太多`);
 }
 // 調機台：四個數值、每個旋鈕的方向、只有短波長配大鏡頭過關
 const T = ITEMS.a_tune, [KL, KN] = ['lam', 'NA'].map(k => T.knobs.find(x => x.k === k)), grid = KL.vals.map(l => KN.vals.map(n => Math.round(lim({ lam: l, NA: n })))); if (JSON.stringify(grid) !== '[[93,55],[72,43]]') no('調機台數值 ' + JSON.stringify(grid)); if (grid.flat().filter(x => x <= T.goal).length !== 1) no('調機台過關的組合不只一種');
@@ -26,7 +24,6 @@ if (Math.abs(1 - .93 / 1.35 - .3) > .03) no('少三成不對'); if (lim({ lam: 1
 // 過夜試片：示意模型每格錯開 0.25，細線 3 格、粗線 5 格清楚
 const ok9 = w => [...Array(9)].filter((_, i) => Math.exp(-(((i - 4) * .25) ** 2) * (67.3 / w) ** 4) > .62).length; if (ok9(45) !== 3 || ok9(65) !== 5 || ITEMS.a_strip.opts[ITEMS.a_strip.ans] !== '3 格') no(`試片 ${ok9(45)}/${ok9(65)}`);
 const F = ITEMS.b_forge, ok = []; for (const a of 'DZW') for (const b of 'DZW') for (const c of 'DZW') { const s = a + b + c; if (/Z.*D/.test(s)) continue; const n = F.base + [...s].reduce((n, k) => n + F.tools[k].plus, 0); if (n >= F.goal) ok.push(s + n); }
-{ const Q = ITEMS.p_b2, hit = []; const rec = (s, a) => { if (s.length && Q.base + [...s].reduce((n, k) => n + F.tools[k].plus, 0) === Q.goal) hit.push([...s].sort().join('')); if (s.length < Q.max) 'DWZ'.slice(a).split('').forEach((k, i) => rec(s + k, a + i)); }; rec('', 0); const m = Math.min(...hit.map(s => s.length)), best = hit.filter(s => s.length === m); if (best.length !== 1 || best[0] !== Q.set) no('p_b2 最少工具 ' + best); }
 // 示範的步驟要用題目的數字算，不能寫死
 { const e = fs.readFileSync(path.join(__dirname, '../app.js'), 'utf8').split('const example')[1].split('const tune')[0]; if (/\b(248|193|93|1\.35|0\.8)\b/.test(e)) no('示範把數字寫死了'); }
 console.log('煉沙過法', ok.join(' ')); if (ok.length < 2) no('過法少於兩種');
@@ -36,17 +33,17 @@ console.log('正解位置', pos.join('/')); if (Math.max(...pos) > .5 * pos.redu
   for (const [r, l, g, v] of W) { const a = e(r, l ? 3 : 2, g ? .69 : .6), b = H.end(r, +!!l, +!!g); if (Math.abs(a - v) > .1 || Math.abs(b - v) > .1) no(`第三案溫度 ${r}/${l}/${g}：${a.toFixed(1)}、${b.toFixed(1)}，應為 ${v}`); }
   if (e(35, 3.2, .6) >= 100) no('漏電到規格上限 3.2，單獨在 35 度也關機，和故事不合'); if (e(35, 2, .6 * 1.15 * 1.05) >= 100) no('缺口單獨就關機'); if (Math.abs(2 ** (60 / H.dbl) - 10) > .2) no('漏電不是約 10 倍'); if (H.run(35, 1, 1).length >= 60) no('35 度沒有在一小時內關機');
   if (ITEMS.b_leak.opts[ITEMS.b_leak.ans] !== '約 10 倍' || ITEMS.b_fix.opts[ITEMS.b_fix.ans] !== '約 80 度') no('第三案賭注的答案和模型不合'); }
-// 第三案的證明題：同一個模型另外算；「加的」要會答錯，每題都選最大的也不能過
-{ const e = (room, L, R) => { let T = room; for (let i = 0; i < 6000; i++) T += .05 * (room + R * (50 + L * 2 ** ((T - 25) / 18)) - T); return T; }, near = (a, b, d) => Math.abs(a - b) <= d, leak = (v, a, b) => v * 2 ** ((b - a) / 18), I = ITEMS, is = (id, t) => { if (I[id].opts[I[id].ans] !== t) no(`${id} 答案應為 ${t}`); };
-  if (!near(e(25, 3, .6), 63, .5) || !near(e(35, 3, .6), 80, .5)) no('p_roof1 溫度'); is('p_roof1', '比 73 度高');
+// 第三案的收法題：同一個模型另外算
+{ const e = (room, L, R) => { let T = room; for (let i = 0; i < 6000; i++) T += .05 * (room + R * (50 + L * 2 ** ((T - 25) / 18)) - T); return T; };
   if (Math.round(e(35, 2, .6) - e(25, 2, .6)) !== 13) no('8-2 好的那台多熱幾度');
-  if (leak(3, 25, 79) !== 24) no('c_cold 漏電'); is('c_cold', '約 24 格');
-  if (leak(3, 44, 62) !== 6 || leak(3, 44, 80) !== 12) no('p_roof2 漏電'); is('p_roof2', '12 格');
-  if (leak(4, 25, 43) !== 8 || leak(4, 25, 61) !== 16 || 4 + 4 + 4 >= 14) no('p_bus1 漏電'); is('p_bus1', '甲');
-  const b = e(30, 2, .6), x = e(30, 3, .6) - b, y = e(30, 2, .69) - b, z = e(30, 3, .69) - b; if (!near(x, 5, .6) || !near(y, 8, .6) || z <= 20 || z >= 25) no(`p_bus2 ${x} ${y} ${z}`); is('p_bus2', '比 13 度多');
-  if (I.p_roof2.ans === 2 || I.p_bus1.ans === 1) no('都選最大的也會過'); }
+  if (3 * 2 ** ((79 - 25) / 18) !== 24 || ITEMS.c_cold.opts[ITEMS.c_cold.ans] !== '約 24 格') no('c_cold 漏電'); }
+// 案子的證明題在 halls/semi/cases/（foundry cases check 查）；這裡只對：每組兩題、教過的幕和 cases.yaml 的 taught 一樣
+{ const FP = require('../proof.data.js'), cy = fs.readFileSync(path.join(G, 'cases.yaml'), 'utf8'), src = fs.readFileSync(path.join(__dirname, '../case.js'), 'utf8'), TAUGHT = eval('(' + src.match(/const TAUGHT = (\{.*?\});/)[1] + ')'), seen = {};
+  for (const [id, cs] of Object.entries(TAUGHT)) for (const x of cs) (seen[x] = seen[x] || []).push(id);
+  let n = 0; for (const m of cy.matchAll(/lp:\n\s+- LP-SEMI-(\d{4})\n\s+taught:\n((?:\s+- \S+\n)+)/g)) { n++; const y = m[2].match(/\d+-\d/g).sort().join(), z = (seen[m[1]] || []).sort().join(); if (y !== z) no(`教過的幕 ${m[1]}：case.js ${z}，cases.yaml ${y}`); } if (n !== 6) no(`cases.yaml 只對到 ${n} 個學習點`);
+  FP.sets.forEach(s => ['A', 'B'].forEach(v => { if (s.vers[v]?.items.length !== 2) no(`${s.id} ${v} 要兩題`); })); if (FP.sets.length !== 3 || FP.chal.length !== 2) no('案子證明要三組、挑戰要兩題'); }
 // 徽章：41 個學習點都有一句「能……」，和工作站的學習點對得起來
-{ const b = fs.readFileSync(path.join(__dirname, '../badge.js'), 'utf8'), can = Object.fromEntries([...b.matchAll(/'(\d{4})': '([^']+)'/g)].map(m => [m[1], m[2]])), ids = fs.readdirSync(path.join(__dirname, '../st')).filter(f => /^u\d/.test(f)).flatMap(f => [...fs.readFileSync(path.join(__dirname, '../st', f), 'utf8').matchAll(/\bid: ?'(\d{4})'/g)].map(m => m[1]));
+{ const can = Object.fromEntries(require('../../shared/catalog.data.js').units.filter(u => u.hall === 'semi').flatMap(u => u.lps.map(x => [x.lp.slice(-4), x.can]))), ids = fs.readdirSync(path.join(__dirname, '../st')).filter(f => /^u\d/.test(f)).flatMap(f => [...fs.readFileSync(path.join(__dirname, '../st', f), 'utf8').matchAll(/\bid: ?'(\d{4})'/g)].map(m => m[1]));
   if (ids.length !== 41) no(`學習點 ${ids.length} 個`); for (const i of ids) if (!can[i]) no(`徽章少一句 ${i}`); for (const [i, t] of Object.entries(can)) if (!ids.includes(i) || !/^能/.test(t) || len(t) > 25 || /—|他|她/.test(t)) no(`徽章這句不行 ${i} ${t}`); }
 // 劇本：對白長度與標點、題目都接得上、圖找得到、結案單放得出證據、每一章走得完
 { const { ART, SOON, EV, CHAP, MORE, INTRO, ABOUT, OPEN, SCENES } = Y, IMG = path.join(__dirname, '../img'), plain = t => t.replace(/<[^>]+>/g, ''), WHO = /^(guang|shen|kui|k|yan|zha|feng|tel|你|\*)(\.[a-z]+)?$/, used = new Set(), src = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), ops = src('ops.js'), app = src('app.js'), views = src('views.js');
@@ -67,10 +64,10 @@ console.log('正解位置', pos.join('/')); if (Math.max(...pos) > .5 * pos.redu
       if (x.who) line(w, `${x.who} ${x.c}`); if (x.say) [].concat(x.say).forEach(l => l.split('<br>').forEach((t, i) => line(w, i ? '* ' + t : t))); if (x.card) { if (!EV[x.card]) no(`${w} 沒有證據卡 ${x.card}`); cards.add(x.card); }
       if (x.pic) art(w, x.pic); if (x.reel && x.reel !== 'OPEN') no(`${w} 沒有這段過場 ${x.reel}`);
       if (x.do && !new RegExp(`^  ${x.do}: (t|\\(t, card\\)) =>`, 'm').test(ops)) no(`${w} 沒有動手操作 ${x.do}`); if (x.view && !views.includes(`  ${x.view}: `)) no(`${w} 沒有這張圖 ${x.view}`); if (x.ev) { if (!EV[x.ev]) no(`${w} 沒有證據卡 ${x.ev}`); cards.add(x.ev); }
-      for (const q of [x.q, ...(x.proof || []).flat()].filter(Boolean)) { used.add(q); const it = ITEMS[q]; if (!it) { no(`${w} 沒有題目 ${q}`); continue; } if (!it.why && !['tune', 'forge', 'example'].includes(it.type)) no(`${q} 沒有說明`); if (it.fig && !views.includes(`  ${it.fig}: `)) no(`${q} 沒有這張圖 ${it.fig}`);
+      for (const q of [x.q].filter(Boolean)) { used.add(q); const it = ITEMS[q]; if (!it) { no(`${w} 沒有題目 ${q}`); continue; } if (!it.why && !['tune', 'forge', 'example'].includes(it.type)) no(`${q} 沒有說明`); if (it.fig && !views.includes(`  ${it.fig}: `)) no(`${q} 沒有這張圖 ${it.fig}`);
         if (it.type === 'close') { const have = it.good.filter(g => cards.has(g)); if (have.length < it.need) no(`${q} 走到這裡還拿不到足夠的證據卡`); it.opts.forEach((_, i) => { if (i !== it.ans) line(`${q}.bad${i}`, it.bad[i] || ''); }); line(q + '.badEv', it.badEv); if (it.good.length === it.ev.length) no(`${q} 每張證據卡都對，等於沒問`); } }
       if (x.by && x.o && !['wash', 'side', 'ask'].includes(x.by[0])) { const it = ITEMS[x.by[0]]; if (!it) no(`${w} 沒有賭注 ${x.by[0]}`); else if (it.opts.length !== x.by[1].length || x.by[1].some(i => !x.o[i])) no(`${w} 賭注的回應對不上選項`); }
-      if (x.by && x.o) x.o.forEach(o => all(w, o)); if (x.c) x.o.forEach(o => { if (len(o[0]) > 25) no(`${w} 選項太長`); all(w, o[1]); }); for (const k of ['each', 'ok', 'no', 'first', 'again', 'sign']) all(`${w}.${k}`, x[k]); if (x.proof && (x.proof.length !== 2 || x.proof.some(p => p.length !== 2))) no(`${w} 證明題要兩組，每組兩題`); }); }
+      if (x.by && x.o) x.o.forEach(o => all(w, o)); if (x.c) x.o.forEach(o => { if (len(o[0]) > 25) no(`${w} 選項太長`); all(w, o[1]); }); for (const k of ['each', 'ok', 'no', 'first', 'again', 'sign']) all(`${w}.${k}`, x[k]); if (x.proof && (!x.ok || !x.no || !c.s.some(y => y.first && y.again && y.no))) no(`${w} 證明那一幕要有 first、again、no 和過了、沒過的話`); }); }
   for (const [k, c] of Object.entries(CHAP)) { if (c.next && !CHAP[c.next]) no(`${k} 下一章不存在`); if (c.bet && (!ITEMS[c.bet] || !c.s.some(i => SCENES[i]?.s.some(x => x.q === c.bet)))) no(`${k} 的賭注沒有出現在這一章`); }
   for (const id of Object.keys(SCENES)) if (!order.includes(id)) no(`${id} 沒有章節用到`); for (const q of Object.keys(ITEMS)) if (!used.has(q)) no(`${q} 沒有被劇本用到`); for (const n of Object.keys(EV)) if (!cards.has(+n)) no(`證據卡 ${n} 拿不到`); }
 // 案件本的圖解：一行 25 字內、圖上的編號和步驟一樣多、圖找得到或還在提示詞清單裡

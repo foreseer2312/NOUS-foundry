@@ -1,0 +1,128 @@
+"""各館共用的證明規則、案子檔與刷不過的檢查（foundry/cases.py、sources/prototypes/shared/）。"""
+import json
+import os
+import re
+import subprocess
+from pathlib import Path
+
+import pytest
+import yaml
+
+from foundry import cases
+
+ROOT = Path(__file__).resolve().parents[1]
+SHARED = ROOT / 'sources' / 'prototypes' / 'shared'
+
+
+def node(*args):
+    return subprocess.run(['node', *map(str, args)], capture_output=True, text=True, cwd=ROOT, env={**os.environ, 'TZ': 'UTC'})
+
+
+def test_shared_js():
+    """兩館共用核心的單元測試（A1 規格的 22 條，加證明、徽章、極限挑戰、護照）。"""
+    r = node('--test', *sorted((ROOT / 'tests' / 'shared').glob('*.test.js')))
+    assert r.returncode == 0, r.stdout[-4000:]
+
+
+def test_rules_data_is_exported_from_proof_yaml():
+    """規則只有一份正本：匯出檔和 rules/proof.yaml 對得上。"""
+    assert (SHARED / 'rules.data.js').read_text(encoding='utf-8') == cases.rules_js(ROOT)
+    y = yaml.safe_load((ROOT / 'rules' / 'proof.yaml').read_text(encoding='utf-8'))
+    data = json.loads(re.search(r'NOUS_RULES = (\{.*\});', cases.rules_js(ROOT)).group(1))
+    assert data['proof'] == y['proof'] and data['model'] == y['model']
+
+
+# ---------- 案子檔 → 網頁資料、cases.yaml、內容快照 ----------
+def test_quantum_js():
+    r = node('--test', *sorted((ROOT / 'tests' / 'quantum').glob('*.test.js')))
+    assert r.returncode == 0, r.stdout[-4000:]
+
+
+@pytest.mark.parametrize('hall', ['quantum', 'semi'])
+def test_exports_match_the_case_files(hall):
+    """網頁資料和 graph/cases.yaml 都由案子檔匯出，手改會被這裡擋下。"""
+    for path, text in cases.exports(hall, ROOT).items():
+        assert path.read_text(encoding='utf-8') == text, f'{path.name} 和案子檔對不上，跑 foundry cases build'
+
+
+def test_repo_cases_have_no_blocks():
+    for hall in ('quantum', 'semi'):
+        assert [f for f in cases.check(hall, ROOT) if f['level'] == 'block'] == []
+
+
+@pytest.fixture
+def hall(tmp_path):
+    """把量子館的案子檔複製一份來弄壞。"""
+    import shutil
+    for d in ('halls/quantum/cases', 'halls/quantum/cards', 'halls/quantum/graph', 'halls/semi/cases', 'rules'):
+        shutil.copytree(ROOT / d, tmp_path / d)
+    return tmp_path
+
+
+def codes(root, h='quantum'):
+    return {f['code'] for f in cases.check(h, root) if f['level'] == 'block'}
+
+
+def edit(root, name, f, h='quantum'):
+    p = root / 'halls' / h / 'cases' / f'{name}.yaml'
+    d = yaml.safe_load(p.read_text(encoding='utf-8'))
+    f(d)
+    p.write_text(yaml.safe_dump(d, allow_unicode=True, sort_keys=False), encoding='utf-8')
+
+
+BREAK = {
+    '證明題兩版同一個情境': ('G20', 'proof', lambda d: d['items'][2].update(sit=d['items'][0]['sit'])),
+    '證明題沒寫情境': ('G20', 'proof', lambda d: d['items'][0].pop('sit')),
+    '隔週題沒有原題號': ('G20', 'proof', lambda d: next(i for i in d['items'] if i['ver'] == 'W').pop('src')),
+    '這一格沒有任何一幕教過': ('G17', 'c3', lambda d: [c.pop('lp', None) for c in d['cards'].values()]),
+    '用到不存在的工具卡': ('G21', 'c0', lambda d: d['scenes'][4]['steps'].append({'card': 'c0.nope'})),
+    '貓回話的分類對不上先猜': ('G21', 'c0', lambda d: d['scenes'][4]['steps'].append({'re': 'c0.again', 'typo': []})),
+    '補救指到不存在的幕': ('G21', 'c3', lambda d: d['redo'].update(pitch=['3-99'])),
+    '一行超過二十五個字': ('G22', 'c0', lambda d: d['scenes'][0]['steps'].append(['貓', '字' * 26])),
+    '用了破折號': ('G22', 'c0', lambda d: d['scenes'][0]['steps'].append(['貓', '好——吧'])),
+    '說成認證': ('G22', 'c0', lambda d: d['door']['steps'].append(['貓', '這是認證。'])),
+    '選項的答案超出範圍': ('G21', 'c0', lambda d: d['scenes'][4]['steps'].append({'pick': {'item': 'x', 'kind': 'guess', 'q': '？', 'opts': ['a', 'b'], 'ans': 5}})),
+    '算式和答案對不上': ('G23', 'proof', lambda d: next(i for i in d['items'] if i.get('calc')).update(ans_value=12345)),
+    '挑戰的錯答案沒標卡在哪': ('G24', 'challenge', lambda d: d['items'][0]['stuck'].popitem()),
+    '挑戰用到沒有證明題的學習點': ('G24', 'challenge', lambda d: d['items'][0]['lp'].append('LP-QC-0103')),
+    '預測完沒有看到了什麼': ('G25', 'c0', lambda d: [s['cat'].pop('see') for x in d['scenes'] for s in x['steps'] if isinstance(s, dict) and 'cat' in s]),
+}
+
+
+@pytest.mark.parametrize('name', BREAK)
+def test_check_catches(hall, name):
+    code, f, how = BREAK[name]
+    assert code not in codes(hall)
+    edit(hall, f, how)
+    assert code in codes(hall)
+
+
+def test_naive_is_kept_per_version(hall):
+    """沒學過的人答對幾成跟著版本走；題目一改，舊的比例作廢（變回空的，不當成合格）。"""
+    from foundry import graph, yamlio
+    items = {i['path']: i for i in cases.snapshot('quantum', hall)['items']}
+    ids = graph.case_versions(cases.graph_cases('quantum', hall))['c3.p#1']
+    yamlio.write(hall / 'halls/quantum/graph/naive.yaml', {'runs': {'c3.p#1': {'sig': graph._naive_sig(items, ids), 'both': .12, 'n': 25, 'items': ids}}})
+    pick = lambda: next(s for s in cases.sets('quantum', hall) if s['case'] == 'c3')['vers']
+    assert (pick()['A']['naive'], pick()['B']['naive']) == (.12, None)
+    edit(hall, 'proof', lambda d: next(i for i in d['items'] if i['case'] == 'c3' and i['ver'] == 'A').update(q='改過的題目？'))
+    assert pick()['A']['naive'] is None
+
+
+def test_naive_pack_supports_number_items():
+    from foundry import graph
+    pk = graph.naive_packs('quantum', ROOT, n=3)
+    assert set(pk) == {f'c{i}.p#{k}' for i in range(7) for k in (1, 2, 3)}
+    assert '填一個數字' in pk['c0.p#1'] and '解說' not in pk['c0.p#1']
+
+
+def test_catalog_has_no_answers_and_matches_export():
+    """護照頁的目錄兩館都有，不帶題目和答案；沒有獨立重標過的跨館能力不畫。"""
+    c = cases.catalog(ROOT)
+    assert (SHARED / 'catalog.data.js').read_text(encoding='utf-8') == cases.catalog_js(ROOT)
+    assert (len([u for u in c['units'] if u['hall'] == 'semi']), len([u for u in c['units'] if u['hall'] == 'quantum'])) == (9, 8)
+    assert sum(len(u['lps']) for u in c['units']) == 41 + 13
+    txt = json.dumps(c, ensure_ascii=False)
+    assert '"ans"' not in txt and '"why"' not in txt and '"q"' not in txt
+    ids = {s['id'] for s in c['sets']}
+    assert all(x['star'] in ids for x in c['chal'] if x['star'])

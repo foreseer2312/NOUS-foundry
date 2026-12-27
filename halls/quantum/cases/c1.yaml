@@ -1,0 +1,98 @@
+id: c1
+tag: 一
+name: 往下
+year: 1908
+order: 1
+odd: 接上新線，最冷的那層反而超標。
+wrong: 最冷的那層最會吸熱。
+truth: 冷卻功率跟溫度平方走，越冷帶得走的熱越少。
+facts: [F-QC-0019, F-QC-0028, F-QC-0013, F-QC-0039]
+cards:
+  c1.gap:
+    name: 能階和溫度
+    fig: levels
+    lines: ['5 GHz 的能階差，換成溫度約 0.24 K。', 4 K 比它熱十幾倍。, 熱太多，量子位元會被亂推。]
+  c1.power:
+    name: 冷卻功率
+    fig: cool
+    lp: [LP-QC-0401]
+    lines: [混合室帶得走的熱，跟溫度平方走。, 溫度變兩倍，帶得走的熱變四倍。, 溫度減半，只剩四分之一。, '熱多一倍，溫度只多約 1.4 倍。']
+  c1.balance:
+    name: 平衡
+    lines: [進來的熱和帶得走的一樣，溫度就停住。]
+  c1.budget:
+    name: 熱預算
+    lp: [LP-QC-0408]
+    lines: [先看規格溫度下，帶得走多少。, 扣掉已經進來的熱。, 剩下的，再平分給每條新線。]
+scenes:
+- id: 1-1
+  art: [timewin, '1908', flask]
+  steps:
+  - ['*', 1908 年，昂內斯第一次把氦變成液體。]
+  - ['*', 1911 年，又發現汞在約 4.2 K 超導。]
+  - [貓, 4 K？夠冷了吧。]
+  - ['*', 約 4 K，對量子位元夠冷嗎？]
+  - card: c1.gap
+  - art: [fridge, 2]
+  - [貓, 所以還要往下。]
+- id: 1-2
+  art: [fridge, 2]
+  steps:
+  - [貓:哼, 我約 10 瓦。]
+  - ['*', 貓的 10 瓦是教學值。]
+  - [貓, 混合室在 20 mK，只帶得走 19 微瓦。]
+  - [貓:疑, 差五十萬倍。我一進去，整台就熱了。]
+  - [貓:服, 好。我留在頂板。]
+  - [貓, 你下去，從讀出線跟我說。]
+- id: 1-3
+  art: [fridge, 4]
+  steps:
+  - ['*', 這批線沒做好熱錨定，帶下去的熱特別多。]
+  - ['*', 任務：再接 24 條線，混合室守在 20 mK 以下。]
+  - [貓, 24 條？混合室最冷，最會吸熱。]
+  - slide: {item: c1.T, kind: guess, lp: LP-QC-0401, ctx0: 現在約 14.1 mK。, q: 多接 24 條 0.5 微瓦的線，會停在幾 mK？, min: 10, max: 40, step: 0.5, unit: ' mK', zones: [[20.5, 22, ok], [14.5, 16, same], [30, 34, linear]]}
+  - bench: {use: wires, q: 0.5, n: 24, text: 接上 24 條粗線。, goal: T > 21, say: 超標了？它不是最會吸熱嗎？}
+  - art: [fridge, 4]
+  - re: c1.T
+    ok: [[貓:哼, 算得挺準。誰教你的？]]
+    same: [[貓, 以為多幾條沒差？我也是。]]
+    linear: [[貓, 熱多一倍，溫度沒多一倍。看卡。]]
+    other: [[貓, 差得遠。看卡。]]
+  - card: c1.power
+  - card: c1.balance
+  - art: [fridge, 4]
+  - [貓:服, 越冷，帶得越少。冰塊騙了我。]
+- id: 1-4
+  art: [fridge, 4]
+  steps:
+  - card: c1.budget
+  - pick: {item: c1.budget, kind: pred, lp: LP-QC-0408, ctx0: 20 mK 帶得走 19 微瓦，原本已經進來 9.5 微瓦。, q: 24 條平分餘裕，一條最多幾微瓦？, opts: [約 0.40, 約 0.79, 約 9.5], ans: 0, cls: [ok, nosub, whole], calc: true}
+  - bench: {use: wires, q: 0.5, n: 24, text: 三種線都試試，找出過關的那種。, goal: cool, say: 只有最細的那種過關。差一點也不行。}
+  - pick: {item: c1.budget.see, kind: guess, q: 哪一種線過關了？, opts: [每條 0.5 微瓦, 每條 0.4 微瓦, 每條 0.35 微瓦], lock: 就是它}
+  - art: [fridge, 4]
+  - re: c1.budget
+    ok: [[貓:哼, 剛剛好。我就喜歡剛剛好。]]
+    nosub: [[貓, 沒扣掉原本的 9.5 吧？], {show: {name: 算式, lines: ['(19 − 9.5) ÷ 24，約 0.40 微瓦。']}}]
+    whole: [[貓, 整份給一條線？其他 23 條哭了。], {show: {name: 算式, lines: ['(19 − 9.5) ÷ 24，約 0.40 微瓦。']}}]
+- id: 1-5
+  art: [fridge, 4]
+  steps:
+  - cat:
+      item: c1.cat
+      lp: LP-QC-0401
+      say: [重來。我說的是最冷那層最會吸熱。, 在混合室多接 20 條以上，還是 20 mK 以下。]
+      conds: [[每條 0.5 微瓦的線, q = 0.5], [20 條以上, n >= 20], [接上, on = true]]
+      bet: 混合室還在 20 mK 以下。
+      predict:
+        slide: {item: c1.cat.guess, kind: pred, lp: LP-QC-0401, q: 照貓的條件做，會停在幾 mK？, min: 10, max: 40, step: 0.5, unit: ' mK', zones: [[20.5, 25, ok], [10, 20, coldest]]}
+      bench: {use: wires, q: 0.35, n: 10, pickN: true}
+      broke: T > 20
+      see: {q: 你看到了什麼？, opts: [溫度降了, 溫度停在 20 mK 以上, 溫度沒變], ans: 1, why: 看紅線：溫度過了 20 mK。}
+      win: [好啦。越冷的越扛不住熱。]
+      tip: 選每條 0.5 微瓦的線，條數調到 20 以上，再接上。
+door:
+  art: [fridge, 2, {door: '1928'}]
+  q: [要對晶片說話，得先把訊號削掉一百萬倍？]
+  steps: [[貓:疑, 削掉一百萬倍，還說得到話？]]
+  bye: [去吧。這裡什麼都不會少。]
+redo: {cooling: [1-5], budget: [1-4]}

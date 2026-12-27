@@ -10,6 +10,8 @@ origin:
 proof: []
 std:
 - u8.A#statements
+- c6.p#shuffle
+- c6.p#over
 floor: 高一
 prereqs:
 - to: LP-QC-0101

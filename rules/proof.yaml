@@ -1,0 +1,33 @@
+# 各館共用的證明規則與學習者模型參數：唯一正本。
+# foundry cases shared 匯出成 sources/prototypes/shared/rules.data.js，兩館載入同一份。改這裡，不要改匯出的檔。
+# 依據：rules/core.md 規則 4、5、7；A1（學習者模型）、A2（證明與重考）、S2（審計）2026-12-27 的定案。
+version: '0.1'
+maturity: 假設          # 還沒有真人資料；標「暫定」的數字等封閉測試校準
+proof:
+  items: 2              # core.md 規則 4：一張證明兩題都對
+  gapDays: 1            # 隔一天：離上次碰到這個學習點，日期至少差 1
+  gapHours: 8           # 暫定：避免 23 點學、0 點就考
+  weekDays: 7           # 隔週：離上次碰到滿 7 天再過一次，換金色
+  naiveMax: 0.35        # core.md：沒學過的人兩題都對的比例，超過就不算證據夠
+  passTarget: 0.60      # core.md：玩過的人兩題都對的門檻
+model:
+  prior: {mean: -0.6, sd: 1.3, k: 3}   # 沿用 V3、V4；mean、sd 暫定
+  slip: 0.08                           # 沿用 V3
+  numGuess: 0.045                      # 沿用 V3：填數字猜中
+  b: {易: -1, 中: 0, 難: 1}             # 暫定難度
+  guessMax: 0.5                        # 暫定：猜中率超過一半的題不進 m
+  fast: 0.1                            # 暫定：作答秒數不到預估的一成，當成亂按，不進 m
+# 每一種紀錄：m 進不進模型；touch 算不算碰到這個學習點；now 能不能算「當下會」
+kinds:
+  teach: {touch: true}                 # 看講解、工具卡
+  demo: {touch: true}                  # 看示範、看解過的題目、當場考我
+  hint: {touch: true}
+  prac: {touch: true}
+  start: {m: true, touch: true}        # 教之前的起點題；有學後證據就退場
+  pred: {m: true, touch: true}         # 教過之後、動手之前的預測
+  meas: {m: true, touch: true, now: true}
+  cat: {m: true, touch: true, now: true}   # 說給貓聽
+  proof: {m: true, touch: true}
+  chal: {m: true, touch: true}         # 極限挑戰：每個學習點各一筆，看不出對錯的不進模型
+  old: {}                              # 舊存檔的證明：只墊高徽章（best），不算現在會，也不算證據夠
+  guess: {}                            # 教之前的先猜、門題、賭注：只記錄

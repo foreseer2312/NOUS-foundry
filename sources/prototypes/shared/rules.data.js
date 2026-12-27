@@ -1,0 +1,3 @@
+/* 由 rules/proof.yaml 匯出（foundry cases build），不要手改 */
+var NOUS_RULES = {"version":"0.1","proof":{"items":2,"gapDays":1,"gapHours":8,"weekDays":7,"naiveMax":0.35,"passTarget":0.6},"model":{"prior":{"mean":-0.6,"sd":1.3,"k":3},"slip":0.08,"numGuess":0.045,"b":{"易":-1,"中":0,"難":1},"guessMax":0.5,"fast":0.1},"kinds":{"teach":{"touch":true},"demo":{"touch":true},"hint":{"touch":true},"prac":{"touch":true},"start":{"m":true,"touch":true},"pred":{"m":true,"touch":true},"meas":{"m":true,"touch":true,"now":true},"cat":{"m":true,"touch":true,"now":true},"proof":{"m":true,"touch":true},"chal":{"m":true,"touch":true},"old":{},"guess":{}}};
+if (typeof module !== 'undefined') module.exports = NOUS_RULES;

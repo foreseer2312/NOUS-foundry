@@ -1,0 +1,27 @@
+id: F-QC-0042
+title: 馮紐曼 1952 年講座：用三輸入多數決閘，只要每個閘出錯的機率夠小，就能可靠地計算（一般電路）
+layer: 原理
+history: true
+type: 事實
+shelf: 長
+next_check: 2029-12
+numbers:
+- 1952
+- 3
+quote: In 1952, von Neumann gave a series of groundbreaking lectures that proved it was possible for circuits consisting of 3-input majority gates that have a sufficiently small independent probability δ > 0 of malfunctioning to reliably compute Boolean functions.
+url: https://export.arxiv.org/abs/2408.08239
+snapshot_date: '2026-12-27'
+sources:
+- Yang, Strong Data Processing Inequalities and their Applications to Reliable Computation，arXiv:2408.08239（2024 預印本、評述，第二級，單一來源）
+- 一手：F-QC-0023 的高等研究院講義（static.ias.edu，本環境沒打開）
+notes: '- 「抄幾份再投票」對得上「多數決閘」。「零件夠好才行」對得上 sufficiently small。
+
+  - 單一的二手來源。上畫面前要讀 F-QC-0023 的講義原文確認。現在只能寫「多數決」，不寫細節。
+
+  - 這是一般電路。量子版見 F-QC-0043、F-QC-0044。
+
+  '
+verdict: 有條件
+used_in:
+- 第五章時光窗
+verdict_note: 有條件（單一二手來源；一手待讀）

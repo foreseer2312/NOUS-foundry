@@ -27,8 +27,8 @@ def item_hash(i) -> str:
 
 
 def is_v4(path: str) -> bool:
-    """V4 還在內測：題目還在改，先不凍結；定案後拿掉這個例外。"""
-    return path.startswith('p4.') or '.v4.' in path
+    """V4 和量子館的箱子故事還在內測：題目還在改，先不凍結；定案後拿掉這個例外。"""
+    return path.startswith(('p4.', 'qc.')) or '.v4.' in path
 
 
 def frozen_items(h: Hall) -> dict[str, str]:
@@ -102,7 +102,7 @@ def build(h: Hall, gate_result, units=None, root: Path = ROOT, note: str = '', a
     pages = {}
     for page in h.pages:
         spec = cfg['pages'][page]
-        if spec.get('kind') == 'stations':   # 還在內測、沒接退版：不收進正式版
+        if spec.get('kind') in ('stations', 'cases'):   # 還在內測、沒接退版：不收進正式版
             continue
         src = (root / spec['file']).read_bytes()
         (d / 'pages' / f'{page}.html.gz').write_bytes(gzip.compress(src))

@@ -10,6 +10,8 @@ origin:
 proof:
 - u4.proof[0].items.B
 - u4.proof[1].items.B
+std:
+- c2.p#db
 floor: 高一
 prereqs: []
 tools:

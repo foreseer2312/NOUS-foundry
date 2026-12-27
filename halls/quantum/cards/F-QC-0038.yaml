@@ -1,0 +1,29 @@
+id: F-QC-0038
+title: 宇宙微波背景輻射溫度 2.72548 ± 0.00057 K
+layer: 原理
+history: false
+type: 事實
+shelf: 長
+next_check: 2029-12
+numbers:
+- 2.72548
+- 0.00057
+- 2.725
+quote: The determination from the measurements from the literature is cosmic microwave background temperature of 2.72548±0.00057 K.
+url: https://export.arxiv.org/abs/0911.1955
+snapshot_date: '2026-12-27'
+sources:
+- Fixsen, The Temperature of the Cosmic Microwave Background, ApJ 707, 916–920 (2009)，arXiv:0911.1955
+notes: '- 畫面寫「宇宙背景輻射約 2.7 K」，不寫「外太空的溫度」。
+
+  - 混合室 6 到 20 mK（F-QC-0039），比它冷約 140 到 450 倍。畫面寫「冷一百倍以上」最安全。
+
+  - 只有一個來源；它本身是文獻綜合值，對原理層足夠。
+
+  '
+verdict: 正確
+used_in:
+- 主軸
+- 開場
+- 第三章真實之窗
+verdict_note: 可上畫面

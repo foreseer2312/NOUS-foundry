@@ -1,0 +1,133 @@
+id: c6
+tag: 終
+name: 四個盒子
+year: 1996
+order: 6
+odd: 四個都放進疊加，還是找不到貓。
+wrong: 兩種都在，就是一次試完四個。
+truth: 疊加直接量只隨機得到一個；要讓錯的抵消、對的加強，而且步數剛好。
+facts: [F-QC-0026, F-QC-0025, F-QC-0034, F-QC-0031, F-QC-0032]
+cards:
+  c6.pairs:
+    name: 編號
+    lp: [LP-QC-0102]
+    lines: [兩顆量子位元，有四個編號。, 每多一顆，要記的數字就多一倍。, n 顆要 2ⁿ 個。]
+  c6.raw:
+    name: 直接量
+    lp: [LP-QC-0905]
+    lines: [疊加直接量，只隨機得到一個。, 沒有安排，就沒有加速。]
+  c6.turn:
+    name: 轉一步
+    lp: [LP-QC-0905]
+    lines: [振幅有正有負。, 標記：把貓那盒的振幅變號。, 翻到平均另一邊：每條都對平均線翻過去。]
+  c6.cancel:
+    name: 抵消
+    lp: [LP-QC-0905]
+    lines: [錯的振幅互相抵消，對的加強。]
+  c6.steps:
+    name: 步數
+    lp: [LP-QC-0905]
+    lines: [轉過頭，對的又變小。, '最好的步數約 0.785 × √N。', 多做，一樣會轉過頭。]
+  c6.gate:
+    name: 選練：閘會出錯
+    lines: [每多一個步驟，就多一次出錯的機會。, '每步 98% 做對（教學值）：', '10 步全對，約 82%。', '100 步全對，只剩約 13%。']
+scenes:
+- id: 6-1
+  art: [timewin, '1996', boxes]
+  steps:
+  - ['*', 1996 年，葛羅佛提出：]
+  - ['*', 在 N 個裡找一個，約要 √N 步。]
+  - [貓, 四個找一個，√4 是 2。兩步？]
+  - ['*', 四個盒子藏一隻貓，要找幾次？]
+  - art: [fridge, 0]
+  - [貓, 我躲好了。在哪一盒，我封進標記。]
+  - ['*', 貓一定在某一盒。]
+  - ['*', 疊加的是兩顆量子位元的四個編號。]
+  - [貓:哼, 別以為我分成四隻。我一隻，很完整。]
+  - card: c6.pairs
+- id: 6-2
+  art: [fridge, 4]
+  steps:
+  - cat:
+      item: c6.cat
+      lp: LP-QC-0905
+      say: [四個編號都在了。這不就一次試完？, 放進疊加直接量，次次找到我。]
+      conds: [[真的疊加, fixed = false], [不標記，也不轉, did.length = 0], [重來 ×1000, act = many]]
+      bet: 900 次以上找到我。
+      predict:
+        slide: {item: c6.cat.guess, kind: guess, lp: LP-QC-0905, ctx0: 四個編號的振幅都是 0.5。, q: 照貓的條件做，幾次找到貓？, min: 0, max: 1000, step: 10, unit: ' 次', zones: [[200, 300, ok], [900, 1000, all]]}
+      bench: {use: amp, keys: [mark, step, reset, many]}
+      broke: cat < 900
+      see: {q: 你看到了什麼？, opts: [每次都找到貓, 四個編號各約四分之一, 一次都沒找到], ans: 1, why: 看長條：四條差不多長。}
+      win: [才兩百多次？跟亂猜一樣。]
+      tip: 按重新放進疊加，什麼都別動，直接量。
+  - card: c6.raw
+- id: 6-3
+  art: [fridge, 4]
+  steps:
+  - card: c6.turn
+  - pick: {item: c6.mark, kind: guess, lp: LP-QC-0905, q: 按下標記後，量到貓那盒的機率？, opts: [0%, 25%, 50%, 100%], ans: 1}
+  - bench: {use: amp, keys: [mark, many], text: 按標記，再量一千次。, goal: did.length = 1 & cat >= 0, say: 標了還是 25%？白標。}
+  - re: c6.mark
+    ok: []
+    other: [{show: {lines: [變號了，平方一樣。]}}]
+  - pick: {item: c6.one, kind: guess, lp: LP-QC-0905, q: 再按翻到平均另一邊，量到貓那盒的機率？, opts: [0%, 25%, 50%, 100%], ans: 3}
+  - bench: {use: amp, a: [0.5, 0.5, -0.5, 0.5], keys: [over, many], text: 翻到平均另一邊，再量一千次。, goal: did.length = 1 & cat >= 0, say: 一步就抓到我。}
+  - card: c6.cancel
+- id: 6-4
+  art: [fridge, 4]
+  steps:
+  - [貓, 一步 100%，兩步不就更穩？]
+  - pick: {item: c6.two, kind: pred, lp: LP-QC-0905, q: 再轉一步，量到貓那盒的機率？, opts: [0%, 25%, 50%, 100%], ans: 1, cls: [other, ok, other, more]}
+  - bench: {use: amp, a: [0, 0, 1, 0], keys: [step, many], text: 再轉一步，量一千次。, goal: did.length = 1 & cat >= 0}
+  - pick: {item: c6.two.see, kind: guess, q: 多轉一步，找到貓的次數變怎樣？, opts: [變多, 差不多, 變少], lock: 就是這樣}
+  - art: [fridge, 4]
+  - re: c6.two
+    ok: [[貓:哼, 行。你連轉過頭都算到。]]
+    more: [[貓, 我也以為越多越保險。它會轉回去。]]
+    other: [[貓, 看長條怎麼翻。]]
+  - [貓, 轉過頭了？跟你第三章推到 1 一樣。]
+  - card: c6.steps
+- id: 6-5
+  art: [fridge, 4]
+  steps:
+  - [貓, '開場你選了「{c0.door}」。']
+  - [貓, 來，試試真的早就定好會怎樣。]
+  - pick: {item: c6.fixed, kind: guess, q: 早就定好的話，轉一步後的機率？, opts: [0%, 25%, 50%, 100%], ans: 1, cls: [other, ok, other, hidden]}
+  - bench: {use: amp, fixed: true, keys: [step, many], text: 早就定好模式：轉一步，再量一千次。, goal: did.length >= 1 & cat >= 0}
+  - art: [fridge, 4]
+  - re: c6.fixed
+    ok: [[貓:哼, 你早就看穿了，對吧。]]
+    hidden: [[貓, 看吧，定好的抵消不了。]]
+    other: [[貓, 看結果。各 25%。]]
+  - [貓, 早就定好，就沒有東西可以抵消。]
+  - [貓, 我這種大又熱的，跟早就定好沒兩樣。]
+  - [貓, 這兩顆不一樣：夠冷、夠靜、夠單純。]
+  - opt: {q: 真機沒那麼乾淨。想看就進來。, go: 進去看看, skip: 先不用, steps: [{card: c6.gate}]}
+- id: 6-6
+  art: [open]
+  steps:
+  - [貓, 找到我了。一步。]
+  - [貓, 從最底下，沿著線上來的答案。]
+  - art: [timewin, '1981', boxes]
+  - ['*', 1981 年，費曼演講「用電腦模擬物理」。]
+  - ['*', 說：大自然不是古典的。]
+  - art: [open]
+  - [貓, 1935 年，有人拿我舉了一個荒唐的例子。]
+  - [貓, 現在，我的問題成了機器的地基。]
+  - [貓:服, 我還是下不去。太大、太熱，也太複雜。]
+  - [貓, 要夠冷、夠靜、夠單純，才守得住兩種。]
+  - ['*', 用誤差更正跑出有用的大計算，]
+  - ['*', 到 2026 年還沒人做到。]
+  - ['*', IBM 公布的目標是 2029 年。]
+  - [貓, 所以，還沒完。]
+  - [貓, 下一個荒謬的問題，寫進來。]
+  - write: {q: 寫一句你想問的。, small: 只存在你這台裝置。別寫名字和電話。, go: 蓋上, skip: 先不寫}
+  - art: [end]
+  - [貓:睡, 拿去。你做得到的，都寫在護照裡。]
+door:
+  art: [end]
+  q: []
+  steps: [['*', 晶片怎麼做出來的？隔壁館有答案。]]
+  bye: []
+redo: {shuffle: [6-2], over: [6-4]}

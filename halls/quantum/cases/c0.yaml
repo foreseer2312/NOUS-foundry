@@ -1,0 +1,117 @@
+# 量子館序章。這份是內容正本：改這裡，再跑 foundry cases build。格式說明見 foundry/cases.py 開頭。
+id: c0
+tag: 序
+name: 敲盒子
+order: 0
+odd: 量一次是 1，再準備一次又變 0。
+wrong: 量一次就知道機率。
+truth: 量完就落定；每種結果的機率是振幅的平方，要重來很多次才看得到。
+facts: [F-QC-0034, F-QC-0038, F-QC-0039, F-QC-0040, F-QC-0003, F-QC-0019]
+cards:
+  c0.once:
+    name: 量一次
+    lp: [LP-QC-0101]
+    lines: [量一次，只得到一個結果。, 量完就落定，馬上再量還是它。, 要重新準備，才又有兩種可能。]
+  c0.amp:
+    name: 振幅
+    lines: [每一種結果，帶一個數字，叫振幅。, 振幅決定量到它的機會。, 怎麼決定？先猜，再量一千次。]
+  c0.square:
+    name: 機率是振幅的平方
+    lp: [LP-QC-0105]
+    lines: [量到的機率，是振幅的平方。, '1：0.8 × 0.8 ＝ 0.64，約 64%。', '0：0.6 × 0.6 ＝ 0.36，約 36%。', '兩個加起來，剛好 100%。']
+scenes:
+- id: 0-1
+  art: [closed]
+  steps:
+  - [貓, 別開。一開，我就只剩一種了。]
+  - pick: {item: c0.door, kind: guess, q: 打開會看到什麼？, opts: [醒著, 睡著, 又醒又睡, 早就決定好]}
+  - art: [closed]
+  - [貓, 選好了？開吧。反正攔不住你。]
+- id: 0-2
+  art: [open]
+  steps:
+  - [貓, 醒的。其實不用等你開。]
+  - [貓, 別以為是你的眼睛。光、熱、空氣，碰到都算。]
+  - [貓:哼, 好啦，我太大又太熱。]
+  - [貓, 盒裡的空氣一直碰我，跟早就定好沒兩樣。]
+- id: 0-3
+  art: [timewin, '1935', paper]
+  steps:
+  - ['*', 1935 年，薛丁格寫了一篇論文。]
+  - ['*', 舉了一個荒唐的例子：鋼箱裡的貓。]
+  - [貓, 就是我。荒唐例子本貓。]
+  - [貓, 論文寫活貓和死貓。我堅持說睡或醒。]
+  - [貓:疑, 那到底有沒有東西，開之前真的兩種都在？]
+  - [貓, 聽說有人蓋了一個真的盒子。]
+- id: 0-4
+  art: [fridge, 0]
+  steps:
+  - ['*', 超導量子電腦的冷凍機。]
+  - [貓:哼, 金色的。品味還行。]
+  - [貓, 最底下，比宇宙背景輻射冷一百倍以上。]
+  - [貓, 人進不去。只能從線送問題下去。]
+  - art: [fridge, 4]
+  - ['*', 最底下有顆量子位元：兩片金屬板，約 0.75 毫米。]
+- id: 0-5
+  art: [fridge, 0]
+  steps:
+  - [貓, 按啊。看它是 0 還是 1。]
+  - bench: {use: box, box: main, only: [one], script: [1], goal: any}
+  - pick: {item: c0.again, kind: guess, lp: LP-QC-0101, q: 馬上再量一次，會是什麼？, opts: [一定還是 1, 0 和 1 都可能, 0 和 1 一起出現], ans: 0, cls: [ok, reroll, both]}
+  - bench: {use: box, box: main, only: [one], script: [1], start: {ready: false, v: 1, log: [1]}, goal: any}
+  - re: c0.again
+    ok: [[貓:哼, 算你懂。別得意。]]
+    reroll: [[貓, 我也這樣想。它沒變。]]
+    both: [[貓, 看，只出現一個。]]
+  - card: c0.once
+  - bench: {use: box, box: main, text: 按重新準備，再量一次。, only: [one, prep], script: [0], start: {ready: false, v: 1, log: [1, 1]}, goal: v = 0}
+  - art: [fridge, 0]
+  - [貓:疑, 它在耍我們？]
+- id: 0-6
+  art: [fridge, 0]
+  steps:
+  - bench: {use: box, box: main, text: 重新準備，再量一次。做十次看看。, only: [one, prep], goal: ten, say: 十次亂跳。這樣算什麼答案？}
+  - card: c0.amp
+  - slide: {item: c0.main, kind: guess, lp: LP-QC-0105, ctx0: '0 這邊的振幅 0.6，1 這邊 0.8。', q: 重來一千次，幾次是 1？, min: 0, max: 1000, step: 10, unit: ' 次', zones: [[590, 690, ok], [770, 830, amp], [470, 530, half], [950, 1000, once], [0, 50, once]]}
+  - bench: {use: box, box: main, text: 按重來 ×1000。再按一次看看。, only: [many], amps: [0.6, 0.8], first: [630, 650], mark: c0.main, goal: many2, say: 一千次，比例就穩了。}
+  - art: [fridge, 0]
+  - re: c0.main
+    ok: [[貓:哼, 猜中了？我才不信是你算的。]]
+    amp: [[貓, 800？我也這樣猜。差很多。]]
+    half: [[貓, 一人一半？它可不講公平。]]
+    once: [[貓, 全押一邊？它可不只一種。]]
+    other: [[貓, 差得遠。看卡。]]
+  - card: c0.square
+- id: 0-7
+  art: [fridge, 0]
+  steps:
+  - cat:
+      item: c0.cat
+      lp: LP-QC-0105
+      say: [我換一個新盒子。量一次，是 1。, 所以它就是 1。一千次九成以上是 1。]
+      conds: [[新盒子, box = new], [重來 ×1000, act = many]]
+      bet: 900 次以上是 1。
+      predict:
+        slide: {item: c0.cat.guess, kind: pred, lp: LP-QC-0105, ctx0: '新盒子：0 這邊的振幅 0.8，1 這邊 0.6。', q: 照貓的條件做，幾次是 1？, min: 0, max: 1000, step: 10, unit: ' 次', zones: [[310, 410, ok], [570, 630, amp], [900, 1000, once]]}
+      bench: {use: box, box: new, amps: [0.8, 0.6], first: [350, 370], only: [one, prep, many], script: [1]}
+      broke: ones < 900
+      see: {q: 你看到了什麼？, opts: [大約三成六是 1, 大約六成是 1, 幾乎都是 1], ans: 0, why: '1 這邊的振幅 0.6，平方是 0.36。'}
+      win: [好啦。量一次不算數。]
+      tip: 按重來 ×1000，看一千次裡有幾次是 1。
+- id: 0-8
+  art: [fridge, 0]
+  steps:
+  - [貓, '開場你選了「{c0.door}」。我記著。']
+  - [貓, 這顆是不是那樣，到最底下再算。]
+  - [貓, 中研院 2026 年公布的數字是 530 微秒。]
+  - [貓, 假設有一顆，推到 1 後，平均 530 微秒掉回 0。]
+  - [貓:疑, 那等滿 530 微秒，就全掉光了吧？]
+  - pick: {item: c0.capsule, kind: guess, q: 等滿 530 微秒，還在 1 的有多少？, opts: [全掉回 0, 剩一半, 約三分之一, 全部還在], ans: 2, lock: 封進鐵盒}
+  - art: [fridge, 0]
+  - [貓, 封好了。到第四章再打開。]
+door:
+  art: [fridge, 0, {door: '1908'}]
+  q: [越往下越冷，帶得走的熱卻越少？]
+  steps: [[貓, 門牌寫 1908。下去看看。]]
+  bye: [去吧。這裡什麼都不會少。]
+redo: {settle: [0-5], square: [0-7]}

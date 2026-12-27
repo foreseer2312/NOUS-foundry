@@ -1,0 +1,10 @@
+# 量子館的圓章：一個單元一枚，只畫有證明題的單元；句子在 proof.yaml 的 slots。
+units:
+- {id: '01', name: 量測}
+- {id: '02', name: 頻率}
+- {id: '03', name: 接面}
+- {id: '04', name: 低溫}
+- {id: '05', name: 衰減}
+- {id: '06', name: 壽命}
+- {id: '07', name: 找錯}
+- {id: '09', name: 演算法}

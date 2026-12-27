@@ -11,6 +11,7 @@ proof:
 - u3.proof[0].items.A
 std:
 - u3.A#statements
+- c1.p#cooling
 floor: 高一
 prereqs: []
 tools: []

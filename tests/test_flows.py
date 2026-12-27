@@ -57,7 +57,7 @@ def test_release_freezes_scored_items_and_rolls_back(sandbox):
     m1 = release.build(h, g, root=sandbox, allow_pending=True, today=dt.date(2026, 12, 12))
     assert m1['version'] == '2026.12.12-1' and len(m1['frozen']) > 50
     # 改到已計分的題目：不能發布
-    item = next(i for i in h.items if i.scored)
+    item = next(i for i in h.items if i.scored and i.uid in m1['frozen'])   # 內測頁（p4.、qc.）還沒收進正式版
     item.stem += '（改）'
     with pytest.raises(RuntimeError, match='已計分'):
         release.build(h, g, root=sandbox, allow_pending=True)

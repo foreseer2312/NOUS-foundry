@@ -1,0 +1,37 @@
+id: F-QC-0040
+title: 超導量子位元的大小：電容板約 0.1 到 0.75 毫米，肉眼尺度；產生量子行為的約瑟夫森接面約 0.1 到 0.3 微米，要電子顯微鏡
+layer: 現況
+history: false
+type: 事實
+shelf: 長
+next_check: 2029-12
+numbers:
+- 750
+- 175
+- 150
+- 30
+- 80
+- 130
+- 165
+- 0.3
+- 0.2
+quote: The two capacitor pads have dimensions of 750 µm × 175 (150) µm and are separated by a 30 (80) µm gap.
+url: https://export.arxiv.org/pdf/2606.07339
+snapshot_date: '2026-12-27'
+sources:
+- 中研院團隊 arXiv:2606.07339（預印本）：電容板 750 × 175（150）μm；接面標稱 150 nm × 100 nm；這幾顆的頻率約 2.9 到 3.4 GHz
+- Barends 等，Coherent Josephson qubit suitable for scalable quantum integrated circuits，PRL 111, 080502 (2013)，arXiv:1304.2322：十字形電容臂長 L = 130 或 165 μm；「The junction size is 0.30 × 0.20 µm2」
+notes: '- 兩個獨立來源，量級一致：量子位元本體是幾百微米的金屬圖案，接面是次微米。
+
+  - 第三章「量子位元真身」可以畫兩片鋁板（約 0.75 mm）中間夾一個小接面，標「接面約 0.1 微米」。
+
+  - 「用顯微鏡就看得見」：電容板用光學顯微鏡看得清楚；接面要電子顯微鏡（論文寫 electron-beam lithography 製作）。
+
+  - 中研院這顆約 3 GHz、Barends 是 4 到 6 GHz。館內用 5 GHz 是常見值，不衝突。
+
+  '
+verdict: 正確
+used_in:
+- 第三章
+- 真實之窗
+verdict_note: 可上畫面

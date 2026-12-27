@@ -65,11 +65,11 @@ def kind_of(path: str) -> str:
     rest = p.split('.', 1)[1] if '.' in p else ''
     if re.match(r'g\d+', p):
         return 'daily'
-    if rest.startswith('v4.') or p.startswith('p4.'):   # V4 的工作站與序章
+    if rest.startswith('v4.') or p.startswith(('p4.', 'qc.')):   # V4 的工作站與序章、量子館的箱子故事
         k = re.sub(r'\[\d+\]$', '', rest.split('.')[2]) if re.match(r'v4\.\d{4}\.', rest) else rest.replace('v4.', '', 1)
         if k.startswith('wall.') and not k.startswith('wall.item'):
             return 'challenge'
-        return {'proof': 'proof', 'case': 'case'}.get(k.split('.')[0], 'lesson')
+        return {'proof': 'proof', 'case': 'case', 'chal': 'challenge'}.get(k.split('.')[0], 'lesson')
     table = [
         (r'^role\.', 'work'), (r'^field$', 'field'), (r'^research$', 'research'),
         (r'^frontier\.hero', 'bio'), (r'^frontier\.(hook|name|intro|why)', 'challenge'),

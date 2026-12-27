@@ -626,10 +626,10 @@ def test_case_proofs_map_to_exactly_one_learning_point(sandbox):
     items[0] = 'p4.proof.no_such'
     yamlio.write(g / 'cases.yaml', c)
     msgs = blocks()
-    assert any('p4.proof.no_such 不在內容裡' in m for m in msgs) and any('p4.proof.p_five2 對到 0 個學習點' in m for m in msgs)
-    items[0] = 'p4.proof.p_five1'
+    assert any('p4.proof.no_such 不在內容裡' in m for m in msgs) and any('p4.proof.s1a_1001 對到 0 個學習點' in m for m in msgs)
+    items[0] = 'p4.proof.s1b_1001'
     yamlio.write(g / 'cases.yaml', c)
-    assert any('p4.proof.p_five1 對到 2 個學習點' in m for m in blocks())
+    assert any('p4.proof.s1b_1001 對到 2 個學習點' in m for m in blocks())
 
 
 def test_case_proofs_say_which_scene_taught_them(sandbox):
@@ -643,7 +643,7 @@ def test_case_proofs_say_which_scene_taught_them(sandbox):
     slot['taught'] = []
     yamlio.write(g / 'cases.yaml', c)
     msgs = blocks()
-    assert len(msgs) == 2 and all('沒寫哪一幕教的' in m for m in msgs) and any('p4.proof.p_roof2' in m for m in msgs)
+    assert len(msgs) == 3 and all('沒寫哪一幕教的' in m for m in msgs) and any('p4.proof.s3b_1201' in m for m in msgs)   # 每格三版
     slot['taught'] = ['8-1', '99-9']
     yamlio.write(g / 'cases.yaml', c)
     assert blocks() == ['case3.p#cold 寫的第 99-9 幕不在內容裡']
@@ -689,7 +689,7 @@ def test_naive_solver_rate_is_recorded_and_warned(sandbox):
     (g / 'naive.yaml').unlink(missing_ok=True)
     warns = lambda: {x['where']: x['msg'] for x in graph.check('semi', sandbox) if x['code'] == 'G19'}
     assert graph.spec(sandbox)['naive']['max'] == 0.35
-    assert sorted(warns()) == ['case1.p#1', 'case1.p#2', 'case2.p#1', 'case2.p#2', 'case3.p#1', 'case3.p#2']
+    assert sorted(warns()) == [f'case{c}.p#{v}' for c in (1, 2, 3) for v in (1, 2, 3)]
     assert all('還沒做' in m for m in warns().values())
 
     packs = graph.naive_packs('semi', sandbox, n=25)
@@ -707,7 +707,7 @@ def test_naive_solver_rate_is_recorded_and_warned(sandbox):
     import json as _j
     cp = sandbox / 'halls/semi/content/fab_v4.json'
     d = _j.loads(cp.read_text(encoding='utf-8'))
-    next(i for i in d['items'] if i['path'] == 'p4.proof.p_bus1')['stem'] += '（改過）'
+    next(i for i in d['items'] if i['path'] == 'p4.proof.s3b_1201')['stem'] += '（改過）'
     cp.write_text(_j.dumps(d, ensure_ascii=False), encoding='utf-8')
     assert '還沒做' in warns()['case3.p#2']                     # 題目改過，舊的比例不算數
 

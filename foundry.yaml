@@ -18,6 +18,11 @@ pages:
     kind: stations            # 題庫是 JS 資料檔（items.js、st/u*.js），由 extract_stations.js 攤平；sha256 蓋到全部題庫檔
     artifact: 3c87e36d-79e6-4c34-97fb-897009a5ae46   # NOUS Fab V4：序章與九個工作站
     hall: semi
+  qc_box:
+    file: halls/quantum/cases
+    kind: cases               # 量子館《打開盒子之前》：內容正本是案子檔，網頁 sources/prototypes/fab_quantum/ 只放播放器
+    artifact: ''
+    hall: quantum
   quantum_v3:
     file: sources/prototypes/quantum_v3.html
     proto_dir: qc            # 私有檔（lib/、eu/）在原型工作目錄的這個資料夾相對讀，見 FOUNDRY_PROTO_ROOT
