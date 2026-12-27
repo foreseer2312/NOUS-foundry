@@ -1,0 +1,23 @@
+id: F-SEMI-0047
+title: 頭皮的頭髮直徑約 60 到 80 µm
+layer: 原理
+history: false
+type: 事實
+attribution:
+- BioNumbers
+- Wolfram 2003
+shelf: 長
+next_check: 2027-12
+numbers:
+- 60
+- 80
+quote: Diameter of scalp hair | Range | 60 - 80 µm
+url: https://bionumbers.hms.harvard.edu/bionumber.aspx?id=114258
+snapshot_date: '2026-12-27'
+sources:
+- BioNumbers 114258，引 Wolfram 2003，J Am Acad Dermatol（搜尋摘要）
+- Archives of Aesthetic Plastic Surgery 2023（卡尺量 76.9 ± 12.3 µm，10 位女性；搜尋摘要）
+notes: 遊戲寫灰塵「只有頭髮的二十分之一粗」：3 到 4 µm 除以 60 到 80 µm，約 1/15 到 1/27，所以是大約。數值隨量法和族群改變。
+verdict: 正確（搜尋摘錄）
+used_in:
+- fab_v4:p4.story

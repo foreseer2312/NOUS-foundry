@@ -1,0 +1,21 @@
+id: F-SEMI-0046
+title: 台子上的微粒可以用清潔石磨掉：手動約 4 小時，機內自動約幾分鐘、但較不徹底
+layer: 原理
+history: false
+type: 事實
+attribution:
+- ASML
+shelf: 長
+next_check: 2027-12
+numbers:
+- 4
+quote: This in-situ cleaning is more time-efficient (order of minutes) than manual cleaning (4 hours), but is less thorough
+url: https://patents.google.com/patent/US11016402B2/en
+snapshot_date: '2026-12-27'
+sources:
+- US 11,016,402 B2（ASML；全文）
+- US 6,682,406（手持清潔石磨台面；全文）
+notes: 原文先前讀過全文，照錄在 sources/prototypes/fab_v4/realism/evidence_A.md 的 A-32。4 小時只有一份專利，遊戲寫「大約」。這次的搜尋沒有再找到這份專利，專利網站也被網路擋住，沒有重開。
+verdict: 正確（全文，先前讀過）
+used_in:
+- fab_v4:p4.story

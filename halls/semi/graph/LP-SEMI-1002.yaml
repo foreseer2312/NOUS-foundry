@@ -1,0 +1,81 @@
+id: LP-SEMI-1002
+name: 找得出晶圓糊掉該先查誰：看每片糊的位置一不一樣，粗線有沒有跟著糊
+type: 能力指標
+hall: semi
+unit: u9
+target: 案
+origin:
+  target: cases.u9
+  text: 3 號機之謎：是誰讓它印糊了
+proof: []
+std:
+- case1.p#pattern
+floor: 高一
+prereqs:
+- to: LP-SEMI-1001
+  strength: 軟
+  why: 知道細線離極限近、比較撐不住，會比較懂為什麼只有細線糊；只看位置也判得出來
+  source: 起草
+  conf: 低
+tools: []
+starts:
+- to: ST-0022
+  why: 三片晶圓不同、台子相同：找出每次都一樣的那個條件
+  source: 起草
+  conf: 低
+backbone: []
+measure:
+- level: 易
+  scene: 同一台曝光機連印三片晶圓。三片都在左下角同一個位置糊掉，其他地方都清楚。
+  ask: 最該先查哪裡？
+  options:
+  - 晶圓自己沾到的東西
+  - 放晶圓的台子
+  - 整台機器的焦距
+  answer: 1
+  distractors:
+    0: M4
+    2: M3
+  why: 晶圓一片一片換，台子一直是同一個。每片都糊在同一處，就先查台子。
+- level: 中
+  scene: 三片晶圓各有一小區細線糊掉。第一片在上面，第二片在右邊，第三片在中間。粗線都清楚。
+  ask: 哪一個原因最說得通？
+  options:
+  - 晶圓背面各自沾了東西
+  - 台子上有一粒灰塵
+  - 整台的焦距跑掉很多
+  answer: 0
+  distractors:
+    1: M1
+    2: M3
+  why: 台子上的灰塵會讓每片糊在同一處。位置一直換，就要查晶圓自己帶了什麼進來。
+- level: 難
+  scene: 三片晶圓都在右下角糊掉。清過台子，再印三片。右下角不再特別糊了。可是整片的粗線和細線都糊，右下角也一樣。
+  ask: 現在該查什麼？
+  options:
+  - 台子上又掉了一粒灰塵
+  - 新的晶圓都沾了東西
+  - 焦距有沒有跑掉
+  answer: 2
+  distractors:
+    0: M2
+    1: M4
+  why: 一粒灰塵只弄糊一小區。整片都糊、連粗線也撐不住，就要查整台的焦距。
+misconceptions:
+- id: M1
+  text: 每片都有糊，就一定是台子，不用看位置一不一樣。
+- id: M2
+  text: 一粒灰塵就會讓整片都糊。
+- id: M3
+  text: 只要細線糊了，就是整台機器的焦距跑掉。
+- id: M4
+  text: 糊的位置固定或會變，沒有差別。
+measures_other:
+  reading: 題目二到三句，用文字說位置，不用讀圖。
+  calc: 不用計算。
+  background: 台子每片共用、灰塵只墊高一小區，是案子裡教過的事。
+status: 審核中
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-27'
+note: 和 LP-SEMI-0903 的分別：0903 判斷測試端還是製程端，這個點在曝光機裡分台子、晶圓、整台焦距。焦距偏幾格怎麼讀，證明題沒有單獨驗，列在缺驗收。

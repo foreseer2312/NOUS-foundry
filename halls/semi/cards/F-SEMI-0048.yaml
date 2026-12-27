@@ -1,0 +1,22 @@
+id: F-SEMI-0048
+title: 溫度越高，漏電功率越大，漏電又變成熱；沒有停得住的溫度時，會熱失控
+layer: 原理
+history: false
+type: 事實
+attribution:
+- Bhat、Gumussoy、Ogras（2017）
+shelf: 長
+next_check: 2027-12
+numbers: []
+quote: In turn, higher temperature increases the leakage power exponentially, and leads to a positive feedback with nonlinear dynamics.
+url: https://arxiv.org/abs/1806.06180
+snapshot_date: '2026-12-27'
+sources:
+- arXiv 1806.06180（全文，2026-12-27 讀過）
+- Choi 等，ICCAD 2006，論文 7D.3（漏電與封裝熱阻決定會不會失控；搜尋摘要）
+- arXiv 0710.4729（次臨界漏電隨溫度指數上升；原句核對過）
+notes: 不是一變熱就失控：多數情況會停在一個溫度，散熱追不上時才停不下來；實際產品通常先降速或關機保護。遊戲寫「散熱追不上，溫度就一直往上」，條件有寫到。
+verdict: 正確（全文）
+used_in:
+- fab_v4:p4.c_loop.why
+- fab_v4:p4.c_case5.why

@@ -26,8 +26,13 @@ def item_hash(i) -> str:
     return _sha(json.dumps([i.stem, i.options, i.answer], ensure_ascii=False, sort_keys=True, default=str))
 
 
+def is_v4(path: str) -> bool:
+    """V4 還在內測：題目還在改，先不凍結；定案後拿掉這個例外。"""
+    return path.startswith('p4.') or '.v4.' in path
+
+
 def frozen_items(h: Hall) -> dict[str, str]:
-    return {i.uid: item_hash(i) for i in h.items if i.scored and '@v' not in i.path}
+    return {i.uid: item_hash(i) for i in h.items if i.scored and '@v' not in i.path and not is_v4(i.path)}
 
 
 def _dir(h: Hall, root: Path) -> Path:
@@ -97,6 +102,8 @@ def build(h: Hall, gate_result, units=None, root: Path = ROOT, note: str = '', a
     pages = {}
     for page in h.pages:
         spec = cfg['pages'][page]
+        if spec.get('kind') == 'stations':   # 還在內測、沒接退版：不收進正式版
+            continue
         src = (root / spec['file']).read_bytes()
         (d / 'pages' / f'{page}.html.gz').write_bytes(gzip.compress(src))
         pages[page] = {'file': spec['file'], 'sha256': hashlib.sha256(src).hexdigest(), 'artifact': spec.get('artifact', '')}

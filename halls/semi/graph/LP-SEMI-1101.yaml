@@ -1,0 +1,136 @@
+id: LP-SEMI-1101
+name: 判斷得了哪一批矽比較純：先換成一樣多，再比雜質有幾個
+type: 能力指標
+hall: semi
+unit: u10
+target: 案
+origin:
+  target: cases.u10
+  text: 沙之謎：哪一堆比較乾淨
+proof: []
+std:
+- case2.p#compare
+floor: 高一
+prereqs: []
+tools: []
+starts:
+- to: ST-0005
+  why: 十億、一億、一百萬之間差幾個十倍，要會換
+  source: 起草
+  conf: 低
+backbone: []
+measure:
+- level: 易
+  scene: 甲：每 100 個原子有 1 個雜質。乙：每 1,000 個原子有 5 個雜質。
+  ask: 哪一批比較純？
+  options:
+  - 甲比較純
+  - 乙比較純
+  - 總數不同，沒辦法比
+  answer: 1
+  distractors:
+    0: M1
+    2: M3
+  why: 都換成 1,000 個原子：甲有 10 個雜質，乙有 5 個。乙比較純。
+  vars:
+    a:
+      value: 100
+      unit: 個
+      from: 情境
+    b:
+      value: 1000
+      unit: 個
+      from: 情境
+    c:
+      value: 5
+      unit: 個
+      from: 情境
+- level: 中
+  scene: 甲：每 1 萬個原子有 3 個雜質。乙：每 100 萬個原子有 500 個雜質。
+  ask: 都換成 100 萬個原子來比，結果是什麼？
+  options:
+  - 甲比較純
+  - 乙比較純
+  - 一樣純
+  answer: 0
+  distractors:
+    1: M2
+    2: 算錯
+  why: 甲換成 100 萬個原子，有 300 個雜質；乙有 500 個。甲比較純。
+  vars:
+    a:
+      value: 10000.0
+      unit: 個
+      from: 情境
+    b:
+      value: 1000000.0
+      unit: 個
+      from: 情境
+    c:
+      value: 500
+      unit: 個
+      from: 情境
+    d:
+      value: 100
+      unit: 個
+      from: 情境
+- level: 難
+  scene: 規定每 10 億個原子最多 20 個雜質。甲批：每 1 億個有 1 個。乙批：每 1,000 萬個有 1 個。丙批：每 10 億個有 25 個。
+  ask: 哪幾批合格？
+  options:
+  - 甲和乙合格
+  - 只有甲合格
+  - 只有丙合格
+  - 甲和丙合格
+  answer: 1
+  distractors:
+    0: M1
+    2: M2
+    3: 算錯
+  why: 換成 10 億個原子：甲 10 個、乙 100 個、丙 25 個。只有甲在 20 個以內。
+  vars:
+    a:
+      value: 1000000000.0
+      unit: 個
+      from: 情境
+    a1:
+      value: 10
+      unit: 個
+      from: 情境
+    b:
+      value: 20
+      unit: 個
+      from: 情境
+    c:
+      value: 100000000.0
+      unit: 個
+      from: 情境
+    d:
+      value: 10000000.0
+      unit: 個
+      from: 情境
+    d1:
+      value: 1000
+      unit: 個
+      from: 情境
+    e:
+      value: 25
+      unit: 個
+      from: 情境
+  order: fixed
+misconceptions:
+- id: M1
+  text: 雜質的個數少，就比較純，不看總共有幾個原子。
+- id: M2
+  text: 總數越大的那一批越純。
+- id: M3
+  text: 總數不一樣就不能比。
+measures_other:
+  reading: 題目二到四句，數字用萬、億寫出來。
+  calc: 只要乘或除以十的倍數，心算得出來。
+  background: 不需要題目以外的知識。
+status: 審核中
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-27'
+note: 和 LP-SEMI-0104 的分別：0104 拿雜質和刻意加的摻雜比，判斷夠不夠做晶片；這個點只比誰比較純。

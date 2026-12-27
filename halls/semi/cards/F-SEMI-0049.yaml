@@ -1,0 +1,22 @@
+id: F-SEMI-0049
+title: 超音波碰到固體和空氣的交界，幾乎全部反射；不拆封裝就找得到空隙
+layer: 原理
+history: false
+type: 事實
+attribution:
+- NASA
+- Sonoscan
+shelf: 長
+next_check: 2027-12
+numbers: []
+quote: C-mode scanning acoustic microscopy (C-SAM) is a nondestructive inspection technique that uses ultrasound to show the internal feature of a specimen.
+url: https://ntrs.nasa.gov/citations/20140011401
+snapshot_date: '2026-12-27'
+sources:
+- NASA NTRS 20140011401（搜尋摘要）
+- 聲學顯微專利的摘要（空隙幾乎全反射；專利號沒有確認）
+- IPC/JEDEC J-STD-035（封裝用聲學顯微的標準）
+notes: 太薄或小於波長的空隙可能看不到。畫面上空隙是亮是暗，依設定而定。「幾乎全部反射」由聲阻抗重算：矽約 2,329 × 8,430 ≈ 1.96×10⁷，空氣約 413，反射比例 ((Z₁−Z₂)÷(Z₁＋Z₂))² ≈ 99.99%。原句只支持「不用拆、看得到內部」，取自搜尋結果的摘錄，沒讀到原文。
+verdict: 正確（非破壞檢查：搜尋摘錄；幾乎全反射：聲阻抗重算）
+used_in:
+- fab_v4:p4.story

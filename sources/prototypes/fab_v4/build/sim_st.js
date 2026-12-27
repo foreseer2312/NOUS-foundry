@@ -1,0 +1,24 @@
+// 模擬學生走九站，檢查比例、85% 控制、時間、連續只看不做。node build/sim_st.js [人數]
+// 學生模型是假設（提示與示範加多少分、學多快都沒有實測），只用來檢查規則會不會照設計運作。
+const fs = require('fs'), path = require('path'), R = require('../st/rules.js'), P = R.P, D = path.join(__dirname, '../st'), STN = {}; for (const f of fs.readdirSync(D).filter(f => /^u\d\.js$/.test(f)).sort()) Object.assign(STN, require(D + '/' + f));
+let seed = 20261222; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }, gauss = () => Math.sqrt(-2 * Math.log(rnd() || 1e-9)) * Math.cos(6.283185 * rnd());
+const BOOST = [0, .5, 1.3, 2.0], N = +process.argv[2] || 600, SHOW = process.argv.includes('-v');
+const pct = (xs, q) => xs.sort((a, b) => a - b)[Math.floor(q * (xs.length - 1))], mean = xs => xs.reduce((a, x) => a + x, 0) / (xs.length || 1), f2 = x => x.toFixed(2);
+const all = [], bins = {}, lpSec = [], runs = [], prac = [], layers = [0, 0, 0, 0], mend = []; let steps = 0, over = [];
+for (let i = 0; i < N; i++) { const L = R.fresh(), base = -.8 + gauss() * 1; let day = 1, cnt = 0, hit = 0, tot = 0; R.newDay(L, 1);
+  for (const [k, s] of Object.entries(STN)) { const B = { recv: 0, out: 0, want: 0 }, ms = [];
+    for (const p of s.lps) { if (cnt && cnt % 4 === 0) R.newDay(L, ++day); cnt++; let th = base + gauss() * .5; const r = { did: [], used: [], run: 0, sec: 0 };
+      for (let g = 0; g < 40; g++) { const x = R.next(p, r, L, R.bal(B)); if (x.k === 'end') break; steps++; const e = R.did(p, r, L, B, x); if (!e.out) { runs.push(r.run); th += .12; if (x.k === 'demo' || x.k === 'we') th += .1; }
+        if (x.it && x.k !== 'we') { const lay = x.k === 'prac' ? L.layer : 0, gr = R.gRate(x.it), ok = rnd() < gr + (1 - gr - P.slip) * R.sig(1.4 * (th - P.b[x.it.lv] + BOOST[lay])); if (x.k === 'prac') { layers[lay]++; tot++; if (ok) hit++; th += .15; } R.answered(L, p, x, ok); if (x.k === 'start') r.m0 = R.m(L, p.id).v; } }
+      const mm = R.m(L, p.id).v; ms.push(mm); mend.push(mm); lpSec.push(r.sec); if (r.sec > P.taskMax) over.push(p.id); }
+    const share = B.recv / (B.recv + B.out), want = B.want / (B.recv + B.out), b = Math.min(9, Math.floor(mean(ms) * 10)) / 10; (bins[f2(b)] = bins[f2(b)] || []).push([share, want]); all.push(share - want); }
+  prac.push(hit / tot); }
+console.log(`學生 ${N} 位 × ${Object.keys(STN).length} 站，${steps} 步`);
+console.log('\n比例（整站，依平均 m 分組）：接收實際／該有'); for (const [b, xs] of Object.entries(bins).sort()) console.log(`  m ${b}+  ${xs.length} 站次  ${(mean(xs.map(x => x[0])) * 100).toFixed(0)}% / ${(mean(xs.map(x => x[1])) * 100).toFixed(0)}%`);
+const near = all.filter(x => Math.abs(x) <= .05).length / all.length; console.log(`  落在目標 ±5 個百分點內：${(near * 100).toFixed(0)}%；差距中位 ${(pct(all, .5) * 100).toFixed(1)}，5–95 百分位 ${(pct(all, .05) * 100).toFixed(1)} 到 ${(pct(all, .95) * 100).toFixed(1)}`);
+const inb = prac.filter(x => x >= P.band[0] && x <= P.band[1]).length / N; console.log(`\n練習第一次成功率：平均 ${(mean(prac) * 100).toFixed(0)}%，落在 75–95% 的學生 ${(inb * 100).toFixed(0)}%，低於 75% ${(prac.filter(x => x < .75).length / N * 100).toFixed(0)}%，高於 95% ${(prac.filter(x => x > .95).length / N * 100).toFixed(0)}%`); const T = layers.reduce((a, x) => a + x); console.log('  引導層級分布（自己來／可要提示／附步驟／附示範）', layers.map(x => (x / T * 100).toFixed(0) + '%').join('／'));
+console.log(`\n一個學習點的時間：中位 ${(pct(lpSec, .5) / 60).toFixed(1)} 分，最長 ${(pct(lpSec, 1) / 60).toFixed(1)} 分；超過 10 分 ${(over.length / lpSec.length * 100).toFixed(1)}% ${[...new Set(over)].join(' ')}`); console.log(`連續只看不做：最長 ${Math.round(pct(runs, 1))} 秒`); console.log(`第一輪走完的 m：中位 ${f2(pct(mend, .5))}，達 ${P.mGate} 的 ${(mend.filter(x => x >= P.mGate).length / mend.length * 100).toFixed(0)}%`);
+// 固定 m 看比例曲線
+const curve = []; console.log('\n固定 m 的比例曲線（每站走一遍、全部答對答錯各半）'); for (const mm of [null, .2, .4, .5, .6, .7, .8, .9]) { let a = 0, t = 0, w = 0; const keep = R.m; for (const s of Object.values(STN)) { const B = { recv: 0, out: 0, want: 0 }; for (const p of s.lps) { const r = { did: [], used: [], run: 0 }, L = { ev: { [p.id]: [] }, fix: mm, win: [], layer: 1, hist: [] }; for (let g = 0; g < 40; g++) { const x = R.next(p, r, L, R.bal(B)); if (x.k === 'end') break; R.did(p, r, L, B, x); r.m0 = mm; } } a += B.recv; t += B.recv + B.out; w += B.want; } curve.push([mm, a / t, w / t]); console.log(`  m ${mm === null ? '沒證據' : mm}  接收 ${(a / t * 100).toFixed(0)}%（該有 ${(w / t * 100).toFixed(0)}%）`); }
+
+if (process.argv.includes('-w')) { const o = { n: N, st: Object.keys(STN).length, curve, near, share: { p5: pct(all, .05), p50: pct(all, .5), p95: pct(all, .95) }, prac: { mean: mean(prac), inb, low: prac.filter(x => x < .75).length / N, high: prac.filter(x => x > .95).length / N }, layers: layers.map(x => x / T), sec: { p50: pct(lpSec, .5), max: pct(lpSec, 1) }, run: pct(runs, 1), m: { p50: pct(mend, .5), gate: mend.filter(x => x >= P.mGate).length / mend.length } }; fs.writeFileSync(D + '/sim.js', 'window.SIM = ' + JSON.stringify(o) + ';\n'); }

@@ -1,0 +1,41 @@
+{
+ "_meta": {
+  "by": "Claude（代答，獨立盲解）"
+ },
+ "LP-SEMI-1101.m0": {
+  "answer": 1,
+  "unit": "",
+  "sure": "高",
+  "issue": "選項 (1) 的「換成一樣多比較少」直接寫出正確做法，等於提示答案"
+ },
+ "LP-SEMI-1101.m1": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-1101.m2": {
+  "answer": 2,
+  "unit": "",
+  "sure": "高",
+  "issue": "三個選項都含丙，乙只出現在「三批都合格」：只要算出甲不合格就能選出答案，不必判斷乙"
+ },
+ "LP-SEMI-1102.m0": {
+  "answer": 1,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-1102.m1": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-1102.m2": {
+  "answer": 10,
+  "unit": "無",
+  "sure": "高",
+  "issue": ""
+ }
+}

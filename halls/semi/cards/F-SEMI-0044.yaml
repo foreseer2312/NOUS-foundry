@@ -1,0 +1,23 @@
+id: F-SEMI-0044
+title: 掃描式曝光機依設定的劑量控制光；光源變亮，光量還是照設定，最多只是曝光變快
+layer: 原理
+history: false
+type: 事實
+attribution:
+- ASML
+- Canon
+shelf: 長
+next_check: 2027-12
+numbers: []
+quote: controls the energy of the pulses and the scanning speed in such a way that the required exposure dose on the radiation-sensitive layer is deposited in as short a time as possible
+url: https://patents.google.com/patent/US5986742
+snapshot_date: '2026-12-27'
+sources:
+- US 5,986,742（ASML，掃描機劑量控制；全文）
+- US 5,892,573（Canon，掃描速度公式 V＝Ep×f/E_W；全文）
+- US 6,798,495 B2（Nikon，量每個脈衝的能量；全文）
+notes: 原文先前讀過全文，照錄在 sources/prototypes/fab_v4/realism/evidence_1-3_1-4.md 的 J1 到 J3。條件：有即時量劑量的機台；載台到最高速後，光再亮也不會更快，所以遊戲寫「最多只是快點照完」。Canon、Nikon 兩份只說把每個脈衝拉回目標值，沒有說會自動加快。這次（2026-12-27）網路擋住專利網站，沒有重開。
+verdict: 正確（全文，先前讀過）
+used_in:
+- fab_v4:p4.b_bulb.why
+- fab_v4:p4.c_cross.why

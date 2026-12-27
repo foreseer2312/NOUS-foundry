@@ -13,6 +13,11 @@ pages:
     proto_dir: fab            # 私有檔（lib/、eu/）在原型工作目錄的這個資料夾相對讀，見 FOUNDRY_PROTO_ROOT
     artifact: cf489065-a195-4ca7-babb-47555911b543#fab/index.html
     hall: semi
+  fab_v4:
+    file: sources/prototypes/fab_v4/index.html
+    kind: stations            # 題庫是 JS 資料檔（items.js、st/u*.js），由 extract_stations.js 攤平；sha256 蓋到全部題庫檔
+    artifact: 3c87e36d-79e6-4c34-97fb-897009a5ae46   # NOUS Fab V4：序章與九個工作站
+    hall: semi
   quantum_v3:
     file: sources/prototypes/quantum_v3.html
     proto_dir: qc            # 私有檔（lib/、eu/）在原型工作目錄的這個資料夾相對讀，見 FOUNDRY_PROTO_ROOT
