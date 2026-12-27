@@ -46,7 +46,8 @@ const PAGE = () => {
       const f = (P.odd && A('.daypile.w:not([disabled])')[0]) || A('.daypile:not([disabled]),.flip,[data-s],[data-r]')[0]; if (f) return tap(f, f.className === 'flip' || f.classList.contains('daypile') ? '翻三天' : f.dataset.s ? '疊晶圓' : '量矽棒'); return { act: 'wait' };
     }
     // 工作站的題
-    const Q = window.__q, st = /^(lp|st|swall|prf):/.test(S.node) || !!q('#f .kind.solo, .kind.solo'); if (/還沒站穩/.test(q('#panel h2')?.textContent || '')) { const b = q(`[data-i="${P.odd && !memo.fail ? 0 : 1}"]`); memo.fail = 1; return tap(b, '沒過之後'); }
+    const h = q('.q')?.textContent, id = Object.keys(ITEMS).find(x => (ITEMS[x].q || '').replace(/<[^>]+>/g, '') === h), it = ITEMS[id];
+    const Q = window.__q, st = !it && (/^(lp|st|swall|prf):/.test(S.node) || !!q('.kind.solo')); if (/還沒站穩/.test(q('#panel h2')?.textContent || '')) { const b = q(`[data-i="${P.odd && !memo.fail ? 0 : 1}"]`); memo.fail = 1; return tap(b, '沒過之後'); }
     if (st) {
       const kn = A('input[data-k]'); if (kn.length && q('#go')) { const L = LPS[S.node.slice(3)].p.lab; const d = { ...L.consts }; Object.entries(L.vars).forEach(([k, v]) => { d[k] = +q(`[data-k="${k}"]`).value; });
         if (L.win(d)) return tap(q('#go'), '實驗送出'); if (vis(q('#sk')) && P.tries > 14) return tap(q('#sk'), '實驗先往前走');
@@ -67,7 +68,6 @@ const PAGE = () => {
     if (/^at:/.test(S.node) || S.node === 'map') return { act: 'end' };
     if (/^rep:/.test(S.node)) { const o = A('.reply .opt'); return tap(o[Math.floor(Math.random() * o.length)], '回報'); }
     if (/^rev:/.test(S.node)) return { act: 'wait' };
-    const h = q('.q')?.textContent, id = Object.keys(ITEMS).find(x => (ITEMS[x].q || '').replace(/<[^>]+>/g, '') === h), it = ITEMS[id];
     if (q('.form')) { const w = !ok && !memo['f' + id]; const want = w ? (it.ans + 1) % it.opts.length : it.ans, o = q(`[data-i="${want}"]`); if (o.getAttribute('aria-pressed') !== 'true') return tap(o, '結案單結論'); const miss = it.good.slice(0, it.need).filter(e => q(`[data-e="${e}"]`)?.getAttribute('aria-pressed') !== 'true'); if (miss.length) return tap(q(`[data-e="${miss[0]}"]`), '證據卡'); memo['f' + id] = 1; return tap(q('#ok'), '交出去'); }
     if (it?.type === 'pick') { const o = A('[data-i]'); if (o.length) return tap(ok || memo['p' + id] ? o.find(x => +x.dataset.i === it.ans) || o[0] : (memo['p' + id] = 1, o.find(x => +x.dataset.i !== it.ans) || o[0]), '選擇題'); const s = q('#lab input[type=range]'); if (s) return { act: 'slide', el: s, sl: s, to: 0, note: '繞射滑桿' }; if (vis(q('#same'))) return tap(q('#same'), '湊成一樣多'); return { act: 'wait' }; }
     if (q('#n')) { const v = it.calc(it.data); if (!q('#n').value) return { act: 'type', el: q('#n'), text: String(ok ? +v.toFixed(2) : 1), note: '填數字' }; if (it.type === 'dnum' && !q('.two .opt.sel')) return tap(A('.two .opt')[it.judge(it.data)], '二選一'); return tap(q('#ok'), '看看對不對'); }

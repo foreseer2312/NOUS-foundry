@@ -124,5 +124,7 @@ def test_catalog_has_no_answers_and_matches_export():
     assert sum(len(u['lps']) for u in c['units']) == 41 + 13
     txt = json.dumps(c, ensure_ascii=False)
     assert '"ans"' not in txt and '"why"' not in txt and '"q"' not in txt
+    said = [x['can'] for u in c['units'] for x in u['lps']] + [x['can'] for s in c['sets'] for x in s['slots']]
+    assert [t for t in said if not t.startswith('我')] == []      # 護照上兩館都寫成「我……」
     ids = {s['id'] for s in c['sets']}
     assert all(x['star'] in ids for x in c['chal'] if x['star'])

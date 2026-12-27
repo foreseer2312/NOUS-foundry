@@ -153,6 +153,8 @@ def catalog(root: Path = ROOT) -> dict:
         by = {lp: x['id'] for x in mine for s in x['slots'] for lp in [s['lp']]}
         chal += [{**{k: c[k] for k in ('id', 'title', 'hall', 'lp', 'can', 'after') if k in c}, 'star': next(iter([f'{pre}.{c["after"]}'] if c.get('after') else [by.get(lp) for lp in c['lp'] if lp in by]), None)}
                  for c in challenges(hall, root)]
+    for x in [x for u in units for x in u['lps']] + [x for s in st for x in s['slots']]:      # 半導體館的句子在遊戲裡另加「我」，護照直接印
+        x['can'] = x['can'] if x['can'].startswith('我') else '我' + x['can']
     sk = yamlio.read(root / 'rules' / 'skills.yaml', {}) or {}
     return {'units': units, 'sets': st, 'chal': chal, 'skills': [x for x in sk.get('skills') or [] if x.get('agree', 0) >= sk['min_agree']]}
 
