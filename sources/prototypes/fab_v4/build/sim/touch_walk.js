@@ -39,6 +39,7 @@ const PAGE = () => {
       if (q('.quad')) { const c = q('.quad .cur')?.dataset.q | 0, done = [...document.querySelectorAll('.quad .good,.quad .bad')].map(x => +x.dataset.q), b = q('#cb'); if (vis(b)) return tap(b, '跑一次'); if (done.length < 4 && q('.sw')) { const w = [0, 1, 2, 3].filter(x => !done.includes(x)), t = w.find(x => x === (c ^ 1) || x === (c ^ 2)) ?? w[0], k = (t ^ c) & 1 ? 0 : 1; return tap(q(`.sw[data-s="${k}"]`), '切開關'); } }
       if (vis(q('#tb2'))) return tap(q('#tb2'), '兩台一起開'); if (vis(q('#lb'))) return tap(q('#lb'), '繞一圈'); if (q('#l1')) return { act: 'wait' };
       if (q('#ht')) { const b = A('#ht [data-r]')[0]; return b ? tap(b, '選房間溫度') : { act: 'wait' }; }
+      if (vis(q('#gs [data-r]'))) return tap(q(`#gs [data-r="${P.ok ? 1 : 0}"]`), '猜漏電幾倍');
       const s = q('#sl'); if (vis(s)) { const surf = q('#cm') || q('#tb') || q('.prs') || s, nm = (q('#cm') ? '左右比較' : q('#sn') ? '推清潔石' : q('#lt') ? '移動光' : q('#sc1') ? '掃描線' : q('#lt1') ? '溫控箱溫度' : '放大鏡'); return { act: 'drag', el: P.drag === '圖' ? surf : s, sl: s, note: nm, by: P.drag }; }
       if (q('[data-q]')) return tap(q(memo.q ? '[data-q="1"]' : `[data-q="${P.ok ? 1 : 2}"]`), '圈晶圓') && (memo.q = !memo.q, tap(q(memo.q && !P.ok ? '[data-q="2"]' : '[data-q="1"]'), '圈晶圓'));
       if (vis(q('#all')) && A('[data-c]').length < 14 && !P.each) return tap(q('#all'), '翻試片'); const c = A('[data-c]')[0]; if (c) return tap(c, '翻試片一格');

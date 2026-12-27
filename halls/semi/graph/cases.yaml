@@ -58,15 +58,15 @@ events:
     - LP-SEMI-1201
     - LP-SEMI-1202
     slots:
-      condition:
+      cold:
         lp:
         - LP-SEMI-1201
         items:
-        - p4.proof.p_cold1
-        - p4.proof.p_pay1
-      stack:
+        - p4.proof.p_roof2
+        - p4.proof.p_bus1
+      loop:
         lp:
         - LP-SEMI-1202
         items:
-        - p4.proof.p_cold2
-        - p4.proof.p_pay2
+        - p4.proof.p_roof1
+        - p4.proof.p_bus2

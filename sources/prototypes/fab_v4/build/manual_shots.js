@@ -18,6 +18,7 @@ const SHOTS = [
   ['forge', `play('b_forge')`, null, 900],
   ['map', `${SOL}go('map')`, null, 1200],
   ['room', `stage('lab3');OPS.room('兩種房間都試一次')`, `document.querySelector('[data-r="25"]').click();setTimeout(()=>document.querySelector('[data-r="35"]').click(),1900)`, 4200],
+  ['leak', `stage('');OPS.leak('從 25 度拉到 85 度，看漏了多少電')`, `{const e=$('#sl');e.value=36;e.dispatchEvent(new Event('input'))}`, 900],
   ['combo', `stage('');OPS.combo('兩個開關，四種組合都試一次')`, `{const s=[...document.querySelectorAll('.sw')],r=()=>$('#cb').click();r();s[0].click();r();s[1].click();r();s[0].click();r()}`, 600],
   ['id', `${BADGE}go('id')`, null, 900],
   ['dir', `${BADGE}go('dir')`, null, 900]];

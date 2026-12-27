@@ -38,7 +38,7 @@ const line = l => { if (l.startsWith('* ')) return ['*', l.slice(2)]; const i = 
 /* 同一個人、同一個表情連續兩句，放在同一格 */
 const lines = async ls => { for (let i = 0; i < ls.length; i++) { const [w, t] = line(ls[i]), n = ls[i + 1] && line(ls[i + 1]); if (n && n[0] === w && w !== '*' && (t + n[1]).length < 34) { i++; await say(w, `${t}<br>${n[1]}`); } else await say(w, t); } };
 const take = n => { if (!S.card.includes(n)) { S.card.push(n); S.card.sort((a, b) => a - b); save(); $('#b-log').classList.add('new'); } Snd.play('card'); };
-const scene = async id => { const s = SCENES[id], ch = chapOf(id), n = S.try[id] || 0; stage(s.img); let last = true, buf = []; const flat = [...s.s, null];
+const scene = async id => { const s = SCENES[id], ch = chapOf(id), n = (S.try[id] || 0) - (S.pq?.[id] ? 1 : 0); stage(s.img); let last = true, buf = []; const flat = [...s.s, null];
   const flush = async () => { const b = buf; buf = []; if (b.length) { if (!$('.scene')) stage(s.img); await lines(b); } };
   for (const x of flat) { if (typeof x === 'string') { buf.push(x); continue; } await flush(); if (!x) break;
     if (x.snd) Snd.play(x.snd, 1);
@@ -54,8 +54,11 @@ const scene = async id => { const s = SCENES[id], ch = chapOf(id), n = S.try[id]
     else if (x.by && x.o) { const v = x.by[0] === 'wash' ? (S.wash ? 0 : 1) : ['side', 'ask'].includes(x.by[0]) ? S[x.by[0]] : S.bet[x.by[0]]; if (v !== undefined) await flushWith(x.o[x.by[1][v]]); }
     else if (x.c) { if (!$('.scene')) stage(s.img); const r = await say(x.who || '*', x.c, x.o.map(o => o[0])); if (x.save) { S[x.save] = r; log({ ev: x.save, pick: x.o[r][0] }); save(); } await lines(x.o[r][1]); }
     else if (x.first) await flushWith(n ? (n % 2 ? x.again : x.first) : x.first);
-    else if (x.proof) { const set = x.proof[n % x.proof.length], a = await sheet(set[0]), b = await sheet(set[1], { last: 1 }), ok = a && b; S.try[id] = n + 1; save(); log({ ev: 'proof', scene: id, ok, n: n + 1 }); await flushWith(ok ? x.ok : x.no);
-      if (!ok) { S.due = { ch, day: now(), at: id }; save(); stage(''); await press(`<h2>這次先看懂這兩題</h2>${set.map((q, i) => `<div class="fb ${[a, b][i] ? 'ok' : 'hint'}"><b>第 ${i + 1} 題${[a, b][i] ? '，對了' : ''}</b>${ITEMS[q].why}</div>`).join('')}<p>下次回來，換一個新案子再解。</p>`, '放進案件本', 1); return go('home'); } }
+    /* 每一步當場存：重新整理不能重答第一題，沒過也不能同一天再考（build/sim/proof_guard.js） */
+    else if (x.proof) { if (S.pq?.[id]) { await flushWith(x.ok); continue; }
+      const set = x.proof[n % x.proof.length], k = id + '#' + n, a = S.half?.k === k ? S.half.a : await sheet(set[0]); S.half = { k, a }; save();
+      const b = await sheet(set[1], { last: 1 }), ok = a && b; S.half = null; S.try[id] = n + 1; if (ok) S.pq = { ...S.pq, [id]: set[0] }; else { S.due = { ch, day: now(), at: id }; S.node = 'home'; } log({ node: id, ev: 'proof', scene: id, ok, n: n + 1 }); await flushWith(ok ? x.ok : x.no);
+      if (!ok) { stage(''); await press(`<h2>這次先看懂這兩題</h2>${set.map((q, i) => `<div class="fb ${[a, b][i] ? 'ok' : 'hint'}"><b>第 ${i + 1} 題${[a, b][i] ? '，對了' : ''}</b>${ITEMS[q].why}</div>`).join('')}<p>下次回來，換一個新案子再解。</p>`, '放進案件本', 1); return go('home'); } }
     else if (x.write) await writeOne(x);
     else if (x.dir) { await dirForm(); stage(''); await press(dirHTML(S.dir[S.dir.length - 1]), '收進案件本', 1); }
     else if (x.note) { stage(x.from ? s.img : ART.has('book') ? 'book' : ''); if (x.from) $('.scene')?.classList.add('low'); await press(`<div class="note ${x.from ? 'let' : ''}">${x.note}<em>${x.from || 'R.'}</em></div><p class="small">${x.d}。</p>`, '繼續'); }
@@ -76,7 +79,7 @@ const rush = () => { const ch = S.due && (S.due.at ? S.due.at /* 證明沒解開
 const finish = ch => { S.fin[ch] = now(); S.due = CHAP[ch].next ? { ch: CHAP[ch].next, day: now() } : null; save(); log({ ev: 'chapter_done', ch, min: +(S.act / 60).toFixed(1) }); };
 
 /* ── 證明 ── */
-const CERTS = { 1: ['3 號機之謎', () => [1, 2, 3].map(n => S.sol[n]).filter(Boolean), () => `換了 ${(S.try['4-2'] || 1) % 2 ? 5 : 7} 號機，沒有提示，也解開了。`, '沈課長 簽'], 2: ['沙之謎', () => ['比純度，先換成一樣多', '石英要煉過，才會夠純', '雜質大多擠在尾端，切掉就好'], () => '沒看過的三批矽，沒有提示，也排出來了。', '炎叔 手印'], 3: ['下午三點之謎', () => [4, 5, 6].map(n => S.sol[n]).filter(Boolean), () => `換成${(S.try['10-2'] || 1) % 2 ? '山上的氣象站' : '路邊的繳費機'}，沒有提示，也解開了。`, '三人合簽'] };
+const CERTS = { 1: ['3 號機之謎', () => [1, 2, 3].map(n => S.sol[n]).filter(Boolean), () => `換了 ${(S.try['4-2'] || 1) % 2 ? 5 : 7} 號機，沒有提示，也解開了。`, '沈課長 簽'], 2: ['沙之謎', () => ['比純度，先換成一樣多', '石英要煉過，才會夠純', '雜質大多擠在尾端，切掉就好'], () => '沒看過的三批矽，沒有提示，也排出來了。', '炎叔 手印'], 3: ['下午三點之謎', () => [4, 5, 6].map(n => S.sol[n]).filter(Boolean), () => `換成${{ p_roof1: '頂樓的攝影機', p_bus1: '校車的刷卡機' }[S.pq?.['10-2']] || ((S.try['10-2'] || 1) % 2 ? '山上的氣象站' : '路邊的繳費機') /* 舊題拿到的證明，照舊寫 */}，沒有提示，也解開了。`, '三人合簽'] };
 const certHTML = n => { const [t, li, d, by] = CERTS[n]; return `<figure class="cert"><p>解開的證明</p><h2>R-27 親手解開了<br>${t}</h2><ol>${li().map(x => `<li>${x}</li>`).join('')}</ol><p>${d()}</p><footer><b>${by}</b><span class="small">${S.cert[n] || ''}　原型測試用</span></footer></figure>`; };
 const cert = n => wait(done => { stage(''); Snd.music('mus_cert'); const p = panel(`${certHTML(n)}<button type="button" class="btn" id="next">收進案件本</button><button type="button" class="btn sec" id="sh">考考朋友</button><div id="qz"></div>`, 1); $('#next').onclick = () => done();
   $('#sh').onclick = () => { $('#sh').hidden = true; quizIn($('#qz'), n); }; });

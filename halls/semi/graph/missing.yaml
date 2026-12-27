@@ -71,12 +71,16 @@ items:
   seen_in: p4.b_rod（只有隔夜的猜測，不計分）
 - unit: u11
   target: 案
-  what: 說得出晶片越熱，漏電大約怎麼變多
-  seen_in: p4.b_leak（只有隔夜的猜測，不計分）
+  what: 找得出檢查報告漏掉的條件：照出事時的條件再量一次
+  seen_in: p4.c_where、p4.c_case4（當天的題，隔天沒有再驗）
 - unit: u11
   target: 案
-  what: 說得出漏電和溫度怎麼互相推高，散熱追不上就停不下來
-  seen_in: p4.c_loop、p4.c_case5（結案單驗過一次，隔天沒有再驗）
+  what: 判斷得了是一個零件的錯，還是兩個小偏差湊在一起：一次只換一個來比
+  seen_in: p4.c_case6（結案單驗過一次，隔天沒有再驗）
+- unit: u11
+  target: 案
+  what: 說得出什麼時候停得住、什麼時候停不下來：散熱追不追得上
+  seen_in: p4.c_case5、p4.b_fix（當天的題與隔夜的猜測，隔天沒有再驗）
 - unit: u11
   target: 案
   what: 說得出導熱的膠缺一塊，熱為什麼比較難出去

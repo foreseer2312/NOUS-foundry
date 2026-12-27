@@ -36,6 +36,15 @@ console.log('正解位置', pos.join('/')); if (Math.max(...pos) > .5 * pos.redu
   for (const [r, l, g, v] of W) { const a = e(r, l ? 3 : 2, g ? .69 : .6), b = H.end(r, +!!l, +!!g); if (Math.abs(a - v) > .1 || Math.abs(b - v) > .1) no(`第三案溫度 ${r}/${l}/${g}：${a.toFixed(1)}、${b.toFixed(1)}，應為 ${v}`); }
   if (e(35, 3.2, .6) >= 100) no('漏電到規格上限 3.2，單獨在 35 度也關機，和故事不合'); if (e(35, 2, .6 * 1.15 * 1.05) >= 100) no('缺口單獨就關機'); if (Math.abs(2 ** (60 / H.dbl) - 10) > .2) no('漏電不是約 10 倍'); if (H.run(35, 1, 1).length >= 60) no('35 度沒有在一小時內關機');
   if (ITEMS.b_leak.opts[ITEMS.b_leak.ans] !== '約 10 倍' || ITEMS.b_fix.opts[ITEMS.b_fix.ans] !== '約 80 度') no('第三案賭注的答案和模型不合'); }
+// 第三案的證明題：同一個模型另外算；「加的」要會答錯，每題都選最大的也不能過
+{ const e = (room, L, R) => { let T = room; for (let i = 0; i < 6000; i++) T += .05 * (room + R * (50 + L * 2 ** ((T - 25) / 18)) - T); return T; }, near = (a, b, d) => Math.abs(a - b) <= d, leak = (v, a, b) => v * 2 ** ((b - a) / 18), I = ITEMS, is = (id, t) => { if (I[id].opts[I[id].ans] !== t) no(`${id} 答案應為 ${t}`); };
+  if (!near(e(25, 3, .6), 63, .5) || !near(e(35, 3, .6), 80, .5)) no('p_roof1 溫度'); is('p_roof1', '比 73 度高');
+  if (Math.round(e(35, 2, .6) - e(25, 2, .6)) !== 13) no('8-2 好的那台多熱幾度');
+  if (leak(3, 25, 79) !== 24) no('c_cold 漏電'); is('c_cold', '約 24 格');
+  if (leak(3, 44, 62) !== 6 || leak(3, 44, 80) !== 12) no('p_roof2 漏電'); is('p_roof2', '12 格');
+  if (leak(4, 25, 43) !== 8 || leak(4, 25, 61) !== 16 || 4 + 4 + 4 >= 14) no('p_bus1 漏電'); is('p_bus1', '甲');
+  const b = e(30, 2, .6), x = e(30, 3, .6) - b, y = e(30, 2, .69) - b, z = e(30, 3, .69) - b; if (!near(x, 5, .6) || !near(y, 8, .6) || z <= 20 || z >= 25) no(`p_bus2 ${x} ${y} ${z}`); is('p_bus2', '比 13 度多');
+  if (I.p_roof2.ans === 2 || I.p_bus1.ans === 1) no('都選最大的也會過'); }
 // 徽章：41 個學習點都有一句「能……」，和工作站的學習點對得起來
 { const b = fs.readFileSync(path.join(__dirname, '../badge.js'), 'utf8'), can = Object.fromEntries([...b.matchAll(/'(\d{4})': '([^']+)'/g)].map(m => [m[1], m[2]])), ids = fs.readdirSync(path.join(__dirname, '../st')).filter(f => /^u\d/.test(f)).flatMap(f => [...fs.readFileSync(path.join(__dirname, '../st', f), 'utf8').matchAll(/\bid: ?'(\d{4})'/g)].map(m => m[1]));
   if (ids.length !== 41) no(`學習點 ${ids.length} 個`); for (const i of ids) if (!can[i]) no(`徽章少一句 ${i}`); for (const [i, t] of Object.entries(can)) if (!ids.includes(i) || !/^能/.test(t) || len(t) > 25 || /—|他|她/.test(t)) no(`徽章這句不行 ${i} ${t}`); }

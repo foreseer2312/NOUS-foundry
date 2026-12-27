@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NOUS Fab 遊戲說明書</title>
-<meta name="claude:search" content="NOUS Fab V4 半導體館的遊戲說明書，給團隊看，三個頁籤：主軸與價值（為什麼做、親手解開帶走證明、對象是高二高三與大學生和家長、九個機制的效果與用途、怎樣算成功）、遊戲過程（十六張真實畫面的輪播，附設計用意，含謎底）、機制與內容（一個學習點怎麼學、三案九站、徽章與方向卡、守住的線、可以點的曝光機與晶片製程圖）。紙米色底、墨藍字、水彩實景圖。也叫產品說明、價值主張、遊戲手冊。">
+<meta name="claude:search" content="NOUS Fab V4 半導體館的遊戲說明書，給團隊看，三個頁籤：主軸與價值（為什麼做、親手解開帶走證明、對象是高二高三與大學生和家長、九個機制的效果與用途、怎樣算成功）、遊戲過程（十七張真實畫面的輪播，附設計用意，含謎底）、機制與內容（一個學習點怎麼學、三案九站、徽章與方向卡、守住的線、可以點的曝光機與晶片製程圖）。紙米色底、墨藍字、水彩實景圖。也叫產品說明、價值主張、遊戲手冊。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -77,7 +77,7 @@ h1{font-size:clamp(32px,4.7vw,52px);line-height:1.12}h1 span,.nb{display:inline-
 <div><h2 style="margin-bottom:14px">怎樣算成功</h2><ul><li><b>真的會：</b>隔一天、沒有提示，至少六成的人做得出來。</li><li><b>想回來：</b>開始玩的人，一週內至少一半再回來。</li></ul><h3 style="margin-top:20px">現在走到哪</h3><ul><li>內測原型可以從頭玩到尾，100 位虛擬學生都走得完。</li><li>徽章和方向卡已經做進遊戲，能做成圖片給家人看。還不能查驗真偽。</li><li>還沒有真的學生玩過。上面兩個目標，要靠試玩來驗證。</li></ul></div></div></section>
 </main>
 
-<main id="play" role="tabpanel" aria-labelledby="t-play" hidden><section class="w"><h2>學生怎麼一路走到證明</h2><p class="sub" style="margin-top:6px">十六張都是遊戲裡的真實畫面，每張附上設計的用意。這一頁有謎底，想自己解的人先去玩。</p>
+<main id="play" role="tabpanel" aria-labelledby="t-play" hidden><section class="w"><h2>學生怎麼一路走到證明</h2><p class="sub" style="margin-top:6px">十七張都是遊戲裡的真實畫面，每張附上設計的用意。這一頁有謎底，想自己解的人先去玩。</p>
 <div class="chips" id="days" aria-label="跳到哪一段"></div><div class="car" id="car" tabindex="0" role="region" aria-label="遊戲過程輪播"></div>
 <div class="ctl"><button type="button" id="prev" aria-label="上一張">◀</button><div><span id="pos" aria-live="polite"></span><div class="bar"><i id="bar"></i></div></div><button type="button" id="next" aria-label="下一張">▶</button></div></section></main>
 
@@ -90,13 +90,13 @@ h1{font-size:clamp(32px,4.7vw,52px);line-height:1.12}h1 span,.nb{display:inline-
 <section class="w" style="padding-top:0"><h2>內容：三個案子，九個工作站</h2><div class="cases">
 <figure><img src="img/W4.webp" alt="黃光區的工作站"><figcaption><small>第一案，分四天</small><h3>3 號機之謎</h3><p>它印糊三天，明早要拆。它真的壞了嗎？學光和線寬，練習用證據排除答案。</p></figcaption></figure>
 <figure><img src="img/quarry.webp" alt="石英礦場"><figcaption><small>第二案，再分兩天</small><h3>沙之謎</h3><p>一堆石英，怎麼變成能做晶片的矽？學純化，自己排出一條煉法。</p></figcaption></figure>
-<figure><img src="img/parcel.webp" alt="寄來的紙箱，裡面是一台遊戲機"><figcaption><small>第三案，再分五次</small><h3>下午三點之謎</h3><p>一台遊戲機每天三點關機，九份報告都說沒壞。學熱和漏電，找出兩個湊在一起的原因。</p></figcaption></figure></div>
+<figure><img src="img/parcel.webp" alt="寄來的紙箱，裡面是一台遊戲機"><figcaption><small>第三案，再分五次</small><h3>下午三點之謎</h3><p>一台遊戲機每天三點關機，九份報告都說沒壞。學晶片為什麼越熱越漏電，再用同一個道理，解開另一台怕熱的機器。</p></figcaption></figure></div>
 <div class="two" style="margin-top:36px"><div><h3>徽章怎麼亮</h3><ul style="padding-left:1.2em;margin-top:12px"><li>三枚案件徽章：解開案子，再換一個新案子也解得開。</li><li>九枚站徽：外圈一段，代表一件做得到的事。</li><li>隔一天，沒有提示，兩題都對，那一段才亮。</li><li>隔一週以上再解一次還會，那一段變金色。</li><li>沒做到，什麼都不會少。</li></ul></div><div><h3>方向卡寫什麼</h3><ul style="padding-left:1.2em;margin-top:12px"><li>解開九站裡的任何一站，就能開始寫。</li><li>上半張由遊戲填：做到哪些事，做完還想不想再做。</li><li>下半張由學生寫：想多看看什麼、為什麼、下一步。</li><li>證據還少的時候，卡上會直接說還看不出偏好。</li><li>每一版都留著，看得到想法怎麼變。</li><li>要不要給家人、放哪些，都由學生決定。</li></ul></div></div>
 <h3 style="margin-top:34px;font-size:22px">一站入門，再走過八種工程師的工作</h3><p class="sub">每站一件怪事，順序自己選，合起來 41 個學習點。</p><div class="st" id="st"></div></section>
 <section class="dark"><div class="w"><h2>我們守住的線</h2><ul class="rules">
 <li><b>猜錯不扣分</b>先猜和下注都不計分，學生才敢說出自己的想法。</li>
 <li><b>退回來一定有理由</b>結論和證據對不上，會說明哪裡不合，再放一次。</li>
-<li><b>證明只靠做到</b>兩題都對才發。沒過就先看懂，下次換新的題目。</li>
+<li><b>證明只靠做到</b>兩題都對才發，而且要用到案子裡學的道理。沒過就先看懂，下次換新的題目。重新整理，不能重答。</li>
 <li><b>做題時很安靜</b>作答畫面不放劇情和玩笑，音樂也會停。</li>
 <li><b>想停就停</b>沒有連續天數和倒數，隔幾天回來，進度都在。</li>
 <li><b>玩久了請學生休息</b>大約 45 分鐘，提醒起來走走。</li></ul></div></section>
@@ -132,7 +132,8 @@ const P = [
   ['第四天', 'cert', '解開的證明', '兩題都對，沈課長簽名。收進案件本，也能做一張只有謎題的圖，考考朋友。', '證明上寫著學生解開了什麼。那粒灰塵像沙，帶出第二案。', '學生拿得出一件自己做到的事，要不要給家長看，自己決定。', '帶得走'],
   ['第二案', 'forge', '把石英煉成純矽', '從兩個 9 開始，最多排三座工具，煉到九個 9。', '洗得掉表面，洗不掉裡面。解法不只一種，最後再拿第二張證明。', '換一個主題，同樣的方法再用一次。解法不只一種。', '真的會'],
   ['第三案', 'room', '每天三點就關機的遊戲機', '同一台機器，放進 25 度和 35 度的房間各跑一次。', '九份報告都合格，也都是在 25 度量的。房間一熱，它就關機。', '一個小學生寫信來說沒有人信。學生要先把出事的條件做出來。', '想回來'],
-  ['第三案', 'combo', '兩個開關，四種組合', '漏電偏多、膠缺一塊，一次改一個，四種都試。', '單獨一個都撐得住，兩個湊在一起才關機。', '學會分辨一個原因，還是兩個湊在一起。', '真的會'],
+  ['第三案', 'leak', '越熱，漏電怎麼變多？', '把溫控箱往上拉，看到 2 倍、4 倍，停下來猜下一段。', '每熱 18 度就變兩倍。報告在涼的時候量，看不出來。', '先猜再對答案。這個道理，隔天的證明題會換一台機器再用一次。', '真的會'],
+  ['第三案', 'combo', '兩個開關，四種組合', '漏電偏多、膠缺一塊，一次改一個，四種都試。', '單獨一個都撐得住，兩個湊在一起才關機。', '看見熱和漏電互相推高：兩個合格的小偏差，湊在一起就撐不住。', '真的會'],
   ['九件怪事', 'map', '園區還有九個案子', '挑一件想查的，一站一站解。第一天下班後就能去。', '每個學習點都有自己的證明，隔一天回來拿。', '一站入門，加上八種工程師的工作，邊解邊找到興趣。', '帶得走'],
   ['帶走的東西', 'id', '識別證背面的徽章', '點一枚，看它代表做得到什麼、哪一天做到。', '第十格沒有寫站名，二十年來沒有人看過它亮。', '每一段都由隔天的驗收點亮，買不到，也不會被扣掉。', '帶得走'],
   ['帶走的東西', 'dir', '方向卡，自己填', '先答一題：哪一段還想再做一次？其他欄位想到再寫。', '還不確定也是答案。想法變了，隨時可以改。', '方向由學生自己寫，遊戲只提供做過的證據。', '帶得走']];

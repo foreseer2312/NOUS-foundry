@@ -1,81 +1,124 @@
 id: LP-SEMI-1202
-name: 判斷得了是一個零件的錯，還是兩個小偏差湊在一起：一次只換一個來比
+name: 判斷得了熱和漏電互相推高時，晶片會比預期更熱
 type: 能力指標
 hall: semi
 unit: u11
 target: 案
 origin:
   target: cases.u11
-  text: 下午三點之謎：是誰讓它在 35 度關機
+  text: 下午三點之謎：兩個小偏差湊在一起，為什麼就撐不住
 proof: []
 std:
-- case3.p#stack
+- case3.p#loop
 floor: 高一
 prereqs:
 - to: LP-SEMI-1201
   strength: 軟
-  why: 先會把出事的條件做出來，換零件比較才有意義；題目直接給結果時，不會也判得出來
+  why: 知道越熱漏越多，才想得到漏電會再推高溫度；只記得兩件事會互相推高也判得出來
   source: 起草
   conf: 低
 tools: []
 starts:
-- to: ST-0022
-  why: 一次只換一個，才知道是誰造成的
+- to: ST-0004
+  why: 晶片要比四周熱，熱才出得去；多一份熱，溫度就要再高一點
   source: 起草
   conf: 低
 backbone: []
 measure:
 - level: 易
-  scene: 電腦一直當機。只換風扇，好了；裝回舊風扇，又當機。只換電池，還是當機。
-  ask: 原因最可能是哪一個？
+  scene: 這顆晶片漏電不少。房間從 25 度變成 30 度，晶片做的事和風扇都一樣。
+  ask: 和原本比，晶片會上升多少？
   options:
-  - 舊風扇
-  - 舊電池
-  - 兩個湊在一起
+  - 比房間上升的少
+  - 和房間上升的一樣
+  - 比房間上升的多
+  answer: 2
+  distractors:
+    0: M3
+    1: M1
+  why: 房間先讓晶片多熱 5 度。一熱就漏更多電，漏的電又變成熱，所以會超過 5 度。
+  vars:
+    a:
+      value: 25
+      unit: delta_degC
+      from: 情境
+    b:
+      value: 30
+      unit: delta_degC
+      from: 情境
+    c:
+      value: 5
+      unit: delta_degC
+      from: 情境
+- level: 中
+  scene: 機器的箱子涼了 10 度，晶片卻涼了 16 度。晶片做的事和風扇都沒有變。
+  ask: 多涼的 6 度，怎麼來的？
+  options:
+  - 晶片涼了，漏電變少
+  - 晶片涼了，漏電變多
+  - 漏電不變，是量錯了
   answer: 0
   distractors:
     1: M3
-    2: M3
-  why: 換風扇就好，裝回去又壞；換電池沒有用。原因在風扇。
-- level: 中
-  scene: 電腦一直當機，舊風扇和舊散熱膠單獨量都合格。只換風扇，好了。裝回舊風扇，又當機。再只換散熱膠，也好了。
-  ask: 下面哪個說法最合理？
-  options:
-  - 只有舊風扇有問題
-  - 都合格，和它們無關
-  - 兩個舊的湊在一起才當機
-  answer: 2
-  distractors:
-    0: M1
-    1: M2
-  why: 只換任何一個都會好。表示要兩個舊的湊在一起，才會撐不住。
+    2: M4
+  why: 晶片一涼，漏的電就變少，又少了一份熱。所以會涼得比箱子多。
+  vars:
+    a:
+      value: 10
+      unit: delta_degC
+      from: 情境
+    b:
+      value: 16
+      unit: delta_degC
+      from: 情境
+    c:
+      value: 6
+      unit: delta_degC
+      from: 情境
 - level: 難
-  scene: 第一台電腦，舊風扇配舊散熱膠會當機。只換掉任何一個都正常。第二台同型，風扇也是同一款舊的。它配新散熱膠，卻也當機。
-  ask: 第二台該怎麼想？
+  scene: 晶片漏電偏多，只有這樣會多熱 4 度。散熱片沒有貼好，只有這樣會多熱 6 度。兩個都有時，多熱了 17 度，沒有別的毛病。
+  ask: 比 10 度多出來的，是怎麼來的？
   options:
-  - 一樣是兩個舊的湊在一起
-  - 另有原因，要重新查
-  - 換掉舊風扇就一定會好
-  answer: 1
+  - 散熱差讓它更熱，又漏更多
+  - 只有漏電偏多，和散熱無關
+  - 兩個毛病加起來，就是這麼多
+  answer: 0
   distractors:
-    0: M4
-    2: M1
-  why: 第一台換了新散熱膠就正常。第二台有新散熱膠還是當機。原本的答案說不通，要重新查。
+    1: M4
+    2: M2
+  why: 散熱差讓晶片更熱，更熱又漏更多電。兩個互相推高，會比 4 加 6 更多。
+  vars:
+    a:
+      value: 4
+      unit: delta_degC
+      from: 情境
+    b:
+      value: 6
+      unit: delta_degC
+      from: 情境
+    c:
+      value: 17
+      unit: delta_degC
+      from: 情境
+    d:
+      value: 10
+      unit: delta_degC
+      from: 情境
 misconceptions:
 - id: M1
-  text: 換了會好的那一個，就是唯一的原因。
+  text: 房間熱多少，晶片就只熱多少。
 - id: M2
-  text: 單獨量都合格，就都沒有關係。
+  text: 兩個小偏差的影響，加起來就好。
 - id: M3
-  text: 只要換過的零件，都和出事有關。
+  text: 一熱，漏的電就變少。
 - id: M4
-  text: 找到一次原因，之後都套同一個答案。
+  text: 漏電和散熱是兩件事，互不相關。
 measures_other:
-  reading: 題目三到四句，要記住換了什麼、結果如何。
-  calc: 不用計算。
-  background: 不需要專業知識，這也是弱點：沒學過的人也可能答對。
+  reading: 題目二到四句。
+  calc: 只要比大小，最多加一次。
+  background: 「越熱漏越多、漏電又變成熱」證明題沒有直接寫，要自己帶來。
 status: 審核中
 drafted:
   by: Claude（Agent）
   at: '2026-12-27'
-note: 提醒同 LP-SEMI-1201：偏向一般推理，真人測過再決定要不要改題。
+note: 2026-12-27 改寫：原本驗「一個零件的錯還是兩個湊在一起」，偏向一般推理。停不停得住（散熱追不追得上）沒有單獨驗，列在缺驗收。
