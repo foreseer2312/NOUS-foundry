@@ -1,0 +1,72 @@
+hall: semi
+page: fab_v4
+note: 三個案子的隔天證明題：每一題驗哪個學習點。第一次一組，沒解開的人換第二組。題目在原型的 items.js，這裡只有結構。
+units:
+  u9: 第一案 3 號機之謎
+  u10: 第二案 沙之謎
+  u11: 第三案 下午三點之謎
+built_at: '2026-12-27'
+events:
+  case1.p:
+    format: proof
+    unit: u9
+    target: 案
+    versions: 2
+    lp:
+    - LP-SEMI-1001
+    - LP-SEMI-1002
+    slots:
+      limit:
+        lp:
+        - LP-SEMI-1001
+        items:
+        - p4.proof.p_five2
+        - p4.proof.p_sev2
+      pattern:
+        lp:
+        - LP-SEMI-1002
+        items:
+        - p4.proof.p_five1
+        - p4.proof.p_sev1
+  case2.p:
+    format: proof
+    unit: u10
+    target: 案
+    versions: 2
+    lp:
+    - LP-SEMI-1101
+    - LP-SEMI-1102
+    slots:
+      compare:
+        lp:
+        - LP-SEMI-1101
+        items:
+        - p4.proof.p_b1
+        - p4.proof.p_b3
+      nines:
+        lp:
+        - LP-SEMI-1102
+        items:
+        - p4.proof.p_b2
+        - p4.proof.p_b4
+  case3.p:
+    format: proof
+    unit: u11
+    target: 案
+    versions: 2
+    lp:
+    - LP-SEMI-1201
+    - LP-SEMI-1202
+    slots:
+      condition:
+        lp:
+        - LP-SEMI-1201
+        items:
+        - p4.proof.p_cold1
+        - p4.proof.p_pay1
+      stack:
+        lp:
+        - LP-SEMI-1202
+        items:
+        - p4.proof.p_cold2
+        - p4.proof.p_pay2

@@ -1,0 +1,76 @@
+id: LP-SEMI-1201
+name: 找得出檢查報告漏掉的條件：照出事時的條件再量一次
+type: 能力指標
+hall: semi
+unit: u11
+target: 案
+origin:
+  target: cases.u11
+  text: 下午三點之謎：九份報告都合格，為什麼還是關機
+proof: []
+std:
+- case3.p#condition
+floor: 高一
+prereqs: []
+tools: []
+starts:
+- to: ST-0022
+  why: 兩次只差一個條件，結果不同，就是那個條件造成的
+  source: 起草
+  conf: 低
+backbone: []
+measure:
+- level: 易
+  scene: 一台平板拿到太陽下就當機。檢查報告合格，是在冷氣房裡量的。
+  ask: 報告漏掉了什麼？
+  options:
+  - 很熱的時候
+  - 電池快沒電的時候
+  - 一直在充電的時候
+  answer: 0
+  distractors:
+    1: M4
+    2: M4
+  why: 它只在熱的時候出事，報告卻只在涼的地方量過。
+- level: 中
+  scene: 充電器插在車上常常斷電，插在家裡都正常。兩份報告都合格，都是插家裡的插座量的。
+  ask: 接下來先做哪件事？
+  options:
+  - 插家裡的插座，再多量幾次
+  - 報告都合格，不用再查
+  - 接上車子的電源，再量一次
+  answer: 2
+  distractors:
+    0: M2
+    1: M1
+  why: 它在車上才出事，報告只量過家裡。先把出事的條件做出來，才看得到問題。
+- level: 難
+  scene: 同一顆晶片，早上量合格，下午量不合格。兩次的溫度和量法都一樣。只有下午時，隔壁的大機台在運轉。
+  ask: 要確認原因，哪個做法最好？
+  options:
+  - 下午照原樣再量三次
+  - 早上也開隔壁機台，再量
+  - 下午把冷氣調低，再量
+  answer: 1
+  distractors:
+    0: M2
+    2: M4
+  why: 只差隔壁機台有沒有開。早上把它打開再量。如果也不合格，就找到出事的條件了。
+misconceptions:
+- id: M1
+  text: 報告都合格，就一定沒有問題。
+- id: M2
+  text: 用同樣的條件多量幾次，就會找到問題。
+- id: M3
+  text: 直接換新的就好，不必先弄清楚什麼時候出事。
+- id: M4
+  text: 把和出事無關的差別當成原因。
+measures_other:
+  reading: 題目二到三句的生活情境。
+  calc: 不用計算。
+  background: 不需要專業知識，這也是弱點：沒學過的人也可能答對。
+status: 審核中
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-27'
+note: 提醒：這個點偏向一般的查案推理。2026-12-27 的模擬裡，沒玩過的人這組證明題兩題都對的有 89%，分不太出學過沒有。真人測過再決定要不要改題。迷思 M4 只有當天的題碰得到，兩組證明題沒有對應的選項。

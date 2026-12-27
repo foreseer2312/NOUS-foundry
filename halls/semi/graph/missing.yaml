@@ -57,3 +57,27 @@ items:
   seen_in: u8.proof[1].items.D（第三句的成本倍數 95 ÷ 80 用到同一個想法）
   covered_by:
   - u8.B#c2
+- unit: u9
+  target: 案
+  what: 判斷得了一個說法站不站得住：找一項看得到的證據去推翻它
+  seen_in: p4.c_case1（第一次結案；兩組證明題都沒有單獨驗）
+- unit: u9
+  target: 案
+  what: 讀得出一區的焦距偏了多少：對照粗線、細線哪幾格清楚
+  seen_in: p4.a_strip、p4.c_focus（LP-SEMI-1002 的證明題只分「整片都糊」和「一小區細線糊」，沒有要學生讀出偏幾格）
+- unit: u10
+  target: 案
+  what: 說得出區熔時雜質為什麼會集中到尾端
+  seen_in: p4.b_rod（只有隔夜的猜測，不計分）
+- unit: u11
+  target: 案
+  what: 說得出晶片越熱，漏電大約怎麼變多
+  seen_in: p4.b_leak（只有隔夜的猜測，不計分）
+- unit: u11
+  target: 案
+  what: 說得出漏電和溫度怎麼互相推高，散熱追不上就停不下來
+  seen_in: p4.c_loop、p4.c_case5（結案單驗過一次，隔天沒有再驗）
+- unit: u11
+  target: 案
+  what: 說得出導熱的膠缺一塊，熱為什麼比較難出去
+  seen_in: p4.b_scan（只有隔夜的猜測，不計分）

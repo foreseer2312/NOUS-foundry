@@ -1,0 +1,113 @@
+{
+ "_meta": {
+  "by": "Claude（代答，獨立盲解）"
+ },
+ "LP-SEMI-1001.m0": {
+  "answer": 2,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-1001.m1": {
+  "answer": 1,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-1001.m2": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-1002.m0": {
+  "answer": 1,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-1002.m1": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-1002.m2": {
+  "answer": 2,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-1101.m0": {
+  "answer": 1,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-1101.m1": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-1101.m2": {
+  "answer": 1,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-1102.m0": {
+  "answer": 1,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-1102.m1": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-1102.m2": {
+  "answer": 10,
+  "unit": "無",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-1201.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-1201.m1": {
+  "answer": 2,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-1201.m2": {
+  "answer": 1,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-1202.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-1202.m1": {
+  "answer": 2,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-1202.m2": {
+  "answer": 1,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ }
+}

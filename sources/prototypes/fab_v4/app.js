@@ -122,7 +122,7 @@ async function forge() {
 /* ── 共用段落 ── */
 const example = label => { stage(null); const d = ITEMS.a_example.data; log({ ev: 'example', id: 'a_example', lp: ITEMS.a_example.lp, quad: 'Q1' });
   return press(`<span class="kind">看示範</span><div class="eg"><b>3 號機，最細能印幾奈米？</b><table class="sp"><tr><td>光的波長 λ</td><td>${d.lam} nm</td></tr><tr><td>NA：鏡頭收光的能力</td><td>${d.NA}</td></tr><tr><td>k₁：製程做得多精細</td><td>${d.k1}</td></tr></table>
-      <p class="f">最細線寬 ＝ k₁ × λ ÷ NA</p><ol><li>波長越短，線越細，所以 λ 乘在上面。</li><li>鏡頭收的光越多，線越細，所以 NA 放在除號後面。</li><li>${d.k1} × ${d.lam} ＝ ${+(d.k1 * d.lam).toFixed(1)}</li><li>${+(d.k1 * d.lam).toFixed(1)} ÷ ${d.NA} ≈ <b>${Math.round(d.k1 * d.lam / d.NA)} nm</b></li></ol></div>`, label, 1); };
+      <p class="f">最細線寬 ＝ k₁ × λ ÷ NA</p><ol><li>波長越短，線越細，所以 λ 乘在上面。</li><li>鏡頭收得到越斜的光，線越細，所以 NA 放在除號後面。</li><li>${d.k1} × ${d.lam} ＝ ${+(d.k1 * d.lam).toFixed(1)}</li><li>${+(d.k1 * d.lam).toFixed(1)} ÷ ${d.NA} ≈ <b>${Math.round(d.k1 * d.lam / d.NA)} nm</b></li></ol></div>`, label, 1); };
 const tune = () => wait(done => { stage(null); const it = ITEMS.a_tune; panel(`<h2>${it.q}</h2><p>${it.ctx}</p><div id="lab"></div><div id="tail" aria-live="polite"></div>`, 1);
   LABS.tune($('#lab'), () => { log({ ev: 'lab', name: 'tune' }); $('#tail').innerHTML = `<div class="fb ok">${it.why}</div><p class="small">教學模擬，其他製程條件固定。真實機台的光和鏡頭成套，有些組合買不到。</p><button type="button" class="btn" id="next">繼續</button>`; $('#next').onclick = () => done(); setTimeout(() => $('#next')?.scrollIntoView({ block: 'end', behavior: 'smooth' }), 500); }, log); });
 /* 自己設提醒：連結由學生自己按，頁面不送出任何資料 */

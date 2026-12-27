@@ -1,0 +1,23 @@
+id: F-SEMI-0051
+title: 遊戲機原廠標示的使用環境約 5 到 35 度；太熱時，有的跳警告，有的自動休眠
+layer: 現況
+history: false
+type: 事實
+attribution:
+- Sony
+- Nintendo
+shelf: 中
+next_check: 2027-12
+numbers:
+- 5
+- 35
+quote: Operating temperature 5 °C to 35 °C (41 °F to 95 °F)
+url: https://www.playstation.com/content/dam/global_pdc/en/corporate/support/manuals/ps5-docs/1000a/EN_FR_ES_AMER_CFI-1115A_Safety_Guide_Web.pdf
+snapshot_date: '2026-12-27'
+sources:
+- Sony PS5 安全手冊 CFI-1115A（5 到 35 °C；太熱時跳通知，請使用者關機；搜尋摘要）
+- Nintendo Switch 支援頁 33804（5 到 35 °C；太熱時可能自動進入睡眠；搜尋摘要）
+notes: 原本寫「太熱會自己關機」，兩家原廠的說法都沒有這麼滿，遊戲改寫成「有的跳警告，有的自己休眠」。5 到 35 度是室溫，不是晶片溫度。
+verdict: 正確（搜尋摘錄）
+used_in:
+- fab_v4:p4.story

@@ -1,0 +1,180 @@
+{
+ "hall": "semi",
+ "by": "Claude（代答，獨立盲解）",
+ "only": [
+  "u9",
+  "u10",
+  "u11"
+ ],
+ "total": 18,
+ "counts": {
+  "一致": 18
+ },
+ "mismatch": [],
+ "issues": [],
+ "missing": [],
+ "rows": [
+  {
+   "id": "LP-SEMI-1001.m0",
+   "level": "易",
+   "ask": "它最細能印的線會怎樣？",
+   "key": 2,
+   "got": 2,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-1001.m1",
+   "level": "中",
+   "ask": "哪一台印得更細？",
+   "key": 1,
+   "got": 1,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-1001.m2",
+   "level": "難",
+   "ask": "要挑一台來印最細的線，選哪一台？",
+   "key": 0,
+   "got": 0,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-1002.m0",
+   "level": "易",
+   "ask": "最該先查哪裡？",
+   "key": 1,
+   "got": 1,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-1002.m1",
+   "level": "中",
+   "ask": "哪一個原因最說得通？",
+   "key": 0,
+   "got": 0,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-1002.m2",
+   "level": "難",
+   "ask": "現在該查什麼？",
+   "key": 2,
+   "got": 2,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-1101.m0",
+   "level": "易",
+   "ask": "哪一批比較純？",
+   "key": 1,
+   "got": 1,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-1101.m1",
+   "level": "中",
+   "ask": "都換成 100 萬個原子來比，結果是什麼？",
+   "key": 0,
+   "got": 0,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-1101.m2",
+   "level": "難",
+   "ask": "哪幾批合格？",
+   "key": 1,
+   "got": 1,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-1102.m0",
+   "level": "易",
+   "ask": "出來的矽有幾個 9？",
+   "key": 1,
+   "got": 1,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-1102.m1",
+   "level": "中",
+   "ask": "放哪幾座剛好？",
+   "key": 0,
+   "got": 0,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-1102.m2",
+   "level": "難",
+   "ask": "最後有幾個 9？",
+   "key": 10,
+   "got": 10.0,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-1201.m0",
+   "level": "易",
+   "ask": "報告漏掉了什麼？",
+   "key": 0,
+   "got": 0,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-1201.m1",
+   "level": "中",
+   "ask": "接下來先做哪件事？",
+   "key": 2,
+   "got": 2,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-1201.m2",
+   "level": "難",
+   "ask": "要確認原因，哪個做法最好？",
+   "key": 1,
+   "got": 1,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-1202.m0",
+   "level": "易",
+   "ask": "原因最可能是哪一個？",
+   "key": 0,
+   "got": 0,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-1202.m1",
+   "level": "中",
+   "ask": "下面哪個說法最合理？",
+   "key": 2,
+   "got": 2,
+   "result": "一致",
+   "sure": "高"
+  },
+  {
+   "id": "LP-SEMI-1202.m2",
+   "level": "難",
+   "ask": "第二台該怎麼想？",
+   "key": 1,
+   "got": 1,
+   "result": "一致",
+   "sure": "高"
+  }
+ ]
+}

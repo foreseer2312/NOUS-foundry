@@ -1,0 +1,97 @@
+id: LP-SEMI-1001
+name: 判斷得了哪台曝光機印得更細：看光的波長、鏡頭收得到多斜的光，和亮度無關
+type: 能力指標
+hall: semi
+unit: u9
+target: 案
+origin:
+  target: cases.u9
+  text: 3 號機之謎：為什麼只有細線糊
+proof: []
+std:
+- case1.p#limit
+floor: 高一
+prereqs:
+- to: LP-SEMI-0501
+  strength: 軟
+  why: 知道線越密光散得越斜、鏡頭收不到就印不出來，會比較懂為什麼看波長和鏡頭；只記得方向也排得出來
+  source: 起草
+  conf: 低
+tools: []
+starts:
+- to: ST-0020
+  why: 證明題直接給波長的數字，要知道數字小就是波長短
+  source: 起草
+  conf: 低
+backbone: []
+measure:
+- level: 易
+  scene: 同一台曝光機，只把光源換成兩倍亮。波長和鏡頭都不變。
+  ask: 它最細能印的線會怎樣？
+  options:
+  - 變得更細
+  - 變得更粗
+  - 不會改變
+  answer: 2
+  distractors:
+    0: M1
+    1: M1
+  why: 最細能印多少，看光的波長，和鏡頭收得到多斜的光。亮度變了，極限不動。
+- level: 中
+  scene: 甲機台用波長較長的光，亮度很高。乙機台用波長較短的光，亮度普通。鏡頭和其他條件都一樣。
+  ask: 哪一台印得更細？
+  options:
+  - 甲：光比較亮
+  - 乙：波長比較短
+  - 一樣：鏡頭相同
+  answer: 1
+  distractors:
+    0: M1
+    2: M4
+  why: 鏡頭一樣時，波長短的印得更細。甲比較亮，但亮度不影響極限。
+- level: 難
+  scene: 三台曝光機的其他條件都一樣。鏡頭的數字越大，越斜的光也收得到。甲：193 奈米，鏡頭 0.93。乙：248 奈米，鏡頭 0.93。丙：193 奈米，鏡頭 0.75。
+  ask: 要挑一台來印最細的線，選哪一台？
+  options:
+  - 甲機台
+  - 乙機台
+  - 丙機台
+  answer: 0
+  distractors:
+    1: M2
+    2: M3
+  why: 甲和乙鏡頭一樣，甲的波長短，比較細。甲和丙波長一樣，甲收得到更斜的光，也比較細。
+  vars:
+    a:
+      value: 193
+      unit: nm
+      from: F-SEMI-0024
+    b:
+      value: 248
+      unit: nm
+      from: 情境
+    c:
+      value: 0.93
+      from: 情境
+    d:
+      value: 0.75
+      from: 情境
+  order: fixed
+misconceptions:
+- id: M1
+  text: 光的亮度會改變機台最細能印多少。
+- id: M2
+  text: 波長越長，印得越細。
+- id: M3
+  text: 鏡頭只收得到比較不斜的光，印得反而更細。
+- id: M4
+  text: 只要鏡頭一樣，印得就一樣細，不看波長。
+measures_other:
+  reading: 題目二到四句，不用讀圖表。
+  calc: 不用計算，兩兩比較就排得出來。
+  background: 鏡頭數字代表什麼，題目有寫明。
+status: 審核中
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-27'
+note: 和 LP-SEMI-0502 的分別：0502 要用 k₁ × λ ÷ NA 算出數值，這個點只要排得出誰比較細。案子裡「光源亮一倍有沒有用」也歸這個點。

@@ -12,7 +12,7 @@ def test_nodes_load_and_ids(clean_root):
     assert all(re.match(spec['ids']['lp'], k) for k in nodes)
     assert all(re.match(spec['ids']['tool'], k) for k in graph.tools(clean_root))
     st = graph.starts(clean_root)
-    assert len(st) == 21                                      # 量子館 10（g14：ST-0002 退役、留節點與理由，換上 ST-0010）＋半導體館 11（R-SG-1：ST-0015、0017 退役，換上 0020、0021）
+    assert len(st) == 22                                      # 案子共用 1（ST-0022，頁面沒有起點題）＋量子館 10（g14：ST-0002 退役、留節點與理由，換上 ST-0010）＋半導體館 11（R-SG-1：ST-0015、0017 退役，換上 0020、0021）
     assert sum(bool(s.get('retired')) for s in st.values()) == 3
     assert sum(any(a['page'] == 'quantum_v3' for a in s.get('aliases', [])) for s in st.values()) == 9   # 退役的 ST-0002 沒有別名
     assert sorted(k for k, v in st.items() if any(a['page'] == 'quantum_v3' for a in v.get('aliases', []))) == [f'ST-{i:04d}' for i in (1, 3, 4, 5, 6, 7, 8, 9, 10)]
@@ -564,6 +564,7 @@ def test_std_map_structure_only_and_both_ways(sandbox, tmp_path):
     """G16：std.yaml 只有結構（不帶題目、答案）；學習點的 std 和標準版的格兩邊要對得上；各版同一格驗的學習點要一樣。"""
     g = sandbox / 'halls/semi/graph'
     (g / 'std.yaml').unlink(missing_ok=True)
+    (g / 'cases.yaml').unlink(missing_ok=True)      # 案子的證明題另外測
     for p in g.glob('LP-SEMI-*.yaml'):
         n = yamlio.read(p)
         if n.pop('std', None) is not None:
@@ -611,6 +612,24 @@ def test_std_map_structure_only_and_both_ways(sandbox, tmp_path):
     r = graph.build_std_map('semi', src, sandbox)
     assert r['conflicts'] and 'u5.B#c1' in r['conflicts'][0]
     assert (g / 'std.yaml').read_text(encoding='utf-8') == before
+
+
+def test_case_proofs_map_to_exactly_one_learning_point(sandbox):
+    """G16：案子的證明題寫在 cases.yaml，和標準版的格一起對；每一題剛好對到一個學習點，漏掉、重複、指到不存在的題都擋。"""
+    g = sandbox / 'halls/semi/graph'
+    blocks = lambda: [x['msg'] for x in graph.check('semi', sandbox) if x['code'] == 'G16' and x['level'] == 'block']
+    assert not blocks()
+    slots = graph.std_slots(graph.std_map('semi', sandbox))
+    assert slots['case1.p#limit'] == ['LP-SEMI-1001'] and 'u5.B#c1' in slots      # 兩份合在一起
+    c = yamlio.read(g / 'cases.yaml')
+    items = c['events']['case1.p']['slots']['limit']['items']
+    items[0] = 'p4.proof.no_such'
+    yamlio.write(g / 'cases.yaml', c)
+    msgs = blocks()
+    assert any('p4.proof.no_such 不在內容裡' in m for m in msgs) and any('p4.proof.p_five2 對到 0 個學習點' in m for m in msgs)
+    items[0] = 'p4.proof.p_five1'
+    yamlio.write(g / 'cases.yaml', c)
+    assert any('p4.proof.p_five1 對到 2 個學習點' in m for m in blocks())
 
 
 def test_unit_of_count_words():

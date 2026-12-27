@@ -59,3 +59,40 @@
   reference: {note: '規格值 0.5 mTorr／分鐘這次沒查到來源；判讀邏輯（直線上升＝漏氣）沒問題'}
   ask: calib-001/c5
   reviewed: {by: sim:panel, date: 2026-12-14, verdict: 合理, from: calib-001/c5, tier: sim}
+# 以下由三個案子的查核登記（2026-12-27）：NOUS Fab V4 的教學模型，等專家用判準卡第 2 批確認
+- id: S9
+  name: 案子二：蒸餾塔讓雜質剩千分之一（多 3 個 9）、區熔爐剩百分之一（多 2 個 9）
+  value: '0.001'
+  numbers: [0.001, 0.01]
+  find: '蒸餾塔讓雜質剩千分之一'
+  reference: {note: '真實效果看雜質種類和次數，沒有單一數字；硼的偏析係數約 0.8，區熔幾乎去不掉（F-SEMI-0052）'}
+  ask: calib-002/c1
+- id: S10
+  name: 案子一：模擬把波長和鏡頭分開換（248 奈米配收光 1.35）
+  value: '1.35'
+  numbers: [248, 1.35]
+  find: '把鏡頭收光從 0\.8 換成 1\.35'
+  reference: {note: '現實沒有 248 nm 配 NA 1.35 的機台，只用來一次改一個變因；畫面小字有註明'}
+  ask: calib-002/c2
+- id: S11
+  name: 案子一：試片每格錯開焦距，細線清楚 3 格、粗線清楚 5 格
+  value: '3'
+  numbers: [3, 5]
+  find: '細線這排有 9 格'
+  reference: {note: '示意模型，不是量測；只用「細線能忍的焦距偏差比粗線小」這個方向'}
+  ask: calib-002/c3
+- id: S12
+  name: 案子三：漏電每熱 18 度變兩倍（60 度約 10 倍）
+  value: 18 delta_degC
+  numbers: [18, 10]
+  find: '每熱 18 度漏電變兩倍'
+  reference: {min: 10 delta_degC, max: 47 delta_degC, source: '公開數字很分散：經驗法則每 10 度、1998 年資料換算 13–15 度、電源閘控專利換算 37–47 度（搜尋摘要）'}
+  ask: calib-002/c4
+- id: S13
+  name: 案子三：導熱的膠缺 4%，散熱難度多 15%
+  value: '0.15'
+  numbers: [4, 0.15]
+  find: '這一顆，缺 4%'
+  reference: {min: '0.06', max: '0.11', source: '由成片空洞 73% 時熱阻多約 200% 推算 4%：指數約 6%、線性約 11%；量的是晶片黏著層（搜尋摘要）', card: F-SEMI-0050}
+  reason: 缺口正好在最熱的地方
+  ask: calib-002/c5

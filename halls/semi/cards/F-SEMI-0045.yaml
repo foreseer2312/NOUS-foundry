@@ -1,0 +1,26 @@
+id: F-SEMI-0045
+title: 微粒把晶圓局部墊高，那一區會失焦；連續幾片都在同一位置，多半是台子髒了
+layer: 原理
+history: false
+type: 事實
+attribution:
+- US 7,370,659 專利說明
+- ASML
+- US 6,968,288 專利說明
+shelf: 長
+next_check: 2027-12
+numbers: []
+quote: If focus spots are detected at a consistent location on several wafers, the wafer chuck is likely contaminated and must be cleaned
+url: https://patents.google.com/patent/US7370659B2/en
+snapshot_date: '2026-12-27'
+sources:
+- US 7,370,659 B2（全文）
+- EP 1457828（ASML：不同晶圓在同一位置出現，最可能是台子污染，稱 chuck spots；全文）
+- US 6,968,288 B2（微粒局部隆起稱 hotspot，用多片資料分辨台子或晶圓；全文）
+- US 9,184,042 B1（晶圓背面的微粒也會造成局部失焦；全文）
+notes: 原文先前讀過全文，照錄在 sources/prototypes/fab_v4/realism/evidence_A.md（S-7370、S-EP14）與 evidence_1-3_1-4.md（C1、C2）。說法只到「多半、先查台子」：US 6,968,288 的摘要另外提到，成批晶圓背面同一處有損傷，也會重複出現。原本寫的「3 µm 微粒升高約 50 nm」這次找不到出處，已從遊戲的出處說明刪掉。
+verdict: 正確（全文，先前讀過）
+used_in:
+- fab_v4:p4.c_case3.why
+- fab_v4:p4.proof.p_five1.why
+- fab_v4:p4.proof.p_sev1.why

@@ -530,8 +530,25 @@ STD_SLOTS = {'numeric': 'cells', 'find_fix': 'find／fix', 'classify': 'cards', 
 
 
 def std_map(hall: str, root: Path = ROOT) -> dict:
-    """halls/<館>/graph/std.yaml：標準版每一件事、每一格驗哪些學習點（只有結構，沒有題目與答案）。"""
-    return yamlio.read(root / 'halls' / hall / 'graph' / 'std.yaml', {}) or {}
+    """halls/<館>/graph/std.yaml：標準版每一件事、每一格驗哪些學習點（只有結構，沒有題目與答案）。
+    案子的證明題（隔天、不提示）寫在 cases.yaml，一起併進來；分開放，stdmap 重寫 std.yaml 時才不會蓋掉。"""
+    m, c = (yamlio.read(root / 'halls' / hall / 'graph' / f, {}) or {} for f in ('std.yaml', 'cases.yaml'))
+    return {**m, 'events': {**(m.get('events') or {}), **c['events']}} if c.get('events') else m
+
+
+def check_cases(hall: str, root: Path = ROOT) -> list[dict]:
+    """G16 案子的證明題：每一題剛好對到一個學習點。"""
+    c = yamlio.read(root / 'halls' / hall / 'graph' / 'cases.yaml', {}) or {}
+    if not c.get('events'):
+        return []
+    have = {i['path'] for i in _content(hall, c['page'], root)['items'] if i['path'].startswith('p4.proof.')}
+    owner = defaultdict(list)
+    for ev, e in c['events'].items():
+        for sid, s in e['slots'].items():
+            for p in s['items']:
+                owner[p] += s['lp']
+    return ([_f('G16', 'block', p, f'證明題 {p} 不在內容裡') for p in sorted(set(owner) - have)]
+            + [_f('G16', 'block', p, f'證明題 {p} 對到 {len(owner[p])} 個學習點（要剛好 1 個）') for p in sorted(have) if len(owner[p]) != 1])
 
 
 def std_slots(m: dict) -> dict[str, list[str]]:
@@ -827,6 +844,7 @@ def check(hall: str, root: Path = ROOT, code: str = 'tw') -> list[dict]:
                               + '；第二版 ' + ('、'.join(sorted(b)) or '無')))
     out += start_leak(hall, root, st)
     out += check_std(hall, nodes, root)
+    out += check_cases(hall, root)
     out += check_measures(hall, root, nodes, U, cfg)
     return out
 

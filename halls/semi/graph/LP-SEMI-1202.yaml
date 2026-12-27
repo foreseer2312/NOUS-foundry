@@ -1,0 +1,81 @@
+id: LP-SEMI-1202
+name: 判斷得了是一個零件的錯，還是兩個小偏差湊在一起：一次只換一個來比
+type: 能力指標
+hall: semi
+unit: u11
+target: 案
+origin:
+  target: cases.u11
+  text: 下午三點之謎：是誰讓它在 35 度關機
+proof: []
+std:
+- case3.p#stack
+floor: 高一
+prereqs:
+- to: LP-SEMI-1201
+  strength: 軟
+  why: 先會把出事的條件做出來，換零件比較才有意義；題目直接給結果時，不會也判得出來
+  source: 起草
+  conf: 低
+tools: []
+starts:
+- to: ST-0022
+  why: 一次只換一個，才知道是誰造成的
+  source: 起草
+  conf: 低
+backbone: []
+measure:
+- level: 易
+  scene: 電腦一直當機。只換風扇，好了；裝回舊風扇，又當機。只換電池，還是當機。
+  ask: 原因最可能是哪一個？
+  options:
+  - 舊風扇
+  - 舊電池
+  - 兩個湊在一起
+  answer: 0
+  distractors:
+    1: M3
+    2: M3
+  why: 換風扇就好，裝回去又壞；換電池沒有用。原因在風扇。
+- level: 中
+  scene: 電腦一直當機，舊風扇和舊散熱膠單獨量都合格。只換風扇，好了。裝回舊風扇，又當機。再只換散熱膠，也好了。
+  ask: 下面哪個說法最合理？
+  options:
+  - 只有舊風扇有問題
+  - 都合格，和它們無關
+  - 兩個舊的湊在一起才當機
+  answer: 2
+  distractors:
+    0: M1
+    1: M2
+  why: 只換任何一個都會好。表示要兩個舊的湊在一起，才會撐不住。
+- level: 難
+  scene: 第一台電腦，舊風扇配舊散熱膠會當機。只換掉任何一個都正常。第二台同型，風扇也是同一款舊的。它配新散熱膠，卻也當機。
+  ask: 第二台該怎麼想？
+  options:
+  - 一樣是兩個舊的湊在一起
+  - 另有原因，要重新查
+  - 換掉舊風扇就一定會好
+  answer: 1
+  distractors:
+    0: M4
+    2: M1
+  why: 第一台換了新散熱膠就正常。第二台有新散熱膠還是當機。原本的答案說不通，要重新查。
+misconceptions:
+- id: M1
+  text: 換了會好的那一個，就是唯一的原因。
+- id: M2
+  text: 單獨量都合格，就都沒有關係。
+- id: M3
+  text: 只要換過的零件，都和出事有關。
+- id: M4
+  text: 找到一次原因，之後都套同一個答案。
+measures_other:
+  reading: 題目三到四句，要記住換了什麼、結果如何。
+  calc: 不用計算。
+  background: 不需要專業知識，這也是弱點：沒學過的人也可能答對。
+status: 審核中
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-27'
+note: 提醒同 LP-SEMI-1201：偏向一般推理，真人測過再決定要不要改題。

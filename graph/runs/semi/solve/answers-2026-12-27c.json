@@ -1,0 +1,41 @@
+{
+ "_meta": {
+  "by": "Claude（代答，獨立盲解）"
+ },
+ "LP-SEMI-1201.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": "另外兩個選項和太陽、冷氣房明顯無關，靠常識就能猜對"
+ },
+ "LP-SEMI-1201.m1": {
+  "answer": 2,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-1201.m2": {
+  "answer": 1,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-1202.m0": {
+  "answer": 0,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-1202.m1": {
+  "answer": 2,
+  "unit": "",
+  "sure": "高",
+  "issue": ""
+ },
+ "LP-SEMI-1202.m2": {
+  "answer": 1,
+  "unit": "",
+  "sure": "高",
+  "issue": "「另有原因」沒說是否包含第二台的舊風扇本身就壞；沒寫兩台的舊風扇是不是同一個，讀者可能猶豫，但其他兩個選項都不成立，仍選得出來"
+ }
+}

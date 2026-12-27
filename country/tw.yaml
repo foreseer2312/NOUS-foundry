@@ -55,6 +55,8 @@ starts:
   ST-0021: {codes: [自然 Ec-Ⅳ-2], grade: 8, verified: true,
             note: R-SG-1 換上的單元 7 起點：「定溫下，定量氣體在密閉容器內，其壓力與體積的定性關係」（國二下）。氣體變多壓力上升由銜接句當場教（正比在選修化學 CEc-Ⅴa-3）,
             verified_by: 搜尋引文（大考中心考試說明、課綱抄錄網站、國中課程計畫與因材網；naer 主機連不上，課綱 PDF 沒有逐字開；2026-12-18）}
+  ST-0022: {codes: [自然 pe-Ⅳ-1], grade: 7, verified: false,
+            note: 國中自然科的探究能力（控制變因、對照），由 Foundry 起草，條目待核對}
 
 tools:
   TL-0001: {codes: [數學 N-7-6, 數學 N-7-8, 數學 N-10-1, 自然 Ea-Ⅳ-2], grade: 10, in_curriculum: true, verified: true,

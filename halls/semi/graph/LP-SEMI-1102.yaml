@@ -1,0 +1,112 @@
+id: LP-SEMI-1102
+name: 算得出純化後有幾個 9、該放哪幾座工具：雜質剩十分之一，就多一個 9
+type: 能力指標
+hall: semi
+unit: u10
+target: 案
+origin:
+  target: cases.u10
+  text: 沙之謎：把石英煉成純矽
+proof: []
+std:
+- case2.p#nines
+floor: 高一
+prereqs:
+- to: LP-SEMI-1101
+  strength: 軟
+  why: 會先換成一樣多再比，比較懂幾個 9 是什麼意思；只照規則加也算得出來
+  source: 起草
+  conf: 低
+tools: []
+starts:
+- to: ST-0005
+  why: 剩千分之一是連續縮小十倍三次，所以多三個 9
+  source: 起草
+  conf: 低
+backbone: []
+measure:
+- level: 易
+  scene: 一批矽有 3 個 9。送進一座設備，雜質剩下原本的百分之一。
+  ask: 出來的矽有幾個 9？
+  options:
+  - 4 個
+  - 5 個
+  - 6 個
+  answer: 1
+  distractors:
+    0: M2
+    2: M1
+  why: 剩百分之一，是縮小十倍兩次，多 2 個 9。3 ＋ 2 ＝ 5。
+  vars:
+    a:
+      value: 3
+      from: 情境
+    z:
+      value: 2
+      from: 情境
+    nine:
+      value: 9
+      from: 情境
+  calc: a+z
+  order: fixed
+- level: 中
+  scene: 一批矽有 3 個 9，客人要剛好 8 個 9。蒸餾塔讓雜質剩千分之一，區熔爐讓雜質剩百分之一。
+  ask: 放哪幾座剛好？
+  options:
+  - 蒸餾塔、區熔爐各一座
+  - 蒸餾塔兩座
+  - 區熔爐兩座
+  answer: 0
+  distractors:
+    1: 算錯
+    2: 算錯
+  why: 還差 5 個 9。蒸餾塔多 3 個，區熔爐多 2 個，各放一座剛好。
+  vars:
+    g:
+      value: 8
+      from: 情境
+    nine:
+      value: 9
+      from: 情境
+- level: 難
+  scene: 粗矽有 2 個 9。先過水洗槽，再過兩座蒸餾塔，最後過一座區熔爐。水洗槽只洗表面。蒸餾塔讓雜質剩千分之一。區熔爐讓雜質剩百分之一。
+  ask: 最後有幾個 9？
+  answer: 10
+  why: 水洗槽洗不掉裡面的雜質，不加。2 ＋ 3 ＋ 3 ＋ 2 ＝ 10。
+  vars:
+    a:
+      value: 2
+      from: 情境
+    n:
+      value: 2
+      from: 情境
+    d:
+      value: 3
+      from: 情境
+    z:
+      value: 2
+      from: 情境
+    nine:
+      value: 9
+      from: 情境
+  calc: a+n*d+z
+  traps:
+  - 11
+  tol: 0.05
+  tol_why: 把水洗槽也算一個 9 會得到 11，剛好落在 ±10%，要分得開
+misconceptions:
+- id: M1
+  text: 把 9 的個數相乘。
+- id: M2
+  text: 數錯十分之一有幾次：剩百分之一只算多一個 9。
+- id: M3
+  text: 洗表面也能讓整塊矽變純。
+measures_other:
+  reading: 題目二到三句。
+  calc: 兩到四個小整數相加。
+  background: 每座工具的效果，題目有寫明（教學值）。
+status: 審核中
+drafted:
+  by: Claude（Agent）
+  at: '2026-12-27'
+note: 每座工具多幾個 9 是教學值，真實效果看雜質種類。

@@ -1,0 +1,129 @@
+id: calib-002
+kind: calibration
+title: 專家校準卡 第 2 批：NOUS Fab 三個案子
+expert: 林教授
+asker: 何敬欽｜AI研發中心
+date: '2026-12-27'
+storage_key: calib2
+label: 第 2 批
+call: 教授
+headline: 請教授確認 NOUS Fab 三個案子的教學數值與說法
+cards:
+- id: c1
+  type: tri
+  hall: semi
+  category: 教學數值
+  rule_kind: 教學分寸
+  where: 沙之謎｜煉矽
+  title: 兩種設備能讓矽變純多少
+  ctx: <ul><li>遊戲寫：蒸餾塔讓雜質剩<b>千分之一</b>，區熔爐剩<b>百分之一</b></li><li>學生用它算「還差幾個 9、要放哪幾座」</li><li>真實效果看雜質種類。硼的偏析係數約 0.8，區熔很難去掉</li></ul>
+  agent:
+    says: 當教學值可以，題目已寫明每座的效果。
+    conf: 中
+    pred: 可以
+  ask: 這兩個數量級給高中生用，可以嗎？
+  teaching: semi/S9
+  covers:
+  - semi:p4.proof.p_b2
+  - semi:p4.proof.p_b4
+- id: c2
+  type: tri
+  hall: semi
+  category: 教學數值
+  rule_kind: 教學分寸
+  where: 3 號機之謎｜調機台
+  title: 248 奈米配鏡頭 1.35
+  ctx: <ul><li>學生一次換一個條件，看最細能印多少怎麼變</li><li>其中一格是 <b>248 奈米配 1.35</b>，現實沒有這種機台</li><li>畫面小字註明是教學模擬</li></ul>
+  agent:
+    says: 可以，目的是一次只改一個變因。
+    conf: 中
+    pred: 可以
+  ask: 用現實沒有的組合示範，可以嗎？
+  teaching: semi/S10
+  covers:
+  - semi:p4.a_tune
+- id: c3
+  type: tri
+  hall: semi
+  category: 教學數值
+  rule_kind: 教學分寸
+  where: 3 號機之謎｜試片
+  title: 焦距偏幾格還清楚
+  ctx: <ul><li>試片每格錯開一點焦距</li><li>細線只有 <b>3 格</b>清楚，粗線有 <b>5 格</b></li><li>示意模型，不是量測</li></ul>
+  agent:
+    says: 方向對：細線能忍的焦距偏差比較小。
+    conf: 中
+    pred: 可以
+  ask: 用 3 格和 5 格表示，可以嗎？
+  teaching: semi/S11
+  covers:
+  - semi:p4.a_strip
+  - semi:p4.c_focus
+- id: c4
+  type: tri
+  hall: semi
+  category: 教學數值
+  rule_kind: 教學分寸
+  where: 下午三點之謎｜漏電
+  title: 漏電每熱 18 度變兩倍
+  ctx: <ul><li>遊戲寫：每熱 <b>18 度</b>漏電變兩倍，25 到 85 度約 <b>10 倍</b></li><li>查到的公開數字很分散，換算約 10 到 47 度變兩倍</li></ul>
+  agent:
+    says: 落在公開範圍內、偏低的一端，畫面有寫是教學值。
+    conf: 中
+    pred: 可以
+  ask: 18 度變兩倍當教學值，可以嗎？
+  teaching: semi/S12
+  covers:
+  - semi:p4.b_leak
+- id: c5
+  type: tri
+  hall: semi
+  category: 教學數值
+  rule_kind: 教學分寸
+  where: 下午三點之謎｜導熱的膠
+  title: 缺 4%，散熱難 15%
+  ctx: <ul><li>遊戲設定：膠缺 <b>4%</b>（規格上限 5%），正好在最熱的地方，散熱難度多 <b>15%</b></li><li>公開數字推算：連成一片的空洞約多 <b>6% 到 11%</b>，分散的小洞只多約 1.5%。這些數字量的是晶片黏著層，不是這層膠</li><li>遊戲的模型裡，要多約 <b>8% 以上</b>，兩個小偏差湊在一起才會關機</li></ul>
+  agent:
+    says: 方向對，數量比推算大一點，最需要您判斷。
+    conf: 低
+    pred: 可以
+  ask: 缺口在最熱的地方時，用 15% 可以嗎？
+  teaching: semi/S13
+  covers:
+  - semi:p4.c_case6
+  - semi:p4.b_fix
+  - semi:p4.story.9-1
+- id: c6
+  type: tri
+  hall: semi
+  category: 教學數值
+  rule_kind: 物理對錯
+  where: 3 號機之謎｜說法
+  title: 亮度不影響最細能印多少
+  ctx: <ul><li>遊戲教：最細能印多少，看<b>波長</b>和<b>鏡頭收得到多斜的光</b>，亮度不影響</li><li>只說「極限」。照的光量會影響實際線寬，沒有說不影響</li></ul>
+  agent:
+    says: 只講極限時正確。
+    conf: 高
+    pred: 可以
+  ask: 這樣說，正確嗎？
+  covers:
+  - semi:p4.a_tune
+  - semi:p4.proof.p_five2
+  - semi:p4.proof.p_sev2
+- id: c7
+  type: tri
+  hall: semi
+  category: 事實與歷史
+  rule_kind: 物理對錯
+  where: 3 號機之謎｜結案
+  title: 同一個位置，就先查台子
+  ctx: <ul><li>三片晶圓都糊在<b>同一處</b>，遊戲結論是台子上有一粒灰塵</li><li>專利的說法是「很可能是台子髒了」</li><li>例外：成批晶圓的背面同一處有損傷，也會這樣</li></ul>
+  agent:
+    says: 「先查台子」站得住，故事裡清完台子就好了，也證實了。
+    conf: 高
+    pred: 可以
+  ask: 給高中生這樣教，正確嗎？
+  covers:
+  - semi:p4.c_case3
+  - semi:p4.proof.p_five1
+  - semi:p4.proof.p_sev1

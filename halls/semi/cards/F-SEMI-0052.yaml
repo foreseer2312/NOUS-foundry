@@ -1,0 +1,23 @@
+id: F-SEMI-0052
+title: 區熔時，大多數雜質會留在熔融區、被帶到尾端；硼的效果很弱
+layer: 原理
+history: false
+type: 事實
+attribution:
+- CERN 講義
+- arXiv 2511.20879
+shelf: 長
+next_check: 2027-12
+numbers:
+- 0.8
+- 0.35
+quote: species with K > 1 concentrate near the head, while those with K < 1 accumulate near the tail
+url: https://arxiv.org/abs/2511.20879
+snapshot_date: '2026-12-27'
+sources:
+- arXiv 2511.20879（講的是鍺的區熔，道理相同；全文）
+- CERN 矽區熔與柴氏法講義（矽中硼的平衡偏析係數 0.8、磷 0.35；搜尋摘要）
+notes: 係數越接近 1 越難用區熔去掉，所以遊戲寫「大多數」。
+verdict: 正確（原理全文；矽的數字為搜尋摘錄）
+used_in:
+- fab_v4:p4.b_rod.why

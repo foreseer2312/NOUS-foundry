@@ -1,0 +1,41 @@
+{
+  "_meta": {
+    "by": "Claude（代答，獨立盲解）"
+  },
+  "LP-SEMI-1001.m0": {
+    "answer": 2,
+    "unit": "",
+    "sure": "高",
+    "issue": ""
+  },
+  "LP-SEMI-1001.m1": {
+    "answer": 1,
+    "unit": "",
+    "sure": "高",
+    "issue": ""
+  },
+  "LP-SEMI-1001.m2": {
+    "answer": 0,
+    "unit": "",
+    "sure": "高",
+    "issue": ""
+  },
+  "LP-SEMI-1002.m0": {
+    "answer": 1,
+    "unit": "",
+    "sure": "高",
+    "issue": ""
+  },
+  "LP-SEMI-1002.m1": {
+    "answer": 0,
+    "unit": "",
+    "sure": "高",
+    "issue": ""
+  },
+  "LP-SEMI-1002.m2": {
+    "answer": 2,
+    "unit": "",
+    "sure": "高",
+    "issue": "題幹「整片」和選項「整台」字面呼應，另兩個選項都是局部原因，不懂焦距也可能靠字面猜對。"
+  }
+}
