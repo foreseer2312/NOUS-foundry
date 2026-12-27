@@ -13,7 +13,9 @@
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import json
+import random
 import re
 import subprocess
 from collections import Counter, defaultdict
@@ -537,18 +539,131 @@ def std_map(hall: str, root: Path = ROOT) -> dict:
 
 
 def check_cases(hall: str, root: Path = ROOT) -> list[dict]:
-    """G16 案子的證明題：每一題剛好對到一個學習點。"""
+    """案子的證明題（core.md 規則 3、5）。
+    G16 每一題剛好對到一個學習點；G17 每一格寫哪幾幕教的（taught），幕要在內容裡；
+    G18 證明上的句子（can）每句指到一個學習點，那個學習點要有證明題驗。"""
     c = yamlio.read(root / 'halls' / hall / 'graph' / 'cases.yaml', {}) or {}
     if not c.get('events'):
         return []
-    have = {i['path'] for i in _content(hall, c['page'], root)['items'] if i['path'].startswith('p4.proof.')}
-    owner = defaultdict(list)
+    content = _content(hall, c['page'], root)
+    have = {i['path'] for i in content['items'] if i['path'].startswith('p4.proof.')}
+    scenes = {m.group(1) for s in content['segments'] for m in [re.search(r'\.story\.([^.\[]+)', s['path'])] if m}
+    owner, out = defaultdict(list), []
     for ev, e in c['events'].items():
         for sid, s in e['slots'].items():
             for p in s['items']:
                 owner[p] += s['lp']
+            if not s.get('taught'):
+                out += [_f('G17', 'block', p, f'證明題 {p} 沒寫哪一幕教的') for p in s['items']]
+            out += [_f('G17', 'block', f'{ev}#{sid}', f'{ev}#{sid} 寫的第 {x} 幕不在內容裡')
+                    for x in s.get('taught') or [] if str(x) not in scenes]
+        tested = {x for s in e['slots'].values() for x in s['lp']}
+        if not e.get('can'):
+            out.append(_f('G18', 'block', ev, f'{ev} 沒有寫證明上的句子（can）'))
+        out += [_f('G18', 'block', ev, f'{ev} 的證明句「{x["text"]}」指到 {x.get("lp")}，這個案子沒有證明題驗它')
+                for x in e.get('can') or [] if x.get('lp') not in tested]
     return ([_f('G16', 'block', p, f'證明題 {p} 不在內容裡') for p in sorted(set(owner) - have)]
-            + [_f('G16', 'block', p, f'證明題 {p} 對到 {len(owner[p])} 個學習點（要剛好 1 個）') for p in sorted(have) if len(owner[p]) != 1])
+            + [_f('G16', 'block', p, f'證明題 {p} 對到 {len(owner[p])} 個學習點（要剛好 1 個）') for p in sorted(have) if len(owner[p]) != 1]
+            + out + check_naive(hall, c, content, root))
+
+
+# ---------- 靠常識答對（G19）----------
+NAIVE_BRIEF = '''# 沒學過的人做題
+
+你要扮演下面 {n} 位台灣學生，一位一位做這兩題。他們**沒玩過這個遊戲，也沒學過題目背後的知識**，只能靠自己會的東西、常識和猜。
+
+- 照每個人的條件答：國三到大一的課本學過的可以用；科學興趣低、數理底子弱、閱讀耐心低的人，會看錯、會猜、會選看起來順的。
+- 不要用你自己的專業知識替他們答。題目看起來能靠常識推出來，就照常識推；推不出來，就照這個人的習慣猜。
+- 兩題是同一個人連著做，沒有提示，也不會知道對錯。
+- 兩段式的題要選答案和理由。選項從 0 開始數。
+
+## 學生
+{students}
+
+## 題目
+{items}
+
+## 寫成 JSON
+一個陣列，每位一個物件：`{{"id": "S001", "a": {{"題號": [答案] 或 [答案, 理由]}}}}`。直接逐位想過再寫，不要用程式從條件算答案。寫完只用程式檢查：{n} 位、id 齊全、每題都有答。
+'''
+
+
+def case_versions(c: dict) -> dict[str, list[str]]:
+    """案子的每一組證明題：case3.p#1 → 各格的第 1 題（第一次做的那一組）。"""
+    return {f'{ev}#{k + 1}': [s['items'][k] for s in e['slots'].values()]
+            for ev, e in (c.get('events') or {}).items() for k in range(e.get('versions') or 0)}
+
+
+def _naive_sig(items: dict, ids: list[str]) -> str:
+    """題目、選項、答案任一個改了，簽章就變，舊的比例不算數。"""
+    keep = [{k: items[p].get(k) for k in ('path', 'stem', 'options', 'answer', 'more')} for p in ids if p in items]
+    return hashlib.sha1(json.dumps(keep, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]
+
+
+def _naive_students(n: int, seed: str) -> list[str]:
+    """虛擬學生：年級照 V4 模擬的配額抽，其他條件 1–5（比例都是假設）。"""
+    R, clip = random.Random(seed), (lambda v: max(1, min(5, round(v))))
+    out = []
+    for k in range(n):
+        sci = clip(R.gauss(3, 1))
+        out.append(f'｜S{k + 1:03d}｜{R.choices(["國三", "高一", "高二", "高三", "大一"], [10, 45, 30, 5, 10])[0]}'
+                   f'｜科學興趣 {sci}｜數理底子 {clip(R.gauss(2.9 + .35 * (sci - 3), .9))}｜閱讀耐心 {clip(R.gauss(2.8, 1))}｜')
+    return out
+
+
+def naive_packs(hall: str, root: Path = ROOT, n: int | None = None) -> dict[str, str]:
+    """每一組證明題一份作答包：只有題目和選項，沒有解說、答案和劇情。"""
+    c = yamlio.read(root / 'halls' / hall / 'graph' / 'cases.yaml', {}) or {}
+    items = {i['path']: i for i in _content(hall, c['page'], root)['items']}
+    n = n or spec(root)['naive']['students']
+    out = {}
+    for pk, ids in case_versions(c).items():
+        qs = []
+        for p in ids:
+            it = items[p]
+            q = f'### {p}\n{it["stem"]}\n' + '\n'.join(f'- 答案 {i}：{o}' for i, o in enumerate(it['options']))
+            rs = (it.get('more') or {}).get('reasons')
+            qs.append(q + ('\n' + '\n'.join(f'- 理由 {i}：{o}' for i, o in enumerate(rs)) if rs else ''))
+        out[pk] = NAIVE_BRIEF.format(n=n, students='\n'.join(_naive_students(n, f'{hall}:{pk}')), items='\n\n'.join(qs))
+    return out
+
+
+def naive_import(hall: str, answers: dict, root: Path = ROOT, at: str | None = None, by: str = 'Claude 扮演') -> dict:
+    """對答案（內容快照裡的正解；兩段式要答案和理由都對），把兩題都對的比例寫進 graph/naive.yaml。"""
+    g = root / 'halls' / hall / 'graph'
+    c = yamlio.read(g / 'cases.yaml', {}) or {}
+    items = {i['path']: i for i in _content(hall, c['page'], root)['items']}
+    vers, rec = case_versions(c), yamlio.read(g / 'naive.yaml', {}) or {}
+    runs, res = rec.get('runs') or {}, {}
+
+    def right(p, a):
+        it, r = items[p], (items[p].get('more') or {}).get('reason')
+        return bool(a) and a[0] == it['answer'] and (r is None or (len(a) > 1 and a[1] == r))
+    for pk, studs in answers.items():
+        ids = vers[pk]
+        ok = [[right(p, s['a'].get(p)) for p in ids] for s in studs]
+        res[pk] = runs[pk] = {'items': ids, 'sig': _naive_sig(items, ids), 'n': len(ok),
+                              'both': round(sum(all(x) for x in ok) / len(ok), 3),
+                              'each': {p: round(sum(x[i] for x in ok) / len(ok), 3) for i, p in enumerate(ids)},
+                              'by': by, 'at': at or dt.date.today().isoformat()}
+    yamlio.write(g / 'naive.yaml', {'hall': hall, 'note': '沒學過的人（模擬）做案子的證明題：兩題都對的比例（G19，core.md 規則 1、2）。只有比例，沒有作答。',
+                                    'runs': dict(sorted(runs.items()))})
+    return res
+
+
+def check_naive(hall: str, c: dict, content: dict, root: Path = ROOT) -> list[dict]:
+    """G19：每一組證明題都要有「沒學過的人」的比例；超過門檻、還沒做、題目改過都提醒。"""
+    mx = spec(root)['naive']['max']
+    runs = (yamlio.read(root / 'halls' / hall / 'graph' / 'naive.yaml', {}) or {}).get('runs') or {}
+    items = {i['path']: i for i in content['items']}
+    out = []
+    for pk, ids in case_versions(c).items():
+        r = runs.get(pk)
+        if not r or r.get('sig') != _naive_sig(items, ids):
+            out.append(_f('G19', 'warn', pk, f'{pk} 還沒做「沒學過的人」的模擬（或題目改過）：foundry graph naive --hall {hall}'))
+        elif r['both'] > mx:
+            out.append(_f('G19', 'warn', pk, f'{pk} 沒學過的人兩題都對 {r["both"]:.0%}（{r["n"]} 位），超過 {mx:.0%}：可能靠常識就答得對'))
+    return out
 
 
 def std_slots(m: dict) -> dict[str, list[str]]:

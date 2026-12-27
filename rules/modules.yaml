@@ -57,9 +57,9 @@ common:
 # 各型的 body 欄位與專屬檢查
 body:
   講解:
-    required: [predict, script, figure, transfer]
+    required: [script, figure, transfer]
     notes:
-      predict: '講之前先預測 {ask, options, answer, distractors: {選項序號: 迷思代號}}；只當起點，不計分'
+      predict: '選用（設計選項，core.md）：講之前先預測 {ask, options, answer, distractors: {選項序號: 迷思代號}}；只當起點，不計分'
       script: '[{say, ref}]：一句一個 ref（事實卡 F-… 或學習點 LP-…）'
       figure: 一個觀念一張圖 {what, shows}
       transfer: 換一個例子後的預測題（解開條件用）{ask, options, answer, distractors}
@@ -75,7 +75,7 @@ body:
     required: [model, tasks, control_hint]
     notes:
       model: '{vars: {名: {min, max, unit, default, log}}, consts: {名: {value, unit}}, outputs: {名: {calc, unit, positive}}, premise}'
-      tasks: '[{predict: {ask, options, answer}, set: {名: 值}, read: 輸出名, answer: 數值, tol}]：先預測再操作'
+      tasks: '[{predict: {ask, options, answer}, set: {名: 值}, read: 輸出名, answer: 數值, tol}]：predict 選用（設計選項，core.md），有寫就要是選擇題'
       control_hint: 提示該控制哪個變數
   解題:
     required: [problem, steps, example, errors]

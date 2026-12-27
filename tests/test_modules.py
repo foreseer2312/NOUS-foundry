@@ -552,3 +552,15 @@ def test_unit_card_without_scoring_label_blocks(root):
     del u['label']
     write_unit(root, u)
     assert blocks(root, 'U1')
+
+
+def test_predict_is_optional_for_explain_and_lab(root):
+    """core.md：先猜再動手是設計選項。講解、實驗操作不先預測也不擋；有寫預測就照格式檢查。"""
+    ex, lb = copy.deepcopy(GOOD['講解']), copy.deepcopy(GOOD['實驗操作'])
+    del ex['body']['predict']
+    del lb['body']['tasks'][0]['predict']
+    write(root, ex, lb)
+    assert [f for f in M.check('semi', root) if f['level'] == 'block'] == []
+    lb['body']['tasks'][0]['predict'] = {'ask': '會變大嗎？'}      # 有寫就要是選擇題
+    write(root, lb)
+    assert blocks(root, 'M7')

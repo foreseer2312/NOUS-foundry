@@ -654,9 +654,7 @@ def check_lab(mid: str, b: dict, lim: dict) -> list[dict]:
     if bad:
         out.append(_f('M7', 'block', mid, f'全範圍掃描有 {bad} 個不合物理的讀數'))
     for i, tk in enumerate(b.get('tasks') or []):
-        if not tk.get('predict'):
-            out.append(_f('M7', 'block', mid, f'第 {i + 1} 個操作沒有先預測'))
-        else:
+        if tk.get('predict'):                    # 先預測是設計選項（core.md），有寫才檢查格式
             q = tk['predict']
             if not (q.get('options') and isinstance(q.get('answer'), int)):
                 out.append(_f('M7', 'block', mid, f'第 {i + 1} 個操作的預測要是選擇題'))

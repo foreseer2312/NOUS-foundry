@@ -187,9 +187,6 @@ def check(h: Hall, std: dict | None = None, root: Path = ROOT) -> tuple[list[QFi
             doubts.append({'criterion': None, 'kind': '標準沒涵蓋', 'where': f'{page}:{unit}.{b}', 'by': '程式',
                            'note': f'區塊「{b}」不在標準的區塊清單裡：它的學習用途是什麼、要套哪些標準？'})
         if unit != 'daily':
-            # LQ-U3 先試後講
-            if not blocks & {'guess', 'gap'}:
-                F('LQ-U3', f'{page}:{unit}', '講解之前沒有先猜或先試（沒有 guess、gap）')
             # LQ-I5 缺口預測用填充或簡答
             mode = gap_mode(seg, unit)
             if mode in ('選擇', '看不出作答方式'):

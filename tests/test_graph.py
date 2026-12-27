@@ -632,6 +632,86 @@ def test_case_proofs_map_to_exactly_one_learning_point(sandbox):
     assert any('p4.proof.p_five1 對到 2 個學習點' in m for m in blocks())
 
 
+def test_case_proofs_say_which_scene_taught_them(sandbox):
+    """G17 教過才能考（core.md 規則 3）：每一格證明題寫 taught（哪幾幕教的）；空白擋，寫的幕不在內容裡也擋。"""
+    g = sandbox / 'halls/semi/graph'
+    blocks = lambda: [x['msg'] for x in graph.check('semi', sandbox) if x['code'] == 'G17' and x['level'] == 'block']
+    assert not blocks()
+    c = yamlio.read(g / 'cases.yaml')
+    slot = c['events']['case3.p']['slots']['cold']
+    assert slot['taught'] == ['7-1', '8-1', '9-2']
+    slot['taught'] = []
+    yamlio.write(g / 'cases.yaml', c)
+    msgs = blocks()
+    assert len(msgs) == 2 and all('沒寫哪一幕教的' in m for m in msgs) and any('p4.proof.p_roof2' in m for m in msgs)
+    slot['taught'] = ['8-1', '99-9']
+    yamlio.write(g / 'cases.yaml', c)
+    assert blocks() == ['case3.p#cold 寫的第 99-9 幕不在內容裡']
+
+
+def test_proof_sentences_point_to_tested_learning_points(sandbox):
+    """G18 證明的句子對得到題（core.md 規則 5）：每個案子的 can 列出證明上的句子，每句指到一個學習點，那個學習點要有證明題驗。"""
+    g = sandbox / 'halls/semi/graph'
+    blocks = lambda: [x['msg'] for x in graph.check('semi', sandbox) if x['code'] == 'G18' and x['level'] == 'block']
+    assert not blocks()
+    c = yamlio.read(g / 'cases.yaml')
+    can = c['events']['case3.p']['can']
+    assert [s['lp'] for s in can] == ['LP-SEMI-1201', 'LP-SEMI-1202']
+    can.append({'text': '能看懂晶圓上的紅點圖', 'lp': 'LP-SEMI-1002'})
+    yamlio.write(g / 'cases.yaml', c)
+    assert blocks() == ['case3.p 的證明句「能看懂晶圓上的紅點圖」指到 LP-SEMI-1002，這個案子沒有證明題驗它']
+    del c['events']['case3.p']['can']
+    yamlio.write(g / 'cases.yaml', c)
+    assert blocks() == ['case3.p 沒有寫證明上的句子（can）']
+
+
+def _naive_answers(n, right, pack, sandbox, wrong_reason=0):
+    """n 位沒學過的學生做 pack 這一組：前 right 位兩題都對；接著 wrong_reason 位選項對、理由錯。"""
+    import json as _j
+    items = {i['path']: i for i in _j.loads((sandbox / 'halls/semi/content/fab_v4.json').read_text(encoding='utf-8'))['items']}
+    ids = graph.case_versions(yamlio.read(sandbox / 'halls/semi/graph/cases.yaml'))[pack]
+
+    def pick(p, ok, reason_ok=True):
+        it = items[p]
+        a = it['answer'] if ok else (it['answer'] + 1) % len(it['options'])
+        r = (it.get('more') or {}).get('reason')
+        return [a] if r is None else [a, r if reason_ok else (r + 1) % len(it['more']['reasons'])]
+    out = []
+    for k in range(n):
+        ok, rok = k < right + wrong_reason, k < right
+        out.append({'id': f'S{k + 1:03d}', 'a': {p: pick(p, ok, rok) for p in ids}})
+    return out
+
+
+def test_naive_solver_rate_is_recorded_and_warned(sandbox):
+    """G19 靠常識答對（core.md 規則 1、2）：沒學過的模擬學生做證明題，兩題都對的比例超過門檻就提醒；沒做過、題目改過也提醒。"""
+    g = sandbox / 'halls/semi/graph'
+    (g / 'naive.yaml').unlink(missing_ok=True)
+    warns = lambda: {x['where']: x['msg'] for x in graph.check('semi', sandbox) if x['code'] == 'G19'}
+    assert graph.spec(sandbox)['naive']['max'] == 0.35
+    assert sorted(warns()) == ['case1.p#1', 'case1.p#2', 'case2.p#1', 'case2.p#2', 'case3.p#1', 'case3.p#2']
+    assert all('還沒做' in m for m in warns().values())
+
+    packs = graph.naive_packs('semi', sandbox, n=25)
+    pk = packs['case3.p#1']
+    assert '頂樓的攝影機' in pk and '中午量到晶片 80 度' in pk and pk.count('｜S0') == 25
+    assert '教學模型' not in pk and '"answer"' not in pk          # 不給解說和答案
+
+    r = graph.naive_import('semi', {'case3.p#1': _naive_answers(25, 10, 'case3.p#1', sandbox),
+                                    'case3.p#2': _naive_answers(25, 5, 'case3.p#2', sandbox, wrong_reason=6)}, sandbox, at='2026-12-27')
+    assert r['case3.p#1']['both'] == 0.4 and r['case3.p#2']['both'] == 0.2       # 理由錯的不算對
+    w = warns()
+    assert '40%' in w['case3.p#1'] and '35%' in w['case3.p#1'] and 'case3.p#2' not in w
+    assert '還沒做' in w['case1.p#1']
+
+    import json as _j
+    cp = sandbox / 'halls/semi/content/fab_v4.json'
+    d = _j.loads(cp.read_text(encoding='utf-8'))
+    next(i for i in d['items'] if i['path'] == 'p4.proof.p_bus1')['stem'] += '（改過）'
+    cp.write_text(_j.dumps(d, ensure_ascii=False), encoding='utf-8')
+    assert '還沒做' in warns()['case3.p#2']                     # 題目改過，舊的比例不算數
+
+
 def test_unit_of_count_words():
     """量詞是無因次；「片/小時」這類量詞每單位換成 1/hour；Ω/□ 的因次是歐姆。"""
     from foundry.graph import unit_of, measure_value

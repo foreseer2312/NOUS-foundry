@@ -1,6 +1,6 @@
 hall: semi
 page: fab_v4
-note: 三個案子的隔天證明題：每一題驗哪個學習點。第一次一組，沒解開的人換第二組。題目在原型的 items.js，這裡只有結構。
+note: 三個案子的隔天證明題：每一題驗哪個學習點。第一次一組，沒解開的人換第二組。題目在原型的 items.js，這裡只有結構。taught 是哪幾幕教的（規則 3）；can 是證明上的句子，每句指到一個學習點（規則 5）。
 units:
   u9: 第一案 3 號機之謎
   u10: 第二案 沙之謎
@@ -15,16 +15,29 @@ events:
     lp:
     - LP-SEMI-1001
     - LP-SEMI-1002
+    can:
+    - text: 能從壞掉的位置，推出是哪裡的問題
+      lp: LP-SEMI-1002
+    - text: 能比較波長和鏡頭，排出誰印得更細
+      lp: LP-SEMI-1001
     slots:
       limit:
         lp:
         - LP-SEMI-1001
+        taught:
+        - 2-2
+        - 2-3
         items:
         - p4.proof.p_five2
         - p4.proof.p_sev2
       pattern:
         lp:
         - LP-SEMI-1002
+        taught:
+        - 1-4
+        - 1-5
+        - 3-2
+        - 3-3
         items:
         - p4.proof.p_five1
         - p4.proof.p_sev1
@@ -36,16 +49,25 @@ events:
     lp:
     - LP-SEMI-1101
     - LP-SEMI-1102
+    can:
+    - text: 能換成同一種單位，再比誰比較純
+      lp: LP-SEMI-1101
+    - text: 能算出要幾道純化，才夠純
+      lp: LP-SEMI-1102
     slots:
       compare:
         lp:
         - LP-SEMI-1101
+        taught:
+        - 5-1
         items:
         - p4.proof.p_b1
         - p4.proof.p_b3
       nines:
         lp:
         - LP-SEMI-1102
+        taught:
+        - 5-2
         items:
         - p4.proof.p_b2
         - p4.proof.p_b4
@@ -57,16 +79,30 @@ events:
     lp:
     - LP-SEMI-1201
     - LP-SEMI-1202
+    can:
+    - text: 能看出涼的時候量的漏電，不能代表熱的時候
+      lp: LP-SEMI-1201
+    - text: 能判斷熱和漏電互相推高，晶片會比預期更熱
+      lp: LP-SEMI-1202
     slots:
       cold:
         lp:
         - LP-SEMI-1201
+        taught:
+        - 7-1
+        - 8-1
+        - 9-2
         items:
         - p4.proof.p_roof2
         - p4.proof.p_bus1
       loop:
         lp:
         - LP-SEMI-1202
+        taught:
+        - 8-1
+        - 8-2
+        - 8-3
+        - 9-3
         items:
         - p4.proof.p_roof1
         - p4.proof.p_bus2

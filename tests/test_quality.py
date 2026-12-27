@@ -262,3 +262,14 @@ def test_overturned_judgments_open_ticket_then_close_retires_them(sandbox):
     assert done['status'] == 'done' and done['done']['decision'] == '審查包修正，標準不改'
     assert all(f.get('refined') == t['id'] for f in yamlio.read(q / 'findings.yaml') if f['status'] != 'open')
     assert quality.refine(sandbox, at='2026-12-13') == []               # 結案後不再重複觸發
+
+
+def test_try_first_is_a_design_option_not_required(sandbox):
+    """core.md：先猜再動手是設計選項。單元沒有 guess、gap，程式不報 LQ-U3；LQ-U3 只給 A3 參考，層級是建議。"""
+    c = next(c for c in quality.standard()['criteria'] if c['id'] == 'LQ-U3')
+    assert c['level'] == '建議' and '程式' not in c['check']
+
+    def drop(d):
+        d['segments'] = [s for s in d['segments'] if not s['path'].startswith(('u3.guess', 'u3.gap'))]
+    h = _edit_content(sandbox, 'semi', 'semi_v3', drop)
+    assert not any(f.criterion == 'LQ-U3' for f in quality.check(h, root=sandbox)[0])

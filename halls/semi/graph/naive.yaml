@@ -1,0 +1,75 @@
+hall: semi
+note: 沒學過的人（模擬）做案子的證明題：兩題都對的比例（G19，core.md 規則 1、2）。只有比例，沒有作答。
+runs:
+  case1.p#1:
+    items:
+    - p4.proof.p_five2
+    - p4.proof.p_five1
+    sig: 16cf38577f51
+    n: 25
+    both: 0.48
+    each:
+      p4.proof.p_five2: 0.48
+      p4.proof.p_five1: 0.76
+    by: Claude 扮演
+    at: '2026-12-27'
+  case1.p#2:
+    items:
+    - p4.proof.p_sev2
+    - p4.proof.p_sev1
+    sig: c2ca5b7cc36c
+    n: 25
+    both: 0.44
+    each:
+      p4.proof.p_sev2: 0.44
+      p4.proof.p_sev1: 0.6
+    by: Claude 扮演
+    at: '2026-12-27'
+  case2.p#1:
+    items:
+    - p4.proof.p_b1
+    - p4.proof.p_b2
+    sig: dbe64877a73e
+    n: 25
+    both: 0.48
+    each:
+      p4.proof.p_b1: 0.52
+      p4.proof.p_b2: 0.56
+    by: Claude 扮演
+    at: '2026-12-27'
+  case2.p#2:
+    items:
+    - p4.proof.p_b3
+    - p4.proof.p_b4
+    sig: 7e4c2a1cc9bd
+    n: 25
+    both: 0.48
+    each:
+      p4.proof.p_b3: 0.64
+      p4.proof.p_b4: 0.48
+    by: Claude 扮演
+    at: '2026-12-27'
+  case3.p#1:
+    items:
+    - p4.proof.p_roof2
+    - p4.proof.p_roof1
+    sig: c65a0e903440
+    n: 25
+    both: 0.2
+    each:
+      p4.proof.p_roof2: 0.36
+      p4.proof.p_roof1: 0.32
+    by: Claude 扮演
+    at: '2026-12-27'
+  case3.p#2:
+    items:
+    - p4.proof.p_bus1
+    - p4.proof.p_bus2
+    sig: 39ad07be145c
+    n: 25
+    both: 0.16
+    each:
+      p4.proof.p_bus1: 0.16
+      p4.proof.p_bus2: 0.44
+    by: Claude 扮演
+    at: '2026-12-27'

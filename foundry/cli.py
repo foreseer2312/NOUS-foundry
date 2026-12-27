@@ -452,6 +452,23 @@ def cmd_graph(args):
         print(graph.rebuild(h, ROOT))
     elif a == 'snapshot':
         print(graph.snapshot(h, ROOT))
+    elif a == 'naive':
+        if not args.file:
+            d = ROOT / 'graph' / 'runs' / h / 'naive'
+            d.mkdir(parents=True, exist_ok=True)
+            for pk, md in graph.naive_packs(h, ROOT).items():
+                f = d / f'{pk.replace("#", "-")}.md'
+                f.write_text(md, encoding='utf-8')
+                print(f'{pk} → {f.relative_to(ROOT)}')
+            print('每一份交給一位沒看過內容的代理扮演作答，答案存成 JSON（{"case3.p#1": [...]}），再用 --file 匯入（可給資料夾）')
+            return 0
+        src = Path(args.file)
+        ans = {}
+        for f in (sorted(src.glob('*.json')) if src.is_dir() else [src]):
+            ans.update(json.loads(f.read_text(encoding='utf-8')))
+        mx = graph.spec(ROOT)['naive']['max']
+        for pk, r in graph.naive_import(h, ans, ROOT).items():
+            print(f'{pk}：兩題都對 {r["both"]:.0%}（{r["n"]} 位）' + ('　超過門檻' if r['both'] > mx else ''))
     elif a == 'stdmap':
         if not args.file:
             print('stdmap 要用 --file 指定原型的標準版檔（例：fab/eu/standard.js）')
@@ -675,9 +692,9 @@ def main(argv=None):
     s = sub.add_parser('rollback', help='一鍵退版'); s.add_argument('hall'); s.add_argument('--to'); s.set_defaults(fn=cmd_rollback)
     s = sub.add_parser('report', help='儀表板'); s.add_argument('--out', default=str(ROOT / 'dist' / 'report.html')); s.set_defaults(fn=cmd_report)
     s = sub.add_parser('graph', help='知識圖譜：工具與起點、起草骨架、程式檢查、獨立重建、比對分流、缺口、模擬作答回存')
-    s.add_argument('action', choices=['tools', 'starts', 'skeleton', 'check', 'rebuild', 'snapshot', 'spec', 'compare', 'gaps', 'cards', 'propose', 'panel', 'settle', 'report', 'solve', 'toolcheck', 'export', 'stdmap'])
+    s.add_argument('action', choices=['tools', 'starts', 'skeleton', 'check', 'rebuild', 'snapshot', 'spec', 'compare', 'gaps', 'cards', 'propose', 'panel', 'settle', 'report', 'solve', 'toolcheck', 'export', 'stdmap', 'naive'])
     s.add_argument('batches', nargs='*', help='panel／report：判準卡批次（例：graph-001 graph-002）；propose、cards：新批次代號（預設下一個 graph-00N）；spec：單元（例：u4 u7，預設全部）；solve：單元或題號（例：u4 LP-SEMI-0304.m2）')
-    s.add_argument('--hall'); s.add_argument('--file', help='compare：重建結果檔（預設最新一份）；stdmap：原型的標準版檔'); s.add_argument('--json')
+    s.add_argument('--hall'); s.add_argument('--file', help='compare：重建結果檔（預設最新一份）；stdmap：原型的標準版檔；naive：沒學過的人作答 JSON（檔案或資料夾）'); s.add_argument('--json')
     s.add_argument('--internal', action='store_true', help='panel：意見不一的卡寫成內部裁決批次')
     s.add_argument('-v', '--verbose', action='store_true'); s.set_defaults(fn=cmd_graph)
     s = sub.add_parser('module', help='學習模組：七型的形式規範檢查、覆蓋、盲解包與比對、帳本')
