@@ -42,9 +42,9 @@ console.log('正解位置', pos.join('/')); if (Math.max(...pos) > .5 * pos.redu
   for (const [id, cs] of Object.entries(TAUGHT)) for (const x of cs) (seen[x] = seen[x] || []).push(id);
   let n = 0; for (const m of cy.matchAll(/lp:\n\s+- LP-SEMI-(\d{4})\n\s+taught:\n((?:\s+- \S+\n)+)/g)) { n++; const y = m[2].match(/\d+-\d/g).sort().join(), z = (seen[m[1]] || []).sort().join(); if (y !== z) no(`教過的幕 ${m[1]}：case.js ${z}，cases.yaml ${y}`); } if (n !== 6) no(`cases.yaml 只對到 ${n} 個學習點`);
   FP.sets.forEach(s => ['A', 'B'].forEach(v => { if (s.vers[v]?.items.length !== 2) no(`${s.id} ${v} 要兩題`); })); if (FP.sets.length !== 3 || FP.chal.length !== 2) no('案子證明要三組、挑戰要兩題'); }
-// 徽章：41 個學習點都有一句「能……」，和工作站的學習點對得起來
+// 徽章：41 個學習點都有一句「我能……」，和工作站的學習點對得起來
 { const can = Object.fromEntries(require('../../shared/catalog.data.js').units.filter(u => u.hall === 'semi').flatMap(u => u.lps.map(x => [x.lp.slice(-4), x.can]))), ids = fs.readdirSync(path.join(__dirname, '../st')).filter(f => /^u\d/.test(f)).flatMap(f => [...fs.readFileSync(path.join(__dirname, '../st', f), 'utf8').matchAll(/\bid: ?'(\d{4})'/g)].map(m => m[1]));
-  if (ids.length !== 41) no(`學習點 ${ids.length} 個`); for (const i of ids) if (!can[i]) no(`徽章少一句 ${i}`); for (const [i, t] of Object.entries(can)) if (!ids.includes(i) || !/^能/.test(t) || len(t) > 25 || /—|他|她/.test(t)) no(`徽章這句不行 ${i} ${t}`); }
+  if (ids.length !== 41) no(`學習點 ${ids.length} 個`); for (const i of ids) if (!can[i]) no(`徽章少一句 ${i}`); for (const [i, t] of Object.entries(can)) if (!ids.includes(i) || !/^我能/.test(t) || len(t) > 25 || /—|他|她/.test(t)) no(`徽章這句不行 ${i} ${t}`); }
 // 劇本：對白長度與標點、題目都接得上、圖找得到、結案單放得出證據、每一章走得完
 { const { ART, SOON, EV, CHAP, MORE, INTRO, ABOUT, OPEN, SCENES } = Y, IMG = path.join(__dirname, '../img'), plain = t => t.replace(/<[^>]+>/g, ''), WHO = /^(guang|shen|kui|k|yan|zha|feng|tel|你|\*)(\.[a-z]+)?$/, used = new Set(), src = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), ops = src('ops.js'), app = src('app.js'), views = src('views.js');
   const art = (w, p) => { for (const n of p.split('|').filter(Boolean)) if (!SOON.has(n) && !ART.has(n) && !new RegExp(`^  ${n}: \``, 'm').test(views) && !fs.existsSync(`${IMG}/${n}.webp`)) no(`${w} 找不到圖 ${n}`); if (p && p.split('|').every(n => SOON.has(n) && !ART.has(n))) no(`${w} 沒有代替圖 ${p}`); };

@@ -35,8 +35,8 @@ const solve = { tune, forge, example: () => example('我來算一台'), close: c
 const play = async (id, o = {}) => { const it = ITEMS[id]; if (it.type === 'pick') return pick(id, o); const r = await solve[it.type](id); return r === undefined ? true : r; };
 
 /* ── 三個案子的證明 ── 題目在 proof.data.js（Foundry 從 halls/semi/cases/ 匯出），狀態全部由護照重算 */
-/* 選「現在就看」的那天，證明怎麼辦：nextday 當天不考、隔天照樣考；none 選了就不發（舊規則） */
-const RUSH_PROOF = 'nextday', RUSH_SAY = RUSH_PROOF === 'nextday' ? '現在看也行，證明一樣明天考。' : '等過一晚再解開的，才有證明。';
+/* 選「現在就看」的那天不考，隔天照樣考（core.md 規則 4） */
+const RUSH_SAY = '現在看也行，證明一樣明天考。';
 /* 哪一幕教了哪個學習點：照 halls/semi/graph/cases.yaml 的 taught，build/check.js 會比對 */
 const TAUGHT = { '2-1': ['1001', '1002'], '2-2': ['1001'], '2-3': ['1001'], '3-1': ['1002'], '3-2': ['1002'], '3-3': ['1002'], '5-1': ['1101', '1102'], '5-2': ['1102'], '7-1': ['1201'], '8-1': ['1201', '1202'], '8-2': ['1202'], '8-3': ['1202'], '9-2': ['1201'], '9-3': ['1202'] };
 const LPN = c => 'LP-SEMI-' + c, teach = (c, x) => rec(LPN(c), 'teach', x);
@@ -45,7 +45,7 @@ const REDO = { 1001: 'c_case2', 1002: 'c_case3', 1101: 'b_pile', 1102: 'b_forge'
 const PSC = { 1: '4-2', 2: '6-2', 3: '10-2' }, CCH = { 1: ['D1', 'D2', 'D3'], 2: ['D4', 'S1'], 3: ['S2', 'T1', 'T2', 'T3'] }, CS = [1, 2, 3];
 const cset = n => FAB_PROOF.sets[n - 1], heldS = set => NOUS_PROOF.held(P.led, set), stOf = set => NOUS_PROOF.view(P.led, set, P.now()), lastTry = set => NOUS_PROOF.tries(P.led, set).pop();
 const oldRec = set => P.led.find(e => e.kind === 'old' && e.lp === set.slots[0].lp), cheld = n => heldS(cset(n)), hasCert = n => cheld(n) || oldRec(cset(n));
-const rushed = n => CCH[n].some(k => RUSH_PROOF === 'none' ? S.rush?.[k] : S.rush?.[k] === now()), OPEN_ST = ['ready', 'half', 'week'];
+const rushed = n => CCH[n].some(k => S.rush?.[k] === now()), OPEN_ST = ['ready', 'half', 'week'];
 const canCase = n => !rushed(n) && OPEN_ST.includes(stOf(cset(n)).st);
 /* 考一輪（案子和工作站共用）：兩題都送出才看結果，每題送出就記進護照，重新整理接著下一題 */
 const prove = async set => { const v = stOf(set), n = set.slots.length; for (let i = v.step; i < n; i++) { const it = set.vers[v.ver].items[i]; await quiz(`${set.id}.${i}.${v.ver}`, it, { use: 'proof', fix: set.kind === 'case', no: i + 1, last: i === n - 1, tag: { lp: set.slots[i].lp, quad: 'Q4', use: 'proof' }, onFirst: (ok, sec, said) => { NOUS_PROOF.answer(P, set, { ok, sec, said, est: RU.est('proof', it).out }); } }); }
@@ -86,7 +86,7 @@ const scene = async (id, once) => { const s = SCENES[id], ch = chapOf(id), pn = 
     else if (x.tried) { S.told = 1; await flushWith(betSay(x)); }
     else if (x.by && x.o) { const v = x.by[0] === 'wash' ? (S.wash ? 0 : 1) : ['side', 'ask'].includes(x.by[0]) ? S[x.by[0]] : S.bet[x.by[0]]; if (v !== undefined) await flushWith(x.o[x.by[1][v]]); }
     else if (x.c) { if (!$('.scene')) stage(s.img); const r = await say(x.who || '*', x.c, x.o.map(o => o[0])); if (x.save) { S[x.save] = r; log({ ev: x.save, pick: x.o[r][0] }); save(); } await lines(x.o[r][1]); }
-    else if (x.first) { if (pm === 'go') await flushWith(pst === 'half' ? [] : x.first); else if (pm === 'later') await (RUSH_PROOF === 'none' && rushed(pn) ? press('<h2>這次不發證明</h2><p>證明只發給隔天回來解的人。案子一樣解開了。</p>', '繼續', 1) : flushWith(x.no)); }
+    else if (x.first) { if (pm === 'go') await flushWith(pst === 'half' ? [] : x.first); else if (pm === 'later') await flushWith(x.no); }
     else if (x.proof) { if (!['go', 'out'].includes(pm)) continue; const ok = pm === 'go' && await prove(cset(pn)); if (pm === 'go') await flushWith(ok ? x.ok : x.no); if (!ok) await failed(cset(pn)); }
     else if (x.write) await writeOne(x);
     else if (x.dir) { await dirForm(); stage(''); await press(dirHTML(S.dir[S.dir.length - 1]), '收進案件本', 1); }
@@ -147,7 +147,7 @@ const row = (g, pic, a, b) => `<button type="button" class="stop" data-g="${g}">
 const moreList = () => Object.entries(MORE).filter(([k, m]) => S.fin[m.after] && !(m.night && S.fin[m.after] >= now()) && !S.sc[k] && !(m.until && S.fin[m.until]) && !(k === '2-2' && S.sc['2-1']));
 /* 案子的證明走到哪：故事演過那一幕才出現在案件本 */
 const caseRows = () => { const T = { ready: ['拿證明：', '兩題，沒有提示。都對就拿到。'], half: ['接著考：', '第一題答過了，還有一題。'], week: ['換金色：', '隔了一週，看看還會不會。'], repair: ['回去再做一次：', '一小題，不計分。'] };
-  return CS.filter(n => S.sc[PSC[n]] && !(RUSH_PROOF === 'none' && rushed(n))).map(n => { const v = stOf(cset(n)), t = T[v.st], nm = cset(n).name; return t && (v.st === 'repair' || canCase(n)) ? `<button type="button" class="stop" data-g="prf:case${n}">${hexB(n)}<span><b>${t[0]}${nm}</b>${t[1]}</span></button>` : cheld(n) ? '' : v.empty ? `<p class="small">${nm}：新題準備中。題目好了，會出現在這裡。</p>` : `<p class="small">${nm}的證明，明天可以考。</p>`; }).join(''); };
+  return CS.filter(n => S.sc[PSC[n]]).map(n => { const v = stOf(cset(n)), t = T[v.st], nm = cset(n).name; return t && (v.st === 'repair' || canCase(n)) ? `<button type="button" class="stop" data-g="prf:case${n}">${hexB(n)}<span><b>${t[0]}${nm}</b>${t[1]}</span></button>` : cheld(n) ? '' : v.empty ? `<p class="small">${nm}：新題準備中。題目好了，會出現在這裡。</p>` : `<p class="small">${nm}的證明，明天可以考。</p>`; }).join(''); };
 /* 案件本：主案走到哪、今天還能做什麼、九件怪事、證明 */
 const caseHome = async () => { if (S.act - S.rest > 2700) { S.rest = S.act; log({ ev: 'rest_card' }); stage(''); await press('<h2>休息一下？</h2><p>你已經玩了一陣子。起來走走，喝口水，進度都在。</p>', '知道了', 1); }
   stage(''); S.stops++; const cs = S.fin.S2 || S.sc['6-2'] ? 3 : S.fin.D4 ? 2 : 1, sol = Object.entries(S.sol).filter(([n]) => (n > 3) === (cs === 3)).map(x => x[1]), m = moreList(), wait1 = S.due && !dueOut(), [al] = alarm(), st = stNext();
