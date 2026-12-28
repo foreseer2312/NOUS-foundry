@@ -21,12 +21,12 @@ test('第一章：多接 24 條線的溫度與每條線的熱預算', () => {
   near(Q.mxcT(0, 0), 14.14); near(Q.mxcT(24, .5), 21.28); near(Q.mxcT(24, .4), 20.05); near(Q.mxcT(24, .35), 19.41); near(Q.mxcT(20, .5), 20.26);
   near(Q.lineBudget(24), .396); near(Q.coolPower(40), 76); near(Q.coolPower(10), 4.75);
 });
-test('第二章：各種衰減配法的雜訊與熱，合格的只有 20／20／20', () => {
+test('第二章：各種衰減配法的雜訊與熱，六塊有四種放法過關', () => {
   const a = Q.wiring(20, 20, 20); near(a.noise, .00385, .02); near(a.heat[2], 24.75); near(a.heat[1], 2475); assert.equal(a.ok, true);
   const b = Q.wiring(60, 0, 0); near(b.noise, 16.18, .01); assert.equal(b.ok, false);
   near(Q.wiring(0, 0, 60).heat[2], 250000); near(Q.wiring(10, 0, 50).heat[2], 25000); near(Q.wiring(30, 10, 20).noise, .018, .05);
-  const good = []; for (let x = 0; x <= 60; x += 10) for (let y = 0; y <= 60; y += 10) for (let z = 0; z <= 60; z += 10) if (Q.wiring(x, y, z).ok) good.push([x, y, z].join('/'));
-  assert.deepEqual(good, ['20/20/20']);
+  const good = []; for (let x = 0; x <= 60; x += 10) for (let y = 0; x + y <= 60; y += 10) if (Q.wiring(x, y, 60 - x - y).ok) good.push([x, y, 60 - x - y].join('/'));
+  assert.deepEqual(good, ['10/20/30', '10/30/20', '20/10/30', '20/20/20']);   // 六塊 10 dB，28 種放法有 4 種過
 });
 test('第三章：電阻算頻率、拉比', () => {
   near(Q.freq(9.37), 5.0, .0005); near(Q.freq(9.75), 4.897, .0005); near(Q.freq(10.12), 4.802, .0005);
@@ -54,4 +54,26 @@ test('終章：標記、轉一步、再轉就掉回去；早就定好的，轉�
   assert.deepEqual(h, [.5, .5, .5, .5]); assert.deepEqual(m, [.5, .5, -.5, .5]); assert.deepEqual(s1, [0, 0, 1, 0]); assert.deepEqual(s2, [-.5, -.5, .5, -.5]);
   for (let j = 0; j < 4; j++) Q.over(Q.mark(Q.fixed4(j), 2)).forEach(a => near(a * a, .25));
   near(Q.grover(1e6, 785), 1, .001); assert.ok(Q.grover(1e6, 1570) < 1e-5);
+});
+test('第二章：昨晚搬走冷板兩塊，混合室多一百倍；從 4 K 搬一塊下來，多十倍', () => {
+  near(Q.wiring(20, 0, 40).heat[2], 2500, .01); assert.equal(Q.wiring(20, 0, 40).heat[1], 0); assert.ok(Q.wiring(20, 0, 40).noise < Q.wiring(20, 20, 20).noise);
+  near(Q.wiring(10, 20, 30).heat[2], 250, .01); assert.ok(Q.wiring(10, 20, 30).ok);
+});
+test('第一章：照學生的數字塞熱，停在幾度；算對的人不會被罰', () => {
+  near(Q.tempAt(19), 20); near(Q.tempAt(43), 30.09, .001); near(Q.tempAt(40), 29.02, .001);
+  assert.ok(Q.mxcT(40, .83) <= 30 && Q.mxcT(40, 1.07) > 33); near((42.75 - 9.5) / 40, .83, .002);
+});
+test('第五章：貓只看兩盞燈，一顆每次抓對，兩顆會指錯，三顆看不出來', () => {
+  const f = (...e) => Q.look(e); assert.deepEqual([f(1, 0, 0), f(0, 1, 0), f(0, 0, 1), f(0, 0, 0)], [0, 1, 2, null]);
+  assert.deepEqual([f(1, 1, 0), f(0, 1, 1), f(1, 0, 1), f(1, 1, 1)], [2, 0, 1, null]);
+});
+test('第五章：貼封條值一夜，只有封住三顆讀、留兩盞燈才行', () => {
+  const n = (...s) => Q.night(s)[0]; assert.equal(n('r0', 'r1', 'r2'), 'ok'); assert.deepEqual(Q.night(['r0', 'c0']), ['read', 1]);
+  assert.equal(n(), 'read'); assert.equal(n('r0', 'r1', 'r2', 'c0'), 'blind');
+  let ok = 0; for (let m = 0; m < 32; m++) ok += n(...['r0', 'r1', 'r2', 'c0', 'c1'].filter((_, i) => m >> i & 1)) === 'ok'; assert.equal(ok, 1);
+});
+test('終章：招式列照順序做；八步內能分出兩盒的招，再做一次都掉回四分之一', () => {
+  near(Q.combo('') ** 2, .25); near(Q.combo('M') ** 2, .25); near(Q.combo('MO') ** 2, 1); near(Q.combo('OM') ** 2, .25); near(Q.combo('MOMO') ** 2, .25);
+  let win = 0; for (let L = 1; L <= 8; L++) for (let m = 0; m < 1 << L; m++) { const q = [...Array(L)].map((_, i) => 'MO'[m >> i & 1]).join(''); if (Q.combo(q) ** 2 > .9) { win++; near(Q.combo(q + q) ** 2, .25, .01); } } assert.equal(win, 166);
+  near(Q.grover(64, 6), .997, .005); near(Q.grover(144, 6), .78, .02); assert.ok([8, 9, 10].every(k => Q.grover(144, k) > .95) && Q.grover(144, 7) < .95);
 });

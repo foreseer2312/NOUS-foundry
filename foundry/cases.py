@@ -11,11 +11,18 @@
   [貓, 話]、[貓:哼, 話]、['*', 字幕]
   art     換圖
   card    出工具卡（記成教過卡上的 lp）
-  pick／slide  先猜：item、kind（guess 教之前、pred 教過之後）、lp、q、opts＋ans＋cls 或 zones
-  bench   動手：use 是哪一種工作台，goal 是做到什麼程度，hint 是試兩次、四次沒過時的提示
-  re      依某一題先猜的分類回話
-  cat     說給貓聽：say、conds、bet、predict、bench、broke（做出來的結果）、win、face（貓認輸或得意）、tip
-  show／opt／write  看一張卡片、選練、寫一句話
+  note    一張紙條：by 誰寫的、t 內容、paw 有爪印、keep 收進案件簿的代號
+  keep    把一件事記進案件簿
+  show    看一張卡片
+  me      學生選一句回：直接列選項，或 key＋opts（記住選了什麼）、item＋ans（算一題）；do 是選了以後的事
+  menu    挑著來：items 每一項 do（或 seq，每按一次換一段）；must 一定會看到、min 至少幾件、until 做到什麼才能走
+  pick／slide／phrase／seal  先猜，再照學生說的真的跑一次（use）：item、kind（guess 教之前、pred 教過之後）、lp、
+          答案和分類（opts＋ans＋cls、zones、slots＋cls、貼住哪幾顆）、re 每一類的回話、tries 幾次、demo 都沒通時的示範
+  catch   抓包：claim 貓說的話、hit 哪幾張紀錄對不起來、add 沒收到時補哪一張、re 回話
+  bench   動手：use 是哪一種工作台，goal 做到什麼程度，tell 做到什麼時誰說什麼，hint 一直沒過時的提示，
+          skip＋fix 試幾次後自己擺好，grade 這次動手也算一題，save 記住結果
+  re      依前面選了什麼回話
+  write   寫一句話
 """
 from __future__ import annotations
 
@@ -33,7 +40,8 @@ PAGE = {'quantum': ('qc_box', 'qc.', 'sources/prototypes/fab_quantum/cases.js'),
 VERS = ('A', 'B', 'W')
 NOTE = '由 halls/{}/cases/ 匯出（foundry cases build），不要手改'
 BANNED = [('——', '破折號'), ('認證', '認證'), ('檢定', '檢定'), ('他', '他'), ('她', '她')]
-TEXT_SKIP = {'item', 'kind', 'lp', 'cls', 'use', 'goal', 'broke', 'fig', 'conds', 'art', 'box', 'from', 'mark', 'only', 'keys', 'id', 're', 'card', 'face'}
+TEXT_SKIP = {'item', 'kind', 'lp', 'cls', 'use', 'goal', 'fig', 'art', 'card', 'said', 'zones', 'heat', 'tags', 'grade', 'save', 'fix', 'over', 'until',
+             'key', 'c', 'hit', 'add', 'id', 'segs', 'qs', 'stops', 'keys', 'boxes'}
 
 
 def _js(name: str, value, note: str) -> str:
@@ -57,19 +65,20 @@ def load(hall: str, root: Path = ROOT) -> dict:
 
 
 def steps(ch: dict):
-    """每一步：(幕, 步驟)；選練裡面的也算。"""
-    def walk(sc, xs):
-        for x in xs:
-            yield sc, x
-            if isinstance(x, dict) and 'opt' in x:
-                yield from walk(sc, x['opt']['steps'])
+    """每一步：(幕, 步驟)；選單、回話、分支裡面的也算。"""
+    def walk(x):
+        if isinstance(x, dict):
+            yield x
+        for y in x.values() if isinstance(x, dict) else x if isinstance(x, list) else ():
+            yield from walk(y)
     for sc in ch['scenes']:
-        yield from walk(sc, sc['steps'])
+        for x in walk(sc['steps']):
+            yield sc, x
 
 
 def taught(ch: dict, lp: str) -> list[str]:
-    """哪幾幕出過教這個學習點的工具卡（說給貓聽和動手不算教）。"""
-    return sorted({sc['id'] for sc, x in steps(ch) if isinstance(x, dict) and lp in (ch['cards'].get(x.get('card'), {}).get('lp') or [])})
+    """哪幾幕出過教這個學習點的工具卡（先猜和動手不算教）。"""
+    return sorted({sc['id'] for sc, x in steps(ch) if lp in (ch['cards'].get(x.get('card'), {}).get('lp') or [])})
 
 
 def _of(d: dict, case: str, slot: str, ver: str) -> dict | None:
@@ -212,9 +221,11 @@ def _texts(x, path: str):
                 yield from _texts(y, f'{path}[{i}]')
     elif isinstance(x, dict):
         for k, y in x.items():
-            if k == 'conds':
+            if k == 'tell':                      # [條件, 誰, 話…]
                 for i, c in enumerate(y):
-                    yield f'{path}.conds[{i}]', str(c[0])
+                    yield from ((f'{path}.tell[{i}][{n}]', t) for n, t in enumerate(c[2:]))
+            elif k in ('keep', 're', 'read') and isinstance(y, str):      # 案件簿的代號、依哪一題回話、工作台的設定
+                continue
             elif k not in TEXT_SKIP:
                 yield from _texts(y, f'{path}.{k}')
 
@@ -251,13 +262,14 @@ def _f(code, where, msg, level='block') -> dict:
 
 def _guesses(x: dict):
     """一步裡面的每一題先猜。"""
-    for k in ('pick', 'slide'):
-        if k in x:
+    for k in ('pick', 'slide', 'phrase', 'seal', 'me'):
+        if isinstance(x.get(k), dict) and 'item' in x[k]:
             yield x[k]
-    if 'cat' in x:
-        for k in ('pick', 'slide'):
-            if k in x['cat']['predict']:
-                yield x['cat']['predict'][k]
+
+
+def _classes(g: dict) -> set[str]:
+    cl = g.get('cls') or []
+    return set(cl.values() if isinstance(cl, dict) else cl) | {z[2] for z in g.get('zones') or []} | {'ok', 'other'}
 
 
 def _settle(amb: float, r: float, act: float, leak: float) -> float:
@@ -290,25 +302,33 @@ def check(hall: str, root: Path = ROOT) -> list[dict]:
     chs = {c['id']: c for c in d['ch']}
     cards = {k: v for c in d['ch'] for k, v in c['cards'].items()}
     facts = {p.stem for p in (root / 'halls' / hall / 'cards').glob('*.yaml')} if d['ch'] else set()
-    cls_of = {}
+    cls_of, asked = {}, set()
     for c in d['ch']:
         ids = {s['id'] for s in c['scenes']}
         out += [_f('G21', c['id'], f'{c["id"]} 的事實卡 {x} 不存在') for x in c.get('facts') or [] if x not in facts]
         out += [_f('G21', f'{c["id"]}#{k}', f'補救指到不存在的幕 {x}') for k, v in (c.get('redo') or {}).items() for x in v if x not in ids]
-        seq = [(sc, x) for sc, x in steps(c) if isinstance(x, dict)]
-        for sc, x in seq:
+        for sc, x in steps(c):
             w = f'{c["id"]}.{sc["id"]}'
             if 'card' in x and x['card'] not in cards:
                 out.append(_f('G21', w, f'{w} 用到不存在的工具卡 {x["card"]}'))
             for g in _guesses(x):
-                n, cl = len(g.get('opts') or []), g.get('cls') or []
+                n, cl = len(g.get('opts') or []), g.get('cls') if isinstance(g.get('cls'), list) else []
                 if 'opts' in g and g.get('ans') is not None and not 0 <= g['ans'] < n:
                     out.append(_f('G21', w, f'{g["item"]} 的答案超出選項'))
                 if cl and len(cl) != n:
                     out.append(_f('G21', w, f'{g["item"]} 的分類和選項數不一樣'))
-                cls_of[g['item']] = set(cl) | {z[2] for z in g.get('zones') or []} | {'ok', 'other'}
-            if 're' in x:
-                out += [_f('G21', w, f'{w} 回話的分類 {k} 對不上先猜 {x["re"]}') for k in x if k != 're' and k not in cls_of.get(x['re'], set())]
+                cls_of[g['item']] = _classes(g) | ({'read', 'blind'} if 'seal' in x else set())
+                out += [_f('G21', w, f'{g["item"]} 的回話 {k} 對不上分類') for k in g.get('re') or {} if k not in cls_of[g['item']]]
+                if 're' in g and 'ok' not in g['re']:
+                    out.append(_f('G21', w, f'{g["item"]} 沒有講通時的回話'))
+            if isinstance(x.get('me'), dict) and 'key' in x['me']:
+                cls_of[x['me']['key']] = {o['c'] for o in x['me']['opts']} | {'other'}
+            if isinstance(x.get('bench'), dict):
+                asked |= {x['bench'].get('save'), (x['bench'].get('grade') or {}).get('item')}
+            if isinstance(x.get('re'), str):
+                out += [_f('G21', w, f'{w} 回話的分類 {k} 對不上 {x["re"]}') for k in x if k != 're' and k not in cls_of.get(x['re'], set())]
+            if 'said' in x and x['said'] not in asked | set(cls_of):
+                out.append(_f('G21', w, f'{w} 的工具卡引用 {x["said"]}，前面沒有這一題'))
     for s in d['slots']:
         w, vs = f'{s["case"]}#{s["slot"]}', [i for v in VERS if (i := _of(d, s['case'], s['slot'], v))]
         if s['case'] in chs and not taught(chs[s['case']], s['lp']):

@@ -2,51 +2,31 @@
  "page": "qc_box",
  "source": "halls/quantum/cases",
  "artifact": "",
- "sha256": "2210d3f721c8595245d772a4350fa132455c9fe4515c68d3f9ffc56fedc55de0",
+ "sha256": "9dec0309a89900df6c3b8b2be832762f0fea49d642e2cbd930cc892de3e6da20",
  "counts": {
-  "segments": 1131,
+  "segments": 1328,
   "items": 44
  },
  "segments": [
   {
    "path": "qc.c0.name",
-   "text": "敲盒子"
+   "text": "敲箱子"
   },
   {
    "path": "qc.c0.odd",
-   "text": "量一次是 1，再準備一次又變 0。"
+   "text": "箱子還關著，裡面卻推出一張紙條。"
   },
   {
-   "path": "qc.card.c0.once.name",
-   "text": "量一次"
+   "path": "qc.card.c0.settle.name",
+   "text": "量完就落定"
   },
   {
-   "path": "qc.card.c0.once[0]",
-   "text": "量一次，只得到一個結果。"
-  },
-  {
-   "path": "qc.card.c0.once[1]",
+   "path": "qc.card.c0.settle[0]",
    "text": "量完就落定，馬上再量還是它。"
   },
   {
-   "path": "qc.card.c0.once[2]",
-   "text": "要重新準備，才又有兩種可能。"
-  },
-  {
-   "path": "qc.card.c0.amp.name",
-   "text": "振幅"
-  },
-  {
-   "path": "qc.card.c0.amp[0]",
-   "text": "每一種結果，帶一個數字，叫振幅。"
-  },
-  {
-   "path": "qc.card.c0.amp[1]",
-   "text": "振幅決定量到它的機會。"
-  },
-  {
-   "path": "qc.card.c0.amp[2]",
-   "text": "怎麼決定？先猜，再量一千次。"
+   "path": "qc.card.c0.settle[1]",
+   "text": "重新準備，才會重抽。"
   },
   {
    "path": "qc.card.c0.square.name",
@@ -54,339 +34,487 @@
   },
   {
    "path": "qc.card.c0.square[0]",
-   "text": "量到的機率，是振幅的平方。"
+   "text": "標籤上的數字，叫振幅。"
   },
   {
    "path": "qc.card.c0.square[1]",
-   "text": "1：0.8 × 0.8 ＝ 0.64，約 64%。"
+   "text": "自己乘自己，就是機率。"
   },
   {
    "path": "qc.card.c0.square[2]",
-   "text": "0：0.6 × 0.6 ＝ 0.36，約 36%。"
+   "text": "0.8 × 0.8 ＝ 0.64，約 64%。"
   },
   {
-   "path": "qc.card.c0.square[3]",
-   "text": "兩個加起來，剛好 100%。"
+   "path": "qc.story.0-1[0].note.by",
+   "text": "箱子外面"
   },
   {
-   "path": "qc.story.0-1[0]",
-   "text": "別開。一開，我就只剩一種了。"
+   "path": "qc.story.0-1[0].note.t[0]",
+   "text": "別開。"
   },
   {
-   "path": "qc.story.0-1[1].pick.q",
-   "text": "打開會看到什麼？"
+   "path": "qc.story.0-1[1].menu.items[0].t",
+   "text": "敲一敲"
   },
   {
-   "path": "qc.story.0-1[1].pick.opts[0]",
-   "text": "醒著"
+   "path": "qc.story.0-1[1].menu.items[0].seq[0][0].note.by",
+   "text": "箱縫"
   },
   {
-   "path": "qc.story.0-1[1].pick.opts[1]",
-   "text": "睡著"
+   "path": "qc.story.0-1[1].menu.items[0].seq[0][0].note.t[0]",
+   "text": "沒人在。"
   },
   {
-   "path": "qc.story.0-1[1].pick.opts[2]",
-   "text": "又醒又睡"
+   "path": "qc.story.0-1[1].menu.items[0].seq[0][0].note.t[1]",
+   "text": "真的。"
   },
   {
-   "path": "qc.story.0-1[1].pick.opts[3]",
-   "text": "早就決定好"
+   "path": "qc.story.0-1[1].menu.items[0].seq[1][0].note.by",
+   "text": "箱縫"
   },
   {
-   "path": "qc.story.0-1[3]",
-   "text": "選好了？開吧。反正攔不住你。"
+   "path": "qc.story.0-1[1].menu.items[0].seq[1][0].note.t[0]",
+   "text": "說了，沒人在。"
   },
   {
-   "path": "qc.story.0-2[0].awake[0]",
-   "text": "醒的。算你矇對。"
+   "path": "qc.story.0-1[1].menu.items[0].seq[2][0].note.by",
+   "text": "箱縫"
   },
   {
-   "path": "qc.story.0-2[0].asleep[0]",
-   "text": "醒的。你猜的那個沒出現。"
+   "path": "qc.story.0-1[1].menu.items[0].seq[2][0].note.t[0]",
+   "text": "你的手不痠嗎。"
   },
   {
-   "path": "qc.story.0-2[0].both[0]",
-   "text": "醒的。兩種只出現一種。"
+   "path": "qc.story.0-1[1].menu.items[0].seq[3][0].note.by",
+   "text": "箱縫"
   },
   {
-   "path": "qc.story.0-2[0].fixed[0]",
-   "text": "醒的。早就定好？先記著。"
+   "path": "qc.story.0-1[1].menu.items[0].seq[3][0].note.t[0]",
+   "text": "我沒有在聽。"
   },
   {
-   "path": "qc.story.0-2[0].other[0]",
-   "text": "醒的。"
+   "path": "qc.story.0-1[1].menu.items[1].t",
+   "text": "那這張誰寫的？"
+  },
+  {
+   "path": "qc.story.0-1[1].menu.items[1].do[0].note.by",
+   "text": "箱縫"
+  },
+  {
+   "path": "qc.story.0-1[1].menu.items[1].do[0].note.t[0]",
+   "text": "風。"
+  },
+  {
+   "path": "qc.story.0-1[1].menu.done",
+   "text": "打開"
+  },
+  {
+   "path": "qc.story.0-2[0]",
+   "text": "關著的時候，我又醒又睡。"
   },
   {
    "path": "qc.story.0-2[1]",
-   "text": "別以為是你的眼睛。光、熱、空氣，碰到都算。"
+   "text": "你一開，睡的那份就沒了。"
   },
   {
-   "path": "qc.story.0-2[2]",
-   "text": "好啦，我太大又太熱。"
+   "path": "qc.story.0-2[2].me[0].t",
+   "text": "你明明醒著，紙條誰寫的？"
+  },
+  {
+   "path": "qc.story.0-2[2].me[0].do[0]",
+   "text": "醒的那份寫的。"
+  },
+  {
+   "path": "qc.story.0-2[2].me[0].do[1]",
+   "text": "睡的那份在睡。哪裡不對？"
+  },
+  {
+   "path": "qc.story.0-2[2].me[1].t",
+   "text": "哪有這種事。"
+  },
+  {
+   "path": "qc.story.0-2[2].me[1].do[0]",
+   "text": "有啊，就在你面前。"
+  },
+  {
+   "path": "qc.story.0-2[2].me[1].do[1]",
+   "text": "紙條是醒的那份寫的，睡的那份在睡。"
+  },
+  {
+   "path": "qc.story.0-2[2].me[2].t",
+   "text": "好像……有點道理？"
+  },
+  {
+   "path": "qc.story.0-2[2].me[2].do[0]",
+   "text": "對吧。你也太好騙。"
+  },
+  {
+   "path": "qc.story.0-2[2].me[2].do[1]",
+   "text": "我是說，太好溝通。"
   },
   {
    "path": "qc.story.0-2[3]",
-   "text": "盒裡的空氣一直碰我，跟早就定好沒兩樣。"
+   "text": "真的貓，不會又醒又睡。"
+  },
+  {
+   "path": "qc.story.0-2[4]",
+   "text": "薛丁格 1935 年寫它，是說這樣很荒唐。"
+  },
+  {
+   "path": "qc.story.0-2[5]",
+   "text": "字幕說的不算。"
+  },
+  {
+   "path": "qc.story.0-2[6]",
+   "text": "你自己講贏我。"
+  },
+  {
+   "path": "qc.story.0-2[7].me[0].t",
+   "text": "怎樣才算贏？"
+  },
+  {
+   "path": "qc.story.0-2[7].me[0].do[0]",
+   "text": "會講的人很多。"
+  },
+  {
+   "path": "qc.story.0-2[7].me[0].do[1]",
+   "text": "講出來能用，才算。"
+  },
+  {
+   "path": "qc.story.0-2[7].me[1].t",
+   "text": "好啊，來。"
+  },
+  {
+   "path": "qc.story.0-2[7].me[1].do[0]",
+   "text": "那你講的每一句，我都會拿去用。"
+  },
+  {
+   "path": "qc.story.0-2[8].show.name",
+   "text": "案件簿"
+  },
+  {
+   "path": "qc.story.0-2[8].show.lines[0]",
+   "text": "又醒又睡：假的。還缺證據。"
+  },
+  {
+   "path": "qc.story.0-2[8].show.lines[1]",
+   "text": "證物一：「沒人在。真的。」"
+  },
+  {
+   "path": "qc.story.0-2[8].show.label",
+   "text": "收好"
   },
   {
    "path": "qc.story.0-3[0]",
-   "text": "1935 年，薛丁格寫了一篇論文。"
+   "text": "想講贏我，先拿這顆練。"
   },
   {
    "path": "qc.story.0-3[1]",
-   "text": "舉了一個荒唐的例子：鋼箱裡的貓。"
+   "text": "它只會回 0 或 1，還死不改口。換你。"
   },
   {
-   "path": "qc.story.0-3[2]",
-   "text": "就是我。荒唐例子本貓。"
+   "path": "qc.story.0-3[2].bench.text",
+   "text": "想辦法讓它改口。"
   },
   {
-   "path": "qc.story.0-3[3]",
-   "text": "那到底有沒有東西，開之前真的兩種都在？"
+   "path": "qc.story.0-3[2].bench.small",
+   "text": "量一次，就是問它。重新準備，是洗掉重來。"
+  },
+  {
+   "path": "qc.story.0-3[2].bench.tell[0][0]",
+   "text": "欸！它改口了。你做了什麼？"
+  },
+  {
+   "path": "qc.story.0-3[2].bench.tell[1][0]",
+   "text": "你按再快，它也不理你。"
+  },
+  {
+   "path": "qc.story.0-3[2].bench.tell[2][0]",
+   "text": "洗掉了，剛好又一樣。再洗一次？"
+  },
+  {
+   "path": "qc.story.0-3[2].bench.hint[0]",
+   "text": "貓：一直問，它就一直講一樣的。"
+  },
+  {
+   "path": "qc.story.0-3[2].bench.hint[1]",
+   "text": "貓：旁邊那顆鈕，你還沒按過吧？"
+  },
+  {
+   "path": "qc.story.0-3[2].bench.hint[2]",
+   "text": "洗掉以後，再問它一次。"
+  },
+  {
+   "path": "qc.story.0-3[3].phrase.q",
+   "text": "貓想學。它為什麼會改口？"
+  },
+  {
+   "path": "qc.story.0-3[3].phrase.line",
+   "text": "它改口，是因為我[a]。"
+  },
+  {
+   "path": "qc.story.0-3[3].phrase.slots.a[0]",
+   "text": "多問了幾次"
+  },
+  {
+   "path": "qc.story.0-3[3].phrase.slots.a[1]",
+   "text": "重新準備過"
+  },
+  {
+   "path": "qc.story.0-3[3].phrase.slots.a[2]",
+   "text": "問得比較兇"
+  },
+  {
+   "path": "qc.story.0-3[3].phrase.re.ok[0]",
+   "text": "真的欸。洗掉才會重抽。"
+  },
+  {
+   "path": "qc.story.0-3[3].phrase.re.ok[1]",
+   "text": "這句能用，我先收著。"
+  },
+  {
+   "path": "qc.story.0-3[3].phrase.re.reask[0]",
+   "text": "我問了五次，五次都一樣。"
+  },
+  {
+   "path": "qc.story.0-3[3].phrase.re.reask[1]",
+   "text": "你這句壞了。"
+  },
+  {
+   "path": "qc.story.0-3[3].phrase.re.loud[0]",
+   "text": "我用吼的。它還是一樣。"
+  },
+  {
+   "path": "qc.story.0-3[3].phrase.re.loud[1]",
+   "text": "隔壁來敲門了。"
+  },
+  {
+   "path": "qc.story.0-3[3].phrase.demo[0]",
+   "text": "只問，不洗。五次都一樣。"
+  },
+  {
+   "path": "qc.story.0-3[3].phrase.demo[1]",
+   "text": "洗掉再問，它就改口了。"
   },
   {
    "path": "qc.story.0-3[4]",
-   "text": "聽說有人蓋了一個真的盒子。"
+   "text": "難怪。昨天它回我五次 1。"
+  },
+  {
+   "path": "qc.story.0-3[5]",
+   "text": "五次欸。我就說很確定嘛。"
+  },
+  {
+   "path": "qc.story.0-3[6].me.opts[0].t",
+   "text": "你有重新準備嗎？"
+  },
+  {
+   "path": "qc.story.0-3[6].me.opts[0].do[0]",
+   "text": "沒有。"
+  },
+  {
+   "path": "qc.story.0-3[6].me.opts[0].do[1]",
+   "text": "那我只問到一次？白高興了。"
+  },
+  {
+   "path": "qc.story.0-3[6].me.opts[1].t",
+   "text": "五次都一樣，很確定。"
+  },
+  {
+   "path": "qc.story.0-3[6].me.opts[1].do[0]",
+   "text": "就說吧。我要去跟大家講。"
+  },
+  {
+   "path": "qc.story.0-3[6].me.opts[1].do[1]",
+   "text": "等一下。我一次都沒洗。"
   },
   {
    "path": "qc.story.0-4[0]",
-   "text": "超導量子電腦的冷凍機。"
+   "text": "標籤看到沒？1 那邊，寫著 0.8。"
   },
   {
    "path": "qc.story.0-4[1]",
-   "text": "最底下，比宇宙背景輻射冷一百倍以上。"
+   "text": "洗掉重來一千次，會有 800 次 1 吧？"
+  },
+  {
+   "path": "qc.story.0-4[2].bench.text",
+   "text": "兩種標籤，都跑一次看看。"
+  },
+  {
+   "path": "qc.story.0-4[2].bench.small",
+   "text": "每次都先重新準備，再量。"
+  },
+  {
+   "path": "qc.story.0-4[2].bench.tell[0][0]",
+   "text": "六百多？少了一百多。誰偷拿的？"
+  },
+  {
+   "path": "qc.story.0-4[2].bench.tell[1][0]",
+   "text": "0.6 只剩三百多。這盒被偷更多。"
+  },
+  {
+   "path": "qc.story.0-4[2].bench.hint[0]",
+   "text": "標籤可以換，還有一種沒跑過。"
   },
   {
    "path": "qc.story.0-4[3]",
-   "text": "人進不去。只能從線送問題下去。"
+   "text": "我換一盒，標籤 0.7。"
   },
   {
-   "path": "qc.story.0-4[5]",
-   "text": "最底下有顆量子位元：兩片金屬板，約 0.75 毫米。"
+   "path": "qc.story.0-4[4].pick.q",
+   "text": "重來一千次，貓該喊幾次？"
+  },
+  {
+   "path": "qc.story.0-4[4].pick.small",
+   "text": "標籤 0.8，約 640 次。標籤 0.6，約 360 次。"
+  },
+  {
+   "path": "qc.story.0-4[4].pick.opts[0]",
+   "text": "700 次"
+  },
+  {
+   "path": "qc.story.0-4[4].pick.opts[1]",
+   "text": "350 次"
+  },
+  {
+   "path": "qc.story.0-4[4].pick.opts[2]",
+   "text": "490 次"
+  },
+  {
+   "path": "qc.story.0-4[4].pick.lock",
+   "text": "叫貓去喊"
+  },
+  {
+   "path": "qc.story.0-4[4].pick.re.ok[0]",
+   "text": "我照你的喊 490，跑出 {real}。"
+  },
+  {
+   "path": "qc.story.0-4[4].pick.re.ok[1]",
+   "text": "好啊，沒有小偷。害我生氣一整晚。"
+  },
+  {
+   "path": "qc.story.0-4[4].pick.re.raw[0]",
+   "text": "我喊了 700，才跑出 {real}。"
+  },
+  {
+   "path": "qc.story.0-4[4].pick.re.raw[1]",
+   "text": "隔壁在笑我。"
+  },
+  {
+   "path": "qc.story.0-4[4].pick.re.half[0]",
+   "text": "我照你的喊 350。"
+  },
+  {
+   "path": "qc.story.0-4[4].pick.re.half[1]",
+   "text": "它給了 {real}。多出來的，誰給的？"
+  },
+  {
+   "path": "qc.story.0-4[4].pick.demo[0]",
+   "text": "0.8 變 0.64，0.6 變 0.36。"
+  },
+  {
+   "path": "qc.story.0-4[4].pick.demo[1]",
+   "text": "這不就是自己乘自己？"
   },
   {
    "path": "qc.story.0-5[0]",
-   "text": "按啊。看它是 0 還是 1。"
+   "text": "我也做了一盒，叫 B。"
   },
   {
-   "path": "qc.story.0-5[2].pick.q",
-   "text": "馬上再量一次，會是什麼？"
+   "path": "qc.story.0-5[1]",
+   "text": "我這盒，答案我先寫好了。"
   },
   {
-   "path": "qc.story.0-5[2].pick.opts[0]",
-   "text": "一定還是 1"
+   "path": "qc.story.0-5[2].bench.text",
+   "text": "哪裡不一樣？隨你怎麼試。"
   },
   {
-   "path": "qc.story.0-5[2].pick.opts[1]",
-   "text": "0 和 1 都可能"
+   "path": "qc.story.0-5[2].bench.small",
+   "text": "重新準備的時候，貓那盒會重抽一張。"
   },
   {
-   "path": "qc.story.0-5[2].pick.opts[2]",
-   "text": "0 和 1 一起出現"
+   "path": "qc.story.0-5[2].bench.tell[0][0]",
+   "text": "兩盒都六百多。我抄得很像吧。"
   },
   {
-   "path": "qc.story.0-5[4].ok[0]",
-   "text": "算你懂。別得意。"
+   "path": "qc.story.0-5[2].bench.hint[0]",
+   "text": "貓：兩盒都跑一千次，比比看啊。"
   },
   {
-   "path": "qc.story.0-5[4].reroll[0]",
-   "text": "我也這樣想。它沒變。"
+   "path": "qc.story.0-5[3]",
+   "text": "要是我沒告訴你，你分得出來嗎？"
   },
   {
-   "path": "qc.story.0-5[4].both[0]",
-   "text": "看，只出現一個。"
+   "path": "qc.story.0-5[4].me.opts[0].t",
+   "text": "分得出來。B 怪怪的。"
   },
   {
-   "path": "qc.story.0-5[6].bench.text",
-   "text": "按重新準備，再量一次。"
+   "path": "qc.story.0-5[4].me.opts[0].do[0]",
+   "text": "哪裡怪？說不出來吧。"
   },
   {
-   "path": "qc.story.0-5[8]",
-   "text": "它在耍我們？"
+   "path": "qc.story.0-5[4].me.opts[1].t",
+   "text": "光看結果，分不出來。"
   },
   {
-   "path": "qc.story.0-6[0].bench.text",
-   "text": "重新準備，馬上量一次。做十次看看。"
+   "path": "qc.story.0-5[4].me.opts[1].do[0]",
+   "text": "對。我也分不出來。"
   },
   {
-   "path": "qc.story.0-6[0].bench.say",
-   "text": "十次亂跳。這樣算什麼答案？"
+   "path": "qc.story.0-5[5]",
+   "text": "案件簿多了一頁：怎麼分出 A 和 B？"
   },
   {
-   "path": "qc.story.0-6[2].slide.ctx0",
-   "text": "0 這邊的振幅 0.6，1 這邊 0.8。"
+   "path": "qc.story.0-5[6]",
+   "text": "我先收著。以後你再來分。"
   },
   {
-   "path": "qc.story.0-6[2].slide.q",
-   "text": "重來一千次，幾次是 1？"
-  },
-  {
-   "path": "qc.story.0-6[2].slide.unit",
-   "text": " 次"
-  },
-  {
-   "path": "qc.story.0-6[2].slide.zones[0][2]",
-   "text": "ok"
-  },
-  {
-   "path": "qc.story.0-6[2].slide.zones[1][2]",
-   "text": "amp"
-  },
-  {
-   "path": "qc.story.0-6[2].slide.zones[2][2]",
-   "text": "half"
-  },
-  {
-   "path": "qc.story.0-6[2].slide.zones[3][2]",
-   "text": "once"
-  },
-  {
-   "path": "qc.story.0-6[2].slide.zones[4][2]",
-   "text": "once"
-  },
-  {
-   "path": "qc.story.0-6[3].bench.text",
-   "text": "按重來 ×1000。再按一次看看。"
-  },
-  {
-   "path": "qc.story.0-6[3].bench.say",
-   "text": "一千次，比例就穩了。"
-  },
-  {
-   "path": "qc.story.0-6[5].ok[0]",
-   "text": "猜中了？我才不信是你算的。"
-  },
-  {
-   "path": "qc.story.0-6[5].amp[0]",
-   "text": "800？我也這樣猜。差很多。"
-  },
-  {
-   "path": "qc.story.0-6[5].half[0]",
-   "text": "一人一半？它可不講公平。"
-  },
-  {
-   "path": "qc.story.0-6[5].once[0]",
-   "text": "全押一邊？它可不只一種。"
-  },
-  {
-   "path": "qc.story.0-6[5].other[0]",
-   "text": "差得遠。看卡。"
-  },
-  {
-   "path": "qc.story.0-7[0].cat.say[0]",
-   "text": "我換一個新盒子。量一次，是 1。"
-  },
-  {
-   "path": "qc.story.0-7[0].cat.say[1]",
-   "text": "所以它就是 1。一千次九成以上是 1。"
-  },
-  {
-   "path": "qc.story.0-7[0].cat.conds[0]",
-   "text": "新盒子"
-  },
-  {
-   "path": "qc.story.0-7[0].cat.conds[1]",
-   "text": "重來 ×1000"
-  },
-  {
-   "path": "qc.story.0-7[0].cat.bet",
-   "text": "900 次以上是 1。"
-  },
-  {
-   "path": "qc.story.0-7[0].cat.predict.slide.ctx0",
-   "text": "新盒子：0 這邊的振幅 0.8，1 這邊 0.6。"
-  },
-  {
-   "path": "qc.story.0-7[0].cat.predict.slide.q",
-   "text": "照貓的條件做，幾次是 1？"
-  },
-  {
-   "path": "qc.story.0-7[0].cat.predict.slide.unit",
-   "text": " 次"
-  },
-  {
-   "path": "qc.story.0-7[0].cat.predict.slide.zones[0][2]",
-   "text": "ok"
-  },
-  {
-   "path": "qc.story.0-7[0].cat.predict.slide.zones[1][2]",
-   "text": "amp"
-  },
-  {
-   "path": "qc.story.0-7[0].cat.predict.slide.zones[2][2]",
-   "text": "once"
-  },
-  {
-   "path": "qc.story.0-7[0].cat.win[0]",
-   "text": "好啦。量一次不算數。"
-  },
-  {
-   "path": "qc.story.0-7[0].cat.tip",
-   "text": "按重來 ×1000，看一千次裡有幾次是 1。"
-  },
-  {
-   "path": "qc.story.0-8[0]",
-   "text": "開場你選了「{c0.door}」。我記著。"
-  },
-  {
-   "path": "qc.story.0-8[1]",
-   "text": "這顆是不是那樣，到最底下再算。"
-  },
-  {
-   "path": "qc.story.0-8[2]",
-   "text": "中研院 2026 年公布的數字是 530 微秒。"
-  },
-  {
-   "path": "qc.story.0-8[3]",
-   "text": "假設有一顆，推到 1 後，平均 530 微秒掉回 0。"
-  },
-  {
-   "path": "qc.story.0-8[4]",
-   "text": "那等滿 530 微秒，就全掉光了吧？"
-  },
-  {
-   "path": "qc.story.0-8[5].pick.q",
-   "text": "等滿 530 微秒，還在 1 的有多少？"
-  },
-  {
-   "path": "qc.story.0-8[5].pick.opts[0]",
-   "text": "全掉回 0"
-  },
-  {
-   "path": "qc.story.0-8[5].pick.opts[1]",
-   "text": "剩一半"
-  },
-  {
-   "path": "qc.story.0-8[5].pick.opts[2]",
-   "text": "約三分之一"
-  },
-  {
-   "path": "qc.story.0-8[5].pick.opts[3]",
-   "text": "全部還在"
-  },
-  {
-   "path": "qc.story.0-8[5].pick.lock",
-   "text": "封進鐵盒"
-  },
-  {
-   "path": "qc.story.0-8[7]",
-   "text": "封好了。到 1972 那扇門再開。"
+   "path": "qc.story.0-5[7]",
+   "text": "那我箱子裡的事，你又怎麼知道？"
   },
   {
    "path": "qc.story.c0-door.q[0]",
-   "text": "只是多接了線，最冷那層就超標？"
+   "text": "最底下，真的有人嗎？"
+  },
+  {
+   "path": "qc.story.c0-door.q[1]",
+   "text": "又醒又睡是假的。你還缺證據。"
   },
   {
    "path": "qc.story.c0-door.steps[0]",
-   "text": "門牌寫 1908。下去看看。"
+   "text": "噓。你有沒有聽到？"
+  },
+  {
+   "path": "qc.story.c0-door.steps[1].me[0].t",
+   "text": "什麼都沒有啊。"
+  },
+  {
+   "path": "qc.story.c0-door.steps[1].me[0].do[0]",
+   "text": "有。沙沙的，在冷凍機最底下。"
+  },
+  {
+   "path": "qc.story.c0-door.steps[1].me[1].t",
+   "text": "有，沙沙的。"
+  },
+  {
+   "path": "qc.story.c0-door.steps[1].me[1].do[0]",
+   "text": "對吧。在冷凍機最底下。"
+  },
+  {
+   "path": "qc.story.c0-door.steps[2]",
+   "text": "下面有人。我下去看看。"
+  },
+  {
+   "path": "qc.story.c0-door.steps[3]",
+   "text": "貓的半個身體，鑽進了冷凍機。"
+  },
+  {
+   "path": "qc.story.c0-door.steps[4]",
+   "text": "溫度計開始往上跑。"
   },
   {
    "path": "qc.story.c0-door.bye[0]",
-   "text": "鐵盒我看著。你押「{c0.capsule}」。"
-  },
-  {
-   "path": "qc.story.c0-door.bye[1]",
-   "text": "去吧。這裡什麼都不會少。"
+   "text": "走了？我卡在這裡等你。"
   },
   {
    "path": "qc.c1.name",
@@ -394,51 +522,19 @@
   },
   {
    "path": "qc.c1.odd",
-   "text": "接上新線，最冷的那層反而超標。"
+   "text": "貓要把線接到最底下，一接就超標。"
   },
   {
-   "path": "qc.card.c1.gap.name",
-   "text": "能階和溫度"
-  },
-  {
-   "path": "qc.card.c1.gap[0]",
-   "text": "5 GHz 的能階差，換成溫度約 0.24 K。"
-  },
-  {
-   "path": "qc.card.c1.gap[1]",
-   "text": "4 K 比它熱十幾倍。"
-  },
-  {
-   "path": "qc.card.c1.gap[2]",
-   "text": "熱太多，量子位元會被亂推。"
-  },
-  {
-   "path": "qc.card.c1.power.name",
+   "path": "qc.card.c1.cool.name",
    "text": "冷卻功率"
   },
   {
-   "path": "qc.card.c1.power[0]",
-   "text": "混合室帶得走的熱，跟溫度平方走。"
+   "path": "qc.card.c1.cool[0]",
+   "text": "這種冷凍機，溫度 2 倍，帶走的熱 4 倍。"
   },
   {
-   "path": "qc.card.c1.power[1]",
-   "text": "溫度變兩倍，帶得走的熱變四倍。"
-  },
-  {
-   "path": "qc.card.c1.power[2]",
-   "text": "溫度減半，只剩四分之一。"
-  },
-  {
-   "path": "qc.card.c1.power[3]",
-   "text": "熱多一倍，溫度變成約 1.4 倍。"
-  },
-  {
-   "path": "qc.card.c1.balance.name",
-   "text": "平衡"
-  },
-  {
-   "path": "qc.card.c1.balance[0]",
-   "text": "進來的熱和帶得走的一樣，溫度就停住。"
+   "path": "qc.card.c1.cool[1]",
+   "text": "倍數自己乘自己。溫度一半，剩四分之一。"
   },
   {
    "path": "qc.card.c1.budget.name",
@@ -446,303 +542,483 @@
   },
   {
    "path": "qc.card.c1.budget[0]",
-   "text": "先看規格溫度下，帶得走多少。"
+   "text": "帶得走的，先扣掉原本的，再平分。"
   },
   {
    "path": "qc.card.c1.budget[1]",
-   "text": "扣掉已經進來的熱。"
-  },
-  {
-   "path": "qc.card.c1.budget[2]",
-   "text": "剩下的，再平分給每條新線。"
+   "text": "(19 − 9.5) ÷ 24，一條不到 0.40 微瓦。"
   },
   {
    "path": "qc.story.1-1[0]",
-   "text": "1908 年，昂內斯第一次把氦變成液體，約 4 K。"
+   "text": "我卡住了。"
   },
   {
    "path": "qc.story.1-1[1]",
-   "text": "4 K？夠冷了吧。"
+   "text": "跟胖沒有關係。"
+  },
+  {
+   "path": "qc.story.1-1[2].me.opts[0].t",
+   "text": "抓住箱子，拉出來。"
+  },
+  {
+   "path": "qc.story.1-1[2].me.opts[0].do[0]",
+   "text": "你抓著箱子往後拉。箱子是溫的。"
+  },
+  {
+   "path": "qc.story.1-1[2].me.opts[0].do[1]",
+   "text": "摸夠了沒。"
+  },
+  {
+   "path": "qc.story.1-1[2].me.opts[1].t",
+   "text": "讓它下去試試。"
+  },
+  {
+   "path": "qc.story.1-1[2].me.opts[1].do[0].show.name",
+   "text": "混合室的溫度計"
+  },
+  {
+   "path": "qc.story.1-1[2].me.opts[1].do[0].show.lines[0]",
+   "text": "14 mK……指針頂到底了。"
+  },
+  {
+   "path": "qc.story.1-1[2].me.opts[1].do[0].show.label",
+   "text": "快撈回來"
+  },
+  {
+   "path": "qc.story.1-1[2].me.opts[1].do[1]",
+   "text": "我只是站一下。"
+  },
+  {
+   "path": "qc.story.1-1[2].me.opts[1].do[2]",
+   "text": "你把它連箱子撈回來。箱子是溫的。"
+  },
+  {
+   "path": "qc.story.1-1[3].keep.t",
+   "text": "貓的箱子，摸起來是溫的。"
   },
   {
    "path": "qc.story.1-1[4]",
-   "text": "所以還要往下。"
+   "text": "貓約 10 瓦（教學值）。"
   },
   {
-   "path": "qc.story.1-2[0]",
-   "text": "混合室在 20 mK，只帶得走 19 微瓦。"
+   "path": "qc.story.1-1[5]",
+   "text": "最底下，只搬得動微瓦。"
+  },
+  {
+   "path": "qc.story.1-1[6]",
+   "text": "那接線下去聽，總行吧。"
+  },
+  {
+   "path": "qc.story.1-1[7]",
+   "text": "先接單，賺線錢。"
+  },
+  {
+   "path": "qc.story.1-2[0].note.by",
+   "text": "客戶"
+  },
+  {
+   "path": "qc.story.1-2[0].note.t[0]",
+   "text": "我這台是空的，要接線，守 10 mK。"
+  },
+  {
+   "path": "qc.story.1-2[0].note.t[1]",
+   "text": "最多可以多熱？"
   },
   {
    "path": "qc.story.1-2[1]",
-   "text": "我約 10 瓦，是它的五十萬倍。"
+   "text": "線會漏熱，機器一直往外搬。"
   },
   {
    "path": "qc.story.1-2[2]",
-   "text": "貓的 10 瓦是教學值。"
+   "text": "搬多快，用微瓦算。"
   },
   {
    "path": "qc.story.1-2[3]",
-   "text": "好。我留在頂板，你從讀出線跟我說。"
+   "text": "守 20 mK，它搬得動 19。"
+  },
+  {
+   "path": "qc.story.1-2[4].pick.ctx0",
+   "text": "守 20 mK，搬得動 19 微瓦。"
+  },
+  {
+   "path": "qc.story.1-2[4].pick.q",
+   "text": "客戶要更冷，守 10 mK。它搬得動多少？"
+  },
+  {
+   "path": "qc.story.1-2[4].pick.small",
+   "text": "mK 越小，就越冷。單位都是微瓦。"
+  },
+  {
+   "path": "qc.story.1-2[4].pick.opts[0]",
+   "text": "一樣，19"
+  },
+  {
+   "path": "qc.story.1-2[4].pick.opts[1]",
+   "text": "一半，9.5"
+  },
+  {
+   "path": "qc.story.1-2[4].pick.opts[2]",
+   "text": "更少，4.75"
+  },
+  {
+   "path": "qc.story.1-2[4].pick.lock",
+   "text": "叫貓照著接"
+  },
+  {
+   "path": "qc.story.1-2[4].pick.re.ok[0]",
+   "text": "停得剛剛好。"
+  },
+  {
+   "path": "qc.story.1-2[4].pick.re.ok[1]",
+   "text": "可是冷一半，為什麼不是一半？"
+  },
+  {
+   "path": "qc.story.1-2[4].pick.re.half[0]",
+   "text": "停在 14。客戶退貨，我去搬。"
+  },
+  {
+   "path": "qc.story.1-2[4].pick.re.half[1]",
+   "text": "都少一半了，還不夠少？"
+  },
+  {
+   "path": "qc.story.1-2[4].pick.re.same[0]",
+   "text": "停在 20，根本沒變冷。"
+  },
+  {
+   "path": "qc.story.1-2[4].pick.re.same[1]",
+   "text": "客戶在門口。你去開。"
+  },
+  {
+   "path": "qc.story.1-2[5].bench.text",
+   "text": "旁邊有台一樣的。溫度隨你試。"
+  },
+  {
+   "path": "qc.story.1-2[5].bench.small",
+   "text": "1908 年，氦第一次變成液體，約 4 K。這裡還要再冷幾百倍。"
+  },
+  {
+   "path": "qc.story.1-2[5].bench.tell[0][0]",
+   "text": "才 4.75？冷一半，剩這麼一點。"
+  },
+  {
+   "path": "qc.story.1-2[5].bench.tell[1][0]",
+   "text": "熱一點點，多這麼多。"
+  },
+  {
+   "path": "qc.story.1-2[6]",
+   "text": "那要是能到 5 mK 呢？"
+  },
+  {
+   "path": "qc.story.1-2[7].me.small",
+   "text": "5 mK 是照算式推的，真機會更少。"
+  },
+  {
+   "path": "qc.story.1-2[7].me.opts[0].t",
+   "text": "再少一半，2.4 微瓦。"
+  },
+  {
+   "path": "qc.story.1-2[7].me.opts[0].do[0]",
+   "text": "照你的接了。停在 7，沒到 5。"
+  },
+  {
+   "path": "qc.story.1-2[7].me.opts[0].do[1]",
+   "text": "剛剛 20 到 10，也是冷一半。"
+  },
+  {
+   "path": "qc.story.1-2[7].me.opts[1].t",
+   "text": "只剩一點點，1.2 微瓦。"
+  },
+  {
+   "path": "qc.story.1-2[7].me.opts[1].do[0]",
+   "text": "停在 5，剛剛好。"
+  },
+  {
+   "path": "qc.story.1-2[7].me.opts[1].do[1]",
+   "text": "越冷越沒力氣。跟我一樣。"
   },
   {
    "path": "qc.story.1-3[0]",
-   "text": "這批線沒做好熱錨定，帶下去的熱特別多。"
+   "text": "線錢有了。24 條，接我們這台。"
   },
   {
    "path": "qc.story.1-3[1]",
-   "text": "任務：再接 24 條線，混合室守在 20 mK 以下。"
+   "text": "守 20 mK，帶得走 19 微瓦。"
   },
   {
    "path": "qc.story.1-3[2]",
-   "text": "24 條？混合室最冷，最會吸熱。"
+   "text": "分給 24 條，一條 0.79。粗線才 0.5。"
   },
   {
-   "path": "qc.story.1-3[3].slide.ctx0",
-   "text": "現在約 14.1 mK。"
+   "path": "qc.story.1-3[3].me[0].t",
+   "text": "聽起來夠啊。"
   },
   {
-   "path": "qc.story.1-3[3].slide.q",
-   "text": "多接 24 條 0.5 微瓦的線，會停在幾 mK？"
+   "path": "qc.story.1-3[3].me[0].do[0]",
+   "text": "對嘛。那就接。"
   },
   {
-   "path": "qc.story.1-3[3].slide.unit",
-   "text": " mK"
+   "path": "qc.story.1-3[3].me[1].t",
+   "text": "等等，底下現在幾度？"
   },
   {
-   "path": "qc.story.1-3[3].slide.zones[0][2]",
-   "text": "ok"
-  },
-  {
-   "path": "qc.story.1-3[3].slide.zones[1][2]",
-   "text": "same"
-  },
-  {
-   "path": "qc.story.1-3[3].slide.zones[2][2]",
-   "text": "linear"
+   "path": "qc.story.1-3[3].me[1].do[0]",
+   "text": "問那個幹嘛。先接啦。"
   },
   {
    "path": "qc.story.1-3[4].bench.text",
-   "text": "接上 24 條粗線。"
+   "text": "照貓說的接上去。拆光也可以看。"
   },
   {
-   "path": "qc.story.1-3[4].bench.say",
-   "text": "超標了？它不是最會吸熱嗎？"
+   "path": "qc.story.1-3[4].bench.small",
+   "text": "這批線沒做好熱錨定，熱特別多。"
   },
   {
-   "path": "qc.story.1-3[6].ok[0]",
-   "text": "算得挺準。誰教你的？"
+   "path": "qc.story.1-3[4].bench.tell[0][0]",
+   "text": "21？我算過，明明夠啊。"
   },
   {
-   "path": "qc.story.1-3[6].same[0]",
-   "text": "以為多幾條沒差？我也是。"
+   "path": "qc.story.1-3[4].bench.tell[1][0]",
+   "text": "0 條？這張不用記啦。"
   },
   {
-   "path": "qc.story.1-3[6].linear[0]",
-   "text": "熱多一倍，溫度沒多一倍。看卡。"
+   "path": "qc.story.1-3[4].bench.hint[0]",
+   "text": "接上去超標了。那全部拆掉，會是幾度？"
   },
   {
-   "path": "qc.story.1-3[6].other[0]",
-   "text": "差得遠。看卡。"
+   "path": "qc.story.1-3[4].bench.hint[1]",
+   "text": "接上、拆光，兩個都看一次。"
   },
   {
-   "path": "qc.story.1-3[10]",
-   "text": "越冷，帶得越少。冰塊騙了我。"
+   "path": "qc.story.1-3[5]",
+   "text": "底下原本是空的。"
   },
   {
-   "path": "qc.story.1-4[1].pick.ctx0",
-   "text": "20 mK 帶得走 19 微瓦，原本已經進來 9.5 微瓦。"
+   "path": "qc.story.1-3[6]",
+   "text": "真的。"
   },
   {
-   "path": "qc.story.1-4[1].pick.q",
-   "text": "24 條平分餘裕，一條最多幾微瓦？"
+   "path": "qc.story.1-3[7]",
+   "text": "挑一張紀錄，拿給貓看。"
   },
   {
-   "path": "qc.story.1-4[1].pick.opts[0]",
-   "text": "約 0.40"
+   "path": "qc.story.1-3[8].catch.claim",
+   "text": "底下原本是空的。真的。"
   },
   {
-   "path": "qc.story.1-4[1].pick.opts[1]",
-   "text": "約 0.79"
+   "path": "qc.story.1-3[8].catch.re.ok[0]",
+   "text": "一條都沒接，就有 14.1 mK。"
   },
   {
-   "path": "qc.story.1-4[1].pick.opts[2]",
-   "text": "約 9.5"
+   "path": "qc.story.1-3[8].catch.re.ok[1]",
+   "text": "底下本來就有 9.5 微瓦的熱。"
   },
   {
-   "path": "qc.story.1-4[2].bench.text",
-   "text": "三種線都試試，找出過關的那種。"
+   "path": "qc.story.1-3[8].catch.re.ok[2]",
+   "text": "有一條是我的。偷聽用的。"
   },
   {
-   "path": "qc.story.1-4[2].bench.say",
-   "text": "只有最細的那種過關。差一點也不行。"
+   "path": "qc.story.1-3[8].catch.re.c1.c[0]",
+   "text": "這是搬得走多少。"
   },
   {
-   "path": "qc.story.1-4[4].ok[0]",
-   "text": "剛剛好。我就喜歡剛剛好。"
+   "path": "qc.story.1-3[8].catch.re.c1.c[1]",
+   "text": "我說的是，本來有多少。"
   },
   {
-   "path": "qc.story.1-4[4].nosub[0]",
-   "text": "沒扣掉原本的 9.5 吧？"
+   "path": "qc.story.1-3[8].catch.re.other[0]",
+   "text": "這張接了線。我說的是原本。"
   },
   {
-   "path": "qc.story.1-4[4].nosub[1].show.name",
-   "text": "算式"
+   "path": "qc.story.1-3[9].me[0].t",
+   "text": "你在偷聽什麼？"
   },
   {
-   "path": "qc.story.1-4[4].nosub[1].show.lines[0]",
-   "text": "(19 − 9.5) ÷ 24，約 0.40 微瓦。"
+   "path": "qc.story.1-3[9].me[0].do[0]",
+   "text": "底下。一直有聲音，聽不清楚。"
   },
   {
-   "path": "qc.story.1-4[4].whole[0]",
-   "text": "整份給一條線？其他 23 條哭了。"
+   "path": "qc.story.1-3[9].me[1].t",
+   "text": "不拆你的，但要算進去。"
   },
   {
-   "path": "qc.story.1-4[4].whole[1].show.name",
-   "text": "算式"
+   "path": "qc.story.1-3[9].me[1].do[0]",
+   "text": "算就算。小氣。"
   },
   {
-   "path": "qc.story.1-4[4].whole[1].show.lines[0]",
-   "text": "(19 − 9.5) ÷ 24，約 0.40 微瓦。"
+   "path": "qc.story.1-3[10].bench.text",
+   "text": "長條是熱，直線是搬得動的。塞到剛好。"
   },
   {
-   "path": "qc.story.1-5[0].cat.say[0]",
-   "text": "客戶說，放寬到 30 mK 也行。"
+   "path": "qc.story.1-3[10].bench.tell[0][0]",
+   "text": "{n} 條，塞得剛剛好。你有練過。"
   },
   {
-   "path": "qc.story.1-5[0].cat.say[1]",
-   "text": "溫度 1.5 倍，帶走的熱也 1.5 倍吧。"
+   "path": "qc.story.1-3[10].bench.tell[1][0]",
+   "text": "才 {n} 條？我又要聽又要看欸。"
   },
   {
-   "path": "qc.story.1-5[0].cat.say[2]",
-   "text": "那接 40 條粗線，一定爆。"
+   "path": "qc.story.1-3[10].bench.tell[2][0]",
+   "text": "又超了。哪邊可以瘦一點？"
   },
   {
-   "path": "qc.story.1-5[0].cat.conds[0]",
-   "text": "每條 0.5 微瓦的線"
+   "path": "qc.story.1-3[10].bench.hint[0]",
+   "text": "原本的 9.5 先占掉了。剩下的才輪到線。"
   },
   {
-   "path": "qc.story.1-5[0].cat.conds[1]",
-   "text": "40 條"
+   "path": "qc.story.1-3[10].bench.hint[1]",
+   "text": "換細一點，或少接幾條。"
   },
   {
-   "path": "qc.story.1-5[0].cat.conds[2]",
-   "text": "接上"
+   "path": "qc.story.1-4[0]",
+   "text": "那再冷一點，守 10 mK。"
   },
   {
-   "path": "qc.story.1-5[0].cat.bet",
-   "text": "混合室會熱到 30 mK 以上。"
+   "path": "qc.story.1-4[1]",
+   "text": "越冷越安靜，我比較好聽吧？"
   },
   {
-   "path": "qc.story.1-5[0].cat.predict.pick.ctx0",
-   "text": "20 mK 帶得走 19 微瓦。貓要你報 30 mK 的。"
+   "path": "qc.story.1-4[2].me.opts[0].t",
+   "text": "可以啊，越冷越好。"
   },
   {
-   "path": "qc.story.1-5[0].cat.predict.pick.q",
-   "text": "30 mK 帶得走幾微瓦？"
+   "path": "qc.story.1-4[2].me.opts[0].do[0]",
+   "text": "貓把新線全拆了，一直往下轉。"
   },
   {
-   "path": "qc.story.1-5[0].cat.predict.pick.opts[0]",
-   "text": "約 28.5"
+   "path": "qc.story.1-4[2].me.opts[0].do[1]",
+   "text": "停在 14.1 mK，再也不動。"
   },
   {
-   "path": "qc.story.1-5[0].cat.predict.pick.opts[1]",
-   "text": "約 43"
+   "path": "qc.story.1-4[2].me.opts[0].do[2]",
+   "text": "新線都拆光了，還不動？"
   },
   {
-   "path": "qc.story.1-5[0].cat.predict.pick.opts[2]",
-   "text": "約 57"
+   "path": "qc.story.1-4[2].me.opts[0].do[3]",
+   "text": "……啊。原本那些。"
   },
   {
-   "path": "qc.story.1-5[0].cat.win[0]",
-   "text": "沒爆？原來是平方。"
+   "path": "qc.story.1-4[2].me.opts[1].t",
+   "text": "我們這台到不了。"
   },
   {
-   "path": "qc.story.1-5[0].cat.tip",
-   "text": "選每條 0.5 微瓦的線，條數調到 40，再接上。"
+   "path": "qc.story.1-4[2].me.opts[1].do[0]",
+   "text": "你把我的藉口都講完了。"
   },
   {
-   "path": "qc.story.1-5[1].other[0].show.name",
-   "text": "算式"
+   "path": "qc.story.1-4[3].menu.q",
+   "text": "門縫下有一張大單。有點難，不接也行。"
   },
   {
-   "path": "qc.story.1-5[1].other[0].show.lines[0]",
-   "text": "溫度 1.5 倍，熱是 1.5 × 1.5 ＝ 2.25 倍。"
+   "path": "qc.story.1-4[3].menu.items[0].t",
+   "text": "接大單"
   },
   {
-   "path": "qc.story.1-5[1].other[0].show.lines[1]",
-   "text": "19 × 2.25，約 43 微瓦。"
+   "path": "qc.story.1-4[3].menu.items[0].do[0].note.by",
+   "text": "客戶"
   },
   {
-   "path": "qc.story.1-5[3]",
-   "text": "我要訂線。一條最多幾微瓦？"
+   "path": "qc.story.1-4[3].menu.items[0].do[0].note.t[0]",
+   "text": "放寬到 30 mK，接 40 條。"
   },
   {
-   "path": "qc.story.1-5[4].pick.ctx0",
-   "text": "30 mK 帶得走約 43 微瓦，原本已經進來 9.5 微瓦。"
+   "path": "qc.story.1-4[3].menu.items[0].do[0].note.t[1]",
+   "text": "一條最多幾微瓦？請報價。"
   },
   {
-   "path": "qc.story.1-5[4].pick.q",
-   "text": "接 40 條，一條最多幾微瓦？"
+   "path": "qc.story.1-4[3].menu.items[0].do[1].slide.ctx0",
+   "text": "30 mK 帶得走 42.75 微瓦。原本就有 9.5 微瓦。"
   },
   {
-   "path": "qc.story.1-5[4].pick.opts[0]",
-   "text": "約 0.2"
+   "path": "qc.story.1-4[3].menu.items[0].do[1].slide.q",
+   "text": "40 條，一條最多幾微瓦？"
   },
   {
-   "path": "qc.story.1-5[4].pick.opts[1]",
-   "text": "約 0.8"
+   "path": "qc.story.1-4[3].menu.items[0].do[1].slide.unit",
+   "text": " 微瓦"
   },
   {
-   "path": "qc.story.1-5[4].pick.opts[2]",
-   "text": "約 1.1"
+   "path": "qc.story.1-4[3].menu.items[0].do[1].slide.lock",
+   "text": "報出去"
   },
   {
-   "path": "qc.story.1-5[6].ok[0]",
-   "text": "好，照你報的訂。"
+   "path": "qc.story.1-4[3].menu.items[0].do[1].slide.re.ok[0]",
+   "text": "客戶簽了。"
   },
   {
-   "path": "qc.story.1-5[6].nosub[0]",
-   "text": "原本那 9.5，你沒扣。"
+   "path": "qc.story.1-4[3].menu.items[0].do[1].slide.re.ok[1]",
+   "text": "算這麼準，我要漲你薪水。零乘二。"
   },
   {
-   "path": "qc.story.1-5[6].nosub[1].show.name",
-   "text": "算式"
+   "path": "qc.story.1-4[3].menu.items[0].do[1].slide.re.nol0[0]",
+   "text": "有人沒算到我那條。"
   },
   {
-   "path": "qc.story.1-5[6].nosub[1].show.lines[0]",
-   "text": "(43 − 9.5) ÷ 40，約 0.8 微瓦。"
+   "path": "qc.story.1-4[3].menu.items[0].do[1].slide.re.nol0[1]",
+   "text": "我很受傷。"
   },
   {
-   "path": "qc.story.1-5[6].cold[0]",
-   "text": "這是 20 mK 的帳。"
+   "path": "qc.story.1-4[3].menu.items[0].do[1].slide.re.high[0]",
+   "text": "爆了。運費你出。"
   },
   {
-   "path": "qc.story.1-5[6].cold[1].show.name",
-   "text": "算式"
+   "path": "qc.story.1-4[3].menu.items[0].do[1].slide.re.other[0]",
+   "text": "空這麼多，客戶嫌貴。"
   },
   {
-   "path": "qc.story.1-5[6].cold[1].show.lines[0]",
-   "text": "(43 − 9.5) ÷ 40，約 0.8 微瓦。"
+   "path": "qc.story.1-4[3].menu.items[0].do[1].slide.demo[0]",
+   "text": "42.75 扣掉 9.5，剩 33.25。"
+  },
+  {
+   "path": "qc.story.1-4[3].menu.items[0].do[1].slide.demo[1]",
+   "text": "分給 40 條，0.83。"
+  },
+  {
+   "path": "qc.story.1-4[3].menu.done",
+   "text": "去聽聲音"
   },
   {
    "path": "qc.story.c1-door.q[0]",
-   "text": "要對晶片說話，得先把訊號削掉一百萬倍？"
+   "text": "天亮了。線旁邊多了一張投訴單。"
+  },
+  {
+   "path": "qc.story.c1-door.q[1]",
+   "text": "底下沒有人的話，是誰寫的？"
   },
   {
    "path": "qc.story.c1-door.steps[0]",
-   "text": "削掉一百萬倍，還說得到話？"
+   "text": "線通了。你過來聽。"
+  },
+  {
+   "path": "qc.story.c1-door.steps[1]",
+   "text": "沙沙沙。它在回我欸。"
+  },
+  {
+   "path": "qc.story.c1-door.steps[2].me[0].t",
+   "text": "它說什麼？"
+  },
+  {
+   "path": "qc.story.c1-door.steps[2].me[0].do[0]",
+   "text": "聽不懂。可是一直講。"
+  },
+  {
+   "path": "qc.story.c1-door.steps[2].me[1].t",
+   "text": "那是雜音吧？"
+  },
+  {
+   "path": "qc.story.c1-door.steps[2].me[1].do[0]",
+   "text": "你才雜音。"
   },
   {
    "path": "qc.story.c1-door.bye[0]",
-   "text": "去吧。這裡什麼都不會少。"
+   "text": "你走吧。我再聽一下。"
   },
   {
    "path": "qc.c2.name",
-   "text": "削掉一百萬倍"
+   "text": "投訴單"
   },
   {
    "path": "qc.c2.odd",
-   "text": "削了一百萬倍，晶片上還是吵。"
+   "text": "削了一百萬倍，樓下還是寫信來罵。"
   },
   {
    "path": "qc.card.c2.db.name",
@@ -750,7 +1026,7 @@
   },
   {
    "path": "qc.card.c2.db[0]",
-   "text": "每 10 dB，功率剩十分之一。"
+   "text": "每 10 dB，剩十分之一。"
   },
   {
    "path": "qc.card.c2.db[1]",
@@ -758,31 +1034,7 @@
   },
   {
    "path": "qc.card.c2.db[2]",
-   "text": "60 dB，剩一百萬分之一。"
-  },
-  {
-   "path": "qc.card.c2.noisy.name",
-   "text": "衰減器也會吵"
-  },
-  {
-   "path": "qc.card.c2.noisy[0]",
-   "text": "衰減器自己也有溫度。"
-  },
-  {
-   "path": "qc.card.c2.noisy[1]",
-   "text": "4 K 的那顆，自己就吵約 16 個。"
-  },
-  {
-   "path": "qc.card.c2.heat.name",
-   "text": "削掉的去哪"
-  },
-  {
-   "path": "qc.card.c2.heat[0]",
-   "text": "削掉的功率，在那一層變成熱。"
-  },
-  {
-   "path": "qc.card.c2.heat[1]",
-   "text": "混合室每條線，只能多約 50 nW。"
+   "text": "六塊 60 dB，剩一百萬分之一。"
   },
   {
    "path": "qc.card.c2.layer.name",
@@ -790,275 +1042,427 @@
   },
   {
    "path": "qc.card.c2.layer[0]",
-   "text": "上層帶得走的熱多，大部分削在上面。"
+   "text": "削掉的功率，變成那一層的熱。"
   },
   {
    "path": "qc.card.c2.layer[1]",
-   "text": "最下面只削剩下的，熱很少。"
+   "text": "從上面搬一塊下來，下面就多十倍。"
   },
   {
-   "path": "qc.story.2-1[0]",
-   "text": "1928 年，詹森量到："
+   "path": "qc.card.c2.layer[2]",
+   "text": "每塊有溫度，自己也會吵。所以每層都放。"
+  },
+  {
+   "path": "qc.story.2-1[0].note.by",
+   "text": "最底下"
+  },
+  {
+   "path": "qc.story.2-1[0].note.t[0]",
+   "text": "太吵，睡不著。"
+  },
+  {
+   "path": "qc.story.2-1[0].note.t[1]",
+   "text": "最底下　敬上。"
   },
   {
    "path": "qc.story.2-1[1]",
-   "text": "導體自己就會發出雜訊，越熱越大。"
+   "text": "你看，人家來投訴了。"
   },
   {
-   "path": "qc.story.2-1[2]",
-   "text": "同一年，奈奎斯特給出了理論。"
+   "path": "qc.story.2-1[2].me[0].t",
+   "text": "它會寫字？"
+  },
+  {
+   "path": "qc.story.2-1[2].me[0].do[0]",
+   "text": "不會。我代筆。"
+  },
+  {
+   "path": "qc.story.2-1[2].me[1].t",
+   "text": "上面有你的腳印欸。"
+  },
+  {
+   "path": "qc.story.2-1[2].me[1].do[0]",
+   "text": "那是公司章。我代筆。"
   },
   {
    "path": "qc.story.2-1[3]",
-   "text": "線自己會吵？那室溫的線吵翻了。"
+   "text": "我把線拔掉，就不沙沙了。"
   },
   {
    "path": "qc.story.2-1[4]",
-   "text": "室溫拉下來的線，會帶什麼下去？"
+   "text": "……那我之前，都在聽我自己那條？"
   },
   {
-   "path": "qc.story.2-1[6]",
-   "text": "室溫的線上，5 GHz 約 1,250 個雜訊光子。"
+   "path": "qc.story.2-2[0]",
+   "text": "5 GHz 的線上，約 1,250 個雜訊光子。"
   },
   {
-   "path": "qc.story.2-1[7]",
-   "text": "晶片上要 0.01 個以下。"
+   "path": "qc.story.2-2[1]",
+   "text": "最底下只受得了 0.01 個。"
   },
   {
-   "path": "qc.story.2-1[8]",
-   "text": "削掉就好。削掉不就沒了？"
+   "path": "qc.story.2-2[2]",
+   "text": "倉庫有這種東西，把訊號削小的。"
   },
   {
-   "path": "qc.story.2-2[0].pick.ctx0",
-   "text": "衰減器：把訊號削小的零件，用 dB 標大小。10 dB 剩十分之一。"
+   "path": "qc.story.2-2[3].show.name",
+   "text": "零件上的標籤"
   },
   {
-   "path": "qc.story.2-2[0].pick.q",
-   "text": "20 dB 加 20 dB 加 20 dB，剩多少？"
+   "path": "qc.story.2-2[3].show.lines[0]",
+   "text": "【10 dB】只留十分之一"
   },
   {
-   "path": "qc.story.2-2[0].pick.opts[0]",
-   "text": "百萬分之一"
+   "path": "qc.story.2-2[3].show.lines[1]",
+   "text": "【20 dB】只留百分之一"
   },
   {
-   "path": "qc.story.2-2[0].pick.opts[1]",
-   "text": "六十分之一"
+   "path": "qc.story.2-2[3].show.lines[2]",
+   "text": "【30 dB】只留千分之一"
   },
   {
-   "path": "qc.story.2-2[0].pick.opts[2]",
-   "text": "六千分之一"
+   "path": "qc.story.2-2[3].show.small",
+   "text": "線有溫度，自己會吵。1928 年量到的。"
   },
   {
-   "path": "qc.story.2-2[3].ok[0]",
-   "text": "行。算你會用 dB。"
-  },
-  {
-   "path": "qc.story.2-2[3].linear[0]",
-   "text": "dB 當倍數？我也差點這樣。"
-  },
-  {
-   "path": "qc.story.2-2[3].mix[0]",
-   "text": "差得遠。看卡。"
-  },
-  {
-   "path": "qc.story.2-2[4].pick.ctx0",
-   "text": "訊號送出 5,000 微瓦，先過 20 dB，再過 10 dB。"
+   "path": "qc.story.2-2[3].show.label",
+   "text": "看完了"
   },
   {
    "path": "qc.story.2-2[4].pick.q",
-   "text": "剩幾微瓦？"
+   "text": "倉庫只剩 10 dB 的。1,250 個要壓到 0.01 以下，最少幾塊？"
   },
   {
    "path": "qc.story.2-2[4].pick.opts[0]",
-   "text": "約 25"
+   "text": "4 塊"
   },
   {
    "path": "qc.story.2-2[4].pick.opts[1]",
-   "text": "約 5"
+   "text": "5 塊"
   },
   {
    "path": "qc.story.2-2[4].pick.opts[2]",
-   "text": "約 167"
+   "text": "6 塊"
   },
   {
-   "path": "qc.story.2-2[5].other[0].show.name",
-   "text": "算式"
+   "path": "qc.story.2-2[4].pick.opts[3]",
+   "text": "7 塊"
   },
   {
-   "path": "qc.story.2-2[5].other[0].show.lines[0]",
-   "text": "20 ＋ 10 ＝ 30 dB。"
+   "path": "qc.story.2-2[4].pick.lock",
+   "text": "叫貓去搬"
   },
   {
-   "path": "qc.story.2-2[5].other[0].show.lines[1]",
-   "text": "每 10 dB 剩十分之一，做三次。"
+   "path": "qc.story.2-2[4].pick.re.four[0].note.by",
+   "text": "最底下"
   },
   {
-   "path": "qc.story.2-2[5].other[0].show.lines[2]",
-   "text": "5,000 ÷ 1,000 ＝ 5 微瓦。"
+   "path": "qc.story.2-2[4].pick.re.four[0].note.t[0]",
+   "text": "還是吵。"
   },
   {
-   "path": "qc.story.2-3[0].pick.q",
-   "text": "60 dB 全放 4 K 層，晶片上剩幾個？"
+   "path": "qc.story.2-2[4].pick.re.five[0]",
+   "text": "差一點點。"
   },
   {
-   "path": "qc.story.2-3[0].pick.opts[0]",
-   "text": "約 0.001"
+   "path": "qc.story.2-2[4].pick.re.five[1]",
+   "text": "我可以假裝沒看到。"
   },
   {
-   "path": "qc.story.2-3[0].pick.opts[1]",
-   "text": "約 0.4"
+   "path": "qc.story.2-2[4].pick.re.five[2].note.by",
+   "text": "最底下"
   },
   {
-   "path": "qc.story.2-3[0].pick.opts[2]",
-   "text": "約 16"
+   "path": "qc.story.2-2[4].pick.re.five[2].note.t[0]",
+   "text": "我看到了。"
   },
   {
-   "path": "qc.story.2-3[0].pick.opts[3]",
-   "text": "約 1,250"
+   "path": "qc.story.2-2[4].pick.re.seven[0]",
+   "text": "第七塊也很重欸。"
   },
   {
-   "path": "qc.story.2-3[1].bench.text",
-   "text": "把 60 dB 全放 4 K 層，送一個脈衝。"
+   "path": "qc.story.2-2[4].pick.re.seven[1]",
+   "text": "你要講的話，也一起削掉了。"
   },
   {
-   "path": "qc.story.2-3[1].bench.say",
-   "text": "削了一百萬倍，還這麼吵？"
+   "path": "qc.story.2-2[4].pick.re.ok[0]",
+   "text": "六塊，剛好過。"
   },
   {
-   "path": "qc.story.2-3[4].ok[0]",
-   "text": "你早知道它自己會吵？"
+   "path": "qc.story.2-2[4].pick.re.ok[1]",
+   "text": "你用算的，還是用感覺的？"
   },
   {
-   "path": "qc.story.2-3[4].quiet[0]",
-   "text": "以為 4 K 很安靜？它不安靜。"
+   "path": "qc.story.2-2[4].pick.re.ok[2].me[0].t",
+   "text": "一塊少一個 0。"
   },
   {
-   "path": "qc.story.2-3[4].other[0]",
-   "text": "讀數比你猜的誠實。"
+   "path": "qc.story.2-2[4].pick.re.ok[2].me[0].do[0]",
+   "text": "就這樣？那我也會。"
   },
   {
-   "path": "qc.story.2-3[5].pick.q",
-   "text": "60 dB 全放混合室，每條線多幾 nW 的熱？"
+   "path": "qc.story.2-2[4].pick.re.ok[2].me[1].t",
+   "text": "感覺。"
   },
   {
-   "path": "qc.story.2-3[5].pick.opts[0]",
-   "text": "約 0"
+   "path": "qc.story.2-2[4].pick.re.ok[2].me[1].do[0]",
+   "text": "下次段考，幫我感覺一下。"
   },
   {
-   "path": "qc.story.2-3[5].pick.opts[1]",
-   "text": "約 25"
+   "path": "qc.story.2-2[4].pick.demo[0]",
+   "text": "125、12.5、1.25、0.125……"
   },
   {
-   "path": "qc.story.2-3[5].pick.opts[2]",
-   "text": "約 2,500"
+   "path": "qc.story.2-2[4].pick.demo[1]",
+   "text": "一塊少一個 0。第六塊才過。"
   },
   {
-   "path": "qc.story.2-3[5].pick.opts[3]",
-   "text": "約 250,000"
+   "path": "qc.story.2-3[0]",
+   "text": "六塊我都搬好了。全放最底下。"
   },
   {
-   "path": "qc.story.2-3[6].bench.text",
-   "text": "換成 60 dB 全放混合室，再送一次。"
+   "path": "qc.story.2-3[1]",
+   "text": "照標籤算，放哪層都一樣嘛。"
   },
   {
-   "path": "qc.story.2-3[6].bench.say",
-   "text": "雜訊是最低。可是混合室燙到冒紅字。"
+   "path": "qc.story.2-3[2].bench.text",
+   "text": "送送看。有人投訴，就搬到沒人投訴。"
   },
   {
-   "path": "qc.story.2-3[9].ok[0]",
-   "text": "這你也猜到？"
+   "path": "qc.story.2-3[2].bench.say",
+   "text": "沒人投訴。我不太習慣。"
   },
   {
-   "path": "qc.story.2-3[9].gone[0]",
-   "text": "以為削掉就消失了？它變成熱。"
+   "path": "qc.story.2-3[2].bench.small[0]",
+   "text": "上限和 0.01 個，都是教學值。"
   },
   {
-   "path": "qc.story.2-3[9].other[0]",
-   "text": "熱得比你猜的多。"
+   "path": "qc.story.2-3[2].bench.small[1]",
+   "text": "只算一條線，送脈衝的那一瞬間。"
   },
   {
-   "path": "qc.story.2-4[0]",
-   "text": "你教過我，越冷的越扛不住熱。"
+   "path": "qc.story.2-3[2].bench.small[2]",
+   "text": "真的冷凍機，很多條線一起分。"
+  },
+  {
+   "path": "qc.story.2-3[2].bench.hint",
+   "text": "貓：每一層都分一點，會怎樣？"
+  },
+  {
+   "path": "qc.story.2-4[0].note.by",
+   "text": "混合室"
+  },
+  {
+   "path": "qc.story.2-4[0].note.t[0]",
+   "text": "昨晚開始，有人在我家生火。"
+  },
+  {
+   "path": "qc.story.2-4[0].note.t[1]",
+   "text": "混合室"
   },
   {
    "path": "qc.story.2-4[1]",
-   "text": "那熱要往上面丟，對吧？"
+   "text": "昨晚沒人動衰減器。"
   },
   {
-   "path": "qc.story.2-4[2].bench.text",
-   "text": "配出一組：雜訊夠低，每層都不變紅。"
+   "path": "qc.story.2-4[2]",
+   "text": "真的。"
   },
   {
-   "path": "qc.story.2-4[2].bench.say",
-   "text": "真的機器，也常這樣配。"
+   "path": "qc.story.2-4[3].phrase.q",
+   "text": "衰減器蓋著布。昨天和今天，哪裡變了？"
   },
   {
-   "path": "qc.story.2-4[2].bench.hint[0]",
-   "text": "晶片太吵，下面兩層多削。某層太熱，往上搬。"
+   "path": "qc.story.2-4[3].phrase.line",
+   "text": "混合室多出來的，是從[a]搬來的。"
   },
   {
-   "path": "qc.story.2-4[2].bench.hint[1]",
-   "text": "三層放一樣多，試試看。"
+   "path": "qc.story.2-4[3].phrase.slots.a[0]",
+   "text": "4 K"
   },
   {
-   "path": "qc.story.2-5[0].cat.say[0]",
-   "text": "分三層好麻煩。"
+   "path": "qc.story.2-4[3].phrase.slots.a[1]",
+   "text": "冷板"
   },
   {
-   "path": "qc.story.2-5[0].cat.say[1]",
-   "text": "最下面 50、上面 10，撐得住吧。"
+   "path": "qc.story.2-4[3].phrase.slots.a[2]",
+   "text": "貓的箱子"
   },
   {
-   "path": "qc.story.2-5[0].cat.conds[0]",
-   "text": "混合室 50 dB 以上"
+   "path": "qc.story.2-4[3].phrase.lock",
+   "text": "照這樣搬回去"
   },
   {
-   "path": "qc.story.2-5[0].cat.conds[1]",
-   "text": "其他兩層合計 10 dB 以下"
+   "path": "qc.story.2-4[3].phrase.re.ok[0].note.by",
+   "text": "混合室"
   },
   {
-   "path": "qc.story.2-5[0].cat.bet",
-   "text": "混合室多的熱在 50 nW 以內。"
+   "path": "qc.story.2-4[3].phrase.re.ok[0].note.t[0]",
+   "text": "不燙了。謝謝。"
   },
   {
-   "path": "qc.story.2-5[0].cat.predict.pick.q",
-   "text": "照貓的條件做，混合室多幾 nW？"
+   "path": "qc.story.2-4[3].phrase.re.ok[1]",
+   "text": "搬近一點，雜訊比較少嘛。"
   },
   {
-   "path": "qc.story.2-5[0].cat.predict.pick.opts[0]",
-   "text": "約 25"
+   "path": "qc.story.2-4[3].phrase.re.ok[2]",
+   "text": "我想聽清楚一點，不行喔。"
   },
   {
-   "path": "qc.story.2-5[0].cat.predict.pick.opts[1]",
-   "text": "約 50"
+   "path": "qc.story.2-4[3].phrase.re.top[0]",
+   "text": "4 K 一點都沒變欸。"
   },
   {
-   "path": "qc.story.2-5[0].cat.predict.pick.opts[2]",
-   "text": "約 500"
+   "path": "qc.story.2-4[3].phrase.re.top[1]",
+   "text": "沒少東西，怎麼搬回去？"
   },
   {
-   "path": "qc.story.2-5[0].cat.predict.pick.opts[3]",
-   "text": "約 25,000"
+   "path": "qc.story.2-4[3].phrase.re.box[0]",
+   "text": "我的箱子裡只有我。"
   },
   {
-   "path": "qc.story.2-5[0].cat.win[0]",
-   "text": "好啦。雜訊確實很低，熱卻帶不走。"
+   "path": "qc.story.2-4[3].phrase.demo[0]",
+   "text": "冷板的熱，怎麼變 0 了？"
   },
   {
-   "path": "qc.story.2-5[0].cat.tip",
-   "text": "混合室調到 50 dB，上面兩層合計 10 dB 以下。"
+   "path": "qc.story.2-4[3].phrase.demo[1]",
+   "text": "沒東西在那裡削，才會是 0。"
+  },
+  {
+   "path": "qc.story.2-4[4]",
+   "text": "那我從 4 K 搬一塊下來。就一塊。"
+  },
+  {
+   "path": "qc.story.2-4[5].me.opts[0].t",
+   "text": "才一塊，應該沒差。"
+  },
+  {
+   "path": "qc.story.2-4[5].me.opts[0].do[0].show.name",
+   "text": "混合室的熱"
+  },
+  {
+   "path": "qc.story.2-4[5].me.opts[0].do[0].show.lines[0]",
+   "text": "搬之前 25 nW"
+  },
+  {
+   "path": "qc.story.2-4[5].me.opts[0].do[0].show.lines[1]",
+   "text": "搬之後 250 nW"
+  },
+  {
+   "path": "qc.story.2-4[5].me.opts[0].do[0].show.label",
+   "text": "搬回去"
+  },
+  {
+   "path": "qc.story.2-4[5].me.opts[0].do[1]",
+   "text": "一塊而已，十倍？"
+  },
+  {
+   "path": "qc.story.2-4[5].me.opts[1].t",
+   "text": "一塊也會熱很多。"
+  },
+  {
+   "path": "qc.story.2-4[5].me.opts[1].do[0].show.name",
+   "text": "混合室的熱"
+  },
+  {
+   "path": "qc.story.2-4[5].me.opts[1].do[0].show.lines[0]",
+   "text": "搬之前 25 nW"
+  },
+  {
+   "path": "qc.story.2-4[5].me.opts[1].do[0].show.lines[1]",
+   "text": "搬之後 250 nW"
+  },
+  {
+   "path": "qc.story.2-4[5].me.opts[1].do[0].show.label",
+   "text": "搬回去"
+  },
+  {
+   "path": "qc.story.2-4[5].me.opts[1].do[1]",
+   "text": "十倍。你怎麼不早講。"
+  },
+  {
+   "path": "qc.story.2-5[0]",
+   "text": "搬回來的那塊，背面黏著一張紙條。"
+  },
+  {
+   "path": "qc.story.2-5[1].note.by",
+   "text": "沒有署名"
+  },
+  {
+   "path": "qc.story.2-5[1].note.t[0]",
+   "text": "你也沒睡嗎？"
+  },
+  {
+   "path": "qc.story.2-5[2].me.opts[0].t",
+   "text": "這是要送去底下的？"
+  },
+  {
+   "path": "qc.story.2-5[2].me.opts[0].do[0]",
+   "text": "那是公司的。"
+  },
+  {
+   "path": "qc.story.2-5[2].me.opts[0].do[1]",
+   "text": "你轉過去。"
+  },
+  {
+   "path": "qc.story.2-5[2].me.opts[1].t",
+   "text": "「也」？"
+  },
+  {
+   "path": "qc.story.2-5[2].me.opts[1].do[0]",
+   "text": "錯字。"
+  },
+  {
+   "path": "qc.story.2-5[2].me.opts[2].t",
+   "text": "（翻回去，還給它）"
+  },
+  {
+   "path": "qc.story.2-5[2].me.opts[2].do[0]",
+   "text": "你看到了？"
+  },
+  {
+   "path": "qc.story.2-5[2].me.opts[2].do[1].me[0].t",
+   "text": "看到什麼？"
+  },
+  {
+   "path": "qc.story.2-5[2].me.opts[2].do[1].me[0].do[0]",
+   "text": "沒事。"
+  },
+  {
+   "path": "qc.story.2-5[2].me.opts[2].do[1].me[1].t",
+   "text": "看到了。"
+  },
+  {
+   "path": "qc.story.2-5[2].me.opts[2].do[1].me[1].do[0]",
+   "text": "那你當作沒看到。"
+  },
+  {
+   "path": "qc.story.2-5[4]",
+   "text": "啪。貓把箱子關上了。"
+  },
+  {
+   "path": "qc.story.2-5[5].note.by",
+   "text": "箱縫"
+  },
+  {
+   "path": "qc.story.2-5[5].note.t[0]",
+   "text": "沒人在。"
   },
   {
    "path": "qc.story.c2-door.q[0]",
-   "text": "照設計值送，它卻不動？"
+   "text": "「你也沒睡嗎？」它想問誰？"
   },
   {
-   "path": "qc.story.c2-door.steps[0]",
-   "text": "到底了。最底下那顆，交給你。"
+   "path": "qc.story.c2-door.q[1]",
+   "text": "貓關了箱子，不肯說。"
   },
   {
-   "path": "qc.story.c2-door.bye[0]",
-   "text": "去吧。這裡什麼都不會少。"
+   "path": "qc.story.c2-door.bye[0].note.by",
+   "text": "箱縫"
+  },
+  {
+   "path": "qc.story.c2-door.bye[0].note.t[0]",
+   "text": "門要關好。"
   },
   {
    "path": "qc.c3.name",
@@ -1066,39 +1470,7 @@
   },
   {
    "path": "qc.c3.odd",
-   "text": "照設計值送微波，它一動也不動。"
-  },
-  {
-   "path": "qc.card.c3.level.name",
-   "text": "能階和頻率"
-  },
-  {
-   "path": "qc.card.c3.level[0]",
-   "text": "這個電路的能量，只能一階一階取。"
-  },
-  {
-   "path": "qc.card.c3.level[1]",
-   "text": "最低的兩階，就是 0 和 1。"
-  },
-  {
-   "path": "qc.card.c3.level[2]",
-   "text": "兩階的差，對應一個頻率：E ＝ h × f。"
-  },
-  {
-   "path": "qc.card.c3.level[3]",
-   "text": "微波的光子，能量也是 h × f。"
-  },
-  {
-   "path": "qc.card.c3.level[4]",
-   "text": "剛好對上能階差，才會被吸收。"
-  },
-  {
-   "path": "qc.card.c3.level[5]",
-   "text": "對不上，功率再大也幾乎推不動。"
-  },
-  {
-   "path": "qc.card.c3.level[6]",
-   "text": "多送的功率，讓衰減器那邊變熱。"
+   "text": "照設計圖送微波，那顆一動也不動。貓也不出來。"
   },
   {
    "path": "qc.card.c3.ohm.name",
@@ -1106,411 +1478,403 @@
   },
   {
    "path": "qc.card.c3.ohm[0]",
-   "text": "接面的電阻，在室溫就量得到。"
+   "text": "電阻高幾 %，頻率約低一半的 %。"
   },
   {
    "path": "qc.card.c3.ohm[1]",
-   "text": "室溫電阻越大，接面越弱，頻率越低。"
+   "text": "電阻低，頻率就高。"
   },
   {
-   "path": "qc.card.c3.ohm[2]",
-   "text": "接面的強弱，用能量 EJ 表示。"
+   "path": "qc.card.c3.level.name",
+   "text": "要剛好對上"
   },
   {
-   "path": "qc.card.c3.ohm[3]",
-   "text": "電阻高幾 %，EJ 就約低幾 %。"
+   "path": "qc.card.c3.level[0]",
+   "text": "能量一階一階，頻率要剛好對上才推得動。"
   },
   {
-   "path": "qc.card.c3.ohm[4]",
-   "text": "頻率跟 √EJ 走，只差一半。"
-  },
-  {
-   "path": "qc.card.c3.over.name",
-   "text": "轉過頭"
-  },
-  {
-   "path": "qc.card.c3.over[0]",
-   "text": "頻率對上，力道也要剛好。"
-  },
-  {
-   "path": "qc.card.c3.over[1]",
-   "text": "太大會轉過頭。"
-  },
-  {
-   "path": "qc.card.c3.half.name",
-   "text": "差一半"
-  },
-  {
-   "path": "qc.card.c3.half[0]",
-   "text": "電阻高 x%，頻率約低 x 的一半 %。"
-  },
-  {
-   "path": "qc.card.c3.half[1]",
-   "text": "電阻低 x%，頻率約高 x 的一半 %。"
-  },
-  {
-   "path": "qc.card.c3.half[2]",
-   "text": "因為頻率約跟 √EJ 走。"
+   "path": "qc.card.c3.level[1]",
+   "text": "太高、太低都不行。沒對上，大聲也沒用。"
   },
   {
    "path": "qc.story.3-1[0]",
-   "text": "1984 到 1985 年，三位研究者："
+   "text": "箱子關著。這次貓不幫你。"
   },
   {
-   "path": "qc.story.3-1[1]",
-   "text": "克拉克、德沃雷、馬丁尼斯。"
+   "path": "qc.story.3-1[1].show.name",
+   "text": "桌上的設計圖"
   },
   {
-   "path": "qc.story.3-1[2]",
-   "text": "在一個看得見的超導電路上，"
+   "path": "qc.story.3-1[1].show.lines[0]",
+   "text": "1 號　5.00 GHz，旁邊有個爪印。"
   },
   {
-   "path": "qc.story.3-1[3]",
-   "text": "量到一階一階的能量。"
+   "path": "qc.story.3-1[1].show.lines[1]",
+   "text": "照這個頻率送微波，它會從 0 變 1。"
   },
   {
-   "path": "qc.story.3-1[4]",
-   "text": "那時還不是量子位元。"
+   "path": "qc.story.3-1[1].show.label",
+   "text": "看看桌上有什麼"
   },
   {
-   "path": "qc.story.3-1[5]",
-   "text": "1999 年，第一次在超導電路裡操控量子位元。"
+   "path": "qc.story.3-2[0].menu.q",
+   "text": "讓 1 號動起來。桌上的東西，隨你用。"
   },
   {
-   "path": "qc.story.3-1[6]",
-   "text": "一階一階？能量要多少，不就給多少？"
+   "path": "qc.story.3-2[0].menu.wait",
+   "text": "1 號動起來，才能往下。"
   },
   {
-   "path": "qc.story.3-1[7]",
-   "text": "當年怎麼看出能量一階一階？"
+   "path": "qc.story.3-2[0].menu.items[0].t",
+   "text": "推 1 號"
   },
   {
-   "path": "qc.story.3-2[0]",
-   "text": "中間的接面，只有約 0.1 微米。"
-  },
-  {
-   "path": "qc.story.3-2[2]",
-   "text": "推一下：送一段微波下去。"
-  },
-  {
-   "path": "qc.story.3-2[3]",
-   "text": "設計圖寫 5.0 GHz。照送就對了。"
-  },
-  {
-   "path": "qc.story.3-2[4]",
-   "text": "你教過我，量一次不算數。重來 ×1000。"
-  },
-  {
-   "path": "qc.story.3-2[5].bench.name",
+   "path": "qc.story.3-2[0].menu.items[0].do[0].bench.name",
    "text": "1 號"
   },
   {
-   "path": "qc.story.3-2[5].bench.say",
-   "text": "太小聲了，開大一點。"
+   "path": "qc.story.3-2[0].menu.items[0].do[0].bench.out",
+   "text": "回桌上"
   },
   {
-   "path": "qc.story.3-2[6].slide.q",
-   "text": "功率開到最大，一千次裡幾次是 1？"
+   "path": "qc.story.3-2[0].menu.items[0].do[0].bench.tell[0][0]",
+   "text": "有一點動靜。"
   },
   {
-   "path": "qc.story.3-2[6].slide.unit",
-   "text": " 次"
+   "path": "qc.story.3-2[0].menu.items[0].do[0].bench.tell[1][0]",
+   "text": "小聲點。"
   },
   {
-   "path": "qc.story.3-2[6].slide.zones[0][2]",
-   "text": "ok"
+   "path": "qc.story.3-2[0].menu.items[0].do[0].bench.tell[2][0]",
+   "text": "1 號動了。"
   },
   {
-   "path": "qc.story.3-2[6].slide.zones[1][2]",
-   "text": "power"
+   "path": "qc.story.3-2[0].menu.items[0].do[0].bench.hint[0]",
+   "text": "紙條：無塵室有單子。我沒看過喔。"
   },
   {
-   "path": "qc.story.3-2[7].bench.name",
-   "text": "1 號"
+   "path": "qc.story.3-2[0].menu.items[0].do[0].bench.hint[1]",
+   "text": "紙條上有爪印，圈著「高 4%」。"
   },
   {
-   "path": "qc.story.3-2[7].bench.text",
-   "text": "功率開到 10 格，再推。"
+   "path": "qc.story.3-2[0].menu.items[1].t",
+   "text": "用掃的，一次掃一段"
   },
   {
-   "path": "qc.story.3-2[7].bench.say",
-   "text": "才這樣？衰減器那邊還變熱了。"
+   "path": "qc.story.3-2[0].menu.items[1].do[0].bench.out",
+   "text": "回桌上"
   },
   {
-   "path": "qc.story.3-2[9].ok[0]",
-   "text": "你早知道？那幹嘛讓我喊。"
+   "path": "qc.story.3-2[0].menu.items[2].t",
+   "text": "翻製程紀錄"
   },
   {
-   "path": "qc.story.3-2[9].power[0]",
-   "text": "我也押大聲。白喊了。"
+   "path": "qc.story.3-2[0].menu.items[2].do[0].show.name",
+   "text": "製程紀錄"
   },
   {
-   "path": "qc.story.3-2[9].other[0]",
-   "text": "比你猜的少吧。看下一張卡。"
+   "path": "qc.story.3-2[0].menu.items[2].do[0].show.lines[0]",
+   "text": "三顆舊的，設計都是 5.00 GHz。"
   },
   {
-   "path": "qc.story.3-2[10]",
-   "text": "這顆是壞的吧？"
+   "path": "qc.story.3-2[0].menu.items[2].do[0].show.lines[1]",
+   "text": "電阻高 2%　做出來 4.95"
   },
   {
-   "path": "qc.story.3-2[13]",
-   "text": "所以設計圖騙人？"
+   "path": "qc.story.3-2[0].menu.items[2].do[0].show.lines[2]",
+   "text": "電阻高 6%　做出來 4.85"
   },
   {
-   "path": "qc.story.3-3[0].show.name",
-   "text": "1 號的製程紀錄"
+   "path": "qc.story.3-2[0].menu.items[2].do[0].show.lines[3]",
+   "text": "電阻低 4%　做出來 5.11"
   },
   {
-   "path": "qc.story.3-3[0].show.lines[0]",
-   "text": "設計頻率　5.000 GHz"
+   "path": "qc.story.3-2[0].menu.items[2].do[0].show.lines[4]",
+   "text": "1 號，電阻高 4%　做出來＿＿＿"
   },
   {
-   "path": "qc.story.3-3[0].show.lines[1]",
-   "text": "接面目標　9.37 kΩ"
+   "path": "qc.story.3-2[0].menu.items[2].do[0].show.label",
+   "text": "放回去"
   },
   {
-   "path": "qc.story.3-3[0].show.lines[2]",
-   "text": "室溫量到　9.75 kΩ（高約 4%）"
+   "path": "qc.story.3-2[0].menu.items[3].t",
+   "text": "敲箱子"
   },
   {
-   "path": "qc.story.3-3[0].show.lines[3]",
-   "text": "這顆的接面，是在無塵室做的。"
+   "path": "qc.story.3-2[0].menu.items[3].seq[0][0].note.by",
+   "text": "箱縫"
   },
   {
-   "path": "qc.story.3-3[3].slide.lv",
-   "text": "難"
+   "path": "qc.story.3-2[0].menu.items[3].seq[0][0].note.t[0]",
+   "text": "沒人在。"
   },
   {
-   "path": "qc.story.3-3[3].slide.ctx0",
-   "text": "1 號的電阻，比目標高約 4%。目標是 5.00 GHz。"
+   "path": "qc.story.3-2[0].menu.items[3].seq[1][0].note.by",
+   "text": "箱縫"
   },
   {
-   "path": "qc.story.3-3[3].slide.q",
-   "text": "它的頻率大約在哪？"
+   "path": "qc.story.3-2[0].menu.items[3].seq[1][0].note.t[0]",
+   "text": "你忙你的。"
   },
   {
-   "path": "qc.story.3-3[3].slide.unit",
-   "text": " GHz"
+   "path": "qc.story.3-2[0].menu.items[3].seq[2][0].note.by",
+   "text": "箱縫"
   },
   {
-   "path": "qc.story.3-3[3].slide.zones[0][2]",
-   "text": "ok"
+   "path": "qc.story.3-2[0].menu.items[3].seq[2][0].note.t[0]",
+   "text": "無塵室有單子。"
   },
   {
-   "path": "qc.story.3-3[3].slide.zones[1][2]",
-   "text": "nohalf"
+   "path": "qc.story.3-2[0].menu.items[3].seq[2][0].note.t[1]",
+   "text": "我沒看過喔。"
   },
   {
-   "path": "qc.story.3-3[3].slide.zones[2][2]",
-   "text": "twice"
+   "path": "qc.story.3-2[0].menu.items[4].t",
+   "text": "1985 那扇窗"
   },
   {
-   "path": "qc.story.3-3[3].slide.zones[3][2]",
-   "text": "none"
+   "path": "qc.story.3-2[0].menu.items[4].do[1]",
+   "text": "三位研究者對電路照微波，看它何時跳。"
   },
   {
-   "path": "qc.story.3-3[3].slide.zones[4][2]",
-   "text": "rev"
+   "path": "qc.story.3-2[0].menu.items[4].do[2]",
+   "text": "結果看到，能量是一階一階的。"
   },
   {
-   "path": "qc.story.3-3[3].slide.zones[5][2]",
-   "text": "rev2"
+   "path": "qc.story.3-2[0].menu.done",
+   "text": "1 號動了，往下"
   },
   {
-   "path": "qc.story.3-3[6].ok[0]",
-   "text": "哼，還真的在那。"
+   "path": "qc.story.3-3[0].note.by",
+   "text": "箱縫"
   },
   {
-   "path": "qc.story.3-3[6].nohalf[0]",
-   "text": "你減了 4%？頻率只差一半。"
+   "path": "qc.story.3-3[0].note.t[0]",
+   "text": "叫尖一點，動得更兇。"
   },
   {
-   "path": "qc.story.3-3[6].twice[0]",
-   "text": "減半兩次了。只要減一次。"
+   "path": "qc.story.3-3[0].note.t[1]",
+   "text": "頻率高，能量就大嘛。"
   },
   {
-   "path": "qc.story.3-3[6].none[0]",
-   "text": "電阻偏了，頻率也會跟著偏。"
+   "path": "qc.story.3-3[1].pick.q",
+   "text": "照箱子說的，叫到 5.20 GHz，開最大。一千次動幾次？"
   },
   {
-   "path": "qc.story.3-3[6].rev[0]",
-   "text": "方向反了。電阻高，頻率低。"
+   "path": "qc.story.3-3[1].pick.opts[0]",
+   "text": "比剛剛多"
   },
   {
-   "path": "qc.story.3-3[6].rev2[0]",
-   "text": "方向反了，也沒減半。"
+   "path": "qc.story.3-3[1].pick.opts[1]",
+   "text": "大概一半"
   },
   {
-   "path": "qc.story.3-3[6].other[0]",
-   "text": "差得有點遠。看卡。"
+   "path": "qc.story.3-3[1].pick.opts[2]",
+   "text": "幾乎沒動"
   },
   {
-   "path": "qc.story.3-3[7].show.name",
-   "text": "差在哪"
+   "path": "qc.story.3-3[1].pick.lock",
+   "text": "叫給箱子聽"
   },
   {
-   "path": "qc.story.3-3[7].show.lines[0]",
-   "text": "你猜 {c3.f} GHz，峰在 4.90。"
+   "path": "qc.story.3-3[1].pick.re.ok[0].note.by",
+   "text": "箱縫"
   },
   {
-   "path": "qc.story.3-3[7].show.lines[1]",
-   "text": "電阻高 4%，EJ 低約 4%。"
+   "path": "qc.story.3-3[1].pick.re.ok[0].note.t[0]",
+   "text": "你怎麼知道。"
   },
   {
-   "path": "qc.story.3-3[7].show.lines[2]",
-   "text": "頻率跟 √EJ，只低約 2%。"
+   "path": "qc.story.3-3[1].pick.re.other[0].note.by",
+   "text": "箱縫"
   },
   {
-   "path": "qc.story.3-4[0]",
-   "text": "對上了。開最大，一次到位。"
+   "path": "qc.story.3-3[1].pick.re.other[0].note.t[0]",
+   "text": "我就說吧。"
   },
   {
-   "path": "qc.story.3-4[1].bench.name",
-   "text": "1 號"
+   "path": "qc.story.3-3[1].pick.re.other[0].note.t[1]",
+   "text": "……欸？"
   },
   {
-   "path": "qc.story.3-4[1].bench.text",
-   "text": "目標：九成以上是 1。"
+   "path": "qc.story.3-3[2].note.by",
+   "text": "箱縫"
   },
   {
-   "path": "qc.story.3-4[1].bench.say",
-   "text": "小聲剛好？誰想得到。"
+   "path": "qc.story.3-3[2].note.t[0]",
+   "text": "喔。它跟貓不一樣。"
   },
   {
-   "path": "qc.story.3-5[0].cat.say[0]",
-   "text": "2 號的峰在 4.80，只差 0.2。"
+   "path": "qc.story.3-4[0].note.by",
+   "text": "箱縫"
   },
   {
-   "path": "qc.story.3-5[0].cat.say[1]",
-   "text": "開最大，5.0 也推得動吧？"
+   "path": "qc.story.3-4[0].note.t[0]",
+   "text": "先拿 2 號練習。"
   },
   {
-   "path": "qc.story.3-5[0].cat.conds[0]",
-   "text": "2 號，5.00 GHz"
+   "path": "qc.story.3-4[0].note.t[1]",
+   "text": "喊錯了，才不丟臉。"
   },
   {
-   "path": "qc.story.3-5[0].cat.conds[1]",
-   "text": "功率 10 格"
+   "path": "qc.story.3-4[1].show.name",
+   "text": "2 號的製程紀錄"
   },
   {
-   "path": "qc.story.3-5[0].cat.bet",
-   "text": "重來 ×1000，800 次以上是 1。"
+   "path": "qc.story.3-4[1].show.lines[0]",
+   "text": "1 號，電阻高 4%　做出來 4.90"
   },
   {
-   "path": "qc.story.3-5[0].cat.predict.slide.q",
-   "text": "照貓的條件做，幾次是 1？"
+   "path": "qc.story.3-4[1].show.lines[1]",
+   "text": "2 號，電阻高 8%　做出來＿＿＿"
   },
   {
-   "path": "qc.story.3-5[0].cat.predict.slide.unit",
-   "text": " 次"
+   "path": "qc.story.3-4[1].show.lines[2]",
+   "text": "兩顆的設計都是 5.00 GHz。"
   },
   {
-   "path": "qc.story.3-5[0].cat.predict.slide.zones[0][2]",
-   "text": "ok"
+   "path": "qc.story.3-4[1].show.small",
+   "text": "掃描用的線，被箱子壓住了。"
   },
   {
-   "path": "qc.story.3-5[0].cat.predict.slide.zones[1][2]",
-   "text": "power"
+   "path": "qc.story.3-4[1].show.label",
+   "text": "寫設定單"
   },
   {
-   "path": "qc.story.3-5[0].cat.bench.name",
+   "path": "qc.story.3-4[2].bench.name",
    "text": "2 號"
   },
   {
-   "path": "qc.story.3-5[0].cat.win[0]",
-   "text": "好啦。頻率不對，喊再大聲也幾乎不動。"
+   "path": "qc.story.3-4[2].bench.sheet",
+   "text": "貼到箱子上"
   },
   {
-   "path": "qc.story.3-5[0].cat.tip",
-   "text": "頻率停在 5.00 GHz，功率轉到 10 格，再推一下。"
+   "path": "qc.story.3-4[2].bench.text",
+   "text": "頻率和功率寫好，半夜它會照著喊。"
   },
   {
-   "path": "qc.story.3-6[0].cat.say[0]",
-   "text": "那就是能量不夠。"
+   "path": "qc.story.3-4[2].bench.tell[0][0]",
+   "text": "它動了。昨晚喊到破音，值得。"
   },
   {
-   "path": "qc.story.3-6[0].cat.say[1]",
-   "text": "頻率調高，一定推得上。"
+   "path": "qc.story.3-4[2].bench.tell[1][0]",
+   "text": "我對著空氣喊了一整晚。"
   },
   {
-   "path": "qc.story.3-6[0].cat.conds[0]",
-   "text": "2 號，5.10 GHz 以上"
+   "path": "qc.story.3-4[2].bench.tell[2][0]",
+   "text": "它動了一下，又坐回去。"
   },
   {
-   "path": "qc.story.3-6[0].cat.conds[1]",
-   "text": "功率 10 格"
+   "path": "qc.story.3-4[2].bench.tell[3][0]",
+   "text": "有一點點反應。再調調看。"
   },
   {
-   "path": "qc.story.3-6[0].cat.bet",
-   "text": "重來 ×1000，800 次以上是 1。"
+   "path": "qc.story.3-4[2].bench.tell[4][0]",
+   "text": "還是空氣。換個地方喊。"
   },
   {
-   "path": "qc.story.3-6[0].cat.predict.slide.q",
-   "text": "調到 5.1 GHz 以上，幾次是 1？"
+   "path": "qc.story.3-4[2].bench.hint[0]",
+   "text": "紙條：1 號高 4%，在 4.90。那高 8% 的呢？"
   },
   {
-   "path": "qc.story.3-6[0].cat.predict.slide.unit",
-   "text": " 次"
+   "path": "qc.story.3-4[2].bench.hint[1]",
+   "text": "從 5.00 往下，1 號低了 0.10。"
   },
   {
-   "path": "qc.story.3-6[0].cat.predict.slide.zones[0][2]",
-   "text": "ok"
+   "path": "qc.story.3-5[0].me.opts[0].t",
+   "text": "單子對了，換 1 號吧。"
   },
   {
-   "path": "qc.story.3-6[0].cat.predict.slide.zones[1][2]",
-   "text": "energy"
+   "path": "qc.story.3-5[0].me.opts[0].do[1]",
+   "text": "蓋子開了一條縫。"
   },
   {
-   "path": "qc.story.3-6[0].cat.bench.name",
-   "text": "2 號"
+   "path": "qc.story.3-5[0].me.opts[1].t",
+   "text": "那句話，我幫你送。"
   },
   {
-   "path": "qc.story.3-6[0].cat.win[0]",
-   "text": "高了也推不動？好，要剛好。"
+   "path": "qc.story.3-5[0].me.opts[1].do[1]",
+   "text": "蓋子開了一條縫。"
   },
   {
-   "path": "qc.story.3-6[0].cat.tip",
-   "text": "頻率調到 5.10 GHz 或更高，功率 10 格，再推一下。"
+   "path": "qc.story.3-5[0].me.opts[1].do[2]",
+   "text": "哪句。沒有那句。"
   },
   {
-   "path": "qc.story.3-7[0]",
-   "text": "1985 年那三位，用的是同一招："
+   "path": "qc.story.3-5[1].hide[0]",
+   "text": "你明明看到了，還跟我裝。"
   },
   {
-   "path": "qc.story.3-7[1]",
-   "text": "照微波，只有特定頻率，電路才容易逃出去。"
+   "path": "qc.story.3-5[2].show.name",
+   "text": "1 號　4.90 GHz　4 格"
   },
   {
-   "path": "qc.story.3-7[2]",
-   "text": "跟你剛剛掃的一樣。"
+   "path": "qc.story.3-5[2].show.lines[0]",
+   "text": "貓把紙條壓在線頭下面。"
   },
   {
-   "path": "qc.story.3-7[3]",
-   "text": "高一點、低一點都不行，能量就是一階一階。"
+   "path": "qc.story.3-5[2].show.label",
+   "text": "推下去"
+  },
+  {
+   "path": "qc.story.3-5[3].show.big",
+   "text": "1"
+  },
+  {
+   "path": "qc.story.3-5[3].show.label",
+   "text": "它是 1"
+  },
+  {
+   "path": "qc.story.3-5[4]",
+   "text": "它回我了。"
+  },
+  {
+   "path": "qc.story.3-5[5].me.opts[0].t",
+   "text": "是我推它，它才變 1。"
+  },
+  {
+   "path": "qc.story.3-5[5].me.opts[0].do[0]",
+   "text": "你不要講出來。"
+  },
+  {
+   "path": "qc.story.3-5[5].me.opts[1].t",
+   "text": "嗯，它回你了。"
+  },
+  {
+   "path": "qc.story.3-5[5].me.opts[1].do[0]",
+   "text": "你很不會騙人。"
+  },
+  {
+   "path": "qc.story.3-5[5].me.opts[1].do[1]",
+   "text": "我知道，是你推的。"
   },
   {
    "path": "qc.story.c3-door.q[0]",
-   "text": "推到 1 的，會自己掉回 0。"
+   "text": "同一顆，睡了一晚就變這樣？"
   },
   {
    "path": "qc.story.c3-door.q[1]",
-   "text": "同一顆，為什麼有一天掉得特別快？"
+   "text": "有人想把它換掉。"
   },
   {
    "path": "qc.story.c3-door.steps[0]",
-   "text": "門牌寫 1972。換我先猜：它壞了。"
+   "text": "今天箱子不關了。別問為什麼。"
+  },
+  {
+   "path": "qc.story.c3-door.steps[1]",
+   "text": "隔天早上，1 號一推上去就掉。"
   },
   {
    "path": "qc.story.c3-door.bye[0]",
-   "text": "去吧。這裡什麼都不會少。"
+   "text": "我在這裡顧著它。"
   },
   {
    "path": "qc.c4.name",
-   "text": "掉回 0"
+   "text": "1 號不回了"
   },
   {
    "path": "qc.c4.odd",
-   "text": "同一顆，一夜之間 T1 少一半。"
+   "text": "一夜之間，只有 1 號留不住。"
   },
   {
    "path": "qc.card.c4.t1.name",
@@ -1518,387 +1882,483 @@
   },
   {
    "path": "qc.card.c4.t1[0]",
-   "text": "剩 37% 的那個時間，就是 T1。"
-  },
-  {
-   "path": "qc.card.c4.t1[1]",
    "text": "每過一個 T1，還在 1 的約剩 37%。"
   },
   {
+   "path": "qc.card.c4.t1[1]",
+   "text": "這顆的 T1 是 100 μs。"
+  },
+  {
    "path": "qc.card.c4.t1[2]",
-   "text": "先掉得快，後來越掉越慢。"
+   "text": "同一晚，撐過的機會照舊，不會老。"
   },
   {
-   "path": "qc.card.c4.t1[3]",
-   "text": "沒有到期的那一刻。"
+   "path": "qc.card.c4.defect.name",
+   "text": "缺陷對上頻率"
   },
   {
-   "path": "qc.card.c4.young.name",
-   "text": "不會老"
+   "path": "qc.card.c4.defect[0]",
+   "text": "只有一顆變差，先想到缺陷的頻率對上它。"
   },
   {
-   "path": "qc.card.c4.young[0]",
-   "text": "撐過一段的，下一段的機會照舊。"
+   "path": "qc.card.c4.defect[1]",
+   "text": "挪開，多半會好轉。"
   },
   {
-   "path": "qc.card.c4.young[1]",
-   "text": "剩一半的時間，約是 0.69 個 T1。"
-  },
-  {
-   "path": "qc.card.c4.tls.name",
-   "text": "缺陷"
-  },
-  {
-   "path": "qc.card.c4.tls[0]",
-   "text": "晶片表面的氧化層裡，有會穿隧的缺陷。"
-  },
-  {
-   "path": "qc.card.c4.tls[1]",
-   "text": "缺陷也有自己的頻率，而且會飄。"
-  },
-  {
-   "path": "qc.card.c4.tls[2]",
-   "text": "頻率對上量子位元，才接得走能量。"
-  },
-  {
-   "path": "qc.card.c4.back.name",
-   "text": "飄開了"
-  },
-  {
-   "path": "qc.card.c4.back[0]",
-   "text": "只有一顆變差，先想到缺陷對上頻率。"
-  },
-  {
-   "path": "qc.card.c4.back[1]",
-   "text": "缺陷飄開了，T1 常會回來。"
-  },
-  {
-   "path": "qc.card.c4.back[2]",
-   "text": "先別急著換。"
+   "path": "qc.card.c4.defect[2]",
+   "text": "缺陷會飄，也可能自己走開。"
   },
   {
    "path": "qc.story.4-1[0]",
-   "text": "1972 年，安德森和同事提出："
+   "text": "它不回我了。你快來看。"
   },
   {
-   "path": "qc.story.4-1[1]",
-   "text": "玻璃在極低溫的怪熱，來自會穿隧的小東西。"
+   "path": "qc.story.4-1[1].show.name",
+   "text": "維修單"
+  },
+  {
+   "path": "qc.story.4-1[1].show.lines[0]",
+   "text": "推 1,000 次，等 100 μs，看剩幾次。"
+  },
+  {
+   "path": "qc.story.4-1[1].show.lines[1]",
+   "text": "昨天：三顆都剩 368 次。"
+  },
+  {
+   "path": "qc.story.4-1[1].show.lines[2]",
+   "text": "今天：1 號剩 135 次。"
+  },
+  {
+   "path": "qc.story.4-1[1].show.lines[3]",
+   "text": "處理：1 號壞了，換掉。"
+  },
+  {
+   "path": "qc.story.4-1[1].show.label",
+   "text": "看完了"
   },
   {
    "path": "qc.story.4-1[2]",
-   "text": "同一年，菲利普斯也獨立提出。"
+   "text": "不用換啦。"
   },
   {
    "path": "qc.story.4-1[3]",
-   "text": "2004 到 2005 年，有人發現："
+   "text": "2 號、3 號也掉了。"
   },
   {
    "path": "qc.story.4-1[4]",
-   "text": "同類的小東西，也會偷量子位元的能量。"
+   "text": "真的。"
   },
   {
-   "path": "qc.story.4-1[5]",
-   "text": "玻璃裡有小偷？聽起來像推理小說。"
+   "path": "qc.story.4-1[5].me[0].t",
+   "text": "我自己量量看。"
   },
   {
-   "path": "qc.story.4-1[6]",
-   "text": "玻璃裡的小東西，晶片上也有嗎？"
+   "path": "qc.story.4-1[5].me[0].do[0]",
+   "text": "不用那麼認真吧。"
   },
   {
-   "path": "qc.story.4-2[0]",
-   "text": "計時鈕：推到 1 後，等多久再量。"
+   "path": "qc.story.4-1[5].me[1].t",
+   "text": "那三顆都要換？"
   },
   {
-   "path": "qc.story.4-2[1]",
-   "text": "你的那顆。你調的頻率還記得吧。"
+   "path": "qc.story.4-1[5].me[1].do[0]",
+   "text": "一顆都不要換！"
   },
   {
-   "path": "qc.story.4-2[2].pick.q",
-   "text": "留在 1 的比例，會怎麼隨時間變？"
+   "path": "qc.story.4-1[5].me[1].do[1]",
+   "text": "我是說，很貴。"
   },
   {
-   "path": "qc.story.4-2[2].pick.opts[0]",
-   "text": "直線往下"
+   "path": "qc.story.4-2[0].bench.text",
+   "text": "推到 1，放著等，看還剩幾次是 1。"
   },
   {
-   "path": "qc.story.4-2[2].pick.opts[1]",
-   "text": "撐到某個時間一次掉光"
+   "path": "qc.story.4-2[0].bench.small",
+   "text": "每次都從 1,000 次開始。"
   },
   {
-   "path": "qc.story.4-2[2].pick.opts[2]",
-   "text": "越掉越慢"
+   "path": "qc.story.4-2[0].bench.tell[0][0]",
+   "text": "你根本沒讓它等。"
   },
   {
-   "path": "qc.story.4-2[3].bench.name",
-   "text": "1 號"
+   "path": "qc.story.4-2[0].bench.tell[1][0]",
+   "text": "掉了六成多。這樣也叫沒事？"
   },
   {
-   "path": "qc.story.4-2[3].bench.text",
-   "text": "換不同的時間，跑四個點以上。"
+   "path": "qc.story.4-2[0].bench.tell[2][0]",
+   "text": "還有 {left} 次在。憑什麼？"
   },
   {
-   "path": "qc.story.4-2[3].bench.say",
-   "text": "等很久了，還有一些在 1？"
+   "path": "qc.story.4-2[0].bench.hint[0]",
+   "text": "單子寫的是等 100 μs。2 號、3 號也等 100 看看。"
   },
   {
-   "path": "qc.story.4-2[5].ok[0]",
-   "text": "又讓你猜到。無聊。"
+   "path": "qc.story.4-2[0].bench.hint[1]",
+   "text": "貓：2 號再放久一點，放 200，會怎樣？"
   },
   {
-   "path": "qc.story.4-2[5].expiry[0]",
-   "text": "我也以為有到期日。沒有。"
+   "path": "qc.story.4-2[1].catch.claim",
+   "text": "2 號、3 號也掉了。真的。"
   },
   {
-   "path": "qc.story.4-2[5].line[0]",
-   "text": "直線？看點，越來越平。"
+   "path": "qc.story.4-2[1].catch.re.ok[0]",
+   "text": "要是只有它壞，單子就會簽下去。"
+  },
+  {
+   "path": "qc.story.4-2[1].catch.re.ok[1]",
+   "text": "換了，就不是它了。"
+  },
+  {
+   "path": "qc.story.4-2[1].catch.re.other[0]",
+   "text": "這張跟單子等得不一樣久吧。"
+  },
+  {
+   "path": "qc.story.4-2[1].catch.re.c4.1[0]",
+   "text": "這是 1 號。我說的是 2 號、3 號。"
+  },
+  {
+   "path": "qc.story.4-2[2].me[0].t",
+   "text": "你在替它擋？"
+  },
+  {
+   "path": "qc.story.4-2[2].me[0].do[0]",
+   "text": "沒有。我怕搬東西。"
+  },
+  {
+   "path": "qc.story.4-2[2].me[1].t",
+   "text": "那就查出是誰害的。"
+  },
+  {
+   "path": "qc.story.4-2[2].me[1].do[0]",
+   "text": "你查。我幫你看門。"
   },
   {
    "path": "qc.story.4-3[0]",
-   "text": "序章的鐵盒。你押：「{c0.capsule}」。"
+   "text": "撐過 200 的那些，一定特別強壯。"
   },
   {
    "path": "qc.story.4-3[1]",
-   "text": "這顆是模擬的：平均 530 微秒掉回 0。"
+   "text": "我跑了一萬次，撐過的有 1,350 個。"
   },
   {
-   "path": "qc.story.4-3[2].bench.name",
-   "text": "模擬"
+   "path": "qc.story.4-3[2]",
+   "text": "再等 100，還剩幾個？我要準備飯。"
   },
   {
-   "path": "qc.story.4-3[2].bench.text",
-   "text": "等滿 530 微秒，再量。"
+   "path": "qc.story.4-3[3].pick.ctx0",
+   "text": "2 號剛剛的數字：等 100 剩 368，等 200 剩 135。"
   },
   {
-   "path": "qc.story.4-3[2].bench.say",
-   "text": "還剩約 37%。沒有全掉光。"
+   "path": "qc.story.4-3[3].pick.q",
+   "text": "1,350 個都撐過 200 了。再等 100 μs，剩幾個？"
   },
   {
-   "path": "qc.story.4-3[4].ok[0]",
-   "text": "三分之一？你早就知道。"
+   "path": "qc.story.4-3[3].pick.opts[0]",
+   "text": "1,350 個都還在"
   },
   {
-   "path": "qc.story.4-3[4].other[0]",
-   "text": "你跟我，都押錯了。"
+   "path": "qc.story.4-3[3].pick.opts[1]",
+   "text": "大概 900 個"
   },
   {
-   "path": "qc.story.4-3[6].bench.name",
-   "text": "1 號"
+   "path": "qc.story.4-3[3].pick.opts[2]",
+   "text": "大概 500 個"
   },
   {
-   "path": "qc.story.4-3[6].bench.text",
-   "text": "找出剩 37% 的時間。"
+   "path": "qc.story.4-3[3].pick.opts[3]",
+   "text": "一個都不剩"
   },
   {
-   "path": "qc.story.4-3[6].bench.say",
-   "text": "100 左右。你讀圖比我快。"
+   "path": "qc.story.4-3[3].pick.lock",
+   "text": "叫貓煮飯"
+  },
+  {
+   "path": "qc.story.4-3[3].pick.re.ok[0]",
+   "text": "一碗都沒浪費。你去開餐廳吧。"
+  },
+  {
+   "path": "qc.story.4-3[3].pick.re.strong[0]",
+   "text": "飯煮太多了。"
+  },
+  {
+   "path": "qc.story.4-3[3].pick.re.strong[1]",
+   "text": "說好的強壯呢？"
+  },
+  {
+   "path": "qc.story.4-3[3].pick.re.high[0]",
+   "text": "飯煮太多了。你要幫忙吃。"
+  },
+  {
+   "path": "qc.story.4-3[3].pick.re.dead[0]",
+   "text": "還有五百個在等飯吃。"
+  },
+  {
+   "path": "qc.story.4-3[3].pick.demo[0]",
+   "text": "1,000 剩 368，368 剩 135。"
+  },
+  {
+   "path": "qc.story.4-3[3].pick.demo[1]",
+   "text": "每等 100，都剩三成七。"
+  },
+  {
+   "path": "qc.story.4-3[3].pick.demo[2]",
+   "text": "撐過的也一樣。1,350 剩 500。"
+  },
+  {
+   "path": "qc.story.4-3[4]",
+   "text": "那我懂。三萬多天，我也沒老。"
+  },
+  {
+   "path": "qc.story.4-3[5].me[0].t",
+   "text": "你數過？"
+  },
+  {
+   "path": "qc.story.4-3[5].me[0].do[0]",
+   "text": "睡不著才數的。"
+  },
+  {
+   "path": "qc.story.4-3[5].me[1].t",
+   "text": "睡著的那份，也會數？"
+  },
+  {
+   "path": "qc.story.4-3[5].me[1].do[0]",
+   "text": "你今天話很多。"
+  },
+  {
+   "path": "qc.story.4-3[6].keep.t",
+   "text": "「三萬多天。睡不著才數的。」"
   },
   {
    "path": "qc.story.4-4[0]",
-   "text": "撐過 100 微秒的，一定快不行了吧。"
+   "text": "2 號沒事。那 1 號惹到誰了？"
   },
   {
-   "path": "qc.story.4-4[1].pick.ctx0",
-   "text": "1 號的 T1 是 100 微秒。"
+   "path": "qc.story.4-4[1].menu.q",
+   "text": "先查誰？"
   },
   {
-   "path": "qc.story.4-4[1].pick.q",
-   "text": "撐過 100 微秒的，再等 100 微秒，還在的機會？"
+   "path": "qc.story.4-4[1].menu.items[0].t",
+   "text": "冷凍機的溫度"
   },
   {
-   "path": "qc.story.4-4[1].pick.opts[0]",
-   "text": "約 0%"
+   "path": "qc.story.4-4[1].menu.items[0].do[0].show.name",
+   "text": "整晚的溫度紀錄"
   },
   {
-   "path": "qc.story.4-4[1].pick.opts[1]",
-   "text": "約 14%"
+   "path": "qc.story.4-4[1].menu.items[0].do[0].show.lines[0]",
+   "text": "昨天和今天，兩條線疊在一起。"
   },
   {
-   "path": "qc.story.4-4[1].pick.opts[2]",
-   "text": "約 37%"
+   "path": "qc.story.4-4[1].menu.items[0].do[0].show.lines[1]",
+   "text": "整晚都是平的。"
   },
   {
-   "path": "qc.story.4-4[2].bench.text",
-   "text": "只留下撐過 100 微秒的，再等一段。"
+   "path": "qc.story.4-4[1].menu.items[0].do[0].show.label",
+   "text": "記下來"
   },
   {
-   "path": "qc.story.4-4[5].ok[0]",
-   "text": "哼。你連這個都想到。"
+   "path": "qc.story.4-4[1].menu.items[1].t",
+   "text": "貓，你昨晚在哪？"
   },
   {
-   "path": "qc.story.4-4[5].total[0]",
-   "text": "那是從頭算兩段。撐過的重新算。"
+   "path": "qc.story.4-4[1].menu.items[1].do[0]",
+   "text": "你先懷疑我。"
   },
   {
-   "path": "qc.story.4-4[5].expiry[0]",
-   "text": "我也以為快到期了。它不會。"
+   "path": "qc.story.4-4[1].menu.items[1].do[1].me[0].t",
+   "text": "溫度根本沒動，不是你啦。"
   },
   {
-   "path": "qc.story.4-4[6]",
-   "text": "它不會老。每段都在重新擲骰子。"
+   "path": "qc.story.4-4[1].menu.items[1].do[1].me[0].do[0]",
+   "text": "算你有良心。"
+  },
+  {
+   "path": "qc.story.4-4[1].menu.items[1].do[1].me[1].t",
+   "text": "你有前科。"
+  },
+  {
+   "path": "qc.story.4-4[1].menu.items[1].do[1].me[1].do[0]",
+   "text": "我 10 瓦欸。"
+  },
+  {
+   "path": "qc.story.4-4[1].menu.items[1].do[1].me[1].do[1]",
+   "text": "我進去過，那條線會是平的？"
+  },
+  {
+   "path": "qc.story.4-4[1].menu.items[2].t",
+   "text": "1972 那扇窗"
+  },
+  {
+   "path": "qc.story.4-4[1].menu.items[2].do[1]",
+   "text": "玻璃裡，有會自己跳的小缺陷。"
+  },
+  {
+   "path": "qc.story.4-4[1].menu.items[2].do[2]",
+   "text": "後來在晶片上也找到了。"
+  },
+  {
+   "path": "qc.story.4-4[1].menu.items[2].do[3]",
+   "text": "各有各的頻率，還會慢慢飄。"
+  },
+  {
+   "path": "qc.story.4-4[1].menu.items[3].t",
+   "text": "1 號旁邊那顆「音高」鈕"
+  },
+  {
+   "path": "qc.story.4-4[1].menu.items[3].do[0].bench.small",
+   "text": "這台可以微調頻率。挪了，微波也要跟著改。"
+  },
+  {
+   "path": "qc.story.4-4[1].menu.items[3].do[0].bench.tell[0][0]",
+   "text": "你動了什麼？它活了。"
+  },
+  {
+   "path": "qc.story.4-4[1].menu.items[3].do[0].bench.tell[1][0]",
+   "text": "好一點點。這算嗎？"
+  },
+  {
+   "path": "qc.story.4-4[1].menu.items[3].do[0].bench.hint[0]",
+   "text": "貓趴在鈕上：「這顆鈕好溫暖。」"
+  },
+  {
+   "path": "qc.story.4-4[1].menu.done",
+   "text": "我知道是誰了"
+  },
+  {
+   "path": "qc.story.4-4[2].phrase.q",
+   "text": "重寫這張維修單。"
+  },
+  {
+   "path": "qc.story.4-4[2].phrase.line",
+   "text": "1 號的能量，被[a]接走。只有它，因為[b]。今晚[c]。"
+  },
+  {
+   "path": "qc.story.4-4[2].phrase.slots.a[0]",
+   "text": "冷凍機的熱"
+  },
+  {
+   "path": "qc.story.4-4[2].phrase.slots.a[1]",
+   "text": "貓"
+  },
+  {
+   "path": "qc.story.4-4[2].phrase.slots.a[2]",
+   "text": "晶片上的小缺陷"
+  },
+  {
+   "path": "qc.story.4-4[2].phrase.slots.b[0]",
+   "text": "最常被推"
+  },
+  {
+   "path": "qc.story.4-4[2].phrase.slots.b[1]",
+   "text": "頻率剛好對上"
+  },
+  {
+   "path": "qc.story.4-4[2].phrase.slots.b[2]",
+   "text": "住最底下"
+  },
+  {
+   "path": "qc.story.4-4[2].phrase.lock",
+   "text": "簽名"
+  },
+  {
+   "path": "qc.story.4-4[2].phrase.re.ok[0]",
+   "text": "它回來了。"
+  },
+  {
+   "path": "qc.story.4-4[2].phrase.re.ok[1]",
+   "text": "你簽的名字好醜。我收著。"
+  },
+  {
+   "path": "qc.story.4-4[2].phrase.re.swap[0]",
+   "text": "換它，得整台回溫。"
+  },
+  {
+   "path": "qc.story.4-4[2].phrase.re.swap[1]",
+   "text": "而且換回來的，就不是它了。"
+  },
+  {
+   "path": "qc.story.4-4[2].phrase.re.why[0]",
+   "text": "好是好了。"
+  },
+  {
+   "path": "qc.story.4-4[2].phrase.re.why[1]",
+   "text": "可是你寫的原因，2 號也有。"
+  },
+  {
+   "path": "qc.story.4-4[2].phrase.re.why[2]",
+   "text": "它沒事欸。"
+  },
+  {
+   "path": "qc.story.4-4[2].phrase.demo[0]",
+   "text": "你挪頻率的時候，它住的地方沒動。"
+  },
+  {
+   "path": "qc.story.4-4[2].phrase.demo[1]",
+   "text": "推的次數也沒變，它卻好了。"
   },
   {
    "path": "qc.story.4-5[0]",
-   "text": "第 2 天早上，1 號出了怪事。"
+   "text": "那要是三顆一起變差呢？"
   },
   {
-   "path": "qc.story.4-5[1]",
-   "text": "溫度正常，線也正常。2 號照舊。"
+   "path": "qc.story.4-5[1].me.opts[0].t",
+   "text": "三顆都挪頻率。"
   },
   {
-   "path": "qc.story.4-5[2]",
-   "text": "我說了吧，它壞了。"
+   "path": "qc.story.4-5[1].me.opts[0].do[0]",
+   "text": "三顆都挪了，三顆都沒好。"
   },
   {
-   "path": "qc.story.4-5[4].pick.q",
-   "text": "哪一天，1 號的 T1 比較短？"
+   "path": "qc.story.4-5[1].me.opts[0].do[1]",
+   "text": "我去看溫度。"
   },
   {
-   "path": "qc.story.4-5[4].pick.opts[0]",
-   "text": "第 1 天"
+   "path": "qc.story.4-5[1].me.opts[1].t",
+   "text": "先看溫度和線。"
   },
   {
-   "path": "qc.story.4-5[4].pick.opts[1]",
-   "text": "第 2 天"
-  },
-  {
-   "path": "qc.story.4-5[4].pick.opts[2]",
-   "text": "兩天一樣"
-  },
-  {
-   "path": "qc.story.4-5[5].bench.name",
-   "text": "1 號"
-  },
-  {
-   "path": "qc.story.4-5[5].bench.text",
-   "text": "兩天都量一次，等 100 微秒。"
-  },
-  {
-   "path": "qc.story.4-5[7].ok[0]",
-   "text": "哼。你比我懂小偷。"
-  },
-  {
-   "path": "qc.story.4-5[7].other[0]",
-   "text": "看哪天小點落在線上。"
-  },
-  {
-   "path": "qc.story.4-5[8]",
-   "text": "2 號的頻率沒對上，所以沒事。"
-  },
-  {
-   "path": "qc.story.4-5[9]",
-   "text": "原來小偷也要對頻率。"
-  },
-  {
-   "path": "qc.story.4-6[0]",
-   "text": "維修單寫著：「第 2 天壞了，換掉。」"
-  },
-  {
-   "path": "qc.story.4-6[1].cat.say[0]",
-   "text": "別換。第 3 天會回來。"
-  },
-  {
-   "path": "qc.story.4-6[1].cat.conds[0]",
-   "text": "選第 3 天"
-  },
-  {
-   "path": "qc.story.4-6[1].cat.conds[1]",
-   "text": "等 100 微秒"
-  },
-  {
-   "path": "qc.story.4-6[1].cat.bet",
-   "text": "第 3 天等 100 微秒，還剩三成以上。"
-  },
-  {
-   "path": "qc.story.4-6[1].cat.predict.pick.q",
-   "text": "第 3 天等 100 微秒。你信誰？"
-  },
-  {
-   "path": "qc.story.4-6[1].cat.predict.pick.opts[0]",
-   "text": "貓：回來了，剩約 37%"
-  },
-  {
-   "path": "qc.story.4-6[1].cat.predict.pick.opts[1]",
-   "text": "維修單：壞了，剩約 14%"
-  },
-  {
-   "path": "qc.story.4-6[1].cat.predict.pick.opts[2]",
-   "text": "都不信：更糟，不到 5%"
-  },
-  {
-   "path": "qc.story.4-6[1].cat.bench.name",
-   "text": "1 號"
-  },
-  {
-   "path": "qc.story.4-6[1].cat.win[0]",
-   "text": "這次我對。你教的。"
-  },
-  {
-   "path": "qc.story.4-6[1].cat.tip",
-   "text": "點第 3 天，等待時間調到 100 微秒，再量。"
-  },
-  {
-   "path": "qc.story.4-6[4]",
-   "text": "單子我撕了。1 號留著。"
+   "path": "qc.story.4-5[1].me.opts[1].do[0]",
+   "text": "嗯。整棟停電，不會先怪燈泡。"
   },
   {
    "path": "qc.story.c4-door.q[0]",
-   "text": "抄三份，壞一份也不怕？"
+   "text": "它明明還沒定，三份卻都寫 1。"
+  },
+  {
+   "path": "qc.story.c4-door.q[1]",
+   "text": "貓抄的時候，做了什麼？"
   },
   {
    "path": "qc.story.c4-door.steps[0]",
-   "text": "抄作業誰不會。這題我來。"
+   "text": "它好了。有人推它一下，沒寫推多少。"
+  },
+  {
+   "path": "qc.story.c4-door.steps[1]",
+   "text": "我抄了三份留著。你看。"
   },
   {
    "path": "qc.story.c4-door.bye[0]",
-   "text": "去吧。這裡什麼都不會少。"
+   "text": "你去忙。我再數一次。"
   },
   {
    "path": "qc.c5.name",
-   "text": "不能抄"
+   "text": "換你騙貓"
   },
   {
    "path": "qc.c5.odd",
-   "text": "加了更多備份，錯得更兇。"
+   "text": "貓只看兩盞燈，就知道你偷翻了哪一顆。"
   },
   {
-   "path": "qc.card.c5.peek.name",
-   "text": "不能偷看"
+   "path": "qc.card.c5.noread.name",
+   "text": "只問一不一致"
   },
   {
-   "path": "qc.card.c5.peek[0]",
-   "text": "一讀，疊加就毀。"
+   "path": "qc.card.c5.noread[0]",
+   "text": "這樣守的時候，讀一顆就全落定。"
   },
   {
-   "path": "qc.card.c5.peek[1]",
-   "text": "要抓錯，只能問一不一致。"
-  },
-  {
-   "path": "qc.card.c5.compare.name",
-   "text": "比一致"
-  },
-  {
-   "path": "qc.card.c5.compare[0]",
-   "text": "不讀資料，只問兩顆一不一致。"
-  },
-  {
-   "path": "qc.card.c5.compare[1]",
-   "text": "回報一致或不一致，疊加還在。"
-  },
-  {
-   "path": "qc.card.c5.tied.name",
-   "text": "糾纏"
-  },
-  {
-   "path": "qc.card.c5.tied[0]",
-   "text": "這三顆綁在一起。"
-  },
-  {
-   "path": "qc.card.c5.tied[1]",
-   "text": "讀一顆，三顆都落定。"
-  },
-  {
-   "path": "qc.card.c5.tied[2]",
-   "text": "這叫糾纏。"
+   "path": "qc.card.c5.noread[1]",
+   "text": "只問一不一致，沒讀出誰是 0、誰是 1。"
   },
   {
    "path": "qc.card.c5.gate.name",
@@ -1906,295 +2366,343 @@
   },
   {
    "path": "qc.card.c5.gate[0]",
-   "text": "碼距：最少要錯幾顆，檢查才看不出來。"
+   "text": "每顆錯得夠少，加人才越守越好。"
   },
   {
    "path": "qc.card.c5.gate[1]",
-   "text": "碼距越大，用的顆數越多。"
+   "text": "這條線叫門檻，這裡約 1%。"
   },
   {
    "path": "qc.card.c5.gate[2]",
-   "text": "門檻比的是每顆的錯誤率，這裡約 1%。"
-  },
-  {
-   "path": "qc.card.c5.gate[3]",
-   "text": "在門檻下面，碼距越大越好。"
-  },
-  {
-   "path": "qc.card.c5.gate[4]",
-   "text": "在門檻上面，越大越糟。"
+   "text": "超過門檻，加越多越糟。"
   },
   {
    "path": "qc.story.5-1[0]",
-   "text": "1952 年，馮紐曼在講座裡說："
+   "text": "三份都寫 1，整整齊齊。"
   },
   {
    "path": "qc.story.5-1[1]",
-   "text": "每個零件錯得夠少，多數決就能算得可靠。"
+   "text": "可是抄之前，它明明還沒定。"
   },
   {
-   "path": "qc.story.5-1[2]",
-   "text": "抄三份，投票，少數服從多數。簡單。"
+   "path": "qc.story.5-1[2].me[0].t",
+   "text": "你是不是先看了一眼？"
+  },
+  {
+   "path": "qc.story.5-1[2].me[0].do[0]",
+   "text": "不看怎麼抄？"
+  },
+  {
+   "path": "qc.story.5-1[2].me[1].t",
+   "text": "三份都一樣，不是很好？"
+  },
+  {
+   "path": "qc.story.5-1[2].me[1].do[0]",
+   "text": "我看了一眼才抄的。哪裡怪怪的。"
   },
   {
    "path": "qc.story.5-1[3]",
-   "text": "搬到量子位元，行嗎？"
+   "text": "未知的量子狀態，不看也抄不了。"
   },
   {
-   "path": "qc.story.5-2[0]",
-   "text": "1982 年，有人證明：未知的量子狀態不能複製。"
+   "path": "qc.story.5-1[4]",
+   "text": "1982 年有人證明了。"
   },
   {
-   "path": "qc.story.5-2[1]",
-   "text": "不能抄？那先讀出來，壞的改回去。"
+   "path": "qc.story.5-1[5]",
+   "text": "那不抄了。找三顆，一起守一份。"
   },
   {
-   "path": "qc.story.5-2[2].pick.q",
-   "text": "每幾步把資料全量一遍，壞的改回來，行嗎？"
+   "path": "qc.story.5-1[6]",
+   "text": "誰翻了，我看燈就知道。"
   },
   {
-   "path": "qc.story.5-2[2].pick.opts[0]",
-   "text": "行"
+   "path": "qc.story.5-1[7].me[0].t",
+   "text": "怎麼可能。"
   },
   {
-   "path": "qc.story.5-2[2].pick.opts[1]",
-   "text": "不行，會量壞"
+   "path": "qc.story.5-1[7].me[0].do[0]",
+   "text": "不信？你偷翻，我來抓。"
   },
   {
-   "path": "qc.story.5-2[2].pick.opts[2]",
-   "text": "不行，疊加會毀掉"
+   "path": "qc.story.5-1[7].me[1].t",
+   "text": "那我偷翻，你別看。"
   },
   {
-   "path": "qc.story.5-2[3].bench.read",
-   "text": "直接讀第 1 顆"
+   "path": "qc.story.5-1[7].me[1].do[0]",
+   "text": "我閉眼睛了。"
   },
   {
-   "path": "qc.story.5-2[3].bench.say",
-   "text": "你教過我，量完就落定。"
+   "path": "qc.story.5-2[0].bench.text",
+   "text": "先讓貓猜中一次，再騙倒它一次。"
   },
   {
-   "path": "qc.story.5-2[5].ok[0]",
-   "text": "你又知道了。"
+   "path": "qc.story.5-2[0].bench.small",
+   "text": "兩盞燈，只說隔壁兩顆一不一致。還有別種錯，這三顆抓不到。"
   },
   {
-   "path": "qc.story.5-2[5].harmless[0]",
-   "text": "檢查一下會壞？會。"
+   "path": "qc.story.5-2[0].bench.tell[0][0]",
+   "text": "第 {g} 顆。下一題。"
   },
   {
-   "path": "qc.story.5-2[5].wear[0]",
-   "text": "不會量壞。是疊加沒了。"
+   "path": "qc.story.5-2[0].bench.tell[1][0]",
+   "text": "第 {g} 顆！……咦，怎麼全反了？"
   },
   {
-   "path": "qc.story.5-2[9].bench.text",
-   "text": "有一顆偷偷翻了。找對三次。"
+   "path": "qc.story.5-2[0].bench.tell[2][0]",
+   "text": "都一致。沒事，我睡了。"
   },
   {
-   "path": "qc.story.5-2[9].bench.say",
-   "text": "兩盞燈一夾，就抓到了。"
+   "path": "qc.story.5-2[0].bench.tell[3][0]",
+   "text": "都一致。你根本沒翻。"
   },
   {
-   "path": "qc.story.5-3[0].cat.say[0]",
-   "text": "剛剛只讀一顆。我讀三顆，再投票。"
+   "path": "qc.story.5-2[0].bench.hint[0]",
+   "text": "貓：一顆我抓得到。你敢不敢多翻？"
   },
   {
-   "path": "qc.story.5-3[0].cat.conds[0]",
-   "text": "三顆都直接讀"
+   "path": "qc.story.5-3[0]",
+   "text": "換你值班。有一顆翻了。"
   },
   {
-   "path": "qc.story.5-3[0].cat.bet",
-   "text": "保護的狀態還在。"
+   "path": "qc.story.5-3[1]",
+   "text": "要怎麼看，隨便你。"
   },
   {
-   "path": "qc.story.5-3[0].cat.predict.pick.q",
-   "text": "照貓的條件做，保護的狀態會怎樣？"
+   "path": "qc.story.5-3[2].bench.text",
+   "text": "讀的、比的，都試一次。"
   },
   {
-   "path": "qc.story.5-3[0].cat.predict.pick.opts[0]",
-   "text": "還在，投票能救回來"
+   "path": "qc.story.5-3[2].bench.tell[0][0]",
+   "text": "你看了一眼，三顆都落定了。"
   },
   {
-   "path": "qc.story.5-3[0].cat.predict.pick.opts[1]",
-   "text": "還在，只是要多讀幾次"
+   "path": "qc.story.5-3[2].bench.tell[1][0]",
+   "text": "你又沒看，怎麼知道是它？"
   },
   {
-   "path": "qc.story.5-3[0].cat.predict.pick.opts[2]",
-   "text": "只毀掉翻錯的那顆"
+   "path": "qc.story.5-3[2].bench.hint",
+   "text": "兩盞燈都問過，再看哪一顆夾在中間。"
   },
   {
-   "path": "qc.story.5-3[0].cat.predict.pick.opts[3]",
-   "text": "三顆都毀了，投票也沒用"
+   "path": "qc.story.5-3[3]",
+   "text": "今晚換我值班。"
   },
   {
-   "path": "qc.story.5-3[0].cat.bench.read",
-   "text": "三顆都直接讀，再投票"
+   "path": "qc.story.5-3[4]",
+   "text": "不准我碰的，你先貼封條。"
   },
   {
-   "path": "qc.story.5-3[0].cat.win[0]",
-   "text": "好啦。抄不了，也偷看不得。"
+   "path": "qc.story.5-3[5].seal.small",
+   "text": "今晚只會翻，一次最多翻一顆。"
   },
   {
-   "path": "qc.story.5-3[0].cat.tip",
-   "text": "按下面那顆直接讀的鈕。"
+   "path": "qc.story.5-3[5].seal.lock",
+   "text": "晚安"
+  },
+  {
+   "path": "qc.story.5-3[5].seal.re.read[0]",
+   "text": "隔天早上，三顆都落定了。"
+  },
+  {
+   "path": "qc.story.5-3[5].seal.re.read[1]",
+   "text": "我只看了第 {k} 顆。就一眼。"
+  },
+  {
+   "path": "qc.story.5-3[5].seal.re.read[2]",
+   "text": "那顆又沒貼。"
+  },
+  {
+   "path": "qc.story.5-3[5].seal.re.blind[0]",
+   "text": "隔天早上，有一顆還是翻的。"
+  },
+  {
+   "path": "qc.story.5-3[5].seal.re.blind[1]",
+   "text": "你把我的眼睛也封了。"
+  },
+  {
+   "path": "qc.story.5-3[5].seal.re.ok[0]",
+   "text": "隔天早上，那份還在。翻掉的也改好了。"
+  },
+  {
+   "path": "qc.story.5-3[5].seal.re.ok[1]",
+   "text": "我盯著兩盞燈一整晚。好無聊。"
+  },
+  {
+   "path": "qc.story.5-3[5].seal.demo[0]",
+   "text": "能讀的，全部貼起來。"
+  },
+  {
+   "path": "qc.story.5-3[5].seal.demo[1]",
+   "text": "比一不一致的留給我，這樣就好。"
   },
   {
    "path": "qc.story.5-4[0]",
-   "text": "三顆不夠就用更多顆。人多好辦事。"
+   "text": "三顆不夠，我多找幾顆來守。"
   },
   {
-   "path": "qc.story.5-4[1].pick.ctx0",
-   "text": "碼距越大，用越多顆一起守一份資料。現在每顆的錯誤率是 1.5%。"
+   "path": "qc.story.5-4[1]",
+   "text": "換一種守法，別種錯也抓得到。"
   },
   {
-   "path": "qc.story.5-4[1].pick.q",
-   "text": "碼距從 3 加到 7，錯誤率會？"
+   "path": "qc.story.5-4[2]",
+   "text": "碼距越大，顆數越多。要錯更多顆，才瞞得過。"
   },
   {
-   "path": "qc.story.5-4[1].pick.opts[0]",
-   "text": "變小"
+   "path": "qc.story.5-4[3]",
+   "text": "我在寫守則。加人到底有沒有用？"
   },
   {
-   "path": "qc.story.5-4[1].pick.opts[1]",
-   "text": "不變"
+   "path": "qc.story.5-4[4].bench.small[0]",
+   "text": "長條越長，那份弄丟越多次。"
   },
   {
-   "path": "qc.story.5-4[1].pick.opts[2]",
-   "text": "變大"
+   "path": "qc.story.5-4[4].bench.small[1]",
+   "text": "長條的幅度是教學值。"
   },
   {
-   "path": "qc.story.5-4[4].ok[0]",
-   "text": "沒錯。加人反而添亂。"
+   "path": "qc.story.5-4[4].bench.text",
+   "text": "加人有用的、加人更糟的，各找一次。再找分界。"
   },
   {
-   "path": "qc.story.5-4[4].safer[0]",
-   "text": "我也以為人越多越安全。這次不是。"
+   "path": "qc.story.5-4[4].bench.tell[0][0]",
+   "text": "加人沒差？白請了。"
   },
   {
-   "path": "qc.story.5-4[4].flat[0]",
-   "text": "看長條，它在長。"
+   "path": "qc.story.5-4[4].bench.tell[1][0]",
+   "text": "看，人多好辦事。"
   },
   {
-   "path": "qc.story.5-4[6].pick.ctx0",
-   "text": "每顆的錯誤率，降到 0.5%。"
+   "path": "qc.story.5-4[4].bench.tell[2][0]",
+   "text": "越幫越忙。你們先回去。"
   },
   {
-   "path": "qc.story.5-4[6].pick.q",
-   "text": "碼距從 3 加到 7，錯誤率會？"
+   "path": "qc.story.5-4[4].bench.hint",
+   "text": "中間那格，跑過了嗎？"
   },
   {
-   "path": "qc.story.5-4[6].pick.opts[0]",
-   "text": "變小"
+   "path": "qc.story.5-4[5]",
+   "text": "每顆錯在多少以內，才准我加人？"
   },
   {
-   "path": "qc.story.5-4[6].pick.opts[1]",
-   "text": "不變"
+   "path": "qc.story.5-4[6].slide.q",
+   "text": "每顆錯在幾 % 以內，才准加人？"
   },
   {
-   "path": "qc.story.5-4[6].pick.opts[2]",
-   "text": "變大"
+   "path": "qc.story.5-4[6].slide.unit",
+   "text": "%"
   },
   {
-   "path": "qc.story.5-4[7].bench.text",
-   "text": "把每顆的錯誤率調到 0.5%，再跑一次。"
+   "path": "qc.story.5-4[6].slide.lock",
+   "text": "寫進守則"
   },
   {
-   "path": "qc.story.5-4[7].bench.say",
-   "text": "每一顆先做好，加人才有用。"
+   "path": "qc.story.5-4[6].slide.re.ok[0]",
+   "text": "兩晚都對。這條留著。"
   },
   {
-   "path": "qc.story.5-4[9].ok[0]",
-   "text": "你早就看懂門檻了。"
+   "path": "qc.story.5-4[6].slide.re.low[0]",
+   "text": "第一晚明明可以加人。"
   },
   {
-   "path": "qc.story.5-4[9].other[0]",
-   "text": "0.5% 在門檻下面，所以越加越準。"
+   "path": "qc.story.5-4[6].slide.re.low[1]",
+   "text": "我一個守到天亮。"
   },
   {
-   "path": "qc.story.5-4[10]",
-   "text": "1990 年代後期，好幾組人證明："
+   "path": "qc.story.5-4[6].slide.re.high[0]",
+   "text": "第二晚我照加了。"
   },
   {
-   "path": "qc.story.5-4[11]",
-   "text": "每步錯誤率夠低，量子計算也能越做越準。"
+   "path": "qc.story.5-4[6].slide.re.high[1]",
+   "text": "越加越亂。腳都沒地方放。"
   },
   {
-   "path": "qc.story.5-4[12]",
-   "text": "2024 年，表面碼第一次跨過門檻。"
+   "path": "qc.story.5-4[6].slide.demo[0]",
+   "text": "1% 的時候，加多少都一樣。"
   },
   {
-   "path": "qc.story.5-4[13]",
-   "text": "開場你選了「{c0.door}」。我記著。"
+   "path": "qc.story.5-4[6].slide.demo[1]",
+   "text": "那條線就在那裡嘛。"
   },
   {
-   "path": "qc.story.5-4[14]",
-   "text": "量一下就落定，讀出來也不是原樣。"
+   "path": "qc.story.5-4[8]",
+   "text": "零件要錯得夠少，多數決才可靠。"
   },
   {
-   "path": "qc.story.5-4[15]",
-   "text": "那開之前到底定了沒？到最後一扇門再算。"
+   "path": "qc.story.5-4[9]",
+   "text": "馮紐曼 1952 年講過這件事。"
+  },
+  {
+   "path": "qc.story.5-5[0].show.name",
+   "text": "案件簿"
+  },
+  {
+   "path": "qc.story.5-5[0].show.lines[0]",
+   "text": "讀任何一顆，三顆都落定。"
+  },
+  {
+   "path": "qc.story.5-5[0].show.lines[1]",
+   "text": "證物一：「沒人在。真的。」"
+  },
+  {
+   "path": "qc.story.5-5[0].show.label",
+   "text": "看看貓"
+  },
+  {
+   "path": "qc.story.5-5[1]",
+   "text": "貓的爪子，停在「讀第 1 顆」上面。"
+  },
+  {
+   "path": "qc.story.5-5[2]",
+   "text": "我只是想看一眼。"
+  },
+  {
+   "path": "qc.story.5-5[3]",
+   "text": "看它是不是真的還沒定。"
+  },
+  {
+   "path": "qc.story.5-5[4].me.opts[0].t",
+   "text": "欸，你那第一張紙條……"
+  },
+  {
+   "path": "qc.story.5-5[4].me.opts[0].do[0]",
+   "text": "貓盯著第一張紙條，沒說話。"
+  },
+  {
+   "path": "qc.story.5-5[4].me.opts[1].t",
+   "text": "忍一下，快到底了。"
+  },
+  {
+   "path": "qc.story.5-5[4].me.opts[1].do[0]",
+   "text": "那你幫我看著它。"
   },
   {
    "path": "qc.story.c5-door.q[0]",
-   "text": "四個盒子藏一隻貓，要找幾次？"
+   "text": "最底下那顆，真的還沒定嗎？"
+  },
+  {
+   "path": "qc.story.c5-door.q[1]",
+   "text": "貓不敢自己去問。"
   },
   {
    "path": "qc.story.c5-door.steps[0]",
-   "text": "這題我熟。我負責躲。"
+   "text": "要是它的答案，也早就寫好呢？"
+  },
+  {
+   "path": "qc.story.c5-door.steps[1]",
+   "text": "跟我那盒一樣。"
   },
   {
    "path": "qc.story.c5-door.bye[0]",
-   "text": "去吧。這裡什麼都不會少。"
+   "text": "我在門口等你。我不先進去。"
   },
   {
    "path": "qc.c6.name",
-   "text": "四個盒子"
+   "text": "分真假"
   },
   {
    "path": "qc.c6.odd",
-   "text": "四個都放進疊加，還是找不到貓。"
-  },
-  {
-   "path": "qc.card.c6.pairs.name",
-   "text": "編號"
-  },
-  {
-   "path": "qc.card.c6.pairs[0]",
-   "text": "兩顆量子位元，有四個編號。"
-  },
-  {
-   "path": "qc.card.c6.pairs[1]",
-   "text": "每多一顆，要記的數字就多一倍。"
-  },
-  {
-   "path": "qc.card.c6.pairs[2]",
-   "text": "n 顆要 2ⁿ 個。"
-  },
-  {
-   "path": "qc.card.c6.raw.name",
-   "text": "直接量"
-  },
-  {
-   "path": "qc.card.c6.raw[0]",
-   "text": "疊加直接量，只隨機得到一個。"
-  },
-  {
-   "path": "qc.card.c6.raw[1]",
-   "text": "沒有安排，就沒有加速。"
-  },
-  {
-   "path": "qc.card.c6.turn.name",
-   "text": "轉一步"
-  },
-  {
-   "path": "qc.card.c6.turn[0]",
-   "text": "振幅有正有負。"
-  },
-  {
-   "path": "qc.card.c6.turn[1]",
-   "text": "標記：把貓那盒的振幅變號。"
-  },
-  {
-   "path": "qc.card.c6.turn[2]",
-   "text": "翻到平均另一邊：每條都對平均線翻過去。"
+   "text": "兩盒怎麼量都一樣，可是有一盒是貓寫的。"
   },
   {
    "path": "qc.card.c6.cancel.name",
@@ -2202,7 +2710,15 @@
   },
   {
    "path": "qc.card.c6.cancel[0]",
-   "text": "錯的振幅互相抵消，對的加強。"
+   "text": "直接量，只隨機得到一個。只標記也一樣。"
+  },
+  {
+   "path": "qc.card.c6.cancel[1]",
+   "text": "翻過以後，錯的互相抵消，對的才變大。"
+  },
+  {
+   "path": "qc.card.c6.cancel[2]",
+   "text": "所以，它沒有一次看到所有答案。"
   },
   {
    "path": "qc.card.c6.steps.name",
@@ -2214,375 +2730,647 @@
   },
   {
    "path": "qc.card.c6.steps[1]",
-   "text": "盒子很多時，最好約 0.785 × √N 步。"
-  },
-  {
-   "path": "qc.card.c6.steps[2]",
-   "text": "四個盒子，一步就到頂。"
-  },
-  {
-   "path": "qc.card.c6.gate.name",
-   "text": "選練：閘會出錯"
-  },
-  {
-   "path": "qc.card.c6.gate[0]",
-   "text": "每多一個步驟，就多一次出錯的機會。"
-  },
-  {
-   "path": "qc.card.c6.gate[1]",
-   "text": "每步 98% 做對（教學值）："
-  },
-  {
-   "path": "qc.card.c6.gate[2]",
-   "text": "10 步全對，約 82%。"
-  },
-  {
-   "path": "qc.card.c6.gate[3]",
-   "text": "100 步全對，只剩約 13%。"
+   "text": "號碼越多，要轉越多步才剛好。"
   },
   {
    "path": "qc.story.6-1[0]",
-   "text": "1996 年，葛羅佛提出："
+   "text": "到底了。我不敢問它。"
   },
   {
    "path": "qc.story.6-1[1]",
-   "text": "在 N 個裡找一個，約要 √N 步。"
-  },
-  {
-   "path": "qc.story.6-1[2]",
-   "text": "四個找一個，√4 是 2。兩步？"
+   "text": "一開始那兩盒，我一路揹下來。"
   },
   {
    "path": "qc.story.6-1[3]",
-   "text": "四個盒子藏一隻貓，要找幾次？"
+   "text": "標籤掉了，A、B 是我亂貼的。"
+  },
+  {
+   "path": "qc.story.6-1[4]",
+   "text": "有一盒跟底下那顆一樣，一盒是我寫的。"
   },
   {
    "path": "qc.story.6-1[5]",
-   "text": "我躲好了。在哪一盒，我封進標記。"
+   "text": "這次，我也不知道哪盒是我的。"
   },
   {
-   "path": "qc.story.6-1[6]",
-   "text": "標記認得我。你不必先知道是哪盒。"
+   "path": "qc.story.6-1[6].show.name",
+   "text": "兩盒都換成四個號碼"
+  },
+  {
+   "path": "qc.story.6-1[6].show.lines[0]",
+   "text": "要找的是 3 號。"
+  },
+  {
+   "path": "qc.story.6-1[6].show.lines[1]",
+   "text": "真的那盒：四個號碼，振幅都是 0.5。"
+  },
+  {
+   "path": "qc.story.6-1[6].show.lines[2]",
+   "text": "貓那盒：每次重抽，四個號碼一樣多。"
+  },
+  {
+   "path": "qc.story.6-1[6].show.label",
+   "text": "知道了"
   },
   {
    "path": "qc.story.6-1[7]",
-   "text": "貓一定在某一盒。"
+   "text": "都是 0.5。那 3 號會中一半囉？"
   },
   {
-   "path": "qc.story.6-1[8]",
-   "text": "疊加的是兩顆量子位元的四個編號。"
+   "path": "qc.story.6-1[8].me[0].t",
+   "text": "自己乘自己，四分之一。"
   },
   {
-   "path": "qc.story.6-1[9]",
-   "text": "別以為我分成四隻。我一隻，很完整。"
+   "path": "qc.story.6-1[8].me[0].do[0]",
+   "text": "你還記得標籤喔。"
   },
   {
-   "path": "qc.story.6-2[0].cat.say[0]",
-   "text": "四個編號都在了。這不就一次試完？"
+   "path": "qc.story.6-1[8].me[1].t",
+   "text": "一半啊。"
   },
   {
-   "path": "qc.story.6-2[0].cat.say[1]",
-   "text": "放進疊加直接量，次次找到我。"
+   "path": "qc.story.6-1[8].me[1].do[0]",
+   "text": "我也這樣想。量量看。"
   },
   {
-   "path": "qc.story.6-2[0].cat.conds[0]",
-   "text": "真的疊加"
+   "path": "qc.story.6-2[0].bench.text",
+   "text": "排一招，讓兩盒看起來不一樣。"
   },
   {
-   "path": "qc.story.6-2[0].cat.conds[1]",
-   "text": "不標記，也不轉"
+   "path": "qc.story.6-2[0].bench.small[0]",
+   "text": "標記：3 號那條，倒過來。"
   },
   {
-   "path": "qc.story.6-2[0].cat.conds[2]",
-   "text": "重來 ×1000"
+   "path": "qc.story.6-2[0].bench.small[1]",
+   "text": "翻：每一條，跳到虛線的另一邊。"
   },
   {
-   "path": "qc.story.6-2[0].cat.bet",
-   "text": "900 次以上找到我。"
+   "path": "qc.story.6-2[0].bench.small[2]",
+   "text": "這是理想機器。"
   },
   {
-   "path": "qc.story.6-2[0].cat.predict.slide.ctx0",
-   "text": "四個編號的振幅都是 0.5。"
+   "path": "qc.story.6-2[0].bench.tell[0][0]",
+   "text": "兩盒都兩百多。你跟亂猜有什麼不同？"
   },
   {
-   "path": "qc.story.6-2[0].cat.predict.slide.q",
-   "text": "照貓的條件做，幾次找到貓？"
+   "path": "qc.story.6-2[0].bench.tell[1][0]",
+   "text": "標了等於沒標？"
   },
   {
-   "path": "qc.story.6-2[0].cat.predict.slide.unit",
-   "text": " 次"
+   "path": "qc.story.6-2[0].bench.tell[2][0]",
+   "text": "寫了又擦掉。"
   },
   {
-   "path": "qc.story.6-2[0].cat.predict.slide.zones[0][2]",
-   "text": "ok"
+   "path": "qc.story.6-2[0].bench.tell[3][0]",
+   "text": "一盒每次都中。另一盒還在亂猜。"
   },
   {
-   "path": "qc.story.6-2[0].cat.predict.slide.zones[1][2]",
-   "text": "all"
+   "path": "qc.story.6-2[0].bench.tell[4][0]",
+   "text": "還是一樣。你兩盒都做同一件事嘛。"
   },
   {
-   "path": "qc.story.6-2[0].cat.win[0]",
-   "text": "才兩百多次？跟亂猜一樣。"
+   "path": "qc.story.6-2[0].bench.hint",
+   "text": "貓：3 號倒過來了。這時候再翻一次呢？"
   },
   {
-   "path": "qc.story.6-2[0].cat.tip",
-   "text": "按重新放進疊加，什麼都別動，直接量。"
+   "path": "qc.story.6-2[1]",
+   "text": "我懂了。它一次看到四個答案。"
+  },
+  {
+   "path": "qc.story.6-2[2]",
+   "text": "再把對的那個，挑出來給你。"
+  },
+  {
+   "path": "qc.story.6-2[3].me.opts[0].t",
+   "text": "有道理。"
+  },
+  {
+   "path": "qc.story.6-2[3].me.opts[0].do[0]",
+   "text": "那還出什麼招。我直接問它。"
+  },
+  {
+   "path": "qc.story.6-2[3].me.opts[0].do[1]",
+   "text": "不出招，中了兩百多次。跟亂猜一樣。"
+  },
+  {
+   "path": "qc.story.6-2[3].me.opts[0].do[2]",
+   "text": "……它根本沒有挑。"
+  },
+  {
+   "path": "qc.story.6-2[3].me.opts[1].t",
+   "text": "那不出招，也該每次中。"
+  },
+  {
+   "path": "qc.story.6-2[3].me.opts[1].do[0]",
+   "text": "我問問看。"
+  },
+  {
+   "path": "qc.story.6-2[3].me.opts[1].do[1]",
+   "text": "不出招，中了兩百多次。跟亂猜一樣。"
+  },
+  {
+   "path": "qc.story.6-2[3].me.opts[1].do[2]",
+   "text": "……它根本沒有挑。"
+  },
+  {
+   "path": "qc.story.6-2[4]",
+   "text": "那 1、2、4 號，去哪了？"
+  },
+  {
+   "path": "qc.story.6-2[5].me.opts[0].t",
+   "text": "有正有負，加一加沒了。"
+  },
+  {
+   "path": "qc.story.6-2[5].me.opts[0].do[0]",
+   "text": "東西還可以加到沒有喔。"
+  },
+  {
+   "path": "qc.story.6-2[5].me.opts[1].t",
+   "text": "標記把它們刪掉了。"
+  },
+  {
+   "path": "qc.story.6-2[5].me.opts[1].do[0]",
+   "text": "只標記的時候，它們都還在。"
+  },
+  {
+   "path": "qc.story.6-2[5].me.opts[1].do[1]",
+   "text": "你看那四條，是翻完才變 0 的。"
+  },
+  {
+   "path": "qc.story.6-2[6].me.opts[0].t",
+   "text": "A 是真的，B 是你寫的。"
+  },
+  {
+   "path": "qc.story.6-2[6].me.opts[1].t",
+   "text": "A 是你寫的，B 是真的。"
+  },
+  {
+   "path": "qc.story.6-2[6].me.opts[1].do[0]",
+   "text": "我只抽一張，哪能每次都中。"
+  },
+  {
+   "path": "qc.story.6-2[6].me.opts[1].do[1]",
+   "text": "每次都中的是 A。所以我寫的是 B。"
+  },
+  {
+   "path": "qc.story.6-2[7].none[0]",
+   "text": "那次你說，光看結果分不出來。"
+  },
+  {
+   "path": "qc.story.6-2[7].none[1]",
+   "text": "那時候，你是對的。"
+  },
+  {
+   "path": "qc.story.6-2[7].b[0]",
+   "text": "那次你說 B 怪怪的，說不出哪裡。"
+  },
+  {
+   "path": "qc.story.6-2[7].b[1]",
+   "text": "這次說得出來了。"
+  },
+  {
+   "path": "qc.story.6-2[7].other[0]",
+   "text": "你真的分出來了。"
+  },
+  {
+   "path": "qc.story.6-3[0]",
+   "text": "再一次。剛剛那個好過癮。"
   },
   {
    "path": "qc.story.6-3[1].pick.q",
-   "text": "按下標記後，量到貓那盒的機率？"
+   "text": "同一招再做一次。A 的 3 號，一千次會中幾次？"
   },
   {
    "path": "qc.story.6-3[1].pick.opts[0]",
-   "text": "0%"
+   "text": "還是一千次左右"
   },
   {
    "path": "qc.story.6-3[1].pick.opts[1]",
-   "text": "25%"
+   "text": "掉回兩百多次"
   },
   {
-   "path": "qc.story.6-3[1].pick.opts[2]",
-   "text": "50%"
+   "path": "qc.story.6-3[1].pick.lock",
+   "text": "轉"
   },
   {
-   "path": "qc.story.6-3[1].pick.opts[3]",
-   "text": "100%"
+   "path": "qc.story.6-3[1].pick.re.ok[0]",
+   "text": "你怎麼不早講。我白轉了。"
+  },
+  {
+   "path": "qc.story.6-3[1].pick.re.more[0]",
+   "text": "兩盒又一樣了。"
+  },
+  {
+   "path": "qc.story.6-3[1].pick.re.more[1]",
+   "text": "多做一次，還退步？"
   },
   {
    "path": "qc.story.6-3[2].bench.text",
-   "text": "按標記，再量一千次。"
+   "text": "換成 64 個號碼。轉幾步，你決定。中 950 次以上就算抓到。"
   },
   {
-   "path": "qc.story.6-3[2].bench.say",
-   "text": "標了還是 25%？白標。"
+   "path": "qc.story.6-3[2].bench.small",
+   "text": "轉一步，就是標記一次、再翻一次。"
   },
   {
-   "path": "qc.story.6-3[3].other[0].show.lines[0]",
-   "text": "變號了，平方一樣。"
+   "path": "qc.story.6-3[2].bench.hint[0]",
+   "text": "貓：一步一步加。看它什麼時候開始掉。"
   },
   {
-   "path": "qc.story.6-3[4].pick.q",
-   "text": "再按翻到平均另一邊，量到貓那盒的機率？"
+   "path": "qc.story.6-3[2].bench.tell[0][0]",
+   "text": "十幾次。這就是亂猜。"
   },
   {
-   "path": "qc.story.6-3[4].pick.opts[0]",
-   "text": "0%"
+   "path": "qc.story.6-3[2].bench.tell[1][0]",
+   "text": "轉過頭了。它又跑了。"
   },
   {
-   "path": "qc.story.6-3[4].pick.opts[1]",
-   "text": "25%"
+   "path": "qc.story.6-3[2].bench.tell[2][0]",
+   "text": "有變多。還沒到頂吧？"
   },
   {
-   "path": "qc.story.6-3[4].pick.opts[2]",
-   "text": "50%"
+   "path": "qc.story.6-3[3].menu.q",
+   "text": "貓還想玩。陪不陪隨你。"
   },
   {
-   "path": "qc.story.6-3[4].pick.opts[3]",
-   "text": "100%"
+   "path": "qc.story.6-3[3].menu.items[0].t",
+   "text": "換成 144 個號碼"
   },
   {
-   "path": "qc.story.6-3[5].bench.text",
-   "text": "翻到平均另一邊，再量一千次。"
+   "path": "qc.story.6-3[3].menu.items[0].do[0].bench.text",
+   "text": "換成 144 個號碼。照剛剛的步數，行嗎？"
   },
   {
-   "path": "qc.story.6-3[5].bench.say",
-   "text": "一步就抓到我。"
+   "path": "qc.story.6-3[3].menu.items[0].do[0].bench.tell[0][0]",
+   "text": "少了兩百多次。號碼變多，步數沒變欸。"
+  },
+  {
+   "path": "qc.story.6-3[3].menu.items[0].do[0].bench.tell[1][0]",
+   "text": "又過頭了。"
+  },
+  {
+   "path": "qc.story.6-3[3].menu.items[0].do[0].bench.tell[2][0]",
+   "text": "號碼多一點，就多轉一點。"
+  },
+  {
+   "path": "qc.story.6-3[3].menu.done",
+   "text": "夠了，往下"
+  },
+  {
+   "path": "qc.story.6-3[5]",
+   "text": "1996 年，葛羅佛發表了這一招。"
+  },
+  {
+   "path": "qc.story.6-3[6]",
+   "text": "你剛剛自己排出來了。"
   },
   {
    "path": "qc.story.6-4[0]",
-   "text": "一步 100%，兩步不就更穩？"
+   "text": "還有一件事我不懂。"
   },
   {
-   "path": "qc.story.6-4[1].pick.q",
-   "text": "再轉一步，量到貓那盒的機率？"
+   "path": "qc.story.6-4[1]",
+   "text": "我那盒，為什麼怎麼轉都沒用？"
   },
   {
-   "path": "qc.story.6-4[1].pick.opts[0]",
-   "text": "0%"
+   "path": "qc.story.6-4[2].slide.ctx0",
+   "text": "先讓貓偷看 A 一眼，再打同一招。"
   },
   {
-   "path": "qc.story.6-4[1].pick.opts[1]",
-   "text": "25%"
+   "path": "qc.story.6-4[2].slide.q",
+   "text": "A 的 3 號，一千次會中幾次？"
   },
   {
-   "path": "qc.story.6-4[1].pick.opts[2]",
-   "text": "50%"
+   "path": "qc.story.6-4[2].slide.unit",
+   "text": " 次"
   },
   {
-   "path": "qc.story.6-4[1].pick.opts[3]",
-   "text": "100%"
+   "path": "qc.story.6-4[2].slide.lock",
+   "text": "打打看"
   },
   {
-   "path": "qc.story.6-4[2].bench.text",
-   "text": "再轉一步，量一千次。"
+   "path": "qc.story.6-4[2].slide.re.ok[0]",
+   "text": "我才偷看一眼。"
   },
   {
-   "path": "qc.story.6-4[4].ok[0]",
-   "text": "行。你連轉過頭都算到。"
+   "path": "qc.story.6-4[2].slide.re.ok[1]",
+   "text": "A 怎麼變得跟我那盒一樣？"
   },
   {
-   "path": "qc.story.6-4[4].more[0]",
-   "text": "我也以為越多越保險。它會轉回去。"
+   "path": "qc.story.6-4[2].slide.re.all[0]",
+   "text": "才兩百多？我只看了一眼欸。"
   },
   {
-   "path": "qc.story.6-4[4].other[0]",
-   "text": "看長條怎麼翻。"
+   "path": "qc.story.6-4[2].slide.re.all[1]",
+   "text": "A 怎麼變得跟我那盒一樣？"
   },
   {
-   "path": "qc.story.6-4[5]",
-   "text": "轉過頭了？跟你第三章推到 1 一樣。"
+   "path": "qc.story.6-4[2].slide.re.other[0]",
+   "text": "兩百多。我只看了一眼欸。"
+  },
+  {
+   "path": "qc.story.6-4[2].slide.re.other[1]",
+   "text": "A 怎麼變得跟我那盒一樣？"
+  },
+  {
+   "path": "qc.story.6-4[3].me[0].t",
+   "text": "看過，就只剩一個號碼。"
+  },
+  {
+   "path": "qc.story.6-4[3].me[0].do[0]",
+   "text": "……只有一個，那跟誰抵消。"
+  },
+  {
+   "path": "qc.story.6-4[3].me[1].t",
+   "text": "你眼睛有毒。"
+  },
+  {
+   "path": "qc.story.6-4[3].me[1].do[0]",
+   "text": "那我閉眼再打一次，又每次都中。"
+  },
+  {
+   "path": "qc.story.6-4[3].me[1].do[1]",
+   "text": "看過以後，另外三個還在嗎？"
   },
   {
    "path": "qc.story.6-5[0]",
-   "text": "開場你選了「{c0.door}」。"
+   "text": "那我呢？"
   },
   {
-   "path": "qc.story.6-5[1]",
-   "text": "來，試試真的早就定好會怎樣。"
+   "path": "qc.story.6-5[1].catch.claim",
+   "text": "關著的時候，我又醒又睡。"
   },
   {
-   "path": "qc.story.6-5[2].pick.q",
-   "text": "早就定好的話，轉一步後的機率？"
+   "path": "qc.story.6-5[1].catch.re.first[0]",
+   "text": "那我不寫紙條，總可以吧？"
   },
   {
-   "path": "qc.story.6-5[2].pick.opts[0]",
-   "text": "0%"
+   "path": "qc.story.6-5[1].catch.re.first[1].me[0].t",
+   "text": "你是溫的。熱也會跑出來。"
   },
   {
-   "path": "qc.story.6-5[2].pick.opts[1]",
-   "text": "25%"
+   "path": "qc.story.6-5[1].catch.re.first[1].me[0].do[0]",
+   "text": "連這個也算喔。"
   },
   {
-   "path": "qc.story.6-5[2].pick.opts[2]",
-   "text": "50%"
+   "path": "qc.story.6-5[1].catch.re.first[1].me[1].t",
+   "text": "不行，你還數過三萬多天。"
   },
   {
-   "path": "qc.story.6-5[2].pick.opts[3]",
-   "text": "100%"
+   "path": "qc.story.6-5[1].catch.re.first[1].me[1].do[0]",
+   "text": "我在心裡數的。"
   },
   {
-   "path": "qc.story.6-5[3].bench.text",
-   "text": "早就定好模式：轉一步，再量一千次。"
+   "path": "qc.story.6-5[1].catch.re.first[1].me[1].do[1]",
+   "text": "……可是我講出來了喔。"
   },
   {
-   "path": "qc.story.6-5[5].ok[0]",
-   "text": "你早就看穿了，對吧。"
+   "path": "qc.story.6-5[1].catch.re.warm[0]",
+   "text": "溫的又怎樣？"
   },
   {
-   "path": "qc.story.6-5[5].hidden[0]",
-   "text": "看吧，定好的抵消不了。"
+   "path": "qc.story.6-5[1].catch.re.warm[1].me[0].t",
+   "text": "你跟線一樣，有溫度就會吵。"
   },
   {
-   "path": "qc.story.6-5[5].other[0]",
-   "text": "看結果。各 25%。"
+   "path": "qc.story.6-5[1].catch.re.warm[1].me[0].do[0]",
+   "text": "我關那麼緊，都白關了喔。"
   },
   {
-   "path": "qc.story.6-5[6]",
-   "text": "早就定好，只有 25%。剛剛那兩顆，是 100%。"
+   "path": "qc.story.6-5[1].catch.re.warm[1].me[1].t",
+   "text": "溫的，就是醒的。"
   },
   {
-   "path": "qc.story.6-5[7]",
-   "text": "早就定好、只是沒看，這樣說不通。"
+   "path": "qc.story.6-5[1].catch.re.warm[1].me[1].do[0]",
+   "text": "睡著也是溫的，笨。"
   },
   {
-   "path": "qc.story.6-5[8]",
-   "text": "我這種大又熱的，跟早就定好沒兩樣。"
+   "path": "qc.story.6-5[1].catch.re.warm[1].me[1].do[1]",
+   "text": "……可是你在箱子外面，就摸得到。"
   },
   {
-   "path": "qc.story.6-5[9]",
-   "text": "這兩顆不一樣：夠冷、夠靜、夠單純。"
+   "path": "qc.story.6-5[1].catch.re.ask[0]",
+   "text": "「也」是錯字。"
   },
   {
-   "path": "qc.story.6-5[10].opt.q",
-   "text": "真機沒那麼乾淨。想看就進來。"
+   "path": "qc.story.6-5[1].catch.re.ask[1].me[0].t",
+   "text": "你寫的時候，醒著。"
   },
   {
-   "path": "qc.story.6-5[10].opt.go",
-   "text": "進去看看"
+   "path": "qc.story.6-5[1].catch.re.ask[1].me[0].do[0]",
+   "text": "早知道就不寫了。"
   },
   {
-   "path": "qc.story.6-5[10].opt.skip",
-   "text": "先不用"
+   "path": "qc.story.6-5[1].catch.re.ask[1].me[1].t",
+   "text": "錯字也是醒著寫的。"
+  },
+  {
+   "path": "qc.story.6-5[1].catch.re.ask[1].me[1].do[0]",
+   "text": "這句算你贏。"
+  },
+  {
+   "path": "qc.story.6-5[1].catch.re.count[0]",
+   "text": "三萬多天，我數得很清楚。"
+  },
+  {
+   "path": "qc.story.6-5[1].catch.re.count[1].me[0].t",
+   "text": "睡著的那份，不會數。"
+  },
+  {
+   "path": "qc.story.6-5[1].catch.re.count[1].me[0].do[0]",
+   "text": "那份睡很熟。"
+  },
+  {
+   "path": "qc.story.6-5[1].catch.re.count[1].me[0].do[1]",
+   "text": "……對，不會數。"
+  },
+  {
+   "path": "qc.story.6-5[1].catch.re.count[1].me[1].t",
+   "text": "你一天都沒睡。"
+  },
+  {
+   "path": "qc.story.6-5[1].catch.re.count[1].me[1].do[0]",
+   "text": "有瞇一下。就一下。"
+  },
+  {
+   "path": "qc.story.6-5[1].catch.re.other[0]",
+   "text": "這是它的事。我問的是我。"
+  },
+  {
+   "path": "qc.story.6-5[2]",
+   "text": "說好關一個小時的。"
+  },
+  {
+   "path": "qc.story.6-5[3]",
+   "text": "結果沒有人來開。"
   },
   {
    "path": "qc.story.6-6[0]",
-   "text": "找到我了。一步。"
+   "text": "所以，它沒有騙人。"
   },
   {
    "path": "qc.story.6-6[1]",
-   "text": "從最底下，沿著線上來的答案。"
+   "text": "騙人的只有我。"
+  },
+  {
+   "path": "qc.story.6-6[2].me[0].t",
+   "text": "它是它，你是你。"
+  },
+  {
+   "path": "qc.story.6-6[2].me[0].do[0]",
+   "text": "對。我就是一隻貓。"
+  },
+  {
+   "path": "qc.story.6-6[2].me[1].t",
+   "text": "很吵的一隻。"
+  },
+  {
+   "path": "qc.story.6-6[2].me[1].do[0]",
+   "text": "你才吵。敲我箱子。"
   },
   {
    "path": "qc.story.6-6[3]",
-   "text": "1981 年，費曼演講「用電腦模擬物理」。"
+   "text": "那句話，還是沒人回。"
   },
   {
-   "path": "qc.story.6-6[4]",
-   "text": "說：大自然不是古典的。"
+   "path": "qc.story.6-6[4].note.by",
+   "text": "沒有署名"
   },
   {
-   "path": "qc.story.6-6[6]",
-   "text": "1935 年，有人拿我舉了一個荒唐的例子。"
+   "path": "qc.story.6-6[4].note.t[0]",
+   "text": "你也沒睡嗎？"
   },
   {
-   "path": "qc.story.6-6[7]",
-   "text": "現在，我的問題成了機器的地基。"
+   "path": "qc.story.6-6[5].me.opts[0].t",
+   "text": "我在啊。"
   },
   {
-   "path": "qc.story.6-6[8]",
-   "text": "我還是下不去。太大、太熱，也太複雜。"
+   "path": "qc.story.6-6[5].me.opts[0].do[0]",
+   "text": "嗯。"
   },
   {
-   "path": "qc.story.6-6[9]",
-   "text": "要夠冷、夠靜、夠單純，才守得住兩種。"
+   "path": "qc.story.6-6[5].me.opts[1].t",
+   "text": "七扇門，我都有來。"
   },
   {
-   "path": "qc.story.6-6[10].show.name",
+   "path": "qc.story.6-6[5].me.opts[1].do[0]",
+   "text": "我有數。"
+  },
+  {
+   "path": "qc.story.6-6[5].me.opts[2].t",
+   "text": "去睡吧，換我看著。"
+  },
+  {
+   "path": "qc.story.6-6[5].me.opts[2].do[0]",
+   "text": "就瞇一下。"
+  },
+  {
+   "path": "qc.story.6-6[6].note.by",
+   "text": "箱子外面"
+  },
+  {
+   "path": "qc.story.6-6[6].note.t[0]",
+   "text": "沒人在。"
+  },
+  {
+   "path": "qc.story.6-6[6].note.t[1]",
+   "text": "真的。"
+  },
+  {
+   "path": "qc.story.c6-door.steps[0].show.name",
+   "text": "哪些是真的，哪些是編的"
+  },
+  {
+   "path": "qc.story.c6-door.steps[0].show.lines[0]",
+   "text": "冷凍機、年份、那一招是真的。"
+  },
+  {
+   "path": "qc.story.c6-door.steps[0].show.lines[1]",
+   "text": "有些數字是教學值，方便你算。"
+  },
+  {
+   "path": "qc.story.c6-door.steps[0].show.lines[2]",
+   "text": "貓、紙條、沙沙聲、1 號的故事，是編的。"
+  },
+  {
+   "path": "qc.story.c6-door.steps[0].show.lines[3]",
+   "text": "量到 1，是我們推它上去。它沒有在回信。"
+  },
+  {
+   "path": "qc.story.c6-door.steps[0].show.label",
+   "text": "往下看"
+  },
+  {
+   "path": "qc.story.c6-door.steps[2].show.name",
+   "text": "貓沒講清楚的"
+  },
+  {
+   "path": "qc.story.c6-door.steps[2].show.lines[0]",
+   "text": "消息一跑出來，就算被讀過。"
+  },
+  {
+   "path": "qc.story.c6-door.steps[2].show.lines[1]",
+   "text": "真的貓一直在漏，不會又醒又睡。"
+  },
+  {
+   "path": "qc.story.c6-door.steps[2].show.lines[2]",
+   "text": "「每次只固定在一格」說不通。"
+  },
+  {
+   "path": "qc.story.c6-door.steps[2].show.lines[3]",
+   "text": "別種說法，這招分不出來。"
+  },
+  {
+   "path": "qc.story.c6-door.steps[2].show.label",
+   "text": "還有一件事"
+  },
+  {
+   "path": "qc.story.c6-door.steps[4].show.name",
    "text": "還沒做到的事"
   },
   {
-   "path": "qc.story.6-6[10].show.lines[0]",
+   "path": "qc.story.c6-door.steps[4].show.lines[0]",
    "text": "用誤差更正跑出有用的大計算，"
   },
   {
-   "path": "qc.story.6-6[10].show.lines[1]",
+   "path": "qc.story.c6-door.steps[4].show.lines[1]",
    "text": "到 2026 年還沒人做到。"
   },
   {
-   "path": "qc.story.6-6[10].show.lines[2]",
+   "path": "qc.story.c6-door.steps[4].show.lines[2]",
    "text": "IBM 公布的目標是 2029 年。"
   },
   {
-   "path": "qc.story.6-6[11]",
-   "text": "所以，還沒完。"
+   "path": "qc.story.c6-door.steps[4].show.label",
+   "text": "知道了"
   },
   {
-   "path": "qc.story.6-6[12]",
-   "text": "下一個荒謬的問題，寫進來。"
+   "path": "qc.story.c6-door.steps[6].show.name",
+   "text": "案件簿"
   },
   {
-   "path": "qc.story.6-6[13].write.q",
-   "text": "寫一句你想問的。"
+   "path": "qc.story.c6-door.steps[6].show.lines[0]",
+   "text": "又醒又睡：假的。證據齊了。"
   },
   {
-   "path": "qc.story.6-6[13].write.small",
+   "path": "qc.story.c6-door.steps[6].show.label",
+   "text": "結案"
+  },
+  {
+   "path": "qc.story.c6-door.steps[7].write.q",
+   "text": "下一個關著的東西，你想打開什麼？"
+  },
+  {
+   "path": "qc.story.c6-door.steps[7].write.small",
    "text": "只存在你這台裝置。別寫名字和電話。"
   },
   {
-   "path": "qc.story.6-6[13].write.go",
-   "text": "蓋上"
+   "path": "qc.story.c6-door.steps[7].write.go",
+   "text": "塞進箱縫"
   },
   {
-   "path": "qc.story.6-6[13].write.skip",
+   "path": "qc.story.c6-door.steps[7].write.skip",
    "text": "先不寫"
-  },
-  {
-   "path": "qc.story.6-6[15]",
-   "text": "拿去。隔天還做得到，就寫得進去。"
-  },
-  {
-   "path": "qc.story.c6-door.steps[0]",
-   "text": "晶片怎麼做出來的？隔壁館有答案。"
   },
   {
    "path": "qc.can.c0.settle",

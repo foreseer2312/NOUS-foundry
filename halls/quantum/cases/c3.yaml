@@ -3,124 +3,80 @@ tag: 三
 name: 對上頻率
 year: 1985
 order: 3
-odd: 照設計值送微波，它一動也不動。
-wrong: 叫不動就大聲一點。
-truth: 頻率要對上能階差，光子才被吸收。
+odd: 照設計圖送微波，那顆一動也不動。貓也不出來。
+wrong: 大聲一點，或叫尖一點，總會動。
+truth: 能量一階一階，頻率要剛好對上才推得動；電阻高幾 %，頻率約低一半的 %。
 facts: [F-QC-0010, F-QC-0035, F-QC-0036, F-QC-0040]
 cards:
-  c3.level:
-    name: 能階和頻率
-    fig: levels
-    lp: [LP-QC-0201]
-    lines: [這個電路的能量，只能一階一階取。, 最低的兩階，就是 0 和 1。, 兩階的差，對應一個頻率：E ＝ h × f。, 微波的光子，能量也是 h × f。, 剛好對上能階差，才會被吸收。, 對不上，功率再大也幾乎推不動。, 多送的功率，讓衰減器那邊變熱。]
   c3.ohm:
     name: 電阻和頻率
     lp: [LP-QC-0305, LP-QC-0302]
-    lines: [接面的電阻，在室溫就量得到。, 室溫電阻越大，接面越弱，頻率越低。, 接面的強弱，用能量 EJ 表示。, 電阻高幾 %，EJ 就約低幾 %。, 頻率跟 √EJ 走，只差一半。]
-  c3.over:
-    name: 轉過頭
-    lines: [頻率對上，力道也要剛好。, 太大會轉過頭。]
-  c3.half:
-    name: 差一半
-    lp: [LP-QC-0305]
-    lines: [電阻高 x%，頻率約低 x 的一半 %。, 電阻低 x%，頻率約高 x 的一半 %。, 因為頻率約跟 √EJ 走。]
+    lines: [電阻高幾 %，頻率約低一半的 %。, 電阻低，頻率就高。]
+  c3.level:
+    name: 要剛好對上
+    fig: levels
+    lp: [LP-QC-0201]
+    lines: [能量一階一階，頻率要剛好對上才推得動。, 太高、太低都不行。沒對上，大聲也沒用。]
 scenes:
 - id: 3-1
-  art: [timewin, '1985']
+  art: [closed]
   steps:
-  - ['*', 1984 到 1985 年，三位研究者：]
-  - ['*', 克拉克、德沃雷、馬丁尼斯。]
-  - ['*', 在一個看得見的超導電路上，]
-  - ['*', 量到一階一階的能量。]
-  - ['*', 那時還不是量子位元。]
-  - ['*', 1999 年，第一次在超導電路裡操控量子位元。]
-  - [貓:疑, 一階一階？能量要多少，不就給多少？]
-  - ['*', 當年怎麼看出能量一階一階？]
+  - ['*', 箱子關著。這次貓不幫你。]
+  - show: {name: 桌上的設計圖, lines: [1 號　5.00 GHz，旁邊有個爪印。, 照這個頻率送微波，它會從 0 變 1。], label: 看看桌上有什麼}
 - id: 3-2
-  art: [chip]
+  art: [closed]
   steps:
-  - ['*', 中間的接面，只有約 0.1 微米。]
-  - art: [fridge, 4]
-  - ['*', 推一下：送一段微波下去。]
-  - [貓, 設計圖寫 5.0 GHz。照送就對了。]
-  - [貓, 你教過我，量一次不算數。重來 ×1000。]
-  - bench: {use: freq, q: 9.75, name: 1 號, f: 5, n: 2, lockF: true, lockN: true, goal: ran, say: 太小聲了，開大一點。}
-  - slide: {item: c3.loud, kind: guess, lp: LP-QC-0201, q: 功率開到最大，一千次裡幾次是 1？, min: 0, max: 1000, step: 10, unit: ' 次', zones: [[0, 100, ok], [500, 1000, power]]}
-  - bench: {use: freq, q: 9.75, name: 1 號, f: 5, n: 2, lockF: true, text: 功率開到 10 格，再推。, goal: n = 10, say: 才這樣？衰減器那邊還變熱了。}
-  - art: [fridge, 4]
-  - re: c3.loud
-    ok: [[貓:哼, 你早知道？那幹嘛讓我喊。]]
-    power: [[貓, 我也押大聲。白喊了。]]
-    other: [[貓, 比你猜的少吧。看下一張卡。]]
-  - [貓:疑, 這顆是壞的吧？]
-  - card: c3.level
-  - art: [fridge, 4]
-  - [貓, 所以設計圖騙人？]
+  - menu:
+      q: 讓 1 號動起來。桌上的東西，隨你用。
+      until: c3.hit
+      wait: 1 號動起來，才能往下。
+      items:
+      - {t: 推 1 號, do: [{bench: {use: freq, q: 9.75, name: 1 號, n: 2, free: true, out: 回桌上, goal: ones >= 600, skip: 6, fix: {f: 4.9, n: 4}, save: c3.hit, tell: [['ones >= 60 & ones < 600', note, 有一點動靜。], ['ones < 60 & n >= 8', note, 小聲點。], ['ones >= 600', '*', 1 號動了。]], hint: ['紙條：無塵室有單子。我沒看過喔。', '紙條上有爪印，圈著「高 4%」。']}}]}
+      - {t: 用掃的，一次掃一段, do: [{bench: {use: sweep, q: 9.75, segs: [4.4, 4.6, 4.8, 5, 5.2], goal: ran, out: 回桌上}}]}
+      - {t: 翻製程紀錄, must: true, do: [{show: {name: 製程紀錄, lines: [三顆舊的，設計都是 5.00 GHz。, '電阻高 2%　做出來 4.95', '電阻高 6%　做出來 4.85', '電阻低 4%　做出來 5.11', '1 號，電阻高 4%　做出來＿＿＿'], label: 放回去}}]}
+      - {t: 敲箱子, seq: [[{note: {by: 箱縫, t: [沒人在。]}}], [{note: {by: 箱縫, t: [你忙你的。]}}], [{note: {by: 箱縫, t: [無塵室有單子。, 我沒看過喔。]}}]]}
+      - {t: 1985 那扇窗, do: [{art: [timewin, '1985']}, ['*', 三位研究者對電路照微波，看它何時跳。], ['*', 結果看到，能量是一階一階的。], {art: [closed]}]}
+      done: 1 號動了，往下
 - id: 3-3
-  art: [fridge, 4]
+  art: [closed]
   steps:
-  - show: {name: 1 號的製程紀錄, lines: ['設計頻率　5.000 GHz', '接面目標　9.37 kΩ', '室溫量到　9.75 kΩ（高約 4%）', 這顆的接面，是在無塵室做的。]}
-  - card: c3.ohm
-  - card: c3.half
-    calc: true
-  - slide: {item: c3.f, kind: pred, lp: LP-QC-0305, lv: 難, ctx0: 1 號的電阻，比目標高約 4%。目標是 5.00 GHz。, q: 它的頻率大約在哪？, min: 4.5, max: 5.5, step: 0.01, unit: ' GHz', dp: 2, calc: true, zones: [[4.88, 4.915, ok], [4.785, 4.815, nohalf], [4.935, 4.965, twice], [4.995, 5.005, none], [5.085, 5.115, rev], [5.185, 5.215, rev2]]}
-  - bench: {use: sweep, q: 9.75, from: c3.f, goal: found}
-  - art: [fridge, 4]
-  - re: c3.f
-    ok: [[貓:哼, 哼，還真的在那。]]
-    nohalf: [[貓, 你減了 4%？頻率只差一半。]]
-    twice: [[貓, 減半兩次了。只要減一次。]]
-    none: [[貓, 電阻偏了，頻率也會跟著偏。]]
-    rev: [[貓, 方向反了。電阻高，頻率低。]]
-    rev2: [[貓, 方向反了，也沒減半。]]
-    other: [[貓, 差得有點遠。看卡。]]
-  - show: {name: 差在哪, lines: ['你猜 {c3.f} GHz，峰在 4.90。', '電阻高 4%，EJ 低約 4%。', '頻率跟 √EJ，只低約 2%。']}
+  - note: {by: 箱縫, t: [叫尖一點，動得更兇。, 頻率高，能量就大嘛。]}
+  - pick: {item: c3.sharp, kind: pred, lp: LP-QC-0201, q: '照箱子說的，叫到 5.20 GHz，開最大。一千次動幾次？', opts: [比剛剛多, 大概一半, 幾乎沒動], ans: 2, cls: [more, mid, ok], lock: 叫給箱子聽, use: sharp, tries: 1,
+      re: {ok: [{note: {by: 箱縫, t: [你怎麼知道。]}}], other: [{note: {by: 箱縫, t: [我就說吧。, ……欸？]}}]}}
+  - note: {by: 箱縫, t: [喔。它跟貓不一樣。]}
+  - card: c3.level
+    said: c3.sharp
 - id: 3-4
-  art: [fridge, 4]
+  art: [closed]
   steps:
-  - [貓, 對上了。開最大，一次到位。]
-  - bench: {use: freq, q: 9.75, name: 1 號, f: 4.9, n: 10, lockF: true, curve: true, text: 目標：九成以上是 1。, goal: top, say: 小聲剛好？誰想得到。}
-  - card: c3.over
+  - note: {by: 箱縫, t: [先拿 2 號練習。, 喊錯了，才不丟臉。]}
+  - show: {name: 2 號的製程紀錄, lines: ['1 號，電阻高 4%　做出來 4.90', '2 號，電阻高 8%　做出來＿＿＿', 兩顆的設計都是 5.00 GHz。], small: 掃描用的線，被箱子壓住了。, label: 寫設定單}
+  - bench: {use: freq, q: 10.12, name: 2 號, f: 5, n: 2, free: true, calc: true, sheet: 貼到箱子上, text: 頻率和功率寫好，半夜它會照著喊。, goal: ones >= 600, skip: 4, fix: {f: 4.8, n: 4}, grade: {item: c3.sheet, kind: guess, lp: LP-QC-0305, ok: f >= 4.79 & f <= 4.81, g: 0.03}, tell: [['ones >= 600', note, 它動了。昨晚喊到破音，值得。], ['ones < 100', note, 我對著空氣喊了一整晚。], ['ones >= 100 & n >= 7', note, 它動了一下，又坐回去。], ['ones >= 100', note, 有一點點反應。再調調看。], ['ones < 100', note, 還是空氣。換個地方喊。]], hint: ['紙條：1 號高 4%，在 4.90。那高 8% 的呢？', 從 5.00 往下，1 號低了 0.10。]}
+  - card: c3.ohm
+    said: c3.sheet
 - id: 3-5
-  art: [fridge, 4]
+  art: [closed]
   steps:
-  - cat:
-      item: c3.cat1
-      lp: LP-QC-0201
-      say: [2 號的峰在 4.80，只差 0.2。, 開最大，5.0 也推得動吧？]
-      conds: [[2 號，5.00 GHz, f = 5], [功率 10 格, n = 10]]
-      bet: 重來 ×1000，800 次以上是 1。
-      predict:
-        slide: {item: c3.cat1.guess, kind: pred, lp: LP-QC-0201, q: 照貓的條件做，幾次是 1？, min: 0, max: 1000, step: 10, unit: ' 次', zones: [[0, 100, ok], [500, 1000, power]]}
-      bench: {use: freq, q: 10.12, name: 2 號, f: 4.8, n: 4}
-      broke: ones < 800
-      win: [好啦。頻率不對，喊再大聲也幾乎不動。]
-      tip: 頻率停在 5.00 GHz，功率轉到 10 格，再推一下。
-- id: 3-6
-  art: [fridge, 4]
-  steps:
-  - cat:
-      item: c3.cat2
-      lp: LP-QC-0201
-      say: [那就是能量不夠。, 頻率調高，一定推得上。]
-      conds: [[2 號，5.10 GHz 以上, f >= 5.1], [功率 10 格, n = 10]]
-      bet: 重來 ×1000，800 次以上是 1。
-      predict:
-        slide: {item: c3.cat2.guess, kind: pred, lp: LP-QC-0201, q: '調到 5.1 GHz 以上，幾次是 1？', min: 0, max: 1000, step: 10, unit: ' 次', zones: [[0, 100, ok], [500, 1000, energy]]}
-      bench: {use: freq, q: 10.12, name: 2 號, f: 5, n: 10}
-      broke: ones < 800
-      win: [高了也推不動？好，要剛好。]
-      tip: 頻率調到 5.10 GHz 或更高，功率 10 格，再推一下。
-- id: 3-7
-  art: [timewin, '1985']
-  steps:
-  - ['*', 1985 年那三位，用的是同一招：]
-  - ['*', 照微波，只有特定頻率，電路才容易逃出去。]
-  - [貓, 跟你剛剛掃的一樣。]
-  - [貓, 高一點、低一點都不行，能量就是一階一階。]
+  - me:
+      key: c3.open
+      opts:
+      - {t: 單子對了，換 1 號吧。, c: go, do: [{art: [open]}, ['*', 蓋子開了一條縫。]]}
+      - {t: 那句話，我幫你送。, c: send, do: [{art: [open]}, ['*', 蓋子開了一條縫。], [貓, 哪句。沒有那句。]]}
+  - re: c2.saw
+    hide: [[貓, 你明明看到了，還跟我裝。]]
+  - show: {name: 1 號　4.90 GHz　4 格, lines: [貓把紙條壓在線頭下面。], label: 推下去}
+  - show: {big: '1', label: 它是 1}
+  - [貓, 它回我了。]
+  - me:
+      key: c3.reply
+      opts:
+      - {t: 是我推它，它才變 1。, c: real, do: [[貓, 你不要講出來。]]}
+      - {t: 嗯，它回你了。, c: kind, do: [[貓, 你很不會騙人。], [貓, 我知道，是你推的。]]}
 door:
   art: [fridge, 4, {door: '1972'}]
-  q: [推到 1 的，會自己掉回 0。, 同一顆，為什麼有一天掉得特別快？]
-  steps: [[貓, 門牌寫 1972。換我先猜：它壞了。]]
-  bye: [去吧。這裡什麼都不會少。]
-redo: {pitch: [3-2, 3-6], ohm: [3-3]}
+  steps:
+  - [貓, 今天箱子不關了。別問為什麼。]
+  - ['*', 隔天早上，1 號一推上去就掉。]
+  q: [同一顆，睡了一晚就變這樣？, 有人想把它換掉。]
+  bye: [我在這裡顧著它。]
+redo: {pitch: [3-3], ohm: [3-2, 3-4]}

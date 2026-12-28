@@ -1,101 +1,88 @@
 id: c2
 tag: 二
-name: 削掉一百萬倍
+name: 投訴單
 year: 1928
 order: 2
-odd: 削了一百萬倍，晶片上還是吵。
-wrong: 全放最下面就好。
-truth: 衰減器自己有溫度，也會發熱；要分層放，雜訊才低、熱才帶得走。
+odd: 削了一百萬倍，樓下還是寫信來罵。
+wrong: 照標籤算，放哪一層都一樣。
+truth: 每 10 dB 剩十分之一；衰減器自己有溫度也會吵，削掉的會變成那層的熱，所以每層都放。
 facts: [F-QC-0041, F-QC-0028, F-QC-0013]
 cards:
   c2.db:
     name: dB
     lp: [LP-QC-0502]
-    lines: [每 10 dB，功率剩十分之一。, 串在一起，dB 相加。, 60 dB，剩一百萬分之一。]
-  c2.noisy:
-    name: 衰減器也會吵
-    lp: [LP-QC-0501]
-    lines: [衰減器自己也有溫度。, 4 K 的那顆，自己就吵約 16 個。]
-  c2.heat:
-    name: 削掉的去哪
-    lp: [LP-QC-0501]
-    lines: [削掉的功率，在那一層變成熱。, 混合室每條線，只能多約 50 nW。]
+    lines: ['每 10 dB，剩十分之一。', '串在一起，dB 相加。', '六塊 60 dB，剩一百萬分之一。']
   c2.layer:
     name: 分層
-    fig: atten
     lp: [LP-QC-0501]
-    lines: [上層帶得走的熱多，大部分削在上面。, 最下面只削剩下的，熱很少。]
+    fig: atten
+    lines: [削掉的功率，變成那一層的熱。, 從上面搬一塊下來，下面就多十倍。, 每塊有溫度，自己也會吵。所以每層都放。]
 scenes:
 - id: 2-1
-  art: [timewin, '1928']
-  steps:
-  - ['*', 1928 年，詹森量到：]
-  - ['*', 導體自己就會發出雜訊，越熱越大。]
-  - ['*', 同一年，奈奎斯特給出了理論。]
-  - [貓, 線自己會吵？那室溫的線吵翻了。]
-  - ['*', 室溫拉下來的線，會帶什麼下去？]
-  - art: [fridge, 3]
-  - ['*', '室溫的線上，5 GHz 約 1,250 個雜訊光子。']
-  - ['*', 晶片上要 0.01 個以下。]
-  - [貓, 削掉就好。削掉不就沒了？]
-- id: 2-2
-  art: [fridge, 3]
-  steps:
-  - pick: {item: c2.dB, kind: guess, lp: LP-QC-0502, ctx0: 衰減器：把訊號削小的零件，用 dB 標大小。10 dB 剩十分之一。, q: 20 dB 加 20 dB 加 20 dB，剩多少？, opts: [百萬分之一, 六十分之一, 六千分之一], ans: 0, cls: [ok, linear, mix]}
-  - card: c2.db
-  - art: [fridge, 3]
-  - re: c2.dB
-    ok: [[貓:哼, 行。算你會用 dB。]]
-    linear: [[貓, dB 當倍數？我也差點這樣。]]
-    mix: [[貓, 差得遠。看卡。]]
-  - pick: {item: c2.dB2, kind: pred, lp: LP-QC-0502, ctx0: '訊號送出 5,000 微瓦，先過 20 dB，再過 10 dB。', q: 剩幾微瓦？, opts: [約 25, 約 5, 約 167], ans: 1, cls: [mix, ok, linear], calc: true}
-  - re: c2.dB2
-    ok: []
-    other: [{show: {name: 算式, lines: [20 ＋ 10 ＝ 30 dB。, 每 10 dB 剩十分之一，做三次。, '5,000 ÷ 1,000 ＝ 5 微瓦。']}}]
-- id: 2-3
   art: [fridge, 2]
   steps:
-  - pick: {item: c2.noise, kind: guess, lp: LP-QC-0501, q: 60 dB 全放 4 K 層，晶片上剩幾個？, opts: [約 0.001, 約 0.4, 約 16, '約 1,250'], ans: 2, cls: [quiet, other, ok, other]}
-  - bench: {use: atten, text: 把 60 dB 全放 4 K 層，送一個脈衝。, goal: dB.0 = 60 & up = 60 & dB.2 = 0, say: 削了一百萬倍，還這麼吵？}
-  - card: c2.noisy
-  - art: [fridge, 2]
-  - re: c2.noise
-    ok: [[貓:哼, 你早知道它自己會吵？]]
-    quiet: [[貓, 以為 4 K 很安靜？它不安靜。]]
-    other: [[貓, 讀數比你猜的誠實。]]
-  - pick: {item: c2.heat, kind: guess, lp: LP-QC-0501, q: 60 dB 全放混合室，每條線多幾 nW 的熱？, opts: [約 0, 約 25, '約 2,500', '約 250,000'], ans: 3, cls: [gone, other, other, ok]}
-  - bench: {use: atten, text: 換成 60 dB 全放混合室，再送一次。, goal: dB.2 = 60 & up = 0, say: 雜訊是最低。可是混合室燙到冒紅字。}
-  - card: c2.heat
-  - art: [fridge, 4]
-  - re: c2.heat
-    ok: [[貓:哼, 這你也猜到？]]
-    gone: [[貓, 以為削掉就消失了？它變成熱。]]
-    other: [[貓, 熱得比你猜的多。]]
-- id: 2-4
+  - note: {by: 最底下, paw: true, t: [太吵，睡不著。, 最底下　敬上。]}
+  - [貓, 你看，人家來投訴了。]
+  - me:
+    - {t: 它會寫字？, do: [[貓, 不會。我代筆。]]}
+    - {t: 上面有你的腳印欸。, do: [[貓, 那是公司章。我代筆。]]}
+  - [貓, 我把線拔掉，就不沙沙了。]
+  - [貓:疑, ……那我之前，都在聽我自己那條？]
+- id: 2-2
+  art: [fridge, 2]
+  steps:
+  - ['*', '5 GHz 的線上，約 1,250 個雜訊光子。']
+  - ['*', 最底下只受得了 0.01 個。]
+  - [貓, 倉庫有這種東西，把訊號削小的。]
+  - show: {name: 零件上的標籤, lines: [【10 dB】只留十分之一, 【20 dB】只留百分之一, 【30 dB】只留千分之一], small: 線有溫度，自己會吵。1928 年量到的。, label: 看完了}
+  - pick: {item: c2.blocks, kind: guess, lp: LP-QC-0502, q: '倉庫只剩 10 dB 的。1,250 個要壓到 0.01 以下，最少幾塊？', opts: [4 塊, 5 塊, 6 塊, 7 塊], ans: 2, cls: [four, five, ok, seven], calc: true, lock: 叫貓去搬, use: blocks, tries: 2,
+      re: {four: [{note: {by: 最底下, paw: true, t: [還是吵。]}}], five: [[貓, 差一點點。], [貓, 我可以假裝沒看到。], {note: {by: 最底下, paw: true, t: [我看到了。]}}], seven: [[貓, 第七塊也很重欸。], [貓, 你要講的話，也一起削掉了。]], ok: [[貓, 六塊，剛好過。], [貓, 你用算的，還是用感覺的？], {me: [{t: 一塊少一個 0。, do: [[貓, 就這樣？那我也會。]]}, {t: 感覺。, do: [[貓, 下次段考，幫我感覺一下。]]}]}]},
+      demo: [[貓, '125、12.5、1.25、0.125……'], [貓, 一塊少一個 0。第六塊才過。]]}
+  - card: c2.db
+    said: c2.blocks
+- id: 2-3
   art: [fridge, 3]
   steps:
-  - [貓, 你教過我，越冷的越扛不住熱。]
-  - [貓, 那熱要往上面丟，對吧？]
-  - bench: {use: atten, text: 配出一組：雜訊夠低，每層都不變紅。, goal: atten, say: 真的機器，也常這樣配。, hint: [晶片太吵，下面兩層多削。某層太熱，往上搬。, 三層放一樣多，試試看。]}
+  - [貓, 六塊我都搬好了。全放最底下。]
+  - [貓, 照標籤算，放哪層都一樣嘛。]
+  - bench: {use: atten, blocks: 6, c: [0, 0, 6], who: true, text: 送送看。有人投訴，就搬到沒人投訴。, goal: ok = 1, skip: 5, fix: [2, 2, 2], say: 沒人投訴。我不太習慣。, small: [上限和 0.01 個，都是教學值。, 只算一條線，送脈衝的那一瞬間。, 真的冷凍機，很多條線一起分。], hint: ['貓：越底下，受得了的熱越少。', '貓：每一層都分一點，會怎樣？']}
+- id: 2-4
+  art: [fridge, 4]
+  steps:
+  - note: {by: 混合室, t: [昨晚開始，有人在我家生火。, 混合室]}
+  - [貓, 昨晚沒人動衰減器。]
+  - [貓, 真的。]
+  - phrase: {item: c2.who, kind: guess, lp: LP-QC-0501, fig: night, q: 衰減器蓋著布。昨天和今天，哪裡變了？, line: '混合室多出來的，是從[a]搬來的。', slots: {a: [4 K, 冷板, 貓的箱子]}, cls: {'0': top, '1': ok, '2': box}, use: putback, tries: 2, lock: 照這樣搬回去,
+      re: {ok: [{note: {by: 混合室, t: [不燙了。謝謝。]}}, [貓:疑, 搬近一點，雜訊比較少嘛。], [貓:疑, 我想聽清楚一點，不行喔。]], top: [[貓, '4 K 一點都沒變欸。'], [貓, 沒少東西，怎麼搬回去？]], box: [[貓:哼, 我的箱子裡只有我。]]},
+      demo: [[貓, 冷板的熱，怎麼變 0 了？], [貓, 沒東西在那裡削，才會是 0。]]}
+  - [貓, '那我從 4 K 搬一塊下來。就一塊。']
+  - me:
+      item: c2.move
+      kind: pred
+      lp: LP-QC-0501
+      ans: 1
+      opts:
+      - {t: 才一塊，應該沒差。, do: [{show: {name: 混合室的熱, lines: [搬之前 25 nW, 搬之後 250 nW], label: 搬回去}}, [貓:疑, 一塊而已，十倍？]]}
+      - {t: 一塊也會熱很多。, do: [{show: {name: 混合室的熱, lines: [搬之前 25 nW, 搬之後 250 nW], label: 搬回去}}, [貓:服, 十倍。你怎麼不早講。]]}
   - card: c2.layer
+    said: c2.who
 - id: 2-5
   art: [fridge, 4]
   steps:
-  - cat:
-      item: c2.cat
-      lp: LP-QC-0501
-      say: [分三層好麻煩。, 最下面 50、上面 10，撐得住吧。]
-      conds: [[混合室 50 dB 以上, dB.2 >= 50], [其他兩層合計 10 dB 以下, up <= 10]]
-      bet: 混合室多的熱在 50 nW 以內。
-      predict:
-        pick: {item: c2.cat.guess, kind: pred, lp: LP-QC-0501, q: 照貓的條件做，混合室多幾 nW？, opts: [約 25, 約 50, 約 500, '約 25,000'], ans: 3, cls: [small, small, some, ok]}
-      bench: {use: atten, dB: [20, 20, 20]}
-      broke: heat.2 > 50
-      win: [好啦。雜訊確實很低，熱卻帶不走。]
-      tip: 混合室調到 50 dB，上面兩層合計 10 dB 以下。
+  - ['*', 搬回來的那塊，背面黏著一張紙條。]
+  - note: {by: 沒有署名, paw: true, t: [你也沒睡嗎？], keep: ask}
+  - me:
+      key: c2.saw
+      opts:
+      - {t: 這是要送去底下的？, c: asked, do: [[貓, 那是公司的。], [貓, 你轉過去。]]}
+      - {t: 「也」？, c: also, do: [[貓, 錯字。]]}
+      - {t: （翻回去，還給它）, c: hide, do: [[貓, 你看到了？], {me: [{t: 看到什麼？, do: [[貓, 沒事。]]}, {t: 看到了。, c: also, do: [[貓, 那你當作沒看到。]]}]}]}
+  - art: [closed]
+  - ['*', 啪。貓把箱子關上了。]
+  - note: {by: 箱縫, t: [沒人在。]}
 door:
-  art: [fridge, 4, {door: '1985'}]
-  q: [照設計值送，它卻不動？]
-  steps: [[貓, 到底了。最底下那顆，交給你。]]
-  bye: [去吧。這裡什麼都不會少。]
-redo: {db: [2-2], layers: [2-3, 2-4]}
+  art: [closed]
+  steps: []
+  q: [「你也沒睡嗎？」它想問誰？, 貓關了箱子，不肯說。]
+  bye: [{note: {by: 箱縫, t: [門要關好。]}}]
+redo: {db: [2-2], layers: [2-4]}

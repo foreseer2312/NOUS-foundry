@@ -2,32 +2,38 @@
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
 const G = path.join(__dirname, '../..'), out = process.argv[2], T = { js: 'text/javascript', css: 'text/css', html: 'text/html', webp: 'image/webp' };
 const srv = http.createServer((q, r) => { const f = path.join(G, q.url.replace(/\?.*/, '').replace(/\/$/, '/index.html')); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[f.split('.').pop()] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0);
-/* 演到某一幕的第幾步：at('c1','1-3',4)；找第幾步用 is 那個欄位 */
-const HELP = `window.at=(c,id,f)=>{const ch=CH[c],sc=ch.scenes.find(x=>x.id===id);$('#bar').hidden=false;$('#where').textContent=ch.year?ch.year+'　'+ch.name:ch.name;stage(paint(sc.art));step(sc.steps.find(f));};
-window.nx=()=>$('#next').click();window.key=k=>$('[data-k="'+k+'"]').click();window.put=(id,v)=>{const e=$('#'+id);e.value=v;e.oninput();};window.nap=t=>new Promise(r=>setTimeout(r,t));
+/* 從某一幕的某一步開始演：at('c1','1-3',f)，f 找第幾步 */
+const HELP = `window.nap=t=>new Promise(r=>setTimeout(r,t));
+window.at=(c,id,f)=>{const ch=CH[c],sc=ch.scenes.find(x=>x.id===id);S.node='ch:'+c;$('#bar').hidden=false;$('#where').textContent=ch.year?ch.year+'　'+ch.name:ch.name;view=paint(sc.art);stage(view);play(sc.steps.slice(f?sc.steps.findIndex(f):0));return nap(120);};
+window.nx=async(n=1)=>{for(;n--;){$('#next').click();await nap(80);}};window.key=async k=>{$('#bench [data-k="'+k+'"]').click();await nap(80);};
+window.put=(id,v)=>{const e=$('#'+id);e.value=v;e.oninput();};window.opt=async i=>{$('.opt[data-i="'+i+'"]').click();await nap(60);};window.ok=async()=>{$('#ok').click();await nap(120);};
+window.slots=(...v)=>v.forEach((i,k)=>$$('[data-slot="'+'abc'[k]+'"]')[i].click());window.old=()=>['first','warm','ask','count'].forEach(id=>book(id,KEPT[id]));
 window.tch=c=>NOUS_PROOF.lpsOf(setOf(c)).forEach(lp=>P.rec({lp,kind:'teach'}));window.pass=c=>setOf(c).slots.forEach(()=>NOUS_PROOF.answer(P,setOf(c),{ok:true,sec:40,said:''}));`;
 /* 每張：名字、第一天做什麼、[日期, 做什麼]… 最後一段做完就拍 */
 const D1 = '2026-12-20T10:00:00', D2 = '2026-12-21T19:00:00', D9 = '2026-12-29T19:00:00', ALL = `CASES.ch.slice(0,5).forEach(c=>{tch(c.id);S.fin[c.id]=P.today();});save();`;
 const SHOTS = [
-  ['open', [[D1, `at('c0','0-1',x=>x[0]==='貓')`]]],
-  ['many', [[D1, `G['c0.main']={v:800,cls:'amp'};at('c0','0-6',x=>x.bench&&x.bench.only[0]==='many');key('many');await nap(200);key('many')`]]],
-  ['cat', [[D1, `tch('c0');at('c0','0-7',x=>x.cat);await nap(100);nx();await nap(100);nx();await nap(100);put('sl',360);$('#ok').click();await nap(100);key('many')`]]],
-  ['box', [[D1, `at('c0','0-8',x=>x.pick);$('[data-i="0"]').click()`]]],
-  ['t1908', [[D1, `at('c1','1-1',x=>x[0]==='*')`]]],
-  ['wires', [[D1, `at('c1','1-3',x=>x.bench);key('on')`]]],
-  ['atten', [[D1, `at('c2','2-4',x=>x.bench);for(const i of [0,0,1,1,2,2]){$('[data-s="'+i+'"][data-d="1"]').click()}document.querySelector('#bench .key.hot').click()`]]],
-  ['loud', [[D1, `at('c3','3-2',x=>x.bench&&/10 格/.test(x.bench.text));put('kn',10);document.querySelector('#bench .key.hot').click()`]]],
-  ['sweep', [[D1, `G['c3.f']={v:4.9,cls:'ok'};at('c3','3-3',x=>x.bench);key('go')`]]],
-  ['decay', [[D1, `at('c4','4-2',x=>x.bench);for(const t of [50,100,200,300,400]){put('kt',t);key('many');await nap(80)}`]]],
-  ['days', [[D1, `at('c4','4-5',x=>x.pick);$('[data-i="1"]').click()`]]],
-  ['trust', [[D1, `at('c4','4-6',x=>x.cat);await nap(100);nx();await nap(100);$('[data-i="0"]').click();$('#ok').click();await nap(100);$('[data-d2="2"]').click();put('kt',100);key('many')`]]],
-  ['lamp', [[D1, `at('c5','5-2',x=>x.bench&&x.bench.point);$('[data-c="0"]').click();$('[data-c="1"]').click()`]]],
-  ['dist', [[D1, `at('c5','5-4',x=>x.bench);key('go')`]]],
-  ['turn', [[D1, `at('c6','6-3',x=>x.bench&&x.bench.keys[0]==='over');key('over');key('many')`]]],
-  ['fixed', [[D1, `at('c6','6-5',x=>x.bench);key('step');key('many')`]]],
-  ['end', [[D1, `at('c6','6-6',x=>x[0]==='貓:睡');stage(ART.end());say('貓:睡','拿去。你做得到的，都寫在護照裡。')`]]],
+  ['open', [[D1, `await at('c0','0-1',x=>x.menu);$('[data-m]').click();await nap(100)`]]],
+  ['teach', [[D1, `await at('c0','0-3',x=>x.phrase);slots(2);await ok();await nx()`]]],
+  ['tag', [[D1, `await at('c0','0-4',x=>x.pick);await opt(0);await ok()`]]],
+  ['two', [[D1, `await at('c0','0-5',x=>x.bench);await key('many');$('[data-box=B]').click();await key('many')`]]],
+  ['cover', [[D1, `S.fin.c0=P.today();go('ch:c1')`]]],
+  ['catch', [[D1, `await at('c1','1-3',x=>x.bench);await key('on');await key('bare');await nx(3);[...$$('.opt')].find(e=>/0 條，14/.test(e.textContent)).click()`]]],
+  ['fit', [[D1, `await at('c1','1-3',x=>x.bench&&x.bench.pickN);await key('on')`]]],
+  ['atten', [[D1, `await at('c2','2-3',x=>x.bench);await key('go')`]]],
+  ['ask', [[D1, `await at('c2','2-5')`]]],
+  ['desk', [[D1, `await at('c3','3-2')`]]],
+  ['sheet', [[D1, `await at('c3','3-4',x=>x.bench);put('kf',5.0);await key('many')`]]],
+  ['lie', [[D1, `await at('c4','4-2',x=>x.bench);$('[data-q1="2"]').click();await key('many')`]]],
+  ['bowl', [[D1, `await at('c4','4-3',x=>x.pick);await opt(1);await ok()`]]],
+  ['repair', [[D1, `await at('c4','4-4',x=>x.phrase);$$('[data-slot="a"]')[2].click();$$('[data-slot="b"]')[1].click()`]]],
+  ['fool', [[D1, `await at('c5','5-2',x=>x.bench);$('[data-w="0"]').click();$('[data-w="1"]').click();await key('go')`]]],
+  ['seal', [[D1, `await at('c5','5-3',x=>x.seal);$('[data-seal="r0"]').click();$('[data-seal="r2"]').click();await ok();await nx()`]]],
+  ['dist', [[D1, `await at('c5','5-4',x=>x.bench);put('kp',5);await key('go')`]]],
+  ['combo', [[D1, `await at('c6','6-2',x=>x.bench);await key('M');await key('O');await key('go')`]]],
+  ['who', [[D1, `old();await at('c6','6-5',x=>x.catch)`]]],
+  ['book', [[D1, `old();S.cards=['c0.settle','c0.square'];await at('c2','2-5');$('#b-card').click()`]]],
   ['proof', [[D1, ALL], [D2, `go('proof:c0')`]]],
-  ['back', [[D1, `CASES.ch.slice(0,2).forEach(c=>{tch(c.id);S.fin[c.id]=P.today();});S.mem['c0.capsule']={v:'剩一半'};save();`], [D2, `go('back')`]]],
+  ['back', [[D1, `CASES.ch.slice(0,2).forEach(c=>{tch(c.id);S.fin[c.id]=P.today();});save();`], [D2, `go('back')`]]],
   ['cert', [[D1, ALL], [D2, `pass('c0');go('out:c0:A')`]]],
   ['home', [[D1, `CASES.ch.slice(0,3).forEach(c=>{tch(c.id);S.fin[c.id]=P.today();});save();`], [D2, `pass('c0');go('home')`]]],
   ['pass', [[D1, ALL], [D2, `['c0','c1','c2','c3','c4'].forEach(pass)`], [D9, `['c0','c1'].forEach(pass);location.href='../index.html#passport'`]], `[...document.querySelectorAll('h3')].find(e=>e.textContent==='解開的謎').scrollIntoView();scrollBy(0,-8)`],

@@ -1,5 +1,5 @@
 id: F-QC-0035
-title: 1985 年怎麼看出電路的能量一階一階：照微波，頻率對上能階差時，電路跳到上一階，從那裡穿隧出去（出現電壓）的機會大增；各階間距不相等
+title: 1985 年怎麼看出電路的能量一階一階：固定微波頻率、調偏壓電流，能階差對上微波時，電路跳到上一階，從那裡穿隧出去（出現電壓）的機會大增；各階間距不相等
 layer: 原理
 history: true
 type: 事實
@@ -17,7 +17,7 @@ sources:
 - Devoret, Wallraff, Martinis, Superconducting Qubits：A Short Review, arXiv:cond-mat/0411174（2004）：「energy levels are found in the well [3] with non-degenerate spacings」「the tunneling rate increases by a factor of approximately 500 each time we go from one energy level to the next」
 notes: '- 補 F-QC-0010：當年的電路是單一個加了偏壓電流的約瑟夫森接面，還不是量子位元。
 
-  - 門題「怎麼看出能量一階一階？」的答案：用不同頻率的微波照它，只有特定頻率會讓它突然容易「逃出去」（量到電壓）；每一階之間的頻率不一樣。這正是玩家第三章掃頻找峰的動作，可以呼應。
+  - 門題「怎麼看出能量一階一階？」的答案：固定微波的頻率，慢慢調偏壓電流；調到某一階的能量差剛好對上微波，它就突然容易「逃出去」（量到電壓）。每一階對上的電流不一樣。玩家第三章是固定電路、改頻率去找峰，兩邊看的是同一件事：頻率要對上能量差。
 
   - 「每高一階，穿隧率約多 500 倍」是 2004 年談相位量子位元讀出時的數字，不是 1985 年的量測，不要寫成 1985 年的。
 

@@ -1,12 +1,12 @@
 // 量子館的圖：劇本裡叫得到的每一幕，都要有檔案；檔案也都要有人用。
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('fs'), path = require('path');
 const DIR = path.join(__dirname, '../../sources/prototypes/fab_quantum'), { ART, catFace } = require(path.join(DIR, 'art.js')), CASES = require(path.join(DIR, 'cases.js'));
-const arts = []; (function walk(x) { if (Array.isArray(x)) x.forEach(walk); else if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) k === 'art' ? arts.push(v) : walk(v); })(CASES.ch);
+const arts = []; (function walk(x) { if (Array.isArray(x)) x.forEach(walk); else if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) k === 'art' ? arts.push(v) : walk(v); })(CASES.ch); arts.push(...CASES.ch.filter(c => c.year).map(c => ['timewin', String(c.year)]));   // 每章開場的那年
 const imgs = h => [...h.matchAll(/img\/([\w-]+\.webp)/g)].map(m => m[1]), draw = a => ART[a[0]](...a.slice(1));
 const used = new Set([...arts.map(draw), ...['', '哼', '疑', '服', '睡'].map(catFace)].flatMap(imgs));
 
 test('劇本的每一幕都畫得出來，圖檔都在', () => {
-  assert.ok(arts.length > 60);
+  assert.ok(arts.length > 45);
   for (const a of arts) { const f = imgs(draw(a)); assert.equal(f.length, 1, a.join()); assert.ok(fs.existsSync(path.join(DIR, 'img', f[0])), f[0]); }
   for (const m of ['', '哼', '疑', '服', '睡']) assert.ok(fs.existsSync(path.join(DIR, 'img', imgs(catFace(m))[0])), m);
 });

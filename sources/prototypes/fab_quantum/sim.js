@@ -18,7 +18,7 @@ const coolPower = T => P20 * (T / 20) ** 2, tempAt = L => 20 * Math.sqrt(L / P20
 const mxcT = (n, q) => tempAt(L0 + n * q), lineBudget = n => (P20 - L0) / n;
 
 /* ── 第二章：三層衰減器。層溫 K；功率 nW；預算是教學值 ── */
-const LAYERS = [4, .1, .01], BUDGET = [1e6, 5000, 50], CHIP = .25, SOURCE = 1e6, NOISE = .01, N300 = 1250;
+const LAYERS = [4, .1, .01], BUDGET = [1e6, 30000, 300], CHIP = .25, SOURCE = 1e6, NOISE = .01, N300 = 1250;
 const thermal = T => 1 / (Math.exp(.0479924 * 5 / T) - 1);   // hf／k ＝ 0.048 K（每 GHz）
 function wiring(...dB) {
   const a = dB.map(x => 10 ** (-x / 10)); let noise = N300; const after = a.map((x, i) => noise = noise * x + thermal(LAYERS[i]) * (1 - x));
@@ -37,13 +37,19 @@ const found = pts => pts.some(([, p], i) => i && p >= .25);
 const stay = (t, T1) => Math.exp(-t / T1), t1Day = d => 1 / (1 / 100 + .01 * 4 / (4 + d * d));
 
 /* ── 第五章：錯誤率用 %，門檻 1%，A ＝ 0.03（教學值） ── */
+/* 貓只看兩盞燈：兩盞都亮是中間那顆，亮一盞是旁邊那顆，都不亮就當沒事 */
+const look = e => { const [a, b] = checks(e); return a && b ? 1 : a ? 0 : b ? 2 : null; };
+/* 貼封條值一夜：r0–r2 是讀、c0 c1 是比。留了能讀的，貓就會讀；比的被封，就找不出翻掉的那顆 */
+const night = seal => { const k = ['r0', 'r1', 'r2'].findIndex(x => !seal.includes(x)); return k >= 0 ? ['read', k] : [seal.some(x => x[0] === 'c') ? 'blind' : 'ok']; };
 const checks = e => [+(e[0] !== e[1]), +(e[1] !== e[2])], logical = (p, d) => 3 * p ** ((d + 1) / 2);
 
 /* ── 終章：四個編號的振幅 ── */
 const start4 = () => [.5, .5, .5, .5], fixed4 = j => [0, 1, 2, 3].map(i => +(i === j)), mark = (a, k) => a.map((x, i) => i === k ? -x : x);
 const over = a => { const m = a.reduce((s, x) => s + x) / a.length; return a.map(x => 2 * m - x); };
+/* 招式列：M 標記、O 翻到平均另一邊。回傳做完以後 3 號的振幅 */
+const combo = q => [...q].reduce((a, k) => k === 'M' ? mark(a, 2) : over(a), start4())[2];
 const grover = (N, k) => Math.sin((2 * k + 1) * Math.asin(1 / Math.sqrt(N))) ** 2;
 
-const API = { rng, shots, within, seedFor, p1, coolPower, mxcT, lineBudget, P20, L0, thermal, wiring, BUDGET, NOISE, freq, flip, mxcHot, sweep, found, stay, t1Day, checks, logical, start4, fixed4, mark, over, grover };
+const API = { rng, shots, within, seedFor, p1, coolPower, tempAt, mxcT, lineBudget, P20, L0, thermal, wiring, BUDGET, NOISE, freq, flip, mxcHot, sweep, found, stay, t1Day, checks, look, night, logical, start4, fixed4, mark, over, combo, grover };
 if (typeof module !== 'undefined') module.exports = API; else root.QSIM = API;
 })(this);
