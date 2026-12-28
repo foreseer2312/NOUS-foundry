@@ -8,7 +8,7 @@ proof:
   gapDays: 1            # 隔一天：離上次碰到這個學習點，日期至少差 1
   gapHours: 8           # 暫定：避免 23 點學、0 點就考
   weekDays: 7           # 隔週：離上次碰到滿 7 天再過一次，換金色
-  naiveMax: 0.35        # core.md：沒學過的人兩題都對的比例，超過就不算證據夠
+  naiveMax: 0.35        # core.md：沒學過的人兩題都對的比例，超過就不算證據夠，隔週也不發、不給金色
   passTarget: 0.60      # core.md：玩過的人兩題都對的門檻
 model:
   prior: {mean: -0.6, sd: 1.3, k: 3}   # 沿用 V3、V4；mean、sd 暫定
@@ -26,7 +26,7 @@ kinds:
   start: {m: true, touch: true}        # 教之前的起點題；有學後證據就退場
   pred: {m: true, touch: true}         # 教過之後、動手之前的預測
   meas: {m: true, touch: true, now: true}
-  cat: {m: true, touch: true, now: true}   # 說給貓聽
+  cat: {touch: true, now: true}        # 說給貓聽：同一次預測已經記成 pred，不再進模型
   proof: {m: true, touch: true}
   chal: {m: true, touch: true}         # 極限挑戰：每個學習點各一筆，看不出對錯的不進模型
   old: {}                              # 舊存檔的證明：只墊高徽章（best），不算現在會，也不算證據夠

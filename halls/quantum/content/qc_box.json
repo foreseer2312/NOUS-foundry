@@ -2,9 +2,9 @@
  "page": "qc_box",
  "source": "halls/quantum/cases",
  "artifact": "",
- "sha256": "251d2a4423b828ca78a764a5857b66bf53940571fc0a7f5672776b6e50a6a1a6",
+ "sha256": "2210d3f721c8595245d772a4350fa132455c9fe4515c68d3f9ffc56fedc55de0",
  "counts": {
-  "segments": 1127,
+  "segments": 1131,
   "items": 44
  },
  "segments": [
@@ -97,8 +97,24 @@
    "text": "選好了？開吧。反正攔不住你。"
   },
   {
-   "path": "qc.story.0-2[0]",
-   "text": "醒的。其實不用等你開。"
+   "path": "qc.story.0-2[0].awake[0]",
+   "text": "醒的。算你矇對。"
+  },
+  {
+   "path": "qc.story.0-2[0].asleep[0]",
+   "text": "醒的。你猜的那個沒出現。"
+  },
+  {
+   "path": "qc.story.0-2[0].both[0]",
+   "text": "醒的。兩種只出現一種。"
+  },
+  {
+   "path": "qc.story.0-2[0].fixed[0]",
+   "text": "醒的。早就定好？先記著。"
+  },
+  {
+   "path": "qc.story.0-2[0].other[0]",
+   "text": "醒的。"
   },
   {
    "path": "qc.story.0-2[1]",
@@ -126,14 +142,10 @@
   },
   {
    "path": "qc.story.0-3[3]",
-   "text": "論文寫活貓和死貓。我堅持說睡或醒。"
-  },
-  {
-   "path": "qc.story.0-3[4]",
    "text": "那到底有沒有東西，開之前真的兩種都在？"
   },
   {
-   "path": "qc.story.0-3[5]",
+   "path": "qc.story.0-3[4]",
    "text": "聽說有人蓋了一個真的盒子。"
   },
   {
@@ -142,18 +154,14 @@
   },
   {
    "path": "qc.story.0-4[1]",
-   "text": "金色的。品味還行。"
-  },
-  {
-   "path": "qc.story.0-4[2]",
    "text": "最底下，比宇宙背景輻射冷一百倍以上。"
   },
   {
-   "path": "qc.story.0-4[4]",
+   "path": "qc.story.0-4[3]",
    "text": "人進不去。只能從線送問題下去。"
   },
   {
-   "path": "qc.story.0-4[6]",
+   "path": "qc.story.0-4[5]",
    "text": "最底下有顆量子位元：兩片金屬板，約 0.75 毫米。"
   },
   {
@@ -198,7 +206,7 @@
   },
   {
    "path": "qc.story.0-6[0].bench.text",
-   "text": "重新準備，再量一次。做十次看看。"
+   "text": "重新準備，馬上量一次。做十次看看。"
   },
   {
    "path": "qc.story.0-6[0].bench.say",
@@ -309,26 +317,6 @@
    "text": "once"
   },
   {
-   "path": "qc.story.0-7[0].cat.see.q",
-   "text": "你看到了什麼？"
-  },
-  {
-   "path": "qc.story.0-7[0].cat.see.opts[0]",
-   "text": "大約三成六是 1"
-  },
-  {
-   "path": "qc.story.0-7[0].cat.see.opts[1]",
-   "text": "大約六成是 1"
-  },
-  {
-   "path": "qc.story.0-7[0].cat.see.opts[2]",
-   "text": "幾乎都是 1"
-  },
-  {
-   "path": "qc.story.0-7[0].cat.see.why",
-   "text": "1 這邊的振幅 0.6，平方是 0.36。"
-  },
-  {
    "path": "qc.story.0-7[0].cat.win[0]",
    "text": "好啦。量一次不算數。"
   },
@@ -382,11 +370,11 @@
   },
   {
    "path": "qc.story.0-8[7]",
-   "text": "封好了。到第四章再打開。"
+   "text": "封好了。到 1972 那扇門再開。"
   },
   {
    "path": "qc.story.c0-door.q[0]",
-   "text": "越往下越冷，帶得走的熱卻越少？"
+   "text": "只是多接了線，最冷那層就超標？"
   },
   {
    "path": "qc.story.c0-door.steps[0]",
@@ -394,6 +382,10 @@
   },
   {
    "path": "qc.story.c0-door.bye[0]",
+   "text": "鐵盒我看著。你押「{c0.capsule}」。"
+  },
+  {
+   "path": "qc.story.c0-door.bye[1]",
    "text": "去吧。這裡什麼都不會少。"
   },
   {
@@ -438,7 +430,7 @@
   },
   {
    "path": "qc.card.c1.power[3]",
-   "text": "熱多一倍，溫度只多約 1.4 倍。"
+   "text": "熱多一倍，溫度變成約 1.4 倍。"
   },
   {
    "path": "qc.card.c1.balance.name",
@@ -466,47 +458,31 @@
   },
   {
    "path": "qc.story.1-1[0]",
-   "text": "1908 年，昂內斯第一次把氦變成液體。"
+   "text": "1908 年，昂內斯第一次把氦變成液體，約 4 K。"
   },
   {
    "path": "qc.story.1-1[1]",
-   "text": "1911 年，又發現汞在約 4.2 K 超導。"
-  },
-  {
-   "path": "qc.story.1-1[2]",
    "text": "4 K？夠冷了吧。"
   },
   {
-   "path": "qc.story.1-1[3]",
-   "text": "約 4 K，對量子位元夠冷嗎？"
-  },
-  {
-   "path": "qc.story.1-1[6]",
+   "path": "qc.story.1-1[4]",
    "text": "所以還要往下。"
   },
   {
    "path": "qc.story.1-2[0]",
-   "text": "我約 10 瓦。"
-  },
-  {
-   "path": "qc.story.1-2[1]",
-   "text": "貓的 10 瓦是教學值。"
-  },
-  {
-   "path": "qc.story.1-2[2]",
    "text": "混合室在 20 mK，只帶得走 19 微瓦。"
   },
   {
+   "path": "qc.story.1-2[1]",
+   "text": "我約 10 瓦，是它的五十萬倍。"
+  },
+  {
+   "path": "qc.story.1-2[2]",
+   "text": "貓的 10 瓦是教學值。"
+  },
+  {
    "path": "qc.story.1-2[3]",
-   "text": "差五十萬倍。我一進去，整台就熱了。"
-  },
-  {
-   "path": "qc.story.1-2[4]",
-   "text": "好。我留在頂板。"
-  },
-  {
-   "path": "qc.story.1-2[5]",
-   "text": "你下去，從讀出線跟我說。"
+   "text": "好。我留在頂板，你從讀出線跟我說。"
   },
   {
    "path": "qc.story.1-3[0]",
@@ -601,60 +577,44 @@
    "text": "只有最細的那種過關。差一點也不行。"
   },
   {
-   "path": "qc.story.1-4[3].pick.q",
-   "text": "哪一種線過關了？"
-  },
-  {
-   "path": "qc.story.1-4[3].pick.opts[0]",
-   "text": "每條 0.5 微瓦"
-  },
-  {
-   "path": "qc.story.1-4[3].pick.opts[1]",
-   "text": "每條 0.4 微瓦"
-  },
-  {
-   "path": "qc.story.1-4[3].pick.opts[2]",
-   "text": "每條 0.35 微瓦"
-  },
-  {
-   "path": "qc.story.1-4[3].pick.lock",
-   "text": "就是它"
-  },
-  {
-   "path": "qc.story.1-4[5].ok[0]",
+   "path": "qc.story.1-4[4].ok[0]",
    "text": "剛剛好。我就喜歡剛剛好。"
   },
   {
-   "path": "qc.story.1-4[5].nosub[0]",
+   "path": "qc.story.1-4[4].nosub[0]",
    "text": "沒扣掉原本的 9.5 吧？"
   },
   {
-   "path": "qc.story.1-4[5].nosub[1].show.name",
+   "path": "qc.story.1-4[4].nosub[1].show.name",
    "text": "算式"
   },
   {
-   "path": "qc.story.1-4[5].nosub[1].show.lines[0]",
+   "path": "qc.story.1-4[4].nosub[1].show.lines[0]",
    "text": "(19 − 9.5) ÷ 24，約 0.40 微瓦。"
   },
   {
-   "path": "qc.story.1-4[5].whole[0]",
+   "path": "qc.story.1-4[4].whole[0]",
    "text": "整份給一條線？其他 23 條哭了。"
   },
   {
-   "path": "qc.story.1-4[5].whole[1].show.name",
+   "path": "qc.story.1-4[4].whole[1].show.name",
    "text": "算式"
   },
   {
-   "path": "qc.story.1-4[5].whole[1].show.lines[0]",
+   "path": "qc.story.1-4[4].whole[1].show.lines[0]",
    "text": "(19 − 9.5) ÷ 24，約 0.40 微瓦。"
   },
   {
    "path": "qc.story.1-5[0].cat.say[0]",
-   "text": "重來。我說的是最冷那層最會吸熱。"
+   "text": "客戶說，放寬到 30 mK 也行。"
   },
   {
    "path": "qc.story.1-5[0].cat.say[1]",
-   "text": "在混合室多接 20 條以上，還是 20 mK 以下。"
+   "text": "溫度 1.5 倍，帶走的熱也 1.5 倍吧。"
+  },
+  {
+   "path": "qc.story.1-5[0].cat.say[2]",
+   "text": "那接 40 條粗線，一定爆。"
   },
   {
    "path": "qc.story.1-5[0].cat.conds[0]",
@@ -662,7 +622,7 @@
   },
   {
    "path": "qc.story.1-5[0].cat.conds[1]",
-   "text": "20 條以上"
+   "text": "40 條"
   },
   {
    "path": "qc.story.1-5[0].cat.conds[2]",
@@ -670,51 +630,99 @@
   },
   {
    "path": "qc.story.1-5[0].cat.bet",
-   "text": "混合室還在 20 mK 以下。"
+   "text": "混合室會熱到 30 mK 以上。"
   },
   {
-   "path": "qc.story.1-5[0].cat.predict.slide.q",
-   "text": "照貓的條件做，會停在幾 mK？"
+   "path": "qc.story.1-5[0].cat.predict.pick.ctx0",
+   "text": "20 mK 帶得走 19 微瓦。貓要你報 30 mK 的。"
   },
   {
-   "path": "qc.story.1-5[0].cat.predict.slide.unit",
-   "text": " mK"
+   "path": "qc.story.1-5[0].cat.predict.pick.q",
+   "text": "30 mK 帶得走幾微瓦？"
   },
   {
-   "path": "qc.story.1-5[0].cat.predict.slide.zones[0][2]",
-   "text": "ok"
+   "path": "qc.story.1-5[0].cat.predict.pick.opts[0]",
+   "text": "約 28.5"
   },
   {
-   "path": "qc.story.1-5[0].cat.predict.slide.zones[1][2]",
-   "text": "coldest"
+   "path": "qc.story.1-5[0].cat.predict.pick.opts[1]",
+   "text": "約 43"
   },
   {
-   "path": "qc.story.1-5[0].cat.see.q",
-   "text": "你看到了什麼？"
-  },
-  {
-   "path": "qc.story.1-5[0].cat.see.opts[0]",
-   "text": "溫度降了"
-  },
-  {
-   "path": "qc.story.1-5[0].cat.see.opts[1]",
-   "text": "溫度停在 20 mK 以上"
-  },
-  {
-   "path": "qc.story.1-5[0].cat.see.opts[2]",
-   "text": "溫度沒變"
-  },
-  {
-   "path": "qc.story.1-5[0].cat.see.why",
-   "text": "看紅線：溫度過了 20 mK。"
+   "path": "qc.story.1-5[0].cat.predict.pick.opts[2]",
+   "text": "約 57"
   },
   {
    "path": "qc.story.1-5[0].cat.win[0]",
-   "text": "好啦。越冷的越扛不住熱。"
+   "text": "沒爆？原來是平方。"
   },
   {
    "path": "qc.story.1-5[0].cat.tip",
-   "text": "選每條 0.5 微瓦的線，條數調到 20 以上，再接上。"
+   "text": "選每條 0.5 微瓦的線，條數調到 40，再接上。"
+  },
+  {
+   "path": "qc.story.1-5[1].other[0].show.name",
+   "text": "算式"
+  },
+  {
+   "path": "qc.story.1-5[1].other[0].show.lines[0]",
+   "text": "溫度 1.5 倍，熱是 1.5 × 1.5 ＝ 2.25 倍。"
+  },
+  {
+   "path": "qc.story.1-5[1].other[0].show.lines[1]",
+   "text": "19 × 2.25，約 43 微瓦。"
+  },
+  {
+   "path": "qc.story.1-5[3]",
+   "text": "我要訂線。一條最多幾微瓦？"
+  },
+  {
+   "path": "qc.story.1-5[4].pick.ctx0",
+   "text": "30 mK 帶得走約 43 微瓦，原本已經進來 9.5 微瓦。"
+  },
+  {
+   "path": "qc.story.1-5[4].pick.q",
+   "text": "接 40 條，一條最多幾微瓦？"
+  },
+  {
+   "path": "qc.story.1-5[4].pick.opts[0]",
+   "text": "約 0.2"
+  },
+  {
+   "path": "qc.story.1-5[4].pick.opts[1]",
+   "text": "約 0.8"
+  },
+  {
+   "path": "qc.story.1-5[4].pick.opts[2]",
+   "text": "約 1.1"
+  },
+  {
+   "path": "qc.story.1-5[6].ok[0]",
+   "text": "好，照你報的訂。"
+  },
+  {
+   "path": "qc.story.1-5[6].nosub[0]",
+   "text": "原本那 9.5，你沒扣。"
+  },
+  {
+   "path": "qc.story.1-5[6].nosub[1].show.name",
+   "text": "算式"
+  },
+  {
+   "path": "qc.story.1-5[6].nosub[1].show.lines[0]",
+   "text": "(43 − 9.5) ÷ 40，約 0.8 微瓦。"
+  },
+  {
+   "path": "qc.story.1-5[6].cold[0]",
+   "text": "這是 20 mK 的帳。"
+  },
+  {
+   "path": "qc.story.1-5[6].cold[1].show.name",
+   "text": "算式"
+  },
+  {
+   "path": "qc.story.1-5[6].cold[1].show.lines[0]",
+   "text": "(43 − 9.5) ÷ 40，約 0.8 微瓦。"
   },
   {
    "path": "qc.story.c1-door.q[0]",
@@ -853,6 +861,42 @@
    "text": "差得遠。看卡。"
   },
   {
+   "path": "qc.story.2-2[4].pick.ctx0",
+   "text": "訊號送出 5,000 微瓦，先過 20 dB，再過 10 dB。"
+  },
+  {
+   "path": "qc.story.2-2[4].pick.q",
+   "text": "剩幾微瓦？"
+  },
+  {
+   "path": "qc.story.2-2[4].pick.opts[0]",
+   "text": "約 25"
+  },
+  {
+   "path": "qc.story.2-2[4].pick.opts[1]",
+   "text": "約 5"
+  },
+  {
+   "path": "qc.story.2-2[4].pick.opts[2]",
+   "text": "約 167"
+  },
+  {
+   "path": "qc.story.2-2[5].other[0].show.name",
+   "text": "算式"
+  },
+  {
+   "path": "qc.story.2-2[5].other[0].show.lines[0]",
+   "text": "20 ＋ 10 ＝ 30 dB。"
+  },
+  {
+   "path": "qc.story.2-2[5].other[0].show.lines[1]",
+   "text": "每 10 dB 剩十分之一，做三次。"
+  },
+  {
+   "path": "qc.story.2-2[5].other[0].show.lines[2]",
+   "text": "5,000 ÷ 1,000 ＝ 5 微瓦。"
+  },
+  {
    "path": "qc.story.2-3[0].pick.q",
    "text": "60 dB 全放 4 K 層，晶片上剩幾個？"
   },
@@ -949,12 +993,20 @@
    "text": "真的機器，也常這樣配。"
   },
   {
+   "path": "qc.story.2-4[2].bench.hint[0]",
+   "text": "晶片太吵，下面兩層多削。某層太熱，往上搬。"
+  },
+  {
+   "path": "qc.story.2-4[2].bench.hint[1]",
+   "text": "三層放一樣多，試試看。"
+  },
+  {
    "path": "qc.story.2-5[0].cat.say[0]",
-   "text": "60 太多。我改成最下面 50、上面 10。"
+   "text": "分三層好麻煩。"
   },
   {
    "path": "qc.story.2-5[0].cat.say[1]",
-   "text": "這樣雜訊最低，混合室也撐得住。"
+   "text": "最下面 50、上面 10，撐得住吧。"
   },
   {
    "path": "qc.story.2-5[0].cat.conds[0]",
@@ -982,31 +1034,15 @@
   },
   {
    "path": "qc.story.2-5[0].cat.predict.pick.opts[2]",
+   "text": "約 500"
+  },
+  {
+   "path": "qc.story.2-5[0].cat.predict.pick.opts[3]",
    "text": "約 25,000"
   },
   {
-   "path": "qc.story.2-5[0].cat.see.q",
-   "text": "你看到了什麼？"
-  },
-  {
-   "path": "qc.story.2-5[0].cat.see.opts[0]",
-   "text": "混合室的熱超過很多"
-  },
-  {
-   "path": "qc.story.2-5[0].cat.see.opts[1]",
-   "text": "混合室的熱剛好"
-  },
-  {
-   "path": "qc.story.2-5[0].cat.see.opts[2]",
-   "text": "混合室沒有變熱"
-  },
-  {
-   "path": "qc.story.2-5[0].cat.see.why",
-   "text": "看混合室那一格：它變紅了。"
-  },
-  {
    "path": "qc.story.2-5[0].cat.win[0]",
-   "text": "好啦。雜訊確實最低，熱卻帶不走。"
+   "text": "好啦。雜訊確實很低，熱卻帶不走。"
   },
   {
    "path": "qc.story.2-5[0].cat.tip",
@@ -1241,64 +1277,44 @@
    "text": "這顆的接面，是在無塵室做的。"
   },
   {
-   "path": "qc.story.3-3[2].slide.lv",
+   "path": "qc.story.3-3[3].slide.lv",
    "text": "難"
   },
   {
-   "path": "qc.story.3-3[2].slide.ctx0",
+   "path": "qc.story.3-3[3].slide.ctx0",
    "text": "1 號的電阻，比目標高約 4%。目標是 5.00 GHz。"
   },
   {
-   "path": "qc.story.3-3[2].slide.q",
+   "path": "qc.story.3-3[3].slide.q",
    "text": "它的頻率大約在哪？"
   },
   {
-   "path": "qc.story.3-3[2].slide.unit",
+   "path": "qc.story.3-3[3].slide.unit",
    "text": " GHz"
   },
   {
-   "path": "qc.story.3-3[2].slide.zones[0][2]",
+   "path": "qc.story.3-3[3].slide.zones[0][2]",
    "text": "ok"
   },
   {
-   "path": "qc.story.3-3[2].slide.zones[1][2]",
+   "path": "qc.story.3-3[3].slide.zones[1][2]",
    "text": "nohalf"
   },
   {
-   "path": "qc.story.3-3[2].slide.zones[2][2]",
+   "path": "qc.story.3-3[3].slide.zones[2][2]",
    "text": "twice"
   },
   {
-   "path": "qc.story.3-3[2].slide.zones[3][2]",
+   "path": "qc.story.3-3[3].slide.zones[3][2]",
    "text": "none"
   },
   {
-   "path": "qc.story.3-3[2].slide.zones[4][2]",
+   "path": "qc.story.3-3[3].slide.zones[4][2]",
    "text": "rev"
   },
   {
-   "path": "qc.story.3-3[2].slide.zones[5][2]",
+   "path": "qc.story.3-3[3].slide.zones[5][2]",
    "text": "rev2"
-  },
-  {
-   "path": "qc.story.3-3[4].pick.q",
-   "text": "峰在哪裡？"
-  },
-  {
-   "path": "qc.story.3-3[4].pick.opts[0]",
-   "text": "比 5.00 GHz 低"
-  },
-  {
-   "path": "qc.story.3-3[4].pick.opts[1]",
-   "text": "就在 5.00 GHz"
-  },
-  {
-   "path": "qc.story.3-3[4].pick.opts[2]",
-   "text": "比 5.00 GHz 高"
-  },
-  {
-   "path": "qc.story.3-3[4].pick.lock",
-   "text": "就在這"
   },
   {
    "path": "qc.story.3-3[6].ok[0]",
@@ -1362,11 +1378,11 @@
   },
   {
    "path": "qc.story.3-5[0].cat.say[0]",
-   "text": "換 2 號。2 號的峰在 4.80 GHz。"
+   "text": "2 號的峰在 4.80，只差 0.2。"
   },
   {
    "path": "qc.story.3-5[0].cat.say[1]",
-   "text": "5.0 推不動，是太小聲。"
+   "text": "開最大，5.0 也推得動吧？"
   },
   {
    "path": "qc.story.3-5[0].cat.conds[0]",
@@ -1399,26 +1415,6 @@
   {
    "path": "qc.story.3-5[0].cat.bench.name",
    "text": "2 號"
-  },
-  {
-   "path": "qc.story.3-5[0].cat.see.q",
-   "text": "你看到了什麼？"
-  },
-  {
-   "path": "qc.story.3-5[0].cat.see.opts[0]",
-   "text": "大半是 1"
-  },
-  {
-   "path": "qc.story.3-5[0].cat.see.opts[1]",
-   "text": "一半是 1"
-  },
-  {
-   "path": "qc.story.3-5[0].cat.see.opts[2]",
-   "text": "幾乎沒有 1"
-  },
-  {
-   "path": "qc.story.3-5[0].cat.see.why",
-   "text": "看長條：1 那一條幾乎是空的。"
   },
   {
    "path": "qc.story.3-5[0].cat.win[0]",
@@ -1467,26 +1463,6 @@
   {
    "path": "qc.story.3-6[0].cat.bench.name",
    "text": "2 號"
-  },
-  {
-   "path": "qc.story.3-6[0].cat.see.q",
-   "text": "你看到了什麼？"
-  },
-  {
-   "path": "qc.story.3-6[0].cat.see.opts[0]",
-   "text": "越高越推得動"
-  },
-  {
-   "path": "qc.story.3-6[0].cat.see.opts[1]",
-   "text": "還是幾乎沒有 1"
-  },
-  {
-   "path": "qc.story.3-6[0].cat.see.opts[2]",
-   "text": "一半是 1"
-  },
-  {
-   "path": "qc.story.3-6[0].cat.see.why",
-   "text": "看長條：頻率更高，1 還是幾乎沒有。"
   },
   {
    "path": "qc.story.3-6[0].cat.win[0]",
@@ -1585,8 +1561,20 @@
    "text": "頻率對上量子位元，才接得走能量。"
   },
   {
-   "path": "qc.card.c4.tls[3]",
-   "text": "飄開了，T1 常會回來。"
+   "path": "qc.card.c4.back.name",
+   "text": "飄開了"
+  },
+  {
+   "path": "qc.card.c4.back[0]",
+   "text": "只有一顆變差，先想到缺陷對上頻率。"
+  },
+  {
+   "path": "qc.card.c4.back[1]",
+   "text": "缺陷飄開了，T1 常會回來。"
+  },
+  {
+   "path": "qc.card.c4.back[2]",
+   "text": "先別急著換。"
   },
   {
    "path": "qc.story.4-1[0]",
@@ -1665,260 +1653,192 @@
    "text": "直線？看點，越來越平。"
   },
   {
-   "path": "qc.story.4-2[7].bench.name",
-   "text": "1 號"
-  },
-  {
-   "path": "qc.story.4-2[7].bench.text",
-   "text": "找出剩 37% 的時間。"
-  },
-  {
-   "path": "qc.story.4-2[7].bench.say",
-   "text": "100 左右。你讀圖比我快。"
-  },
-  {
    "path": "qc.story.4-3[0]",
-   "text": "撐過 100 微秒的，一定快不行了吧。"
+   "text": "序章的鐵盒。你押：「{c0.capsule}」。"
   },
   {
-   "path": "qc.story.4-3[1].pick.ctx0",
-   "text": "1 號的 T1 是 100 微秒。"
-  },
-  {
-   "path": "qc.story.4-3[1].pick.q",
-   "text": "撐過 100 微秒的，再等 100 微秒，還在的機會？"
-  },
-  {
-   "path": "qc.story.4-3[1].pick.opts[0]",
-   "text": "約 0%"
-  },
-  {
-   "path": "qc.story.4-3[1].pick.opts[1]",
-   "text": "約 14%"
-  },
-  {
-   "path": "qc.story.4-3[1].pick.opts[2]",
-   "text": "約 37%"
-  },
-  {
-   "path": "qc.story.4-3[2].bench.text",
-   "text": "只留下撐過 100 微秒的，再等一段。"
-  },
-  {
-   "path": "qc.story.4-3[3].pick.q",
-   "text": "撐過的那些，又過 100 微秒，剩幾成？"
-  },
-  {
-   "path": "qc.story.4-3[3].pick.opts[0]",
-   "text": "全掉光"
-  },
-  {
-   "path": "qc.story.4-3[3].pick.opts[1]",
-   "text": "不到兩成"
-  },
-  {
-   "path": "qc.story.4-3[3].pick.opts[2]",
-   "text": "將近四成"
-  },
-  {
-   "path": "qc.story.4-3[3].pick.lock",
-   "text": "就是這樣"
-  },
-  {
-   "path": "qc.story.4-3[6].ok[0]",
-   "text": "哼。你連這個都想到。"
-  },
-  {
-   "path": "qc.story.4-3[6].total[0]",
-   "text": "那是從頭算兩段。撐過的重新算。"
-  },
-  {
-   "path": "qc.story.4-3[6].expiry[0]",
-   "text": "我也以為快到期了。它不會。"
-  },
-  {
-   "path": "qc.story.4-3[7]",
-   "text": "它不會老。每段都在重新擲骰子。"
-  },
-  {
-   "path": "qc.story.4-4[0]",
-   "text": "序章的鐵盒。打開。"
-  },
-  {
-   "path": "qc.story.4-4[1]",
-   "text": "你當時猜：「{c0.capsule}」。"
-  },
-  {
-   "path": "qc.story.4-4[2]",
+   "path": "qc.story.4-3[1]",
    "text": "這顆是模擬的：平均 530 微秒掉回 0。"
   },
   {
-   "path": "qc.story.4-4[3].bench.name",
+   "path": "qc.story.4-3[2].bench.name",
    "text": "模擬"
   },
   {
-   "path": "qc.story.4-4[3].bench.text",
+   "path": "qc.story.4-3[2].bench.text",
    "text": "等滿 530 微秒，再量。"
   },
   {
-   "path": "qc.story.4-4[3].bench.say",
-   "text": "等滿 530 微秒，還剩約 37%。"
+   "path": "qc.story.4-3[2].bench.say",
+   "text": "還剩約 37%。沒有全掉光。"
   },
   {
-   "path": "qc.story.4-4[5]",
-   "text": "剩一半，要在約 367 微秒。"
+   "path": "qc.story.4-3[4].ok[0]",
+   "text": "三分之一？你早就知道。"
   },
   {
-   "path": "qc.story.4-4[6]",
-   "text": "我當時說全掉光。我收回。"
+   "path": "qc.story.4-3[4].other[0]",
+   "text": "你跟我，都押錯了。"
   },
   {
-   "path": "qc.story.4-5[0]",
-   "text": "第 2 天，1 號的 T1 少了一半。"
-  },
-  {
-   "path": "qc.story.4-5[1]",
-   "text": "溫度正常，線也正常。"
-  },
-  {
-   "path": "qc.story.4-5[2]",
-   "text": "壞了吧。換一顆。"
-  },
-  {
-   "path": "qc.story.4-5[5]",
-   "text": "你教過我，要對上頻率才推得動。"
-  },
-  {
-   "path": "qc.story.4-5[6]",
-   "text": "原來小偷也要對頻率。"
-  },
-  {
-   "path": "qc.story.4-5[7].pick.q",
-   "text": "哪一天，1 號的 T1 最短？"
-  },
-  {
-   "path": "qc.story.4-5[7].pick.opts[0]",
-   "text": "第 1 天"
-  },
-  {
-   "path": "qc.story.4-5[7].pick.opts[1]",
-   "text": "第 2 天"
-  },
-  {
-   "path": "qc.story.4-5[7].pick.opts[2]",
-   "text": "第 3 天"
-  },
-  {
-   "path": "qc.story.4-5[8].bench.name",
+   "path": "qc.story.4-3[6].bench.name",
    "text": "1 號"
   },
   {
-   "path": "qc.story.4-5[8].bench.text",
-   "text": "三天都量一次，等 100 微秒。"
+   "path": "qc.story.4-3[6].bench.text",
+   "text": "找出剩 37% 的時間。"
   },
   {
-   "path": "qc.story.4-5[9].pick.q",
-   "text": "哪一天剩得最少？"
+   "path": "qc.story.4-3[6].bench.say",
+   "text": "100 左右。你讀圖比我快。"
   },
   {
-   "path": "qc.story.4-5[9].pick.opts[0]",
-   "text": "第 1 天"
+   "path": "qc.story.4-4[0]",
+   "text": "撐過 100 微秒的，一定快不行了吧。"
   },
   {
-   "path": "qc.story.4-5[9].pick.opts[1]",
-   "text": "第 2 天"
+   "path": "qc.story.4-4[1].pick.ctx0",
+   "text": "1 號的 T1 是 100 微秒。"
   },
   {
-   "path": "qc.story.4-5[9].pick.opts[2]",
-   "text": "第 3 天"
+   "path": "qc.story.4-4[1].pick.q",
+   "text": "撐過 100 微秒的，再等 100 微秒，還在的機會？"
   },
   {
-   "path": "qc.story.4-5[9].pick.lock",
-   "text": "就是這天"
-  },
-  {
-   "path": "qc.story.4-5[11].ok[0]",
-   "text": "哼。你比我懂小偷。"
-  },
-  {
-   "path": "qc.story.4-5[11].other[0]",
-   "text": "看哪天小點落在線上。"
-  },
-  {
-   "path": "qc.story.4-5[12]",
-   "text": "第 2 天，旁邊的 2 號 T1 照舊。"
-  },
-  {
-   "path": "qc.story.4-5[13]",
-   "text": "只有 1 號掉。是它身邊那個缺陷。"
-  },
-  {
-   "path": "qc.story.4-6[0].cat.say[0]",
-   "text": "第 2 天它壞了，換掉。"
-  },
-  {
-   "path": "qc.story.4-6[0].cat.say[1]",
-   "text": "第 3 天也會一樣短。"
-  },
-  {
-   "path": "qc.story.4-6[0].cat.conds[0]",
-   "text": "選第 3 天"
-  },
-  {
-   "path": "qc.story.4-6[0].cat.conds[1]",
-   "text": "等 100 微秒"
-  },
-  {
-   "path": "qc.story.4-6[0].cat.bet",
-   "text": "剩 20% 以下。"
-  },
-  {
-   "path": "qc.story.4-6[0].cat.predict.pick.q",
-   "text": "照貓的條件做，還剩幾成？"
-  },
-  {
-   "path": "qc.story.4-6[0].cat.predict.pick.opts[0]",
-   "text": "約 14%"
-  },
-  {
-   "path": "qc.story.4-6[0].cat.predict.pick.opts[1]",
-   "text": "約 37%"
-  },
-  {
-   "path": "qc.story.4-6[0].cat.predict.pick.opts[2]",
+   "path": "qc.story.4-4[1].pick.opts[0]",
    "text": "約 0%"
   },
   {
-   "path": "qc.story.4-6[0].cat.bench.name",
+   "path": "qc.story.4-4[1].pick.opts[1]",
+   "text": "約 14%"
+  },
+  {
+   "path": "qc.story.4-4[1].pick.opts[2]",
+   "text": "約 37%"
+  },
+  {
+   "path": "qc.story.4-4[2].bench.text",
+   "text": "只留下撐過 100 微秒的，再等一段。"
+  },
+  {
+   "path": "qc.story.4-4[5].ok[0]",
+   "text": "哼。你連這個都想到。"
+  },
+  {
+   "path": "qc.story.4-4[5].total[0]",
+   "text": "那是從頭算兩段。撐過的重新算。"
+  },
+  {
+   "path": "qc.story.4-4[5].expiry[0]",
+   "text": "我也以為快到期了。它不會。"
+  },
+  {
+   "path": "qc.story.4-4[6]",
+   "text": "它不會老。每段都在重新擲骰子。"
+  },
+  {
+   "path": "qc.story.4-5[0]",
+   "text": "第 2 天早上，1 號出了怪事。"
+  },
+  {
+   "path": "qc.story.4-5[1]",
+   "text": "溫度正常，線也正常。2 號照舊。"
+  },
+  {
+   "path": "qc.story.4-5[2]",
+   "text": "我說了吧，它壞了。"
+  },
+  {
+   "path": "qc.story.4-5[4].pick.q",
+   "text": "哪一天，1 號的 T1 比較短？"
+  },
+  {
+   "path": "qc.story.4-5[4].pick.opts[0]",
+   "text": "第 1 天"
+  },
+  {
+   "path": "qc.story.4-5[4].pick.opts[1]",
+   "text": "第 2 天"
+  },
+  {
+   "path": "qc.story.4-5[4].pick.opts[2]",
+   "text": "兩天一樣"
+  },
+  {
+   "path": "qc.story.4-5[5].bench.name",
    "text": "1 號"
   },
   {
-   "path": "qc.story.4-6[0].cat.see.q",
-   "text": "你看到了什麼？"
+   "path": "qc.story.4-5[5].bench.text",
+   "text": "兩天都量一次，等 100 微秒。"
   },
   {
-   "path": "qc.story.4-6[0].cat.see.opts[0]",
-   "text": "第 3 天更短了"
+   "path": "qc.story.4-5[7].ok[0]",
+   "text": "哼。你比我懂小偷。"
   },
   {
-   "path": "qc.story.4-6[0].cat.see.opts[1]",
-   "text": "第 3 天回來了"
+   "path": "qc.story.4-5[7].other[0]",
+   "text": "看哪天小點落在線上。"
   },
   {
-   "path": "qc.story.4-6[0].cat.see.opts[2]",
-   "text": "第 3 天全掉光"
+   "path": "qc.story.4-5[8]",
+   "text": "2 號的頻率沒對上，所以沒事。"
   },
   {
-   "path": "qc.story.4-6[0].cat.see.why",
-   "text": "第 3 天等 100 微秒，還剩將近四成。"
+   "path": "qc.story.4-5[9]",
+   "text": "原來小偷也要對頻率。"
   },
   {
-   "path": "qc.story.4-6[0].cat.win[0]",
-   "text": "回來了？好，它沒壞。"
+   "path": "qc.story.4-6[0]",
+   "text": "維修單寫著：「第 2 天壞了，換掉。」"
   },
   {
-   "path": "qc.story.4-6[0].cat.tip",
+   "path": "qc.story.4-6[1].cat.say[0]",
+   "text": "別換。第 3 天會回來。"
+  },
+  {
+   "path": "qc.story.4-6[1].cat.conds[0]",
+   "text": "選第 3 天"
+  },
+  {
+   "path": "qc.story.4-6[1].cat.conds[1]",
+   "text": "等 100 微秒"
+  },
+  {
+   "path": "qc.story.4-6[1].cat.bet",
+   "text": "第 3 天等 100 微秒，還剩三成以上。"
+  },
+  {
+   "path": "qc.story.4-6[1].cat.predict.pick.q",
+   "text": "第 3 天等 100 微秒。你信誰？"
+  },
+  {
+   "path": "qc.story.4-6[1].cat.predict.pick.opts[0]",
+   "text": "貓：回來了，剩約 37%"
+  },
+  {
+   "path": "qc.story.4-6[1].cat.predict.pick.opts[1]",
+   "text": "維修單：壞了，剩約 14%"
+  },
+  {
+   "path": "qc.story.4-6[1].cat.predict.pick.opts[2]",
+   "text": "都不信：更糟，不到 5%"
+  },
+  {
+   "path": "qc.story.4-6[1].cat.bench.name",
+   "text": "1 號"
+  },
+  {
+   "path": "qc.story.4-6[1].cat.win[0]",
+   "text": "這次我對。你教的。"
+  },
+  {
+   "path": "qc.story.4-6[1].cat.tip",
    "text": "點第 3 天，等待時間調到 100 微秒，再量。"
+  },
+  {
+   "path": "qc.story.4-6[4]",
+   "text": "單子我撕了。1 號留著。"
   },
   {
    "path": "qc.story.c4-door.q[0]",
@@ -1926,7 +1846,7 @@
   },
   {
    "path": "qc.story.c4-door.steps[0]",
-   "text": "抄作業誰不會。下一層我來。"
+   "text": "抄作業誰不會。這題我來。"
   },
   {
    "path": "qc.story.c4-door.bye[0]",
@@ -1965,23 +1885,43 @@
    "text": "回報一致或不一致，疊加還在。"
   },
   {
+   "path": "qc.card.c5.tied.name",
+   "text": "糾纏"
+  },
+  {
+   "path": "qc.card.c5.tied[0]",
+   "text": "這三顆綁在一起。"
+  },
+  {
+   "path": "qc.card.c5.tied[1]",
+   "text": "讀一顆，三顆都落定。"
+  },
+  {
+   "path": "qc.card.c5.tied[2]",
+   "text": "這叫糾纏。"
+  },
+  {
    "path": "qc.card.c5.gate.name",
    "text": "門檻"
   },
   {
    "path": "qc.card.c5.gate[0]",
-   "text": "碼距：一份資料分給多少顆一起守。"
+   "text": "碼距：最少要錯幾顆，檢查才看不出來。"
   },
   {
    "path": "qc.card.c5.gate[1]",
-   "text": "門檻比的是每顆的錯誤率。"
+   "text": "碼距越大，用的顆數越多。"
   },
   {
    "path": "qc.card.c5.gate[2]",
-   "text": "在門檻下面，碼距越大越好。"
+   "text": "門檻比的是每顆的錯誤率，這裡約 1%。"
   },
   {
    "path": "qc.card.c5.gate[3]",
+   "text": "在門檻下面，碼距越大越好。"
+  },
+  {
+   "path": "qc.card.c5.gate[4]",
    "text": "在門檻上面，越大越糟。"
   },
   {
@@ -1990,86 +1930,66 @@
   },
   {
    "path": "qc.story.5-1[1]",
-   "text": "用多數決，不太可靠的零件也能算得可靠。"
+   "text": "每個零件錯得夠少，多數決就能算得可靠。"
   },
   {
    "path": "qc.story.5-1[2]",
-   "text": "那是一般電路。"
-  },
-  {
-   "path": "qc.story.5-1[3]",
    "text": "抄三份，投票，少數服從多數。簡單。"
   },
   {
-   "path": "qc.story.5-1[4]",
+   "path": "qc.story.5-1[3]",
    "text": "搬到量子位元，行嗎？"
   },
   {
-   "path": "qc.story.5-1[5]",
+   "path": "qc.story.5-2[0]",
    "text": "1982 年，有人證明：未知的量子狀態不能複製。"
   },
   {
-   "path": "qc.story.5-1[6]",
-   "text": "1990 年代後期，好幾組人證明："
+   "path": "qc.story.5-2[1]",
+   "text": "不能抄？那先讀出來，壞的改回去。"
   },
   {
-   "path": "qc.story.5-1[7]",
-   "text": "每步錯誤率夠低，量子計算也能越做越準。"
-  },
-  {
-   "path": "qc.story.5-1[8]",
-   "text": "2024 年，表面碼第一次跨過門檻。"
-  },
-  {
-   "path": "qc.story.5-1[9]",
-   "text": "不能抄，還能越做越準？"
-  },
-  {
-   "path": "qc.story.5-2[0]",
-   "text": "先讀出來，壞的改回去。"
-  },
-  {
-   "path": "qc.story.5-2[1].pick.q",
+   "path": "qc.story.5-2[2].pick.q",
    "text": "每幾步把資料全量一遍，壞的改回來，行嗎？"
   },
   {
-   "path": "qc.story.5-2[1].pick.opts[0]",
+   "path": "qc.story.5-2[2].pick.opts[0]",
    "text": "行"
   },
   {
-   "path": "qc.story.5-2[1].pick.opts[1]",
+   "path": "qc.story.5-2[2].pick.opts[1]",
    "text": "不行，會量壞"
   },
   {
-   "path": "qc.story.5-2[1].pick.opts[2]",
+   "path": "qc.story.5-2[2].pick.opts[2]",
    "text": "不行，疊加會毀掉"
   },
   {
-   "path": "qc.story.5-2[2].bench.read",
+   "path": "qc.story.5-2[3].bench.read",
    "text": "直接讀第 1 顆"
   },
   {
-   "path": "qc.story.5-2[2].bench.say",
+   "path": "qc.story.5-2[3].bench.say",
    "text": "你教過我，量完就落定。"
   },
   {
-   "path": "qc.story.5-2[4].ok[0]",
+   "path": "qc.story.5-2[5].ok[0]",
    "text": "你又知道了。"
   },
   {
-   "path": "qc.story.5-2[4].harmless[0]",
+   "path": "qc.story.5-2[5].harmless[0]",
    "text": "檢查一下會壞？會。"
   },
   {
-   "path": "qc.story.5-2[4].wear[0]",
+   "path": "qc.story.5-2[5].wear[0]",
    "text": "不會量壞。是疊加沒了。"
   },
   {
-   "path": "qc.story.5-2[7].bench.text",
-   "text": "有一顆偷偷翻了。連續找對三次。"
+   "path": "qc.story.5-2[9].bench.text",
+   "text": "有一顆偷偷翻了。找對三次。"
   },
   {
-   "path": "qc.story.5-2[7].bench.say",
+   "path": "qc.story.5-2[9].bench.say",
    "text": "兩盞燈一夾，就抓到了。"
   },
   {
@@ -2098,31 +2018,15 @@
   },
   {
    "path": "qc.story.5-3[0].cat.predict.pick.opts[2]",
-   "text": "毀掉了，投票也救不回來"
+   "text": "只毀掉翻錯的那顆"
+  },
+  {
+   "path": "qc.story.5-3[0].cat.predict.pick.opts[3]",
+   "text": "三顆都毀了，投票也沒用"
   },
   {
    "path": "qc.story.5-3[0].cat.bench.read",
    "text": "三顆都直接讀，再投票"
-  },
-  {
-   "path": "qc.story.5-3[0].cat.see.q",
-   "text": "你看到了什麼？"
-  },
-  {
-   "path": "qc.story.5-3[0].cat.see.opts[0]",
-   "text": "花紋還在"
-  },
-  {
-   "path": "qc.story.5-3[0].cat.see.opts[1]",
-   "text": "三顆都變成確定的數"
-  },
-  {
-   "path": "qc.story.5-3[0].cat.see.opts[2]",
-   "text": "只有一顆變了"
-  },
-  {
-   "path": "qc.story.5-3[0].cat.see.why",
-   "text": "三顆的花紋都不見了，疊加沒了。"
   },
   {
    "path": "qc.story.5-3[0].cat.win[0]",
@@ -2169,24 +2073,64 @@
    "text": "看長條，它在長。"
   },
   {
-   "path": "qc.story.5-4[6].bench.text",
-   "text": "把滑桿拉到 0.5%，再跑一次。"
+   "path": "qc.story.5-4[6].pick.ctx0",
+   "text": "每顆的錯誤率，降到 0.5%。"
   },
   {
-   "path": "qc.story.5-4[6].bench.say",
+   "path": "qc.story.5-4[6].pick.q",
+   "text": "碼距從 3 加到 7，錯誤率會？"
+  },
+  {
+   "path": "qc.story.5-4[6].pick.opts[0]",
+   "text": "變小"
+  },
+  {
+   "path": "qc.story.5-4[6].pick.opts[1]",
+   "text": "不變"
+  },
+  {
+   "path": "qc.story.5-4[6].pick.opts[2]",
+   "text": "變大"
+  },
+  {
+   "path": "qc.story.5-4[7].bench.text",
+   "text": "把每顆的錯誤率調到 0.5%，再跑一次。"
+  },
+  {
+   "path": "qc.story.5-4[7].bench.say",
    "text": "每一顆先做好，加人才有用。"
   },
   {
-   "path": "qc.story.5-4[8]",
-   "text": "開場你選了「{c0.door}」。我記著。"
+   "path": "qc.story.5-4[9].ok[0]",
+   "text": "你早就看懂門檻了。"
   },
   {
-   "path": "qc.story.5-4[9]",
-   "text": "量一下就落定，所以抄不了。"
+   "path": "qc.story.5-4[9].other[0]",
+   "text": "0.5% 在門檻下面，所以越加越準。"
   },
   {
    "path": "qc.story.5-4[10]",
-   "text": "那開之前到底定了沒？終章見。"
+   "text": "1990 年代後期，好幾組人證明："
+  },
+  {
+   "path": "qc.story.5-4[11]",
+   "text": "每步錯誤率夠低，量子計算也能越做越準。"
+  },
+  {
+   "path": "qc.story.5-4[12]",
+   "text": "2024 年，表面碼第一次跨過門檻。"
+  },
+  {
+   "path": "qc.story.5-4[13]",
+   "text": "開場你選了「{c0.door}」。我記著。"
+  },
+  {
+   "path": "qc.story.5-4[14]",
+   "text": "量一下就落定，讀出來也不是原樣。"
+  },
+  {
+   "path": "qc.story.5-4[15]",
+   "text": "那開之前到底定了沒？到最後一扇門再算。"
   },
   {
    "path": "qc.story.c5-door.q[0]",
@@ -2270,11 +2214,11 @@
   },
   {
    "path": "qc.card.c6.steps[1]",
-   "text": "最好的步數約 0.785 × √N。"
+   "text": "盒子很多時，最好約 0.785 × √N 步。"
   },
   {
    "path": "qc.card.c6.steps[2]",
-   "text": "多做，一樣會轉過頭。"
+   "text": "四個盒子，一步就到頂。"
   },
   {
    "path": "qc.card.c6.gate.name",
@@ -2318,14 +2262,18 @@
   },
   {
    "path": "qc.story.6-1[6]",
-   "text": "貓一定在某一盒。"
+   "text": "標記認得我。你不必先知道是哪盒。"
   },
   {
    "path": "qc.story.6-1[7]",
-   "text": "疊加的是兩顆量子位元的四個編號。"
+   "text": "貓一定在某一盒。"
   },
   {
    "path": "qc.story.6-1[8]",
+   "text": "疊加的是兩顆量子位元的四個編號。"
+  },
+  {
+   "path": "qc.story.6-1[9]",
    "text": "別以為我分成四隻。我一隻，很完整。"
   },
   {
@@ -2371,26 +2319,6 @@
   {
    "path": "qc.story.6-2[0].cat.predict.slide.zones[1][2]",
    "text": "all"
-  },
-  {
-   "path": "qc.story.6-2[0].cat.see.q",
-   "text": "你看到了什麼？"
-  },
-  {
-   "path": "qc.story.6-2[0].cat.see.opts[0]",
-   "text": "每次都找到貓"
-  },
-  {
-   "path": "qc.story.6-2[0].cat.see.opts[1]",
-   "text": "四個編號各約四分之一"
-  },
-  {
-   "path": "qc.story.6-2[0].cat.see.opts[2]",
-   "text": "一次都沒找到"
-  },
-  {
-   "path": "qc.story.6-2[0].cat.see.why",
-   "text": "看長條：四條差不多長。"
   },
   {
    "path": "qc.story.6-2[0].cat.win[0]",
@@ -2489,39 +2417,19 @@
    "text": "再轉一步，量一千次。"
   },
   {
-   "path": "qc.story.6-4[3].pick.q",
-   "text": "多轉一步，找到貓的次數變怎樣？"
-  },
-  {
-   "path": "qc.story.6-4[3].pick.opts[0]",
-   "text": "變多"
-  },
-  {
-   "path": "qc.story.6-4[3].pick.opts[1]",
-   "text": "差不多"
-  },
-  {
-   "path": "qc.story.6-4[3].pick.opts[2]",
-   "text": "變少"
-  },
-  {
-   "path": "qc.story.6-4[3].pick.lock",
-   "text": "就是這樣"
-  },
-  {
-   "path": "qc.story.6-4[5].ok[0]",
+   "path": "qc.story.6-4[4].ok[0]",
    "text": "行。你連轉過頭都算到。"
   },
   {
-   "path": "qc.story.6-4[5].more[0]",
+   "path": "qc.story.6-4[4].more[0]",
    "text": "我也以為越多越保險。它會轉回去。"
   },
   {
-   "path": "qc.story.6-4[5].other[0]",
+   "path": "qc.story.6-4[4].other[0]",
    "text": "看長條怎麼翻。"
   },
   {
-   "path": "qc.story.6-4[6]",
+   "path": "qc.story.6-4[5]",
    "text": "轉過頭了？跟你第三章推到 1 一樣。"
   },
   {
@@ -2570,26 +2478,30 @@
   },
   {
    "path": "qc.story.6-5[6]",
-   "text": "早就定好，就沒有東西可以抵消。"
+   "text": "早就定好，只有 25%。剛剛那兩顆，是 100%。"
   },
   {
    "path": "qc.story.6-5[7]",
-   "text": "我這種大又熱的，跟早就定好沒兩樣。"
+   "text": "早就定好、只是沒看，這樣說不通。"
   },
   {
    "path": "qc.story.6-5[8]",
+   "text": "我這種大又熱的，跟早就定好沒兩樣。"
+  },
+  {
+   "path": "qc.story.6-5[9]",
    "text": "這兩顆不一樣：夠冷、夠靜、夠單純。"
   },
   {
-   "path": "qc.story.6-5[9].opt.q",
+   "path": "qc.story.6-5[10].opt.q",
    "text": "真機沒那麼乾淨。想看就進來。"
   },
   {
-   "path": "qc.story.6-5[9].opt.go",
+   "path": "qc.story.6-5[10].opt.go",
    "text": "進去看看"
   },
   {
-   "path": "qc.story.6-5[9].opt.skip",
+   "path": "qc.story.6-5[10].opt.skip",
    "text": "先不用"
   },
   {
@@ -2625,44 +2537,48 @@
    "text": "要夠冷、夠靜、夠單純，才守得住兩種。"
   },
   {
-   "path": "qc.story.6-6[10]",
+   "path": "qc.story.6-6[10].show.name",
+   "text": "還沒做到的事"
+  },
+  {
+   "path": "qc.story.6-6[10].show.lines[0]",
    "text": "用誤差更正跑出有用的大計算，"
   },
   {
-   "path": "qc.story.6-6[11]",
+   "path": "qc.story.6-6[10].show.lines[1]",
    "text": "到 2026 年還沒人做到。"
   },
   {
-   "path": "qc.story.6-6[12]",
+   "path": "qc.story.6-6[10].show.lines[2]",
    "text": "IBM 公布的目標是 2029 年。"
   },
   {
-   "path": "qc.story.6-6[13]",
+   "path": "qc.story.6-6[11]",
    "text": "所以，還沒完。"
   },
   {
-   "path": "qc.story.6-6[14]",
+   "path": "qc.story.6-6[12]",
    "text": "下一個荒謬的問題，寫進來。"
   },
   {
-   "path": "qc.story.6-6[15].write.q",
+   "path": "qc.story.6-6[13].write.q",
    "text": "寫一句你想問的。"
   },
   {
-   "path": "qc.story.6-6[15].write.small",
+   "path": "qc.story.6-6[13].write.small",
    "text": "只存在你這台裝置。別寫名字和電話。"
   },
   {
-   "path": "qc.story.6-6[15].write.go",
+   "path": "qc.story.6-6[13].write.go",
    "text": "蓋上"
   },
   {
-   "path": "qc.story.6-6[15].write.skip",
+   "path": "qc.story.6-6[13].write.skip",
    "text": "先不寫"
   },
   {
-   "path": "qc.story.6-6[17]",
-   "text": "拿去。你做得到的，都寫在護照裡。"
+   "path": "qc.story.6-6[15]",
+   "text": "拿去。隔天還做得到，就寫得進去。"
   },
   {
    "path": "qc.story.c6-door.steps[0]",
@@ -2718,7 +2634,7 @@
   },
   {
    "path": "qc.can.c6.shuffle",
-   "text": "我能說明：疊加直接量，只隨機得到一個。"
+   "text": "我能說明：疊加直接量只隨機得到一個，要抵消才有用。"
   },
   {
    "path": "qc.can.c6.over",
@@ -3618,94 +3534,98 @@
   },
   {
    "path": "qc.proof.q4a_0607.ctx[0]",
-   "text": "晶片上三顆量子位元的頻率不同："
+   "text": "晶片上五顆量子位元，昨晚 T1 都約 90 μs。"
   },
   {
    "path": "qc.proof.q4a_0607.ctx[1]",
-   "text": "甲 4.5、乙 4.7、丙 4.9 GHz。"
+   "text": "今晚只有乙剩 35 μs，其他照舊。"
   },
   {
    "path": "qc.proof.q4a_0607.ctx[2]",
-   "text": "早上有個缺陷在 4.5 GHz，"
+   "text": "冷凍機的溫度，和昨晚一樣。"
   },
   {
    "path": "qc.proof.q4a_0607.ctx[3]",
-   "text": "只有甲的 T1 變短。"
-  },
-  {
-   "path": "qc.proof.q4a_0607.ctx[4]",
-   "text": "下午，缺陷飄到 4.9 GHz。"
+   "text": "工程師今晚只能改一件事。"
   },
   {
    "path": "qc.proof.q4a_0607.q[0]",
-   "text": "下午，哪一顆的 T1 會特別短？"
+   "text": "哪一招，最可能讓乙好起來？"
   },
   {
    "path": "qc.proof.q4a_0607.why[0]",
-   "text": "缺陷只接得走頻率對上的能量。"
+   "text": "只有乙變差，溫度又沒變，"
   },
   {
    "path": "qc.proof.q4a_0607.why[1]",
-   "text": "早上對上甲，下午對上丙，"
+   "text": "多半是附近的缺陷，頻率飄來對上了。"
   },
   {
    "path": "qc.proof.q4a_0607.why[2]",
-   "text": "所以下午是丙的 T1 特別短。"
+   "text": "把乙的頻率移開，能量就接不走。"
   },
   {
    "path": "qc.proof.q4a_0607.opts[0]",
-   "text": "換成丙"
+   "text": "把整台再降溫一點"
   },
   {
    "path": "qc.proof.q4a_0607.opts[1]",
-   "text": "三顆都會"
+   "text": "把乙的頻率移開一點"
   },
   {
    "path": "qc.proof.q4a_0607.opts[2]",
-   "text": "還是甲"
+   "text": "把推乙的脈衝加強"
+  },
+  {
+   "path": "qc.proof.q4a_0607.opts[3]",
+   "text": "讓乙整晚休息"
   },
   {
    "path": "qc.proof.q4a_0607.reasons[0]",
-   "text": "被傷過的零件，只會越來越差"
+   "text": "乙用得太久，零件累了"
   },
   {
    "path": "qc.proof.q4a_0607.reasons[1]",
-   "text": "頻率對上，能量才接得走"
+   "text": "訊號太弱，乙撐不住"
   },
   {
    "path": "qc.proof.q4a_0607.reasons[2]",
-   "text": "同一片晶片，缺陷會一起影響"
+   "text": "有缺陷和乙頻率對上，接走能量"
+  },
+  {
+   "path": "qc.proof.q4a_0607.reasons[3]",
+   "text": "熱一直去推它，才掉得快"
   },
   {
    "path": "qc.proof.q4b_0601.ctx[0]",
-   "text": "校正員把一顆量子位元推到 1，"
+   "text": "校正員把一顆量子位元推到 1。"
   },
   {
    "path": "qc.proof.q4b_0601.ctx[1]",
-   "text": "等一個 T1 再量，重來 1,000 次。"
+   "text": "它的 T1 是 80 μs。"
   },
   {
    "path": "qc.proof.q4b_0601.ctx[2]",
-   "text": "有 370 次還在 1。"
-  },
-  {
-   "path": "qc.proof.q4b_0601.ctx[3]",
-   "text": "這 370 次，都再等一個 T1 才量。"
+   "text": "等 160 μs 才量，重來 1,000 次。"
   },
   {
    "path": "qc.proof.q4b_0601.q[0]",
-   "text": "370 次裡，約有幾次還在 1？"
+   "text": "約有幾次還在 1？"
   },
   {
    "path": "qc.proof.q4b_0601.why[0]",
-   "text": "撐過第一段的這 370 次，"
+   "text": "160 μs 是兩個 T1。"
   },
   {
    "path": "qc.proof.q4b_0601.why[1]",
-   "text": "下一段的機會照舊，約剩 37%。"
+   "text": "過了第一個，約剩 370 次。"
   },
   {
    "path": "qc.proof.q4b_0601.why[2]",
+   "text": "撐過的再過一個，又約剩 37%。"
+  },
+  {
+   "path": "qc.proof.q4b_0601.why[3]",
    "text": "370 × 0.37，約 137 次。"
   },
   {
@@ -3810,19 +3730,19 @@
   },
   {
    "path": "qc.proof.q5a_0701.ctx[0]",
-   "text": "研究生想替算到一半的資料存檔。"
+   "text": "程式跑到一半，研究生想確認，"
   },
   {
    "path": "qc.proof.q5a_0701.ctx[1]",
-   "text": "做法是把每顆資料位元讀出來，"
+   "text": "三顆資料位元有沒有誰翻掉。"
   },
   {
    "path": "qc.proof.q5a_0701.ctx[2]",
-   "text": "記進硬碟，出錯時照著還原。"
+   "text": "確認完，程式還要接著跑。"
   },
   {
    "path": "qc.proof.q5a_0701.q[0]",
-   "text": "這個存檔方法，行得通嗎？"
+   "text": "哪一種做法，還跑得下去？"
   },
   {
    "path": "qc.proof.q5a_0701.why[0]",
@@ -3830,219 +3750,255 @@
   },
   {
    "path": "qc.proof.q5a_0701.why[1]",
-   "text": "硬碟只記到 0 或 1，"
+   "text": "三顆綁在一起，讀一顆，三顆都落定。"
   },
   {
    "path": "qc.proof.q5a_0701.why[2]",
-   "text": "原本的狀態當場就沒了。"
+   "text": "未知的量子狀態，也沒辦法拷貝。"
   },
   {
    "path": "qc.proof.q5a_0701.why[3]",
-   "text": "所以抓錯只能問相鄰兩顆一不一致。"
+   "text": "只問一不一致，疊加才留得下來。"
   },
   {
    "path": "qc.proof.q5a_0701.opts[0]",
-   "text": "行得通，只是要多花時間"
+   "text": "三顆各讀一次，記下來再寫回去"
   },
   {
    "path": "qc.proof.q5a_0701.opts[1]",
-   "text": "行不通，一存原本就毀"
+   "text": "只讀中間那顆，另外兩顆不碰"
   },
   {
    "path": "qc.proof.q5a_0701.opts[2]",
-   "text": "行得通，多存幾份更保險"
-  },
-  {
-   "path": "qc.proof.q5a_0701.reasons[0]",
-   "text": "一讀，疊加就落定，原樣沒了"
-  },
-  {
-   "path": "qc.proof.q5a_0701.reasons[1]",
-   "text": "讀出來的就是原樣，照抄就好"
-  },
-  {
-   "path": "qc.proof.q5a_0701.reasons[2]",
-   "text": "硬碟太慢，跟不上運算的速度"
-  },
-  {
-   "path": "qc.proof.q5a_0702.ctx[0]",
-   "text": "兩隊量到的邏輯錯誤率（教學值）。"
-  },
-  {
-   "path": "qc.proof.q5a_0702.ctx[1]",
-   "text": "甲隊的碼距 3、5、7，"
-  },
-  {
-   "path": "qc.proof.q5a_0702.ctx[2]",
-   "text": "是 4.8%、3.9%、3.1%。"
-  },
-  {
-   "path": "qc.proof.q5a_0702.ctx[3]",
-   "text": "乙隊的碼距 3、5、7，"
-  },
-  {
-   "path": "qc.proof.q5a_0702.ctx[4]",
-   "text": "是 2.1%、2.4%、2.8%。"
-  },
-  {
-   "path": "qc.proof.q5a_0702.q[0]",
-   "text": "哪一隊的實體錯誤率，在門檻下方？"
-  },
-  {
-   "path": "qc.proof.q5a_0702.why[0]",
-   "text": "看碼距加大以後，錯變多還是變少。"
-  },
-  {
-   "path": "qc.proof.q5a_0702.why[1]",
-   "text": "甲隊一路往下，在門檻下方。"
-  },
-  {
-   "path": "qc.proof.q5a_0702.why[2]",
-   "text": "乙隊的數字比較小，卻越加越錯，"
-  },
-  {
-   "path": "qc.proof.q5a_0702.why[3]",
-   "text": "在門檻上方。"
-  },
-  {
-   "path": "qc.proof.q5a_0702.opts[0]",
-   "text": "只有甲隊"
-  },
-  {
-   "path": "qc.proof.q5a_0702.opts[1]",
-   "text": "只有乙隊"
-  },
-  {
-   "path": "qc.proof.q5a_0702.opts[2]",
-   "text": "兩隊都是"
-  },
-  {
-   "path": "qc.proof.q5a_0702.reasons[0]",
-   "text": "每一格的錯誤率都比較低"
-  },
-  {
-   "path": "qc.proof.q5a_0702.reasons[1]",
-   "text": "碼距加大，錯誤率一路往下"
-  },
-  {
-   "path": "qc.proof.q5a_0702.reasons[2]",
-   "text": "錯誤率只有百分之幾，夠低了"
-  },
-  {
-   "path": "qc.proof.q5b_0701.ctx[0]",
-   "text": "預算會議上，要買一套檢查方法，"
-  },
-  {
-   "path": "qc.proof.q5b_0701.ctx[1]",
-   "text": "看三顆資料位元有沒有誰翻掉。"
-  },
-  {
-   "path": "qc.proof.q5b_0701.ctx[2]",
-   "text": "廠商提了三種。"
-  },
-  {
-   "path": "qc.proof.q5b_0701.q[0]",
-   "text": "哪一種，資料的疊加保得住？"
-  },
-  {
-   "path": "qc.proof.q5b_0701.why[0]",
-   "text": "量子資料沒辦法抄一份來量。"
-  },
-  {
-   "path": "qc.proof.q5b_0701.why[1]",
-   "text": "三顆都量，疊加當場落定。"
-  },
-  {
-   "path": "qc.proof.q5b_0701.why[2]",
-   "text": "只問一不一致，沒讀到資料，"
-  },
-  {
-   "path": "qc.proof.q5b_0701.why[3]",
-   "text": "疊加才留得下來。"
-  },
-  {
-   "path": "qc.proof.q5b_0701.opts[0]",
-   "text": "先抄一份，只量抄本"
-  },
-  {
-   "path": "qc.proof.q5b_0701.opts[1]",
-   "text": "三顆都量，再投票改錯"
-  },
-  {
-   "path": "qc.proof.q5b_0701.opts[2]",
    "text": "只問相鄰兩顆一不一致"
   },
   {
-   "path": "qc.proof.q5b_0701.reasons[0]",
-   "text": "量的是抄本，正本沒被碰到"
+   "path": "qc.proof.q5a_0701.opts[3]",
+   "text": "先拷貝一份，只讀拷貝的那份"
   },
   {
-   "path": "qc.proof.q5b_0701.reasons[1]",
-   "text": "沒有讀出資料，就沒有落定"
+   "path": "qc.proof.q5a_0701.reasons[0]",
+   "text": "沒碰到的，就不會受影響"
   },
   {
-   "path": "qc.proof.q5b_0701.reasons[2]",
-   "text": "量三顆比量一顆準，錯改得回"
+   "path": "qc.proof.q5a_0701.reasons[1]",
+   "text": "讀到的數字寫回去，就是原樣"
   },
   {
-   "path": "qc.proof.q5b_0702.ctx[0]",
-   "text": "會議上有人想加錢買更多量子位元。"
+   "path": "qc.proof.q5a_0701.reasons[2]",
+   "text": "讀的是備份，正本沒動到"
   },
   {
-   "path": "qc.proof.q5b_0702.ctx[1]",
-   "text": "現在碼距 3，邏輯錯誤率 1.6%。"
+   "path": "qc.proof.q5a_0701.reasons[3]",
+   "text": "只知道誰跟誰不同，沒讀出資料"
   },
   {
-   "path": "qc.proof.q5b_0702.ctx[2]",
-   "text": "碼距 5，是 2.0%（教學值）。"
+   "path": "qc.proof.q5a_0702.ctx[0]",
+   "text": "研究生量到，每顆的錯誤率是 1.3%。"
   },
   {
-   "path": "qc.proof.q5b_0702.ctx[3]",
-   "text": "加錢可以做到碼距 7。"
+   "path": "qc.proof.q5a_0702.ctx[1]",
+   "text": "碼距 3 的時候，"
   },
   {
-   "path": "qc.proof.q5b_0702.q[0]",
-   "text": "做到碼距 7，錯誤率大約會怎樣？"
+   "path": "qc.proof.q5a_0702.ctx[2]",
+   "text": "保護後每輪出錯約 5%（教學值）。"
   },
   {
-   "path": "qc.proof.q5b_0702.why[0]",
-   "text": "碼距從 3 加到 5，錯反而變多，"
+   "path": "qc.proof.q5a_0702.ctx[3]",
+   "text": "經費剛好夠把碼距加到 7。"
   },
   {
-   "path": "qc.proof.q5b_0702.why[1]",
-   "text": "表示實體錯誤率在門檻上方。"
+   "path": "qc.proof.q5a_0702.q[0]",
+   "text": "加到碼距 7，每輪出錯大約？"
   },
   {
-   "path": "qc.proof.q5b_0702.why[2]",
-   "text": "再加碼距，加進的錯比修掉的多。"
+   "path": "qc.proof.q5a_0702.why[0]",
+   "text": "門檻約 1%，1.3% 在門檻上面。"
   },
   {
-   "path": "qc.proof.q5b_0702.why[3]",
+   "path": "qc.proof.q5a_0702.why[1]",
+   "text": "這時加大碼距，加進的錯比修掉的多，"
+  },
+  {
+   "path": "qc.proof.q5a_0702.why[2]",
+   "text": "所以每輪出錯從 5% 變成約 9%。"
+  },
+  {
+   "path": "qc.proof.q5a_0702.why[3]",
    "text": "要先把每顆的錯誤率壓低。"
   },
   {
+   "path": "qc.proof.q5a_0702.opts[0]",
+   "text": "約 1%"
+  },
+  {
+   "path": "qc.proof.q5a_0702.opts[1]",
+   "text": "約 3%"
+  },
+  {
+   "path": "qc.proof.q5a_0702.opts[2]",
+   "text": "約 5%"
+  },
+  {
+   "path": "qc.proof.q5a_0702.opts[3]",
+   "text": "約 9%"
+  },
+  {
+   "path": "qc.proof.q5a_0702.reasons[0]",
+   "text": "顆數越多，投票就越準"
+  },
+  {
+   "path": "qc.proof.q5a_0702.reasons[1]",
+   "text": "每顆錯太多，多加的顆數帶來更多錯"
+  },
+  {
+   "path": "qc.proof.q5a_0702.reasons[2]",
+   "text": "多修掉的，剛好被新的錯抵掉"
+  },
+  {
+   "path": "qc.proof.q5a_0702.reasons[3]",
+   "text": "碼距只影響快慢，不影響對錯"
+  },
+  {
+   "path": "qc.proof.q5b_0701.ctx[0]",
+   "text": "會議上，示範檢查三顆資料位元。"
+  },
+  {
+   "path": "qc.proof.q5b_0701.ctx[1]",
+   "text": "只有一顆翻掉了。"
+  },
+  {
+   "path": "qc.proof.q5b_0701.ctx[2]",
+   "text": "第 1、2 顆：不一致。"
+  },
+  {
+   "path": "qc.proof.q5b_0701.ctx[3]",
+   "text": "第 2、3 顆：一致。"
+  },
+  {
+   "path": "qc.proof.q5b_0701.q[0]",
+   "text": "接下來怎麼做最好？"
+  },
+  {
+   "path": "qc.proof.q5b_0701.why[0]",
+   "text": "兩個回報一對，就知道是第 1 顆。"
+  },
+  {
+   "path": "qc.proof.q5b_0701.why[1]",
+   "text": "直接翻回來，沒有讀到資料，"
+  },
+  {
+   "path": "qc.proof.q5b_0701.why[2]",
+   "text": "疊加還留著。"
+  },
+  {
+   "path": "qc.proof.q5b_0701.why[3]",
+   "text": "讀任何一顆，三顆都會落定。"
+  },
+  {
+   "path": "qc.proof.q5b_0701.opts[0]",
+   "text": "讀第 1 顆，確認了再翻"
+  },
+  {
+   "path": "qc.proof.q5b_0701.opts[1]",
+   "text": "讀第 2 顆，它沒壞，讀了沒差"
+  },
+  {
+   "path": "qc.proof.q5b_0701.opts[2]",
+   "text": "把第 1 顆翻回來，誰都不讀"
+  },
+  {
+   "path": "qc.proof.q5b_0701.opts[3]",
+   "text": "三顆都讀，再投票改錯"
+  },
+  {
+   "path": "qc.proof.q5b_0701.reasons[0]",
+   "text": "沒壞的那顆，讀了不影響"
+  },
+  {
+   "path": "qc.proof.q5b_0701.reasons[1]",
+   "text": "一讀疊加就沒了，現在已經知道是誰"
+  },
+  {
+   "path": "qc.proof.q5b_0701.reasons[2]",
+   "text": "讀過，才能確定沒翻錯"
+  },
+  {
+   "path": "qc.proof.q5b_0701.reasons[3]",
+   "text": "多數決，比一顆一顆看可靠"
+  },
+  {
+   "path": "qc.proof.q5b_0702.ctx[0]",
+   "text": "公司有兩台機器，碼距都是 3。"
+  },
+  {
+   "path": "qc.proof.q5b_0702.ctx[1]",
+   "text": "甲機，每顆的錯誤率約 0.4%。"
+  },
+  {
+   "path": "qc.proof.q5b_0702.ctx[2]",
+   "text": "乙機，每顆的錯誤率約 1.6%。"
+  },
+  {
+   "path": "qc.proof.q5b_0702.ctx[3]",
+   "text": "預算可以多買量子位元，"
+  },
+  {
+   "path": "qc.proof.q5b_0702.ctx[4]",
+   "text": "把碼距加到 7。"
+  },
+  {
+   "path": "qc.proof.q5b_0702.q[0]",
+   "text": "想讓錯變少，錢該怎麼花？"
+  },
+  {
+   "path": "qc.proof.q5b_0702.why[0]",
+   "text": "門檻約 1%。甲在下面，乙在上面。"
+  },
+  {
+   "path": "qc.proof.q5b_0702.why[1]",
+   "text": "甲加大碼距，錯越來越少。"
+  },
+  {
+   "path": "qc.proof.q5b_0702.why[2]",
+   "text": "乙加大碼距，錯反而變多。"
+  },
+  {
+   "path": "qc.proof.q5b_0702.why[3]",
+   "text": "乙要先把每顆做好。"
+  },
+  {
    "path": "qc.proof.q5b_0702.opts[0]",
-   "text": "約 1.2%，變好"
+   "text": "只買給乙"
   },
   {
    "path": "qc.proof.q5b_0702.opts[1]",
-   "text": "約 2.5%，更糟"
+   "text": "兩台都買"
   },
   {
    "path": "qc.proof.q5b_0702.opts[2]",
-   "text": "約 2.0%，停住"
+   "text": "只買給甲"
+  },
+  {
+   "path": "qc.proof.q5b_0702.opts[3]",
+   "text": "兩台都別買"
   },
   {
    "path": "qc.proof.q5b_0702.reasons[0]",
-   "text": "在門檻上方，錯加得更多"
+   "text": "錯得多的，更需要幫手"
   },
   {
    "path": "qc.proof.q5b_0702.reasons[1]",
-   "text": "加到一定顆數，錯就停住"
+   "text": "每顆夠準，加顆數才越守越好"
   },
   {
    "path": "qc.proof.q5b_0702.reasons[2]",
-   "text": "顆數夠多，就能把錯投掉"
+   "text": "顆數越多，哪台都會更準"
+  },
+  {
+   "path": "qc.proof.q5b_0702.reasons[3]",
+   "text": "甲已經夠好，再加也沒差"
   },
   {
    "path": "qc.proof.q5w_0701.ctx[0]",
@@ -4094,111 +4050,159 @@
   },
   {
    "path": "qc.proof.q6a_0905_shuffle.ctx[0]",
-   "text": "倉庫有八個貨架，只有一個放對的貨。"
+   "text": "倉庫有 16 個貨架，只有一個放對的貨。"
   },
   {
    "path": "qc.proof.q6a_0905_shuffle.ctx[1]",
-   "text": "三顆量子位元，剛好編出八個編號。"
+   "text": "三個人都把 16 個編號放進疊加。"
   },
   {
    "path": "qc.proof.q6a_0905_shuffle.ctx[2]",
-   "text": "八個全放進疊加，沒加演算法，"
+   "text": "甲：直接量。"
   },
   {
    "path": "qc.proof.q6a_0905_shuffle.ctx[3]",
-   "text": "直接量一次。這樣重來 1,000 次。"
+   "text": "乙：標記對的那個，再量。"
+  },
+  {
+   "path": "qc.proof.q6a_0905_shuffle.ctx[4]",
+   "text": "丙：標記，再翻到平均另一邊，然後量。"
   },
   {
    "path": "qc.proof.q6a_0905_shuffle.q[0]",
-   "text": "平均約有幾次，量到放對貨的貨架？"
+   "text": "各重來 1,000 次，誰量到對的比較多？"
   },
   {
    "path": "qc.proof.q6a_0905_shuffle.why[0]",
-   "text": "疊加裡雖然有八個編號，"
+   "text": "直接量，只隨機得到一個，約 16 分之一。"
   },
   {
    "path": "qc.proof.q6a_0905_shuffle.why[1]",
-   "text": "量一次只隨機落定成一個。"
+   "text": "標記只讓振幅變號，平方還是一樣。"
   },
   {
    "path": "qc.proof.q6a_0905_shuffle.why[2]",
-   "text": "八分之一的機會，"
+   "text": "再翻一次，錯的互相抵消，對的加強，"
   },
   {
    "path": "qc.proof.q6a_0905_shuffle.why[3]",
-   "text": "1,000 次裡約 125 次。"
+   "text": "丙的機會變成將近一半。"
+  },
+  {
+   "path": "qc.proof.q6a_0905_shuffle.opts[0]",
+   "text": "甲最少，乙多一點，丙最多"
+  },
+  {
+   "path": "qc.proof.q6a_0905_shuffle.opts[1]",
+   "text": "乙和丙一樣多，甲最少"
+  },
+  {
+   "path": "qc.proof.q6a_0905_shuffle.opts[2]",
+   "text": "丙最多，甲和乙差不多"
+  },
+  {
+   "path": "qc.proof.q6a_0905_shuffle.opts[3]",
+   "text": "三個人都差不多"
+  },
+  {
+   "path": "qc.proof.q6a_0905_shuffle.reasons[0]",
+   "text": "每多一步，機會就多一點"
+  },
+  {
+   "path": "qc.proof.q6a_0905_shuffle.reasons[1]",
+   "text": "標記只換正負，翻過才抵消掉錯的"
+  },
+  {
+   "path": "qc.proof.q6a_0905_shuffle.reasons[2]",
+   "text": "標記過的，會先被量到"
+  },
+  {
+   "path": "qc.proof.q6a_0905_shuffle.reasons[3]",
+   "text": "16 個都在裡面，怎麼量都一樣"
   },
   {
    "path": "qc.proof.q6a_0905_over.ctx[0]",
-   "text": "倉庫擴大到 900 個貨架。"
+   "text": "倉庫原本有 10,000 個貨架，"
   },
   {
    "path": "qc.proof.q6a_0905_over.ctx[1]",
-   "text": "這次有標記，也有翻，照算法一步一步轉。"
+   "text": "程式轉 79 步再量，幾乎都找對。"
   },
   {
    "path": "qc.proof.q6a_0905_over.ctx[2]",
-   "text": "三個人各設一個步數，轉完就量一次。"
+   "text": "最好的步數約是 0.785 × √N。"
+  },
+  {
+   "path": "qc.proof.q6a_0905_over.ctx[3]",
+   "text": "後來只剩 2,500 個貨架，"
+  },
+  {
+   "path": "qc.proof.q6a_0905_over.ctx[4]",
+   "text": "程式沒改，還是轉 79 步。"
   },
   {
    "path": "qc.proof.q6a_0905_over.q[0]",
-   "text": "誰最可能一次就找對？"
+   "text": "找對的機會，會怎麼變？"
   },
   {
    "path": "qc.proof.q6a_0905_over.why[0]",
-   "text": "最好的步數約 0.785 × √900，就是 24 步。"
+   "text": "2,500 個貨架，√N 是 50，"
   },
   {
    "path": "qc.proof.q6a_0905_over.why[1]",
-   "text": "再轉就越過最高點，"
+   "text": "最好約 39 步。"
   },
   {
    "path": "qc.proof.q6a_0905_over.why[2]",
-   "text": "對的又一步一步縮回去。"
+   "text": "轉到 79 步，早就越過最高點，"
   },
   {
    "path": "qc.proof.q6a_0905_over.why[3]",
-   "text": "36 步時，機會約剩四成。"
+   "text": "對的又縮回去，幾乎找不到。"
   },
   {
    "path": "qc.proof.q6a_0905_over.opts[0]",
-   "text": "轉 60 步的"
+   "text": "更高，貨架少更好找"
   },
   {
    "path": "qc.proof.q6a_0905_over.opts[1]",
-   "text": "轉 36 步的"
+   "text": "差不多，步數沒變"
   },
   {
    "path": "qc.proof.q6a_0905_over.opts[2]",
-   "text": "轉 24 步的"
+   "text": "低很多"
   },
   {
    "path": "qc.proof.q6a_0905_over.reasons[0]",
-   "text": "每多轉一步，對的就多一分"
+   "text": "選項變少，每個都更容易中"
   },
   {
    "path": "qc.proof.q6a_0905_over.reasons[1]",
-   "text": "轉過最高點，對的又縮回去"
+   "text": "步數一樣，機會就一樣"
   },
   {
    "path": "qc.proof.q6a_0905_over.reasons[2]",
-   "text": "轉到頂以後，就停在那裡"
+   "text": "79 步早就過頭，對的又縮回去"
+  },
+  {
+   "path": "qc.proof.q6a_0905_over.reasons[3]",
+   "text": "轉到最高點，就會停在那裡"
   },
   {
    "path": "qc.proof.q6b_0905_shuffle.ctx[0]",
-   "text": "闖關遊戲有 256 組通關碼，一組是對的。"
+   "text": "通關碼有 1,024 組，全放進疊加。"
   },
   {
    "path": "qc.proof.q6b_0905_shuffle.ctx[1]",
-   "text": "程式把 256 組放進疊加，"
+   "text": "照算法，要先標記對的那組，再翻。"
   },
   {
    "path": "qc.proof.q6b_0905_shuffle.ctx[2]",
-   "text": "也替對的那組做了標記。"
+   "text": "隊友把順序弄反了："
   },
   {
    "path": "qc.proof.q6b_0905_shuffle.ctx[3]",
-   "text": "結果漏了「翻」，標記完就去量。"
+   "text": "先翻到平均另一邊，再標記，然後量。"
   },
   {
    "path": "qc.proof.q6b_0905_shuffle.q[0]",
@@ -4206,103 +4210,115 @@
   },
   {
    "path": "qc.proof.q6b_0905_shuffle.why[0]",
-   "text": "標記只讓對的振幅變號，"
+   "text": "先翻的時候，每組振幅都一樣，"
   },
   {
    "path": "qc.proof.q6b_0905_shuffle.why[1]",
-   "text": "平方以後，機會還是一樣大。"
+   "text": "對平均線翻過去，還是一樣。"
   },
   {
    "path": "qc.proof.q6b_0905_shuffle.why[2]",
-   "text": "量一次，只隨機落定成一組。"
+   "text": "最後才標記，只換正負，平方沒變。"
+  },
+  {
+   "path": "qc.proof.q6b_0905_shuffle.why[3]",
+   "text": "錯的沒有抵消，就跟直接量一樣。"
   },
   {
    "path": "qc.proof.q6b_0905_shuffle.opts[0]",
-   "text": "256 分之一"
+   "text": "跟照順序做一樣"
   },
   {
    "path": "qc.proof.q6b_0905_shuffle.opts[1]",
-   "text": "幾乎是百分之百"
+   "text": "大約一半"
   },
   {
    "path": "qc.proof.q6b_0905_shuffle.opts[2]",
-   "text": "大約二分之一"
+   "text": "還是約 1,024 分之一"
+  },
+  {
+   "path": "qc.proof.q6b_0905_shuffle.opts[3]",
+   "text": "完全不可能"
   },
   {
    "path": "qc.proof.q6b_0905_shuffle.reasons[0]",
-   "text": "做過標記，就會先被量到"
+   "text": "兩步都做了，先後沒有差別"
   },
   {
    "path": "qc.proof.q6b_0905_shuffle.reasons[1]",
-   "text": "標記只改正負，機會沒變"
+   "text": "翻的時候大家一樣高，沒有東西抵消"
   },
   {
    "path": "qc.proof.q6b_0905_shuffle.reasons[2]",
-   "text": "全部試過了，只差讀出來"
+   "text": "做對一半，機會也剩一半"
+  },
+  {
+   "path": "qc.proof.q6b_0905_shuffle.reasons[3]",
+   "text": "標記放最後，對的反而被排除"
   },
   {
    "path": "qc.proof.q6b_0905_over.ctx[0]",
-   "text": "下一關有四萬組通關碼。"
+   "text": "這一關有 1,600 組通關碼。"
   },
   {
    "path": "qc.proof.q6b_0905_over.ctx[1]",
-   "text": "最好的步數約是 0.785 × √N，"
+   "text": "程式轉 31 步，剛好最準。"
   },
   {
    "path": "qc.proof.q6b_0905_over.ctx[2]",
-   "text": "隊友已經轉了 157 步。"
+   "text": "隊友轉完忘了量，"
   },
   {
    "path": "qc.proof.q6b_0905_over.ctx[3]",
-   "text": "有人說再多轉一些，比較保險。"
+   "text": "讓程式接著再轉 31 步，才量。"
   },
   {
    "path": "qc.proof.q6b_0905_over.q[0]",
-   "text": "接下來，怎麼做最可能找對？"
+   "text": "跟第一次轉完就量比，機會怎樣？"
   },
   {
    "path": "qc.proof.q6b_0905_over.why[0]",
-   "text": "√40,000 ＝ 200，"
+   "text": "轉到 31 步，對的那組已經最大。"
   },
   {
    "path": "qc.proof.q6b_0905_over.why[1]",
-   "text": "0.785 × 200 ＝ 157。"
+   "text": "沒有量，就會從那裡接著轉。"
   },
   {
    "path": "qc.proof.q6b_0905_over.why[2]",
-   "text": "現在剛好轉到最高點。"
+   "text": "再轉就越過最高點，對的又縮回去，"
   },
   {
    "path": "qc.proof.q6b_0905_over.why[3]",
-   "text": "再轉就越過去，對的又縮回來。"
-  },
-  {
-   "path": "qc.proof.q6b_0905_over.why[4]",
-   "text": "轉到 314 步，幾乎量不到。"
+   "text": "到 62 步，幾乎找不到。"
   },
   {
    "path": "qc.proof.q6b_0905_over.opts[0]",
-   "text": "再轉 100 步再量"
+   "text": "更高"
   },
   {
    "path": "qc.proof.q6b_0905_over.opts[1]",
-   "text": "不轉了，現在就量"
+   "text": "一樣高"
   },
   {
    "path": "qc.proof.q6b_0905_over.opts[2]",
-   "text": "再轉 157 步再量"
+   "text": "低很多"
   },
   {
    "path": "qc.proof.q6b_0905_over.reasons[0]",
-   "text": "再轉就過頭，對的會變小"
+   "text": "兩次都是最好的步數，加起來更準"
   },
   {
    "path": "qc.proof.q6b_0905_over.reasons[1]",
-   "text": "越轉，對的就放得越大"
+   "text": "每次轉滿 31 步，都會回到最高點"
   },
   {
    "path": "qc.proof.q6b_0905_over.reasons[2]",
-   "text": "多轉也沒差，只是求保險"
+   "text": "接著轉就過頭，對的又縮回去"
+  },
+  {
+   "path": "qc.proof.q6b_0905_over.reasons[3]",
+   "text": "沒有量，就等於沒有轉過"
   },
   {
    "path": "qc.proof.q6w_0905_shuffle.ctx[0]",
@@ -4863,32 +4879,34 @@
   {
    "path": "qc.proof.q4a_0607",
    "type": "V4T",
-   "stem": "晶片上三顆量子位元的頻率不同：甲 4.5、乙 4.7、丙 4.9 GHz。早上有個缺陷在 4.5 GHz，只有甲的 T1 變短。下午，缺陷飄到 4.9 GHz。下午，哪一顆的 T1 會特別短？",
+   "stem": "晶片上五顆量子位元，昨晚 T1 都約 90 μs。今晚只有乙剩 35 μs，其他照舊。冷凍機的溫度，和昨晚一樣。工程師今晚只能改一件事。哪一招，最可能讓乙好起來？",
    "options": [
-    "換成丙",
-    "三顆都會",
-    "還是甲"
+    "把整台再降溫一點",
+    "把乙的頻率移開一點",
+    "把推乙的脈衝加強",
+    "讓乙整晚休息"
    ],
-   "answer": 0,
+   "answer": 1,
    "unit": "",
-   "why": "缺陷只接得走頻率對上的能量。早上對上甲，下午對上丙，所以下午是丙的 T1 特別短。",
+   "why": "只有乙變差，溫度又沒變，多半是附近的缺陷，頻率飄來對上了。把乙的頻率移開，能量就接不走。",
    "more": {
     "reasons": [
-     "被傷過的零件，只會越來越差",
-     "頻率對上，能量才接得走",
-     "同一片晶片，缺陷會一起影響"
+     "乙用得太久，零件累了",
+     "訊號太弱，乙撐不住",
+     "有缺陷和乙頻率對上，接走能量",
+     "熱一直去推它，才掉得快"
     ],
-    "reason": 1
+    "reason": 2
    }
   },
   {
    "path": "qc.proof.q4b_0601",
    "type": "G2",
-   "stem": "校正員把一顆量子位元推到 1，等一個 T1 再量，重來 1,000 次。有 370 次還在 1。這 370 次，都再等一個 T1 才量。370 次裡，約有幾次還在 1？",
+   "stem": "校正員把一顆量子位元推到 1。它的 T1 是 80 μs。等 160 μs 才量，重來 1,000 次。約有幾次還在 1？",
    "options": [],
-   "answer": 137,
+   "answer": 135,
    "unit": "次",
-   "why": "撐過第一段的這 370 次，下一段的機會照舊，約剩 37%。370 × 0.37，約 137 次。",
+   "why": "160 μs 是兩個 T1。過了第一個，約剩 370 次。撐過的再過一個，又約剩 37%。370 × 0.37，約 137 次。",
    "tol": 0.06
   },
   {
@@ -4941,41 +4959,45 @@
   {
    "path": "qc.proof.q5a_0701",
    "type": "V4T",
-   "stem": "研究生想替算到一半的資料存檔。做法是把每顆資料位元讀出來，記進硬碟，出錯時照著還原。這個存檔方法，行得通嗎？",
+   "stem": "程式跑到一半，研究生想確認，三顆資料位元有沒有誰翻掉。確認完，程式還要接著跑。哪一種做法，還跑得下去？",
    "options": [
-    "行得通，只是要多花時間",
-    "行不通，一存原本就毀",
-    "行得通，多存幾份更保險"
+    "三顆各讀一次，記下來再寫回去",
+    "只讀中間那顆，另外兩顆不碰",
+    "只問相鄰兩顆一不一致",
+    "先拷貝一份，只讀拷貝的那份"
    ],
-   "answer": 1,
+   "answer": 2,
    "unit": "",
-   "why": "資料帶著疊加，一讀就落定。硬碟只記到 0 或 1，原本的狀態當場就沒了。所以抓錯只能問相鄰兩顆一不一致。",
+   "why": "資料帶著疊加，一讀就落定。三顆綁在一起，讀一顆，三顆都落定。未知的量子狀態，也沒辦法拷貝。只問一不一致，疊加才留得下來。",
    "more": {
     "reasons": [
-     "一讀，疊加就落定，原樣沒了",
-     "讀出來的就是原樣，照抄就好",
-     "硬碟太慢，跟不上運算的速度"
+     "沒碰到的，就不會受影響",
+     "讀到的數字寫回去，就是原樣",
+     "讀的是備份，正本沒動到",
+     "只知道誰跟誰不同，沒讀出資料"
     ],
-    "reason": 0
+    "reason": 3
    }
   },
   {
    "path": "qc.proof.q5a_0702",
    "type": "V4T",
-   "stem": "兩隊量到的邏輯錯誤率（教學值）。甲隊的碼距 3、5、7，是 4.8%、3.9%、3.1%。乙隊的碼距 3、5、7，是 2.1%、2.4%、2.8%。哪一隊的實體錯誤率，在門檻下方？",
+   "stem": "研究生量到，每顆的錯誤率是 1.3%。碼距 3 的時候，保護後每輪出錯約 5%（教學值）。經費剛好夠把碼距加到 7。加到碼距 7，每輪出錯大約？",
    "options": [
-    "只有甲隊",
-    "只有乙隊",
-    "兩隊都是"
+    "約 1%",
+    "約 3%",
+    "約 5%",
+    "約 9%"
    ],
-   "answer": 0,
+   "answer": 3,
    "unit": "",
-   "why": "看碼距加大以後，錯變多還是變少。甲隊一路往下，在門檻下方。乙隊的數字比較小，卻越加越錯，在門檻上方。",
+   "why": "門檻約 1%，1.3% 在門檻上面。這時加大碼距，加進的錯比修掉的多，所以每輪出錯從 5% 變成約 9%。要先把每顆的錯誤率壓低。",
    "more": {
     "reasons": [
-     "每一格的錯誤率都比較低",
-     "碼距加大，錯誤率一路往下",
-     "錯誤率只有百分之幾，夠低了"
+     "顆數越多，投票就越準",
+     "每顆錯太多，多加的顆數帶來更多錯",
+     "多修掉的，剛好被新的錯抵掉",
+     "碼距只影響快慢，不影響對錯"
     ],
     "reason": 1
    }
@@ -4983,20 +5005,22 @@
   {
    "path": "qc.proof.q5b_0701",
    "type": "V4T",
-   "stem": "預算會議上，要買一套檢查方法，看三顆資料位元有沒有誰翻掉。廠商提了三種。哪一種，資料的疊加保得住？",
+   "stem": "會議上，示範檢查三顆資料位元。只有一顆翻掉了。第 1、2 顆：不一致。第 2、3 顆：一致。接下來怎麼做最好？",
    "options": [
-    "先抄一份，只量抄本",
-    "三顆都量，再投票改錯",
-    "只問相鄰兩顆一不一致"
+    "讀第 1 顆，確認了再翻",
+    "讀第 2 顆，它沒壞，讀了沒差",
+    "把第 1 顆翻回來，誰都不讀",
+    "三顆都讀，再投票改錯"
    ],
    "answer": 2,
    "unit": "",
-   "why": "量子資料沒辦法抄一份來量。三顆都量，疊加當場落定。只問一不一致，沒讀到資料，疊加才留得下來。",
+   "why": "兩個回報一對，就知道是第 1 顆。直接翻回來，沒有讀到資料，疊加還留著。讀任何一顆，三顆都會落定。",
    "more": {
     "reasons": [
-     "量的是抄本，正本沒被碰到",
-     "沒有讀出資料，就沒有落定",
-     "量三顆比量一顆準，錯改得回"
+     "沒壞的那顆，讀了不影響",
+     "一讀疊加就沒了，現在已經知道是誰",
+     "讀過，才能確定沒翻錯",
+     "多數決，比一顆一顆看可靠"
     ],
     "reason": 1
    }
@@ -5004,22 +5028,24 @@
   {
    "path": "qc.proof.q5b_0702",
    "type": "V4T",
-   "stem": "會議上有人想加錢買更多量子位元。現在碼距 3，邏輯錯誤率 1.6%。碼距 5，是 2.0%（教學值）。加錢可以做到碼距 7。做到碼距 7，錯誤率大約會怎樣？",
+   "stem": "公司有兩台機器，碼距都是 3。甲機，每顆的錯誤率約 0.4%。乙機，每顆的錯誤率約 1.6%。預算可以多買量子位元，把碼距加到 7。想讓錯變少，錢該怎麼花？",
    "options": [
-    "約 1.2%，變好",
-    "約 2.5%，更糟",
-    "約 2.0%，停住"
+    "只買給乙",
+    "兩台都買",
+    "只買給甲",
+    "兩台都別買"
    ],
-   "answer": 1,
+   "answer": 2,
    "unit": "",
-   "why": "碼距從 3 加到 5，錯反而變多，表示實體錯誤率在門檻上方。再加碼距，加進的錯比修掉的多。要先把每顆的錯誤率壓低。",
+   "why": "門檻約 1%。甲在下面，乙在上面。甲加大碼距，錯越來越少。乙加大碼距，錯反而變多。乙要先把每顆做好。",
    "more": {
     "reasons": [
-     "在門檻上方，錯加得更多",
-     "加到一定顆數，錯就停住",
-     "顆數夠多，就能把錯投掉"
+     "錯得多的，更需要幫手",
+     "每顆夠準，加顆數才越守越好",
+     "顆數越多，哪台都會更準",
+     "甲已經夠好，再加也沒差"
     ],
-    "reason": 0
+    "reason": 1
    }
   },
   {
@@ -5050,52 +5076,68 @@
   },
   {
    "path": "qc.proof.q6a_0905_shuffle",
-   "type": "G2",
-   "stem": "倉庫有八個貨架，只有一個放對的貨。三顆量子位元，剛好編出八個編號。八個全放進疊加，沒加演算法，直接量一次。這樣重來 1,000 次。平均約有幾次，量到放對貨的貨架？",
-   "options": [],
-   "answer": 125,
-   "unit": "次",
-   "why": "疊加裡雖然有八個編號，量一次只隨機落定成一個。八分之一的機會，1,000 次裡約 125 次。",
-   "tol": 0.03
-  },
-  {
-   "path": "qc.proof.q6a_0905_over",
    "type": "V4T",
-   "stem": "倉庫擴大到 900 個貨架。這次有標記，也有翻，照算法一步一步轉。三個人各設一個步數，轉完就量一次。誰最可能一次就找對？",
+   "stem": "倉庫有 16 個貨架，只有一個放對的貨。三個人都把 16 個編號放進疊加。甲：直接量。乙：標記對的那個，再量。丙：標記，再翻到平均另一邊，然後量。各重來 1,000 次，誰量到對的比較多？",
    "options": [
-    "轉 60 步的",
-    "轉 36 步的",
-    "轉 24 步的"
+    "甲最少，乙多一點，丙最多",
+    "乙和丙一樣多，甲最少",
+    "丙最多，甲和乙差不多",
+    "三個人都差不多"
    ],
    "answer": 2,
    "unit": "",
-   "why": "最好的步數約 0.785 × √900，就是 24 步。再轉就越過最高點，對的又一步一步縮回去。36 步時，機會約剩四成。",
+   "why": "直接量，只隨機得到一個，約 16 分之一。標記只讓振幅變號，平方還是一樣。再翻一次，錯的互相抵消，對的加強，丙的機會變成將近一半。",
    "more": {
     "reasons": [
-     "每多轉一步，對的就多一分",
-     "轉過最高點，對的又縮回去",
-     "轉到頂以後，就停在那裡"
+     "每多一步，機會就多一點",
+     "標記只換正負，翻過才抵消掉錯的",
+     "標記過的，會先被量到",
+     "16 個都在裡面，怎麼量都一樣"
     ],
     "reason": 1
    }
   },
   {
-   "path": "qc.proof.q6b_0905_shuffle",
+   "path": "qc.proof.q6a_0905_over",
    "type": "V4T",
-   "stem": "闖關遊戲有 256 組通關碼，一組是對的。程式把 256 組放進疊加，也替對的那組做了標記。結果漏了「翻」，標記完就去量。量到對的那組，機會有多大？",
+   "stem": "倉庫原本有 10,000 個貨架，程式轉 79 步再量，幾乎都找對。最好的步數約是 0.785 × √N。後來只剩 2,500 個貨架，程式沒改，還是轉 79 步。找對的機會，會怎麼變？",
    "options": [
-    "256 分之一",
-    "幾乎是百分之百",
-    "大約二分之一"
+    "更高，貨架少更好找",
+    "差不多，步數沒變",
+    "低很多"
    ],
-   "answer": 0,
+   "answer": 2,
    "unit": "",
-   "why": "標記只讓對的振幅變號，平方以後，機會還是一樣大。量一次，只隨機落定成一組。",
+   "why": "2,500 個貨架，√N 是 50，最好約 39 步。轉到 79 步，早就越過最高點，對的又縮回去，幾乎找不到。",
    "more": {
     "reasons": [
-     "做過標記，就會先被量到",
-     "標記只改正負，機會沒變",
-     "全部試過了，只差讀出來"
+     "選項變少，每個都更容易中",
+     "步數一樣，機會就一樣",
+     "79 步早就過頭，對的又縮回去",
+     "轉到最高點，就會停在那裡"
+    ],
+    "reason": 2
+   }
+  },
+  {
+   "path": "qc.proof.q6b_0905_shuffle",
+   "type": "V4T",
+   "stem": "通關碼有 1,024 組，全放進疊加。照算法，要先標記對的那組，再翻。隊友把順序弄反了：先翻到平均另一邊，再標記，然後量。量到對的那組，機會有多大？",
+   "options": [
+    "跟照順序做一樣",
+    "大約一半",
+    "還是約 1,024 分之一",
+    "完全不可能"
+   ],
+   "answer": 2,
+   "unit": "",
+   "why": "先翻的時候，每組振幅都一樣，對平均線翻過去，還是一樣。最後才標記，只換正負，平方沒變。錯的沒有抵消，就跟直接量一樣。",
+   "more": {
+    "reasons": [
+     "兩步都做了，先後沒有差別",
+     "翻的時候大家一樣高，沒有東西抵消",
+     "做對一半，機會也剩一半",
+     "標記放最後，對的反而被排除"
     ],
     "reason": 1
    }
@@ -5103,22 +5145,23 @@
   {
    "path": "qc.proof.q6b_0905_over",
    "type": "V4T",
-   "stem": "下一關有四萬組通關碼。最好的步數約是 0.785 × √N，隊友已經轉了 157 步。有人說再多轉一些，比較保險。接下來，怎麼做最可能找對？",
+   "stem": "這一關有 1,600 組通關碼。程式轉 31 步，剛好最準。隊友轉完忘了量，讓程式接著再轉 31 步，才量。跟第一次轉完就量比，機會怎樣？",
    "options": [
-    "再轉 100 步再量",
-    "不轉了，現在就量",
-    "再轉 157 步再量"
+    "更高",
+    "一樣高",
+    "低很多"
    ],
-   "answer": 1,
+   "answer": 2,
    "unit": "",
-   "why": "√40,000 ＝ 200，0.785 × 200 ＝ 157。現在剛好轉到最高點。再轉就越過去，對的又縮回來。轉到 314 步，幾乎量不到。",
+   "why": "轉到 31 步，對的那組已經最大。沒有量，就會從那裡接著轉。再轉就越過最高點，對的又縮回去，到 62 步，幾乎找不到。",
    "more": {
     "reasons": [
-     "再轉就過頭，對的會變小",
-     "越轉，對的就放得越大",
-     "多轉也沒差，只是求保險"
+     "兩次都是最好的步數，加起來更準",
+     "每次轉滿 31 步，都會回到最高點",
+     "接著轉就過頭，對的又縮回去",
+     "沒有量，就等於沒有轉過"
     ],
-    "reason": 0
+    "reason": 2
    }
   },
   {

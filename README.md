@@ -453,7 +453,7 @@ python -m foundry recheck semi --page fab_v4 --dir D --only u4.v4.0504.prac[4]  
 
 **遊戲說明書（2026-12-24）。** `sources/prototypes/fab_v4/manual.html`，給團隊看，三個頁籤：主軸與價值（為什麼做、做給誰、九個機制的效果與用途、怎樣算成功）、遊戲過程（16 張真實畫面輪播，附設計用意，含謎底）、機制與內容。學生處境是設計假設；兩個研究數字的來源寫在頁面上。圖解直接讀遊戲的 `guide.js`；畫面改了就重跑 `node build/manual_shots.js 暫存資料夾`，再轉成 `manual/*.webp`。
 
-**量子館遊戲說明書（2026-12-28）。** `sources/prototypes/fab_quantum/manual.html`，版型同上，三個頁籤；遊戲過程是 20 張真實畫面。內容照 `halls/quantum/cases/`，答對率照 `graph/naive.yaml`，改了要一起改。畫面重拍：`node sources/prototypes/fab_quantum/build/manual_shots.js 暫存資料夾`，再轉成 `manual/*.webp`。
+**量子館遊戲說明書（2026-12-28）。** `sources/prototypes/fab_quantum/manual.html`，版型同上，三個頁籤；遊戲過程是 22 張真實畫面。內容照 `halls/quantum/cases/`，答對率照 `graph/naive.yaml`，改了要一起改。畫面重拍：`node sources/prototypes/fab_quantum/build/manual_shots.js 暫存資料夾`，再轉成 `manual/*.webp`。
 
 **故事改版（2026-12-24）。** 開場改成第一個案子「三組人都說，3 號機壞了。你信嗎？」，進場先選「你信誰」，第一次結案會提起當初的選擇；離開畫面剩兩個按鈕，提醒直接放在同一頁；8-1 不再要學生讀倍數和瓦數；考考朋友的圖只有謎題；方向卡先答一題就成立。原本的開頭影片搬到案件本。新台詞全部經 S2 審過（停機週數、礦場作業時間沒有證據，不寫；「換燈」改成「把光調亮」）。
 
@@ -653,16 +653,21 @@ python -m foundry graph check --hall semi -v               # G17 教過才能考
 
 ```bash
 python -m foundry cases build    # yaml → 遊戲讀的 cases.js、proof.data.js、catalog.data.js，和 graph/cases.yaml
-python -m foundry cases check    # G17 教過才能考、G20–G25：欄位、算式重算、一行 25 字、每格三版情境都不同、挑戰、先猜後面要有「看到了什麼」
+python -m foundry cases check    # G17 教過才能考、G20–G24：欄位、算式重算、一行 25 字、每格三版情境都不同、補救要回到教它的那一幕、挑戰
 python -m foundry extract qc_box fab_v4
 python -m foundry graph naive --hall quantum            # 匯出「沒學過的人」作答包
 python -m foundry graph naive --hall quantum --file 資料夾  # 匯入，超過 35% 會提醒；匯完再 cases build 一次
 node --test tests/shared/*.test.js tests/quantum/*.test.js
+node tests/quantum/play.e2e.js                          # 真的開瀏覽器：照著做、亂按都走得完七章；隔天和第 8 天回來；存檔接回
+python -m foundry playtest 資料夾                        # 試玩紀錄彙整：每章開始和走完幾人、停在哪一幕、隔天和一週內回來幾人、證明過了幾人
 ```
 
 這一輪的結果：
 - 獨立盲解 108 題（證明題、挑戰題 64，工作站第二版算式題 44），答案全部和正本一致；挑出的歧義已改。
-- 沒學過的人（模擬）：第一次考的題，第三案（40%）和量子館終章（48%）超過 35%；改題後是 12%、4%。作答在 `graph/runs/<館>/naive/answers-2026-12-27-v2.json`。隔週題有 4 組超過（44%、44%、56%、72%），照規則仍算金色，但不列進給別人看的那頁。
+- 沒學過的人（模擬）：第一次考的題，第三案（40%）和量子館終章（48%）超過 35%；改題後是 12%、4%。作答在 `graph/runs/<館>/naive/answers-2026-12-27-v2.json`。隔週題有 4 組超過（44%、44%、56%、72%），當時仍算金色，2026-12-28 起不算（見下）。
+- 試玩前修正（2026-12-28）：換了 10 題證明題（量子館第四、五、終章），重跑後第一次考 0–24%，重考 0–20%。每組 25 位，誤差約正負 16 個百分點；沒改的 `q4b_0607` 兩次是 28%、52%，就是這種起伏。作答在 `answers-2026-12-28.json`。
+- 太好猜的題（沒學過的人兩題都對超過 35%）不再拿來給金色：改發還沒看過、而且沒超過的那一版；都用完就寫「隔週題準備中」。兩館都適用（半導體館第一案、第三案，量子館第五章、終章）。
+- 試玩紀錄：內測面板按「複製試玩紀錄」，存成 `.json` 放進同一個資料夾，再跑 `foundry playtest`。紀錄不含名字，也不含學生在終章寫的那句話。用面板跳過日子的人，不算進回來和證明。
 - 跨館能力獨立重標：算倍數 17／20 格一致，找原因 20／20。門檻 80%，都過。
 - 限制：盲解、重標、扮演學生的都是同一家模型；沒有真的學生。答案在公開 repo 裡看得到，和之前的快照一樣，內測可以，要計分就得搬走。
 

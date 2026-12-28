@@ -24,13 +24,18 @@ scenes:
   art: [closed]
   steps:
   - [貓, 別開。一開，我就只剩一種了。]
-  - pick: {item: c0.door, kind: guess, q: 打開會看到什麼？, opts: [醒著, 睡著, 又醒又睡, 早就決定好]}
+  - pick: {item: c0.door, kind: guess, q: 打開會看到什麼？, opts: [醒著, 睡著, 又醒又睡, 早就決定好], cls: [awake, asleep, both, fixed]}
   - art: [closed]
   - [貓, 選好了？開吧。反正攔不住你。]
 - id: 0-2
   art: [open]
   steps:
-  - [貓, 醒的。其實不用等你開。]
+  - re: c0.door
+    awake: [[貓, 醒的。算你矇對。]]
+    asleep: [[貓, 醒的。你猜的那個沒出現。]]
+    both: [[貓, 醒的。兩種只出現一種。]]
+    fixed: [[貓, 醒的。早就定好？先記著。]]
+    other: [[貓, 醒的。]]
   - [貓, 別以為是你的眼睛。光、熱、空氣，碰到都算。]
   - [貓:哼, 好啦，我太大又太熱。]
   - [貓, 盒裡的空氣一直碰我，跟早就定好沒兩樣。]
@@ -40,14 +45,12 @@ scenes:
   - ['*', 1935 年，薛丁格寫了一篇論文。]
   - ['*', 舉了一個荒唐的例子：鋼箱裡的貓。]
   - [貓, 就是我。荒唐例子本貓。]
-  - [貓, 論文寫活貓和死貓。我堅持說睡或醒。]
   - [貓:疑, 那到底有沒有東西，開之前真的兩種都在？]
   - [貓, 聽說有人蓋了一個真的盒子。]
 - id: 0-4
   art: [fridge, 0]
   steps:
   - ['*', 超導量子電腦的冷凍機。]
-  - [貓:哼, 金色的。品味還行。]
   - [貓, 最底下，比宇宙背景輻射冷一百倍以上。]
   - art: [fridge, 4]
   - [貓, 人進不去。只能從線送問題下去。]
@@ -71,7 +74,7 @@ scenes:
 - id: 0-6
   art: [fridge, 0]
   steps:
-  - bench: {use: box, box: main, text: 重新準備，再量一次。做十次看看。, only: [one, prep], goal: ten, say: 十次亂跳。這樣算什麼答案？}
+  - bench: {use: box, box: main, text: 重新準備，馬上量一次。做十次看看。, only: [again], goal: ten, say: 十次亂跳。這樣算什麼答案？}
   - card: c0.amp
   - slide: {item: c0.main, kind: guess, lp: LP-QC-0105, ctx0: '0 這邊的振幅 0.6，1 這邊 0.8。', q: 重來一千次，幾次是 1？, min: 0, max: 1000, step: 10, unit: ' 次', zones: [[590, 690, ok], [770, 830, amp], [470, 530, half], [950, 1000, once], [0, 50, once]]}
   - bench: {use: box, box: main, text: 按重來 ×1000。再按一次看看。, only: [many], amps: [0.6, 0.8], first: [630, 650], mark: c0.main, goal: many2, say: 一千次，比例就穩了。}
@@ -96,7 +99,6 @@ scenes:
         slide: {item: c0.cat.guess, kind: pred, lp: LP-QC-0105, ctx0: '新盒子：0 這邊的振幅 0.8，1 這邊 0.6。', q: 照貓的條件做，幾次是 1？, min: 0, max: 1000, step: 10, unit: ' 次', zones: [[310, 410, ok], [570, 630, amp], [900, 1000, once]]}
       bench: {use: box, box: new, amps: [0.8, 0.6], first: [350, 370], only: [one, prep, many], script: [1]}
       broke: ones < 900
-      see: {q: 你看到了什麼？, opts: [大約三成六是 1, 大約六成是 1, 幾乎都是 1], ans: 0, why: '1 這邊的振幅 0.6，平方是 0.36。'}
       win: [好啦。量一次不算數。]
       tip: 按重來 ×1000，看一千次裡有幾次是 1。
 - id: 0-8
@@ -109,10 +111,10 @@ scenes:
   - [貓:疑, 那等滿 530 微秒，就全掉光了吧？]
   - pick: {item: c0.capsule, kind: guess, q: 等滿 530 微秒，還在 1 的有多少？, opts: [全掉回 0, 剩一半, 約三分之一, 全部還在], ans: 2, lock: 封進鐵盒}
   - art: [fridge, 0]
-  - [貓, 封好了。到第四章再打開。]
+  - [貓, 封好了。到 1972 那扇門再開。]
 door:
   art: [fridge, 0, {door: '1908'}]
-  q: [越往下越冷，帶得走的熱卻越少？]
+  q: [只是多接了線，最冷那層就超標？]
   steps: [[貓, 門牌寫 1908。下去看看。]]
-  bye: [去吧。這裡什麼都不會少。]
-redo: {settle: [0-5], square: [0-7]}
+  bye: ['鐵盒我看著。你押「{c0.capsule}」。', 去吧。這裡什麼都不會少。]
+redo: {settle: [0-5], square: [0-6, 0-7]}

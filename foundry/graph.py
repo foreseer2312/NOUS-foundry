@@ -541,7 +541,7 @@ def std_map(hall: str, root: Path = ROOT) -> dict:
 def check_cases(hall: str, root: Path = ROOT) -> list[dict]:
     """案子的證明題（core.md 規則 3、5）。
     G16 每一題剛好對到一個學習點；G17 每一格寫哪幾幕教的（taught），幕要在內容裡；
-    G17、G20–G25 見 foundry/cases.py 的 check；
+    G17、G20–G24 見 foundry/cases.py 的 check；
     G18 證明上的句子（can）每句指到一個學習點，那個學習點要有證明題驗。"""
     from . import cases
     c = yamlio.read(root / 'halls' / hall / 'graph' / 'cases.yaml', {}) or {}

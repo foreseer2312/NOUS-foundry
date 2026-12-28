@@ -85,7 +85,7 @@ BREAK = {
     '算式和答案對不上': ('G23', 'proof', lambda d: next(i for i in d['items'] if i.get('calc')).update(ans_value=12345)),
     '挑戰的錯答案沒標卡在哪': ('G24', 'challenge', lambda d: d['items'][0]['stuck'].popitem()),
     '挑戰用到沒有證明題的學習點': ('G24', 'challenge', lambda d: d['items'][0]['lp'].append('LP-QC-0103')),
-    '預測完沒有看到了什麼': ('G25', 'c0', lambda d: [s['cat'].pop('see') for x in d['scenes'] for s in x['steps'] if isinstance(s, dict) and 'cat' in s]),
+    '補救沒回到教它的那一幕': ('G21', 'c0', lambda d: d['redo'].update(square=['0-7'])),
 }
 
 
@@ -128,3 +128,10 @@ def test_catalog_has_no_answers_and_matches_export():
     assert [t for t in said if not t.startswith('我')] == []      # 護照上兩館都寫成「我……」
     ids = {s['id'] for s in c['sets']}
     assert all(x['star'] in ids for x in c['chal'] if x['star'])
+
+
+def test_item_naive_rate_reaches_the_page():
+    """單題猜中率跟著題目匯出：學習者模型算猜中率要用（shared/learner.js 的 gRate），題目改過就不帶。"""
+    runs = yaml.safe_load((ROOT / 'halls/quantum/graph/naive.yaml').read_text(encoding='utf-8'))['runs']
+    c0 = next(s for s in cases.sets('quantum', ROOT) if s['case'] == 'c0')
+    assert [i['naive_item'] for i in c0['vers']['A']['items']] == list(runs['c0.p#1']['each'].values())

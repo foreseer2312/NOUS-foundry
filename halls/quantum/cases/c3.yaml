@@ -61,10 +61,10 @@ scenes:
   steps:
   - show: {name: 1 號的製程紀錄, lines: ['設計頻率　5.000 GHz', '接面目標　9.37 kΩ', '室溫量到　9.75 kΩ（高約 4%）', 這顆的接面，是在無塵室做的。]}
   - card: c3.ohm
+  - card: c3.half
     calc: true
   - slide: {item: c3.f, kind: pred, lp: LP-QC-0305, lv: 難, ctx0: 1 號的電阻，比目標高約 4%。目標是 5.00 GHz。, q: 它的頻率大約在哪？, min: 4.5, max: 5.5, step: 0.01, unit: ' GHz', dp: 2, calc: true, zones: [[4.88, 4.915, ok], [4.785, 4.815, nohalf], [4.935, 4.965, twice], [4.995, 5.005, none], [5.085, 5.115, rev], [5.185, 5.215, rev2]]}
   - bench: {use: sweep, q: 9.75, from: c3.f, goal: found}
-  - pick: {item: c3.f.see, kind: guess, q: 峰在哪裡？, opts: [比 5.00 GHz 低, 就在 5.00 GHz, 比 5.00 GHz 高], lock: 就在這}
   - art: [fridge, 4]
   - re: c3.f
     ok: [[貓:哼, 哼，還真的在那。]]
@@ -87,14 +87,13 @@ scenes:
   - cat:
       item: c3.cat1
       lp: LP-QC-0201
-      say: [換 2 號。2 號的峰在 4.80 GHz。, 5.0 推不動，是太小聲。]
+      say: [2 號的峰在 4.80，只差 0.2。, 開最大，5.0 也推得動吧？]
       conds: [[2 號，5.00 GHz, f = 5], [功率 10 格, n = 10]]
       bet: 重來 ×1000，800 次以上是 1。
       predict:
         slide: {item: c3.cat1.guess, kind: pred, lp: LP-QC-0201, q: 照貓的條件做，幾次是 1？, min: 0, max: 1000, step: 10, unit: ' 次', zones: [[0, 100, ok], [500, 1000, power]]}
       bench: {use: freq, q: 10.12, name: 2 號, f: 4.8, n: 4}
       broke: ones < 800
-      see: {q: 你看到了什麼？, opts: [大半是 1, 一半是 1, 幾乎沒有 1], ans: 2, why: 看長條：1 那一條幾乎是空的。}
       win: [好啦。頻率不對，喊再大聲也幾乎不動。]
       tip: 頻率停在 5.00 GHz，功率轉到 10 格，再推一下。
 - id: 3-6
@@ -110,7 +109,6 @@ scenes:
         slide: {item: c3.cat2.guess, kind: pred, lp: LP-QC-0201, q: '調到 5.1 GHz 以上，幾次是 1？', min: 0, max: 1000, step: 10, unit: ' 次', zones: [[0, 100, ok], [500, 1000, energy]]}
       bench: {use: freq, q: 10.12, name: 2 號, f: 5, n: 10}
       broke: ones < 800
-      see: {q: 你看到了什麼？, opts: [越高越推得動, 還是幾乎沒有 1, 一半是 1], ans: 1, why: 看長條：頻率更高，1 還是幾乎沒有。}
       win: [高了也推不動？好，要剛好。]
       tip: 頻率調到 5.10 GHz 或更高，功率 10 格，再推一下。
 - id: 3-7
@@ -120,10 +118,9 @@ scenes:
   - ['*', 照微波，只有特定頻率，電路才容易逃出去。]
   - [貓, 跟你剛剛掃的一樣。]
   - [貓, 高一點、低一點都不行，能量就是一階一階。]
-  - card: c3.half
 door:
   art: [fridge, 4, {door: '1972'}]
   q: [推到 1 的，會自己掉回 0。, 同一顆，為什麼有一天掉得特別快？]
   steps: [[貓, 門牌寫 1972。換我先猜：它壞了。]]
   bye: [去吧。這裡什麼都不會少。]
-redo: {pitch: [3-6], ohm: [3-3]}
+redo: {pitch: [3-2, 3-6], ohm: [3-3]}

@@ -20,17 +20,19 @@ const SHOTS = [
   ['sweep', [[D1, `G['c3.f']={v:4.9,cls:'ok'};at('c3','3-3',x=>x.bench);key('go')`]]],
   ['decay', [[D1, `at('c4','4-2',x=>x.bench);for(const t of [50,100,200,300,400]){put('kt',t);key('many');await nap(80)}`]]],
   ['days', [[D1, `at('c4','4-5',x=>x.pick);$('[data-i="1"]').click()`]]],
+  ['trust', [[D1, `at('c4','4-6',x=>x.cat);await nap(100);nx();await nap(100);$('[data-i="0"]').click();$('#ok').click();await nap(100);$('[data-d2="2"]').click();put('kt',100);key('many')`]]],
   ['lamp', [[D1, `at('c5','5-2',x=>x.bench&&x.bench.point);$('[data-c="0"]').click();$('[data-c="1"]').click()`]]],
   ['dist', [[D1, `at('c5','5-4',x=>x.bench);key('go')`]]],
   ['turn', [[D1, `at('c6','6-3',x=>x.bench&&x.bench.keys[0]==='over');key('over');key('many')`]]],
   ['fixed', [[D1, `at('c6','6-5',x=>x.bench);key('step');key('many')`]]],
   ['end', [[D1, `at('c6','6-6',x=>x[0]==='貓:睡');stage(ART.end());say('貓:睡','拿去。你做得到的，都寫在護照裡。')`]]],
   ['proof', [[D1, ALL], [D2, `go('proof:c0')`]]],
+  ['back', [[D1, `CASES.ch.slice(0,2).forEach(c=>{tch(c.id);S.fin[c.id]=P.today();});S.mem['c0.capsule']={v:'剩一半'};save();`], [D2, `go('back')`]]],
   ['cert', [[D1, ALL], [D2, `pass('c0');go('out:c0:A')`]]],
   ['home', [[D1, `CASES.ch.slice(0,3).forEach(c=>{tch(c.id);S.fin[c.id]=P.today();});save();`], [D2, `pass('c0');go('home')`]]],
   ['pass', [[D1, ALL], [D2, `['c0','c1','c2','c3','c4'].forEach(pass)`], [D9, `['c0','c1'].forEach(pass);location.href='../index.html#passport'`]], `[...document.querySelectorAll('h3')].find(e=>e.textContent==='解開的謎').scrollIntoView();scrollBy(0,-8)`],
   ['chal', [[D1, ALL], [D2, `['c0','c1','c2','c3','c4'].forEach(pass);go('chal:x_qc1')`]]]];
-(async () => { const b = await chromium.launch(); await Promise.all(SHOTS.map(async ([n, acts, end]) => { const x = await b.newContext({ viewport: { width: 390, height: 690 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true }), p = await x.newPage(); p.on('pageerror', e => console.log(n, e.message)); p.on('response', r => r.status() > 399 && console.log(n, r.status(), r.url()));
+(async () => { const b = await chromium.launch(); await Promise.all(SHOTS.map(async ([n, acts, end]) => { const x = await b.newContext({ viewport: { width: 390, height: 690 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, reducedMotion: 'reduce' }), p = await x.newPage(); p.on('pageerror', e => console.log(n, e.message)); p.on('response', r => r.status() > 399 && console.log(n, r.status(), r.url()));
   await p.clock.setFixedTime(new Date(acts[0][0])); await p.goto(`http://localhost:${srv.address().port}/fab_quantum/index.html`); await p.addStyleTag({ content: '#b-dev,#toast{display:none!important}' }); await p.waitForTimeout(300); await p.evaluate(HELP);
   for (const [d, a] of acts) { await p.clock.setFixedTime(new Date(d)); await p.evaluate(`(async()=>{${a}})()`).catch(e => /context|navigat/i.test(e.message) || console.log(n, e.message.split('\n')[0])); await p.waitForTimeout(500); }
   await p.waitForTimeout(700); await p.evaluate(end || 'scrollTo(0,0)'); await p.waitForTimeout(300); await p.screenshot({ path: path.join(out, n + '.png') }); await x.close(); })); await b.close(); srv.close(); })();

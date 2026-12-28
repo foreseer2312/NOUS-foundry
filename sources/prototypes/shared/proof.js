@@ -1,6 +1,7 @@
 /* 兩館共用的證明、徽章、極限挑戰：只有純計算，全部從護照紀錄重算，不另存狀態。規則正本：rules/proof.yaml。
    一組證明 set：{ id, hall, kind, name, slots:[{id, lp, can}], vers:{ A:{sit, naive, items:[…]}, B, W } }。naive 是沒學過的人兩題都對的比例，跟著版本走。
-   A 是第一次考、B 是沒過之後重考、W 是隔週；只發沒看過的版本。還沒有證明的人，A、B 用完可以用 W。 */
+   A 是第一次考、B 是沒過之後重考、W 是隔週；只發沒看過的版本。還沒有證明的人，A、B 用完可以用 W。
+   太好猜的版本（naive 超過 naiveMax）：第一次考、重考照樣發證明，但不列進給別人看的那頁；隔週不發，也不給金色。 */
 (function (root) {
 const LM = typeof module !== 'undefined' ? require('./learner.js') : root.NOUS_LEARNER, R = (typeof module !== 'undefined' ? require('./rules.data.js') : root.NOUS_RULES).proof;
 const last = xs => xs[xs.length - 1], ts = e => +new Date(e.at);
@@ -11,28 +12,36 @@ function tries(led, set) {
   const own = led.filter(e => e.kind === 'proof' && e.pid && e.pid.startsWith(set.id + '#'));
   return [...new Set(own.map(e => e.pid))].map(pid => { const es = own.filter(e => e.pid === pid); return { pid, es, ver: es[0].ver, full: es.length >= set.slots.length, ok: es.length >= set.slots.length && es.every(e => e.ok), at: last(es).at }; });
 }
+const easy = (set, ver) => { const n = set.vers[ver]?.naive; return typeof n === 'number' && n > R.naiveMax; };   // 還沒量過的（null）不擋：工作站的題沒有量
 const round = (led, set, t) => LM.rounds(led, set.slots[0].lp).find(r => r.pid === t.pid && r.pass);
 /* 拿到的證明；沒有就是 null。gold 是隔週又過時實際隔的天數；share 是可不可以列進給別人看的那頁 */
 function held(led, set) {
   const ok = tries(led, set).filter(t => t.ok && round(led, set, t)); if (!ok.length) return null;
-  const f = ok[0], good = t => { const n = set.vers[t.ver]?.naive; return typeof n === 'number' && n <= R.naiveMax && !t.es.some(e => e.sim); }, w = ok.slice(1).map(t => round(led, set, t)).filter(r => r.gap >= R.weekDays);
-  return { day: f.es[0].day, gap: round(led, set, f).gap, gold: w.length ? last(w).gap : null, sim: f.es.some(e => e.sim), share: ok.some(good), ver: f.ver, items: set.slots.map((s, i) => { const e = f.es.find(x => x.item === itemId(set, i, f.ver)); return { can: s.can, q: e?.q, said: e?.said }; }) };
+  const f = ok[0], good = t => { const n = set.vers[t.ver]?.naive; return typeof n === 'number' && n <= R.naiveMax && !t.es.some(e => e.sim); }, w = ok.slice(1).filter(t => !easy(set, t.ver)).map(t => round(led, set, t)).filter(r => r.gap >= R.weekDays);
+  return { day: f.es[0].day, gap: round(led, set, f).gap, gold: w.length ? last(w).gap : null, sim: f.es.some(e => e.sim), ...(f.es.some(e => e.imp) ? { imp: true } : {}), share: ok.some(good), ver: f.ver, items: set.slots.map((s, i) => { const e = f.es.find(x => x.item === itemId(set, i, f.ver)); return { can: s.can, q: e?.q, said: e?.said }; }) };
 }
-/* 離上次碰到這組的學習點夠久了沒。回傳還要等的理由，或 null */
+const midnight = (day, n) => { const d = new Date(day + 'T00:00'); return d.setDate(d.getDate() + n); };
+/* 離上次碰到這組的學習點夠久了沒。還要等：回傳還差幾天、從什麼時候起可以；不用等：null */
 function early(led, lps, now, days, pid) {
   const t = Math.max(0, ...led.filter(e => lps.includes(e.lp) && LM.touches(e) && ts(e) <= +now && !(pid && e.pid === pid)).map(ts)), day = LM.dayOf(now), from = LM.dayOf(new Date(t));
-  return LM.daysBetween(from, day) >= days && now - t >= R.gapHours * 36e5 ? null : { days: Math.max(0, days - LM.daysBetween(from, day)) };
+  return LM.daysBetween(from, day) >= days && now - t >= R.gapHours * 36e5 ? null : { days: Math.max(0, days - LM.daysBetween(from, day)), at: Math.max(midnight(from, days), t + R.gapHours * 36e5) };
 }
-/* 現在能做什麼。st：locked 還沒教完、wait 等隔天、ready 可以考、half 考到一半、repair 先補錯的那題、empty 新題準備中、held 有證明等隔週、week 可以換金、gold */
+/* 現在能做什麼。st：locked 還沒教完、wait 等隔天、ready 可以考、half 考到一半、repair 先補錯的那題、empty 每一版都考過了、held 有證明等隔週、week 可以換金、gold。empty: true 是沒有能發的新版本 */
 function view(led, set, now) {
   if (!lpsOf(set).every(lp => led.some(e => e.lp === lp && e.kind === 'teach'))) return { st: 'locked' };
   const T = tries(led, set), t = last(T), n = T.length + 1, h = held(led, set), days = h ? R.weekDays : R.gapDays;
   if (t && !t.full) { const e = early(led, set.slots.slice(t.es.length).map(s => s.lp), now, days, t.pid); return e ? { st: h ? 'held' : 'wait', ...e } : { st: 'half', ver: t.ver, pid: t.pid, step: t.es.length, n: T.length }; }
   if (h?.gold) return { st: 'gold' };
-  if (t && !t.ok && !led.some(e => e.repair && e.item === 'repair:' + set.id && ts(e) >= ts(last(t.es)))) return { st: 'repair', ver: t.ver, wrong: set.slots.map((_, i) => i).filter(i => !t.es.find(e => e.item === itemId(set, i, t.ver))?.ok) };
-  const free = (h ? ['W', 'A', 'B'] : ['A', 'B', 'W']).find(v => set.vers[v] && !T.some(x => x.ver === v)); if (!free) return { st: h ? 'held' : 'empty', empty: true };
+  const free = (h ? ['W', 'A', 'B'] : ['A', 'B', 'W']).find(v => set.vers[v] && !((h || v === 'W') && easy(set, v)) && !T.some(x => x.ver === v)), none = free ? {} : { empty: true };
+  if (t && !t.ok && !led.some(e => e.repair && e.item === 'repair:' + set.id && ts(e) >= ts(last(t.es)))) return { st: 'repair', ...none, ver: t.ver, wrong: set.slots.map((_, i) => i).filter(i => !t.es.find(e => e.item === itemId(set, i, t.ver))?.ok) };
+  if (!free) return { st: h ? 'held' : 'empty', empty: true };
   const e = early(led, lpsOf(set), now, days); if (e) return { st: h ? 'held' : 'wait', ...e };
   return { st: h ? 'week' : 'ready', ver: free, pid: `${set.id}#${n}#${(+now).toString(36)}`, step: 0, n };   // 帶時間：兩台裝置各考一輪，合併時不會撞號
+}
+/* 還要等的時候，說得出從什麼時候起：今天 7:30、明天、明天 7:00、1 月 9 日 */
+function when(v, now) {
+  const d = new Date(Math.ceil(v.at / 6e4) * 6e4), n = LM.daysBetween(LM.dayOf(now), LM.dayOf(d)), h = d.getHours() + d.getMinutes() ? ` ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}` : '';
+  return n < 1 ? `今天${h}` : n === 1 ? `明天${h}` : `${d.getMonth() + 1} 月 ${d.getDate()} 日`;
 }
 /* 送出一題。r：{ ok, sec, said, est } */
 function answer(p, set, r) {
@@ -68,6 +77,6 @@ function tryChal(p, c, r) {
 }
 const showChal = (p, c) => c.lp.forEach(lp => p.rec({ lp, kind: 'demo', item: `chal:${c.id}.ans` }));
 
-const API = { view, answer, held, repaired, peek, itemId, lpsOf, seg, chal, tryChal, showChal, tries };
+const API = { view, when, answer, held, repaired, peek, itemId, lpsOf, seg, chal, tryChal, showChal, tries };
 if (typeof module !== 'undefined') module.exports = API; else root.NOUS_PROOF = API;
 })(this);

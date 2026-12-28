@@ -12,9 +12,9 @@
   art     換圖
   card    出工具卡（記成教過卡上的 lp）
   pick／slide  先猜：item、kind（guess 教之前、pred 教過之後）、lp、q、opts＋ans＋cls 或 zones
-  bench   動手：use 是哪一種工作台，goal 是做到什麼程度
+  bench   動手：use 是哪一種工作台，goal 是做到什麼程度，hint 是試兩次、四次沒過時的提示
   re      依某一題先猜的分類回話
-  cat     說給貓聽：say、conds、bet、predict、bench、broke、see、win、tip
+  cat     說給貓聽：say、conds、bet、predict、bench、broke（做出來的結果）、win、face（貓認輸或得意）、tip
   show／opt／write  看一張卡片、選練、寫一句話
 """
 from __future__ import annotations
@@ -33,7 +33,7 @@ PAGE = {'quantum': ('qc_box', 'qc.', 'sources/prototypes/fab_quantum/cases.js'),
 VERS = ('A', 'B', 'W')
 NOTE = '由 halls/{}/cases/ 匯出（foundry cases build），不要手改'
 BANNED = [('——', '破折號'), ('認證', '認證'), ('檢定', '檢定'), ('他', '他'), ('她', '她')]
-TEXT_SKIP = {'item', 'kind', 'lp', 'cls', 'use', 'goal', 'broke', 'fig', 'conds', 'art', 'box', 'from', 'mark', 'only', 'keys', 'id', 're', 'card'}
+TEXT_SKIP = {'item', 'kind', 'lp', 'cls', 'use', 'goal', 'broke', 'fig', 'conds', 'art', 'box', 'from', 'mark', 'only', 'keys', 'id', 're', 'card', 'face'}
 
 
 def _js(name: str, value, note: str) -> str:
@@ -92,11 +92,11 @@ def graph_cases(hall: str, root: Path = ROOT) -> dict:
 
 
 def _naive(hall: str, root: Path) -> dict:
-    """每一版沒學過的人兩題都對的比例；題目改過（簽章不同）就不算數。"""
+    """每一版沒學過的人的作答：both 兩題都對、each 單題答對的比例；題目改過（簽章不同）就不算數。"""
     from . import graph
     runs = (yamlio.read(root / 'halls' / hall / 'graph' / 'naive.yaml', {}) or {}).get('runs') or {}
     items = {i['path']: i for i in _items(hall, root)}
-    return {k: r['both'] for k, ids in graph.case_versions(graph_cases(hall, root)).items()
+    return {k: r for k, ids in graph.case_versions(graph_cases(hall, root)).items()
             if (r := runs.get(k)) and r.get('sig') == graph._naive_sig(items, ids)}
 
 
@@ -110,9 +110,10 @@ def sets(hall: str, root: Path = ROOT) -> list[dict]:
         for k, v in enumerate(VERS):
             its = [_of(d, case, s['slot'], v) for s in ss]
             if all(its):
-                vers[v] = {'sit': its[0]['sit'], 'naive': nv.get(f'{case}.p#{k + 1}'),
+                vers[v] = {'sit': its[0]['sit'], 'naive': (r := nv.get(f'{case}.p#{k + 1}') or {}).get('both'),
                            'items': [{**{f: i[f] for f in keep if f in i}, **({'value': i['ans_value']} if i['type'] == 'num' else {}),
-                                      **({'lv': i['src'].split('#')[1]} if i.get('src') else {})} for i in its]}
+                                      **({'lv': i['src'].split('#')[1]} if i.get('src') else {}),
+                                      **({'naive_item': n} if (n := (r.get('each') or {}).get(f'{PAGE[hall][1]}proof.{i["id"]}')) is not None else {})} for i in its]}
         redo = chs.get(case, {}).get('redo') or {}
         out.append({'id': f'{"qc" if hall == "quantum" else hall}.{case}', 'case': case, 'hall': hall, 'kind': 'case',
                     'name': names.get(case) or chs[case]['name'],
@@ -252,11 +253,11 @@ def _guesses(x: dict):
     """一步裡面的每一題先猜。"""
     for k in ('pick', 'slide'):
         if k in x:
-            yield x[k], x
+            yield x[k]
     if 'cat' in x:
         for k in ('pick', 'slide'):
             if k in x['cat']['predict']:
-                yield x['cat']['predict'][k], x['cat']
+                yield x['cat']['predict'][k]
 
 
 def _settle(amb: float, r: float, act: float, leak: float) -> float:
@@ -284,7 +285,7 @@ def check(hall: str, root: Path = ROOT) -> list[dict]:
     """案子檔自己的檢查：
     G17 證明題的學習點在本章有工具卡教過；G20 每一版有情境、同一格各版情境不同、隔週題有原題號；
     G21 卡、分類、答案、補救指得到東西；G22 每句 25 字內（英數算半個）、不用禁用的字；G23 算式重算；
-    G24 極限挑戰每個錯答案剛好標一次、學習點都有證明題；G25 記進模型的預測，之後都要點選看到了什麼。"""
+    G24 極限挑戰每個錯答案剛好標一次、學習點都有證明題。"""
     d, out = load(hall, root), []
     chs = {c['id']: c for c in d['ch']}
     cards = {k: v for c in d['ch'] for k, v in c['cards'].items()}
@@ -295,26 +296,25 @@ def check(hall: str, root: Path = ROOT) -> list[dict]:
         out += [_f('G21', c['id'], f'{c["id"]} 的事實卡 {x} 不存在') for x in c.get('facts') or [] if x not in facts]
         out += [_f('G21', f'{c["id"]}#{k}', f'補救指到不存在的幕 {x}') for k, v in (c.get('redo') or {}).items() for x in v if x not in ids]
         seq = [(sc, x) for sc, x in steps(c) if isinstance(x, dict)]
-        seen_after = {g['item'] for _, x in seq for g, _ in _guesses(x)}
         for sc, x in seq:
             w = f'{c["id"]}.{sc["id"]}'
             if 'card' in x and x['card'] not in cards:
                 out.append(_f('G21', w, f'{w} 用到不存在的工具卡 {x["card"]}'))
-            for g, host in _guesses(x):
+            for g in _guesses(x):
                 n, cl = len(g.get('opts') or []), g.get('cls') or []
                 if 'opts' in g and g.get('ans') is not None and not 0 <= g['ans'] < n:
                     out.append(_f('G21', w, f'{g["item"]} 的答案超出選項'))
                 if cl and len(cl) != n:
                     out.append(_f('G21', w, f'{g["item"]} 的分類和選項數不一樣'))
                 cls_of[g['item']] = set(cl) | {z[2] for z in g.get('zones') or []} | {'ok', 'other'}
-                if g['kind'] == 'pred' and not ('see' in host or f'{g["item"]}.see' in seen_after):
-                    out.append(_f('G25', w, f'{g["item"]} 記進模型，動手後卻沒有問「看到了什麼」'))
             if 're' in x:
                 out += [_f('G21', w, f'{w} 回話的分類 {k} 對不上先猜 {x["re"]}') for k in x if k != 're' and k not in cls_of.get(x['re'], set())]
     for s in d['slots']:
         w, vs = f'{s["case"]}#{s["slot"]}', [i for v in VERS if (i := _of(d, s['case'], s['slot'], v))]
         if s['case'] in chs and not taught(chs[s['case']], s['lp']):
             out.append(_f('G17', w, f'{w} 考 {s["lp"]}，這一章沒有工具卡教它'))
+        if (back := (chs.get(s['case'], {}).get('redo') or {}).get(s['slot'])) and not set(back) & set(taught(chs[s['case']], s['lp'])):
+            out.append(_f('G21', w, f'{w} 的補救沒有回到教 {s["lp"]} 的那一幕'))
         if len({i.get('sit') for i in vs}) < len(vs) or not all(i.get('sit') for i in vs):
             out.append(_f('G20', w, f'{w} 各版的情境要寫、而且不能重複'))
         out += [_f('G20', i['id'], f'隔週題 {i["id"]} 沒寫原題號（src）') for i in vs if i['ver'] == 'W' and not i.get('src')]

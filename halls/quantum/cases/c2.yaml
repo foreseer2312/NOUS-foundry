@@ -48,6 +48,10 @@ scenes:
     ok: [[貓:哼, 行。算你會用 dB。]]
     linear: [[貓, dB 當倍數？我也差點這樣。]]
     mix: [[貓, 差得遠。看卡。]]
+  - pick: {item: c2.dB2, kind: pred, lp: LP-QC-0502, ctx0: '訊號送出 5,000 微瓦，先過 20 dB，再過 10 dB。', q: 剩幾微瓦？, opts: [約 25, 約 5, 約 167], ans: 1, cls: [mix, ok, linear], calc: true}
+  - re: c2.dB2
+    ok: []
+    other: [{show: {name: 算式, lines: [20 ＋ 10 ＝ 30 dB。, 每 10 dB 剩十分之一，做三次。, '5,000 ÷ 1,000 ＝ 5 微瓦。']}}]
 - id: 2-3
   art: [fridge, 2]
   steps:
@@ -72,7 +76,7 @@ scenes:
   steps:
   - [貓, 你教過我，越冷的越扛不住熱。]
   - [貓, 那熱要往上面丟，對吧？]
-  - bench: {use: atten, text: 配出一組：雜訊夠低，每層都不變紅。, goal: atten, say: 真的機器，也常這樣配。}
+  - bench: {use: atten, text: 配出一組：雜訊夠低，每層都不變紅。, goal: atten, say: 真的機器，也常這樣配。, hint: [晶片太吵，下面兩層多削。某層太熱，往上搬。, 三層放一樣多，試試看。]}
   - card: c2.layer
 - id: 2-5
   art: [fridge, 4]
@@ -80,19 +84,18 @@ scenes:
   - cat:
       item: c2.cat
       lp: LP-QC-0501
-      say: [60 太多。我改成最下面 50、上面 10。, 這樣雜訊最低，混合室也撐得住。]
+      say: [分三層好麻煩。, 最下面 50、上面 10，撐得住吧。]
       conds: [[混合室 50 dB 以上, dB.2 >= 50], [其他兩層合計 10 dB 以下, up <= 10]]
       bet: 混合室多的熱在 50 nW 以內。
       predict:
-        pick: {item: c2.cat.guess, kind: pred, lp: LP-QC-0501, q: 照貓的條件做，混合室多幾 nW？, opts: [約 25, 約 50, '約 25,000'], ans: 2, cls: [small, small, ok]}
+        pick: {item: c2.cat.guess, kind: pred, lp: LP-QC-0501, q: 照貓的條件做，混合室多幾 nW？, opts: [約 25, 約 50, 約 500, '約 25,000'], ans: 3, cls: [small, small, some, ok]}
       bench: {use: atten, dB: [20, 20, 20]}
       broke: heat.2 > 50
-      see: {q: 你看到了什麼？, opts: [混合室的熱超過很多, 混合室的熱剛好, 混合室沒有變熱], ans: 0, why: 看混合室那一格：它變紅了。}
-      win: [好啦。雜訊確實最低，熱卻帶不走。]
+      win: [好啦。雜訊確實很低，熱卻帶不走。]
       tip: 混合室調到 50 dB，上面兩層合計 10 dB 以下。
 door:
   art: [fridge, 4, {door: '1985'}]
   q: [照設計值送，它卻不動？]
   steps: [[貓, 到底了。最底下那顆，交給你。]]
   bye: [去吧。這裡什麼都不會少。]
-redo: {db: [2-2], layers: [2-5]}
+redo: {db: [2-2], layers: [2-3, 2-4]}

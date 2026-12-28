@@ -149,26 +149,26 @@ runs:
     items:
     - qc.proof.q4a_0601
     - qc.proof.q4a_0607
-    sig: 4d58971889a7
+    sig: 10cbef21d7f6
     n: 25
-    both: 0.16
+    both: 0.24
     each:
-      qc.proof.q4a_0601: 0.16
-      qc.proof.q4a_0607: 0.76
+      qc.proof.q4a_0601: 0.28
+      qc.proof.q4a_0607: 0.44
     by: Claude 扮演
-    at: '2026-12-27'
+    at: '2026-12-28'
   c4.p#2:
     items:
     - qc.proof.q4b_0601
     - qc.proof.q4b_0607
-    sig: ba0c5c0846ad
+    sig: 71560dcc8524
     n: 25
-    both: 0.28
+    both: 0.0
     each:
-      qc.proof.q4b_0601: 0.6
-      qc.proof.q4b_0607: 0.28
+      qc.proof.q4b_0601: 0.0
+      qc.proof.q4b_0607: 0.52
     by: Claude 扮演
-    at: '2026-12-27'
+    at: '2026-12-28'
   c4.p#3:
     items:
     - qc.proof.q4w_0601
@@ -185,26 +185,26 @@ runs:
     items:
     - qc.proof.q5a_0701
     - qc.proof.q5a_0702
-    sig: c9f930ae2f05
+    sig: 3b22d36bc962
     n: 25
-    both: 0.28
+    both: 0.08
     each:
-      qc.proof.q5a_0701: 0.44
-      qc.proof.q5a_0702: 0.32
+      qc.proof.q5a_0701: 0.36
+      qc.proof.q5a_0702: 0.28
     by: Claude 扮演
-    at: '2026-12-27'
+    at: '2026-12-28'
   c5.p#2:
     items:
     - qc.proof.q5b_0701
     - qc.proof.q5b_0702
-    sig: 86f8e673e026
+    sig: 233d51ce62c6
     n: 25
-    both: 0.28
+    both: 0.08
     each:
-      qc.proof.q5b_0701: 0.32
-      qc.proof.q5b_0702: 0.4
+      qc.proof.q5b_0701: 0.48
+      qc.proof.q5b_0702: 0.08
     by: Claude 扮演
-    at: '2026-12-27'
+    at: '2026-12-28'
   c5.p#3:
     items:
     - qc.proof.q5w_0701
@@ -221,26 +221,26 @@ runs:
     items:
     - qc.proof.q6a_0905_shuffle
     - qc.proof.q6a_0905_over
-    sig: 3dfae900de16
+    sig: b139152c3170
     n: 25
-    both: 0.04
+    both: 0.16
     each:
-      qc.proof.q6a_0905_shuffle: 0.8
-      qc.proof.q6a_0905_over: 0.04
+      qc.proof.q6a_0905_shuffle: 0.2
+      qc.proof.q6a_0905_over: 0.4
     by: Claude 扮演
-    at: '2026-12-27'
+    at: '2026-12-28'
   c6.p#2:
     items:
     - qc.proof.q6b_0905_shuffle
     - qc.proof.q6b_0905_over
-    sig: 3707c168916a
+    sig: 01d06ae455ea
     n: 25
-    both: 0.32
+    both: 0.2
     each:
-      qc.proof.q6b_0905_shuffle: 0.36
-      qc.proof.q6b_0905_over: 0.64
+      qc.proof.q6b_0905_shuffle: 0.28
+      qc.proof.q6b_0905_over: 0.52
     by: Claude 扮演
-    at: '2026-12-27'
+    at: '2026-12-28'
   c6.p#3:
     items:
     - qc.proof.q6w_0905_shuffle

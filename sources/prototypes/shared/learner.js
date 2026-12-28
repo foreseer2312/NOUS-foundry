@@ -42,8 +42,9 @@ function add(led, e) {
     seen: !!e.item && same.some(x => x.item === e.item),
     novel: !!e.ctx && !same.some(x => x.ctx === e.ctx) }];
 }
-/* 這筆作答進不進 m */
-const enters = e => !!KINDS[e.kind]?.m && typeof e.ok === 'boolean' && !e.hint && e.try === 1 && !e.seen && e.rd === 1 && e.g <= P.guessMax && e.sec >= P.fast * e.est;
+/* 第一次、沒提示、沒亂按的作答。進不進 m 再看種類（說給貓聽不進：同一次預測已經記過一筆） */
+const fair = e => typeof e.ok === 'boolean' && !e.hint && e.try === 1 && !e.seen && e.rd === 1 && e.g <= P.guessMax && e.sec >= P.fast * e.est;
+const enters = e => !!KINDS[e.kind]?.m && fair(e);
 function evidence(led, lp) {
   const all = led.filter(e => e.lp === lp && enters(e)), after = all.filter(e => e.kind !== 'start');   // 起點題量的是教之前：有學後證據就退場
   return (after.length ? after : all).map(e => [P.b[e.lv || '中'], e.g, e.ok ? 1 : 0]);
@@ -68,7 +69,7 @@ function rounds(led, lp) {
    gap 最近一次通過隔了幾天、day 通過的日期 */
 function state(led, lp) {
   const mine = led.filter(e => e.lp === lp), first = mine.find(e => e.kind === 'teach');
-  const now0 = mine.filter(e => KINDS[e.kind]?.now && enters(e) && first && e.day === first.day);
+  const now0 = mine.filter(e => KINDS[e.kind]?.now && fair(e) && first && e.day === first.day);
   let now = now0.length && now0.every(e => e.ok) ? 2 : mine.some(touches) ? 1 : 0, best = now, slip = false, passed = false, right = new Set(), gap = null, day = null;
   for (const r of rounds(led, lp)) {
     if (r.pass) { now = Math.max(slip ? 1 : now, passed && r.gap >= PROOF.weekDays ? 4 : 3); best = Math.max(best, now); slip = false; passed = true; if (!r.easy) r.ctxs.forEach(c => right.add(c)); gap = r.gap; day = r.day; }
@@ -98,6 +99,6 @@ function group(people, lps, at) {
   return { nextDay: { pass, all: due.length, came: firsts.length, ofAll: rate(pass, due.length), ofCame: rate(pass, firsts.length) } };
 }
 
-const API = { P, touches, prior, theta, mOf, gRate, dayOf, daysBetween, unitOf, add, enters, m, rounds, state, merge, rate, group };
+const API = { P, touches, prior, theta, mOf, gRate, dayOf, daysBetween, unitOf, add, raw, enters, m, rounds, state, merge, rate, group };
 if (typeof module !== 'undefined') module.exports = API; else root.NOUS_LEARNER = API;
 })(this);

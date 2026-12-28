@@ -123,7 +123,6 @@ events:
         - LP-QC-0305
         taught:
         - 3-3
-        - 3-7
         items:
         - qc.proof.q3a_0305
         - qc.proof.q3b_0305
@@ -145,8 +144,8 @@ events:
         lp:
         - LP-QC-0601
         taught:
-        - 4-2
         - 4-3
+        - 4-4
         items:
         - qc.proof.q4a_0601
         - qc.proof.q4b_0601
@@ -156,6 +155,7 @@ events:
         - LP-QC-0607
         taught:
         - 4-5
+        - 4-6
         items:
         - qc.proof.q4a_0607
         - qc.proof.q4b_0607
@@ -198,7 +198,7 @@ events:
     lp:
     - LP-QC-0905
     can:
-    - text: 我能說明：疊加直接量，只隨機得到一個。
+    - text: 我能說明：疊加直接量只隨機得到一個，要抵消才有用。
       lp: LP-QC-0905
     - text: 我能說明：步數多過頭，找對的機會反而變低。
       lp: LP-QC-0905

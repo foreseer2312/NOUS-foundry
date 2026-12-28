@@ -20,7 +20,7 @@ const wait = f => { const id = run; return new Promise(r => f(v => { if (id === 
 addEventListener('click', e => { if (e.isTrusted && e.detail && Date.now() - drawn < 250 && e.target.closest?.('#panel')) { e.preventDefault(); e.stopPropagation(); } }, true);   // 手快連點兩下，第二下不算
 /* 場景：上面一張圖，下面一塊面板。focus 是作答畫面：沒有圖、沒有角色 */
 function stage(art, cls = '') { app.className = cls; app.innerHTML = (art ? `<div class="scene" aria-hidden="true">${art}</div>` : '') + '<div id="panel"></div>'; const s = $('.scene'); if (s) s.onclick = () => $('.box#next')?.click(); }
-function panel(html, cls = '') { drawn = Date.now(); const p = $('#panel'); p.className = cls; p.innerHTML = `<div class="in">${html}</div>`; if (scrollY > 60) scrollTo(0, 0); return p; }
+function panel(html, cls = '') { const first = !drawn; drawn = Date.now(); const p = $('#panel'); p.className = cls; p.innerHTML = `<div class="in" tabindex="-1">${html}</div>`; if (scrollY > 60) scrollTo(0, 0); if (!first) (p.querySelector('.box#next') || p.firstChild).focus({ preventScroll: true }); return p; }   // 換畫面後焦點跟過來，讀屏才會唸，鍵盤才接得下去
 const bring = el => el?.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
 /* 誰在說話：'*' 是字幕，其他是貓；貓的心情寫在冒號後面，例如 '貓:哼' */
 const boxHTML = (who, t, go) => { const cap = who === '*', tag = go ? 'button type="button" id="next"' : 'div'; return `<${tag} class="box ${cap ? 'cap' : ''}">${cap ? '' : `<span class="face">${catFace(who.split(':')[1])}</span>`}<span><p>${t}</p></span>${go ? '<span class="go">繼續 ▸</span>' : ''}</${go ? 'button' : 'div'}>`; };
@@ -40,12 +40,15 @@ const firstTime = item => !P.led.some(e => e.item === item);
 const G = {}; let redo = false;   // G 這次猜的；redo 補救：回去再做一次，不計分
 function record(o, ok, val, cls, sec) { cls = cls || (ok ? 'ok' : 'other'); G[o.item] = { v: val, cls }; log({ ev: 'guess', item: o.item, kind: o.kind, val, ok, cls, redo }); if (redo) return; if (!S.mem[o.item]) { S.mem[o.item] = { v: val, cls }; save(); } if (!o.lp || !firstTime(o.item)) return; P.rec({ lp: o.lp, kind: o.kind, item: o.item, ctx: o.ctx || o.item, lv: o.lv || '中', g: o.g, ok, hint: 0, try: 1, sec, est: o.est || 20, cls }); }
 /* 選一個。回傳選了第幾個；選項照原本的順序放，需要輪換的題目自己給 */
-const pick = o => wait(done => { const t0 = Date.now(); let v = null; const p = panel(`${o.ctx0 ? `<p>${o.ctx0}</p>` : ''}${o.fig || ''}<p class="q">${o.q}</p><div class="reply" role="radiogroup">${o.opts.map((x, i) => `<button type="button" role="radio" class="opt" data-i="${i}" aria-checked="false">${x}</button>`).join('')}</div>${o.calc ? CALC : ''}<button type="button" class="btn" id="ok" disabled>${o.lock || '鎖定'}</button>`, 'focus'); wireCalc();
-  $$('[data-i]', p).forEach(b => b.onclick = () => { v = +b.dataset.i; $$('[data-i]', p).forEach(x => { x.classList.toggle('sel', x === b); x.setAttribute('aria-checked', x === b); }); $('#ok').disabled = false; });
+const pick = o => wait(done => { const t0 = Date.now(); let v = null; const p = panel(`${o.ctx0 ? `<p>${o.ctx0}</p>` : ''}${o.fig || ''}<p class="q">${o.q}</p><div class="reply" role="group" aria-label="選一個">${o.opts.map((x, i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="false">${x}</button>`).join('')}</div>${o.calc ? CALC : ''}<button type="button" class="btn" id="ok" disabled>${o.lock || '鎖定'}</button>`, 'focus'); wireCalc();
+  $$('[data-i]', p).forEach(b => b.onclick = () => { v = +b.dataset.i; $$('[data-i]', p).forEach(x => { x.classList.toggle('sel', x === b); x.setAttribute('aria-pressed', x === b); }); $('#ok').disabled = false; });
   $('#ok').onclick = () => { record({ g: 1 / o.opts.length, ...o }, o.ans === undefined ? null : v === o.ans, o.opts[v], o.cls?.[v], (Date.now() - t0) / 1000); done(v); }; });
+/* 滑桿加兩顆微調鈕：手機上拉不準，一格一格調 */
+const range = (id, min, max, step, v, label, off) => `<span class="rng"><button type="button" data-nudge="-1" aria-label="${label}，少一格" ${off ? 'disabled' : ''}>−</button><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${v}" aria-label="${label}" ${off ? 'disabled' : ''}><button type="button" data-nudge="1" aria-label="${label}，多一格" ${off ? 'disabled' : ''}>＋</button></span>`;
+const wireRange = r => $$('[data-nudge]', r).forEach(b => b.onclick = () => { const e = $('input', b.parentNode); b.dataset.nudge > 0 ? e.stepUp() : e.stepDown(); e.oninput(); });
 /* 拉一個數字。zones：[[下限, 上限, 分類], …]，回傳 {v, cls} */
-const slide = o => wait(done => { const t0 = Date.now(), fmt = v => `${o.dp ? v.toFixed(o.dp) : v}${o.unit || ''}`; panel(`${o.ctx0 ? `<p>${o.ctx0}</p>` : ''}${o.fig || ''}<p class="q">${o.q}</p><output class="big" id="sv" for="sl">拉一下</output><input type="range" id="sl" min="${o.min}" max="${o.max}" step="${o.step}" value="${o.start ?? (o.min + o.max) / 2}" aria-label="${esc(o.q)}"><div class="ends"><span>${fmt(o.min)}</span><span>${fmt(o.max)}</span></div>${o.calc ? CALC : ''}<button type="button" class="btn" id="ok" disabled>${o.lock || '鎖定'}</button>`, 'focus'); wireCalc();
-  const s = $('#sl'), show = () => { $('#sv').textContent = fmt(+s.value); $('#ok').disabled = false; }; s.oninput = show; s.onclick = show;
+const slide = o => wait(done => { const t0 = Date.now(), fmt = v => `${o.dp ? v.toFixed(o.dp) : v}${o.unit || ''}`; panel(`${o.ctx0 ? `<p>${o.ctx0}</p>` : ''}${o.fig || ''}<p class="q">${o.q}</p><output class="big" id="sv" for="sl">拉一下</output>${range('sl', o.min, o.max, o.step, o.start ?? (o.min + o.max) / 2, esc(o.q))}<div class="ends"><span>${fmt(o.min)}</span><span>${fmt(o.max)}</span></div>${o.calc ? CALC : ''}<button type="button" class="btn" id="ok" disabled>${o.lock || '鎖定'}</button>`, 'focus'); wireCalc();
+  wireRange(app); const s = $('#sl'), show = () => { $('#sv').textContent = fmt(+s.value); $('#ok').disabled = false; }; s.oninput = show; s.onclick = show;
   $('#ok').onclick = () => { const v = +s.value, cls = (o.zones.find(z => v >= z[0] && v <= z[1]) || [, , 'other'])[2], w = o.zones.filter(z => z[2] === 'ok').reduce((a, z) => a + z[1] - z[0], 0); record({ g: Math.max(.05, w / (o.max - o.min)), ...o }, cls === 'ok', v, cls, (Date.now() - t0) / 1000); done({ v, cls }); }; });
 
 /* ── 小計算機：只認數字、+ − × ÷、√ 和括號 ── */
@@ -68,11 +71,10 @@ async function catTest(o) {
     const fb = (h, end) => { $('#fb').innerHTML = h; if (end) $('#next').onclick = () => done(); bring($('#fb').lastElementChild); };
     o.bench($('#bench'), { change: tick, result: (st, r) => { if (done1) return; const okAll = tick(st).every(Boolean), broke = okAll && o.broke(r, st);
       if (first === null && okAll) first = broke; log({ ev: 'demo', item, ok: broke, conds: okAll });
-      if (broke) { done1 = true; if (!redo && firstTime(item)) P.rec({ lp: o.lp, kind: taught(o.lp) ? 'cat' : 'guess', item, ctx: item, lv: '中', g: o.g || 1 / 3, ok: guessed !== false, hint, try: 1, sec: (Date.now() - t0) / 1000, est: 30 }); return fb(`${boxHTML('貓:服', o.win[0])}<button type="button" class="btn" id="next">繼續</button>`, 1); }
+      if (broke) { done1 = true; if (!redo && firstTime(item)) P.rec({ lp: o.lp, kind: taught(o.lp) ? 'cat' : 'guess', item, ctx: item, lv: '中', g: o.g || 1 / 3, ok: guessed !== false, hint, try: 1, sec: (Date.now() - t0) / 1000, est: 30 }); return fb(`${boxHTML('貓:' + (o.face || '服'), o.win[0])}<button type="button" class="btn" id="next">繼續</button>`, 1); }
       miss++; const li = $$('.claim li:not(.on)', p); li.forEach(x => { x.classList.remove('off'); void x.offsetWidth; x.classList.add('off'); });
       fb(boxHTML('貓', okAll ? (o.same || '跟我說的一樣啊。') : '你沒照我說的做。') + (miss > 1 && !hint ? '<button type="button" class="btn sec" id="tip">要提示嗎？</button>' : hint ? `<p class="fb">${o.tip}</p>` : ''));
       if ($('#tip')) $('#tip').onclick = () => { hint = 1; P.rec({ lp: o.lp, kind: 'hint', item: o.item + '.tip' }); fb(`<p class="fb">${o.tip}</p>`); }; } }); });
-  if (o.see) { const v = await pick({ ...o.see, item: o.item + '.see', kind: 'guess', lock: '這樣沒錯' }); if (v !== o.see.ans) await press(`<p class="fb">${o.see.why}</p>`); }
   await cat(...o.win.slice(1)); return first;
 }
 

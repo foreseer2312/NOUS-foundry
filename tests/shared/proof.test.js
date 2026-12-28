@@ -62,3 +62,31 @@ test('證明上的原題連情境一起留，只留問句看不懂在問什麼',
   PR.answer(p, s, { ok: true, said: 'x' });
   assert.match(led[led.length - 1].q, /科學營的情境\n會怎樣？/);
 });
+
+/* 2026-12-28 檢視定案：太好猜的題不換金、不發；三版用完說實話；同一次預測只算一次 */
+const easyW = n => ({ ...SET, vers: { ...SET.vers, W: { ...SET.vers.W, naive: n } } });
+test('隔週題太好猜：不發這一版，改用還沒考過、守得住的那一版', () => {
+  const w = world(easyW(.44)).teach().t(1).take(true, true).t(9), v = w.st(); assert.deepEqual([v.st, v.ver], ['week', 'B']);
+});
+test('守得住的版本都用完了：說隔週題準備中，不給金色', () => {
+  const s = easyW(.44); s.vers.B.naive = .5; const w = world(s).teach().t(1).take(true, true).t(9), v = w.st(); assert.deepEqual([v.st, v.empty], ['held', true]); s.vers.B.naive = .1;
+});
+test('以前考過太好猜的隔週題：金色不算，也不說隔了幾天', () => {
+  const w = world().teach().t(1).take(true, true).t(9).take(true, true); assert.equal(PR.held(w.p.led, SET).gold, 8); assert.equal(PR.held(w.p.led, easyW(.44)).gold, null);
+});
+test('給別人看的隔週：只看那一版守不守得住，第一次太好猜的不靠它混過去', () => {
+  const s = { ...SET, vers: { ...SET.vers, A: { ...SET.vers.A, naive: .48 } } }, w = world(s).teach().t(1).take(true, true); assert.equal(PR.held(w.p.led, s).share, false);
+  w.t(9).take(true, true); const c = PR.held(w.p.led, s); assert.deepEqual([c.share, c.gold], [true, 8]);
+});
+test('每一版都考過、還沒有證明：補救時先說沒有新題，補完是「用完了」，不再等', () => {
+  const w = world().teach().t(1).take(false, true); assert.equal(w.st().empty, undefined); w.fix().t(3).take(false, true).fix().t(5).take(false, true);
+  assert.deepEqual([w.st().st, w.st().empty], ['repair', true]); w.fix(); assert.deepEqual([w.st().st, w.t(9).st().st], ['empty', 'empty']);
+});
+test('什麼時候可以考：說得出今天幾點、明天、哪一天', () => {
+  const w = world().t(0, 23).teach(), say = () => PR.when(w.st(), w.p.now()); assert.equal(say(), '明天 7:00');
+  w.t(1, 5); assert.equal(say(), '今天 7:00'); assert.equal(PR.when(world().t(0, 10).teach().st(), new Date(2027, 0, 1, 10)), '明天');
+  const h = world().teach().t(1).take(true, true); assert.equal(PR.when(h.st(), h.p.now()), '1 月 9 日'); assert.equal(h.t(9, 0, 1).st().st, 'week');
+});
+test('匯入的證明看得出來：標由匯入帶來；自己這台考的不標', () => {
+  const a = world().teach().t(1).take(true, true), b = world(); assert.ok(!PR.held(a.p.led, SET).imp); b.p.load(a.p.dump()); assert.equal(PR.held(b.p.led, SET).imp, true); a.p.load(a.p.dump()); assert.ok(!PR.held(a.p.led, SET).imp);
+});

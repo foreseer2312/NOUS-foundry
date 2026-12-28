@@ -32,3 +32,16 @@ test('存檔壞掉或瀏覽器不給存，也能玩', () => {
   assert.deepEqual(open(mem({ [KEY]: '{oops' })).led, []);
   const no = { getItem() { throw 0; }, setItem() { throw 0; } }; assert.ok(open(no).rec({ lp: 'x', kind: 'teach' }));
 });
+const QK = 'nous.fab.quantum.v1', story = o => JSON.stringify({ v: 1, node: 'home', ch: {}, fin: {}, mem: {}, cards: [], ev: [], ...o });
+test('匯出帶故事進度：清掉瀏覽器，接得回走到哪一幕和貓記得的事', () => {
+  const a = open(mem({ [QK]: story({ ch: { c1: 2 }, fin: { c0: '2027-01-01' }, mem: { 'c0.door': { v: '睡著' } } }) })), st = mem(), b = open(st); a.rec({ lp: 'x', kind: 'teach' }); assert.equal(b.load(a.dump()), 1);
+  const s = JSON.parse(st.getItem(QK)); assert.deepEqual([s.ch.c1, s.fin.c0, s.mem['c0.door'].v], [2, '2027-01-01', '睡著']);
+});
+test('匯出不帶學生寫的那句話，也不帶玩的過程', () => {
+  const t = open(mem({ [QK]: story({ note: '我的祕密問題', ev: [{ ev: 'guess' }] }) })).dump(); assert.doesNotMatch(t, /祕密/); assert.doesNotMatch(t, /"guess"/);
+});
+test('這台已經玩過的，接進來是合在一起：走完的章都留著，走到哪裡以這台為準', () => {
+  const st = mem({ [QK]: story({ ch: { c2: 3 }, fin: { c0: 'a', c1: 'a' }, note: '留著', cards: ['c0.once'] }) }), b = open(st); b.load(open(mem({ [QK]: story({ ch: { c2: 1 }, fin: { c0: 'b' }, cards: ['c1.power'] }) })).dump());
+  const s = JSON.parse(st.getItem(QK)); assert.deepEqual([s.ch.c2, s.fin.c0, s.fin.c1, s.note, s.cards.sort()], [3, 'a', 'a', '留著', ['c0.once', 'c1.power']]);
+});
+test('舊的匯出文字沒有故事，照樣讀得進來', () => { const b = open(mem()); assert.equal(b.load('{"v":1,"led":[{"lp":"x","kind":"teach","at":"2027-01-01T10:00:00.000Z"}]}'), 1); });

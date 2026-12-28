@@ -117,3 +117,4 @@ test('極限挑戰進 m，不升階梯', () => {
   const l = run([...both, ...proof(1, true, true)]), k = L.add(l, ans(A, 'chal', 3, true, { g: .11 }));
   assert.ok(L.m(k, A).v > L.m(l, A).v); assert.equal(L.state(k, A).now, 3);
 });
+test('說給貓聽不進模型：同一次預測已經記過一筆，不能算兩次；當下會照算', () => { const b = L.m(run(both), A).n, led = run([...both, ans(A, 'cat', 0, true)]); assert.equal(L.m(led, A).n, b); assert.equal(L.state(led, A).now, 2); });

@@ -3,8 +3,18 @@
 (function (root) {
 const LM = typeof module !== 'undefined' ? require('./learner.js') : root.NOUS_LEARNER;
 const KEY = 'nous.passport.v1', DAY = 864e5;
+/* 兩館各自的故事進度。匯出時一起帶走；玩的過程（ev）和學生寫的那句話（note）留在這台 */
+const STORY = ['nous.fab.quantum.v1', 'nous.fab.v4.prologue.k7m2xq'], isMap = x => x && typeof x === 'object' && !Array.isArray(x);
+/* 接回故事：這台沒玩過就整份接；玩過就合在一起，同一格以這台為準 */
+function joinStory(mine, theirs) {
+  if (!mine || !['ch', 'sc', 'fin'].some(k => Object.keys(mine[k] || {}).length)) return { ...theirs, ev: [], ...(mine?.note ? { note: mine.note } : {}) };
+  const out = { ...mine }; for (const [k, v] of Object.entries(theirs)) out[k] = isMap(v) ? { ...v, ...mine[k] } : Array.isArray(v) ? [...new Set([...(mine[k] || []), ...v])] : mine[k] ?? v;
+  for (const k of Object.keys(theirs.ch || {})) if (mine.fin?.[k] && !(k in mine.ch)) delete out.ch[k];
+  return out;
+}
 const valid = d => d && d.v === 1 && Array.isArray(d.led) && d.led.every(e => e && typeof e.lp === 'string' && typeof e.kind === 'string' && !isNaN(new Date(e.at)));
 function open(store, clock = () => new Date()) {
+  const get = k => { try { return JSON.parse(store.getItem(k)); } catch (e) { return null; } }, set = (k, v) => { try { store.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const read = () => { try { const d = JSON.parse(store.getItem(KEY)); if (valid(d)) return d; } catch (e) {} return null; };
   let S = read() || { v: 1, led: [], shift: 0 };
   const sync = () => { S = read() || S; }, save = () => { try { store.setItem(KEY, JSON.stringify(S)); } catch (e) {} };   // 寫之前先讀：另一個分頁可能剛寫過
@@ -14,9 +24,9 @@ function open(store, clock = () => new Date()) {
     today: () => LM.dayOf(api.now()),
     rec(e) { sync(); S.led = LM.add(S.led, { ...e, at: api.now().toISOString(), ...(S.shift ? { sim: 1 } : {}) }); save(); return S.led[S.led.length - 1]; },
     skip(n) { sync(); S.shift = (S.shift || 0) + n; save(); },
-    dump: () => { sync(); return JSON.stringify(S); },
-    /* 匯入：回傳多了幾筆；檔案不對回傳 null，原本的不動 */
-    load(text) { let d; try { d = JSON.parse(text); } catch (e) { return null; } if (!valid(d)) return null; sync(); const n = S.led.length; S.led = LM.merge(S.led, d.led); save(); return S.led.length - n; },
+    dump: () => { sync(); const story = {}; for (const k of STORY) { const { ev, note, ...o } = get(k) || {}; if (o.v) story[k] = o; } return JSON.stringify({ ...S, led: S.led.map(LM.raw), story }); },
+    /* 匯入：回傳多了幾筆；檔案不對回傳 null，原本的不動。新進來的紀錄標 imp，自己這台記的不變 */
+    load(text) { let d; try { d = JSON.parse(text); } catch (e) { return null; } if (!valid(d)) return null; sync(); const n = S.led.length; S.led = LM.merge(d.led.map(e => ({ ...e, imp: 1 })), S.led); save(); for (const k of STORY) if (d.story?.[k]?.v) set(k, joinStory(get(k), d.story[k])); return S.led.length - n; },
     clear() { S = { v: 1, led: [], shift: 0 }; save(); },
   };
   return api;

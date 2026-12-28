@@ -43,6 +43,13 @@ def cmd_cases(args):
     return 1 if any(x['level'] == 'block' for x in f) else 0
 
 
+def cmd_playtest(args):
+    from . import playtest
+    r = playtest.summary(args.folder)
+    print('\n'.join(playtest.lines(r)))
+    return 0 if r['n'] else 1
+
+
 def cmd_import_cards(args):
     from .importers.sheets import import_cards
     h = load_hall(args.hall)
@@ -716,6 +723,8 @@ def main(argv=None):
     s.add_argument('--file', help='solve：盲解答案 JSON'); s.add_argument('--out'); s.add_argument('--json')
     s.add_argument('--only', help='solve：只取這些學習點四碼，逗號分隔（例 0101,0102）')
     s.add_argument('-v', '--verbose', action='store_true'); s.set_defaults(fn=cmd_module)
+    s = sub.add_parser('playtest', help='試玩紀錄彙整：把內測面板複製的紀錄放進一個資料夾')
+    s.add_argument('folder'); s.set_defaults(fn=cmd_playtest)
     args = ap.parse_args(argv)
     return args.fn(args) or 0
 
