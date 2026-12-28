@@ -3,7 +3,7 @@
 const CH = Object.fromEntries(CASES.ch.map(c => [c.id, c])), SETS = CASES.sets, setOf = id => SETS.find(s => s.case === id);
 Object.assign(CARDS, CASES.cards);
 const mem = k => k === 'c0.door' || k === 'c0.capsule' ? S.mem[k] : G[k] || S.mem[k], fill = t => t.replace(/\{([\w.]+)\}/g, (_, k) => esc(mem(k)?.v ?? '那個'));
-const paint = a => a ? (ART[a[0]] || { timewin, fridge }[a[0]])(...a.slice(1)) : '';
+const paint = a => a ? ART[a[0]](...a.slice(1)) : '';
 /* 動手到什麼程度算做到。名字寫在 yaml 的 goal、broke、conds */
 const GOAL = {
   any: () => true, ran: (s, r) => 'ones' in r || 'left' in r || 'cat' in r || 'T' in r || 'noise' in r || 'out' in r,
@@ -40,7 +40,7 @@ N.title = async () => { stage(ART.closed()); const i = await choose('<h1>打開�
 /* 隔天回來，第一個畫面先問要不要做證明題；不做也能往下走 */
 N.back = async () => { const d = due(); if (!d.length) return go('home'); stage(null); const i = await choose(`<h2>昨天學的，今天還會嗎？</h2><p>〈${d[0].name}〉有兩題新的。沒有提示，兩題都對，證明就是你的。</p>`, ['開始作答', '先往下走']); go(i ? 'home' : 'proof:' + d[0].case); };
 const ST = { locked: '', wait: '明天可以拿證明', ready: '可以拿證明', half: '還有一題', repair: '補一次，隔天再考', empty: '新題準備中', held: '證明拿到了', week: '可以換金色', gold: '金色' };
-N.home = async () => { stage(fridge(Math.min(4, CASES.ch.filter(c => S.fin[c.id]).length))); const cur = CASES.ch.findIndex(c => !S.fin[c.id]);
+N.home = async () => { stage(fridge(Math.min(4, CASES.ch.filter(c => S.fin[c.id]).length), { full: 1 })); const cur = CASES.ch.findIndex(c => !S.fin[c.id]);
   const to = await wait(done => { const p = panel(`<h2>往下走</h2><div class="floors">${CASES.ch.map((c, i) => { const v = NOUS_PROOF.view(P.led, setOf(c.id), P.now()); return `<button type="button" class="floor ${i === cur ? 'now' : ''}" data-g="ch:${c.id}" ${opened(i) ? '' : 'disabled'}><span class="yr">${c.year || c.tag}</span><span><b>${opened(i) ? c.name : '門還關著'}</b><small>${opened(i) ? S.fin[c.id] ? '走完了，可以再看一次' : S.ch[c.id] ? '接著走' : c.odd : ''}</small></span><small>${ST[v.st]}</small></button>`; }).join('')}</div>${due().map(s => `<button type="button" class="btn" data-g="proof:${s.case}">〈${s.name}〉${ST[NOUS_PROOF.view(P.led, s, P.now()).st]}</button>`).join('')}${SETS.filter(s => NOUS_PROOF.view(P.led, s, P.now()).st === 'repair').map(s => `<button type="button" class="btn sec" data-g="redo:${s.case}">〈${s.name}〉回去再做一次</button>`).join('')}<a class="btn sec" href="../index.html#passport">打開護照</a>`); $$('[data-g]', p).forEach(b => b.onclick = () => done(b.dataset.g)); }); go(to); };
 N.ch = async id => { const c = CH[id]; $('#where').textContent = c.year ? `${c.year}　${c.name}` : c.name; if (S.fin[id] && !S.ch[id]) S.ch[id] = 0;
   for (let i = S.ch[id] || 0; i < c.scenes.length; i = S.ch[id]) { if (sit > 2700) { sit = 0; await press('<h2>玩了 45 分鐘了</h2><p>起來走走吧，看看遠的地方。進度都存好了。</p>'); } await doScene(c.scenes[i]); S.ch[id] = i + 1; save(); }

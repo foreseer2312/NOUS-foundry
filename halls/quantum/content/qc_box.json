@@ -2,7 +2,7 @@
  "page": "qc_box",
  "source": "halls/quantum/cases",
  "artifact": "",
- "sha256": "19835993598e1ca56391d785ea999976833e2d83dfea907107d22f29623851a4",
+ "sha256": "251d2a4423b828ca78a764a5857b66bf53940571fc0a7f5672776b6e50a6a1a6",
  "counts": {
   "segments": 1127,
   "items": 44
@@ -149,11 +149,11 @@
    "text": "最底下，比宇宙背景輻射冷一百倍以上。"
   },
   {
-   "path": "qc.story.0-4[3]",
+   "path": "qc.story.0-4[4]",
    "text": "人進不去。只能從線送問題下去。"
   },
   {
-   "path": "qc.story.0-4[5]",
+   "path": "qc.story.0-4[6]",
    "text": "最底下有顆量子位元：兩片金屬板，約 0.75 毫米。"
   },
   {
@@ -1153,71 +1153,71 @@
    "text": "中間的接面，只有約 0.1 微米。"
   },
   {
-   "path": "qc.story.3-2[1]",
+   "path": "qc.story.3-2[2]",
    "text": "推一下：送一段微波下去。"
   },
   {
-   "path": "qc.story.3-2[2]",
+   "path": "qc.story.3-2[3]",
    "text": "設計圖寫 5.0 GHz。照送就對了。"
   },
   {
-   "path": "qc.story.3-2[3]",
+   "path": "qc.story.3-2[4]",
    "text": "你教過我，量一次不算數。重來 ×1000。"
   },
   {
-   "path": "qc.story.3-2[4].bench.name",
+   "path": "qc.story.3-2[5].bench.name",
    "text": "1 號"
   },
   {
-   "path": "qc.story.3-2[4].bench.say",
+   "path": "qc.story.3-2[5].bench.say",
    "text": "太小聲了，開大一點。"
   },
   {
-   "path": "qc.story.3-2[5].slide.q",
+   "path": "qc.story.3-2[6].slide.q",
    "text": "功率開到最大，一千次裡幾次是 1？"
   },
   {
-   "path": "qc.story.3-2[5].slide.unit",
+   "path": "qc.story.3-2[6].slide.unit",
    "text": " 次"
   },
   {
-   "path": "qc.story.3-2[5].slide.zones[0][2]",
+   "path": "qc.story.3-2[6].slide.zones[0][2]",
    "text": "ok"
   },
   {
-   "path": "qc.story.3-2[5].slide.zones[1][2]",
+   "path": "qc.story.3-2[6].slide.zones[1][2]",
    "text": "power"
   },
   {
-   "path": "qc.story.3-2[6].bench.name",
+   "path": "qc.story.3-2[7].bench.name",
    "text": "1 號"
   },
   {
-   "path": "qc.story.3-2[6].bench.text",
+   "path": "qc.story.3-2[7].bench.text",
    "text": "功率開到 10 格，再推。"
   },
   {
-   "path": "qc.story.3-2[6].bench.say",
+   "path": "qc.story.3-2[7].bench.say",
    "text": "才這樣？衰減器那邊還變熱了。"
   },
   {
-   "path": "qc.story.3-2[8].ok[0]",
+   "path": "qc.story.3-2[9].ok[0]",
    "text": "你早知道？那幹嘛讓我喊。"
   },
   {
-   "path": "qc.story.3-2[8].power[0]",
+   "path": "qc.story.3-2[9].power[0]",
    "text": "我也押大聲。白喊了。"
   },
   {
-   "path": "qc.story.3-2[8].other[0]",
+   "path": "qc.story.3-2[9].other[0]",
    "text": "比你猜的少吧。看下一張卡。"
   },
   {
-   "path": "qc.story.3-2[9]",
+   "path": "qc.story.3-2[10]",
    "text": "這顆是壞的吧？"
   },
   {
-   "path": "qc.story.3-2[12]",
+   "path": "qc.story.3-2[13]",
    "text": "所以設計圖騙人？"
   },
   {
