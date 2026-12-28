@@ -453,6 +453,8 @@ python -m foundry recheck semi --page fab_v4 --dir D --only u4.v4.0504.prac[4]  
 
 **遊戲說明書（2026-12-24）。** `sources/prototypes/fab_v4/manual.html`，給團隊看，三個頁籤：主軸與價值（為什麼做、做給誰、九個機制的效果與用途、怎樣算成功）、遊戲過程（16 張真實畫面輪播，附設計用意，含謎底）、機制與內容。學生處境是設計假設；兩個研究數字的來源寫在頁面上。圖解直接讀遊戲的 `guide.js`；畫面改了就重跑 `node build/manual_shots.js 暫存資料夾`，再轉成 `manual/*.webp`。
 
+**量子館遊戲說明書（2026-12-28）。** `sources/prototypes/fab_quantum/manual.html`，版型同上，三個頁籤；遊戲過程是 20 張真實畫面。內容照 `halls/quantum/cases/`，答對率照 `graph/naive.yaml`，改了要一起改。畫面重拍：`node sources/prototypes/fab_quantum/build/manual_shots.js 暫存資料夾`，再轉成 `manual/*.webp`。
+
 **故事改版（2026-12-24）。** 開場改成第一個案子「三組人都說，3 號機壞了。你信嗎？」，進場先選「你信誰」，第一次結案會提起當初的選擇；離開畫面剩兩個按鈕，提醒直接放在同一頁；8-1 不再要學生讀倍數和瓦數；考考朋友的圖只有謎題；方向卡先答一題就成立。原本的開頭影片搬到案件本。新台詞全部經 S2 審過（停機週數、礦場作業時間沒有證據，不寫；「換燈」改成「把光調亮」）。
 
 同一批 100 位虛擬學生、同一份試玩規則重跑兩輪，門檻在看結果前訂好：
