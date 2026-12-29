@@ -15,6 +15,7 @@ const p1 = amp => amp * amp;
 /* ── 第一章：冷卻功率跟溫度平方走。單位 μW、mK。原有負載是教學值 ── */
 const P20 = 19, L0 = 9.5;
 const coolPower = T => P20 * (T / 20) ** 2, tempAt = L => 20 * Math.sqrt(L / P20);
+const CELL = 4.75, cells = T => (T / 10) ** 2, load = (n, q) => (L0 + n * q) / CELL, fillT = k => tempAt(k * CELL);   // 一格 4.75 μW，就是 10 mK 搬得動的熱
 const mxcT = (n, q) => tempAt(L0 + n * q), lineBudget = n => (P20 - L0) / n;
 
 /* ── 第二章：三層衰減器。層溫 K；功率 nW；預算是教學值 ── */
@@ -50,6 +51,6 @@ const over = a => { const m = a.reduce((s, x) => s + x) / a.length; return a.map
 const combo = q => [...q].reduce((a, k) => k === 'M' ? mark(a, 2) : over(a), start4())[2];
 const grover = (N, k) => Math.sin((2 * k + 1) * Math.asin(1 / Math.sqrt(N))) ** 2;
 
-const API = { rng, shots, within, seedFor, p1, coolPower, tempAt, mxcT, lineBudget, P20, L0, thermal, wiring, BUDGET, NOISE, freq, flip, mxcHot, sweep, found, stay, t1Day, checks, look, night, logical, start4, fixed4, mark, over, combo, grover };
+const API = { rng, shots, within, seedFor, p1, coolPower, tempAt, cells, load, fillT, mxcT, lineBudget, P20, L0, thermal, wiring, BUDGET, NOISE, freq, flip, mxcHot, sweep, found, stay, t1Day, checks, look, night, logical, start4, fixed4, mark, over, combo, grover };
 if (typeof module !== 'undefined') module.exports = API; else root.QSIM = API;
 })(this);

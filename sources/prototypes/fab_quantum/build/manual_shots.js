@@ -12,15 +12,18 @@ window.tch=c=>NOUS_PROOF.lpsOf(setOf(c)).forEach(lp=>P.rec({lp,kind:'teach'}));w
 /* 每張：名字、第一天做什麼、[日期, 做什麼]… 最後一段做完就拍 */
 const D1 = '2026-12-20T10:00:00', D2 = '2026-12-21T19:00:00', D9 = '2026-12-29T19:00:00', ALL = `CASES.ch.slice(0,5).forEach(c=>{tch(c.id);S.fin[c.id]=P.today();});save();`;
 const SHOTS = [
+  ['night', [[D1, `go('ch:c0')`]]],
+  ['coin', [[D1, `await at('c0','0-0',x=>x.show)`]]],
+  ['schro', [[D1, `await at('c0','0-0');const s=CH.c0.scenes[0].steps;view=paint(['timewin','1935']);stage(view);play(s.slice(s.findIndex(x=>x.art&&x.art[0]==='timewin')+1))`]]],
   ['open', [[D1, `await at('c0','0-1',x=>x.menu);$('[data-m]').click();await nap(100)`]]],
   ['teach', [[D1, `await at('c0','0-3',x=>x.phrase);slots(2);await ok();await nx()`]]],
   ['tag', [[D1, `await at('c0','0-4',x=>x.pick);await opt(0);await ok()`]]],
   ['two', [[D1, `await at('c0','0-5',x=>x.bench);await key('many');$('[data-box=B]').click();await key('many')`]]],
   ['cover', [[D1, `S.fin.c0=P.today();go('ch:c1')`]]],
-  ['catch', [[D1, `await at('c1','1-3',x=>x.bench);await key('on');await key('bare');await nx(3);[...$$('.opt')].find(e=>/0 條，14/.test(e.textContent)).click()`]]],
-  ['fit', [[D1, `await at('c1','1-3',x=>x.bench&&x.bench.pickN);await key('on')`]]],
+  ['catch', [[D1, `await at('c1','1-3',x=>x.bench);for(let i=0;i<3;i++)await key('off');await nx(3);[...$$('.opt')].find(e=>/0 捆/.test(e.textContent)).click()`]]],
+  ['fit', [[D1, `await at('c1','1-3',x=>x.pick);await opt(0);await ok()`]]],
   ['atten', [[D1, `await at('c2','2-3',x=>x.bench);await key('go')`]]],
-  ['ask', [[D1, `await at('c2','2-5')`]]],
+  ['ask', [[D1, `await at('c2','2-5');await nx()`]]],
   ['desk', [[D1, `await at('c3','3-2')`]]],
   ['sheet', [[D1, `await at('c3','3-4',x=>x.bench);put('kf',5.0);await key('many')`]]],
   ['lie', [[D1, `await at('c4','4-2',x=>x.bench);$('[data-q1="2"]').click();await key('many')`]]],

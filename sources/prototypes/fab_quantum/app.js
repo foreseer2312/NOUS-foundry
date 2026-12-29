@@ -7,7 +7,7 @@ const P = NOUS_PASSPORT.open(window.localStorage), LM = NOUS_LEARNER;
 /* ch 每章走到第幾幕、fin 走完的日期、mem 貓記得的事、ev 玩的過程（給內測看） */
 const fresh = () => ({ v: 1, node: 'title', ch: {}, fin: {}, mem: {}, days: [], act: 0, ev: [] });
 let S; try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} if (!S || S.v !== 1) S = fresh();
-if (S.story !== 2) Object.assign(S, { story: 2, ch: {}, mem: {}, n: {}, node: /^(ch|door)/.test(S.node) ? 'home' : S.node });   // 換過劇情：走到一半的那章從頭演，走完的章和護照都不動
+if (S.story !== 4) Object.assign(S, { story: 4, ch: {}, mem: {}, n: {}, book: (S.book || []).filter(x => !/^c1\./.test(x.id)), node: /^(ch|door)/.test(S.node) ? 'home' : S.node });   // 換過劇情：走到一半的那章從頭演，走完的章和護照都不動
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const log = o => { S.ev.push({ t: P.now().toISOString(), node: S.node, ...o }); if (S.ev.length > 2500) S.ev.shift(); save(); };
 /* 實際在玩的時間：畫面開著、60 秒內有動作才算。連續 45 分鐘，換幕時提醒休息 */
@@ -24,8 +24,8 @@ let view = null, V = {};   // view 這一幕的圖；V 工作台剛跑出來的�
 function stage(art, cls = '') { app.className = cls; app.innerHTML = (art ? `<div class="scene" aria-hidden="true">${art}</div>` : '') + '<div id="panel"></div>'; const s = $('.scene'); if (s) s.onclick = () => $('.box#next')?.click(); }
 function panel(html, cls = '') { const first = !drawn; drawn = Date.now(); const p = $('#panel'); p.className = cls; p.innerHTML = `<div class="in" tabindex="-1">${html}</div>`; if (scrollY > 60) scrollTo(0, 0); if (!first) (p.querySelector('.box#next') || p.firstChild).focus({ preventScroll: true }); return p; }   // 換畫面後焦點跟過來，讀屏才會唸，鍵盤才接得下去
 const bring = el => el?.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
-/* 誰在說話：'*' 是字幕，其他是貓；貓的心情寫在冒號後面，例如 '貓:哼' */
-const boxHTML = (who, t, go) => { const cap = who === '*', tag = go ? 'button type="button" id="next"' : 'div'; return `<${tag} class="box ${cap ? 'cap' : ''}">${cap ? '' : `<span class="face">${catFace(who.split(':')[1])}</span>`}<span>${[].concat(t).map(x => `<p>${x}</p>`).join('')}</span>${go ? '<span class="go">繼續 ▸</span>' : ''}</${go ? 'button' : 'div'}>`; };
+/* 誰在說話：'*' 是字幕，學姊用對講機講，其他是貓；貓的心情寫在冒號後面，例如 '貓:哼' */
+const boxHTML = (who, t, go) => { const cap = who === '*', sis = who === '學姊', tag = go ? 'button type="button" id="next"' : 'div'; return `<${tag} class="box ${cap ? 'cap' : sis ? 'sis' : ''}">${cap ? '' : `<span class="face">${sis ? RADIO + '<b>學姊</b>' : catFace(who.split(':')[1])}</span>`}<span>${[].concat(t).map(x => `<p>${x}</p>`).join('')}</span>${go ? '<span class="go">繼續 ▸</span>' : ''}</${go ? 'button' : 'div'}>`; };
 /* 紙條。paw 是貓代筆，右下有爪印 */
 const noteHTML = n => `<div class="note"><small>${n.by}</small>${n.t.map(t => `<p>${t}</p>`).join('')}${n.paw ? '<span class="paw" aria-hidden="true">🐾</span>' : ''}</div>`;
 const line = ([who, t]) => who === 'note' ? noteHTML({ by: '箱縫', t: [fill(t)] }) : boxHTML(who, fill(t)), hintHTML = h => /^貓：/.test(h) ? boxHTML('貓', h.slice(2)) : /^紙條：/.test(h) ? line(['note', h.slice(3)]) : `<p class="fb">${h}</p>`;
@@ -72,5 +72,5 @@ const wireCalc = () => { const x = $('#cx'); if (!x) return; const go = () => { 
 const openDlg = h => { din.innerHTML = h + '<button type="button" class="btn sec" id="cl">關閉</button>'; $('#cl').onclick = () => dlg.close(); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; };
 /* 案件簿：證物，加上工具卡。點開哪一張卡，才記那張的學習點「剛看過」（隔天的證明從這時候重新數） */
 $('#b-card').onclick = () => { $('#b-card').classList.remove('new'); const ids = (S.cards || []).filter(id => CARDS[id]), L = S.book || [], row = x => `<li>${esc(x.t)}</li>`, run = L.filter(x => x.kind === 'run').slice(-6);
-  openDlg(`<h2>案件簿</h2><p class="lead">${S.mem['c6.me'] ? '貓從頭到尾都醒著。' : '貓說：「關著的時候，我又醒又睡。」是假的，還缺證據。'}</p>${L.some(x => !x.kind) ? `<h3>證物</h3><ul class="ev">${L.filter(x => !x.kind).map(row).join('')}</ul>` : ''}${run.length ? `<h3>你量到的</h3><ul class="ev">${run.map(row).join('')}</ul>` : ''}<h3>工具卡</h3>${ids.length ? ids.map(id => `<details class="cd" data-id="${id}"><summary>${CARDS[id].name}</summary>${CARDS[id].lines.map(l => `<p>${l}</p>`).join('')}</details>`).join('') + '<p class="small">今天翻過的卡，隔一天才能拿它的證明。</p>' : '<p>還沒有。拿到的卡都會放在這裡。</p>'}`);
+  openDlg(`<h2>案件簿</h2>${mem('bet').cls === 'other' ? '' : `<p>洗碗：貓 ${tally().you} 次，你 ${tally().cat} 次。</p>`}<p class="lead">${S.mem['c6.me'] ? '貓從頭到尾都醒著。' : '貓說：「關著的時候，我又醒又睡。」是假的，還缺證據。'}</p>${L.some(x => !x.kind) ? `<h3>證物</h3><ul class="ev">${L.filter(x => !x.kind).map(row).join('')}</ul>` : ''}${run.length ? `<h3>你量到的</h3><ul class="ev">${run.map(row).join('')}</ul>` : ''}<h3>工具卡</h3>${ids.length ? ids.map(id => `<details class="cd" data-id="${id}"><summary>${CARDS[id].name}</summary>${CARDS[id].lines.map(l => `<p>${l}</p>`).join('')}</details>`).join('') + '<p class="small">今天翻過的卡，隔一天才能拿它的證明。</p>' : '<p>還沒有。拿到的卡都會放在這裡。</p>'}`);
   $$('.cd', din).forEach(d => d.ontoggle = () => { if (d.open && !d.seen) { d.seen = 1; (CARDS[d.dataset.id].lp || []).forEach(lp => P.rec({ lp, kind: 'demo', item: 'reread:' + d.dataset.id })); } }); };

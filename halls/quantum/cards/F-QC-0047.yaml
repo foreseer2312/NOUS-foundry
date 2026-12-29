@@ -1,0 +1,20 @@
+id: F-QC-0047
+title: 量子力學已經用在電晶體、雷射、LED、核磁共振；量子電腦還容易出錯，科學家希望以後用來模擬分子，幫忙找新藥和新材料
+layer: 現況
+history: false
+type: 事實
+shelf: 長
+next_check: 2027-12
+numbers: []
+quote: （這次讀的是搜尋摘要，不引原句）
+url: https://www.nist.gov/quantum-information-science/quantum-computing-explained
+snapshot_date: '2026-12-29'
+sources:
+- NIST，Quantum Computing Explained
+- 滑鐵盧大學量子計算研究所，Quantum applications today
+- 美國國家量子計畫 quantum.gov（國際量子年）
+notes: 序章只寫「手機裡的晶片，懂了它才做得出來」「新藥、新材料裡的分子」「還沒做成」。不寫量子電腦已經能做藥，也不寫什麼都比較快。這次讀的是搜尋摘要，引用原句前要再讀原頁。
+verdict: 有條件
+used_in:
+- 序章 0-0
+verdict_note: 有條件（說成「希望」「還沒做成」）

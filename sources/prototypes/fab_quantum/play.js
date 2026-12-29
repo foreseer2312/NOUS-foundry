@@ -2,7 +2,11 @@
    一幕是一串步驟，每種步驟一個函式，名字就是 yaml 的欄位名；[誰, 話] 是對話。格式說明見 foundry/cases.py 開頭。 */
 const CH = Object.fromEntries(CASES.ch.map(c => [c.id, c])), SETS = CASES.sets, setOf = id => SETS.find(s => s.case === id);
 Object.assign(CARDS, CASES.cards);
-const mem = k => G[k] || S.mem[k], fill = t => t.replace(/\{([\w.]+)\}/g, (_, k) => esc(V[k] ?? mem(k)?.v ?? '那個'));
+/* 跟貓打賭：看過結果的才算。bet 是誰贏得多，bet.you、bet.cat 是各贏幾次，n. 開頭是貓偷偷數的 */
+const betOf = c => c.door.steps.find(x => x.bet)?.bet, wager = (b, m) => { const me = b.opts.find(o => o.c === m.cls), cat = b.opts[me.cat]; return { cat: cat.t, win: me.c === b.ans ? 'you' : cat.c === b.ans ? 'cat' : 'none' }; };
+const tally = () => { const n = { you: 0, cat: 0, none: 0 }; CASES.ch.forEach(c => { const b = betOf(c), m = b && S.mem[b.key]; if (m?.seen) n[wager(b, m).win]++; }); return n; };
+const mem = k => { const [p, w] = k.split('.'); if (p !== 'bet') return G[k] || S.mem[k]; const n = tally(); return w ? { v: n[w] } : { cls: n.you + n.cat + n.none ? n.you > n.cat ? 'more' : n.you < n.cat ? 'less' : 'even' : 'other' }; };
+const fill = t => t.replace(/\{([\w.]+)\}/g, (_, k) => esc(V[k] ?? mem(k)?.v ?? (k.startsWith('n.') ? '好幾' : '那個')));
 const paint = a => a ? ART[a[0]](...a.slice(1)) : '';
 /* 條件：「欄位 比較 值」，用 & 連起來，例如 T <= 20 & n = 0。工作台的 goal、tell、grade 都用 */
 const cond = c => { const t = c.match(/^(\S+) (=|>=|<=|<|>|!=) (\S+)$/); return s => { const a = s[t[1]], b = isNaN(t[3]) ? t[3] : +t[3]; return t[2] === '=' ? (typeof b === 'number' ? Math.abs(a - b) < 6e-4 : String(a) === b) : t[2] === '!=' ? String(a) !== String(b) : t[2] === '>=' ? a >= b : t[2] === '<=' ? a <= b : t[2] === '<' ? a < b : a > b; }; };
@@ -15,7 +19,7 @@ const strip = xs => `<div class="strip">${xs.map(v => `<b class="v${v}">${v}</b>
 const USE = {
   again5: c => `<p class="small">${{ ok: '洗掉再問，問五次：', reask: '只問，不洗，問五次：', loud: '用吼的，問五次：' }[c]}</p>${strip(c === 'ok' ? [1, 0, 1, 1, 0] : [1, 1, 1, 1, 1])}`,
   tag07: c => { V.real = QSIM.shots(.49, 'c0|tag07'); return `<p class="small">換一盒標籤 0.7，重來 1,000 次</p>${duo({ raw: 700, half: 350, ok: 490 }[c] + ' 次', V.real + ' 次')}`; },
-  fill: (c, v, g) => stop(QSIM.tempAt(g.heat[v]), g.want), quote: (c, v) => stop(QSIM.mxcT(40, v), 30),
+  fill: (c, v, g) => stop(QSIM.tempAt(g.heat[v]), g.want), spare: (c, v) => stop(QSIM.fillT(2 + [9, 7, 2][v]), 30),
   blocks: (c, v) => `<p class="chain">1,250${Array.from({ length: v + 4 }, (_, i) => ` → <b>${num(1250 / 10 ** (i + 1))}</b>`).join('')}</p><p class="small">${v + 4} 塊以後。要壓到 0.01 以下。</p>`,
   putback: c => FIG.night(c === 'ok'), survive: (c, v) => bars([['碗', [1350, 900, 500, 0][v] / 1350, `${num([1350, 900, 500, 0][v])} 個`], ['還在', 497 / 1350, '497 個', 1]]),
   sheet4: (c, v) => v[2] ? `<p class="small">隔天，推到 1，等 100 μs，1,000 次還剩</p>${duo('135 次', v[2] === 1 ? '358 次' : '366 次', '昨天', '今天')}` : '<p class="fb">維修單被退回來了。</p>',
@@ -30,7 +34,7 @@ async function quiz(g, once) { const n = g.tries || 2;
 /* 劇本裡會收進案件簿的每一件。從舊進度接著玩的人，抓包前把缺的補上 */
 const KEPT = {}; (function walk(x) { if (Array.isArray(x)) x.forEach(walk); else if (x && typeof x === 'object') { if (x.note?.keep) KEPT[x.note.keep] = `紙條：「${x.note.t.join('')}」`; if (x.keep?.id) KEPT[x.keep.id] = x.keep.t; Object.values(x).forEach(walk); } })(CASES.ch);
 const bookIds = p => (S.book || []).filter(x => x.id.startsWith(p));
-const triedBars = g => g.tried ? coolBars(bookIds('c1.c').map(x => +x.id.slice(4)).sort((a, b) => a - b)) : '';
+const triedBars = g => g.tried ? squareRow([40, 30, 20]) : g.floor ? `<div class="sqs"><div>${squares(g.floor[0] * 10, g.floor[1])}<b>${g.floor[0] * 10} mK</b><small>深色是原本就占的</small></div></div>` : '';
 /* 拼一句：每個空格選一個。cls 的樣式從上往下比，* 是都可以 */
 const spell = (g, tip) => wait(done => { const t0 = Date.now(), ks = Object.keys(g.slots), v = {}, sent = (f = k => `<b class="gap">${v[k] === undefined ? '＿＿＿' : g.slots[k][v[k]]}</b>`) => g.line.replace(/\[(\w)\]/g, (_, k) => f(k));
   const p = panel(`${tip}${g.fig ? FIG[g.fig]() : ''}${g.q ? `<p>${g.q}</p>` : ''}<p class="q" id="sent" aria-live="polite">${sent()}</p>${ks.map((k, i) => `<div class="${ks.length > 1 ? 'chips' : 'reply'}" role="group" aria-label="第 ${i + 1} 格">${g.slots[k].map((t, j) => `<button type="button" class="opt" data-slot="${k}" data-j="${j}" aria-pressed="false">${t}</button>`).join('')}</div>`).join('')}${g.calc ? CALC : ''}<button type="button" class="btn" id="ok" disabled>${g.lock || '拿去用'}</button>`, 'focus'); wireCalc();
@@ -45,15 +49,15 @@ const seals = g => wait(done => { const t0 = Date.now(), on = new Set(); const p
 /* ── 每種步驟 ── */
 const STEP = {
   art: a => { view = paint(a); stage(view); }, card: (id, x) => { if (view) stage(view); return card(id, x); }, keep: k => book(k.id, k.t),
-  re: (k, x) => play(x[mem(k)?.cls] || x.other || []),
-  note: async n => { if (n.over) view = paint(n.over); if (n.over || view && !$('.scene')) stage(view); if (n.keep) { book(n.keep, KEPT[n.keep]); $('#b-card').classList.add('new'); }
+  re: (k, x) => { const m = S.mem[k]; if (m?.day && !m.seen) { m.seen = 1; save(); } return play(x[mem(k)?.cls] || x.other || []); },
+  note: async n => { n = { ...n, t: n.t.map(fill) }; if (n.over) view = paint(n.over); if (n.over || view && !$('.scene')) stage(view); if (n.keep) { book(n.keep, KEPT[n.keep]); $('#b-card').classList.add('new'); }
     if (n.still) return wait(done => { panel(`<div class="still">${noteHTML(n)}</div>`); setTimeout(done, n.still * 1000); }); return wait(done => { panel(`<button type="button" class="slip" id="next">${noteHTML(n)}<span class="go">繼續 ▸</span></button>`); $('#next').onclick = () => done(); }); },
-  show: s => { if (view && !$('.scene')) stage(view); return press(`<div class="card">${s.name ? `<h2>${s.name}</h2>` : ''}${s.big ? `<p class="huge">${s.big}</p>` : ''}${(s.lines || []).map(l => `<p>${fill(l)}</p>`).join('')}${s.small ? `<p class="small">${s.small}</p>` : ''}</div>`, s.label); },
+  show: s => { if (view && !$('.scene')) stage(view); return press(`<div class="card">${s.name ? `<h2>${s.name}</h2>` : ''}${s.fig ? FIG[s.fig]() : ''}${s.big ? `<p class="huge">${s.big}</p>` : ''}${(s.lines || []).map(l => `<p>${fill(l)}</p>`).join('')}${s.small ? `<p class="small">${s.small}</p>` : ''}</div>`, s.label); },
   /* 學生選一句回。有 key 就記得，有 item 就算一次先猜 */
   me: async m => { const os = m.opts || m, t0 = Date.now(); if (view && !$('.scene')) stage(view); const i = await wait(done => { const p = panel(`<div class="talk" role="group" aria-label="你要怎麼回">${os.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o.t}</button>`).join('')}</div>${m.small ? `<p class="small">${m.small}</p>` : ''}`); $$('[data-i]', p).forEach(b => b.onclick = () => done(+b.dataset.i)); }), o = os[i];
     if (m.key && !redo) { S.mem[m.key] = { v: o.t, cls: o.c || 'other' }; save(); } log({ ev: 'me', key: m.key || m.item, i }); if (m.item) record({ ...m, g: 1 / os.length }, i === m.ans, o.t, i === m.ans ? 'ok' : 'other', (Date.now() - t0) / 1000); await play(o.do || []); },
   /* 挑著來：做過會變淡，隨時可以再做。until 是要先做到什麼，min 是至少幾件；must 沒看過的，走之前自己帶到 */
-  menu: async m => { const n = m.items.map(() => 0), run = async i => { const x = m.items[i]; await play(x.seq ? x.seq[Math.min(n[i], x.seq.length - 1)] : x.do); n[i]++; };
+  menu: async m => { const n = m.items.map(() => 0), run = async i => { const x = m.items[i]; if (x.count && !redo) { S.mem[x.count] = { v: (S.mem[x.count]?.v || 0) + 1 }; save(); } await play(x.seq ? x.seq[Math.min(n[i], x.seq.length - 1)] : x.do); n[i]++; };
     for (;;) { if (view) stage(view); const ok = m.until ? !!S.mem[m.until] || redo && !!G[m.until] : n.filter(Boolean).length >= (m.min || 0);
       const i = await wait(done => { const p = panel(`${m.q ? `<p class="lead">${m.q}</p>` : ''}<div class="menu">${m.items.map((x, i) => x.after === undefined || n[x.after] ? `<button type="button" class="opt ${n[i] ? 'did' : ''}" data-m="${i}">${x.t}</button>` : '').join('')}</div>${ok ? `<button type="button" class="btn" id="leave">${m.done}</button>` : `<p class="small">${m.wait || `還可以再看 ${(m.min || 0) - n.filter(Boolean).length} 件。`}</p>`}`); $$('[data-m]', p).forEach(b => b.onclick = () => done(+b.dataset.m)); if (ok) $('#leave').onclick = () => done(-1); });
       if (i >= 0) { await run(i); continue; } for (const [j, x] of m.items.entries()) if (x.must && !n[j]) await run(j); return; } },
@@ -61,18 +65,22 @@ const STEP = {
   slide: g => quiz(g, async tip => { const r = await slide({ ...g, fig: tip + triedBars(g) }); return { ...r, t: `${g.dp ? r.v.toFixed(g.dp) : r.v}${g.unit || ''}` }; }),
   phrase: g => quiz(g, tip => spell(g, tip)), seal: g => quiz(g, () => seals(g)),
   /* 抓包：從案件簿挑一張，拿去對貓說的話。兩次沒中，對的那張自己滑出來 */
-  catch: async c => { c.hit.forEach(id => { if (KEPT[id] && !bookIds(id).length) book(id, KEPT[id]); }); const pre = c.hit[0].match(/^c\d\./)?.[0], pool = pre ? bookIds(pre) : (S.book || []).filter(x => !x.kind).concat((S.book || []).filter(x => x.kind).slice(-2)), hit = id => c.hit.includes(id); let miss = 0;
+  catch: async c => { c.hit.forEach(id => { if (KEPT[id] && !bookIds(id).length) book(id, KEPT[id]); }); const pre = c.hit[0].match(/^c\d\./)?.[0], pool = c.only ? S.book.filter(x => RegExp(c.only).test(x.id)) : pre ? bookIds(pre) : (S.book || []).filter(x => !x.kind).concat((S.book || []).filter(x => x.kind).slice(-2)), hit = id => c.hit.includes(id); let miss = 0;
     for (;;) { stage(null); const slip = miss > 1, id = await wait(done => { let v = slip ? c.add : null; const p = panel(`<div id="catch" class="claim"><b>貓說</b>${c.claim}</div>${slip ? '<p class="fb">有一張，自己從簿子裡滑出來。</p>' : '<p class="lead">哪一張，跟這句話對不起來？</p>'}<div class="reply">${pool.map((x, i) => `<button type="button" class="opt ${x.id === v ? 'sel' : ''}" data-i="${i}" aria-pressed="${x.id === v}">${esc(x.t)}</button>`).join('')}</div><button type="button" class="btn" id="ok" ${v ? '' : 'disabled'}>這張對不起來</button>`, 'focus');
         $$('[data-i]', p).forEach(b => b.onclick = () => { if (slip) return; v = pool[+b.dataset.i].id; $$('[data-i]', p).forEach(x => { x.classList.toggle('sel', x === b); x.setAttribute('aria-pressed', x === b); }); $('#ok').disabled = false; }); $('#ok').onclick = () => done(v); });
       log({ ev: 'catch', id: c.id, pick: id, ok: hit(id) }); if (hit(id)) { if (!redo) { S.mem[c.id] = { v: id, cls: id }; save(); } return play(c.re[id] || c.re.ok); } miss++; await play(c.re[Object.keys(c.re).find(k => id.startsWith(k))] || c.re.other); } },
   bench: b => bench(b.use, { ...b, goal: b.goal === 'ran' ? 'ran' : b.goal }),
-  write: w => wait(done => { stage(null); panel(`<label class="q" for="wr">${w.q}</label><input class="ans" id="wr" maxlength="60" autocomplete="off" value="${esc(S.note || '')}"><p class="small">${w.small}</p><button type="button" class="btn" id="next">${w.go}</button><button type="button" class="btn sec" id="no">${w.skip}</button>`, 'focus'); $('#next').onclick = () => { S.note = $('#wr').value.trim(); save(); done(); }; $('#no').onclick = () => done(); }),
+  /* 一章中間存一次：不打斷，只說一聲。下次從下一幕接 */
+  rest: async () => { if (!redo) toast('存好了，隨時可以關，下次從這裡接。'); },
+  /* 跟貓打賭：樓梯口的最後。貓一定押別的；押了什麼會記得，結果在下一道門後面 */
+  bet: async b => { const i = await choose(`<p class="lead">${b.q}</p>`, b.opts.map(o => o.t)); S.mem[b.key] = { v: b.opts[i].t, cls: b.opts[i].c, day: P.today() }; save(); log({ ev: 'bet', key: b.key, i }); await play(b.opts[i].do); },
+  write: async w => { if (await wait(done => { stage(null); panel(`<label class="q" for="wr">${w.q}</label><input class="ans" id="wr" maxlength="60" autocomplete="off" value="${esc(S.note || '')}"><p class="small">${w.small}</p><button type="button" class="btn" id="next">${w.go}</button><button type="button" class="btn sec" id="no">${w.skip}</button>`, 'focus'); $('#next').onclick = () => { S.note = V.note = $('#wr').value.trim(); save(); done(V.note); }; $('#no').onclick = () => done(''); })) await play(w.do); },
 };
-/* 演一串步驟。連著的對話最多三句一個畫面；pre 是放在第一個畫面上面的圖或數字 */
+/* 演一串步驟。同一個人連著講的，最多三句一個畫面；pre 是放在第一個畫面上面的圖或數字 */
 async function play(xs, pre = '') {
   for (let i = 0; i < xs.length; i++) { const x = xs[i];
     if (!Array.isArray(x)) { if (pre) { await next(pre); pre = ''; } const k = Object.keys(STEP).find(k => k in x); await STEP[k](x[k], x); continue; }
-    const g = [x], cap = w => w[0] === '*'; while (g.length < 3 && Array.isArray(xs[i + 1]) && cap(xs[i + 1]) === cap(x)) g.push(xs[++i]); await say(g[g.length - 1][0], g.map(l => fill(l[1])), pre); pre = ''; }
+    const g = [x], who = w => w[0].split(':')[0]; while (g.length < 3 && Array.isArray(xs[i + 1]) && who(xs[i + 1]) === who(x)) g.push(xs[++i]); await say(g[g.length - 1][0], g.map(l => fill(l[1])), pre); pre = ''; }
   if (pre) await next(pre); }
 const doScene = async sc => { view = paint(sc.art); stage(view); await play(sc.steps); };
 
@@ -81,12 +89,16 @@ const N = {};
 const go = async (n, at) => { run++; redo = false; view = null; V = {}; MISS = {}; S.node = n; const d = P.today(); if (!S.days.includes(d)) { S.days.push(d); } log({ ev: 'enter' }); if (dlg.open) dlg.close(); scrollTo(0, 0); const [k, ...a] = n.split(':'); $('#bar').hidden = k === 'title'; $('#b-card').hidden = /^(proof|chal|back)$/.test(k); $('#b-home').hidden = !/^(ch|redo|proof|chal)$/.test(k); $('#where').textContent = '打開盒子之前'; await N[k](...a, at); };
 const opened = i => !i || !!S.fin[CASES.ch[i - 1].id], doorAfter = id => { const i = CASES.ch.findIndex(c => c.id === id); return i === CASES.ch.length - 1 ? !!S.fin[id] : opened(i + 1); };
 const due = () => SETS.filter(s => ['ready', 'half', 'week'].includes(NOUS_PROOF.view(P.led, s, P.now()).st));
+/* 押了、下一章還沒開的那一注：{ b 押什麼, m 選了哪個, nx 下一章 } */
+const waiting = () => { const i = CASES.ch.findIndex(c => !S.fin[c.id]), b = i > 0 && !S.ch[CASES.ch[i].id] && betOf(CASES.ch[i - 1]), m = b && S.mem[b.key]; return m ? { b, m, nx: CASES.ch[i] } : null; };
+const back = () => due().length || waiting()?.m.day < P.today();   // 隔天了：有證明可以拿，或押的有結果了
 const begun = () => !!Object.keys(S.ch).length || !!S.fin.c0, viewOf = id => NOUS_PROOF.view(P.led, setOf(id), P.now()), when = v => NOUS_PROOF.when(v, P.now());
-const keep = () => NOUS_KEEP.out(P, openDlg, toast), restore = () => NOUS_KEEP.back(P, openDlg, () => { S = JSON.parse(localStorage.getItem(KEY)) || S; go(due().length ? 'back' : begun() ? 'home' : 'title'); toast('接回來了'); });
-N.title = async () => { stage(ART.closed()); const i = await choose('<h1>打開盒子之前</h1><p>1935 年的一個箱子，裡面有一隻貓。</p><p class="small">NOUS Fab 科學系列　量子館　內測原型</p>', [begun() ? '接著走' : '開始', '接回進度', '回到入口']); if (i === 2) return location.href = '../index.html'; if (i === 1) { go('title'); return restore(); } go(due().length ? 'back' : begun() ? 'home' : 'ch:c0'); };
+const keep = () => NOUS_KEEP.out(P, openDlg, toast), restore = () => NOUS_KEEP.back(P, openDlg, () => { S = JSON.parse(localStorage.getItem(KEY)) || S; go(back() ? 'back' : begun() ? 'home' : 'title'); toast('接回來了'); });
+N.title = async () => { stage(ART.closed()); const i = await choose('<h1>打開盒子之前</h1><p>1935 年的一個箱子，裡面有一隻貓。</p><p class="small">NOUS Fab 科學系列　量子館　內測原型</p>', [begun() ? '接著走' : '開始', '接回進度', '回到入口']); if (i === 2) return location.href = '../index.html'; if (i === 1) { go('title'); return restore(); } go(back() ? 'back' : begun() ? 'home' : 'ch:c0'); };
 /* 隔天回來的第一個畫面：貓說一句，下面就是證明鈕。考過的內容一個字都不先提 */
-N.back = async () => { const d = due(); if (!d.length) return go('home'); stage(fridge(0)); const nx = CASES.ch.find(c => !S.fin[c.id]), st = viewOf(d[0].case).st;
-  const i = await choose(`${boxHTML('貓', `你回來了。${nx ? `${nx.year ? nx.year + ' ' : ''}那扇門還開著。` : '七扇門都還開著。'}`)}<p>〈${d[0].name}〉${ST[st]}。</p><p class="small">沒有提示。${d.length > 1 ? `後面還有 ${d.length - 1} 張。` : ''}</p>`, [st === 'half' ? '把剩下那題做完' : st === 'week' ? '先換金色，兩題' : '先拿證明，兩題', '先往下走']); go(i ? 'home' : 'proof:' + d[0].case); };
+N.back = async () => { const d = due(), w = waiting(); if (!back()) return go('home'); stage(fridge(0)); const nx = CASES.ch.find(c => !S.fin[c.id]), st = d.length && viewOf(d[0].case).st;
+  const hi = w ? ['你回來了。', `你押「${w.m.v}」，貓押「${wager(w.b, w.m).cat}」。`] : [`你回來了。${nx ? `${nx.year ? nx.year + ' ' : ''}那扇門還開著。` : '七扇門都還開著。'}`], opts = [...(d.length ? [st === 'half' ? '把剩下那題做完' : st === 'week' ? '先換金色，兩題' : '先拿證明，兩題'] : []), '往下走'];
+  const i = await choose(`${boxHTML('貓', hi)}${w ? boxHTML('*', w.b.out + (w.b.late ? '' : '<br>' + { you: '碗歸貓洗。', cat: '碗歸你洗。', none: '兩個都沒中，一起洗碗。' }[wager(w.b, w.m).win])) : ''}${d.length ? `<p>〈${d[0].name}〉${ST[st]}。</p><p class="small">沒有提示。${d.length > 1 ? `後面還有 ${d.length - 1} 張。` : ''}</p>` : ''}`, opts); go(d.length && !i ? 'proof:' + d[0].case : w ? 'ch:' + w.nx.id : 'home'); };
 const ST = { locked: '', wait: '可以拿證明', ready: '可以拿證明', half: '還有一題', repair: '補一次，再考一次', empty: '題目都考過了', held: '證明拿到了', week: '可以換金色', gold: '金色' };
 const stOf = v => v.st === 'wait' ? `${when(v)}起，可以拿證明` : v.st === 'held' && v.empty ? '證明拿到了，隔週題準備中' : ST[v.st];
 const NONEW = '每一組題目都考過了。新題做好，會出現在樓層裡。';
@@ -96,11 +108,11 @@ N.ch = async id => { const c = CH[id]; $('#where').textContent = c.year ? `${c.y
   if (S.fin[id] && !S.ch[id]) { const v = viewOf(id), can = ['ready', 'half', 'week'].includes(v.st);   // 重看會碰到工具卡，證明的時間從今天重新數：先說清楚
     if (can || ['wait', 'held'].includes(v.st) && !v.empty) { stage(null); const i = await choose(`<h2>要再看一次〈${c.name}〉嗎？</h2><p>${can ? `現在就${ST[v.st]}。` : ''}重看以後，${['week', 'held'].includes(v.st) ? '換金色要重新數 7 天。' : '證明要等到明天。'}</p>`, [...(can ? ['先去考，兩題'] : []), '再看一次', '回樓層']); if (can && !i) return go('proof:' + id); if (i === (can ? 2 : 1)) return go('home'); }
     S.ch[id] = 0; }
-  if (!S.ch[id] && c.year) { stage(paint(['timewin', String(c.year)])); await choose(`<h2>${c.name}</h2>`, ['進去']); }
+  if (!S.ch[id] && c.year) { view = paint(['timewin', String(c.year)]); stage(view); await play(c.intro || []); stage(view); await choose(`<h2>${c.name}</h2>`, ['進去']); }
   for (let i = S.ch[id] || 0; i < c.scenes.length; i = S.ch[id]) { if (sit > 2700) { sit = 0; await press('<h2>玩了 45 分鐘了</h2><p>起來走走吧，看看遠的地方。進度都存好了。</p>'); } log({ ev: 'scene', id: c.scenes[i].id, act: S.act }); await doScene(c.scenes[i]); S.ch[id] = i + 1; save(); }
   delete S.ch[id]; S.fin[id] ||= P.today(); save(); go('door:' + id); };
 /* 樓梯口：下一道門。今天到這裡，什麼都不會少 */
-N.door = async id => { const c = CH[id], i = CASES.ch.indexOf(c), nx = CASES.ch[i + 1]; view = paint(c.door.art); stage(view); await play(c.door.steps); if (!nx) return go('end'); if (!$('.scene')) stage(view); const v = viewOf(id); for (;;) { const k = await choose(`<p class="door">${c.door.q.join('<br>')}</p>${v.st === 'wait' ? `<p class="small">${when(v)}起，〈${c.name}〉有兩題證明。</p>` : ''}`, ['往下走', '今天到這裡', '存一份']); if (k === 2) { keep(); continue; } if (!k) return go('ch:' + nx.id); break; } await play(c.door.bye.map(l => typeof l === 'string' ? ['貓', l] : l)); go('home'); };
+N.door = async id => { const c = CH[id], i = CASES.ch.indexOf(c), nx = CASES.ch[i + 1]; view = paint(c.door.art); stage(view); await play(c.door.steps); if (!nx) return go('end'); if (!$('.scene')) stage(view); const v = viewOf(id); for (;;) { const b = betOf(c), m = b && S.mem[b.key], k = await choose(`${m ? `<p class="small">${b.q}</p><p class="door">你押「${m.v}」，貓押「${wager(b, m).cat}」。</p>` : `<p class="door">${c.door.q.join('<br>')}</p>`}${v.st === 'wait' ? `<p class="small">${when(v)}起，〈${c.name}〉有兩題證明。</p>` : ''}`, [m ? '現在就看' : '往下走', m ? '明天再看' : '今天到這裡', '存一份']); if (k === 2) { keep(); continue; } if (!k) return go('ch:' + nx.id); break; } await play(c.door.bye.map(l => typeof l === 'string' ? ['貓', l] : l)); go('home'); };
 /* 七扇門走完：接下來能做的三件事 */
 N.end = async () => { const v = viewOf('c6'), d = due(), ch = CASES.chal.filter(c => NOUS_PROOF.chal(P.led, c, P.now(), !c.after || doorAfter(c.after)).st === 'open'); stage(paint(['end']));
   const i = await choose(`<h2>七扇門都走完了</h2><p>${d.length ? `〈${d[0].name}〉${ST[viewOf(d[0].case).st]}。` : v.st === 'wait' ? `${when(v)}起，〈${CH.c6.name}〉有兩題證明。` : '證明都收在護照裡。'}</p><p class="small">晶片怎麼做出來的？半導體館從那裡開始。</p>`, [d.length ? '先拿證明，兩題' : '回樓層', ch.length ? `極限挑戰：${ch[0].title}` : '看護照和極限挑戰', '去半導體館']);
@@ -136,8 +148,8 @@ const playlog = () => JSON.stringify({ kind: 'nous.playlog', v: 1, hall: 'quantu
 $('#b-home').onclick = () => go('home');
 $('#b-dev').onclick = () => { openDlg(`<h2>內測面板</h2><p>給內測的人用，學生的正式版看不到。</p><button type="button" class="btn" id="d-day">跳到明天</button><button type="button" class="btn sec" id="d-week">跳到一週後</button><p class="small">現在算是 ${P.today()}。用跳的做出來的紀錄會標記，不算進團隊數字。</p><h3>跳到哪一章</h3>${CASES.ch.map(c => `<button type="button" class="btn sec" data-c="${c.id}">${c.tag}　${c.name}</button>`).join('')}<h3>學習者模型</h3><p class="small">程度只給內測看，用來決定接下來給什麼。學會了沒，只看隔天和隔週。</p>${[...new Set(SETS.flatMap(s => s.slots.map(x => x.lp)))].map(lp => { const m = LM.m(P.led, lp), t = LM.state(P.led, lp); return `<p class="small"><b>${lp}</b>　程度 ${m.v === null ? '還沒有' : m.v.toFixed(2)}　證據 ${m.n} 筆　現在：${['沒碰過', '碰過', '當下會', '隔天會', '隔週會'][t.now]}</p>`; }).join('')}<h3>試玩紀錄</h3><p class="small">每一步的時間、選了什麼、證明對錯。不含名字和終章寫的那句話。</p><button type="button" class="btn sec" id="d-rec">複製試玩紀錄</button><button type="button" class="btn sec" id="d-new">量子館故事重來（護照不動）</button>`);
   $('#d-rec').onclick = () => NOUS_KEEP.text(openDlg, toast, '試玩紀錄', ['整段複製，存成一個 .json 檔。'], playlog());
-  const skip = n => () => { P.skip(n); go(due().length ? 'back' : 'home'); }; $('#d-day').onclick = skip(1); $('#d-week').onclick = skip(8); $('#d-new').onclick = () => { S = fresh(); save(); go('title'); };
+  const skip = n => () => { P.skip(n); go(back() ? 'back' : 'home'); }; $('#d-day').onclick = skip(1); $('#d-week').onclick = skip(8); $('#d-new').onclick = () => { S = fresh(); save(); go('title'); };
   $$('[data-c]', din).forEach(b => b.onclick = () => { const i = CASES.ch.findIndex(c => c.id === b.dataset.c); CASES.ch.slice(0, i).forEach(c => { S.fin[c.id] ||= P.today(); }); delete S.ch[b.dataset.c]; save(); go('ch:' + b.dataset.c); }); };
 /* 網址帶 #chal-題號 或 #proof-章號，從護照直接進來 */
 const h0 = location.hash.match(/^#(chal|proof)-([\w-]+)$/); if (h0) history.replaceState(null, '', location.pathname);
-go(h0 ? `${h0[1]}:${h0[2]}` : !begun() ? 'title' : due().length ? 'back' : /^ch:/.test(S.node) ? S.node : 'home');
+go(h0 ? `${h0[1]}:${h0[2]}` : !begun() ? 'title' : back() ? 'back' : /^ch:/.test(S.node) ? S.node : 'home');

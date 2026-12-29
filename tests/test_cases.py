@@ -74,6 +74,10 @@ def _step(d, k):
     return next(x[k] for sc in d['scenes'] for x in sc['steps'] if isinstance(x, dict) and k in x)
 
 
+def _door(d, k):
+    return next(x[k] for x in d['door']['steps'] if isinstance(x, dict) and k in x)
+
+
 BREAK = {
     '證明題兩版同一個情境': ('G20', 'proof', lambda d: d['items'][2].update(sit=d['items'][0]['sit'])),
     '證明題沒寫情境': ('G20', 'proof', lambda d: d['items'][0].pop('sit')),
@@ -81,19 +85,29 @@ BREAK = {
     '這一格沒有任何一幕教過': ('G17', 'c3', lambda d: [c.pop('lp', None) for c in d['cards'].values()]),
     '用到不存在的工具卡': ('G21', 'c0', lambda d: d['scenes'][4]['steps'].append({'card': 'c0.nope'})),
     '貓回話的分類對不上先猜': ('G21', 'c0', lambda d: d['scenes'][4]['steps'].append({'re': 'c0.again', 'typo': []})),
-    '選單裡面用到不存在的工具卡': ('G21', 'c1', lambda d: _step(d, 'menu')['items'][0]['do'].append({'card': 'c1.nope'})),
+    '選單裡面用到不存在的工具卡': ('G21', 'c3', lambda d: _step(d, 'menu')['items'][0]['do'].append({'card': 'c3.nope'})),
     '拼句子的回話分類對不上': ('G21', 'c0', lambda d: _step(d, 'phrase')['re'].update(typo=[])),
     '貼封條沒有講通時的回話': ('G21', 'c5', lambda d: _step(d, 'seal')['re'].pop('ok')),
-    '學生選的句子答案超出範圍': ('G21', 'c1', lambda d: next(x['me'] for sc in d['scenes'] for x in sc['steps'] if isinstance(x, dict) and isinstance(x.get('me'), dict) and 'item' in x['me']).update(ans=9)),
+    '學生選的句子答案超出範圍': ('G21', 'c0', lambda d: next(x['me'] for sc in d['scenes'] for x in sc['steps'] if isinstance(x, dict) and isinstance(x.get('me'), dict) and 'item' in x['me']).update(ans=9)),
     '工具卡引用沒有問過的題': ('G21', 'c1', lambda d: next(x for sc in d['scenes'] for x in sc['steps'] if isinstance(x, dict) and 'said' in x).update(said='c1.nope')),
     '補救指到不存在的幕': ('G21', 'c3', lambda d: d['redo'].update(pitch=['3-99'])),
     '一行超過二十五個字': ('G22', 'c0', lambda d: d['scenes'][0]['steps'].append(['貓', '字' * 26])),
     '用了破折號': ('G22', 'c0', lambda d: d['scenes'][0]['steps'].append(['貓', '好——吧'])),
+    '學姊的話超過二十五個字': ('G22', 'c0', lambda d: d['scenes'][0]['steps'].append(['學姊', '字' * 26])),
+    '每章開場的話超過二十五個字': ('G22', 'c1', lambda d: d['intro'].append(['學姊', '字' * 26])),
+    '開場用到不存在的工具卡': ('G21', 'c1', lambda d: d['intro'].append({'card': 'c1.nope'})),
     '說成認證': ('G22', 'c0', lambda d: d['door']['steps'].append(['貓', '這是認證。'])),
     '選項的答案超出範圍': ('G21', 'c0', lambda d: d['scenes'][4]['steps'].append({'pick': {'item': 'x', 'kind': 'guess', 'q': '？', 'opts': ['a', 'b'], 'ans': 5}})),
     '算式和答案對不上': ('G23', 'proof', lambda d: next(i for i in d['items'] if i.get('calc')).update(ans_value=12345)),
     '挑戰的錯答案沒標卡在哪': ('G24', 'challenge', lambda d: d['items'][0]['stuck'].popitem()),
     '挑戰用到沒有證明題的學習點': ('G24', 'challenge', lambda d: d['items'][0]['lp'].append('LP-QC-0103')),
+    '押注沒有寫結果': ('G21', 'c0', lambda d: _door(d, 'bet').pop('out')),
+    '押注沒有記住的代號': ('G21', 'c0', lambda d: _door(d, 'bet').pop('key')),
+    '貓押的跟學生一樣': ('G21', 'c0', lambda d: _door(d, 'bet')['opts'][0].update(cat=0)),
+    '打賭的結果不在選項裡': ('G21', 'c0', lambda d: _door(d, 'bet').update(ans='nope')),
+    '押注不在樓梯口的最後': ('G21', 'c0', lambda d: d['door']['steps'].append(['貓', '等我。'])),
+    '回話對不上押的那一個': ('G21', 'c0', lambda d: d['scenes'][0]['steps'].append({'re': 'c0.bet', 'typo': []})),
+    '自動存檔點不在一幕的最後': ('G21', 'c1', lambda d: d['scenes'][1]['steps'].append(['貓', '等我。'])),
     '補救沒回到教它的那一幕': ('G21', 'c0', lambda d: d['redo'].update(square=['0-7'])),
 }
 
@@ -111,8 +125,19 @@ def test_segments_are_only_what_students_see():
     import re
     got = [x['text'] for x in cases.segments('quantum', ROOT) if x['path'].startswith('qc.story.')]
     assert not [t for t in got if re.fullmatch(r'[a-z][\w.]*|.*[<>=&].*', t)]
-    for t in ('沒人在。', '你根本沒讓它等。', '它改口，是因為我[a]。', '重新準備過', '我只看了第 {k} 顆。就一眼。', '貓的箱子，摸起來是溫的。', '關著的時候，我又醒又睡。'):
+    for t in ('沒人在。', '你根本沒讓它等。急什麼。', '它改口，是因為我[a]。', '重新準備過', '我只看了第 {k} 顆。就一眼。', '貓的箱子，摸起來是溫的。', '關著的時候，我又醒又睡。', '指針頂到底了。', '輸的洗碗。'):
         assert t in got, t
+    assert '學姊' not in got and any(x['path'].startswith('qc.story.c1-intro') for x in cases.segments('quantum', ROOT))
+
+
+def test_story_explains_before_it_asks():
+    """先聽懂再動手：每一章第一次動手或作答之前，學姊都先講過話；序章在敲箱子以前只用看的。"""
+    for c in cases.load('quantum', ROOT)['ch']:
+        flat = (c.get('intro') or []) + [x for sc in c['scenes'] for x in sc['steps']]
+        first = next(i for i, x in enumerate(flat) if isinstance(x, dict) and set(x) & {'bench', 'pick', 'phrase', 'slide', 'menu'})
+        assert any(isinstance(x, list) and x[0] == '學姊' for x in flat[:first]), c['id']
+    c0 = cases.load('quantum', ROOT)['ch'][0]['scenes'][0]
+    assert not [x for x in c0['steps'] if isinstance(x, dict) and set(x) & {'me', 'menu', 'bench', 'pick', 'phrase', 'slide', 'bet'}]
 
 
 def test_naive_is_kept_per_version(hall):

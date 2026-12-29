@@ -1,0 +1,20 @@
+id: F-QC-0048
+title: 1935 年愛因斯坦、波多斯基、羅森的論文主張量子力學的描述不完整（Phys. Rev. 47, 777）；愛因斯坦 1926 年寫信給玻恩，不接受機率的說法
+layer: 原理
+history: true
+type: 事實
+shelf: 長
+next_check: 2029-12
+numbers:
+- 1935
+- 1926
+quote: （這次讀的是搜尋摘要，不引原句）
+url: https://plato.stanford.edu/entries/qt-epr/
+snapshot_date: '2026-12-29'
+sources:
+- Stanford Encyclopedia of Philosophy，The Einstein-Podolsky-Rosen Argument in Quantum Theory
+- Physics Today，Albert Einstein to Max Born（1926-12-04 的信）
+notes: 序章只寫「愛因斯坦也不服氣」，不寫誰對誰錯。終章那一招分得出「每次只固定在一格」，分不出別種說法，樓梯口已經寫明。
+verdict: 正確
+used_in:
+- 序章 0-0

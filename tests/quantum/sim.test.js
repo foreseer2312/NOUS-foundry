@@ -21,6 +21,13 @@ test('第一章：多接 24 條線的溫度與每條線的熱預算', () => {
   near(Q.mxcT(0, 0), 14.14); near(Q.mxcT(24, .5), 21.28); near(Q.mxcT(24, .4), 20.05); near(Q.mxcT(24, .35), 19.41); near(Q.mxcT(20, .5), 20.26);
   near(Q.lineBudget(24), .396); near(Q.coolPower(40), 76); near(Q.coolPower(10), 4.75);
 });
+test('第一章：搬得動的熱，剛好是溫度那麼寬的正方形，一格 4.75 微瓦', () => {
+  assert.deepEqual([10, 20, 30, 40].map(Q.cells), [1, 4, 9, 16]);
+  near(Q.load(3, 4.75), 5); near(Q.load(2, 4.75), 4); near(Q.load(0, 4.75), 2); near(Q.mxcT(3, 4.75), 22.36); near(Q.mxcT(2, 4.75), 20);   // 三捆塞了 5 格，拆一捆剛好，全拆還有 2 格
+  [[9, 33.2], [7, 30], [2, 20]].forEach(([k, T]) => near(Q.fillT(2 + k), T)); [[2, 14.14], [1, 10], [.5, 7.07]].forEach(([k, T]) => near(Q.fillT(k), T));
+});
+test('終章：練習的三條，照水面翻過去，最矮的變最高，水面不動', () => {
+});
 test('第二章：各種衰減配法的雜訊與熱，六塊有四種放法過關', () => {
   const a = Q.wiring(20, 20, 20); near(a.noise, .00385, .02); near(a.heat[2], 24.75); near(a.heat[1], 2475); assert.equal(a.ok, true);
   const b = Q.wiring(60, 0, 0); near(b.noise, 16.18, .01); assert.equal(b.ok, false);

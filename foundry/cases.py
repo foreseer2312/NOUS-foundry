@@ -3,26 +3,29 @@
 案子檔是內容的唯一正本，`foundry cases build` 匯出三份：網頁資料、graph/cases.yaml（哪一題驗哪個學習點、
 在哪幾幕教過）、內容快照（給關卡查）。網頁只放播放器，不放內容。
 
-  c0.yaml…       一章一檔（目前只有量子館用）：cards 工具卡、scenes 每一幕的步驟、door 樓梯口、redo 每一格補救時回到哪一幕
+  c0.yaml…       一章一檔（目前只有量子館用）：cards 工具卡、intro 亮出那年的圖時學姊講的背景、scenes 每一幕的步驟、door 樓梯口、redo 每一格補救時回到哪一幕
   proof.yaml     隔天證明題：slots 每一格驗哪個學習點、證明上的句子；items 每一題（ver：A 第一次、B 重考、W 隔週）
   challenge.yaml 極限挑戰
 
 一幕的步驟：
-  [貓, 話]、[貓:哼, 話]、['*', 字幕]
+  [貓, 話]、[貓:哼, 話]、[學姊, 話]（解說的人，用對講機講）、['*', 字幕]
   art     換圖
   card    出工具卡（記成教過卡上的 lp）
   note    一張紙條：by 誰寫的、t 內容、paw 有爪印、keep 收進案件簿的代號
   keep    把一件事記進案件簿
   show    看一張卡片
   me      學生選一句回：直接列選項，或 key＋opts（記住選了什麼）、item＋ans（算一題）；do 是選了以後的事
-  menu    挑著來：items 每一項 do（或 seq，每按一次換一段）；must 一定會看到、min 至少幾件、until 做到什麼才能走
+  menu    挑著來：items 每一項 do（或 seq，每按一次換一段）；must 一定會看到、min 至少幾件、until 做到什麼才能走、count 按一次貓就偷偷多數一次
   pick／slide／phrase／seal  先猜，再照學生說的真的跑一次（use）：item、kind（guess 教之前、pred 教過之後）、lp、
           答案和分類（opts＋ans＋cls、zones、slots＋cls、貼住哪幾顆）、re 每一類的回話、tries 幾次、demo 都沒通時的示範
-  catch   抓包：claim 貓說的話、hit 哪幾張紀錄對不起來、add 沒收到時補哪一張、re 回話
+  catch   抓包：claim 貓說的話、hit 哪幾張紀錄對不起來、add 沒收到時補哪一張、only 只給挑哪幾張（樣式）、re 回話
   bench   動手：use 是哪一種工作台，goal 做到什麼程度，tell 做到什麼時誰說什麼，hint 一直沒過時的提示，
           skip＋fix 試幾次後自己擺好，grade 這次動手也算一題，save 記住結果
   re      依前面選了什麼回話
-  write   寫一句話
+  write   寫一句話；do 是寫了以後的事，{note} 是學生寫的那句（沒寫就跳過）
+  rest    一章中間存一次，只放在一幕的最後：說一聲「存好了」，不打斷
+  bet     跟貓打賭，只放在樓梯口的最後：key 記住押了哪個，ans 是答案，每個選項的 cat 是貓押第幾個（不能一樣）、do 是貓的回話，
+          out 是結果，回來的第一個畫面會說；late 是當下還不說誰贏
 """
 from __future__ import annotations
 
@@ -41,7 +44,7 @@ VERS = ('A', 'B', 'W')
 NOTE = '由 halls/{}/cases/ 匯出（foundry cases build），不要手改'
 BANNED = [('——', '破折號'), ('認證', '認證'), ('檢定', '檢定'), ('他', '他'), ('她', '她')]
 TEXT_SKIP = {'item', 'kind', 'lp', 'cls', 'use', 'goal', 'fig', 'art', 'card', 'said', 'zones', 'heat', 'tags', 'grade', 'save', 'fix', 'over', 'until',
-             'key', 'c', 'hit', 'add', 'id', 'segs', 'qs', 'stops', 'keys', 'boxes'}
+             'key', 'c', 'hit', 'add', 'id', 'segs', 'qs', 'stops', 'keys', 'boxes', 'only', 'ans', 'count'}
 
 
 def _js(name: str, value, note: str) -> str:
@@ -71,7 +74,7 @@ def steps(ch: dict):
             yield x
         for y in x.values() if isinstance(x, dict) else x if isinstance(x, list) else ():
             yield from walk(y)
-    for sc in ch['scenes']:
+    for sc in [{'id': 'intro', 'steps': ch.get('intro') or []}] + ch['scenes'] + [{'id': 'door', 'steps': ch['door'].get('steps') or []}]:
         for x in walk(sc['steps']):
             yield sc, x
 
@@ -174,7 +177,7 @@ def exports(hall: str, root: Path = ROOT) -> dict[Path, str]:
     d, note = load(hall, root), NOTE.format(hall)
     data = {'sets': sets(hall, root), 'chal': challenges(hall, root)}
     if d['ch']:
-        pages = [{k: c[k] for k in ('id', 'tag', 'name', 'year', 'odd', 'scenes', 'door') if k in c} for c in d['ch']]
+        pages = [{k: c[k] for k in ('id', 'tag', 'name', 'year', 'odd', 'intro', 'scenes', 'door') if k in c} for c in d['ch']]
         data = {'cards': {k: v for c in d['ch'] for k, v in c['cards'].items()}, 'ch': pages, **data}
     return {root / PAGE[hall][2]: _js('CASES' if d['ch'] else 'FAB_PROOF', data, note),
             root / 'halls' / hall / 'graph' / 'cases.yaml': yamlio.dump(graph_cases(hall, root))}
@@ -214,7 +217,7 @@ def _texts(x, path: str):
     if isinstance(x, str):
         yield path, x
     elif isinstance(x, list):
-        if len(x) == 2 and isinstance(x[0], str) and (x[0] == '*' or x[0].startswith('貓')) and isinstance(x[1], str):
+        if len(x) == 2 and isinstance(x[0], str) and (x[0] in ('*', '學姊') or x[0].startswith('貓')) and isinstance(x[1], str):
             yield path, x[1]
         else:
             for i, y in enumerate(x):
@@ -237,7 +240,7 @@ def segments(hall: str, root: Path = ROOT) -> list[dict]:
         out += [(f'{pre}{c["id"]}.{k}', str(c[k])) for k in ('name', 'odd') if k in c]
         for k, v in c['cards'].items():
             out += [(f'{pre}card.{k}.name', v['name'])] + [(f'{pre}card.{k}[{i}]', t) for i, t in enumerate(v['lines'])]
-        for sc in c['scenes']:
+        for sc in [{'id': f'{c["id"]}-intro', 'steps': c.get('intro') or []}] + c['scenes']:
             out += [t for i, x in enumerate(sc['steps']) for t in _texts(x, f'{pre}story.{sc["id"]}[{i}]')]
         out += [t for k in ('q', 'steps', 'bye') for t in _texts(c['door'].get(k) or [], f'{pre}story.{c["id"]}-door.{k}')]
     for s in d['slots']:
@@ -302,7 +305,7 @@ def check(hall: str, root: Path = ROOT) -> list[dict]:
     chs = {c['id']: c for c in d['ch']}
     cards = {k: v for c in d['ch'] for k, v in c['cards'].items()}
     facts = {p.stem for p in (root / 'halls' / hall / 'cards').glob('*.yaml')} if d['ch'] else set()
-    cls_of, asked = {}, set()
+    cls_of, asked = {'bet': {'more', 'less', 'even', 'other'}}, set()   # bet：到目前為止，打賭誰贏得多
     for c in d['ch']:
         ids = {s['id'] for s in c['scenes']}
         out += [_f('G21', c['id'], f'{c["id"]} 的事實卡 {x} 不存在') for x in c.get('facts') or [] if x not in facts]
@@ -311,6 +314,16 @@ def check(hall: str, root: Path = ROOT) -> list[dict]:
             w = f'{c["id"]}.{sc["id"]}'
             if 'card' in x and x['card'] not in cards:
                 out.append(_f('G21', w, f'{w} 用到不存在的工具卡 {x["card"]}'))
+            if 'bet' in x:
+                b = x['bet']
+                out += [_f('G21', w, f'{w} 的押注少了 {k}') for k in ('key', 'q', 'opts', 'out', 'ans') if k not in b]
+                out += [_f('G21', w, f'{w} 的打賭，貓押的要是別的選項') for i, o in enumerate(b.get('opts') or []) if o.get('cat') not in set(range(len(b['opts']))) - {i}]
+                if 'ans' in b and b['ans'] not in {o['c'] for o in b.get('opts') or []}:
+                    out.append(_f('G21', w, f'{w} 的打賭，答案不在選項裡'))
+                cls_of[b.get('key')] = {o['c'] for o in b.get('opts') or []} | {'other'}
+            for k, ok in (('rest', sc['steps'][-1] is x and sc['id'] not in ('door', 'intro')), ('bet', sc['steps'][-1] is x and sc['id'] == 'door')):
+                if k in x and not ok:
+                    out.append(_f('G21', w, f'{w} 的 {k} 要放在{"樓梯口" if k == "bet" else "一幕"}的最後'))
             for g in _guesses(x):
                 n, cl = len(g.get('opts') or []), g.get('cls') if isinstance(g.get('cls'), list) else []
                 if 'opts' in g and g.get('ans') is not None and not 0 <= g['ans'] < n:

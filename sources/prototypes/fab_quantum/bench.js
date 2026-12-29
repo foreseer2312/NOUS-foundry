@@ -35,18 +35,15 @@ B.box = (el, o) => { const tags = o.tags || [o.tag], st = { box: 'A', tag: tags[
       const kk = `${k}|${times(k)}`; c.n = QSIM.shots(p, kk); c.ready = true; c.v = null; ran[st.box + st.tag] = `${tags.length > 1 ? `標籤 ${st.tag}，` : ''}${o.boxes.length > 1 ? st.box + ' 盒 ' : ''}${c.n} 次`; const ks = Object.keys(ran); st.both = new Set(ks.map(x => x[0])).size; st.tagrun = new Set(ks.map(x => x.slice(1))).size; draw(); roll(el, n => QSIM.shots(p, kk, n), () => o.result(st, { ones: c.n })); }); };
   draw(); return st; };
 
-/* 第一章：一台可以試的冷凍機。按過的溫度排在一起 */
-const coolBars = Ts => bars(Ts.map(T => [`${T} mK`, QSIM.coolPower(T) / 32, `${+QSIM.coolPower(T).toPrecision(3)} μW`, 1]));
+/* 第一章：一台可以試的冷凍機。按過的溫度，方塊排在一起 */
 B.cool = (el, o) => { const st = { T: null, tried: 0 }, got = new Set();
-  const draw = () => { el.innerHTML = `${got.size ? coolBars([...got].sort((a, b) => a - b)) : '<p class="read">挑一個溫度，看它帶得走多少熱。</p>'}<div class="keys">${o.T.map(T => `<button type="button" class="key ${got.has(T) ? '' : 'hot'}" data-t="${T}">${T} mK</button>`).join('')}</div>`; $$('[data-t]', el).forEach(b => b.onclick = () => { st.T = +b.dataset.t; got.add(st.T); st.tried = got.size; jot(`c1.c${st.T}`, `${st.T} mK，帶得走 ${+QSIM.coolPower(st.T).toPrecision(3)} 微瓦`); draw(); o.result(st, {}); }); };
+  const draw = () => { el.innerHTML = `${got.size ? squareRow([...got].sort((a, b) => b - a)) : '<p class="read">挑一個溫度，看它搬得動幾格。</p>'}<div class="keys">${o.T.map(T => `<button type="button" class="key ${got.has(T) ? '' : 'hot'}" data-t="${T}">${T} mK</button>`).join('')}</div>`; $$('[data-t]', el).forEach(b => b.onclick = () => { st.T = +b.dataset.t; got.add(st.T); st.tried = got.size; jot(`c1.c${st.T}`, `${st.T} mK，搬得動 ${QSIM.cells(st.T)} 格`); draw(); o.result(st, {}); }); };
   draw(); return st; };
-/* 接線。hideBase：還不說底下本來就有熱，只看得到溫度計 */
-B.wires = (el, o) => { const KIND = [[.5, '粗線'], [.4, '中線'], [.35, '細線']], st = { q: o.q || .5, n: o.n ?? 24, T: 0, over: 0, bare: 0 }, spec = o.spec || 20, cap = QSIM.coolPower(spec), full = 30; let on = false;
-  const draw = () => { const add = o.hideBase ? 0 : st.n * st.q, L = QSIM.L0 + add; el.innerHTML = `${(on || !o.hideBase || st.bare ? thermo(QSIM.mxcT(on ? st.n : 0, st.q), 40, spec) : '')}${o.hideBase ? '' : `<div class="heat" role="img" aria-label="熱負載 ${L.toFixed(1)} μW"><i style="width:${QSIM.L0 / full * 100}%">原本 9.5</i><i class="add" style="width:${Math.min(100 - QSIM.L0 / full * 100, (L - QSIM.L0) / full * 100)}%">${add ? '＋' + add.toFixed(1) : ''}</i><em style="left:${cap / full * 100}%"></em></div><p class="small">加上線，一共 ${L.toFixed(1)} 微瓦。直線是搬得動的 ${Math.round(cap)}。</p>`}
-      ${o.hideBase ? `<p class="lead">${on ? '粗線 24 條，接上了。' : '現在一條線都沒接。'}</p>` : `<div class="seg" role="group" aria-label="線型">${KIND.map(([q, n]) => `<button type="button" data-q="${q}" aria-pressed="${q === st.q}" class="${q === st.q ? 'sel' : ''}">${n}<small>一條 ${q} 微瓦</small></button>`).join('')}</div>${stepper('n', '接幾條', st.n)}`}<div class="keys"><button type="button" class="key hot" data-k="on">接上</button>${o.hideBase ? '<button type="button" class="key" data-k="bare">全部拆光</button>' : ''}</div>`;
-    $$('[data-q]', el).forEach(b => b.onclick = () => { st.q = +b.dataset.q; on = false; draw(); }); wireSteps(el, (_, d) => { st.n = Math.max(0, Math.min(40, st.n + d * 2)); on = false; draw(); });
-    $$('[data-k]', el).forEach(x => x.onclick = () => { on = x.dataset.k === 'on'; draw(); const n = on ? st.n : 0, T = +QSIM.mxcT(n, st.q).toFixed(2); if (T > spec) st.over = 1; if (!n) st.bare = 1; jot(n ? `c1.w${st.q}.${n}` : 'c1.n0', n ? `${KIND.find(k => k[0] === st.q)[1]}接 ${n} 條，${T.toFixed(1)} mK` : `接 0 條，${T.toFixed(1)} mK`); o.result(st, { n, T }); }); };
-  draw(); return st; };
+/* 接線：一開始全接著。拆光才看得出原本就占了幾格 */
+B.wires = (el, o) => { const spec = 20, base = QSIM.load(0, o.q), st = { n: o.n, bare: 0 }, look = () => { st.T = +QSIM.mxcT(st.n, o.q).toFixed(2); const k = QSIM.load(st.n, o.q); if (!st.n) st.bare = 1; if (!st.n || st.n === o.n) jot('c1.' + (st.n ? 'w' : 'n') + st.n, `接 ${st.n} 捆，${st.n ? '塞' : '占'}了 ${k} 格，${st.T.toFixed(1)} mK`); };
+  const draw = () => { const k = QSIM.load(st.n, o.q); el.innerHTML = `<div class="rig">${squares(spec, st.bare ? base : 0, k - (st.bare ? base : 0))}<p class="state">${st.n ? `接了 ${st.n} 捆，塞了 ${k} 格，搬得動 ${QSIM.cells(spec)} 格。` : `一捆都沒接，占了 ${k} 格。`}</p></div>${st.bare && st.n ? '<p class="small">深色的，一捆都沒接就有了。</p>' : ''}${thermo(st.T, 40, spec)}<div class="keys"><button type="button" class="key hot" data-k="off" ${st.n ? '' : 'disabled'}>拆一捆</button><button type="button" class="key" data-k="on" ${st.n < o.n ? '' : 'disabled'}>接一捆</button></div>`;
+    $$('[data-k]', el).forEach(x => x.onclick = () => { st.n += x.dataset.k === 'on' ? 1 : -1; look(); draw(); o.result(st, {}); }); };
+  look(); draw(); return st; };
 
 /* 第二章：六塊 10 dB 放進三層。哪一層受不了，那一層就寫信；同一種信只寫一次，之後只標紅 */
 const LETTER = { chip: ['最底下', '還是吵。{n} 個。'], top: ['最底下', '樓上那塊，自己就在吵。'], mxc: ['混合室', '誰在我家生火？'], cp: ['冷板', '我這層不是廚房。'] };
