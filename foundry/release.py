@@ -85,7 +85,36 @@ def check(h: Hall, gate_result, units=None, root: Path = ROOT, allow_pending: bo
             problems.append(f'改到 {len(changed)} 題已計分的題目（例如 {changed[0]}）；要改請在決策卡或變更單寫 unfreeze')
         if gone:
             problems.append(f'{len(gone)} 題已計分的題目不見了（例如 {gone[0]}）')
+    if (root / 'halls' / h.key / 'fab').exists():
+        from . import fab_mods, fab_src
+        stale = [p.name for p, t in {**fab_src.files(h.key, root), **fab_mods.files(h.key, root)}.items() if not p.exists() or p.read_text(encoding='utf-8') != t]
+        if stale:
+            problems.append(f'Fab 的匯出檔過期（{"、".join(stale[:3])}）：先跑 foundry fab build')
     return problems
+
+
+def library_files(h: Hall, root: Path = ROOT) -> list[Path]:
+    """頁面以外、要跟著版本走的檔：案子檔、Fab 的題庫正本、學習模組，和從它們匯出給網頁的檔。"""
+    from . import cases, fab_mods, fab_src
+    d = root / 'halls' / h.key
+    out = [p for sub in ('cases', 'fab', 'modules') for p in sorted((d / sub).glob('*.yaml'))]
+    if h.key in cases.PAGE:
+        out += [root / cases.PAGE[h.key][2], d / 'graph' / 'cases.yaml']
+    if h.key in fab_src.PAGE:
+        out += [root / fab_src.PAGE[h.key] / f for f in fab_src.OUT.values()] + [root / fab_mods.PAGE[h.key]]
+    return [p for p in out if p.exists()]
+
+
+def save_library(d: Path, h: Hall, root: Path) -> dict[str, str]:
+    """把 library_files 存進版本資料夾 d，回傳 {檔案: sha256}（寫進 manifest 的 library）。"""
+    out = {}
+    for p in library_files(h, root):
+        data, rel = p.read_bytes(), p.relative_to(root).as_posix()
+        dst = d / 'library' / f'{rel}.gz'
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_bytes(gzip.compress(data))
+        out[rel] = hashlib.sha256(data).hexdigest()
+    return out
 
 
 def content_files(root: Path, pages) -> list[Path]:
@@ -120,7 +149,7 @@ def build(h: Hall, gate_result, units=None, root: Path = ROOT, note: str = '', a
     pages = {}
     for page in h.pages:
         spec = cfg['pages'][page]
-        if spec.get('kind') in ('stations', 'cases'):   # 還在內測、沒接退版：不收進正式版
+        if spec.get('kind') in ('stations', 'cases'):   # 不是單一個頁面檔：內容跟著 library 走（save_library），題目還在內測、不凍結
             continue
         src = (root / spec['file']).read_bytes()
         (d / 'pages' / f'{page}.html.gz').write_bytes(gzip.compress(src))
@@ -130,6 +159,7 @@ def build(h: Hall, gate_result, units=None, root: Path = ROOT, note: str = '', a
         'hall': h.key, 'version': version, 'date': today.isoformat(), 'note': note, 'previous': current(h, root),
         'pages': pages,
         'content': save_content(d, pages, root),
+        'library': save_library(d, h, root),
         'cards': {c.id: _sha(c.path.read_text(encoding='utf-8')) for c in h.cards.values() if c.path},
         'counts': {'cards': len(h.cards), 'segments': len(h.segments), 'items': len(h.items)},
         'gate': {lvl: dict(gate_result.count(lvl)) for lvl in ('block', 'warn', 'info')},
@@ -165,13 +195,21 @@ def rollback(h: Hall, to: str | None = None, root: Path = ROOT, reextract: bool 
         hall, file = name.split('/')
         new[root / 'halls' / hall / 'content' / file] = snapshot(f'content/{name}', sha)
 
+    gone = []
+    if 'library' in m:      # 那一版以後才加的檔要拿掉，庫才會和那一版一樣；更早的版本沒存這一塊，就不動
+        new.update({root / rel: snapshot(f'library/{rel}', sha) for rel, sha in m['library'].items()})
+        gone = [p for p in library_files(h, root) if p.relative_to(root).as_posix() not in m['library']]
+
     out = {'from': cur, 'to': target, 'pages': list(m['pages'])}
     hist_file, cur_file = _dir(h, root) / 'history.json', _dir(h, root) / 'CURRENT'
-    touched = {*new, *content_files(root, m['pages']), hist_file, cur_file}
+    touched = {*new, *gone, *content_files(root, m['pages']), hist_file, cur_file}
     old = {p: p.read_bytes() for p in touched if p.exists()}
     try:
         for p, data in new.items():
+            p.parent.mkdir(parents=True, exist_ok=True)
             p.write_bytes(data)
+        for p in gone:
+            p.unlink()
         if 'content' not in m and reextract:
             from .extract import extract_all
             out['extracted'] = extract_all(root, list(m['pages']))

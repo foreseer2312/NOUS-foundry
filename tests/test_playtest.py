@@ -68,3 +68,20 @@ def test_other_files_are_named_not_swallowed(folder):
     (folder / 'x.json').write_text('{"a": 1}', encoding='utf-8')
     (folder / 'y.json').write_text('貼到一半', encoding='utf-8')
     assert playtest.summary(folder)['bad'] == ['x.json', 'y.json']
+
+
+def test_semi_logs_carry_their_own_chapter_and_count_modules(tmp_path):
+    """半導體館：每筆紀錄帶 c；停在哪看最後進的節點；模組只算每人第一次。"""
+    def ev(node, c, kind='enter', **kw):
+        return {'t': '2026-12-28T01:00:00Z', 'node': node, 'ev': kind, 'c': c, **kw}
+    a = [ev('1-1', 'D1'), ev('1-2', 'D1'), ev('st:mat', 'mat'), ev('lp:0101', 'mat'), ev('mod:0101-EX', 'mat'), ev('mod:0101-EX', 'mat', 'mod_start', id='0101-EX'),
+         ev('mod:0101-EX', 'mat', 'mod_done', id='0101-EX', q=2, right=1), ev('mod:0101-EX', 'mat', 'mod_start', id='0101-EX'), ev('mod:0101-EX', 'mat', 'mod_done', id='0101-EX', q=2, right=2)]
+    b = [ev('1-1', 'D1'), ev('home', ''), ev('mod:0101-EX', 'mat'), ev('mod:0101-EX', 'mat', 'mod_start', id='0101-EX')]
+    for i, (e, fin) in enumerate([(a, {'D1': '2026-12-28'}), (b, {})]):
+        r = {'kind': 'nous.playlog', 'v': 1, 'hall': 'semi', 'id': f's{i}', 'at': '2026-12-28T03:00:00Z', 'days': ['2026-12-28'], 'act': 600, 'fin': fin, 'ch': {x['c']: 1 for x in e if x['c']}, 'ev': e, 'led': []}
+        (tmp_path / f's{i}.json').write_text(json.dumps(r), encoding='utf-8')
+    r = playtest.summary(tmp_path)
+    assert (r['ch']['D1']['start'], r['ch']['D1']['done'], r['ch']['D1']['stop']) == (2, 1, {'1-1': 1})
+    assert r['ch']['mat']['stop'] == {'mod:0101-EX': 2}
+    assert r['mods'] == {'0101-EX': {'start': 2, 'done': 1, 'q': 2, 'right': 1}}
+    assert any('0101-EX　2　1　1／2 題' in x for x in playtest.lines(r))

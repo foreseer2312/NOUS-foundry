@@ -100,6 +100,34 @@ def _no_extract(*a):
     raise RuntimeError('這個環境不能重抽')
 
 
+def test_release_keeps_cases_fab_and_modules_and_rollback_brings_them_back(sandbox):
+    """案子檔、Fab 題庫正本、學習模組和匯出檔跟著版本走：退版後和那一版一模一樣，之後才加的檔也拿掉。"""
+    h = load_hall('semi', sandbox)
+    m1 = release.build(h, run_hall(h), root=sandbox, allow_pending=True, today=dt.date(2027, 1, 1))
+    for f in ('halls/semi/fab/u3.yaml', 'sources/prototypes/fab_v4/st/u3.js', 'halls/semi/modules/FAB.yaml', 'sources/prototypes/fab_v4/mods.data.js',
+              'halls/semi/cases/proof.yaml', 'sources/prototypes/fab_v4/proof.data.js', 'halls/semi/graph/cases.yaml'):
+        assert f in m1['library'], f
+    mod, js, extra = sandbox / 'halls/semi/modules/FAB.yaml', sandbox / 'sources/prototypes/fab_v4/st/u3.js', sandbox / 'halls/semi/modules/STD-SEMI-9999.yaml'
+    before = mod.read_bytes(), js.read_bytes()
+    # 匯出檔和正本對不上：不能發
+    js.write_bytes(before[1] + b'// x\n')
+    with pytest.raises(RuntimeError, match='foundry fab build'):
+        release.build(h, run_hall(h), root=sandbox, allow_pending=True, today=dt.date(2027, 1, 2))
+    js.write_bytes(before[1])
+    mod.write_bytes(before[0] + b'# x\n')
+    extra.write_text('{}\n', encoding='utf-8')
+    m2 = release.build(h, run_hall(h), root=sandbox, allow_pending=True, today=dt.date(2027, 1, 2))
+    assert m2['library']['halls/semi/modules/FAB.yaml'] != m1['library']['halls/semi/modules/FAB.yaml'] and 'halls/semi/modules/STD-SEMI-9999.yaml' in m2['library']
+    release.rollback(h, root=sandbox)
+    assert (mod.read_bytes(), js.read_bytes()) == before and not extra.exists()
+    # 更早的版本沒有存這一塊：退回去時庫不動
+    mf = sandbox / 'releases/semi' / m2['version'] / 'manifest.json'
+    mf.write_text(json.dumps({k: v for k, v in json.loads(mf.read_text(encoding='utf-8')).items() if k != 'library'}), encoding='utf-8')
+    mod.write_bytes(before[0] + b'# y\n')
+    release.rollback(h, m2['version'], root=sandbox)
+    assert mod.read_bytes() == before[0] + b'# y\n'
+
+
 def test_rollback_restores_content_snapshot_without_reextract(sandbox, monkeypatch):
     h, v1, v2 = _two_versions(sandbox)
     monkeypatch.setattr('foundry.extract.extract_all', _no_extract)
