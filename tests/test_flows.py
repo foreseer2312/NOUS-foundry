@@ -1,12 +1,13 @@
 """維護流程：決策卡回覆寫回、變更單、發布與退版、重查判讀、到期。都在 repo 副本裡跑。"""
 import datetime as dt
 import json
+import shutil
 
 import pytest
 
 from foundry import changes, decide, freshness, recheck, release, triage, yamlio
 from foundry.gate import run_hall
-from foundry.model import load_hall
+from foundry.model import ROOT, load_hall
 
 
 def test_decision_reply_writes_back_and_records_time(sandbox):
@@ -74,6 +75,88 @@ def test_release_freezes_scored_items_and_rolls_back(sandbox):
     assert r == {'from': '2026.12.12-2', 'to': '2026.12.12-1', 'pages': ['quantum_v3', 'v3_opening']}
     assert src.read_bytes() == original
     assert release.current(h, sandbox) == '2026.12.12-1'
+
+
+def _tree(root):
+    """退版會動到的檔案：頁面、各館內容快照、發布紀錄。"""
+    return {p.relative_to(root).as_posix(): p.read_bytes()
+            for pat in ('sources/prototypes/*.html', 'halls/*/content/*.json', 'releases/**/*') for p in root.glob(pat) if p.is_file()}
+
+
+def _two_versions(sandbox):
+    """量子館連發兩版，第二版的頁面和內容（包括五館共用的開場頁）都改過。回傳 (館, 第一版的檔案, 第二版的檔案)。"""
+    h = load_hall('quantum', sandbox)
+    g = run_hall(h)
+    release.build(h, g, root=sandbox, allow_pending=True, today=dt.date(2026, 12, 12))
+    v1 = _tree(sandbox)
+    for f in [sandbox / f'sources/prototypes/{p}.html' for p in ('quantum_v3', 'v3_opening')] + [
+            sandbox / 'halls/quantum/content/quantum_v3.json', *sandbox.glob('halls/*/content/v3_opening.json')]:
+        f.write_bytes(f.read_bytes() + b'\n')
+    release.build(h, g, root=sandbox, allow_pending=True, today=dt.date(2026, 12, 12))
+    return h, v1, _tree(sandbox)
+
+
+def _no_extract(*a):
+    raise RuntimeError('這個環境不能重抽')
+
+
+def test_rollback_restores_content_snapshot_without_reextract(sandbox, monkeypatch):
+    h, v1, v2 = _two_versions(sandbox)
+    monkeypatch.setattr('foundry.extract.extract_all', _no_extract)
+    content = lambda t: {k: v for k, v in t.items() if not k.startswith('releases/')}
+    release.rollback(h, root=sandbox)
+    assert content(_tree(sandbox)) == content(v1)                 # 開場頁五館共用：別館的內容也要一起換回
+    release.rollback(h, '2026.12.12-2', root=sandbox)
+    assert content(_tree(sandbox)) == content(v2)
+    assert release.current(h, sandbox) == '2026.12.12-2'
+
+
+def test_failed_reextract_leaves_nothing_changed(sandbox, monkeypatch):
+    h, _, _ = _two_versions(sandbox)
+    old = sandbox / 'releases/quantum/2026.12.12-1'               # 舊版本沒有存內容快照，只能重抽
+    m = json.loads((old / 'manifest.json').read_text(encoding='utf-8'))
+    m.pop('content', None)
+    (old / 'manifest.json').write_text(json.dumps(m, ensure_ascii=False), encoding='utf-8')
+    shutil.rmtree(old / 'content', ignore_errors=True)
+    (sandbox / 'halls/robot/content/v3_opening.json').unlink()
+    before = _tree(sandbox)
+
+    def half(root, only):                                         # 抽到一半才失敗：改了一個檔、多了一個檔
+        (root / 'halls/quantum/content/quantum_v3.json').write_text('{}')
+        (root / 'halls/robot/content/v3_opening.json').write_text('{}')
+        _no_extract()
+    monkeypatch.setattr('foundry.extract.extract_all', half)
+    with pytest.raises(RuntimeError, match='不能重抽'):
+        release.rollback(h, root=sandbox)
+    assert _tree(sandbox) == before
+
+
+@pytest.mark.parametrize('bad', ['pages/v3_opening.html.gz', 'content/quantum/v3_opening.json.gz'])
+def test_broken_snapshot_leaves_nothing_changed(sandbox, bad):
+    import gzip
+    h, _, _ = _two_versions(sandbox)
+    f = sandbox / 'releases/quantum/2026.12.12-1' / bad
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_bytes(gzip.compress(b'broken'))
+    before = _tree(sandbox)
+    with pytest.raises(RuntimeError, match='快照壞了'):
+        release.rollback(h, root=sandbox)
+    assert _tree(sandbox) == before
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='沒有 node')
+@pytest.mark.parametrize('hall', ['semi', 'quantum'])
+def test_real_releases_roll_back_and_forward_without_private_files(sandbox, monkeypatch, hall):
+    """2026.12.12-1 沒有內容快照（重抽），2026.12.29-1 的頁面引用私有檔（只能用快照）：沒設 FOUNDRY_PROTO_ROOT 也要能來回。"""
+    monkeypatch.delenv('FOUNDRY_PROTO_ROOT', raising=False)
+    shutil.copytree(ROOT / 'releases', sandbox / 'releases')
+    h = load_hall(hall, sandbox)
+    for v in ('2026.12.12-1', '2026.12.29-1'):
+        release.rollback(h, v, root=sandbox)
+        assert release.current(h, sandbox) == v
+        for page, info in release.manifest(h, v, sandbox)['pages'].items():
+            files = list(sandbox.glob(f'halls/*/content/{page}.json'))
+            assert files and {json.loads(f.read_text(encoding='utf-8'))['sha256'] for f in files} == {info['sha256']}
 
 
 def test_recheck_packets_and_judgement(halls, gate_results):

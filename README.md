@@ -39,7 +39,7 @@ pytest -q                         # 回歸測試、注入錯誤測試、內容�
 | 更新維護 | 10 依賴追蹤 | 明示連結（卡片 `used_in`）＋參數組連結＋數字反查 | `foundry impact <卡號>`、`foundry/deps.py` |
 | | 11 定期更新 | 依保存期限（長 36／中 12／短 3 個月）排到期清單；短期卡只查最近一季並連對手一起查；每月查 arXiv、自動開待辦 | `foundry due`、`.github/workflows/monthly.yml`、`hall.yaml` 的 `watch`、`arxiv` |
 | | 12 錯誤回流 | 錯一次，多一條檢查：每個錯誤留「錯的／改好的」寫法，自動變成測試；卡片的禁用寫法全館生效 | `rules/regressions.yaml`、`tests/test_regressions.py`、卡片 `forbidden` |
-| | 13 發布與退版 | 發布檢查全過；已計分的題目凍結（改到要明寫 unfreeze）；每版存頁面快照，一鍵退回上一版 | `foundry release`、`foundry rollback`、`releases/` |
+| | 13 發布與退版 | 發布檢查全過；已計分的題目凍結（改到要明寫 unfreeze）；每版存頁面和內容快照，一鍵退回上一版（整個成功或什麼都不動） | `foundry release`、`foundry rollback`、`releases/` |
 
 ## 專家作答頁：判準卡與裁決卡
 

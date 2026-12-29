@@ -21,6 +21,15 @@
    "artifact": "cf489065-a195-4ca7-babb-47555911b543#index.html"
   }
  },
+ "content": {
+  "ai/v3_opening.json": "a6ba139e1b0296e11f3eb68eec53880661b9e7ba5881401abd7711af0b946475",
+  "quantum/v3_opening.json": "a10f4306b44428a90ae5cf2668d19513ff9c53ac1a1231ac476a143d71a854bf",
+  "robot/v3_opening.json": "0abf79ecc3fab9641b2a57ceb7c16af8c25c29d43d4a6466e7ae9f00cb14d400",
+  "semi/semi_v2.json": "09e5324c28a4934554ff54a3e11e3c9253889a72ed5946feb8947f033346e3d7",
+  "semi/semi_v3.json": "e3d2c50c563557cfb1a08943b286f2fbcde1e4551d4c9f4f3c6c1b6749dfe6f6",
+  "semi/v3_opening.json": "708e333fd310e6e18c203539d632e5cea41ffd2645d5337166c7b4a10a89b199",
+  "space/v3_opening.json": "e64d1ea3082b27aa07838fd7c6fb1ddd6339f4a23781ddf1f97d7598207636b6"
+ },
  "cards": {
   "F-SEMI-0001": "acc7049b7f51f813",
   "F-SEMI-0002": "2e6b7877ccded785",

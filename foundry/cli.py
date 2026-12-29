@@ -365,7 +365,7 @@ def cmd_rollback(args):
     from . import release
     h = load_hall(args.hall)
     r = release.rollback(h, args.to)
-    print(f'{h.name}：{r["from"]} → {r["to"]}，頁面 {"、".join(r["pages"])} 已換回並重抽')
+    print(f'{h.name}：{r["from"]} → {r["to"]}，頁面 {"、".join(r["pages"])} 已換回，內容{"重抽" if "extracted" in r else "用快照還原"}')
 
 
 def cmd_report(args):

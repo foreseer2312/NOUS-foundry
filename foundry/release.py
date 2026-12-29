@@ -1,10 +1,11 @@
 """發布與退版：
 
 - 發布前必須關卡全過（沒有 block），也沒有還在等的決策卡蓋到要發布的內容（可用 --allow-pending 放行，會記在版本裡）。
-- 每版存一份頁面原始檔快照（gzip）、內容雜湊、事實卡雜湊與分流統計，放在 releases/<館>/<版本>/。
+- 每版存一份頁面原始檔快照和內容快照（gzip）、內容雜湊、事實卡雜湊與分流統計，放在 releases/<館>/<版本>/。
 - 凍結已計分的題目：隔天驗收題（proof）一旦發布，題幹、選項、答案的雜湊就記下來；
   之後的版本如果改到它，要有決策卡或變更單寫明 unfreeze，否則不能發布（學生的分數會失去意義）。
-- 一鍵退版：foundry rollback <館> 把頁面換回上一版的快照、重抽內容、CURRENT 指回去。
+- 一鍵退版：foundry rollback <館> 把頁面和內容換回上一版的快照、CURRENT 指回去；
+  2026.12.12-1 沒有存內容快照，退回去時重抽。中途失敗就全部還原，不留換到一半的狀態。
 """
 from __future__ import annotations
 
@@ -87,6 +88,23 @@ def check(h: Hall, gate_result, units=None, root: Path = ROOT, allow_pending: bo
     return problems
 
 
+def content_files(root: Path, pages) -> list[Path]:
+    """這幾頁在各館的內容快照。開場頁五館共用，所以不能只看自己這一館。"""
+    return sorted(p for page in pages for p in (root / 'halls').glob(f'*/content/{page}.json'))
+
+
+def save_content(d: Path, pages, root: Path) -> dict[str, str]:
+    """把內容快照存進版本資料夾 d，回傳 {檔案: sha256}（寫進 manifest 的 content）。"""
+    out = {}
+    for p in content_files(root, pages):
+        data, name = p.read_bytes(), f'{p.parent.parent.name}/{p.name}'
+        dst = d / 'content' / f'{name}.gz'
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_bytes(gzip.compress(data))
+        out[name] = hashlib.sha256(data).hexdigest()
+    return out
+
+
 def build(h: Hall, gate_result, units=None, root: Path = ROOT, note: str = '', allow_pending: bool = False,
           today: dt.date | None = None) -> dict:
     problems = check(h, gate_result, units, root, allow_pending)
@@ -111,6 +129,7 @@ def build(h: Hall, gate_result, units=None, root: Path = ROOT, note: str = '', a
     m = {
         'hall': h.key, 'version': version, 'date': today.isoformat(), 'note': note, 'previous': current(h, root),
         'pages': pages,
+        'content': save_content(d, pages, root),
         'cards': {c.id: _sha(c.path.read_text(encoding='utf-8')) for c in h.cards.values() if c.path},
         'counts': {'cards': len(h.cards), 'segments': len(h.segments), 'items': len(h.items)},
         'gate': {lvl: dict(gate_result.count(lvl)) for lvl in ('block', 'warn', 'info')},
@@ -126,7 +145,8 @@ def build(h: Hall, gate_result, units=None, root: Path = ROOT, note: str = '', a
 
 
 def rollback(h: Hall, to: str | None = None, root: Path = ROOT, reextract: bool = True) -> dict:
-    """一鍵退版：頁面換回指定版本（預設上一版）的快照，重抽內容，CURRENT 指回去。"""
+    """一鍵退版：頁面和內容換回指定版本（預設上一版）的快照，CURRENT 指回去。沒存內容快照的舊版本改用重抽。
+    整個成功，或什麼都不動：快照先全部讀出來核對，才開始寫；寫到一半或重抽失敗，就還原成原來的樣子。"""
     cur = current(h, root)
     if not cur:
         raise RuntimeError(f'{h.name} 還沒有發布過')
@@ -134,17 +154,35 @@ def rollback(h: Hall, to: str | None = None, root: Path = ROOT, reextract: bool 
     if not target:
         raise RuntimeError(f'{cur} 是第一版，沒有上一版可以退')
     m = manifest(h, target, root)
-    for page, info in m['pages'].items():
-        data = gzip.decompress((_dir(h, root) / target / 'pages' / f'{page}.html.gz').read_bytes())
-        if hashlib.sha256(data).hexdigest() != info['sha256']:
-            raise RuntimeError(f'{target} 的 {page} 快照壞了（雜湊對不上）')
-        (root / info['file']).write_bytes(data)
+
+    def snapshot(name: str, sha: str) -> bytes:
+        data = gzip.decompress((_dir(h, root) / target / f'{name}.gz').read_bytes())
+        if hashlib.sha256(data).hexdigest() != sha:
+            raise RuntimeError(f'{target} 的 {name} 快照壞了（雜湊對不上）')
+        return data
+    new = {root / info['file']: snapshot(f'pages/{page}.html', info['sha256']) for page, info in m['pages'].items()}
+    for name, sha in m.get('content', {}).items():
+        hall, file = name.split('/')
+        new[root / 'halls' / hall / 'content' / file] = snapshot(f'content/{name}', sha)
+
     out = {'from': cur, 'to': target, 'pages': list(m['pages'])}
-    if reextract:
-        from .extract import extract_all
-        out['extracted'] = extract_all(root, list(m['pages']))
-    hist = history(h, root)
-    hist.append({'version': target, 'date': dt.date.today().isoformat(), 'note': f'從 {cur} 退回', 'action': 'rollback'})
-    (_dir(h, root) / 'history.json').write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding='utf-8')
-    (_dir(h, root) / 'CURRENT').write_text(target + '\n')
+    hist_file, cur_file = _dir(h, root) / 'history.json', _dir(h, root) / 'CURRENT'
+    touched = {*new, *content_files(root, m['pages']), hist_file, cur_file}
+    old = {p: p.read_bytes() for p in touched if p.exists()}
+    try:
+        for p, data in new.items():
+            p.write_bytes(data)
+        if 'content' not in m and reextract:
+            from .extract import extract_all
+            out['extracted'] = extract_all(root, list(m['pages']))
+        hist = history(h, root)
+        hist.append({'version': target, 'date': dt.date.today().isoformat(), 'note': f'從 {cur} 退回', 'action': 'rollback'})
+        hist_file.write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding='utf-8')
+        cur_file.write_text(target + '\n')
+    except BaseException:   # 按 Ctrl-C 中斷也要還原
+        for p in {*touched, *content_files(root, m['pages'])} - set(old):
+            p.unlink(missing_ok=True)
+        for p, data in old.items():
+            p.write_bytes(data)
+        raise
     return out

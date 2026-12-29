@@ -16,6 +16,14 @@
    "artifact": "cf489065-a195-4ca7-babb-47555911b543#index.html"
   }
  },
+ "content": {
+  "ai/v3_opening.json": "a6ba139e1b0296e11f3eb68eec53880661b9e7ba5881401abd7711af0b946475",
+  "quantum/quantum_v3.json": "a7ddd9853848723052aed52f39f1c5ae9df5a0820ffc199b3c3d992e11f0837c",
+  "quantum/v3_opening.json": "a10f4306b44428a90ae5cf2668d19513ff9c53ac1a1231ac476a143d71a854bf",
+  "robot/v3_opening.json": "0abf79ecc3fab9641b2a57ceb7c16af8c25c29d43d4a6466e7ae9f00cb14d400",
+  "semi/v3_opening.json": "708e333fd310e6e18c203539d632e5cea41ffd2645d5337166c7b4a10a89b199",
+  "space/v3_opening.json": "e64d1ea3082b27aa07838fd7c6fb1ddd6339f4a23781ddf1f97d7598207636b6"
+ },
  "cards": {
   "F-QC-0001": "5881552c074fb984",
   "F-QC-0002": "fb02e059653db6f0",
