@@ -72,7 +72,7 @@ body:
         unit: ohm
         positive: true
         label: 片電阻（Ω/□）
-    premise: 遷移率固定用 1,200 cm²/(V·s)（頁面的教學值；濃度很高時實際會變小），每個磷都放出一個能導電的電子
+    premise: 遷移率固定用 1,200 cm²/(V·s)（教學值；濃度很高時實際會變小），每個磷都放出一個能導電的電子
   tasks:
   - predict:
       ask: 把劑量調成兩倍、厚度不動，片電阻會？

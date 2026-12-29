@@ -668,6 +668,10 @@ def cmd_module(args):
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(M.export_js(hall, commit=commit), encoding='utf-8')
         print(f'學習模組匯出：{out}（{out.stat().st_size} bytes，commit {commit}）')
+    elif args.action == 'fab':
+        from . import fab_mods
+        for p in fab_mods.build(hall):
+            print(f'給 Fab 半導體館的學習模組：{p}（{p.stat().st_size} bytes）')
     elif args.action == 'balance':
         print(f'打散正解位置：{M.dumps(M.balance(hall))}')
         print(M.dumps(M.positions(hall)))
@@ -719,7 +723,7 @@ def main(argv=None):
     s.add_argument('--internal', action='store_true', help='panel：意見不一的卡寫成內部裁決批次')
     s.add_argument('-v', '--verbose', action='store_true'); s.set_defaults(fn=cmd_graph)
     s = sub.add_parser('module', help='學習模組：七型的形式規範檢查、覆蓋、盲解包與比對、帳本')
-    s.add_argument('action', choices=['check', 'coverage', 'solve', 'ledger', 'balance', 'export']); s.add_argument('hall')
+    s.add_argument('action', choices=['check', 'coverage', 'solve', 'ledger', 'balance', 'export', 'fab']); s.add_argument('hall')
     s.add_argument('--file', help='solve：盲解答案 JSON'); s.add_argument('--out'); s.add_argument('--json')
     s.add_argument('--only', help='solve：只取這些學習點四碼，逗號分隔（例 0101,0102）')
     s.add_argument('-v', '--verbose', action='store_true'); s.set_defaults(fn=cmd_module)

@@ -369,6 +369,13 @@ python -m foundry module solve semi --file answers.json   # 對答案：一致�
   T4 提醒：u5 的 passive 占比低 m 52%、高 m 19%，曲線要 70%、40%（中 m 在容許範圍內）。照 `toolbox.passive_pct` 各型的參考比例算，低 m 也只到約 57%，兩組數字本身對不起來，等決定曲線或內容哪一邊要動。
   快照沒擷取到「修得正」（`u5.fix`）和「牆」（`u5.frontier.q`），補擷取後再標。
 - **匯出給原型**：`python -m foundry module export semi` 把整館模組寫成 `dist/modules/semi.js`（`window.NOUS_MODS`）；實驗操作附上預先算好的結果表（`_lab`），解題附上答案（`_answer`），原型不用自己算式子。
+- **接進 Fab 半導體館（12-29）**：`python -m foundry module fab semi` 把 59 個模組轉成 V4 本來就有的元件（題目、逐句看、逐站看線索、先猜再拉滑桿、自己寫自己對），
+  只留學生看得到的欄位，寫成 `sources/prototypes/fab_v4/mods.data.js`（不要手改；`tests/test_fab_mods.py` 會比對和正本同步）。播放器在 `st/mods.js`。
+  - 包裝寫在 `halls/semi/modules/FAB.yaml`：清單上的名字、誰來找你、進場前一句、做完一句（各 25 字內）、正本沒寫的題後說明、實驗每一題動手前的狀態與挑戰目標。作答畫面不放劇情。
+  - 出現的地方：學完一段的停點（一件）、站首頁「同事找你幫忙」（那一站學過的全部）。最後那題沒做對的先給講解、實驗、走一圈；做對的先給要自己判斷的。
+  - 紀錄一律是練習（`prac`、`demo`），不進程度、不發證明；可以拿證明時那一段的模組先收起來，免得隔天的證明又要重新等。
+  - 實驗的算式轉成 JS 放在同一個檔，測試在每個操作點和帶單位的正本比對；挑戰目標一開始不能已經過關、滑桿拉得到。
+  - 畫面走查：`node tests/semi/mods.e2e.js`（要 Playwright，不在 CI）。59 件在易、中、難各走兩次（照做、先答錯），看卡住、橫向超出、程度有沒有被改到。
 
 ## Fab V4 工作站：登記、必過檢查、盲答（2026-12-22）
 
