@@ -1,5 +1,6 @@
 """維護流程：決策卡回覆寫回、變更單、發布與退版、重查判讀、到期。都在 repo 副本裡跑。"""
 import datetime as dt
+import hashlib
 import json
 import shutil
 
@@ -185,6 +186,12 @@ def test_real_releases_roll_back_and_forward_without_private_files(sandbox, monk
         for page, info in release.manifest(h, v, sandbox)['pages'].items():
             files = list(sandbox.glob(f'halls/*/content/{page}.json'))
             assert files and {json.loads(f.read_text(encoding='utf-8'))['sha256'] for f in files} == {info['sha256']}
+    # 回到最新的一版：案子檔、Fab 題庫、學習模組和匯出檔，每個都和那一版存的一樣
+    last = release.current(load_hall(hall), ROOT)
+    release.rollback(h, last, root=sandbox)
+    lib = release.manifest(h, last, sandbox)['library']
+    assert lib and all(hashlib.sha256((sandbox / f).read_bytes()).hexdigest() == sha for f, sha in lib.items())
+    assert {p.relative_to(sandbox).as_posix() for p in release.library_files(h, sandbox)} == set(lib)
 
 
 def test_recheck_packets_and_judgement(halls, gate_results):
