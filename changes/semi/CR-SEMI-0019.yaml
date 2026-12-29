@@ -1,0 +1,70 @@
+id: CR-SEMI-0019
+hall: semi
+page: semi_v3
+status: applied
+opened: '2026-12-29'
+reason: 補登記：12-18 半導體館全面更新時改了 11 題已計分的驗收題，當時直接同步頁面，沒有開變更單，發布檢查因此擋下。這張單不改內容，只逐題寫明改了什麼並解凍。原型還在內測，沒有真人作答紀錄，分數不受影響
+source: 頁面同步 SG-5～SG-24；其中驗收 C 兩題依判準 graph-013/g1
+cards: []
+edits: []
+tier: internal
+applied: '2026-12-18'
+commits: [402aaff, 31af5af]
+# 理由取自改題前後的差異、題目說明和 graph-013/g1。SG-5～SG-16 當時的逐條紀錄不在這個 repo。
+items:
+- path: u1.proof[0].items.C
+  kind: 換情境
+  change: 手錶題從「不求快、選降電壓」改成「即時算心率、不能變慢，選時脈閘控」
+  why: 降電壓和降時脈都要付出變慢的代價，時脈閘控只關掉白做的切換；要懂三招各自的代價才選得出來
+- path: u3.proof[0].items.C
+  kind: 改用詞
+  change: 選項的「臨界電壓調高／調低」改成「堤防墊高／壓低」，正解不變
+  why: 用詞和頁面講解一致
+- path: u3.proof[1].items.A
+  kind: 換問法
+  change: 從「0.4 V 為什麼比較慢」改成「電壓降到 0.4 V，每 10 倍電流要多少 mV 這道牆會不會變」
+  why: 直接考「牆由溫度決定，和工作電壓無關」
+- path: u4.proof[1].items.A
+  kind: 補條件
+  change: 題幹加上「正射」，光罩上的週期改成要印的線週期，正解不變
+  why: 最小週期 λ ／ NA 只在正射時成立，斜射可以更細
+- path: u4.proof[1].items.B
+  kind: 補條件
+  change: 題幹加上「正射時」，正解 310 nm 不變
+  why: 同上
+- path: u4.proof[1].items.D
+  kind: 補條件
+  change: 第一句加上「正射」，站不住腳的那一句不變
+  why: 同上；少了條件，第一句也可能被認為站不住腳
+- path: u5.proof[0].items.B
+  kind: 答案微調
+  change: 正解 1.0404 改成 1.0417 Ω·cm（差約 0.1%）
+  why: 重算改用題目給的 q = 1.6 × 10⁻¹⁹ C，原本用 1.602
+- path: u5.proof[0].items.C
+  kind: 換情境
+  change: 片電阻偏低的四批留下佈植機和曝光機兩個候選站，正解從退火爐改成佈植機
+  why: 舊題只靠共同點比對就答得出，沒學過也會（graph-013/g1）
+- path: u5.proof[0].items.D
+  kind: 補條件
+  change: 錯句加上「濃度不變時」，站不住腳的那一句不變
+  why: 劑量不變時，層越厚濃度越低，片電阻大致不變；要先講明哪個量固定
+- path: u5.proof[1].items.B
+  kind: 答案微調
+  change: 正解 0.2601 改成 0.2604 Ω·cm（差約 0.1%）
+  why: 同 u5.proof[0].items.B
+- path: u5.proof[1].items.C
+  kind: 換情境
+  change: 片電阻偏高的三批留下佈植機和退火爐兩個候選站，正解從量測機改成退火爐
+  why: 同 u5.proof[0].items.C
+unfreeze:
+- semi_v3:u1.proof[0].items.C
+- semi_v3:u3.proof[0].items.C
+- semi_v3:u3.proof[1].items.A
+- semi_v3:u4.proof[1].items.A
+- semi_v3:u4.proof[1].items.B
+- semi_v3:u4.proof[1].items.D
+- semi_v3:u5.proof[0].items.B
+- semi_v3:u5.proof[0].items.C
+- semi_v3:u5.proof[0].items.D
+- semi_v3:u5.proof[1].items.B
+- semi_v3:u5.proof[1].items.C
