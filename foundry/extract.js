@@ -46,9 +46,14 @@
     if (Array.isArray(v)) { v.forEach((x, i) => walk(x, `${path}[${i}]`, P, depth + 1)); return; }
     if (typeof v === 'object') {
       item(v, path, P);
+      // 講解裡 k(鍵, 字) 對到同一段題目的鍵：作答前畫面是空格。seen 記學生作答前看到的字，審查照這個看
+      const holes = Array.isArray(v.gaps) ? v.gaps.map(g => g && g.key).filter(Boolean) : [], raw = holes.length ? (typeof v.t === 'function' ? call(v.t, P, `${path}.t`) : v.t) : null;
+      const seen = typeof raw === 'string' ? strip(raw.replace(/<span class="k" data-k="([^"]+)">([\s\S]*?)<\/span>/g, (m, key) => holes.includes(key) ? '⬚' : m)) : null;
       for (const k of Object.keys(v)) {
         if (['params', 'img', 'caseImg', 'lg', 'vis', 'preview', 'key', 'tg', 'type', 'lv', 'a', 'ans', 'bad', 'sets', 'vars', 'n', 'id', 'face', 'P'].includes(k)) continue;
         walk(v[k], path ? `${path}.${k}` : k, P, depth + 1);
+        const last = out.segments[out.segments.length - 1];
+        if (k === 't' && seen && last && last.path === `${path}.t` && seen !== last.text) last.seen = seen;
       }
     }
   }

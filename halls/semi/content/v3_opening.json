@@ -2,7 +2,7 @@
  "page": "v3_opening",
  "source": "sources/prototypes/v3_opening.html",
  "artifact": "cf489065-a195-4ca7-babb-47555911b543#index.html",
- "sha256": "2cde0f0ceedff986ab5bc55d92a147ba1568b7c185af78eafdabcb6e936afe15",
+ "sha256": "0910a89d4d22dc7d6889e3c761f317aed87982ea5daaad7b5845e758fcc599ec",
  "counts": {
   "segments": 96,
   "items": 18
@@ -306,7 +306,7 @@
   {
    "path": "g22.o[2]",
    "hall": "semi",
-   "text": "鐵"
+   "text": "鋁"
   },
   {
    "path": "g23.title",
@@ -624,7 +624,7 @@
    "options": [
     "金",
     "銅",
-    "鐵"
+    "鋁"
    ],
    "answer": 1,
    "why": "1997 年，IBM 率先用銅取代鋁：銅的電阻比鋁低約四成，訊號跑得更快。",

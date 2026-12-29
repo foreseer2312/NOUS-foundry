@@ -1,0 +1,21 @@
+id: RF-2026-12-29-LQ-I1-overturn
+to:
+- A2
+- A6
+trigger: R4
+why: A3 判不合格 12 件，被推翻 11 件：標準寫得讓 A3 誤讀，或判準太嚴
+criterion: LQ-I1 每個互動都要他想
+standard: '0.3'
+status: done
+at: '2026-12-29'
+ask: 請決定：改寫判準／拆成兩條／新增標準／維持並寫明例外。改完更新 rules/learning_quality.yaml（判準改變換小版號），把這張單的 status 改成 done，並寫下改了什麼。
+doubts: []
+doubts_ids: []
+done:
+  at: '2026-12-29'
+  by:
+  - A2
+  - A6
+  standard: '0.3'
+  decision: 維持判準，修審查工具
+  what: 條文不用改。誤判的原因在審查包：講解裡挖空的字（學生答完才填上）也照原文印出來，A3 以為答案寫在上一行。抽內容時多記一份作答前看到的字，審查包改用它，提示詞說明空格的意思

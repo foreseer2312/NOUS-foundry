@@ -53,7 +53,6 @@ measure:
 misconceptions:
 - id: M1
   text: 抽真空是為了機台或搬運（晶圓變輕、機台安靜省電），和製程結果無關。
-  seen_in: u6.see[0].gaps[0].opts[1]
 - id: M2
   text: 漏進一點空氣，只是幫浦要多抽一點、多耗電，製程結果不受影響。
   seen_in: u6.proof[1].items.A.opts[1]

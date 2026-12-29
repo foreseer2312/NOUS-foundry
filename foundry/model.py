@@ -94,6 +94,7 @@ class Segment:
     text: str
     page: str
     hall: str
+    seen: str = ''      # 作答前學生看到的字（挖空處是 ⬚）；沒有挖空就是空字串
 
     @property
     def unit(self) -> str:
@@ -179,7 +180,7 @@ def load_hall(key: str, root: Path = ROOT) -> Hall:
         d = json.loads(p.read_text(encoding='utf-8'))
         page = d['page']
         h.pages[page] = {k: v for k, v in d.items() if k not in ('segments', 'items', 'params')}
-        h.segments += [Segment(s['path'], s['text'], page, key) for s in d['segments']]
+        h.segments += [Segment(s['path'], s['text'], page, key, s.get('seen', '')) for s in d['segments']]
         h.items += [Item(i['path'], i.get('type', ''), i.get('stem', ''), i.get('options', []), i.get('answer'),
                          page, key, i.get('unit', ''), i.get('why', ''), bool(i.get('sci')), i.get('tol'), i.get('more') or {}) for i in d['items']]
         h.params += [dict(p, page=page) for p in d.get('params', [])]

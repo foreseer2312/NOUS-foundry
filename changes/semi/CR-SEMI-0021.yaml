@@ -1,0 +1,16 @@
+id: CR-SEMI-0021
+hall: semi
+page: v3_opening
+status: applied
+opened: '2026-12-29'
+reason: 每日一猜 g22：湊數的「鐵」換成「鋁」，正是銅取代掉的那一種
+source: A6、A7 主導的品質問題處理（2026-12-29）；逐條對照見 quality/*/findings.yaml
+cards:
+- F-SEMI-0012
+edits:
+- old: '現在多半用什麼金屬？'', o: [''金'', ''銅'', ''鐵''], a: 1'
+  new: '現在多半用什麼金屬？'', o: [''金'', ''銅'', ''鋁''], a: 1'
+tier: internal
+applied: '2026-12-29'
+sha_before: 2cde0f0ceedf
+sha_after: 9a54bbb40b36

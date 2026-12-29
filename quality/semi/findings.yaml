@@ -19,7 +19,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-13'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-SEMI-0020
 - id: 95a8ad4e56
   criterion: LQ-I5
   where: semi_v3:u0.guess
@@ -30,7 +35,12 @@
   agree: 2/2
   standard: '0.3'
   at: '2026-12-13'
-  status: open
+  status: rejected
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: LQ-I5 的合格條文只管缺口型開場；講解前先猜維持選擇題，不在這一條
+  refined: RF-2026-12-29-LQ-I5-overturn
 - id: 680771131d
   criterion: LQ-H1
   where: semi_v3:u0.num[0].gaps[0]
@@ -68,7 +78,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-13'
-  status: open
+  status: rejected
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 頁面上這些數字是挖空，學生答完下面那一題才會填上；審查包當時把挖空的字也印出來，A3 看不出來。審查包已改成照作答前的畫面寫
+  refined: RF-2026-12-29-LQ-I1-overturn
 - id: b16357fd6b
   criterion: LQ-H1
   where: semi_v3:u0.num[1].gaps[0]
@@ -95,7 +110,12 @@
   agree: 2/2
   standard: '0.3'
   at: '2026-12-13'
-  status: open
+  status: rejected
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 頁面上這些數字是挖空，學生答完下面那一題才會填上；審查包當時把挖空的字也印出來，A3 看不出來。審查包已改成照作答前的畫面寫
+  refined: RF-2026-12-29-LQ-I1-overturn
 - id: 5d3c14770b
   criterion: LQ-Q3
   where: semi_v3:u0.proof[0].items.A
@@ -188,7 +208,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 審查當時沒有說明；現在每一格都有說明（重抽後逐題核對，兩館進階延伸沒有一題缺說明）
+  fixed_by: 頁面先前的更新
 - id: 0db0261ba5
   criterion: LQ-Q6
   where: semi_v3:u1.frontier.steps[1].gaps[0]
@@ -221,7 +246,11 @@
   agree: 2/2
   standard: '0.3'
   at: '2026-12-13'
-  status: open
+  status: rejected
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 頁面上這些數字是挖空，學生答完下面那一題才會填上；審查包當時把挖空的字也印出來，A3 看不出來。審查包已改成照作答前的畫面寫
 - id: 27020a2291
   criterion: LQ-T1
   where: semi_v3:u1.frontier.steps[3].t
@@ -232,7 +261,11 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: rejected
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 對照表和兩輸入的例子是算三輸入要用的工具，三輸入的兩個答案是挖空；講完馬上有兩題讓學生用。不拆段
 - id: 4b9117c743
   criterion: LQ-I5
   where: semi_v3:u1.guess
@@ -276,7 +309,11 @@
   agree: 2/2
   standard: '0.3'
   at: '2026-12-13'
-  status: open
+  status: rejected
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 頁面上這些數字是挖空，學生答完下面那一題才會填上；審查包當時把挖空的字也印出來，A3 看不出來。審查包已改成照作答前的畫面寫
 - id: dce60e0fd3
   criterion: LQ-Q5
   where: semi_v3:u1.num[1].gaps[0]
@@ -303,7 +340,11 @@
   agree: 2/2
   standard: '0.3'
   at: '2026-12-13'
-  status: open
+  status: rejected
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 頁面上這些數字是挖空，學生答完下面那一題才會填上；審查包當時把挖空的字也印出來，A3 看不出來。審查包已改成照作答前的畫面寫
 - id: 27ce853009
   criterion: LQ-Q4
   where: semi_v3:u1.proof[0].items.C
@@ -380,7 +421,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 審查當時沒有說明；現在每一格都有說明（重抽後逐題核對，兩館進階延伸沒有一題缺說明）
+  fixed_by: 頁面先前的更新
 - id: 90bb0ad767
   criterion: LQ-H1
   where: semi_v3:u2.frontier.steps[1].gaps[0]
@@ -451,7 +497,12 @@
   agree: 2/2
   standard: '0.3'
   at: '2026-12-13'
-  status: open
+  status: rejected
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 頁面上這些數字是挖空，學生答完下面那一題才會填上；審查包當時把挖空的字也印出來，A3 看不出來。審查包已改成照作答前的畫面寫
+  refined: RF-2026-12-29-LQ-I1-overturn
 - id: 95ec968130
   criterion: LQ-T1
   where: semi_v3:u2.frontier.steps[3].t
@@ -473,7 +524,12 @@
   agree: 2/2
   standard: '0.3'
   at: '2026-12-13'
-  status: open
+  status: rejected
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: LQ-I5 的合格條文只管缺口型開場；講解前先猜維持選擇題，不在這一條
+  refined: RF-2026-12-29-LQ-I5-overturn
 - id: a70eee6e21
   criterion: LQ-Q3
   where: semi_v3:u2.num[0].gaps[0]
@@ -506,7 +562,12 @@
   agree: 2/2
   standard: '0.3'
   at: '2026-12-13'
-  status: open
+  status: rejected
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 頁面上這些數字是挖空，學生答完下面那一題才會填上；審查包當時把挖空的字也印出來，A3 看不出來。審查包已改成照作答前的畫面寫
+  refined: RF-2026-12-29-LQ-I1-overturn
 - id: 4939ad29ed
   criterion: LQ-Q4
   where: semi_v3:u2.num[0].t 與 u2.num[0].gaps[1]、u2.num[1].t 與 u2.num[1].gaps[0]
@@ -539,7 +600,12 @@
   agree: 2/2
   standard: '0.3'
   at: '2026-12-13'
-  status: open
+  status: rejected
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 頁面上這些數字是挖空，學生答完下面那一題才會填上；審查包當時把挖空的字也印出來，A3 看不出來。審查包已改成照作答前的畫面寫
+  refined: RF-2026-12-29-LQ-I1-overturn
 - id: ddddc3b35e
   criterion: LQ-Q4
   where: semi_v3:u3.dec.gaps[0]
@@ -599,7 +665,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 審查當時沒有說明；現在每一格都有說明（重抽後逐題核對，兩館進階延伸沒有一題缺說明）
+  fixed_by: 頁面先前的更新
 - id: 3f95300868
   criterion: LQ-Q5
   where: semi_v3:u3.frontier.steps[1].gaps[1]
@@ -676,7 +747,12 @@
   agree: 2/2
   standard: '0.3'
   at: '2026-12-13'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-SEMI-0020
 - id: 72d2c9a0a5
   criterion: LQ-Q4
   where: semi_v3:u3.frontier.steps[3].gaps[0]
@@ -874,7 +950,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-SEMI-0020
 - id: 80d130e4ee
   criterion: LQ-Q6
   where: semi_v3:u4.frontier.steps[0].gaps[0] 等題目說明
@@ -885,7 +966,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 審查當時沒有說明；現在每一格都有說明（重抽後逐題核對，兩館進階延伸沒有一題缺說明）
+  fixed_by: 頁面先前的更新
 - id: 5ff21113d9
   criterion: LQ-Q4
   where: semi_v3:u4.frontier.steps[1].gaps[1]
@@ -995,7 +1081,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-SEMI-0020
 - id: f408b4536c
   criterion: LQ-H1
   where: semi_v3:u5.frontier.steps[0].gaps[0]
@@ -1077,7 +1168,12 @@
   agree: 2/2
   standard: '0.3'
   at: '2026-12-13'
-  status: open
+  status: rejected
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: LQ-I5 的合格條文只管缺口型開場；講解前先猜維持選擇題，不在這一條
+  refined: RF-2026-12-29-LQ-I5-overturn
 - id: c7e3d73b8c
   criterion: LQ-I1
   where: semi_v3:u5.num[0].t
@@ -1121,7 +1217,12 @@
   agree: 2/2
   standard: '0.3'
   at: '2026-12-13'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-SEMI-0020
 - id: 7a3c4233c8
   criterion: LQ-T2
   where: semi_v3:u6.dec.after
@@ -1143,7 +1244,12 @@
   agree: 2/2
   standard: '0.3'
   at: '2026-12-13'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-SEMI-0020
 - id: ccfef9873a
   criterion: LQ-I2
   where: semi_v3:u6.dec.gaps[0]
@@ -1297,7 +1403,12 @@
   agree: 2/2
   standard: '0.3'
   at: '2026-12-13'
-  status: open
+  status: rejected
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: LQ-I5 的合格條文只管缺口型開場；講解前先猜維持選擇題，不在這一條
+  refined: RF-2026-12-29-LQ-I5-overturn
 - id: '3599158310'
   criterion: LQ-I1
   where: semi_v3:u6.num[0].t
@@ -1341,7 +1452,12 @@
   agree: 2/2
   standard: '0.3'
   at: '2026-12-13'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-SEMI-0020
 - id: 161d16952d
   criterion: LQ-H1
   where: semi_v3:u6.num[1].gaps[0].hint.s
@@ -1396,7 +1512,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-SEMI-0020
 - id: ac80852ab0
   criterion: LQ-Q3
   where: semi_v3:u6.see[0].gaps[0]
@@ -1407,7 +1528,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-SEMI-0020
 - id: 62b4d383df
   criterion: LQ-Q3
   where: semi_v3:u7.dec.gaps[0]
@@ -1484,7 +1610,12 @@
   agree: 2/2
   standard: '0.3'
   at: '2026-12-13'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-SEMI-0020
 - id: 72c134d925
   criterion: LQ-T1
   where: semi_v3:u7.num[0].t
@@ -1506,7 +1637,12 @@
   agree: 2/2
   standard: '0.3'
   at: '2026-12-13'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-SEMI-0020
 - id: 2817909d96
   criterion: LQ-U3
   where: semi_v3:u7.num[0].t
@@ -1528,7 +1664,12 @@
   agree: 2/2
   standard: '0.3'
   at: '2026-12-13'
-  status: open
+  status: rejected
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 頁面上這些數字是挖空，學生答完下面那一題才會填上；審查包當時把挖空的字也印出來，A3 看不出來。審查包已改成照作答前的畫面寫
+  refined: RF-2026-12-29-LQ-I1-overturn
 - id: 234a577605
   criterion: LQ-I1
   where: semi_v3:u7.num[1].t, u7.frontier.steps[1].t, u7.frontier.steps[2].t
@@ -1616,7 +1757,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-SEMI-0020
 - id: 46fdfae755
   criterion: LQ-Q6
   where: semi_v3:u8.frontier.steps[0~3].gaps
@@ -1627,7 +1773,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 審查當時沒有說明；現在每一格都有說明（重抽後逐題核對，兩館進階延伸沒有一題缺說明）
+  fixed_by: 頁面先前的更新
 - id: 884f41ca79
   criterion: LQ-H1
   where: semi_v3:u8.frontier.steps[1].gaps[0]
@@ -1940,4 +2091,9 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-SEMI-0021

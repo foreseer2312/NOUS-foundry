@@ -115,6 +115,16 @@ def _a3(findings=(), doubts=(), applied=('LQ-U3', 'LQ-I2')):
                        'student_view': '有點難，但算出來很有成就感'}, ensure_ascii=False)
 
 
+def test_unit_text_hides_blanks_the_student_has_not_filled(halls):
+    """講解裡挖空的字，學生答完才看得到。審查包照學生看到的寫，才不會把空格當成「答案寫在上一行」。"""
+    h = halls['semi']
+    seg = next(s for s in h.segments if s.page == 'semi_v3' and s.path == 'u0.num[0].t')
+    assert '⬚' in seg.seen and '⬚' not in seg.text
+    t = quality.unit_text(h, 'semi_v3', 'u0', [s for s in h.segments if s.page == 'semi_v3' and s.unit == 'u0'])
+    assert f'u0.num[0].t：{seg.seen}' in t and f'u0.num[0].t：{seg.text}' not in t
+    assert '⬚' in quality.PROMPT_REVIEW
+
+
 def test_review_sends_each_unit_once_and_resumes(sandbox, monkeypatch):
     monkeypatch.setenv('GEMINI_API_KEY', 'dummy')
     h = load_hall('quantum', sandbox)

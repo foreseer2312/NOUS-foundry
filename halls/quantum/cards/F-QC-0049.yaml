@@ -1,0 +1,23 @@
+id: F-QC-0049
+title: 光纖每公里約損失 0.2 dB，約 15 公里剩一半；墨子號 2016 年 8 月發射，2017 年發表把糾纏光子送到相隔 1,203 公里兩個地面站的結果
+layer: 原理
+history: true
+type: 事實
+shelf: 長
+next_check: 2029-12
+numbers:
+- 15
+- 2016
+- 1200
+- 500
+quote: （這次讀的是搜尋摘要，不引原句）
+url: https://arxiv.org/abs/1707.01339
+snapshot_date: '2026-12-29'
+sources:
+- arXiv:1707.01339，Satellite-Based Entanglement Distribution Over 1200 kilometers（損耗用 0.16 dB/km 比較）
+- arXiv:1707.00542，墨子號量子金鑰分發（損耗用 0.2 dB/km 比較）
+- arXiv:2208.10236，Micius quantum experiments in space（光子大部分路程在接近真空中）
+notes: 3 dB ÷ 0.2 dB/km = 15 km，是換算出來的數字。1,000 公里損失 200 dB，剩 10⁻²⁰。用 0.16 dB/km 算是約 19 公里剩一半，題目寫「15 公里左右」。
+verdict: 正確
+used_in:
+- g39

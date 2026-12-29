@@ -19,7 +19,12 @@
   agree: 2/2
   standard: '0.3'
   at: '2026-12-13'
-  status: open
+  status: rejected
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: LQ-I5 的合格條文只管缺口型開場；講解前先猜維持選擇題，不在這一條
+  refined: RF-2026-12-29-LQ-I5-overturn
 - id: c903711257
   criterion: LQ-I1
   where: quantum_v3:u0.num[0].gaps[0]
@@ -106,7 +111,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-QC-0016
 - id: 548e6563f6
   criterion: LQ-U3
   where: quantum_v3:u1.close
@@ -117,7 +127,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-QC-0016
 - id: f0ddbe4ea6
   criterion: LQ-U5
   where: quantum_v3:u1.close
@@ -139,7 +154,11 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: rejected
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 頁面上本來就是表格，抽文字時去掉格線才黏在一起
 - id: dc9d0390c1
   criterion: LQ-H1
   where: quantum_v3:u1.fix.hint.d
@@ -166,7 +185,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 審查當時沒有說明；現在每一格都有說明（重抽後逐題核對，兩館進階延伸沒有一題缺說明）
+  fixed_by: 頁面先前的更新
 - id: 193a4605db
   criterion: LQ-Q5
   where: quantum_v3:u1.frontier.steps[1].gaps[0]
@@ -226,7 +250,12 @@
   agree: 2/2
   standard: '0.3'
   at: '2026-12-13'
-  status: open
+  status: rejected
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: LQ-I5 的合格條文只管缺口型開場；講解前先猜維持選擇題，不在這一條
+  refined: RF-2026-12-29-LQ-I5-overturn
 - id: dde86efa10
   criterion: LQ-T1
   where: quantum_v3:u1.num[0].gaps[0]
@@ -314,7 +343,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 審查當時沒有說明；現在每一格都有說明（重抽後逐題核對，兩館進階延伸沒有一題缺說明）
+  fixed_by: 頁面先前的更新
 - id: 313ccf71e5
   criterion: LQ-I1
   where: quantum_v3:u2.frontier.steps[1].t
@@ -358,7 +392,12 @@
   agree: 2/2
   standard: '0.3'
   at: '2026-12-13'
-  status: open
+  status: rejected
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: LQ-I5 的合格條文只管缺口型開場；講解前先猜維持選擇題，不在這一條
+  refined: RF-2026-12-29-LQ-I5-overturn
 - id: 875d432c7a
   criterion: LQ-T1
   where: quantum_v3:u2.num[0].t 與 u2.num[0].gaps[0]
@@ -380,7 +419,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-13'
-  status: open
+  status: rejected
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 頁面上這些數字是挖空，學生答完下面那一題才會填上；審查包當時把挖空的字也印出來，A3 看不出來。審查包已改成照作答前的畫面寫
+  refined: RF-2026-12-29-LQ-I1-overturn
 - id: ea6481c4a2
   criterion: LQ-I1
   where: quantum_v3:u2.num[1].t
@@ -424,7 +468,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-QC-0016
 - id: afb3166aed
   criterion: LQ-T5
   where: quantum_v3:u2.see[1].t
@@ -468,7 +517,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 審查當時沒有說明；現在每一格都有說明（重抽後逐題核對，兩館進階延伸沒有一題缺說明）
+  fixed_by: 頁面先前的更新
 - id: 5d1cd63dd8
   criterion: LQ-Q3
   where: quantum_v3:u3.frontier.steps[0].gaps[0]
@@ -699,7 +753,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 審查當時沒有說明；現在每一格都有說明（重抽後逐題核對，兩館進階延伸沒有一題缺說明）
+  fixed_by: 頁面先前的更新
 - id: 93796eadd7
   criterion: LQ-T4
   where: quantum_v3:u4.frontier.steps[0].gaps[0]
@@ -721,7 +780,12 @@
   agree: 2/2
   standard: '0.3'
   at: '2026-12-13'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-QC-0016
 - id: 832469968e
   criterion: LQ-U3
   where: quantum_v3:u4.guess
@@ -732,7 +796,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-QC-0016
 - id: fd3a6bbc42
   criterion: LQ-Q5
   where: quantum_v3:u4.num[1].gaps[0]
@@ -759,7 +828,12 @@
   agree: 2/2
   standard: '0.3'
   at: '2026-12-13'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-QC-0016
 - id: 1f3778575f
   criterion: LQ-Q3
   where: quantum_v3:u4.proof[0].items.C
@@ -830,7 +904,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-QC-0016
 - id: 7e168f09e1
   criterion: LQ-I4
   where: quantum_v3:u5.frontier
@@ -852,7 +931,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-QC-0016
 - id: aa6ef53e32
   criterion: LQ-Q6
   where: quantum_v3:u5.frontier.steps[0].gaps[0]
@@ -863,7 +947,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 審查當時沒有說明；現在每一格都有說明（重抽後逐題核對，兩館進階延伸沒有一題缺說明）
+  fixed_by: 頁面先前的更新
 - id: 54906782f1
   criterion: LQ-I1
   where: quantum_v3:u5.frontier.steps[1].gaps[0]
@@ -874,7 +963,13 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-QC-0016
+  refined: RF-2026-12-29-LQ-I1-overturn
 - id: b16cf2c29f
   criterion: LQ-Q1
   where: quantum_v3:u5.frontier.steps[1].gaps[0]
@@ -973,7 +1068,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-QC-0016
 - id: f82aa2d61a
   criterion: LQ-I1
   where: quantum_v3:u5.num[1].t
@@ -995,7 +1095,11 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: rejected
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 頁面上這些數字是挖空，學生答完下面那一題才會填上；審查包當時把挖空的字也印出來，A3 看不出來。審查包已改成照作答前的畫面寫
 - id: da90ef1c7b
   criterion: LQ-T2
   where: quantum_v3:u6.dec.after
@@ -1017,7 +1121,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-QC-0016
 - id: '2132461497'
   criterion: LQ-I2
   where: quantum_v3:u6.dec.cards[2]
@@ -1099,7 +1208,12 @@
   agree: 2/2
   standard: '0.3'
   at: '2026-12-13'
-  status: open
+  status: rejected
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 頁面上這些數字是挖空，學生答完下面那一題才會填上；審查包當時把挖空的字也印出來，A3 看不出來。審查包已改成照作答前的畫面寫
+  refined: RF-2026-12-29-LQ-I1-overturn
 - id: 6da4c95d9c
   criterion: LQ-Q3
   where: quantum_v3:u6.frontier.steps[4].gaps[0]
@@ -1121,7 +1235,12 @@
   agree: 2/2
   standard: '0.3'
   at: '2026-12-13'
-  status: open
+  status: rejected
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: LQ-I5 的合格條文只管缺口型開場；講解前先猜維持選擇題，不在這一條
+  refined: RF-2026-12-29-LQ-I5-overturn
 - id: a4d0ac0ecc
   criterion: LQ-U3
   where: quantum_v3:u6.guess
@@ -1132,7 +1251,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-QC-0016
 - id: d0ac91dbd0
   criterion: LQ-I1
   where: quantum_v3:u6.num[0].gaps[0]
@@ -1165,7 +1289,12 @@
   agree: 2/2
   standard: '0.3'
   at: '2026-12-13'
-  status: open
+  status: rejected
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 頁面上這些數字是挖空，學生答完下面那一題才會填上；審查包當時把挖空的字也印出來，A3 看不出來。審查包已改成照作答前的畫面寫
+  refined: RF-2026-12-29-LQ-I1-overturn
 - id: 7a228fcca1
   criterion: LQ-Q3
   where: quantum_v3:u6.proof[0].items.A
@@ -1220,7 +1349,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-13'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-QC-0016
 - id: 913da80525
   criterion: LQ-Q6
   where: quantum_v3:u7.frontier.steps[0].gaps[0]
@@ -1231,7 +1365,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 審查當時沒有說明；現在每一格都有說明（重抽後逐題核對，兩館進階延伸沒有一題缺說明）
+  fixed_by: 頁面先前的更新
 - id: 8288a392a2
   criterion: LQ-I1
   where: quantum_v3:u7.frontier.steps[2].t
@@ -1264,7 +1403,12 @@
   agree: 2/2
   standard: '0.3'
   at: '2026-12-13'
-  status: open
+  status: rejected
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: LQ-I5 的合格條文只管缺口型開場；講解前先猜維持選擇題，不在這一條
+  refined: RF-2026-12-29-LQ-I5-overturn
 - id: 84dbeec605
   criterion: LQ-I1
   where: quantum_v3:u7.num[0].gaps[0]
@@ -1286,7 +1430,12 @@
   agree: 2/2
   standard: '0.3'
   at: '2026-12-13'
-  status: open
+  status: rejected
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 頁面上這些數字是挖空，學生答完下面那一題才會填上；審查包當時把挖空的字也印出來，A3 看不出來。審查包已改成照作答前的畫面寫
+  refined: RF-2026-12-29-LQ-I1-overturn
 - id: 29a8323485
   criterion: LQ-I1
   where: quantum_v3:u7.num[0].t / u7.num[1].t
@@ -1417,7 +1566,12 @@
   agree: 2/2
   standard: '0.3'
   at: '2026-12-13'
-  status: open
+  status: rejected
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: LQ-I5 的合格條文只管缺口型開場；講解前先猜維持選擇題，不在這一條
+  refined: RF-2026-12-29-LQ-I5-overturn
 - id: 0ce4aca889
   criterion: LQ-Q4
   where: quantum_v3:u8.num[0].t
@@ -1439,7 +1593,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: rejected
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 頁面上這些數字是挖空，學生答完下面那一題才會填上；審查包當時把挖空的字也印出來，A3 看不出來。審查包已改成照作答前的畫面寫
+  refined: RF-2026-12-29-LQ-I1-overturn
 - id: 2c9366e7c2
   criterion: LQ-T1
   where: quantum_v3:u8.num[0].t 與 u8.num[1].t
@@ -1516,7 +1675,12 @@
   agree: 2/2
   standard: '0.2'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-QC-0017
 - id: 7a267ec567
   criterion: LQ-T4
   where: v3_opening:g37
@@ -1538,7 +1702,12 @@
   agree: 2/2
   standard: '0.2'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-QC-0017
 - id: fce9cbd338
   criterion: LQ-Q3
   where: v3_opening:g38
@@ -1549,7 +1718,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-QC-0017
 - id: a57521f0e9
   criterion: LQ-Q4
   where: v3_opening:g38
@@ -1571,7 +1745,12 @@
   agree: 2/2
   standard: '0.2'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-QC-0017
 - id: ba2f3977ee
   criterion: LQ-Q1
   where: v3_opening:g39
@@ -1582,7 +1761,12 @@
   agree: 2/2
   standard: '0.1'
   at: '2026-12-12'
-  status: open
+  status: accepted
+  judged:
+    by: A6、A7（2026-12-29 逐條看頁面）
+    at: '2026-12-29'
+    why: 成立，已修改
+  fixed_by: CR-QC-0017
 - id: a2ad7705e1
   criterion: LQ-D2
   where: v3_opening:g8
