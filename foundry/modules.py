@@ -692,6 +692,8 @@ def check_std(hall: str, nodes: dict, mods: dict, cfg: dict, root: Path = ROOT) 
     for mid, m in mods.items():
         for txt in texts_of(m):
             practice.append(((m.get('lp') or [None])[0], mid, txt))
+    from . import fab_src
+    game, near = fab_src.shown(hall, root), cfg.get('limits', {}).get('near', 0.6)
     for lid, d in load_std(hall, root).items():
         where = f'halls/{hall}/modules/STD-{lid}'
         node = nodes.get(lid)
@@ -745,6 +747,12 @@ def check_std(hall: str, nodes: dict, mods: dict, cfg: dict, root: Path = ROOT) 
                 s = similarity(txt, ptxt)
                 if s >= thr:
                     out.append(_f('S3', 'block', where, f'{vid} 和 {src} 太像（{s}）'))
+            # S3 也不和遊戲裡看得到的題太像；同一個學習點、情境相近（多半只換了數字）的提醒
+            s, glp, src = max(((similarity(txt, t), g, w) for g, w, t in game), default=(0, '', ''))
+            if s >= thr:
+                out.append(_f('S3', 'block', where, f'{vid} 和 {src} 太像（{s}）：遊戲裡考過，不能當沒看過的題'))
+            elif s >= near and glp == lid:
+                out.append(_f('S3', 'warn', where, f'{vid} 和 {src} 情境相近（{s}）：隔天驗收要換情境，不只換數字'))
         # S2 各版換情境
         for a, b in itertools.combinations(vs, 2):
             s = similarity(a.get('scene', ''), b.get('scene', ''))

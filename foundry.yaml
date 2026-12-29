@@ -15,7 +15,7 @@ pages:
     hall: semi
   fab_v4:
     file: sources/prototypes/fab_v4/index.html
-    kind: stations            # 題庫是 JS 資料檔（items.js、st/u*.js），由 extract_stations.js 攤平；sha256 蓋到全部題庫檔
+    kind: stations            # 題庫正本在 halls/semi/fab/，匯出成 JS 資料檔（items.js、st/u*.js），由 extract_stations.js 攤平；sha256 蓋到全部題庫檔
     artifact: 3c87e36d-79e6-4c34-97fb-897009a5ae46   # NOUS Fab V4：序章與九個工作站
     hall: semi
   qc_box:

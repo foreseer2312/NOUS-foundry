@@ -243,6 +243,18 @@ def test_std_checks_versions_similarity_and_guessing(root):
     assert {'S1', 'S2', 'S4'} <= c
 
 
+def test_std_must_not_reuse_a_question_the_fab_game_shows(root):
+    """隔天驗收版要是沒看過的情境：和 Fab 遊戲裡任何一題太像就擋；同一個學習點、情境相近的提醒。"""
+    shutil.copytree(ROOT / 'halls' / 'semi' / 'fab', root / 'halls' / 'semi' / 'fab')
+    from foundry import fab_src
+    shown = fab_src.shown('semi', root)
+    assert len(shown) > 500 and all(lp and where and text for lp, where, text in shown)
+    same = next(t for lp, w, t in shown if lp == LP and 'proof' in w)
+    near = next(t for lp, w, t in shown if lp == LP and 'meas' in w)
+    std_file(root, [tt(1, same.replace('發熱', '溫度')), tt(2, near[:len(near) * 2 // 3] + '換一顆新的穩壓晶片。'), tt(3, '路由器主板用一顆線性穩壓器替記憶體供電，主電源是 12 伏。')])
+    got = {(f['level'], f['msg'].split(' ')[0]) for f in M.check('semi', root) if f['code'] == 'S3'}
+    assert ('block', 'STD-SEMI-0301-1') in got and ('warn', 'STD-SEMI-0301-2') in got and not any(v == 'STD-SEMI-0301-3' for _, v in got)
+
 def test_std_guess_rate_two_choice_fails(root):
     v = [tt(i, sc) for i, sc in enumerate(['甲廠的感測板電源設計說明', '乙廠的伺服器記憶體供電', '丙廠穿戴裝置的電池管理'], 1)]
     for x in v:                     # 二選一＋二選一：亂猜一版 1/4，兩版都對 1/16 > 5%

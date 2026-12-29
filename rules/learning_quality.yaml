@@ -23,6 +23,17 @@ reviewer: {role: A3, provider: gemini, model: gemini-3.8-flash, passes: 1}
 # 要審查的頁面（同一館只審最新版）
 pages: [quantum_v3, semi_v3, v3_opening]
 
+# 還沒納入審查的頁面（A6，2026-12-29）：這兩頁的版型是「工作站／案子」，不是上面的「職業案例單元」或「每日一猜」，
+# 直接加進 pages 只會得到一堆「標準沒涵蓋」。現在各自由 by 列的檢查顧著；要納入，先在 applies 加一種版型、補 blocks，再換小版號。
+# carry＝不看版型、到時候可以直接沿用的條文。
+not_yet:
+  fab_v4:
+    by: [fab_v4/build/check_st.js（每站每題的必過檢查）, foundry module check（學習模組、隔天驗收版）, foundry cases check（證明題）, 獨立盲解, 沒學過的人（35%）]
+    carry: [LQ-U6, LQ-T2, LQ-T3, LQ-T4, LQ-Q1, LQ-Q2, LQ-Q3, LQ-Q4, LQ-Q5, LQ-Q6, LQ-H1, LQ-H2, LQ-V1, LQ-V2]
+  qc_box:
+    by: [foundry cases check（證明題）, tests/quantum（node --test、play.e2e.js）, 獨立盲解, 沒學過的人（35%）]
+    carry: [LQ-U6, LQ-T2, LQ-T3, LQ-T4, LQ-Q1, LQ-Q2, LQ-Q3, LQ-Q4, LQ-Q5, LQ-Q6, LQ-V1, LQ-V2]
+
 # 單元裡有哪些區塊，各自的學習用途（程式遇到不在這裡的區塊，記一筆「標準沒涵蓋」）
 blocks:
   title: 單元名稱

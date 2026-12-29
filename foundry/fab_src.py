@@ -82,3 +82,23 @@ def adopt(hall: str, root: Path = ROOT) -> list[Path]:
         yamlio.write(p, parts)
         out.append(p)
     return out
+
+
+LP = {'semi': 'LP-SEMI-'}
+
+
+def shown(hall: str, root: Path = ROOT) -> list[tuple[str, str, str]]:
+    """遊戲裡學生讀得到的每一題：[(學習點, 在哪, 情境＋問題)]。隔天驗收版不能和這些太像。"""
+    if hall not in PAGE or not (root / 'halls' / hall / 'fab').exists():
+        return []
+    src, out = load(hall, root), []
+    one = lambda lp, where, x: out.append((LP[hall] + lp, where, f'{x.get("ctx") or ""}{x.get("q") or ""}'))
+    for name in (n for n in OUT if n.startswith('u')):
+        for lp in next(p['value'] for p in src[name] if 'value' in p)['lps']:
+            for k in ('start', 'prac', 'meas', 'proof'):
+                for i, x in enumerate(lp[k] if isinstance(lp[k], list) else [lp[k]]):
+                    one(lp['id'], f'Fab {lp["id"]} {k}[{i}]', x)
+    for lp, d in next(p['value'] for p in src['proof2'] if 'value' in p).items():
+        for i, x in d.items():
+            one(lp, f'Fab {lp} proof2[{i}]', x)
+    return out

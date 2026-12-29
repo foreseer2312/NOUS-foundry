@@ -21,7 +21,7 @@ confidence: [低, 中, 高]
 
 # 代號規則：同一個觀念全館只留一個代號；工具不分館。改名不改代號，退版也保留代號
 ids:
-  lp: '^LP-(SEMI|QC|AI|SP|RB)-\d{2}\d{2}$'   # LP-館別-單元序-流水號；單元序用頁面上的單元編號（u4 是單元 5 → 05）
+  lp: '^LP-(SEMI|QC|AI|SPACE|ROBOT)-\d{2}\d{2}$'   # LP-館別-單元序-流水號，館別照各館 hall.yaml 的 code；單元序用頁面上的單元編號（u4 是單元 5 → 05）
   tool: '^TL-\d{4}$'
   start: '^ST-\d{4}$'
   principle: '^PR-\d{2}$'

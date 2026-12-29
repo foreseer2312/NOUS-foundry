@@ -751,3 +751,11 @@ def test_settle_agreed_edge_drops_rule_marks():
             for e in n.get(key) or []:
                 if e.get('source') == '兩家一致':
                     assert 'returned' not in e and 'ruled_at' not in e, (n['id'], e['to'])
+
+
+def test_every_hall_code_is_accepted_by_the_learning_point_id_rule():
+    """館的設定寫什麼代號，學習點的代號規則就要收：不然那一館建的學習點全部被擋。"""
+    rx = re.compile(yamlio.read(graph.ROOT / 'rules' / 'graph.yaml')['ids']['lp'])
+    for p in sorted((graph.ROOT / 'halls').glob('*/hall.yaml')):
+        code = yamlio.read(p)['code']
+        assert rx.match(f'LP-{code}-0101'), f'{p.parent.name} 的代號 {code} 不在 rules/graph.yaml 的 ids.lp 裡'

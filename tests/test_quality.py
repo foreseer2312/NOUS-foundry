@@ -4,7 +4,7 @@ import re
 
 from foundry import quality, yamlio
 from foundry.cli import main
-from foundry.model import load_hall
+from foundry.model import ROOT, load_hall
 
 
 def test_standard_is_complete():
@@ -283,3 +283,14 @@ def test_try_first_is_a_design_option_not_required(sandbox):
         d['segments'] = [s for s in d['segments'] if not s['path'].startswith(('u3.guess', 'u3.gap'))]
     h = _edit_content(sandbox, 'semi', 'semi_v3', drop)
     assert not any(f.criterion == 'LQ-U3' for f in quality.check(h, root=sandbox)[0])
+
+
+def test_pages_left_out_say_who_checks_them_and_which_criteria_carry_over():
+    """沒納入審查的頁面要寫明：現在誰在顧、以後哪些條文可以直接沿用（條文代號要存在）。"""
+    std = yamlio.read(ROOT / 'rules' / 'learning_quality.yaml')
+    ids = {c['id'] for c in std['criteria']}
+    cfg = yamlio.read(ROOT / 'foundry.yaml')['pages']
+    left = {p for p, s in cfg.items() if s.get('kind') in ('stations', 'cases')} - set(std['pages'])
+    assert left == set(std['not_yet'])
+    for page, d in std['not_yet'].items():
+        assert d['by'] and set(d['carry']) <= ids, page
