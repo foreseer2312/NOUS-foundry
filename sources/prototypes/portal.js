@@ -4,7 +4,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const P = NOUS_PASSPORT.open(localStorage), C = NOUS_CATALOG, B = NOUS_BADGE, PR = NOUS_PROOF, app = $('#app'), dlg = $('#dlg');
 const HALL = {
   semi: { name: '半導體館', title: '3 號機之謎', line: '機台印糊三天，明天要被拆。', url: 'fab_v4/index.html', chap: '案子', pre: 'LP-SEMI-', pic: '<img src="fab_v4/img/bay.webp" alt="">' },
-  quantum: { name: '量子館', title: '打開盒子之前', line: '1935 年的箱子裡，有一隻貓。', url: 'fab_quantum/index.html', chap: '章', pre: 'LP-QC-', pic: ART.open() },
+  quantum: { name: '量子館', title: '打開盒子之前', line: '第一次值夜班，桌上有個寫著「別開」的箱子。', url: 'fab_quantum/index.html', chap: '章', pre: 'LP-QC-', pic: ART.open() },
 };
 const setsOf = h => C.sets.filter(s => s.hall === h), played = h => P.led.some(e => e.lp.startsWith(HALL[h].pre)), view = s => PR.view(P.led, s, P.now());
 const say = { locked: '還沒走到', wait: '可以拿證明', ready: '可以拿證明', half: '還有一題', repair: '補一次，再考一次', empty: '題目都考過了', held: '證明拿到了', week: '可以換金色', gold: '金色' };

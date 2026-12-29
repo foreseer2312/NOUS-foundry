@@ -94,7 +94,7 @@ const waiting = () => { const i = CASES.ch.findIndex(c => !S.fin[c.id]), b = i >
 const back = () => due().length || waiting()?.m.day < P.today();   // 隔天了：有證明可以拿，或押的有結果了
 const begun = () => !!Object.keys(S.ch).length || !!S.fin.c0, viewOf = id => NOUS_PROOF.view(P.led, setOf(id), P.now()), when = v => NOUS_PROOF.when(v, P.now());
 const keep = () => NOUS_KEEP.out(P, openDlg, toast), restore = () => NOUS_KEEP.back(P, openDlg, () => { S = JSON.parse(localStorage.getItem(KEY)) || S; go(back() ? 'back' : begun() ? 'home' : 'title'); toast('接回來了'); });
-N.title = async () => { stage(ART.closed()); const i = await choose('<h1>打開盒子之前</h1><p>1935 年的一個箱子，裡面有一隻貓。</p><p class="small">NOUS Fab 科學系列　量子館　內測原型</p>', [begun() ? '接著走' : '開始', '接回進度', '回到入口']); if (i === 2) return location.href = '../index.html'; if (i === 1) { go('title'); return restore(); } go(back() ? 'back' : begun() ? 'home' : 'ch:c0'); };
+N.title = async () => { stage(ART.closed()); const i = await choose('<h1>打開盒子之前</h1><p>你第一次值夜班。桌上有個箱子，寫著「別開」。</p><p class="small">NOUS Fab 科學系列　量子館　內測原型</p>', [begun() ? '接著走' : '開始', '接回進度', '回到入口']); if (i === 2) return location.href = '../index.html'; if (i === 1) { go('title'); return restore(); } go(back() ? 'back' : begun() ? 'home' : 'ch:c0'); };
 /* 隔天回來的第一個畫面：貓說一句，下面就是證明鈕。考過的內容一個字都不先提 */
 N.back = async () => { const d = due(), w = waiting(); if (!back()) return go('home'); stage(fridge(0)); const nx = CASES.ch.find(c => !S.fin[c.id]), st = d.length && viewOf(d[0].case).st;
   const hi = w ? ['你回來了。', `你押「${w.m.v}」，貓押「${wager(w.b, w.m).cat}」。`] : [`你回來了。${nx ? `${nx.year ? nx.year + ' ' : ''}那扇門還開著。` : '七扇門都還開著。'}`], opts = [...(d.length ? [st === 'half' ? '把剩下那題做完' : st === 'week' ? '先換金色，兩題' : '先拿證明，兩題'] : []), '往下走'];
