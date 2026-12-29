@@ -220,11 +220,10 @@ def export(hall: str, root: Path = ROOT) -> dict:
     return {'mods': mods, 'calc': calc}
 
 
-WHO = {'u0': 'yan', 'u1': 'ma', 'u2': 'bo', 'u3': 'zha', 'u4': 'guang', 'u5': 'shen', 'u6': 'k', 'u7': 'feng', 'u8': 'kui'}     # 每一站的同事，和 st/u*.js 的 who 一樣
-
-
 def station_who(hall: str, k: str, root: Path) -> str:
-    return WHO[f'u{int(k[:2]) - 1}']
+    """那一站的同事：讀九站正本（halls/<館>/fab/uN.yaml）。"""
+    parts = yamlio.read(root / 'halls' / hall / 'fab' / f'u{int(k[:2]) - 1}.yaml')
+    return next(p['value']['who'] for p in parts if 'value' in p)
 
 
 def files(hall: str, root: Path = ROOT) -> dict[Path, str]:

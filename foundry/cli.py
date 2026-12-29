@@ -677,10 +677,19 @@ def cmd_module(args):
         print(M.dumps(M.positions(hall)))
 
 
+def cmd_fab(args):
+    """Fab 半導體館讀的資料：九站、重考題、案子的題目（halls/<館>/fab/）和學習模組，一次匯出。"""
+    from . import fab_mods, fab_src
+    for p in fab_src.build(args.hall) + fab_mods.build(args.hall):
+        print(f'{p.relative_to(ROOT)}（{p.stat().st_size} bytes）')
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='foundry', description='NOUS Foundry：自動化知識產製')
     sub = ap.add_subparsers(dest='cmd', required=True)
     s = sub.add_parser('extract', help='從原型頁面抽出內容'); s.add_argument('pages', nargs='*'); s.set_defaults(fn=cmd_extract)
+    s = sub.add_parser('fab', help='Fab 半導體館的網頁資料：從 halls/<館>/fab/ 和學習模組匯出（build）'); s.add_argument('action', choices=['build']); s.add_argument('hall', nargs='?', default='semi'); s.set_defaults(fn=cmd_fab)
     s = sub.add_parser('cases', help='案子檔：匯出網頁資料與 graph/cases.yaml（build）、只跑案子檔的檢查（check）'); s.add_argument('action', choices=['build', 'check']); s.add_argument('--hall'); s.set_defaults(fn=cmd_cases)
     s = sub.add_parser('import-cards', help='試算表事實卡 → YAML'); s.add_argument('hall'); s.set_defaults(fn=cmd_import_cards)
     s = sub.add_parser('gate', help='必過關卡'); s.add_argument('--hall'); s.add_argument('--json'); s.add_argument('-v', '--verbose', action='store_true'); s.set_defaults(fn=cmd_gate)

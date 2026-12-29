@@ -377,6 +377,16 @@ python -m foundry module solve semi --file answers.json   # 對答案：一致�
   - 實驗的算式轉成 JS 放在同一個檔，測試在每個操作點和帶單位的正本比對；挑戰目標一開始不能已經過關、滑桿拉得到。
   - 畫面走查：`node tests/semi/mods.e2e.js`（要 Playwright，不在 CI）。59 件在易、中、難各走兩次（照做、先答錯），看卡住、橫向超出、程度有沒有被改到。
 
+## Fab V4 的題庫正本搬進 Foundry（2026-12-29）
+
+- **正本**：`halls/semi/fab/u0.yaml`–`u8.yaml`（九站）、`proof2.yaml`（重考題）、`items.yaml`（三個案子的題目）。
+  `python -m foundry fab build` 匯出成遊戲讀的 `st/u*.js`、`st/proof2.js`、`items.js`，同時匯出學習模組的 `mods.data.js`。匯出的檔不要手改。
+- **格式**：一個檔是幾段，`js` 原樣照抄（檔頭說明、輔助常數、匯出那一行），`value` 是資料；資料裡的函式寫成 `$js: d => …`。
+  這是照原樣搬，還沒改成 Foundry 自己的算式（帶單位的 `calc`）；之後要逐題改，就在 yaml 上改。
+- **怎麼確定沒改到內容**：搬之前把 11 個檔跑起來攤成資料，搬之後再攤一次，逐項相等（含每個函式的原始碼）；`foundry extract fab_v4` 的內容快照 5,625 段、652 題不變。
+  之後由 `tests/test_fab_src.py` 守著：網頁上的檔等於匯出結果；把匯出的 JS 跑起來拆回去，等於正本。
+- **沒搬的**：故事 `story.js`、動手操作 `ops.js`／`labs.js`、畫面。照 V4 交接檔的決定三（B），遊戲只管故事和操作。
+
 ## Fab V4 工作站：登記、必過檢查、盲答（2026-12-22）
 
 V4 到 2026-12-25 收尾。要接著做 V5，先讀 `sources/prototypes/fab_v4/HANDOFF_V5.md`。

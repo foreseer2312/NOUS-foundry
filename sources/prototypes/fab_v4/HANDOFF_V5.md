@@ -74,7 +74,7 @@
 
 ## 4. V4 和 Foundry 現在怎麼連（事實）
 
-**方向是反的。** Foundry 的規定是「內容正本在 Foundry 的庫，原型從交付包讀」。V4 還在過渡做法：題目寫在遊戲的 JS 檔，再由 `foundry extract fab_v4` 抽回去檢查。
+**12-29 起方向轉正（決定三的 B）。** 九站、重考題、案子題目的正本搬到 Foundry 的 `halls/semi/fab/*.yaml`，遊戲裡的 `st/u*.js`、`st/proof2.js`、`items.js` 由 `foundry fab build` 匯出；搬的時候內容一個字沒動（新舊逐項相等，內容快照不變）。故事 `story.js` 和動手操作照決定三留在遊戲這邊。`foundry extract fab_v4` 照跑，用來核對頁面和正本一致。
 
 | | Foundry 有什麼 | V4 用了沒 |
 |---|---|---|
@@ -125,9 +125,9 @@
 | 要找什麼 | 檔案 |
 |---|---|
 | 劇本、章節、證據卡 | `story.js`（`case.js` 照著演） |
-| 案子的題目與答案 | `items.js` |
+| 案子的題目與答案 | 正本 `halls/semi/fab/items.yaml`，匯出成 `items.js` |
 | 動手操作、教學圖 | `ops.js`、`labs.js`、`views.js` |
-| 九個工作站 | `st/u0.js` 到 `st/u8.js`；格式 `st/FORMAT.md`；規則引擎 `st/rules.js` |
+| 九個工作站 | 正本 `halls/semi/fab/u0.yaml` 到 `u8.yaml`，匯出成 `st/u0.js` 到 `st/u8.js`；格式 `st/FORMAT.md`；規則引擎 `st/rules.js` |
 | 徽章、方向卡、家人圖片 | `badge.js` |
 | 案件本圖解、聲音 | `guide.js`、`sound.js` 與 `snd/` |
 | 說明書 | `manual.html`；重拍畫面用 `build/manual_shots.js` |

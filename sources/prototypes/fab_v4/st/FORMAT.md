@@ -1,6 +1,8 @@
 # 工作站內容格式（九站共用）
 
-範例：`st/u4.js`（微影站）。照它的寫法與水準。檢查：`node build/check_st.js u1`，要全過才算完成。
+**正本在 Foundry：`halls/semi/fab/u0.yaml` 到 `u8.yaml`（九站）、`proof2.yaml`（重考題）、`items.yaml`（案子的題目）。** `st/u*.js`、`st/proof2.js`、`items.js` 是匯出的，不要手改。
+改完 yaml 跑 `python -m foundry fab build`，再跑 `node build/check_st.js u1`，要全過才算完成。範例：`halls/semi/fab/u4.yaml`（微影站），照它的寫法與水準。
+yaml 裡一個檔分幾段：`js` 是原樣照抄的程式（檔頭說明、輔助常數、匯出那一行），`value` 是資料。算式和會跟著數字變的說明寫成 `$js: d => …`（只能用箭頭函式）。下面講的欄位都在 `value` 裡。
 規則引擎在 `st/rules.js`：它依 m 決定接收／輸出比例、題目版本，依練習成功率決定引導層級，**作者不用管排程，只要把每一種素材備齊**。
 
 ## 一站的節奏（RPG）
