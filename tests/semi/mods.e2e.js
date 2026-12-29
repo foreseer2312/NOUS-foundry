@@ -2,7 +2,7 @@
 // 每一件在易、中、難三種程度各走一次：一次照答案做，一次先答錯。看有沒有卡住、橫向超出、頁面錯誤，紀錄有沒有只當練習。
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), assert = require('node:assert/strict');
 const ROOT = path.join(__dirname, '../../sources/prototypes'), MIME = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html; charset=utf-8', '.webp': 'image/webp' }, shots = process.argv[2];
-const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURI(q.url.split('?')[0])); fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream' }); r.end(b); }); }).listen(0);
+const MAIN = require.main === module, srv = MAIN && http.createServer((q, r) => { const f = path.join(ROOT, decodeURI(q.url.split('?')[0])); fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream' }); r.end(b); }); }).listen(0);
 const errs = [], base = () => `http://localhost:${srv.address().port}/`;
 async function open(b, w) { const c = await b.newContext({ viewport: { width: w, height: 844 }, reducedMotion: 'reduce' }), p = await c.newPage(); p.setDefaultTimeout(8000); await c.route(u => !u.href.startsWith(base()), r => r.abort());
   p.on('pageerror', e => errs.push('頁面錯誤 ' + e.message)); p.on('response', r => r.status() === 404 && !/favicon/.test(r.url()) && errs.push('404 ' + r.url())); await p.goto(base() + 'fab_v4/index.html'); await p.waitForFunction(() => window.FAB_MODS && typeof runMod === 'function'); return p; }
@@ -32,7 +32,8 @@ const walk = (p, id, wrong) => p.evaluate(async ([id, wrong]) => {
 }, [id, wrong]);
 /* 畫面剛換的四分之一秒內，遊戲不收點擊 */
 const tap = async (p, q) => { await p.waitForSelector(q); await p.waitForTimeout(300); await p.click(q); };
-(async () => { const b = await chromium.launch(); let n = 0;
+module.exports = { seed, walk };   // 兩館合在一起的走查（tests/fab.e2e.js）也用
+if (MAIN) (async () => { const b = await chromium.launch(); let n = 0;
   try { const part = async (m, w, half) => { const p = await open(b, w); await seed(p, m); const all = await p.evaluate(() => FAB_MODS.mods.map(x => x.id)), ids = all.filter((_, i) => i % 2 === half); assert.equal(all.length, 59);
       const m0 = await p.evaluate(() => { const L = { led: P.led }; return Object.keys(LPS).map(id => RU.m(L, id).v); });
       for (const id of ids) for (const wrong of [false, true]) { await walk(p, id, wrong); n++; }

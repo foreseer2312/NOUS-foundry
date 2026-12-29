@@ -226,6 +226,22 @@
 3. 只為這個案子建事實卡和學習點，不先鋪滿整館。
 4. 基礎檢查都過了，再寫故事。
 
+### 版本怎麼分（已定，2026-12-29，使用者）
+
+| 版本 | 是什麼 | 現在怎麼對待 |
+|---|---|---|
+| V3 | 兩館的職業案例單元、開場頁 | **放棄**，不再更新，線上頁面也不同步 |
+| V4 | 線上單獨一頁的半導體館《3 號機之謎》 | **內測中，不動**。不再從 repo 更新 |
+| V5 | 整個 NOUS Fab：入口和護照、半導體館、量子館，放在同一個網頁作品 | **最新、最完整的只在這裡**。兩館有改動都更新到這裡 |
+
+- V5 的來源就是 `sources/prototypes/` 底下這幾樣：`index.html`、`portal.css`、`portal.js`、`shared/`、`fab_v4/`（半導體館）、`fab_quantum/`（量子館）。
+  `fab_v4` 是沿用的資料夾名字，裡面現在是 V5 的半導體館。
+- 更新線上 V5 只送執行用得到的檔：不送 `build/`、`manual/`、`realism/`、說明書、各種 `.md`，也不送 V2、V3 的頁面。
+- 送之前先跑 `node tests/fab.e2e.js`（兩館接在一起）、`node tests/semi/mods.e2e.js`、`node tests/quantum/play.e2e.js`，並逐檔比對線上和 repo，確認線上沒有 repo 沒有的改動。
+- 2026-12-29 第一次整合：量子館、入口、護照、共用程式線上已經是最新；半導體館補上「同事找你幫忙」、試玩紀錄，題庫改由 Foundry 匯出（內容沒變）。
+  V3 的四張變更單改的是 V3 的句子，V5 裡沒有同樣的句子，不用搬。
+- 還沒做：Foundry 的凍結題、品質審查、變更單現在都還是對著 V3 的頁面。V3 放棄之後，這些要改成對著 V5 的內容，怎麼改還沒決定。
+
 ### V5（MVP）：規劃還沒定案
 
 提案在 `sources/prototypes/fab_v5/PLAN_V5.md`。其中兩點已經過時：
@@ -254,6 +270,7 @@
 | 案子、證明題、極限挑戰的正本 | `halls/<館>/cases/`（改完跑 `foundry cases build`） |
 | 證明、徽章的規則 | `rules/proof.yaml`、`rules/skills.yaml` |
 | 兩館共用的程式和護照頁 | `sources/prototypes/shared/`、`sources/prototypes/index.html` |
+| 兩館接在一起的走查 | `tests/fab.e2e.js` |
 | 案子的證明題對到哪個學習點 | `halls/<館>/graph/cases.yaml`（匯出的，不手改） |
 | 教了沒考的事 | `halls/<館>/graph/missing.yaml` |
 | 防刷測試的範例 | `sources/prototypes/fab_v4/build/sim/proof_guard.js` |
