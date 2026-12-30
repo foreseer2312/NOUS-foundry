@@ -90,6 +90,9 @@ const T = {
       const h = await open(b); await jump(h, 'c6'); await h.evaluate(() => { go('home'); }); assert.doesNotMatch(await h.evaluate(() => document.querySelector('#panel').innerText), /加班/, '終章還沒走完，看不到加班篇');
       await e.evaluate(() => { go('home'); }); await e.waitForTimeout(100); assert.match(await et(), /加班：貓的公司/); assert.equal(await e.evaluate(() => document.querySelectorAll('.ot ~ .floor').length), Math.min(2, CHS.length - 7), '只露出現在這張和下一張');
       await e.waitForTimeout(300); await e.click(`[data-g="ch:${ot}"]`); await e.waitForTimeout(100); assert.equal(await e.evaluate(() => S.node), 'ch:' + ot); await drive(e, true, 5); assert.match(await e.evaluate(() => S.node), CHS.length > 8 ? /^door:/ : /^end/);
+      /* 最後一晚，新人念出第一季結尾你貼在門口的那句話；沒寫過就說那裡還空著 */
+      const last = async note => { await e.evaluate(n => { S.note = n; save(); window.SEEN = ''; window.OBS ||= new MutationObserver(() => { SEEN += document.querySelector('#panel').innerText; }).observe(document.body, { childList: true, subtree: true }); }, note); await jump(e, CHS[CHS.length - 1]); await drive(e, true, 5); return e.evaluate(() => SEEN); };
+      if (CHS.includes('c26')) { assert.match(await last(''), /那裡還空著一塊/); assert.match(await last('量子是會抵消的機率'), /上面寫著：「量子是會抵消的機率」/); }
       await jump(e, CHS[CHS.length - 1]); await drive(e, true, 5); assert.equal(await e.evaluate(() => S.node), 'end'); assert.match(await et(), /委託都結案了/); assert.doesNotMatch(await et(), /加班：貓的公司開張了|接著加班/); }
     /* 試玩紀錄不含學生寫的那句話 */
     await e.evaluate(() => { S.note = '只有我知道'; save(); }); const g = await e.evaluate(() => playlog()); assert.doesNotMatch(g, /只有我知道/); assert.match(g, /"ev":"scene"/); if (process.env.OUT) fs.writeFileSync(process.env.OUT, g); console.log('回來、存檔、練習、結尾頁都對');

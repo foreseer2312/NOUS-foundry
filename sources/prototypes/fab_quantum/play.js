@@ -3,10 +3,10 @@
 const CH = Object.fromEntries(CASES.ch.map(c => [c.id, c])), OT = CASES.ch.filter(c => c.part),   // OT 加班篇：終章以後的委託
   SETS = CASES.sets, setOf = id => SETS.find(s => s.case === id);
 Object.assign(CARDS, CASES.cards);
-/* 跟貓打賭：看過結果的才算。bet 是誰贏得多，bet.you、bet.cat 是各贏幾次，n. 開頭是貓偷偷數的 */
+/* 跟貓打賭：看過結果的才算。bet 是誰贏得多，bet.you、bet.cat 是各贏幾次，n. 開頭是貓偷偷數的；note 是第一季結尾學生寫在門口的那句 */
 const betOf = c => c.door.steps.find(x => x.bet)?.bet, wager = (b, m) => { const me = b.opts.find(o => o.c === m.cls), cat = b.opts[me.cat]; return { cat: cat.t, win: me.c === b.ans ? 'you' : cat.c === b.ans ? 'cat' : 'none' }; };
 const tally = () => { const n = { you: 0, cat: 0, none: 0 }; CASES.ch.forEach(c => { const b = betOf(c), m = b && S.mem[b.key]; if (m?.seen) n[wager(b, m).win]++; }); return n; };
-const mem = k => { const [p, w] = k.split('.'); if (p !== 'bet') return G[k] || S.mem[k]; const n = tally(); return w ? { v: n[w] } : { cls: n.you + n.cat + n.none ? n.you > n.cat ? 'more' : n.you < n.cat ? 'less' : 'even' : 'other' }; };
+const mem = k => { const [p, w] = k.split('.'); if (k === 'note') return S.note ? { v: S.note, cls: 'has' } : null; if (p !== 'bet') return G[k] || S.mem[k]; const n = tally(); return w ? { v: n[w] } : { cls: n.you + n.cat + n.none ? n.you > n.cat ? 'more' : n.you < n.cat ? 'less' : 'even' : 'other' }; };
 const fill = t => t.replace(/\{([\w.]+)\}/g, (_, k) => esc(V[k] ?? mem(k)?.v ?? (k.startsWith('n.') ? '好幾' : '那個')));
 const paint = a => a ? ART[a[0]](...a.slice(1)) : '';
 /* 條件：「欄位 比較 值」，用 & 連起來，例如 T <= 20 & n = 0。工作台的 goal、tell、grade 都用 */

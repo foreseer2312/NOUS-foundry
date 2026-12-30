@@ -63,7 +63,9 @@ def load(hall: str, root: Path = ROOT) -> dict:
     d = root / 'halls' / hall / 'cases'
     ch = [yamlio.read(p) for p in d.glob('c[0-9]*.yaml')]
     prs = [yamlio.read(p, {}) or {} for p in [d / 'proof.yaml', *sorted(d.glob('proof-*.yaml'))] if p.exists()]   # 證明題照單元分檔
-    return {'ch': sorted(ch, key=lambda c: c['order']), 'slots': [s for pr in prs for s in pr.get('slots') or []], 'items': [i for pr in prs for i in pr.get('items') or []],
+    ch = sorted(ch, key=lambda c: c['order'])
+    at = {c['id']: k for k, c in enumerate(ch)}                      # 格子照章的順序排，不照檔名（同一章裡照寫的順序）
+    return {'ch': ch, 'slots': sorted((s for pr in prs for s in pr.get('slots') or []), key=lambda s: at.get(s['case'], len(at))), 'items': [i for pr in prs for i in pr.get('items') or []],
             'chal': (yamlio.read(d / 'challenge.yaml', {}) or {}).get('items') or []}
 
 
@@ -283,8 +285,19 @@ def _settle(amb: float, r: float, act: float, leak: float) -> float:
     return t
 
 
+def _split(x, key: str = '') -> str:
+    """一句話被 yaml 的半形逗號切成好幾段（清單裡中文句子和數字混在一起）：回傳那一段，沒有就是空字串。art 的 [fridge, 4] 本來就是這樣寫。"""
+    if isinstance(x, dict):
+        return next((r for k, y in x.items() if k != 'art' and (r := _split(y, k))), '')
+    if not isinstance(x, list):
+        return ''
+    if any(isinstance(y, str) and re.search(r'[\u4e00-\u9fff]', y) for y in x) and any(isinstance(y, (int, float)) and not isinstance(y, bool) for y in x):
+        return '、'.join(str(y) for y in x)
+    return next((r for y in x if (r := _split(y, key))), '')
+
+
 def _calc_ok(i: dict) -> str:
-    env = {'__builtins__': {}} | {k: getattr(math, k) for k in ('exp', 'sqrt', 'sin', 'asin', 'log10', 'log')} | {'min': min, 'max': max, 'abs': abs, 'round': round, 'all': all, 'range': range, 'sum': sum, 'zip': zip, 'sorted': sorted, 'len': len, 'settle': _settle}
+    env = {'__builtins__': {}} | {k: getattr(math, k) for k in ('exp', 'sqrt', 'sin', 'asin', 'log10', 'log')} | {'ceiling': math.ceil, 'min': min, 'max': max, 'abs': abs, 'round': round, 'all': all, 'range': range, 'sum': sum, 'zip': zip, 'sorted': sorted, 'len': len, 'settle': _settle}
     env.update(i.get('calc_vars') or {})
     if i.get('check') and eval(i['check'], env) is not True:   # 算式只來自 repo 裡的案子檔
         return f'check 不成立：{i["check"]}'
@@ -305,11 +318,14 @@ def check(hall: str, root: Path = ROOT) -> list[dict]:
     chs = {c['id']: c for c in d['ch']}
     cards = {k: v for c in d['ch'] for k, v in c['cards'].items()}
     facts = {p.stem for p in (root / 'halls' / hall / 'cards').glob('*.yaml')} if d['ch'] else set()
-    cls_of, asked = {'bet': {'more', 'less', 'even', 'other'}}, set()   # bet：到目前為止，打賭誰贏得多
+    cls_of, asked = {'bet': {'more', 'less', 'even', 'other'}, 'note': {'has', 'other'}}, set()   # bet：到目前為止，打賭誰贏得多；note：第一季結尾寫過那句話沒有
     for c in d['ch']:
         ids = {s['id'] for s in c['scenes']}
         out += [_f('G21', c['id'], f'{c["id"]} 的事實卡 {x} 不存在') for x in c.get('facts') or [] if x not in facts]
         out += [_f('G21', f'{c["id"]}#{k}', f'補救指到不存在的幕 {x}') for k, v in (c.get('redo') or {}).items() for x in v if x not in ids]
+        for sc in [{'id': 'intro', 'steps': c.get('intro') or []}] + c['scenes'] + [{'id': 'door', 'steps': c['door'].get('steps') or []}]:
+            if bad := _split(sc['steps']):
+                out.append(_f('G21', f'{c["id"]}.{sc["id"]}', f'{c["id"]}.{sc["id"]} 有一句被半形逗號切開了（含 1,024 這種數字的句子要加引號）：{bad}'))
         for sc, x in steps(c):
             w = f'{c["id"]}.{sc["id"]}'
             if 'card' in x and x['card'] not in cards:

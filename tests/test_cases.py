@@ -109,6 +109,8 @@ BREAK = {
     '回話對不上押的那一個': ('G21', 'c0', lambda d: d['scenes'][0]['steps'].append({'re': 'c0.bet', 'typo': []})),
     '自動存檔點不在一幕的最後': ('G21', 'c1', lambda d: d['scenes'][1]['steps'].append(['貓', '等我。'])),
     '補救沒回到教它的那一幕': ('G21', 'c0', lambda d: d['redo'].update(square=['0-7'])),
+    '一句話被半形逗號切開': ('G21', 'c0', lambda d: d['scenes'][0]['steps'].append(['貓', 2, '048 只加倍了一次。'])),
+    '紙條的句子被半形逗號切開': ('G21', 'c0', lambda d: d['scenes'][0]['steps'].append({'note': {'by': '箱縫', 't': ['要', 1, '024 個數字。']}})),
 }
 
 
@@ -194,3 +196,9 @@ def test_proof_items_can_live_in_several_files(tmp_path):
     more = cases.load('quantum', tmp_path)
     assert more['slots'][:len(base['slots'])] == base['slots'] and more['slots'][-1]['case'] == 'c99'
     assert more['items'][:len(base['items'])] == base['items'] and more['items'][-1]['id'] == 'zz1'
+
+
+def test_sets_follow_chapter_order():
+    """證明題照單元分檔以後，護照上的順序還是照章的順序，不照檔名。"""
+    ids, chs = [s['case'] for s in cases.sets('quantum', ROOT)], [c['id'] for c in cases.load('quantum', ROOT)['ch']]
+    assert ids == [c for c in chs if c in ids]

@@ -313,3 +313,33 @@ events:
         - qc.proof.q9a_0406
         - qc.proof.q9b_0406
         - qc.proof.q9w_0406
+  c26.p:
+    format: proof
+    target: 案
+    versions: 3
+    lp:
+    - LP-QC-0104
+    can:
+    - text: 我能找出筆記裡算錯機率的那一句。
+      lp: LP-QC-0104
+    - text: 我能找出筆記裡算錯數字個數的那一句。
+      lp: LP-QC-0104
+    slots:
+      prob:
+        lp:
+        - LP-QC-0104
+        taught:
+        - 26-2
+        items:
+        - qc.proof.q26a_0104p
+        - qc.proof.q26b_0104p
+        - qc.proof.q26w_0104p
+      mem:
+        lp:
+        - LP-QC-0104
+        taught:
+        - 26-2
+        items:
+        - qc.proof.q26a_0104m
+        - qc.proof.q26b_0104m
+        - qc.proof.q26w_0104m

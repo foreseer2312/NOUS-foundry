@@ -7,4 +7,5 @@ units:
 - {id: '05', name: 衰減}
 - {id: '06', name: 壽命}
 - {id: '07', name: 找錯}
+- {id: '08', name: 閘數}
 - {id: '09', name: 演算法}
