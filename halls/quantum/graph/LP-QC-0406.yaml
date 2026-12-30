@@ -12,6 +12,7 @@ proof:
 - u3.proof[1].items.D
 std:
 - u3.D#find
+- c9.p#audit
 floor: 高一
 prereqs:
 - to: LP-QC-0403

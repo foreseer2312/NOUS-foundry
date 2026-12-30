@@ -11,6 +11,7 @@ proof:
 - u5.proof[1].items.A
 std:
 - u5.A#statements
+- c15.p#many
 floor: 高一
 prereqs:
 - to: LP-QC-0101

@@ -13,6 +13,7 @@ proof:
 std:
 - u0.B#c1
 - u0.D#fix
+- c25.p#mem
 floor: 高一
 prereqs:
 - to: LP-QC-0101

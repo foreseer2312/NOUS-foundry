@@ -10,6 +10,7 @@ origin:
 proof: []
 std:
 - u3.A#statements
+- c8.p#balance
 floor: 高一
 prereqs:
 - to: LP-QC-0401

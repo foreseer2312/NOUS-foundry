@@ -2,10 +2,10 @@
  "page": "qc_box",
  "source": "halls/quantum/cases",
  "artifact": "fcc6abbe-1b72-464a-8145-81eaaa54c71e#fab_quantum/index.html",
- "sha256": "b19269eb304f0d71baf0e7cbf93256428e8635c6bb467499e58d6f1d70d7c682",
+ "sha256": "53d41b308268e823970aeb3471289aafc8738e0942d3194212a7d7801834d4fb",
  "counts": {
-  "segments": 4999,
-  "items": 146
+  "segments": 5628,
+  "items": 164
  },
  "segments": [
   {
@@ -8542,11 +8542,11 @@
   },
   {
    "path": "qc.story.14-1[14]",
-   "text": "電容那份叫 EC。這顆是 0.242 GHz。"
+   "text": "EC 你們算過。這顆是 0.242 GHz。"
   },
   {
    "path": "qc.story.14-1[15]",
-   "text": "8 × EJ × EC，開根號，再減 EC。"
+   "text": "上次那條：8 × EJ × EC 開根號，減 EC。"
   },
   {
    "path": "qc.story.14-1[16]",
@@ -13249,6 +13249,1842 @@
    "text": "你去忙。我守著兩份報表。"
   },
   {
+   "path": "qc.c23.name",
+   "text": "快幾倍"
+  },
+  {
+   "path": "qc.c23.odd",
+   "text": "題目再大，量子也是快一樣多倍嗎？"
+  },
+  {
+   "path": "qc.card.c23.two.name",
+   "text": "兩種加速"
+  },
+  {
+   "path": "qc.card.c23.two[0]",
+   "text": "葛羅佛是平方加速：步數約 0.785 × √N。"
+  },
+  {
+   "path": "qc.card.c23.two[1]",
+   "text": "號碼 100 倍，步數只多 10 倍。"
+  },
+  {
+   "path": "qc.card.c23.two[2]",
+   "text": "秀爾是指數加速：傳統翻倍，它只多一點。"
+  },
+  {
+   "path": "qc.card.c23.two[3]",
+   "text": "題目越大，指數加速甩得越遠。"
+  },
+  {
+   "path": "qc.card.c23.time.name",
+   "text": "各要多久"
+  },
+  {
+   "path": "qc.card.c23.time[0]",
+   "text": "時間，是步數乘上每一步多久。"
+  },
+  {
+   "path": "qc.card.c23.time[1]",
+   "text": "傳統：平均試一半，再除以每秒試幾次。"
+  },
+  {
+   "path": "qc.card.c23.time[2]",
+   "text": "量子：0.785 × √N 步，再乘一步多久。"
+  },
+  {
+   "path": "qc.card.c23.time[3]",
+   "text": "一兆種：傳統 500 秒，量子 785 秒。"
+  },
+  {
+   "path": "qc.story.23-1[0]",
+   "text": "門縫底下，塞進來一張單子。"
+  },
+  {
+   "path": "qc.story.23-1[1]",
+   "text": "第十七張。公司越做越大了。"
+  },
+  {
+   "path": "qc.story.23-1[2].note.by",
+   "text": "新來的"
+  },
+  {
+   "path": "qc.story.23-1[2].note.t[0]",
+   "text": "葛羅佛那一招，一百萬個號碼約 800 步。"
+  },
+  {
+   "path": "qc.story.23-1[2].note.t[1]",
+   "text": "題目再大，也是快這麼多倍吧？"
+  },
+  {
+   "path": "qc.story.23-1[3]",
+   "text": "這題簡單。快幾倍，就是幾倍。"
+  },
+  {
+   "path": "qc.story.23-1[4]",
+   "text": "跟打折一樣。買再多，折數都不變。"
+  },
+  {
+   "path": "qc.story.23-1[5]",
+   "text": "理想機器借你們。先拿小的試。"
+  },
+  {
+   "path": "qc.story.23-1[6]",
+   "text": "上次 64 個號碼，轉 6 步剛好。"
+  },
+  {
+   "path": "qc.story.23-1[7]",
+   "text": "64 個轉 6 步。省了十倍左右。"
+  },
+  {
+   "path": "qc.story.23-1[8]",
+   "text": "256 個，也省十倍。轉 24 步。真的。"
+  },
+  {
+   "path": "qc.story.23-1[9].pick.q",
+   "text": "號碼變 4 倍，256 個。轉幾步才剛好？"
+  },
+  {
+   "path": "qc.story.23-1[9].pick.opts[0]",
+   "text": "還是 6 步"
+  },
+  {
+   "path": "qc.story.23-1[9].pick.opts[1]",
+   "text": "12 步左右"
+  },
+  {
+   "path": "qc.story.23-1[9].pick.opts[2]",
+   "text": "24 步左右"
+  },
+  {
+   "path": "qc.story.23-1[9].pick.lock",
+   "text": "叫貓去轉"
+  },
+  {
+   "path": "qc.story.23-1[9].pick.re.ok[0]",
+   "text": "12 步。一千次，中了一千次。"
+  },
+  {
+   "path": "qc.story.23-1[9].pick.re.ok[1]",
+   "text": "號碼 4 倍，步數才 2 倍？"
+  },
+  {
+   "path": "qc.story.23-1[9].pick.re.same[0]",
+   "text": "6 步。一千次，只中五百多次。"
+  },
+  {
+   "path": "qc.story.23-1[9].pick.re.same[1]",
+   "text": "還沒轉到。"
+  },
+  {
+   "path": "qc.story.23-1[9].pick.re.lin[0]",
+   "text": "24 步。一千次，只中 6 次。"
+  },
+  {
+   "path": "qc.story.23-1[9].pick.re.lin[1]",
+   "text": "轉過頭了。跟亂猜差不多。"
+  },
+  {
+   "path": "qc.story.23-1[9].pick.demo[0]",
+   "text": "我一步一步加。到 12 步，幾乎每次都中。"
+  },
+  {
+   "path": "qc.story.23-1[9].pick.demo[1]",
+   "text": "號碼 4 倍，步數才 2 倍。"
+  },
+  {
+   "path": "qc.story.23-1[10].me[0].t",
+   "text": "4 開根號是 2。步數跟著開根號走。"
+  },
+  {
+   "path": "qc.story.23-1[10].me[0].do[0]",
+   "text": "開根號。這個我算過。"
+  },
+  {
+   "path": "qc.story.23-1[10].me[1].t",
+   "text": "號碼 4 倍，步數才 2 倍。"
+  },
+  {
+   "path": "qc.story.23-1[10].me[1].do[0]",
+   "text": "4 開根號是 2。又是開根號。"
+  },
+  {
+   "path": "qc.story.23-1[11]",
+   "text": "號碼一共幾個，記成 N。"
+  },
+  {
+   "path": "qc.story.23-1[12]",
+   "text": "那一招的步數，約是 0.785 × √N。"
+  },
+  {
+   "path": "qc.story.23-1[13]",
+   "text": "256 開根號是 16。乘 0.785，約 12.6。"
+  },
+  {
+   "path": "qc.story.23-1[14]",
+   "text": "一百萬開根號是一千。約 785 步。"
+  },
+  {
+   "path": "qc.story.23-1[15]",
+   "text": "一個一個試，平均要試 50 萬次。"
+  },
+  {
+   "path": "qc.story.23-1[16]",
+   "text": "省了六百多倍。那一億個呢？"
+  },
+  {
+   "path": "qc.story.23-1[17]",
+   "text": "一億開根號是一萬。約 7,850 步。"
+  },
+  {
+   "path": "qc.story.23-1[18]",
+   "text": "一個一個試，平均 5,000 萬次。"
+  },
+  {
+   "path": "qc.story.23-1[19]",
+   "text": "省了六千多倍。折數變了。"
+  },
+  {
+   "path": "qc.story.23-1[20].me[0].t",
+   "text": "號碼 100 倍，步數只多 10 倍。"
+  },
+  {
+   "path": "qc.story.23-1[20].me[0].do[0]",
+   "text": "題目越大，省越多。不能叫打折了。"
+  },
+  {
+   "path": "qc.story.23-1[20].me[1].t",
+   "text": "省幾倍沒有固定。題目越大省越多。"
+  },
+  {
+   "path": "qc.story.23-1[20].me[1].do[0]",
+   "text": "那就不能叫打折了。"
+  },
+  {
+   "path": "qc.story.23-1[21]",
+   "text": "這叫平方加速。葛羅佛 1996 年發表的。"
+  },
+  {
+   "path": "qc.story.23-1[22]",
+   "text": "1994 年，秀爾發表另一招。拆大數用的。"
+  },
+  {
+   "path": "qc.story.23-1[23]",
+   "text": "拆大數：把一個很大的數，拆成兩個數相乘。"
+  },
+  {
+   "path": "qc.story.23-1[24]",
+   "text": "要拆的數每長 1 位，傳統的步數就翻倍。"
+  },
+  {
+   "path": "qc.story.23-1[25]",
+   "text": "每長 1 位就翻倍，是簡化的說法（教學值）。"
+  },
+  {
+   "path": "qc.story.23-1[26]",
+   "text": "秀爾那一招，只多一點點。這叫指數加速。"
+  },
+  {
+   "path": "qc.story.23-1[27]",
+   "text": "兩招的正式名字：葛羅佛演算法、秀爾演算法。"
+  },
+  {
+   "path": "qc.story.23-1[28]",
+   "text": "翻倍而已。開根號比較厲害。"
+  },
+  {
+   "path": "qc.story.23-1[29]",
+   "text": "步數直接開根號欸。真的。"
+  },
+  {
+   "path": "qc.story.23-1[30].pick.q",
+   "text": "題目越來越大。哪一招把傳統甩得比較遠？"
+  },
+  {
+   "path": "qc.story.23-1[30].pick.opts[0]",
+   "text": "葛羅佛：步數直接開根號"
+  },
+  {
+   "path": "qc.story.23-1[30].pick.opts[1]",
+   "text": "秀爾：傳統翻倍，它只多一點"
+  },
+  {
+   "path": "qc.story.23-1[30].pick.opts[2]",
+   "text": "一樣遠：都是越大越快"
+  },
+  {
+   "path": "qc.story.23-1[30].pick.lock",
+   "text": "叫貓算算看"
+  },
+  {
+   "path": "qc.story.23-1[30].pick.re.ok[0]",
+   "text": "多 20 位，傳統翻倍 20 次。約一百萬倍。"
+  },
+  {
+   "path": "qc.story.23-1[30].pick.re.ok[1]",
+   "text": "秀爾才多一點。一下就甩開一百萬倍。"
+  },
+  {
+   "path": "qc.story.23-1[30].pick.re.sq[0]",
+   "text": "葛羅佛要多甩一百萬倍，號碼要多一兆倍。"
+  },
+  {
+   "path": "qc.story.23-1[30].pick.re.sq[1]",
+   "text": "秀爾那邊，數長 20 位就有了。"
+  },
+  {
+   "path": "qc.story.23-1[30].pick.re.same[0]",
+   "text": "號碼多 100 倍，葛羅佛才多甩 10 倍。"
+  },
+  {
+   "path": "qc.story.23-1[30].pick.re.same[1]",
+   "text": "秀爾那邊，數長 7 位就超過 100 倍。"
+  },
+  {
+   "path": "qc.story.23-1[30].pick.demo[0]",
+   "text": "多 20 位，傳統翻倍 20 次。約一百萬倍。"
+  },
+  {
+   "path": "qc.story.23-1[30].pick.demo[1]",
+   "text": "葛羅佛要甩這麼遠，號碼要多一兆倍。"
+  },
+  {
+   "path": "qc.story.23-1[31]",
+   "text": "開根號輸了。我還以為它最厲害。"
+  },
+  {
+   "path": "qc.story.23-2[0]",
+   "text": "省越多，就越早跑完。這門生意能做。"
+  },
+  {
+   "path": "qc.story.23-2[1]",
+   "text": "剛好。公司帳本的密碼，我忘了。"
+  },
+  {
+   "path": "qc.story.23-2[2]",
+   "text": "12 碼，每碼 0 到 9。一共一兆種。"
+  },
+  {
+   "path": "qc.story.23-2[3]",
+   "text": "一兆是 1 後面 12 個 0，也寫成 10¹²。"
+  },
+  {
+   "path": "qc.story.23-2[4]",
+   "text": "一兆開根號是一百萬。約 785,000 步。"
+  },
+  {
+   "path": "qc.story.23-2[5]",
+   "text": "一個一個試，平均 5,000 億次。"
+  },
+  {
+   "path": "qc.story.23-2[6]",
+   "text": "步數差六十幾萬倍。交給量子，一眨眼。真的。"
+  },
+  {
+   "path": "qc.story.23-2[7]",
+   "text": "步數少，還要看每一步多久。"
+  },
+  {
+   "path": "qc.story.23-2[8]",
+   "text": "公司那台筆電，每秒試十億次。"
+  },
+  {
+   "path": "qc.story.23-2[9]",
+   "text": "量子電腦一步要 1 毫秒。這還算樂觀。"
+  },
+  {
+   "path": "qc.story.23-2[10]",
+   "text": "每秒十億次、一步 1 毫秒，都是教學值。"
+  },
+  {
+   "path": "qc.story.23-2[11]",
+   "text": "1 毫秒是 0.001 秒。每一步都要邊做邊查錯。"
+  },
+  {
+   "path": "qc.story.23-2[12].pick.ctx0",
+   "text": "一兆種密碼。傳統每秒試十億次，量子一步 1 毫秒。"
+  },
+  {
+   "path": "qc.story.23-2[12].pick.q",
+   "text": "誰先試出來？"
+  },
+  {
+   "path": "qc.story.23-2[12].pick.opts[0]",
+   "text": "量子，快六十幾萬倍"
+  },
+  {
+   "path": "qc.story.23-2[12].pick.opts[1]",
+   "text": "量子，只快一點點"
+  },
+  {
+   "path": "qc.story.23-2[12].pick.opts[2]",
+   "text": "傳統先試出來"
+  },
+  {
+   "path": "qc.story.23-2[12].pick.lock",
+   "text": "叫貓按計算機"
+  },
+  {
+   "path": "qc.story.23-2[12].pick.re.ok[0]",
+   "text": "傳統：5,000 億次，每秒十億次。500 秒。"
+  },
+  {
+   "path": "qc.story.23-2[12].pick.re.ok[1]",
+   "text": "量子：785,000 步，一步 0.001 秒。"
+  },
+  {
+   "path": "qc.story.23-2[12].pick.re.ok[2]",
+   "text": "785 秒。量子真的輸了。"
+  },
+  {
+   "path": "qc.story.23-2[12].pick.re.other[0]",
+   "text": "量子：785,000 步，一步 0.001 秒。785 秒。"
+  },
+  {
+   "path": "qc.story.23-2[12].pick.re.other[1]",
+   "text": "傳統：5,000 億次，每秒十億次。"
+  },
+  {
+   "path": "qc.story.23-2[12].pick.re.other[2]",
+   "text": "500 秒。傳統先試出來？"
+  },
+  {
+   "path": "qc.story.23-2[13]",
+   "text": "筆電試了 8 分鐘多，帳本開了。"
+  },
+  {
+   "path": "qc.story.23-2[14]",
+   "text": "步數少了六十幾萬倍，還輸？"
+  },
+  {
+   "path": "qc.story.23-2[15].me[0].t",
+   "text": "量子每一步太慢。步數少也補不回來。"
+  },
+  {
+   "path": "qc.story.23-2[15].me[0].do[0]",
+   "text": "一步 0.001 秒。傳統一秒試十億次。"
+  },
+  {
+   "path": "qc.story.23-2[15].me[0].do[1]",
+   "text": "每一步慢了一百萬倍。"
+  },
+  {
+   "path": "qc.story.23-2[15].me[1].t",
+   "text": "時間是步數乘上每一步多久。"
+  },
+  {
+   "path": "qc.story.23-2[15].me[1].do[0]",
+   "text": "步數贏六十幾萬倍。"
+  },
+  {
+   "path": "qc.story.23-2[15].me[1].do[1]",
+   "text": "每一步輸一百萬倍。乘起來就輸了。"
+  },
+  {
+   "path": "qc.story.23-3[0]",
+   "text": "8 分鐘就被試出來。這密碼太弱。"
+  },
+  {
+   "path": "qc.story.23-3[1]",
+   "text": "改成 14 碼。一百兆種。"
+  },
+  {
+   "path": "qc.story.23-3[2]",
+   "text": "一百兆開根號，是一千萬。"
+  },
+  {
+   "path": "qc.story.23-3[3]",
+   "text": "這次換量子來試，要多久？"
+  },
+  {
+   "path": "qc.story.23-3[4].pick.ctx0",
+   "text": "一百兆種。開根號是一千萬。量子一步 1 毫秒。"
+  },
+  {
+   "path": "qc.story.23-3[4].pick.q",
+   "text": "量子電腦大約要跑幾秒？"
+  },
+  {
+   "path": "qc.story.23-3[4].pick.opts[0]",
+   "text": "7,850 秒"
+  },
+  {
+   "path": "qc.story.23-3[4].pick.opts[1]",
+   "text": "10,000 秒"
+  },
+  {
+   "path": "qc.story.23-3[4].pick.opts[2]",
+   "text": "78,500 秒"
+  },
+  {
+   "path": "qc.story.23-3[4].pick.opts[3]",
+   "text": "7,850,000 秒"
+  },
+  {
+   "path": "qc.story.23-3[4].pick.lock",
+   "text": "叫貓記下來"
+  },
+  {
+   "path": "qc.story.23-3[4].pick.re.ok[0]",
+   "text": "7,850 秒。兩個小時多一點。"
+  },
+  {
+   "path": "qc.story.23-3[4].pick.re.raw[0]",
+   "text": "一千萬步？少乘了 0.785。"
+  },
+  {
+   "path": "qc.story.23-3[4].pick.re.raw[1]",
+   "text": "那一招的步數是 0.785 × √N。"
+  },
+  {
+   "path": "qc.story.23-3[4].pick.re.lin[0]",
+   "text": "785 的 100 倍？號碼才是 100 倍。"
+  },
+  {
+   "path": "qc.story.23-3[4].pick.re.lin[1]",
+   "text": "步數跟著開根號，只多 10 倍。"
+  },
+  {
+   "path": "qc.story.23-3[4].pick.re.sec[0]",
+   "text": "那是步數。7,850,000 步。"
+  },
+  {
+   "path": "qc.story.23-3[4].pick.re.sec[1]",
+   "text": "一步才 0.001 秒，還要再乘。"
+  },
+  {
+   "path": "qc.story.23-3[4].pick.demo[0]",
+   "text": "0.785 × 一千萬，是 7,850,000 步。"
+  },
+  {
+   "path": "qc.story.23-3[4].pick.demo[1]",
+   "text": "一步 0.001 秒。7,850 秒。"
+  },
+  {
+   "path": "qc.story.23-3[5]",
+   "text": "傳統呢？平均 50 兆次，每秒十億次。"
+  },
+  {
+   "path": "qc.story.23-3[6]",
+   "text": "50,000 秒。快 14 個小時。"
+  },
+  {
+   "path": "qc.story.23-3[7]",
+   "text": "這次量子贏了。快六倍多。"
+  },
+  {
+   "path": "qc.story.23-3[8]",
+   "text": "可是公司沒有那種量子電腦。"
+  },
+  {
+   "path": "qc.story.c23-door.q[0]",
+   "text": "14 碼的密碼，筆電一夜能試到哪？"
+  },
+  {
+   "path": "qc.story.c23-door.steps[0]",
+   "text": "回覆我寫好了。蓋章。"
+  },
+  {
+   "path": "qc.story.c23-door.steps[1].note.by",
+   "text": "貓的公司"
+  },
+  {
+   "path": "qc.story.c23-door.steps[1].note.t[0]",
+   "text": "快幾倍沒有固定。題目越大，省越多。"
+  },
+  {
+   "path": "qc.story.c23-door.steps[1].note.t[1]",
+   "text": "一兆種：傳統 500 秒，量子 785 秒。"
+  },
+  {
+   "path": "qc.story.c23-door.steps[2]",
+   "text": "單子那一疊，越來越薄。"
+  },
+  {
+   "path": "qc.story.c23-door.steps[3]",
+   "text": "快見底了。"
+  },
+  {
+   "path": "qc.story.c23-door.steps[4]",
+   "text": "14 碼的密碼設好了。叫筆電來試。"
+  },
+  {
+   "path": "qc.story.c23-door.steps[5]",
+   "text": "我裝了進度條。從第一種，走到最後一種。"
+  },
+  {
+   "path": "qc.story.c23-door.steps[6]",
+   "text": "半夜十二點了。明早八點再看。"
+  },
+  {
+   "path": "qc.story.c23-door.steps[7].bet.q",
+   "text": "筆電每秒試十億種，一共一百兆種。明早八點，進度條走到哪？"
+  },
+  {
+   "path": "qc.story.c23-door.steps[7].bet.opts[0].t",
+   "text": "走了一半多"
+  },
+  {
+   "path": "qc.story.c23-door.steps[7].bet.opts[0].do[0]",
+   "text": "那是我要押的。我改押全部走完。"
+  },
+  {
+   "path": "qc.story.c23-door.steps[7].bet.opts[0].do[1]",
+   "text": "輸的洗碗。"
+  },
+  {
+   "path": "qc.story.c23-door.steps[7].bet.opts[1].t",
+   "text": "還不到三成"
+  },
+  {
+   "path": "qc.story.c23-door.steps[7].bet.opts[1].do[0]",
+   "text": "平均才 14 小時。8 小時，一半多了。"
+  },
+  {
+   "path": "qc.story.c23-door.steps[7].bet.opts[1].do[1]",
+   "text": "我押一半多。輸的洗碗。"
+  },
+  {
+   "path": "qc.story.c23-door.steps[7].bet.opts[2].t",
+   "text": "全部走完了"
+  },
+  {
+   "path": "qc.story.c23-door.steps[7].bet.opts[2].do[0]",
+   "text": "沒那麼快。平均也要 14 小時。"
+  },
+  {
+   "path": "qc.story.c23-door.steps[7].bet.opts[2].do[1]",
+   "text": "我押一半多。輸的洗碗。"
+  },
+  {
+   "path": "qc.story.c23-door.steps[7].bet.out",
+   "text": "進度條走到 29%。密碼還沒試出來。"
+  },
+  {
+   "path": "qc.story.c23-door.bye[0]",
+   "text": "你去忙。我盯著進度條。"
+  },
+  {
+   "path": "qc.c24.name",
+   "text": "值不值得"
+  },
+  {
+   "path": "qc.c24.odd",
+   "text": "公司的事全交給量子電腦，都會變快嗎？"
+  },
+  {
+   "path": "qc.card.c24.fit.name",
+   "text": "適不適合"
+  },
+  {
+   "path": "qc.card.c24.fit[0]",
+   "text": "本身就是量子的：分子、材料裡的電子。"
+  },
+  {
+   "path": "qc.card.c24.fit[1]",
+   "text": "有專門招數的：拆大數。機器要夠大。"
+  },
+  {
+   "path": "qc.card.c24.fit[2]",
+   "text": "存資料、日常運算，沒有招數幫得上。"
+  },
+  {
+   "path": "qc.card.c24.fit[3]",
+   "text": "量一次只給一個結果，當不了資料庫。"
+  },
+  {
+   "path": "qc.card.c24.worth.name",
+   "text": "值不值得"
+  },
+  {
+   "path": "qc.card.c24.worth[0]",
+   "text": "比總時間，不能只比步數。"
+  },
+  {
+   "path": "qc.card.c24.worth[1]",
+   "text": "題目小，平方加速追不上每一步的慢。"
+  },
+  {
+   "path": "qc.card.c24.worth[2]",
+   "text": "題目 100 倍：傳統多 100 倍，量子只多 10 倍。"
+  },
+  {
+   "path": "qc.card.c24.worth[3]",
+   "text": "紙上贏了，還要機器撐得完那麼久。"
+  },
+  {
+   "path": "qc.story.24-1[0]",
+   "text": "早上八點，筆電的進度條：29%。"
+  },
+  {
+   "path": "qc.story.24-1[1].third[0]",
+   "text": "跑了 8 小時，才 29%。密碼還沒出來。"
+  },
+  {
+   "path": "qc.story.24-1[1].third[1]",
+   "text": "你押對了。碗我洗。"
+  },
+  {
+   "path": "qc.story.24-1[1].half[0]",
+   "text": "跑了 8 小時，才 29%。沒到一半。"
+  },
+  {
+   "path": "qc.story.24-1[1].half[1]",
+   "text": "兩個都沒押中。碗一起洗。"
+  },
+  {
+   "path": "qc.story.24-1[1].done[0]",
+   "text": "跑了 8 小時，才 29%。離走完還很遠。"
+  },
+  {
+   "path": "qc.story.24-1[1].done[1]",
+   "text": "兩個都沒押中。碗一起洗。"
+  },
+  {
+   "path": "qc.story.24-1[1].other[0]",
+   "text": "跑了 8 小時，才 29%。密碼還沒出來。"
+  },
+  {
+   "path": "qc.story.24-1[2]",
+   "text": "14 小時是平均。全部試完要快 28 小時。"
+  },
+  {
+   "path": "qc.story.24-1[3]",
+   "text": "到了晚上，進度條走到八成。還在試。"
+  },
+  {
+   "path": "qc.story.24-1[4]",
+   "text": "門縫底下，第十八張單子。"
+  },
+  {
+   "path": "qc.story.24-1[5].note.by",
+   "text": "新來的"
+  },
+  {
+   "path": "qc.story.24-1[5].note.t[0]",
+   "text": "量子電腦這麼厲害。"
+  },
+  {
+   "path": "qc.story.24-1[5].note.t[1]",
+   "text": "公司的事全交給它，都會變快吧？"
+  },
+  {
+   "path": "qc.story.24-1[6]",
+   "text": "會。全部交給它。先從帳本開始。"
+  },
+  {
+   "path": "qc.story.24-1[7]",
+   "text": "四筆帳，放進疊加，一次存好。"
+  },
+  {
+   "path": "qc.story.24-1[8]",
+   "text": "要查就量一下，四筆一起出來。真的。"
+  },
+  {
+   "path": "qc.story.24-1[9]",
+   "text": "理想機器有四個號碼。一個號碼放一筆。"
+  },
+  {
+   "path": "qc.story.24-1[10]",
+   "text": "放好了，就量量看。"
+  },
+  {
+   "path": "qc.story.24-1[11].pick.q",
+   "text": "四筆帳放進疊加。量一次，拿到什麼？"
+  },
+  {
+   "path": "qc.story.24-1[11].pick.opts[0]",
+   "text": "四筆一起讀出來"
+  },
+  {
+   "path": "qc.story.24-1[11].pick.opts[1]",
+   "text": "隨機一筆，別的沒了"
+  },
+  {
+   "path": "qc.story.24-1[11].pick.opts[2]",
+   "text": "金額最大的那一筆"
+  },
+  {
+   "path": "qc.story.24-1[11].pick.lock",
+   "text": "叫貓去量"
+  },
+  {
+   "path": "qc.story.24-1[11].pick.re.ok[0]",
+   "text": "量了。只跳出 3 號那一筆。"
+  },
+  {
+   "path": "qc.story.24-1[11].pick.re.ok[1]",
+   "text": "再量，還是 3 號。另外三筆不見了。"
+  },
+  {
+   "path": "qc.story.24-1[11].pick.re.other[0]",
+   "text": "量了。只跳出 3 號那一筆。"
+  },
+  {
+   "path": "qc.story.24-1[11].pick.re.other[1]",
+   "text": "再量，還是 3 號。另外三筆呢？"
+  },
+  {
+   "path": "qc.story.24-1[12].me[0].t",
+   "text": "量一次只落定一個。別的就沒了。"
+  },
+  {
+   "path": "qc.story.24-1[12].me[0].do[0]",
+   "text": "第一晚那顆也是。問再多次都一樣。"
+  },
+  {
+   "path": "qc.story.24-1[12].me[1].t",
+   "text": "疊加放得進去，拿不出來。"
+  },
+  {
+   "path": "qc.story.24-1[12].me[1].do[0]",
+   "text": "四筆帳，我只拿回一筆。"
+  },
+  {
+   "path": "qc.story.24-1[13]",
+   "text": "帳本不放了。量子電腦當不了倉庫。"
+  },
+  {
+   "path": "qc.story.24-1[14]",
+   "text": "適合它的，就那麼幾種。"
+  },
+  {
+   "path": "qc.story.24-1[15]",
+   "text": "一種有專門的招數。像秀爾拆大數。"
+  },
+  {
+   "path": "qc.story.24-1[16]",
+   "text": "一種本身就是量子的。像分子裡的電子。"
+  },
+  {
+   "path": "qc.story.24-1[17]",
+   "text": "公司還有三件事。挑一件給它。"
+  },
+  {
+   "path": "qc.story.24-1[18].show.name",
+   "text": "公司的三件事"
+  },
+  {
+   "path": "qc.story.24-1[18].show.lines[0]",
+   "text": "一、每個月算薪水。"
+  },
+  {
+   "path": "qc.story.24-1[18].show.lines[1]",
+   "text": "二、把十八張單子存起來，要查再查。"
+  },
+  {
+   "path": "qc.story.24-1[18].show.lines[2]",
+   "text": "三、隔壁實驗室問的：新電池材料裡的電子。"
+  },
+  {
+   "path": "qc.story.24-1[18].show.label",
+   "text": "看完了"
+  },
+  {
+   "path": "qc.story.24-1[19].pick.q",
+   "text": "哪一件最該交給量子電腦？"
+  },
+  {
+   "path": "qc.story.24-1[19].pick.opts[0]",
+   "text": "每個月算薪水"
+  },
+  {
+   "path": "qc.story.24-1[19].pick.opts[1]",
+   "text": "把單子存起來查"
+  },
+  {
+   "path": "qc.story.24-1[19].pick.opts[2]",
+   "text": "電池材料裡的電子"
+  },
+  {
+   "path": "qc.story.24-1[19].pick.lock",
+   "text": "叫貓去辦"
+  },
+  {
+   "path": "qc.story.24-1[19].pick.re.ok[0]",
+   "text": "電子本來就照量子的規則走。"
+  },
+  {
+   "path": "qc.story.24-1[19].pick.re.ok[1]",
+   "text": "用量子位元去對它，剛剛好。"
+  },
+  {
+   "path": "qc.story.24-1[19].pick.re.pay[0]",
+   "text": "薪水是零。零乘什麼都是零。"
+  },
+  {
+   "path": "qc.story.24-1[19].pick.re.pay[1]",
+   "text": "這種算術，沒有哪一招幫得上。"
+  },
+  {
+   "path": "qc.story.24-1[19].pick.re.store[0]",
+   "text": "存進去，量一次只拿到一張。"
+  },
+  {
+   "path": "qc.story.24-1[19].pick.re.store[1]",
+   "text": "剛剛才試過。我又忘了。"
+  },
+  {
+   "path": "qc.story.24-1[19].pick.demo[0]",
+   "text": "算薪水、存單子，都沒有招數可用。"
+  },
+  {
+   "path": "qc.story.24-1[19].pick.demo[1]",
+   "text": "電子本身就是量子的。這件才適合。"
+  },
+  {
+   "path": "qc.story.24-1[20]",
+   "text": "那拆大數呢？那是算術，跟量子沒關係。"
+  },
+  {
+   "path": "qc.story.24-1[21]",
+   "text": "也適合。秀爾那一招，就是為它寫的。"
+  },
+  {
+   "path": "qc.story.24-1[22]",
+   "text": "網路上的加密，很多靠拆大數很難。"
+  },
+  {
+   "path": "qc.story.24-1[23]",
+   "text": "只是要的機器，大得多。"
+  },
+  {
+   "path": "qc.story.24-1[24].show.name",
+   "text": "拆 2048 位元的大數，要多大的機器"
+  },
+  {
+   "path": "qc.story.24-1[24].show.lines[0]",
+   "text": "2019 年 Google 研究員估：2,000 萬個量子位元。"
+  },
+  {
+   "path": "qc.story.24-1[24].show.lines[1]",
+   "text": "2025 年同一位重估：不到 100 萬個。"
+  },
+  {
+   "path": "qc.story.24-1[24].show.lines[2]",
+   "text": "2026 年有預印本宣稱：不到 10 萬個。"
+  },
+  {
+   "path": "qc.story.24-1[24].show.lines[3]",
+   "text": "中研院 2025 年底做出的：20 個。"
+  },
+  {
+   "path": "qc.story.24-1[24].show.small",
+   "text": "都是估計。後兩個是預印本。"
+  },
+  {
+   "path": "qc.story.24-1[24].show.label",
+   "text": "看完了"
+  },
+  {
+   "path": "qc.story.24-1[25]",
+   "text": "20 個，對上好幾萬個。差好遠。"
+  },
+  {
+   "path": "qc.story.24-2[0]",
+   "text": "那我的密碼呢？14 碼，一百兆種。"
+  },
+  {
+   "path": "qc.story.24-2[1]",
+   "text": "只能一個一個試的，有葛羅佛那一招。"
+  },
+  {
+   "path": "qc.story.24-2[2]",
+   "text": "昨晚算過。傳統平均 50,000 秒，快 14 小時。"
+  },
+  {
+   "path": "qc.story.24-2[3]",
+   "text": "量子 7,850 秒，兩小時多。快六倍多。"
+  },
+  {
+   "path": "qc.story.24-2[4]",
+   "text": "筆電每秒十億次、量子一步 1 毫秒，是教學值。"
+  },
+  {
+   "path": "qc.story.24-2[5]",
+   "text": "回覆這樣寫：馬上改用量子電腦。真的。"
+  },
+  {
+   "path": "qc.story.24-2[6]",
+   "text": "那兩小時，是七百多萬步。"
+  },
+  {
+   "path": "qc.story.24-2[7]",
+   "text": "步數越多，錯越疊越多。中間不能出錯。"
+  },
+  {
+   "path": "qc.story.24-2[8].pick.ctx0",
+   "text": "14 碼：傳統約 14 小時，量子約 2 小時。"
+  },
+  {
+   "path": "qc.story.24-2[8].pick.q",
+   "text": "公司該怎麼回覆？"
+  },
+  {
+   "path": "qc.story.24-2[8].pick.opts[0]",
+   "text": "馬上改用量子電腦"
+  },
+  {
+   "path": "qc.story.24-2[8].pick.opts[1]",
+   "text": "量子有潛力，先用傳統"
+  },
+  {
+   "path": "qc.story.24-2[8].pick.opts[2]",
+   "text": "量子沒用，別再評估"
+  },
+  {
+   "path": "qc.story.24-2[8].pick.lock",
+   "text": "叫貓照這樣辦"
+  },
+  {
+   "path": "qc.story.24-2[8].pick.re.ok[0]",
+   "text": "我去看了冷凍機最底下。只有三顆。"
+  },
+  {
+   "path": "qc.story.24-2[8].pick.re.ok[1]",
+   "text": "連跑兩小時不出錯的，還沒人做出來。"
+  },
+  {
+   "path": "qc.story.24-2[8].pick.re.ok[2]",
+   "text": "先用筆電。等機器。"
+  },
+  {
+   "path": "qc.story.24-2[8].pick.re.now[0]",
+   "text": "我把題目搬去冷凍機最底下。"
+  },
+  {
+   "path": "qc.story.24-2[8].pick.re.now[1]",
+   "text": "只有三顆。一百兆個號碼，裝不下。"
+  },
+  {
+   "path": "qc.story.24-2[8].pick.re.now[2]",
+   "text": "就算裝得下，也撐不了七百多萬步。"
+  },
+  {
+   "path": "qc.story.24-2[8].pick.re.never[0]",
+   "text": "回覆：「量子沒用。」等一下。"
+  },
+  {
+   "path": "qc.story.24-2[8].pick.re.never[1]",
+   "text": "12 碼它輸，14 碼它贏六倍。"
+  },
+  {
+   "path": "qc.story.24-2[8].pick.re.never[2]",
+   "text": "題目再大，贏更多。不能寫沒用。"
+  },
+  {
+   "path": "qc.story.24-2[8].pick.demo[0]",
+   "text": "紙上量子贏六倍。可是機器還沒有。"
+  },
+  {
+   "path": "qc.story.24-2[8].pick.demo[1]",
+   "text": "回覆：量子有潛力，這次先用傳統。"
+  },
+  {
+   "path": "qc.story.24-2[9]",
+   "text": "用誤差更正跑大計算，到 2026 年還沒人做到。"
+  },
+  {
+   "path": "qc.story.24-2[10]",
+   "text": "IBM 公布的目標是 2029 年。"
+  },
+  {
+   "path": "qc.story.24-2[11].me[0].t",
+   "text": "紙上贏了，機器要撐得完才算。"
+  },
+  {
+   "path": "qc.story.24-2[11].me[0].do[0]",
+   "text": "兩小時不出錯。我連兩小時不睡都難。"
+  },
+  {
+   "path": "qc.story.24-2[11].me[1].t",
+   "text": "算出來快，不代表今天就能用。"
+  },
+  {
+   "path": "qc.story.24-2[11].me[1].do[0]",
+   "text": "今天能用的，只有那台筆電。"
+  },
+  {
+   "path": "qc.story.24-3[0]",
+   "text": "我還有一個舊檔案。密碼只有 10 碼。"
+  },
+  {
+   "path": "qc.story.24-3[1]",
+   "text": "一百億種。傳統 5 秒，量子 78.5 秒。"
+  },
+  {
+   "path": "qc.story.24-3[2]",
+   "text": "量子的步數少了六萬多倍欸。該用它吧？"
+  },
+  {
+   "path": "qc.story.24-3[3].pick.ctx0",
+   "text": "10 碼：傳統約 5 秒，量子約 78.5 秒。"
+  },
+  {
+   "path": "qc.story.24-3[3].pick.q",
+   "text": "這一題，公司怎麼回覆？"
+  },
+  {
+   "path": "qc.story.24-3[3].pick.opts[0]",
+   "text": "用量子：步數少了六萬多倍"
+  },
+  {
+   "path": "qc.story.24-3[3].pick.opts[1]",
+   "text": "用傳統：題目太小，量子追不上"
+  },
+  {
+   "path": "qc.story.24-3[3].pick.opts[2]",
+   "text": "都別用：量子慢，代表招數錯了"
+  },
+  {
+   "path": "qc.story.24-3[3].pick.lock",
+   "text": "叫貓寫回覆"
+  },
+  {
+   "path": "qc.story.24-3[3].pick.re.ok[0]",
+   "text": "5 秒對 78.5 秒。比總時間，傳統贏。"
+  },
+  {
+   "path": "qc.story.24-3[3].pick.re.ok[1]",
+   "text": "題目太小，開根號省的還不夠。"
+  },
+  {
+   "path": "qc.story.24-3[3].pick.re.steps[0]",
+   "text": "步數少六萬多倍。可是一步慢一百萬倍。"
+  },
+  {
+   "path": "qc.story.24-3[3].pick.re.steps[1]",
+   "text": "乘起來，量子慢了十幾倍。"
+  },
+  {
+   "path": "qc.story.24-3[3].pick.re.wrong[0]",
+   "text": "招數沒錯。14 碼的時候，它快六倍。"
+  },
+  {
+   "path": "qc.story.24-3[3].pick.re.wrong[1]",
+   "text": "是題目太小。"
+  },
+  {
+   "path": "qc.story.24-3[3].pick.demo[0]",
+   "text": "5 秒對 78.5 秒。比的是總時間。"
+  },
+  {
+   "path": "qc.story.24-3[3].pick.demo[1]",
+   "text": "題目太小，用傳統就好。"
+  },
+  {
+   "path": "qc.story.24-3[4]",
+   "text": "10 碼它慢十幾倍。14 碼它快六倍。"
+  },
+  {
+   "path": "qc.story.24-3[5]",
+   "text": "小題目別找它。大題目等機器。"
+  },
+  {
+   "path": "qc.story.c24-door.q[0]",
+   "text": "筆電自己試，明早試得出來嗎？"
+  },
+  {
+   "path": "qc.story.c24-door.steps[0]",
+   "text": "回覆我寫好了。蓋章。"
+  },
+  {
+   "path": "qc.story.c24-door.steps[1].note.by",
+   "text": "貓的公司"
+  },
+  {
+   "path": "qc.story.c24-door.steps[1].note.t[0]",
+   "text": "不會樣樣都快。先看題目是哪一種。"
+  },
+  {
+   "path": "qc.story.c24-door.steps[1].note.t[1]",
+   "text": "14 碼的密碼：量子有潛力，先用傳統。"
+  },
+  {
+   "path": "qc.story.c24-door.steps[2]",
+   "text": "第十八張了。這個新來的，問題真多。"
+  },
+  {
+   "path": "qc.story.c24-door.steps[3]",
+   "text": "快問完了。"
+  },
+  {
+   "path": "qc.story.c24-door.steps[4]",
+   "text": "我是說，快天亮了。"
+  },
+  {
+   "path": "qc.story.c24-door.steps[5]",
+   "text": "筆電還在試。都走到八成了，還沒中。"
+  },
+  {
+   "path": "qc.story.c24-door.steps[6]",
+   "text": "沒有量子電腦，我看是試不出來了。"
+  },
+  {
+   "path": "qc.story.c24-door.steps[7].bet.q",
+   "text": "筆電繼續試。明早八點前，試得出來嗎？"
+  },
+  {
+   "path": "qc.story.c24-door.steps[7].bet.opts[0].t",
+   "text": "試得出來"
+  },
+  {
+   "path": "qc.story.c24-door.steps[7].bet.opts[0].do[0]",
+   "text": "都八成了還沒中。密碼八成不在裡面。"
+  },
+  {
+   "path": "qc.story.c24-door.steps[7].bet.opts[0].do[1]",
+   "text": "我押全部試完都不對。輸的洗碗。"
+  },
+  {
+   "path": "qc.story.c24-door.steps[7].bet.opts[1].t",
+   "text": "到八點還在試"
+  },
+  {
+   "path": "qc.story.c24-door.steps[7].bet.opts[1].do[0]",
+   "text": "我更慘。我押全部試完都不對。"
+  },
+  {
+   "path": "qc.story.c24-door.steps[7].bet.opts[1].do[1]",
+   "text": "輸的洗碗。"
+  },
+  {
+   "path": "qc.story.c24-door.steps[7].bet.opts[2].t",
+   "text": "全部試完都不對"
+  },
+  {
+   "path": "qc.story.c24-door.steps[7].bet.opts[2].do[0]",
+   "text": "那是我要押的。我改押到八點還在試。"
+  },
+  {
+   "path": "qc.story.c24-door.steps[7].bet.opts[2].do[1]",
+   "text": "輸的洗碗。"
+  },
+  {
+   "path": "qc.story.c24-door.steps[7].bet.out",
+   "text": "凌晨三點，筆電試出來了。一共跑了 27 小時。"
+  },
+  {
+   "path": "qc.story.c24-door.bye[0]",
+   "text": "你去忙。我陪筆電熬夜。"
+  },
+  {
+   "path": "qc.c25.name",
+   "text": "放不下"
+  },
+  {
+   "path": "qc.c25.odd",
+   "text": "40 個量子位元，兩台筆電模擬得動嗎？"
+  },
+  {
+   "path": "qc.card.c25.mem.name",
+   "text": "要記幾個數字"
+  },
+  {
+   "path": "qc.card.c25.mem[0]",
+   "text": "每一種 0 和 1 的排法，各要記一個數字。"
+  },
+  {
+   "path": "qc.card.c25.mem[1]",
+   "text": "每多 1 個量子位元，數字就加倍。"
+  },
+  {
+   "path": "qc.card.c25.mem[2]",
+   "text": "10 個要 1,024 個。40 個約一兆個。"
+  },
+  {
+   "path": "qc.card.c25.mem[3]",
+   "text": "每個數字佔 16 bytes。"
+  },
+  {
+   "path": "qc.card.c25.time.name",
+   "text": "換時間"
+  },
+  {
+   "path": "qc.card.c25.time[0]",
+   "text": "1 毫秒是 0.001 秒。步數要先乘它。"
+  },
+  {
+   "path": "qc.card.c25.time[1]",
+   "text": "1 小時是 60 分，1 分是 60 秒。"
+  },
+  {
+   "path": "qc.card.c25.time[2]",
+   "text": "秒換小時，除以 3,600。"
+  },
+  {
+   "path": "qc.card.c25.time[3]",
+   "text": "報告上的時間，一句一句自己換一次。"
+  },
+  {
+   "path": "qc.story.25-1[0]",
+   "text": "筆電的畫面：密碼試出來了。"
+  },
+  {
+   "path": "qc.story.25-1[1].found[0]",
+   "text": "凌晨三點試出來的。一共跑了 27 小時。"
+  },
+  {
+   "path": "qc.story.25-1[1].found[1]",
+   "text": "你押對了。碗我洗。"
+  },
+  {
+   "path": "qc.story.25-1[1].run[0]",
+   "text": "凌晨三點就試出來了。沒拖到八點。"
+  },
+  {
+   "path": "qc.story.25-1[1].run[1]",
+   "text": "兩個都沒押中。碗一起洗。"
+  },
+  {
+   "path": "qc.story.25-1[1].miss[0]",
+   "text": "凌晨三點試出來的。密碼真的在裡面。"
+  },
+  {
+   "path": "qc.story.25-1[1].miss[1]",
+   "text": "兩個都沒押中。碗一起洗。"
+  },
+  {
+   "path": "qc.story.25-1[1].other[0]",
+   "text": "凌晨三點試出來的。一共跑了 27 小時。"
+  },
+  {
+   "path": "qc.story.25-1[2]",
+   "text": "密碼是 97 開頭。難怪排那麼後面。"
+  },
+  {
+   "path": "qc.story.25-1[3].keep.t",
+   "text": "筆電從開跑到試出來，時鐘走了 27 小時。"
+  },
+  {
+   "path": "qc.story.25-1[4].keep.t",
+   "text": "筆電的紀錄：一共跑了 97,000 秒。"
+  },
+  {
+   "path": "qc.story.25-1[5]",
+   "text": "門縫底下，第十九張單子。"
+  },
+  {
+   "path": "qc.story.25-1[6].note.by",
+   "text": "新來的"
+  },
+  {
+   "path": "qc.story.25-1[6].note.t[0]",
+   "text": "20 個量子位元，筆電就模擬得動。"
+  },
+  {
+   "path": "qc.story.25-1[6].note.t[1]",
+   "text": "40 個，兩台筆電就夠了吧？"
+  },
+  {
+   "path": "qc.story.25-1[7]",
+   "text": "夠。位元兩倍，筆電兩台。"
+  },
+  {
+   "path": "qc.story.25-1[8]",
+   "text": "公司順便賣筆電。真的。"
+  },
+  {
+   "path": "qc.story.25-1[9]",
+   "text": "那台理想機器，是筆電假裝的。"
+  },
+  {
+   "path": "qc.story.25-1[10]",
+   "text": "假裝，就是把每一種排法都記下來。"
+  },
+  {
+   "path": "qc.story.25-1[11]",
+   "text": "2 個量子位元：00、01、10、11。"
+  },
+  {
+   "path": "qc.story.25-1[12]",
+   "text": "四種排法，各要記一個數字。就是振幅。"
+  },
+  {
+   "path": "qc.story.25-1[13]",
+   "text": "我在地上排卡片。一種排法一張。"
+  },
+  {
+   "path": "qc.story.25-1[14].pick.q",
+   "text": "2 個要 4 張。量子位元變 4 個，要幾張？"
+  },
+  {
+   "path": "qc.story.25-1[14].pick.opts[0]",
+   "text": "6 張"
+  },
+  {
+   "path": "qc.story.25-1[14].pick.opts[1]",
+   "text": "8 張"
+  },
+  {
+   "path": "qc.story.25-1[14].pick.opts[2]",
+   "text": "16 張"
+  },
+  {
+   "path": "qc.story.25-1[14].pick.lock",
+   "text": "叫貓去排"
+  },
+  {
+   "path": "qc.story.25-1[14].pick.re.ok[0]",
+   "text": "3 個：每張後面接 0 或 1。8 張。"
+  },
+  {
+   "path": "qc.story.25-1[14].pick.re.ok[1]",
+   "text": "4 個：再接一次。16 張。"
+  },
+  {
+   "path": "qc.story.25-1[14].pick.re.lin[0]",
+   "text": "我排了 8 張。那是 3 個的。"
+  },
+  {
+   "path": "qc.story.25-1[14].pick.re.lin[1]",
+   "text": "4 個還要再多一倍。16 張。"
+  },
+  {
+   "path": "qc.story.25-1[14].pick.demo[0]",
+   "text": "2 個 4 張。3 個 8 張。4 個 16 張。"
+  },
+  {
+   "path": "qc.story.25-1[14].pick.demo[1]",
+   "text": "每多 1 個量子位元，就加倍。"
+  },
+  {
+   "path": "qc.story.25-1[15].me[0].t",
+   "text": "多 1 個，每種排法後面多接 0 或 1。"
+  },
+  {
+   "path": "qc.story.25-1[15].me[0].do[0]",
+   "text": "所以每多 1 個就加倍。一張都跑不掉。"
+  },
+  {
+   "path": "qc.story.25-1[15].me[1].t",
+   "text": "位元多一倍，張數可不只多一倍。"
+  },
+  {
+   "path": "qc.story.25-1[15].me[1].do[0]",
+   "text": "每多 1 個就加倍。2 個到 4 個，加倍兩次。"
+  },
+  {
+   "path": "qc.story.25-1[16]",
+   "text": "加倍 10 次。10 個量子位元，要 1,024 個數字。"
+  },
+  {
+   "path": "qc.story.25-1[17]",
+   "text": "再 10 個，再乘一千多。20 個，約一百萬個。"
+  },
+  {
+   "path": "qc.story.25-1[18]",
+   "text": "筆電裡，每個數字佔 16 bytes。"
+  },
+  {
+   "path": "qc.story.25-1[19]",
+   "text": "公司那台筆電，記憶體 16 GB。"
+  },
+  {
+   "path": "qc.story.25-1[20].show.name",
+   "text": "筆電要記多少"
+  },
+  {
+   "path": "qc.story.25-1[20].show.lines[0]",
+   "text": "10 個：1,024 個數字。"
+  },
+  {
+   "path": "qc.story.25-1[20].show.lines[1]",
+   "text": "20 個：約一百萬個，約 17 MB。"
+  },
+  {
+   "path": "qc.story.25-1[20].show.lines[2]",
+   "text": "30 個：約十億個，約 17 GB。"
+  },
+  {
+   "path": "qc.story.25-1[20].show.lines[3]",
+   "text": "40 個：約一兆個，約 17,600 GB。"
+  },
+  {
+   "path": "qc.story.25-1[20].show.label",
+   "text": "看完了"
+  },
+  {
+   "path": "qc.story.25-1[21]",
+   "text": "20 到 40，多了一百萬倍。"
+  },
+  {
+   "path": "qc.story.25-1[22]",
+   "text": "兩台筆電？要一千一百台。"
+  },
+  {
+   "path": "qc.story.25-1[23]",
+   "text": "50 個要 18 PB。1 PB 是一百萬 GB。"
+  },
+  {
+   "path": "qc.story.25-1[24]",
+   "text": "超級電腦 El Capitan，記憶體約 5.4 PB。"
+  },
+  {
+   "path": "qc.story.25-1[25]",
+   "text": "5.4 PB 是 2024 年公布的數字。"
+  },
+  {
+   "path": "qc.story.25-1[26]",
+   "text": "50 個，三台 El Capitan 都放不下。"
+  },
+  {
+   "path": "qc.story.25-1[27]",
+   "text": "那 41 個呢？比 40 個多 1 個而已。"
+  },
+  {
+   "path": "qc.story.25-1[28].pick.ctx0",
+   "text": "40 個量子位元，要 1,100 台筆電。"
+  },
+  {
+   "path": "qc.story.25-1[28].pick.q",
+   "text": "41 個，要怎麼訂？"
+  },
+  {
+   "path": "qc.story.25-1[28].pick.opts[0]",
+   "text": "多訂 1 台就好"
+  },
+  {
+   "path": "qc.story.25-1[28].pick.opts[1]",
+   "text": "照比例，多訂 27 台"
+  },
+  {
+   "path": "qc.story.25-1[28].pick.opts[2]",
+   "text": "再多一倍，訂 2,200 台"
+  },
+  {
+   "path": "qc.story.25-1[28].pick.lock",
+   "text": "叫貓去訂"
+  },
+  {
+   "path": "qc.story.25-1[28].pick.re.ok[0]",
+   "text": "多 1 個就加倍。2,200 台。"
+  },
+  {
+   "path": "qc.story.25-1[28].pick.re.ok[1]",
+   "text": "公司不賣筆電了。賣不完。"
+  },
+  {
+   "path": "qc.story.25-1[28].pick.re.lin[0]",
+   "text": "我照比例多訂了 27 台。"
+  },
+  {
+   "path": "qc.story.25-1[28].pick.re.lin[1]",
+   "text": "多 1 個是加倍。要再來 1,100 台。"
+  },
+  {
+   "path": "qc.story.25-1[28].pick.demo[0]",
+   "text": "多 1 個量子位元，數字就加倍。"
+  },
+  {
+   "path": "qc.story.25-1[28].pick.demo[1]",
+   "text": "1,100 × 2，是 2,200 台。"
+  },
+  {
+   "path": "qc.story.25-2[0]",
+   "text": "密碼那件，我要寫一份報告。貼門口。"
+  },
+  {
+   "path": "qc.story.25-2[1]",
+   "text": "第一句：筆電跑了 97,000 秒。"
+  },
+  {
+   "path": "qc.story.25-2[2]",
+   "text": "秒換小時，除以 1,000。就是 97 小時。"
+  },
+  {
+   "path": "qc.story.25-2[3]",
+   "text": "真的。"
+  },
+  {
+   "path": "qc.story.25-2[4]",
+   "text": "挑一張紀錄，拿給貓看。"
+  },
+  {
+   "path": "qc.story.25-2[5].catch.claim",
+   "text": "97,000 秒，就是 97 小時。真的。"
+  },
+  {
+   "path": "qc.story.25-2[5].catch.re.ok[0]",
+   "text": "時鐘只走了 27 小時。"
+  },
+  {
+   "path": "qc.story.25-2[5].catch.re.ok[1]",
+   "text": "97 小時是四天多。我才等兩晚。"
+  },
+  {
+   "path": "qc.story.25-2[5].catch.re.ok[2]",
+   "text": "那 1,000 是哪來的？"
+  },
+  {
+   "path": "qc.story.25-2[5].catch.re.other[0]",
+   "text": "這張也寫 97,000 秒。跟我說的一樣。"
+  },
+  {
+   "path": "qc.story.25-2[6]",
+   "text": "一分鐘幾秒？一小時幾分鐘？"
+  },
+  {
+   "path": "qc.story.25-2[7].pick.q",
+   "text": "97,000 秒，要怎麼換成小時？"
+  },
+  {
+   "path": "qc.story.25-2[7].pick.opts[0]",
+   "text": "除以 1,000"
+  },
+  {
+   "path": "qc.story.25-2[7].pick.opts[1]",
+   "text": "除以 60"
+  },
+  {
+   "path": "qc.story.25-2[7].pick.opts[2]",
+   "text": "除以 3,600"
+  },
+  {
+   "path": "qc.story.25-2[7].pick.lock",
+   "text": "叫貓按計算機"
+  },
+  {
+   "path": "qc.story.25-2[7].pick.re.ok[0]",
+   "text": "97,000 ÷ 3,600，約 27。"
+  },
+  {
+   "path": "qc.story.25-2[7].pick.re.ok[1]",
+   "text": "27 小時。跟時鐘一樣。"
+  },
+  {
+   "path": "qc.story.25-2[7].pick.re.k[0]",
+   "text": "除以 1,000，是 97。"
+  },
+  {
+   "path": "qc.story.25-2[7].pick.re.k[1]",
+   "text": "時鐘只走了 27 小時。對不上。"
+  },
+  {
+   "path": "qc.story.25-2[7].pick.re.min[0]",
+   "text": "除以 60，是 1,617。"
+  },
+  {
+   "path": "qc.story.25-2[7].pick.re.min[1]",
+   "text": "那是分鐘。還要再除一次 60。"
+  },
+  {
+   "path": "qc.story.25-2[7].pick.demo[0]",
+   "text": "一小時 60 分，一分 60 秒。60 × 60 ＝ 3,600。"
+  },
+  {
+   "path": "qc.story.25-2[7].pick.demo[1]",
+   "text": "97,000 ÷ 3,600，約 27。跟時鐘一樣。"
+  },
+  {
+   "path": "qc.story.25-2[8].me[0].t",
+   "text": "60 秒一分，60 分一小時。要除兩次。"
+  },
+  {
+   "path": "qc.story.25-2[8].me[0].do[0]",
+   "text": "毫秒換秒才是 1,000。我搞混了。"
+  },
+  {
+   "path": "qc.story.25-2[8].me[1].t",
+   "text": "1,000 是毫秒換秒用的。"
+  },
+  {
+   "path": "qc.story.25-2[8].me[1].do[0]",
+   "text": "秒換小時是 3,600。我搞混了。"
+  },
+  {
+   "path": "qc.story.25-2[9]",
+   "text": "第二句：量子 7,850,000 步，7,850,000 秒。"
+  },
+  {
+   "path": "qc.story.25-2[10]",
+   "text": "量子電腦一步 1 毫秒（教學值）。"
+  },
+  {
+   "path": "qc.story.25-2[11].me[0].t",
+   "text": "一步是 1 毫秒。要先乘 0.001。"
+  },
+  {
+   "path": "qc.story.25-2[11].me[0].do[0]",
+   "text": "7,850 秒。差一千倍。好險。"
+  },
+  {
+   "path": "qc.story.25-2[11].me[1].t",
+   "text": "那是步數，還沒換成秒。"
+  },
+  {
+   "path": "qc.story.25-2[11].me[1].do[0]",
+   "text": "一步 0.001 秒。7,850 秒。好險。"
+  },
+  {
+   "path": "qc.story.25-2[12]",
+   "text": "好。報告重寫。三句。"
+  },
+  {
+   "path": "qc.story.25-2[13].pick.q",
+   "text": "貓寫的三句，哪一句站不住腳？"
+  },
+  {
+   "path": "qc.story.25-2[13].pick.opts[0]",
+   "text": "筆電跑了 97,000 秒，約 27 小時。"
+  },
+  {
+   "path": "qc.story.25-2[13].pick.opts[1]",
+   "text": "量子要 7,850,000 步，共 7,850 秒。"
+  },
+  {
+   "path": "qc.story.25-2[13].pick.opts[2]",
+   "text": "7,850 秒，大約是 131 小時。"
+  },
+  {
+   "path": "qc.story.25-2[13].pick.lock",
+   "text": "叫貓改這句"
+  },
+  {
+   "path": "qc.story.25-2[13].pick.re.ok[0]",
+   "text": "7,850 ÷ 60，是 131 分鐘。"
+  },
+  {
+   "path": "qc.story.25-2[13].pick.re.ok[1]",
+   "text": "我少除一次 60。約 2.2 小時。我改。"
+  },
+  {
+   "path": "qc.story.25-2[13].pick.re.a[0]",
+   "text": "這句剛剛才對過時鐘。沒錯。"
+  },
+  {
+   "path": "qc.story.25-2[13].pick.re.b[0]",
+   "text": "一步 0.001 秒。7,850,000 × 0.001。"
+  },
+  {
+   "path": "qc.story.25-2[13].pick.re.b[1]",
+   "text": "7,850 秒。這句沒錯。"
+  },
+  {
+   "path": "qc.story.25-2[13].pick.demo[0]",
+   "text": "7,850 ÷ 3,600，約 2.2。"
+  },
+  {
+   "path": "qc.story.25-2[13].pick.demo[1]",
+   "text": "131 是分鐘。第三句我寫錯。"
+  },
+  {
+   "path": "qc.story.c25-door.q[0]",
+   "text": "筆電一個一個加，明早停在幾個？"
+  },
+  {
+   "path": "qc.story.c25-door.steps[0]",
+   "text": "回覆我寫好了。蓋章。"
+  },
+  {
+   "path": "qc.story.c25-door.steps[1].note.by",
+   "text": "貓的公司"
+  },
+  {
+   "path": "qc.story.c25-door.steps[1].note.t[0]",
+   "text": "兩台不夠。40 個要一千一百台筆電。"
+  },
+  {
+   "path": "qc.story.c25-door.steps[1].note.t[1]",
+   "text": "每多 1 個量子位元，要記的數字就加倍。"
+  },
+  {
+   "path": "qc.story.c25-door.steps[2]",
+   "text": "對了。新人的報到單下來了。"
+  },
+  {
+   "path": "qc.story.c25-door.steps[3]",
+   "text": "明天到。"
+  },
+  {
+   "path": "qc.story.c25-door.steps[4]",
+   "text": "明天才到？"
+  },
+  {
+   "path": "qc.story.c25-door.steps[5]",
+   "text": "那這十九張單子，是誰寫的？"
+  },
+  {
+   "path": "qc.story.c25-door.steps[6]",
+   "text": "對講機那頭，只剩吃宵夜的聲音。"
+  },
+  {
+   "path": "qc.story.c25-door.steps[7].me[0].t",
+   "text": "明天人到了，再問。"
+  },
+  {
+   "path": "qc.story.c25-door.steps[7].me[0].do[0]",
+   "text": "……明天。"
+  },
+  {
+   "path": "qc.story.c25-door.steps[7].me[1].t",
+   "text": "先把今晚的事做完。"
+  },
+  {
+   "path": "qc.story.c25-door.steps[7].me[1].do[0]",
+   "text": "……好。先做事。"
+  },
+  {
+   "path": "qc.story.c25-door.steps[8]",
+   "text": "筆電還開著。我叫它一個一個往上加。"
+  },
+  {
+   "path": "qc.story.c25-door.steps[9]",
+   "text": "從 20 個量子位元開始。加到放不下為止。"
+  },
+  {
+   "path": "qc.story.c25-door.steps[10]",
+   "text": "20 個才 17 MB。16 GB 是它的九百多倍。"
+  },
+  {
+   "path": "qc.story.c25-door.steps[11].bet.q",
+   "text": "筆電一個一個往上加。明早停在幾個？"
+  },
+  {
+   "path": "qc.story.c25-door.steps[11].bet.opts[0].t",
+   "text": "停在 29 個"
+  },
+  {
+   "path": "qc.story.c25-door.steps[11].bet.opts[0].do[0]",
+   "text": "空間九百多倍，位元也放九百多倍。"
+  },
+  {
+   "path": "qc.story.c25-door.steps[11].bet.opts[0].do[1]",
+   "text": "我押它整夜都沒停。輸的洗碗。"
+  },
+  {
+   "path": "qc.story.c25-door.steps[11].bet.opts[1].t",
+   "text": "停在 30 個"
+  },
+  {
+   "path": "qc.story.c25-door.steps[11].bet.opts[1].do[0]",
+   "text": "空間九百多倍，位元也放九百多倍。"
+  },
+  {
+   "path": "qc.story.c25-door.steps[11].bet.opts[1].do[1]",
+   "text": "我押它整夜都沒停。輸的洗碗。"
+  },
+  {
+   "path": "qc.story.c25-door.steps[11].bet.opts[2].t",
+   "text": "整夜都沒停"
+  },
+  {
+   "path": "qc.story.c25-door.steps[11].bet.opts[2].do[0]",
+   "text": "那是我要押的。我改押 30 個。"
+  },
+  {
+   "path": "qc.story.c25-door.steps[11].bet.opts[2].do[1]",
+   "text": "輸的洗碗。"
+  },
+  {
+   "path": "qc.story.c25-door.steps[11].bet.out",
+   "text": "筆電停在 29 個。第 30 個要 17 GB，放不下。"
+  },
+  {
+   "path": "qc.story.c25-door.bye[0]",
+   "text": "你去忙。我去多洗一個碗。明天用。"
+  },
+  {
    "path": "qc.c26.name",
    "text": "換你寫"
   },
@@ -13562,7 +15398,7 @@
   },
   {
    "path": "qc.story.26-2[9].pick.re.ok[1]",
-   "text": "要一千台筆電才裝得下。"
+   "text": "昨晚算過。要一千多台筆電。"
   },
   {
    "path": "qc.story.26-2[9].pick.re.lin[0]",
@@ -13590,7 +15426,7 @@
   },
   {
    "path": "qc.story.26-2[9].pick.demo[2]",
-   "text": "筆電只有 16 GB。要一千台。"
+   "text": "筆電只有 16 GB。要一千多台。"
   },
   {
    "path": "qc.story.26-2[10].me[0].t",
@@ -14011,6 +15847,30 @@
   {
    "path": "qc.can.c22.audit",
    "text": "我能找出編譯報告裡站不住腳的話。"
+  },
+  {
+   "path": "qc.can.c23.kind",
+   "text": "我能說出平方加速和指數加速差在哪。"
+  },
+  {
+   "path": "qc.can.c23.time",
+   "text": "我能算出傳統和量子各要跑多久。"
+  },
+  {
+   "path": "qc.can.c24.fit",
+   "text": "我能判斷一個問題適不適合量子電腦。"
+  },
+  {
+   "path": "qc.can.c24.worth",
+   "text": "我能判斷一個問題值不值得用量子電腦。"
+  },
+  {
+   "path": "qc.can.c25.mem",
+   "text": "我能算出幾個量子位元要記多少數字。"
+  },
+  {
+   "path": "qc.can.c25.audit",
+   "text": "我能找出報告裡換算錯的時間。"
   },
   {
    "path": "qc.can.c26.prob",
@@ -18454,19 +20314,19 @@
   },
   {
    "path": "qc.proof.q17a_0606d.why[0]",
-   "text": "160 μs 是兩個 T1。"
+   "text": "等一個 T1，還剩 37%，不是一半。"
   },
   {
    "path": "qc.proof.q17a_0606d.why[1]",
-   "text": "0.37 × 0.37，約 14%，不會只剩 5%。"
+   "text": "剩一半只要 0.69 個 T1，約 55 μs。"
   },
   {
    "path": "qc.proof.q17a_0606d.why[2]",
-   "text": "剩一半要 0.69 個 T1，約 55 μs。"
+   "text": "160 μs 是兩個 T1，約剩 14%。"
   },
   {
    "path": "qc.proof.q17a_0606d.why[3]",
-   "text": "再等 55 μs，一半再剩一半，是 25%。"
+   "text": "16 μs 是 0.2 個 T1，約剩 82%。"
   },
   {
    "path": "qc.proof.q17a_0606d.why[4]",
@@ -18474,15 +20334,15 @@
   },
   {
    "path": "qc.proof.q17a_0606d.opts[0]",
-   "text": "等 55 μs，大約還剩一半"
+   "text": "等 16 μs，大約還剩 82%"
   },
   {
    "path": "qc.proof.q17a_0606d.opts[1]",
-   "text": "等 160 μs，大約還剩 5%"
+   "text": "等 80 μs，大約還剩一半"
   },
   {
    "path": "qc.proof.q17a_0606d.opts[2]",
-   "text": "等 110 μs，大約還剩 25%"
+   "text": "等 160 μs，大約還剩 14%"
   },
   {
    "path": "qc.proof.q17a_0606g.ctx[0]",
@@ -19839,6 +21699,662 @@
   {
    "path": "qc.proof.q22w_0806.opts[2]",
    "text": "跑 1,000 次，約有 370 次中途出錯。"
+  },
+  {
+   "path": "qc.proof.q23a_0901.ctx[0]",
+   "text": "物流公司要排送貨順序。"
+  },
+  {
+   "path": "qc.proof.q23a_0901.ctx[1]",
+   "text": "合格的排法只有一種，只能一種一種試。"
+  },
+  {
+   "path": "qc.proof.q23a_0901.ctx[2]",
+   "text": "量子電腦用葛羅佛演算法，今年約要 4,000 步。"
+  },
+  {
+   "path": "qc.proof.q23a_0901.ctx[3]",
+   "text": "明年送貨點變多，排法變成 25 倍。"
+  },
+  {
+   "path": "qc.proof.q23a_0901.q[0]",
+   "text": "明年，量子電腦大約要幾步？"
+  },
+  {
+   "path": "qc.proof.q23a_0901.why[0]",
+   "text": "葛羅佛是平方加速，步數跟著開根號走。"
+  },
+  {
+   "path": "qc.proof.q23a_0901.why[1]",
+   "text": "排法 25 倍，步數只多 5 倍。"
+  },
+  {
+   "path": "qc.proof.q23a_0901.why[2]",
+   "text": "4,000 × 5 ＝ 20,000 步。"
+  },
+  {
+   "path": "qc.proof.q23a_0901.why[3]",
+   "text": "傳統一種一種試，才會多 25 倍。"
+  },
+  {
+   "path": "qc.proof.q23a_0902.ctx[0]",
+   "text": "物流公司還有一題：排貨架。"
+  },
+  {
+   "path": "qc.proof.q23a_0902.ctx[1]",
+   "text": "排法一共 9 億種，只能一種一種試。"
+  },
+  {
+   "path": "qc.proof.q23a_0902.ctx[2]",
+   "text": "量子電腦用葛羅佛演算法。"
+  },
+  {
+   "path": "qc.proof.q23a_0902.ctx[3]",
+   "text": "它每一步要 1 毫秒。"
+  },
+  {
+   "path": "qc.proof.q23a_0902.q[0]",
+   "text": "量子電腦大約要跑幾秒？"
+  },
+  {
+   "path": "qc.proof.q23a_0902.why[0]",
+   "text": "9 億開根號，是 30,000。"
+  },
+  {
+   "path": "qc.proof.q23a_0902.why[1]",
+   "text": "步數：0.785 × 30,000 ＝ 23,550 步。"
+  },
+  {
+   "path": "qc.proof.q23a_0902.why[2]",
+   "text": "1 毫秒是 0.001 秒。"
+  },
+  {
+   "path": "qc.proof.q23a_0902.why[3]",
+   "text": "23,550 × 0.001 ＝ 23.55 秒。"
+  },
+  {
+   "path": "qc.proof.q23b_0901.ctx[0]",
+   "text": "資安公司有兩種題目。"
+  },
+  {
+   "path": "qc.proof.q23b_0901.ctx[1]",
+   "text": "甲用葛羅佛：密碼堆變成 10,000 倍大。"
+  },
+  {
+   "path": "qc.proof.q23b_0901.ctx[2]",
+   "text": "乙用秀爾：要拆的數長了 10 位。"
+  },
+  {
+   "path": "qc.proof.q23b_0901.ctx[3]",
+   "text": "傳統拆大數，每長 1 位步數就翻倍。"
+  },
+  {
+   "path": "qc.proof.q23b_0901.q[0]",
+   "text": "哪一題，量子的領先拉開得比較多？"
+  },
+  {
+   "path": "qc.proof.q23b_0901.why[0]",
+   "text": "甲：傳統多 10,000 倍，量子只多 100 倍。"
+  },
+  {
+   "path": "qc.proof.q23b_0901.why[1]",
+   "text": "領先多拉開 100 倍。"
+  },
+  {
+   "path": "qc.proof.q23b_0901.why[2]",
+   "text": "乙：傳統翻倍 10 次，是 1,024 倍。"
+  },
+  {
+   "path": "qc.proof.q23b_0901.why[3]",
+   "text": "秀爾只多一點，領先多拉開約一千倍。"
+  },
+  {
+   "path": "qc.proof.q23b_0901.why[4]",
+   "text": "指數加速拉開得比較多。"
+  },
+  {
+   "path": "qc.proof.q23b_0901.opts[0]",
+   "text": "甲拉開得多"
+  },
+  {
+   "path": "qc.proof.q23b_0901.opts[1]",
+   "text": "兩題一樣多"
+  },
+  {
+   "path": "qc.proof.q23b_0901.opts[2]",
+   "text": "乙拉開得多"
+  },
+  {
+   "path": "qc.proof.q23b_0901.reasons[0]",
+   "text": "甲的領先只多拉開 100 倍"
+  },
+  {
+   "path": "qc.proof.q23b_0901.reasons[1]",
+   "text": "甲的領先多拉開 10,000 倍"
+  },
+  {
+   "path": "qc.proof.q23b_0901.reasons[2]",
+   "text": "甲的領先固定，不會再拉開"
+  },
+  {
+   "path": "qc.proof.q23b_0902.ctx[0]",
+   "text": "甲題今年有 1 億組舊密碼。"
+  },
+  {
+   "path": "qc.proof.q23b_0902.ctx[1]",
+   "text": "只有一組對，只能一組一組試。"
+  },
+  {
+   "path": "qc.proof.q23b_0902.ctx[2]",
+   "text": "傳統電腦每秒試 100 萬組。"
+  },
+  {
+   "path": "qc.proof.q23b_0902.ctx[3]",
+   "text": "量子用葛羅佛演算法，每一步 1 毫秒。"
+  },
+  {
+   "path": "qc.proof.q23b_0902.q[0]",
+   "text": "平均來說，量子比傳統快幾倍？"
+  },
+  {
+   "path": "qc.proof.q23b_0902.why[0]",
+   "text": "傳統平均試一半：5,000 萬組。"
+  },
+  {
+   "path": "qc.proof.q23b_0902.why[1]",
+   "text": "每秒 100 萬組，要 50 秒。"
+  },
+  {
+   "path": "qc.proof.q23b_0902.why[2]",
+   "text": "量子：0.785 × 10,000 ＝ 7,850 步。"
+  },
+  {
+   "path": "qc.proof.q23b_0902.why[3]",
+   "text": "每步 0.001 秒，要 7.85 秒。"
+  },
+  {
+   "path": "qc.proof.q23b_0902.why[4]",
+   "text": "50 ÷ 7.85，約 6.4 倍。"
+  },
+  {
+   "path": "qc.proof.q23w_0901.ctx[0]",
+   "text": "量子電腦每一步比傳統電腦慢 10⁴ 倍。某搜尋問題是平方加速：傳統約 N 步，量子約 √N 步。"
+  },
+  {
+   "path": "qc.proof.q23w_0901.q[0]",
+   "text": "N 大約要超過多少，量子才追得上？"
+  },
+  {
+   "path": "qc.proof.q23w_0901.why[0]",
+   "text": "量子的時間約是 √N × 10⁴ 個傳統步，傳統約 N 步；相等時 √N = 10⁴，N = 10⁸，再大量子就領先。只要 N 超過 10⁴ 是忘了量子也要走 √N 步；平方加速的領先會隨 N 變大，不會永遠追不上。"
+  },
+  {
+   "path": "qc.proof.q23w_0901.opts[0]",
+   "text": "約 10⁴"
+  },
+  {
+   "path": "qc.proof.q23w_0901.opts[1]",
+   "text": "永遠追不上"
+  },
+  {
+   "path": "qc.proof.q23w_0901.opts[2]",
+   "text": "約 10⁸"
+  },
+  {
+   "path": "qc.proof.q23w_0902.ctx[0]",
+   "text": "搜尋空間 N = 9 × 10¹⁴。傳統電腦平均試一半，每秒試 10⁹ 次。量子電腦約要 0.785 × √N 步，每步 1 毫秒。"
+  },
+  {
+   "path": "qc.proof.q23w_0902.q[0]",
+   "text": "量子比傳統快幾倍？"
+  },
+  {
+   "path": "qc.proof.q23w_0902.why[0]",
+   "text": "傳統：4.5 × 10¹⁴ ÷ 10⁹ = 4.5 × 10⁵ 秒。量子：√N = 3 × 10⁷，乘 0.785 約 2.36 × 10⁷ 步，每步 0.001 秒，約 2.36 × 10⁴ 秒。4.5 × 10⁵ ÷ 2.36 × 10⁴ ≈ 19 倍。"
+  },
+  {
+   "path": "qc.proof.q24a_0103.ctx[0]",
+   "text": "醫院想把三件事交給量子電腦。"
+  },
+  {
+   "path": "qc.proof.q24a_0103.ctx[1]",
+   "text": "甲：病歷全存進去，要查就量。"
+  },
+  {
+   "path": "qc.proof.q24a_0103.ctx[2]",
+   "text": "乙：拆開一個很大的數，測加密。"
+  },
+  {
+   "path": "qc.proof.q24a_0103.ctx[3]",
+   "text": "丙：同時幫一萬個病人排掛號。"
+  },
+  {
+   "path": "qc.proof.q24a_0103.q[0]",
+   "text": "哪一件適合交給量子電腦？"
+  },
+  {
+   "path": "qc.proof.q24a_0103.why[0]",
+   "text": "拆大數有專門的演算法（秀爾）。"
+  },
+  {
+   "path": "qc.proof.q24a_0103.why[1]",
+   "text": "它適合量子電腦，只是機器要很大。"
+  },
+  {
+   "path": "qc.proof.q24a_0103.why[2]",
+   "text": "病歷放進疊加，量一次只拿得回一筆。"
+  },
+  {
+   "path": "qc.proof.q24a_0103.why[3]",
+   "text": "疊加也不是同時做很多件事。"
+  },
+  {
+   "path": "qc.proof.q24a_0103.opts[0]",
+   "text": "甲：存病歷"
+  },
+  {
+   "path": "qc.proof.q24a_0103.opts[1]",
+   "text": "乙：拆大數"
+  },
+  {
+   "path": "qc.proof.q24a_0103.opts[2]",
+   "text": "丙：排掛號"
+  },
+  {
+   "path": "qc.proof.q24a_0103.reasons[0]",
+   "text": "疊加能同時做一萬件事"
+  },
+  {
+   "path": "qc.proof.q24a_0103.reasons[1]",
+   "text": "疊加一次存下，查得更快"
+  },
+  {
+   "path": "qc.proof.q24a_0103.reasons[2]",
+   "text": "有專門的招數，只是機器要大"
+  },
+  {
+   "path": "qc.proof.q24a_0903.ctx[0]",
+   "text": "醫院的排班題，只能一種一種試。"
+  },
+  {
+   "path": "qc.proof.q24a_0903.ctx[1]",
+   "text": "量子電腦用葛羅佛演算法。"
+  },
+  {
+   "path": "qc.proof.q24a_0903.ctx[2]",
+   "text": "今年的規模：傳統約 1 分鐘，量子約 10 分鐘。"
+  },
+  {
+   "path": "qc.proof.q24a_0903.ctx[3]",
+   "text": "三年後，排法會變成 10,000 倍。"
+  },
+  {
+   "path": "qc.proof.q24a_0903.q[0]",
+   "text": "三年後，傳統要的時間是量子的幾倍？"
+  },
+  {
+   "path": "qc.proof.q24a_0903.why[0]",
+   "text": "傳統的時間跟著排法走，多 10,000 倍。"
+  },
+  {
+   "path": "qc.proof.q24a_0903.why[1]",
+   "text": "1 分鐘變成 10,000 分鐘。"
+  },
+  {
+   "path": "qc.proof.q24a_0903.why[2]",
+   "text": "量子跟著開根號走，只多 100 倍。"
+  },
+  {
+   "path": "qc.proof.q24a_0903.why[3]",
+   "text": "10 分鐘變成 1,000 分鐘。"
+  },
+  {
+   "path": "qc.proof.q24a_0903.why[4]",
+   "text": "10,000 ÷ 1,000 ＝ 10 倍。量子反而快。"
+  },
+  {
+   "path": "qc.proof.q24b_0103.ctx[0]",
+   "text": "電池工廠收到三個量子電腦的提案。"
+  },
+  {
+   "path": "qc.proof.q24b_0103.ctx[1]",
+   "text": "甲：用量子位元當硬碟，存產線紀錄。"
+  },
+  {
+   "path": "qc.proof.q24b_0103.ctx[2]",
+   "text": "乙：算新電解液分子裡電子的能量。"
+  },
+  {
+   "path": "qc.proof.q24b_0103.ctx[3]",
+   "text": "丙：排程放進疊加，量一次讀出最好的。"
+  },
+  {
+   "path": "qc.proof.q24b_0103.q[0]",
+   "text": "哪一個提案最該優先評估？"
+  },
+  {
+   "path": "qc.proof.q24b_0103.why[0]",
+   "text": "分子裡的電子，本身就是量子系統。"
+  },
+  {
+   "path": "qc.proof.q24b_0103.why[1]",
+   "text": "用量子位元去對應，正是它的長處。"
+  },
+  {
+   "path": "qc.proof.q24b_0103.why[2]",
+   "text": "量一次只落定一個結果，當不了硬碟。"
+  },
+  {
+   "path": "qc.proof.q24b_0103.why[3]",
+   "text": "排程放進疊加直接量，只會隨機拿到一種。"
+  },
+  {
+   "path": "qc.proof.q24b_0103.opts[0]",
+   "text": "甲：當硬碟"
+  },
+  {
+   "path": "qc.proof.q24b_0103.opts[1]",
+   "text": "乙：算電子"
+  },
+  {
+   "path": "qc.proof.q24b_0103.opts[2]",
+   "text": "丙：排排程"
+  },
+  {
+   "path": "qc.proof.q24b_0103.reasons[0]",
+   "text": "電子本身就照量子的規則走"
+  },
+  {
+   "path": "qc.proof.q24b_0103.reasons[1]",
+   "text": "量子位元一次能存下大量資料"
+  },
+  {
+   "path": "qc.proof.q24b_0103.reasons[2]",
+   "text": "疊加同時試遍，一次讀出最好的"
+  },
+  {
+   "path": "qc.proof.q24b_0903.ctx[0]",
+   "text": "工廠還有一個搜尋問題，只能一種一種試。"
+  },
+  {
+   "path": "qc.proof.q24b_0903.ctx[1]",
+   "text": "量子電腦用葛羅佛演算法。"
+  },
+  {
+   "path": "qc.proof.q24b_0903.ctx[2]",
+   "text": "今年的規模：傳統約 50 秒，量子約 500 秒。"
+  },
+  {
+   "path": "qc.proof.q24b_0903.q[0]",
+   "text": "題目要變成幾倍大，兩邊才一樣快？"
+  },
+  {
+   "path": "qc.proof.q24b_0903.why[0]",
+   "text": "題目變成 100 倍時："
+  },
+  {
+   "path": "qc.proof.q24b_0903.why[1]",
+   "text": "傳統也多 100 倍，要 5,000 秒。"
+  },
+  {
+   "path": "qc.proof.q24b_0903.why[2]",
+   "text": "量子跟著開根號，只多 10 倍。"
+  },
+  {
+   "path": "qc.proof.q24b_0903.why[3]",
+   "text": "500 × 10 ＝ 5,000 秒，兩邊一樣快。"
+  },
+  {
+   "path": "qc.proof.q24b_0903.why[4]",
+   "text": "題目再大，量子就領先。"
+  },
+  {
+   "path": "qc.proof.q24w_0103.ctx[0]",
+   "text": "一家化工公司帶來三件工作。"
+  },
+  {
+   "path": "qc.proof.q24w_0103.q[0]",
+   "text": "哪一件最值得交給量子電腦？"
+  },
+  {
+   "path": "qc.proof.q24w_0103.why[0]",
+   "text": "分子裡的電子本身就是量子系統，狀態要一大堆振幅來描述，正是量子電腦擅長的。存資料、查資料不是它的長處（資料進出慢，量一次只給一個結果）；疊加也不等於同時服務很多人。"
+  },
+  {
+   "path": "qc.proof.q24w_0103.opts[0]",
+   "text": "把十年的銷售紀錄存進去查詢"
+  },
+  {
+   "path": "qc.proof.q24w_0103.opts[1]",
+   "text": "讓公司網站同時服務更多顧客"
+  },
+  {
+   "path": "qc.proof.q24w_0103.opts[2]",
+   "text": "算出新觸媒分子裡電子的能量"
+  },
+  {
+   "path": "qc.proof.q24w_0903.ctx[0]",
+   "text": "兩個問題，量子每步 1 毫秒。甲：N = 10¹⁵，傳統約 6 天，量子約 7 小時。乙：N = 10⁹，傳統不到 1 秒，量子約 25 秒。假設能用的量子電腦，最多只能連續穩定跑 30 分鐘。"
+  },
+  {
+   "path": "qc.proof.q24w_0903.q[0]",
+   "text": "最誠實的建議是？"
+  },
+  {
+   "path": "qc.proof.q24w_0903.why[0]",
+   "text": "甲：量子快了約 20 倍，但要連跑 7 小時不出錯，現在只撐 30 分鐘，要等誤差更正更成熟。乙：問題太小，平方加速追不上每一步的慢，用傳統就好。乙比較慢，不代表甲也不值得。"
+  },
+  {
+   "path": "qc.proof.q24w_0903.opts[0]",
+   "text": "甲現在就能改用量子；乙用傳統就好"
+  },
+  {
+   "path": "qc.proof.q24w_0903.opts[1]",
+   "text": "甲乙都不必用量子；乙已證明量子慢"
+  },
+  {
+   "path": "qc.proof.q24w_0903.opts[2]",
+   "text": "甲有潛力但要等更穩的機器；乙用傳統"
+  },
+  {
+   "path": "qc.proof.q25a_0102.ctx[0]",
+   "text": "大學實驗室在電腦上模擬量子晶片。"
+  },
+  {
+   "path": "qc.proof.q25a_0102.ctx[1]",
+   "text": "模擬 30 個量子位元，用掉 17 GB 記憶體。"
+  },
+  {
+   "path": "qc.proof.q25a_0102.ctx[2]",
+   "text": "下學期想模擬 33 個。"
+  },
+  {
+   "path": "qc.proof.q25a_0102.q[0]",
+   "text": "模擬 33 個量子位元，要幾 GB 記憶體？"
+  },
+  {
+   "path": "qc.proof.q25a_0102.why[0]",
+   "text": "每多 1 個量子位元，要記的數字就加倍。"
+  },
+  {
+   "path": "qc.proof.q25a_0102.why[1]",
+   "text": "多 3 個，要加倍 3 次，是 8 倍。"
+  },
+  {
+   "path": "qc.proof.q25a_0102.why[2]",
+   "text": "17 × 8 ＝ 136 GB。"
+  },
+  {
+   "path": "qc.proof.q25a_0904.ctx[0]",
+   "text": "實驗室的報告，在估一個搜尋問題。"
+  },
+  {
+   "path": "qc.proof.q25a_0904.ctx[1]",
+   "text": "一共 400 億種，只能一種一種試。"
+  },
+  {
+   "path": "qc.proof.q25a_0904.ctx[2]",
+   "text": "傳統電腦每秒試 100 萬種。"
+  },
+  {
+   "path": "qc.proof.q25a_0904.ctx[3]",
+   "text": "量子用葛羅佛演算法，每一步 1 毫秒。"
+  },
+  {
+   "path": "qc.proof.q25a_0904.q[0]",
+   "text": "報告裡的三句，哪一句站不住腳？"
+  },
+  {
+   "path": "qc.proof.q25a_0904.why[0]",
+   "text": "傳統平均試一半：200 億種，每秒 100 萬種。"
+  },
+  {
+   "path": "qc.proof.q25a_0904.why[1]",
+   "text": "要 20,000 秒，這句對。"
+  },
+  {
+   "path": "qc.proof.q25a_0904.why[2]",
+   "text": "量子：0.785 × 200,000 ＝ 157,000 步。"
+  },
+  {
+   "path": "qc.proof.q25a_0904.why[3]",
+   "text": "每步 0.001 秒，是 157 秒，這句也對。"
+  },
+  {
+   "path": "qc.proof.q25a_0904.why[4]",
+   "text": "20,000 ÷ 3,600，約 5.6 小時，不是 20 小時。"
+  },
+  {
+   "path": "qc.proof.q25a_0904.opts[0]",
+   "text": "傳統平均要 20,000 秒"
+  },
+  {
+   "path": "qc.proof.q25a_0904.opts[1]",
+   "text": "20,000 秒，約 20 小時"
+  },
+  {
+   "path": "qc.proof.q25a_0904.opts[2]",
+   "text": "量子大約要跑 157 秒"
+  },
+  {
+   "path": "qc.proof.q25b_0102.ctx[0]",
+   "text": "同一套模擬程式，"
+  },
+  {
+   "path": "qc.proof.q25b_0102.ctx[1]",
+   "text": "在 16 GB 的筆電上，模擬到 29 個就滿了。"
+  },
+  {
+   "path": "qc.proof.q25b_0102.ctx[2]",
+   "text": "公司買了 1,024 GB 的伺服器。"
+  },
+  {
+   "path": "qc.proof.q25b_0102.q[0]",
+   "text": "換到伺服器，模擬到幾個量子位元才滿？"
+  },
+  {
+   "path": "qc.proof.q25b_0102.why[0]",
+   "text": "伺服器的記憶體是筆電的 64 倍。"
+  },
+  {
+   "path": "qc.proof.q25b_0102.why[1]",
+   "text": "每多 1 個量子位元，要的記憶體就加倍。"
+  },
+  {
+   "path": "qc.proof.q25b_0102.why[2]",
+   "text": "加倍 6 次，剛好是 64 倍。"
+  },
+  {
+   "path": "qc.proof.q25b_0102.why[3]",
+   "text": "29 ＋ 6 ＝ 35 個。"
+  },
+  {
+   "path": "qc.proof.q25b_0904.ctx[0]",
+   "text": "伺服器要跑一個搜尋問題。"
+  },
+  {
+   "path": "qc.proof.q25b_0904.ctx[1]",
+   "text": "一共 1 億種，只能一種一種試。"
+  },
+  {
+   "path": "qc.proof.q25b_0904.ctx[2]",
+   "text": "伺服器每秒試 1 萬種。"
+  },
+  {
+   "path": "qc.proof.q25b_0904.ctx[3]",
+   "text": "量子用葛羅佛演算法，每一步 1 毫秒。"
+  },
+  {
+   "path": "qc.proof.q25b_0904.q[0]",
+   "text": "報告裡的三句，哪一句站不住腳？"
+  },
+  {
+   "path": "qc.proof.q25b_0904.why[0]",
+   "text": "伺服器平均試一半：5,000 萬種。"
+  },
+  {
+   "path": "qc.proof.q25b_0904.why[1]",
+   "text": "每秒 1 萬種，要 5,000 秒，約 83 分鐘。"
+  },
+  {
+   "path": "qc.proof.q25b_0904.why[2]",
+   "text": "量子：0.785 × 10,000 ＝ 7,850 步。"
+  },
+  {
+   "path": "qc.proof.q25b_0904.why[3]",
+   "text": "每步 0.001 秒，只要 7.85 秒。"
+  },
+  {
+   "path": "qc.proof.q25b_0904.why[4]",
+   "text": "2.2 小時，是把 7,850 步當成 7,850 秒。"
+  },
+  {
+   "path": "qc.proof.q25b_0904.opts[0]",
+   "text": "7,850 步，約 2.2 小時"
+  },
+  {
+   "path": "qc.proof.q25b_0904.opts[1]",
+   "text": "伺服器平均約 83 分鐘"
+  },
+  {
+   "path": "qc.proof.q25b_0904.opts[2]",
+   "text": "量子大約要走 7,850 步"
+  },
+  {
+   "path": "qc.proof.q25w_0102.ctx[0]",
+   "text": "你的筆電有 16 GB 記憶體。模擬時，每個數字佔 16 bytes（1 GB = 10⁹ bytes）。"
+  },
+  {
+   "path": "qc.proof.q25w_0102.q[0]",
+   "text": "要存下 32 個量子位元的狀態，需要的記憶體約是筆電的幾倍？"
+  },
+  {
+   "path": "qc.proof.q25w_0102.why[0]",
+   "text": "2³² = 4 × 2³⁰ ≈ 4.3 × 10⁹ 個數字，乘 16 bytes ≈ 6.9 × 10¹⁰ bytes ≈ 69 GB，約是 16 GB 的 4.3 倍。用 2¹⁰ ≈ 10³ 估成 4 × 10⁹ 也可以（約 4 倍）。"
+  },
+  {
+   "path": "qc.proof.q25w_0904.ctx[0]",
+   "text": "報告（N = 2.5 × 10¹³，傳統每秒 10⁹ 次，量子每步 1 毫秒）：甲「傳統平均試一半，約 1.25 × 10⁴ 秒，約 3.5 小時。」乙「√N = 5 × 10⁶，乘 0.785 約 3.9 × 10⁶ 步。」丙「量子約 3.9 × 10⁶ 毫秒，約 65 小時。」"
+  },
+  {
+   "path": "qc.proof.q25w_0904.q[0]",
+   "text": "哪一句要重算？"
+  },
+  {
+   "path": "qc.proof.q25w_0904.why[0]",
+   "text": "甲：1.25 × 10⁴ ÷ 3,600 ≈ 3.5 小時，對。乙：√(25 × 10¹²) = 5 × 10⁶，乘 0.785 ≈ 3.9 × 10⁶，對。丙：3.9 × 10⁶ 毫秒 = 3,900 秒，約 65 分鐘，不是 65 小時。"
+  },
+  {
+   "path": "qc.proof.q25w_0904.opts[0]",
+   "text": "甲說的傳統時間"
+  },
+  {
+   "path": "qc.proof.q25w_0904.opts[1]",
+   "text": "丙說的量子時間"
+  },
+  {
+   "path": "qc.proof.q25w_0904.opts[2]",
+   "text": "乙說的步數"
   },
   {
    "path": "qc.chal.x_qc2.title[0]",
@@ -21628,13 +24144,13 @@
    "type": "G4",
    "stem": "科學營的筆記，量的是另一顆。它的 T1 是 80 μs。筆記上寫了三句話。哪一句站不住腳？",
    "options": [
-    "等 55 μs，大約還剩一半",
-    "等 160 μs，大約還剩 5%",
-    "等 110 μs，大約還剩 25%"
+    "等 16 μs，大約還剩 82%",
+    "等 80 μs，大約還剩一半",
+    "等 160 μs，大約還剩 14%"
    ],
    "answer": 1,
    "unit": "",
-   "why": "160 μs 是兩個 T1。0.37 × 0.37，約 14%，不會只剩 5%。剩一半要 0.69 個 T1，約 55 μs。再等 55 μs，一半再剩一半，是 25%。另外兩句都對。"
+   "why": "等一個 T1，還剩 37%，不是一半。剩一半只要 0.69 個 T1，約 55 μs。160 μs 是兩個 T1，約剩 14%。16 μs 是 0.2 個 T1，約剩 82%。另外兩句都對。"
   },
   {
    "path": "qc.proof.q17a_0606g",
@@ -22105,6 +24621,237 @@
    "answer": 2,
    "unit": "",
    "why": "前兩句都對：140 + 60 = 200 個，0.995²⁰⁰ ≈ 0.367，約 37%。所以 1,000 次裡約 367 次全對、約 633 次中途出錯；第三句把兩個弄反了。"
+  },
+  {
+   "path": "qc.proof.q23a_0901",
+   "type": "G2",
+   "stem": "物流公司要排送貨順序。合格的排法只有一種，只能一種一種試。量子電腦用葛羅佛演算法，今年約要 4,000 步。明年送貨點變多，排法變成 25 倍。明年，量子電腦大約要幾步？",
+   "options": [],
+   "answer": 20000,
+   "unit": "步",
+   "why": "葛羅佛是平方加速，步數跟著開根號走。排法 25 倍，步數只多 5 倍。4,000 × 5 ＝ 20,000 步。傳統一種一種試，才會多 25 倍。",
+   "tol": 0.03
+  },
+  {
+   "path": "qc.proof.q23a_0902",
+   "type": "G2",
+   "stem": "物流公司還有一題：排貨架。排法一共 9 億種，只能一種一種試。量子電腦用葛羅佛演算法。它每一步要 1 毫秒。量子電腦大約要跑幾秒？",
+   "options": [],
+   "answer": 23.55,
+   "unit": "秒",
+   "why": "9 億開根號，是 30,000。步數：0.785 × 30,000 ＝ 23,550 步。1 毫秒是 0.001 秒。23,550 × 0.001 ＝ 23.55 秒。",
+   "tol": 0.03
+  },
+  {
+   "path": "qc.proof.q23b_0901",
+   "type": "V4T",
+   "stem": "資安公司有兩種題目。甲用葛羅佛：密碼堆變成 10,000 倍大。乙用秀爾：要拆的數長了 10 位。傳統拆大數，每長 1 位步數就翻倍。哪一題，量子的領先拉開得比較多？",
+   "options": [
+    "甲拉開得多",
+    "兩題一樣多",
+    "乙拉開得多"
+   ],
+   "answer": 2,
+   "unit": "",
+   "why": "甲：傳統多 10,000 倍，量子只多 100 倍。領先多拉開 100 倍。乙：傳統翻倍 10 次，是 1,024 倍。秀爾只多一點，領先多拉開約一千倍。指數加速拉開得比較多。",
+   "more": {
+    "reasons": [
+     "甲的領先只多拉開 100 倍",
+     "甲的領先多拉開 10,000 倍",
+     "甲的領先固定，不會再拉開"
+    ],
+    "reason": 0
+   }
+  },
+  {
+   "path": "qc.proof.q23b_0902",
+   "type": "G2",
+   "stem": "甲題今年有 1 億組舊密碼。只有一組對，只能一組一組試。傳統電腦每秒試 100 萬組。量子用葛羅佛演算法，每一步 1 毫秒。平均來說，量子比傳統快幾倍？",
+   "options": [],
+   "answer": 6.37,
+   "unit": "倍",
+   "why": "傳統平均試一半：5,000 萬組。每秒 100 萬組，要 50 秒。量子：0.785 × 10,000 ＝ 7,850 步。每步 0.001 秒，要 7.85 秒。50 ÷ 7.85，約 6.4 倍。",
+   "tol": 0.03
+  },
+  {
+   "path": "qc.proof.q23w_0901",
+   "type": "G4",
+   "stem": "量子電腦每一步比傳統電腦慢 10⁴ 倍。某搜尋問題是平方加速：傳統約 N 步，量子約 √N 步。N 大約要超過多少，量子才追得上？",
+   "options": [
+    "約 10⁴",
+    "永遠追不上",
+    "約 10⁸"
+   ],
+   "answer": 2,
+   "unit": "",
+   "why": "量子的時間約是 √N × 10⁴ 個傳統步，傳統約 N 步；相等時 √N = 10⁴，N = 10⁸，再大量子就領先。只要 N 超過 10⁴ 是忘了量子也要走 √N 步；平方加速的領先會隨 N 變大，不會永遠追不上。"
+  },
+  {
+   "path": "qc.proof.q23w_0902",
+   "type": "G2",
+   "stem": "搜尋空間 N = 9 × 10¹⁴。傳統電腦平均試一半，每秒試 10⁹ 次。量子電腦約要 0.785 × √N 步，每步 1 毫秒。量子比傳統快幾倍？",
+   "options": [],
+   "answer": 19.1,
+   "unit": "倍",
+   "why": "傳統：4.5 × 10¹⁴ ÷ 10⁹ = 4.5 × 10⁵ 秒。量子：√N = 3 × 10⁷，乘 0.785 約 2.36 × 10⁷ 步，每步 0.001 秒，約 2.36 × 10⁴ 秒。4.5 × 10⁵ ÷ 2.36 × 10⁴ ≈ 19 倍。",
+   "tol": 0.1
+  },
+  {
+   "path": "qc.proof.q24a_0103",
+   "type": "V4T",
+   "stem": "醫院想把三件事交給量子電腦。甲：病歷全存進去，要查就量。乙：拆開一個很大的數，測加密。丙：同時幫一萬個病人排掛號。哪一件適合交給量子電腦？",
+   "options": [
+    "甲：存病歷",
+    "乙：拆大數",
+    "丙：排掛號"
+   ],
+   "answer": 1,
+   "unit": "",
+   "why": "拆大數有專門的演算法（秀爾）。它適合量子電腦，只是機器要很大。病歷放進疊加，量一次只拿得回一筆。疊加也不是同時做很多件事。",
+   "more": {
+    "reasons": [
+     "疊加能同時做一萬件事",
+     "疊加一次存下，查得更快",
+     "有專門的招數，只是機器要大"
+    ],
+    "reason": 2
+   }
+  },
+  {
+   "path": "qc.proof.q24a_0903",
+   "type": "G2",
+   "stem": "醫院的排班題，只能一種一種試。量子電腦用葛羅佛演算法。今年的規模：傳統約 1 分鐘，量子約 10 分鐘。三年後，排法會變成 10,000 倍。三年後，傳統要的時間是量子的幾倍？",
+   "options": [],
+   "answer": 10,
+   "unit": "倍",
+   "why": "傳統的時間跟著排法走，多 10,000 倍。1 分鐘變成 10,000 分鐘。量子跟著開根號走，只多 100 倍。10 分鐘變成 1,000 分鐘。10,000 ÷ 1,000 ＝ 10 倍。量子反而快。",
+   "tol": 0.03
+  },
+  {
+   "path": "qc.proof.q24b_0103",
+   "type": "V4T",
+   "stem": "電池工廠收到三個量子電腦的提案。甲：用量子位元當硬碟，存產線紀錄。乙：算新電解液分子裡電子的能量。丙：排程放進疊加，量一次讀出最好的。哪一個提案最該優先評估？",
+   "options": [
+    "甲：當硬碟",
+    "乙：算電子",
+    "丙：排排程"
+   ],
+   "answer": 1,
+   "unit": "",
+   "why": "分子裡的電子，本身就是量子系統。用量子位元去對應，正是它的長處。量一次只落定一個結果，當不了硬碟。排程放進疊加直接量，只會隨機拿到一種。",
+   "more": {
+    "reasons": [
+     "電子本身就照量子的規則走",
+     "量子位元一次能存下大量資料",
+     "疊加同時試遍，一次讀出最好的"
+    ],
+    "reason": 0
+   }
+  },
+  {
+   "path": "qc.proof.q24b_0903",
+   "type": "G2",
+   "stem": "工廠還有一個搜尋問題，只能一種一種試。量子電腦用葛羅佛演算法。今年的規模：傳統約 50 秒，量子約 500 秒。題目要變成幾倍大，兩邊才一樣快？",
+   "options": [],
+   "answer": 100,
+   "unit": "倍",
+   "why": "題目變成 100 倍時：傳統也多 100 倍，要 5,000 秒。量子跟著開根號，只多 10 倍。500 × 10 ＝ 5,000 秒，兩邊一樣快。題目再大，量子就領先。",
+   "tol": 0.03
+  },
+  {
+   "path": "qc.proof.q24w_0103",
+   "type": "G4",
+   "stem": "一家化工公司帶來三件工作。哪一件最值得交給量子電腦？",
+   "options": [
+    "把十年的銷售紀錄存進去查詢",
+    "讓公司網站同時服務更多顧客",
+    "算出新觸媒分子裡電子的能量"
+   ],
+   "answer": 2,
+   "unit": "",
+   "why": "分子裡的電子本身就是量子系統，狀態要一大堆振幅來描述，正是量子電腦擅長的。存資料、查資料不是它的長處（資料進出慢，量一次只給一個結果）；疊加也不等於同時服務很多人。"
+  },
+  {
+   "path": "qc.proof.q24w_0903",
+   "type": "G4",
+   "stem": "兩個問題，量子每步 1 毫秒。甲：N = 10¹⁵，傳統約 6 天，量子約 7 小時。乙：N = 10⁹，傳統不到 1 秒，量子約 25 秒。假設能用的量子電腦，最多只能連續穩定跑 30 分鐘。最誠實的建議是？",
+   "options": [
+    "甲現在就能改用量子；乙用傳統就好",
+    "甲乙都不必用量子；乙已證明量子慢",
+    "甲有潛力但要等更穩的機器；乙用傳統"
+   ],
+   "answer": 2,
+   "unit": "",
+   "why": "甲：量子快了約 20 倍，但要連跑 7 小時不出錯，現在只撐 30 分鐘，要等誤差更正更成熟。乙：問題太小，平方加速追不上每一步的慢，用傳統就好。乙比較慢，不代表甲也不值得。"
+  },
+  {
+   "path": "qc.proof.q25a_0102",
+   "type": "G2",
+   "stem": "大學實驗室在電腦上模擬量子晶片。模擬 30 個量子位元，用掉 17 GB 記憶體。下學期想模擬 33 個。模擬 33 個量子位元，要幾 GB 記憶體？",
+   "options": [],
+   "answer": 136,
+   "unit": "GB",
+   "why": "每多 1 個量子位元，要記的數字就加倍。多 3 個，要加倍 3 次，是 8 倍。17 × 8 ＝ 136 GB。",
+   "tol": 0.03
+  },
+  {
+   "path": "qc.proof.q25a_0904",
+   "type": "G4",
+   "stem": "實驗室的報告，在估一個搜尋問題。一共 400 億種，只能一種一種試。傳統電腦每秒試 100 萬種。量子用葛羅佛演算法，每一步 1 毫秒。報告裡的三句，哪一句站不住腳？",
+   "options": [
+    "傳統平均要 20,000 秒",
+    "20,000 秒，約 20 小時",
+    "量子大約要跑 157 秒"
+   ],
+   "answer": 1,
+   "unit": "",
+   "why": "傳統平均試一半：200 億種，每秒 100 萬種。要 20,000 秒，這句對。量子：0.785 × 200,000 ＝ 157,000 步。每步 0.001 秒，是 157 秒，這句也對。20,000 ÷ 3,600，約 5.6 小時，不是 20 小時。"
+  },
+  {
+   "path": "qc.proof.q25b_0102",
+   "type": "G2",
+   "stem": "同一套模擬程式，在 16 GB 的筆電上，模擬到 29 個就滿了。公司買了 1,024 GB 的伺服器。換到伺服器，模擬到幾個量子位元才滿？",
+   "options": [],
+   "answer": 35,
+   "unit": "個",
+   "why": "伺服器的記憶體是筆電的 64 倍。每多 1 個量子位元，要的記憶體就加倍。加倍 6 次，剛好是 64 倍。29 ＋ 6 ＝ 35 個。",
+   "tol": 0.03
+  },
+  {
+   "path": "qc.proof.q25b_0904",
+   "type": "G4",
+   "stem": "伺服器要跑一個搜尋問題。一共 1 億種，只能一種一種試。伺服器每秒試 1 萬種。量子用葛羅佛演算法，每一步 1 毫秒。報告裡的三句，哪一句站不住腳？",
+   "options": [
+    "7,850 步，約 2.2 小時",
+    "伺服器平均約 83 分鐘",
+    "量子大約要走 7,850 步"
+   ],
+   "answer": 0,
+   "unit": "",
+   "why": "伺服器平均試一半：5,000 萬種。每秒 1 萬種，要 5,000 秒，約 83 分鐘。量子：0.785 × 10,000 ＝ 7,850 步。每步 0.001 秒，只要 7.85 秒。2.2 小時，是把 7,850 步當成 7,850 秒。"
+  },
+  {
+   "path": "qc.proof.q25w_0102",
+   "type": "G2",
+   "stem": "你的筆電有 16 GB 記憶體。模擬時，每個數字佔 16 bytes（1 GB = 10⁹ bytes）。要存下 32 個量子位元的狀態，需要的記憶體約是筆電的幾倍？",
+   "options": [],
+   "answer": 4.29,
+   "unit": "倍",
+   "why": "2³² = 4 × 2³⁰ ≈ 4.3 × 10⁹ 個數字，乘 16 bytes ≈ 6.9 × 10¹⁰ bytes ≈ 69 GB，約是 16 GB 的 4.3 倍。用 2¹⁰ ≈ 10³ 估成 4 × 10⁹ 也可以（約 4 倍）。",
+   "tol": 0.1
+  },
+  {
+   "path": "qc.proof.q25w_0904",
+   "type": "G4",
+   "stem": "報告（N = 2.5 × 10¹³，傳統每秒 10⁹ 次，量子每步 1 毫秒）：甲「傳統平均試一半，約 1.25 × 10⁴ 秒，約 3.5 小時。」乙「√N = 5 × 10⁶，乘 0.785 約 3.9 × 10⁶ 步。」丙「量子約 3.9 × 10⁶ 毫秒，約 65 小時。」哪一句要重算？",
+   "options": [
+    "甲說的傳統時間",
+    "丙說的量子時間",
+    "乙說的步數"
+   ],
+   "answer": 1,
+   "unit": "",
+   "why": "甲：1.25 × 10⁴ ÷ 3,600 ≈ 3.5 小時，對。乙：√(25 × 10¹²) = 5 × 10⁶，乘 0.785 ≈ 3.9 × 10⁶，對。丙：3.9 × 10⁶ 毫秒 = 3,900 秒，約 65 分鐘，不是 65 小時。"
   },
   {
    "path": "qc.chal.x_qc2",

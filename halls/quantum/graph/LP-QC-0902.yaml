@@ -10,6 +10,8 @@ origin:
 proof:
 - u8.proof[0].items.B
 - u8.proof[1].items.B
+std:
+- c23.p#time
 floor: 高一
 prereqs:
 - to: LP-QC-0901

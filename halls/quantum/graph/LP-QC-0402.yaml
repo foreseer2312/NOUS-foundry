@@ -11,6 +11,7 @@ proof:
 - u3.proof[1].items.A
 std:
 - u3.A#statements
+- c7.p#path
 floor: 高一
 prereqs: []
 tools: []

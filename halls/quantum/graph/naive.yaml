@@ -89,24 +89,24 @@ runs:
     items:
     - qc.proof.q10b_0503
     - qc.proof.q10b_0504
-    sig: 2129918946e6
+    sig: 87c3481b172b
     n: 25
-    both: 0.28
+    both: 0.24
     each:
-      qc.proof.q10b_0503: 0.36
-      qc.proof.q10b_0504: 0.56
+      qc.proof.q10b_0503: 0.28
+      qc.proof.q10b_0504: 0.52
     by: Claude 扮演
     at: '2026-12-30'
   c10.p#3:
     items:
     - qc.proof.q10w_0503
     - qc.proof.q10w_0504
-    sig: f5baa5dc68ee
+    sig: 29b6a6af2235
     n: 25
-    both: 0.4
+    both: 0.04
     each:
-      qc.proof.q10w_0503: 0.48
-      qc.proof.q10w_0504: 0.68
+      qc.proof.q10w_0503: 0.04
+      qc.proof.q10w_0504: 0.64
     by: Claude 扮演
     at: '2026-12-30'
   c11.p#1:
@@ -137,36 +137,36 @@ runs:
     items:
     - qc.proof.q11w_0202
     - qc.proof.q11w_0203
-    sig: f185a0a71c99
+    sig: 615461aa1e55
     n: 25
     both: 0.44
     each:
       qc.proof.q11w_0202: 0.48
-      qc.proof.q11w_0203: 0.72
+      qc.proof.q11w_0203: 0.64
     by: Claude 扮演
     at: '2026-12-30'
   c12.p#1:
     items:
     - qc.proof.q12a_0204
     - qc.proof.q12a_0205
-    sig: 0536a6d8d7b4
+    sig: 63f071ded7ca
     n: 25
-    both: 0.4
+    both: 0.16
     each:
       qc.proof.q12a_0204: 0.56
-      qc.proof.q12a_0205: 0.44
+      qc.proof.q12a_0205: 0.28
     by: Claude 扮演
     at: '2026-12-30'
   c12.p#2:
     items:
     - qc.proof.q12b_0204
     - qc.proof.q12b_0205
-    sig: 5a7f55e024fd
+    sig: d7f7bb44e1f0
     n: 25
     both: 0.32
     each:
-      qc.proof.q12b_0204: 0.32
-      qc.proof.q12b_0205: 0.72
+      qc.proof.q12b_0204: 0.52
+      qc.proof.q12b_0205: 0.48
     by: Claude 扮演
     at: '2026-12-30'
   c12.p#3:
@@ -274,7 +274,7 @@ runs:
     both: 0.0
     each:
       qc.proof.q15b_0602: 0.0
-      qc.proof.q15b_0603: 0.28
+      qc.proof.q15b_0603: 0.32
     by: Claude 扮演
     at: '2026-12-30'
   c15.p#3:
@@ -307,9 +307,9 @@ runs:
     - qc.proof.q16b_0605
     sig: 013988633351
     n: 25
-    both: 0.08
+    both: 0.04
     each:
-      qc.proof.q16b_0604: 0.08
+      qc.proof.q16b_0604: 0.04
       qc.proof.q16b_0605: 0.68
     by: Claude 扮演
     at: '2026-12-30'
@@ -329,12 +329,12 @@ runs:
     items:
     - qc.proof.q17a_0606d
     - qc.proof.q17a_0606g
-    sig: cf18b03b4cb0
+    sig: 2bd85b149de7
     n: 25
-    both: 0.4
+    both: 0.08
     each:
-      qc.proof.q17a_0606d: 0.44
-      qc.proof.q17a_0606g: 0.76
+      qc.proof.q17a_0606d: 0.16
+      qc.proof.q17a_0606g: 0.36
     by: Claude 扮演
     at: '2026-12-30'
   c17.p#2:
@@ -365,24 +365,24 @@ runs:
     items:
     - qc.proof.q18a_0703
     - qc.proof.q18a_0704
-    sig: a273486aa591
+    sig: 8cd141f82988
     n: 25
     both: 0.0
     each:
       qc.proof.q18a_0703: 0.0
-      qc.proof.q18a_0704: 0.44
+      qc.proof.q18a_0704: 0.56
     by: Claude 扮演
     at: '2026-12-30'
   c18.p#2:
     items:
     - qc.proof.q18b_0703
     - qc.proof.q18b_0704
-    sig: f0e42d978129
+    sig: c1d18b7a0b41
     n: 25
     both: 0.0
     each:
       qc.proof.q18b_0703: 0.0
-      qc.proof.q18b_0704: 0.48
+      qc.proof.q18b_0704: 0.64
     by: Claude 扮演
     at: '2026-12-30'
   c18.p#3:
@@ -401,12 +401,12 @@ runs:
     items:
     - qc.proof.q19a_0705
     - qc.proof.q19a_0706
-    sig: 5f9a64b02226
+    sig: ebf7592a5db3
     n: 25
-    both: 0.04
+    both: 0.0
     each:
-      qc.proof.q19a_0705: 0.16
-      qc.proof.q19a_0706: 0.08
+      qc.proof.q19a_0705: 0.12
+      qc.proof.q19a_0706: 0.12
     by: Claude 扮演
     at: '2026-12-30'
   c19.p#2:
@@ -575,6 +575,114 @@ runs:
     each:
       qc.proof.q22w_0805: 0.0
       qc.proof.q22w_0806: 0.32
+    by: Claude 扮演
+    at: '2026-12-30'
+  c23.p#1:
+    items:
+    - qc.proof.q23a_0901
+    - qc.proof.q23a_0902
+    sig: 56d96fb2c929
+    n: 25
+    both: 0.0
+    each:
+      qc.proof.q23a_0901: 0.0
+      qc.proof.q23a_0902: 0.0
+    by: Claude 扮演
+    at: '2026-12-30'
+  c23.p#2:
+    items:
+    - qc.proof.q23b_0901
+    - qc.proof.q23b_0902
+    sig: 3f9e7229bde1
+    n: 25
+    both: 0.0
+    each:
+      qc.proof.q23b_0901: 0.08
+      qc.proof.q23b_0902: 0.0
+    by: Claude 扮演
+    at: '2026-12-30'
+  c23.p#3:
+    items:
+    - qc.proof.q23w_0901
+    - qc.proof.q23w_0902
+    sig: a0b7cce34476
+    n: 25
+    both: 0.32
+    each:
+      qc.proof.q23w_0901: 0.44
+      qc.proof.q23w_0902: 0.32
+    by: Claude 扮演
+    at: '2026-12-30'
+  c24.p#1:
+    items:
+    - qc.proof.q24a_0103
+    - qc.proof.q24a_0903
+    sig: 22f9b7652a63
+    n: 25
+    both: 0.0
+    each:
+      qc.proof.q24a_0103: 0.24
+      qc.proof.q24a_0903: 0.24
+    by: Claude 扮演
+    at: '2026-12-30'
+  c24.p#2:
+    items:
+    - qc.proof.q24b_0103
+    - qc.proof.q24b_0903
+    sig: 74fbbc0613ab
+    n: 25
+    both: 0.08
+    each:
+      qc.proof.q24b_0103: 0.48
+      qc.proof.q24b_0903: 0.08
+    by: Claude 扮演
+    at: '2026-12-30'
+  c24.p#3:
+    items:
+    - qc.proof.q24w_0103
+    - qc.proof.q24w_0903
+    sig: 3b29d50e5767
+    n: 25
+    both: 0.52
+    each:
+      qc.proof.q24w_0103: 0.72
+      qc.proof.q24w_0903: 0.68
+    by: Claude 扮演
+    at: '2026-12-30'
+  c25.p#1:
+    items:
+    - qc.proof.q25a_0102
+    - qc.proof.q25a_0904
+    sig: f568e06fbe47
+    n: 25
+    both: 0.08
+    each:
+      qc.proof.q25a_0102: 0.12
+      qc.proof.q25a_0904: 0.48
+    by: Claude 扮演
+    at: '2026-12-30'
+  c25.p#2:
+    items:
+    - qc.proof.q25b_0102
+    - qc.proof.q25b_0904
+    sig: 9968a4db1fa0
+    n: 25
+    both: 0.2
+    each:
+      qc.proof.q25b_0102: 0.2
+      qc.proof.q25b_0904: 0.64
+    by: Claude 扮演
+    at: '2026-12-30'
+  c25.p#3:
+    items:
+    - qc.proof.q25w_0102
+    - qc.proof.q25w_0904
+    sig: aac89051b4af
+    n: 25
+    both: 0.2
+    each:
+      qc.proof.q25w_0102: 0.2
+      qc.proof.q25w_0904: 0.6
     by: Claude 扮演
     at: '2026-12-30'
   c26.p#1:

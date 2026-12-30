@@ -13,6 +13,7 @@ proof:
 std:
 - u2.B#c1
 - u2.D#fix
+- c14.p#calc
 floor: 高一
 prereqs:
 - to: LP-QC-0203

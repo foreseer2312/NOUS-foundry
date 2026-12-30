@@ -9,6 +9,8 @@ origin:
   text: 量子位元的 0 和 1 是什麼；非簡諧性為什麼重要、由什麼決定
 proof:
 - u1.proof[0].items.A
+std:
+- c11.p#gap
 floor: 高一
 prereqs:
 - to: LP-QC-0201

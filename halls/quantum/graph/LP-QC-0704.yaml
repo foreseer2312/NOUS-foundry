@@ -11,6 +11,7 @@ proof:
 - u6.proof[1].items.B
 std:
 - u6.B#c2
+- c18.p#times
 floor: 高一
 prereqs:
 - to: LP-QC-0703

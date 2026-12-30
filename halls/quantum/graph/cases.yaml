@@ -717,6 +717,99 @@ events:
         - qc.proof.q22a_0806
         - qc.proof.q22b_0806
         - qc.proof.q22w_0806
+  c23.p:
+    format: proof
+    target: 案
+    versions: 3
+    lp:
+    - LP-QC-0901
+    - LP-QC-0902
+    can:
+    - text: 我能說出平方加速和指數加速差在哪。
+      lp: LP-QC-0901
+    - text: 我能算出傳統和量子各要跑多久。
+      lp: LP-QC-0902
+    slots:
+      kind:
+        lp:
+        - LP-QC-0901
+        taught:
+        - 23-1
+        items:
+        - qc.proof.q23a_0901
+        - qc.proof.q23b_0901
+        - qc.proof.q23w_0901
+      time:
+        lp:
+        - LP-QC-0902
+        taught:
+        - 23-2
+        items:
+        - qc.proof.q23a_0902
+        - qc.proof.q23b_0902
+        - qc.proof.q23w_0902
+  c24.p:
+    format: proof
+    target: 案
+    versions: 3
+    lp:
+    - LP-QC-0103
+    - LP-QC-0903
+    can:
+    - text: 我能判斷一個問題適不適合量子電腦。
+      lp: LP-QC-0103
+    - text: 我能判斷一個問題值不值得用量子電腦。
+      lp: LP-QC-0903
+    slots:
+      fit:
+        lp:
+        - LP-QC-0103
+        taught:
+        - 24-1
+        items:
+        - qc.proof.q24a_0103
+        - qc.proof.q24b_0103
+        - qc.proof.q24w_0103
+      worth:
+        lp:
+        - LP-QC-0903
+        taught:
+        - 24-2
+        items:
+        - qc.proof.q24a_0903
+        - qc.proof.q24b_0903
+        - qc.proof.q24w_0903
+  c25.p:
+    format: proof
+    target: 案
+    versions: 3
+    lp:
+    - LP-QC-0102
+    - LP-QC-0904
+    can:
+    - text: 我能算出幾個量子位元要記多少數字。
+      lp: LP-QC-0102
+    - text: 我能找出報告裡換算錯的時間。
+      lp: LP-QC-0904
+    slots:
+      mem:
+        lp:
+        - LP-QC-0102
+        taught:
+        - 25-1
+        items:
+        - qc.proof.q25a_0102
+        - qc.proof.q25b_0102
+        - qc.proof.q25w_0102
+      audit:
+        lp:
+        - LP-QC-0904
+        taught:
+        - 25-2
+        items:
+        - qc.proof.q25a_0904
+        - qc.proof.q25b_0904
+        - qc.proof.q25w_0904
   c26.p:
     format: proof
     target: 案

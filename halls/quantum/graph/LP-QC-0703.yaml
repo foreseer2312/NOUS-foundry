@@ -11,6 +11,7 @@ proof:
 - u6.proof[0].items.B
 std:
 - u6.B#c1
+- c18.p#count
 floor: 高一
 prereqs: []
 tools: []

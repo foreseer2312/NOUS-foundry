@@ -10,6 +10,8 @@ origin:
 proof:
 - u1.proof[0].items.C
 - u1.proof[1].items.C
+std:
+- c12.p#knob
 floor: 高一
 prereqs:
 - to: LP-QC-0203

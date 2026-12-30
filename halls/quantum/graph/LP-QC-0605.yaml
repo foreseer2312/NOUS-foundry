@@ -12,6 +12,7 @@ proof:
 - u5.proof[1].items.C
 std:
 - u5.C#cards
+- c16.p#fix
 floor: 高一
 prereqs:
 - to: LP-QC-0604

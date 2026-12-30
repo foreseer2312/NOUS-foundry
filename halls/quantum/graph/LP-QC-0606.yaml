@@ -13,6 +13,8 @@ proof:
 std:
 - u5.D#find
 - u5.D#fix
+- c17.p#decay
+- c17.p#gates
 floor: 高一
 prereqs:
 - to: LP-QC-0601

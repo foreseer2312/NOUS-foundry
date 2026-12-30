@@ -9,6 +9,8 @@ origin:
   text: 估出一支程式全對的機率，算出 SWAP 的代價
 proof:
 - u7.proof[0].items.B
+std:
+- c20.p#est
 floor: 高一
 prereqs:
 - to: LP-QC-0801

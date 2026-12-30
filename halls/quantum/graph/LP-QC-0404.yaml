@@ -11,6 +11,7 @@ proof:
 - u3.proof[1].items.B
 std:
 - u3.B#c1
+- c7.p#load
 floor: 高一
 prereqs:
 - to: LP-QC-0402

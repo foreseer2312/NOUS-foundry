@@ -10,6 +10,8 @@ origin:
 proof:
 - u1.proof[0].items.D
 - u1.proof[1].items.D
+std:
+- c12.p#claim
 floor: 高一
 prereqs:
 - to: LP-QC-0203

@@ -9,6 +9,8 @@ origin:
   text: 為什麼閘越多結果越差；為什麼真機要插入 SWAP
 proof:
 - u7.proof[0].items.A
+std:
+- c21.p#swap
 floor: 高一
 prereqs: []
 tools: []

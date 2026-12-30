@@ -11,6 +11,7 @@ proof:
 - u5.proof[0].items.B
 std:
 - u5.B#c1
+- c15.p#read
 floor: 高一
 prereqs:
 - to: LP-QC-0601

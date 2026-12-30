@@ -11,6 +11,7 @@ proof:
 - u3.proof[0].items.B
 std:
 - u3.D#fix
+- c8.p#stop
 floor: 高一
 prereqs:
 - to: LP-QC-0407

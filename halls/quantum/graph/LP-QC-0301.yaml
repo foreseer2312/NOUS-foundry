@@ -10,6 +10,8 @@ origin:
 proof:
 - u2.proof[0].items.A
 - u2.proof[1].items.A
+std:
+- c13.p#same
 floor: 高一
 prereqs:
 - to: LP-QC-0201

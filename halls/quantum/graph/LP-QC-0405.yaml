@@ -10,6 +10,8 @@ origin:
 proof:
 - u3.proof[0].items.C
 - u3.proof[1].items.C
+std:
+- c9.p#first
 floor: 高一
 prereqs:
 - to: LP-QC-0403

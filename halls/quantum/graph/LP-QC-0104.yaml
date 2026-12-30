@@ -12,6 +12,8 @@ proof:
 - u0.proof[1].items.D
 std:
 - u0.D#find
+- c26.p#prob
+- c26.p#mem
 floor: 高一
 prereqs:
 - to: LP-QC-0102

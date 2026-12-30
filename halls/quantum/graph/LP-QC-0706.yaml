@@ -10,6 +10,8 @@ origin:
 proof:
 - u6.proof[0].items.D
 - u6.proof[1].items.D
+std:
+- c19.p#audit
 floor: 高一
 prereqs:
 - to: LP-QC-0703
