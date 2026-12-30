@@ -2,10 +2,10 @@
  "page": "qc_box",
  "source": "halls/quantum/cases",
  "artifact": "fcc6abbe-1b72-464a-8145-81eaaa54c71e#fab_quantum/index.html",
- "sha256": "99c8a913c705ab24b867315134714300f0fa2e832629cd05bbc43ab93daad16d",
+ "sha256": "4ff69201d698122e5aaa132c23fd99b4d55601a40a088d2a730ae7aaf5d934b4",
  "counts": {
-  "segments": 1654,
-  "items": 44
+  "segments": 2203,
+  "items": 62
  },
  "segments": [
   {
@@ -4677,6 +4677,1462 @@
    "text": "換成你這句。"
   },
   {
+   "path": "qc.c7.name",
+   "text": "沒送訊號"
+  },
+  {
+   "path": "qc.c7.odd",
+   "text": "還沒送訊號的線，會不會帶熱進去？"
+  },
+  {
+   "path": "qc.card.c7.path.name",
+   "text": "熱的兩條路"
+  },
+  {
+   "path": "qc.card.c7.path[0]",
+   "text": "一條路：熱沿著金屬，從室溫傳下來。"
+  },
+  {
+   "path": "qc.card.c7.path[1]",
+   "text": "另一條：訊號被削弱，就地變成熱。"
+  },
+  {
+   "path": "qc.card.c7.path[2]",
+   "text": "沒送訊號，第一條路還在。"
+  },
+  {
+   "path": "qc.card.c7.path[3]",
+   "text": "線選導熱差的，每層夾緊（熱錨定）。"
+  },
+  {
+   "path": "qc.card.c7.sum.name",
+   "text": "總熱負載"
+  },
+  {
+   "path": "qc.card.c7.sum[0]",
+   "text": "每條線的熱，乘上條數。"
+  },
+  {
+   "path": "qc.card.c7.sum[1]",
+   "text": "再加上原本就有的。"
+  },
+  {
+   "path": "qc.card.c7.sum[2]",
+   "text": "24 × 0.5 ＝ 12，再加 12，是 24 μW。"
+  },
+  {
+   "path": "qc.story.7-1[0]",
+   "text": "冷凍機旁邊，多了一塊牌子：「公司」。"
+  },
+  {
+   "path": "qc.story.7-1[1]",
+   "text": "老闆是我。員工是你。薪水零。"
+  },
+  {
+   "path": "qc.story.7-1[2]",
+   "text": "我搬出來了。現在睡機器頂上，暖。"
+  },
+  {
+   "path": "qc.story.7-1[3]",
+   "text": "對講機留給你了。我在另一頭。"
+  },
+  {
+   "path": "qc.story.7-1[4]",
+   "text": "有事再叫我。我在吃宵夜。"
+  },
+  {
+   "path": "qc.story.7-1[5]",
+   "text": "門縫底下，塞進來一張單子。"
+  },
+  {
+   "path": "qc.story.7-1[6].note.by",
+   "text": "新來的"
+  },
+  {
+   "path": "qc.story.7-1[6].note.t[0]",
+   "text": "我想再接 24 條線。"
+  },
+  {
+   "path": "qc.story.7-1[6].note.t[1]",
+   "text": "還沒送訊號的線，不會帶熱吧？"
+  },
+  {
+   "path": "qc.story.7-1[7]",
+   "text": "新來的？沒見過。有單就接。"
+  },
+  {
+   "path": "qc.story.7-1[8]",
+   "text": "這題簡單。沒送訊號，線就是冷的。"
+  },
+  {
+   "path": "qc.story.7-1[9]",
+   "text": "24 條，全接。真的。"
+  },
+  {
+   "path": "qc.story.7-1[10]",
+   "text": "先接一條就好。盯著溫度計。"
+  },
+  {
+   "path": "qc.story.7-1[12]",
+   "text": "貓接了一條。溫度計的數字往上跳。"
+  },
+  {
+   "path": "qc.story.7-1[13]",
+   "text": "我還沒送訊號欸。"
+  },
+  {
+   "path": "qc.story.7-1[14]",
+   "text": "一定是外面的熱氣滲進去了。"
+  },
+  {
+   "path": "qc.story.7-1[15]",
+   "text": "那條線的上頭，可是接在室溫喔。"
+  },
+  {
+   "path": "qc.story.7-1[16].pick.q",
+   "text": "還沒送訊號。熱是怎麼進去的？"
+  },
+  {
+   "path": "qc.story.7-1[16].pick.opts[0]",
+   "text": "從線的外面滲進去"
+  },
+  {
+   "path": "qc.story.7-1[16].pick.opts[1]",
+   "text": "沿著金屬傳下來"
+  },
+  {
+   "path": "qc.story.7-1[16].pick.opts[2]",
+   "text": "這條線自己壞了"
+  },
+  {
+   "path": "qc.story.7-1[16].pick.lock",
+   "text": "叫貓試試看"
+  },
+  {
+   "path": "qc.story.7-1[16].pick.re.ok[0]",
+   "text": "我把上面那頭拔掉。"
+  },
+  {
+   "path": "qc.story.7-1[16].pick.re.ok[1]",
+   "text": "多的熱不見了。接回去，又來了。"
+  },
+  {
+   "path": "qc.story.7-1[16].pick.re.air[0]",
+   "text": "包好了。用我的被子。"
+  },
+  {
+   "path": "qc.story.7-1[16].pick.re.air[1]",
+   "text": "溫度計沒理我。"
+  },
+  {
+   "path": "qc.story.7-1[16].pick.re.air[2]",
+   "text": "冷凍機裡抽成真空。線外面沒有空氣。"
+  },
+  {
+   "path": "qc.story.7-1[16].pick.re.bad[0]",
+   "text": "換了一條新的。"
+  },
+  {
+   "path": "qc.story.7-1[16].pick.re.bad[1]",
+   "text": "新的也一樣熱。"
+  },
+  {
+   "path": "qc.story.7-1[16].pick.demo[0]",
+   "text": "我把上面那頭拔掉試試。"
+  },
+  {
+   "path": "qc.story.7-1[16].pick.demo[1]",
+   "text": "多的熱不見了。接回去，又來了。"
+  },
+  {
+   "path": "qc.story.7-1[17].me[0].t",
+   "text": "上面熱，下面冷。熱順著線往下走。"
+  },
+  {
+   "path": "qc.story.7-1[17].me[0].do[0]",
+   "text": "所以線自己就是一條路。"
+  },
+  {
+   "path": "qc.story.7-1[17].me[0].do[1]",
+   "text": "被子白蓋了。"
+  },
+  {
+   "path": "qc.story.7-1[17].me[1].t",
+   "text": "跟湯匙一樣，金屬會導熱。"
+  },
+  {
+   "path": "qc.story.7-1[17].me[1].do[0]",
+   "text": "湯匙泡熱湯，握的地方也會燙。"
+  },
+  {
+   "path": "qc.story.7-1[17].me[1].do[1]",
+   "text": "線的上頭在室溫。熱沿著金屬往下傳。"
+  },
+  {
+   "path": "qc.story.7-1[18]",
+   "text": "那送訊號呢？我送一下。"
+  },
+  {
+   "path": "qc.story.7-1[19]",
+   "text": "訊號一送，溫度計又跳了一點。"
+  },
+  {
+   "path": "qc.story.7-1[20]",
+   "text": "這個我會。削掉的訊號，變成那層的熱。"
+  },
+  {
+   "path": "qc.story.7-1[21]",
+   "text": "上次搬衰減器學到的。"
+  },
+  {
+   "path": "qc.story.7-1[22]",
+   "text": "那 24 條用粗銅線。電阻小，不發熱。"
+  },
+  {
+   "path": "qc.story.7-1[23].me[0].t",
+   "text": "銅很會導熱，傳下來的更多。"
+  },
+  {
+   "path": "qc.story.7-1[23].me[0].do[0]",
+   "text": "而且越粗，路越寬。"
+  },
+  {
+   "path": "qc.story.7-1[23].me[1].t",
+   "text": "線越粗，熱走得越快吧？"
+  },
+  {
+   "path": "qc.story.7-1[23].me[1].do[0]",
+   "text": "而且銅很會導熱。"
+  },
+  {
+   "path": "qc.story.7-1[24]",
+   "text": "選細的、導熱差的。每一層都夾緊。"
+  },
+  {
+   "path": "qc.story.7-1[25]",
+   "text": "每層夾緊，叫熱錨定。熱在上面就被帶走。"
+  },
+  {
+   "path": "qc.story.7-1[26]",
+   "text": "那種線貴。公司先用倉庫裡的。"
+  },
+  {
+   "path": "qc.story.7-2[0]",
+   "text": "倉庫的線剛好 24 條。可以接了吧。"
+  },
+  {
+   "path": "qc.story.7-2[1]",
+   "text": "倉庫那種線，一條帶進 0.5 μW。"
+  },
+  {
+   "path": "qc.story.7-2[2]",
+   "text": "每條線帶進 0.5 μW（教學值）。"
+  },
+  {
+   "path": "qc.story.7-2[3]",
+   "text": "20 mK 搬得動的那 4 格，是 19 μW。"
+  },
+  {
+   "path": "qc.story.7-2[4]",
+   "text": "才 0.5。24 條，一共 12 μW。"
+  },
+  {
+   "path": "qc.story.7-2[5]",
+   "text": "搬得動 19，只用 12。還有剩。真的。"
+  },
+  {
+   "path": "qc.story.7-2[6]",
+   "text": "原本的線和零件，早就帶進 12 μW。"
+  },
+  {
+   "path": "qc.story.7-2[7].pick.ctx0",
+   "text": "原本 12 μW。新線 24 條，每條 0.5 μW。"
+  },
+  {
+   "path": "qc.story.7-2[7].pick.q",
+   "text": "全接上去，一共進來幾 μW？"
+  },
+  {
+   "path": "qc.story.7-2[7].pick.opts[0]",
+   "text": "12 μW"
+  },
+  {
+   "path": "qc.story.7-2[7].pick.opts[1]",
+   "text": "12.5 μW"
+  },
+  {
+   "path": "qc.story.7-2[7].pick.opts[2]",
+   "text": "24 μW"
+  },
+  {
+   "path": "qc.story.7-2[7].pick.lock",
+   "text": "叫貓接線"
+  },
+  {
+   "path": "qc.story.7-2[7].pick.re.ok[0]",
+   "text": "24？比 19 還多欸。"
+  },
+  {
+   "path": "qc.story.7-2[7].pick.re.ok[1]",
+   "text": "20 mK 只搬得動 19。會守不住。"
+  },
+  {
+   "path": "qc.story.7-2[7].pick.re.new[0]",
+   "text": "12，比 19 小。我接了。"
+  },
+  {
+   "path": "qc.story.7-2[7].pick.re.new[1]",
+   "text": "溫度計往上爬，過了 20 mK。"
+  },
+  {
+   "path": "qc.story.7-2[7].pick.re.new[2]",
+   "text": "原本那 12，我又裝作沒看到。"
+  },
+  {
+   "path": "qc.story.7-2[7].pick.re.once[0]",
+   "text": "才多 0.5？我接了。"
+  },
+  {
+   "path": "qc.story.7-2[7].pick.re.once[1]",
+   "text": "溫度計往上爬，過了 20 mK。"
+  },
+  {
+   "path": "qc.story.7-2[7].pick.re.once[2]",
+   "text": "24 條，只算到 1 條。"
+  },
+  {
+   "path": "qc.story.7-2[7].pick.demo[0]",
+   "text": "24 × 0.5 是 12。這是新接的。"
+  },
+  {
+   "path": "qc.story.7-2[7].pick.demo[1]",
+   "text": "加上原本的 12，一共 24。"
+  },
+  {
+   "path": "qc.story.7-2[8]",
+   "text": "可是單都收了。客人要 24 條。"
+  },
+  {
+   "path": "qc.story.7-2[9]",
+   "text": "24 條都接著。溫度計慢慢往上爬。"
+  },
+  {
+   "path": "qc.story.7-2[10].me[0].t",
+   "text": "原本的 12 也在，要加進去。"
+  },
+  {
+   "path": "qc.story.7-2[10].me[0].do[0]",
+   "text": "那 12 又沒付我錢。"
+  },
+  {
+   "path": "qc.story.7-2[10].me[1].t",
+   "text": "每條都帶熱。乘 24，再加原本的。"
+  },
+  {
+   "path": "qc.story.7-2[10].me[1].do[0]",
+   "text": "一條一條算，再加舊的。知道了。"
+  },
+  {
+   "path": "qc.story.7-3[0]",
+   "text": "好啦。我拆 8 條。剩 16 條新的。"
+  },
+  {
+   "path": "qc.story.7-3[1]",
+   "text": "這樣總該夠了。"
+  },
+  {
+   "path": "qc.story.7-3[2].pick.ctx0",
+   "text": "原本 12 μW。新線剩 16 條，每條 0.5 μW。"
+  },
+  {
+   "path": "qc.story.7-3[2].pick.q",
+   "text": "這樣一共進來幾 μW？"
+  },
+  {
+   "path": "qc.story.7-3[2].pick.opts[0]",
+   "text": "20 μW"
+  },
+  {
+   "path": "qc.story.7-3[2].pick.opts[1]",
+   "text": "8 μW"
+  },
+  {
+   "path": "qc.story.7-3[2].pick.opts[2]",
+   "text": "12.5 μW"
+  },
+  {
+   "path": "qc.story.7-3[2].pick.lock",
+   "text": "叫貓看溫度計"
+  },
+  {
+   "path": "qc.story.7-3[2].pick.re.ok[0]",
+   "text": "20。比 19 還多 1。"
+  },
+  {
+   "path": "qc.story.7-3[2].pick.re.ok[1]",
+   "text": "難怪溫度計不肯回 20 mK。"
+  },
+  {
+   "path": "qc.story.7-3[2].pick.re.new[0]",
+   "text": "8？那很夠啊。"
+  },
+  {
+   "path": "qc.story.7-3[2].pick.re.new[1]",
+   "text": "溫度計還是不肯回 20 mK。"
+  },
+  {
+   "path": "qc.story.7-3[2].pick.re.once[0]",
+   "text": "12.5？那很夠啊。"
+  },
+  {
+   "path": "qc.story.7-3[2].pick.re.once[1]",
+   "text": "溫度計還是不肯回 20 mK。"
+  },
+  {
+   "path": "qc.story.7-3[2].pick.demo[0]",
+   "text": "16 × 0.5 是 8。"
+  },
+  {
+   "path": "qc.story.7-3[2].pick.demo[1]",
+   "text": "加上原本的 12，一共 20。比 19 多 1。"
+  },
+  {
+   "path": "qc.story.7-3[3]",
+   "text": "才多 1。不拆了，全部接回去。"
+  },
+  {
+   "path": "qc.story.7-3[4]",
+   "text": "多一點點而已。它撐得住。"
+  },
+  {
+   "path": "qc.story.c7-door.q[0]",
+   "text": "24 條都接著，明早會停在哪？"
+  },
+  {
+   "path": "qc.story.c7-door.steps[0]",
+   "text": "回覆我寫好了。蓋章。"
+  },
+  {
+   "path": "qc.story.c7-door.steps[1].note.by",
+   "text": "貓的公司"
+  },
+  {
+   "path": "qc.story.c7-door.steps[1].note.t[0]",
+   "text": "沒送訊號，線也會帶熱。"
+  },
+  {
+   "path": "qc.story.c7-door.steps[1].note.t[1]",
+   "text": "24 條接上去，一共 24 μW。"
+  },
+  {
+   "path": "qc.story.c7-door.steps[2]",
+   "text": "新來的那張單子，紙邊已經發黃。"
+  },
+  {
+   "path": "qc.story.c7-door.steps[3]",
+   "text": "24 條都接著？那要重新降溫。"
+  },
+  {
+   "path": "qc.story.c7-door.steps[4]",
+   "text": "要一整夜。明早才知道停在哪。"
+  },
+  {
+   "path": "qc.story.c7-door.steps[5].bet.q",
+   "text": "24 條都接著。明早溫度計停在哪？"
+  },
+  {
+   "path": "qc.story.c7-door.steps[5].bet.opts[0].t",
+   "text": "回到 20 mK"
+  },
+  {
+   "path": "qc.story.c7-door.steps[5].bet.opts[0].do[0]",
+   "text": "你押 20？那我押一路往上衝。"
+  },
+  {
+   "path": "qc.story.c7-door.steps[5].bet.opts[0].do[1]",
+   "text": "輸的洗碗。"
+  },
+  {
+   "path": "qc.story.c7-door.steps[5].bet.opts[1].t",
+   "text": "比 20 mK 高一點"
+  },
+  {
+   "path": "qc.story.c7-door.steps[5].bet.opts[1].do[0]",
+   "text": "面板設 20，它就回 20。我押這個。"
+  },
+  {
+   "path": "qc.story.c7-door.steps[5].bet.opts[1].do[1]",
+   "text": "輸的洗碗。"
+  },
+  {
+   "path": "qc.story.c7-door.steps[5].bet.opts[2].t",
+   "text": "一路升回室溫"
+  },
+  {
+   "path": "qc.story.c7-door.steps[5].bet.opts[2].do[0]",
+   "text": "沒那麼慘。面板設 20，就回 20。"
+  },
+  {
+   "path": "qc.story.c7-door.steps[5].bet.opts[2].do[1]",
+   "text": "輸的洗碗。"
+  },
+  {
+   "path": "qc.story.c7-door.steps[5].bet.out",
+   "text": "溫度計停在 22.5 mK，沒有再動。"
+  },
+  {
+   "path": "qc.story.c7-door.bye[0]",
+   "text": "你去忙。我守著溫度計。"
+  },
+  {
+   "path": "qc.c8.name",
+   "text": "停在哪裡"
+  },
+  {
+   "path": "qc.c8.odd",
+   "text": "面板設 20 mK，它卻停在 22.5。"
+  },
+  {
+   "path": "qc.card.c8.bal.name",
+   "text": "平衡點"
+  },
+  {
+   "path": "qc.card.c8.bal[0]",
+   "text": "進來的熱比搬走的多，溫度就升。"
+  },
+  {
+   "path": "qc.card.c8.bal[1]",
+   "text": "越熱，搬得動的越多。"
+  },
+  {
+   "path": "qc.card.c8.bal[2]",
+   "text": "兩邊一樣多，就停在那裡。"
+  },
+  {
+   "path": "qc.card.c8.bal[3]",
+   "text": "改面板、開冷氣，都動不了它。"
+  },
+  {
+   "path": "qc.card.c8.root.name",
+   "text": "開根號"
+  },
+  {
+   "path": "qc.card.c8.root[0]",
+   "text": "先除：熱負載是原本的幾倍。"
+  },
+  {
+   "path": "qc.card.c8.root[1]",
+   "text": "開根號，就是溫度的倍數。"
+  },
+  {
+   "path": "qc.card.c8.root[2]",
+   "text": "20 × √(24 ÷ 19) ≈ 22.5 mK。"
+  },
+  {
+   "path": "qc.card.c8.root[3]",
+   "text": "熱 4 倍，溫度只有 2 倍。"
+  },
+  {
+   "path": "qc.story.8-1[0]",
+   "text": "溫度計上的數字：22.5 mK。"
+  },
+  {
+   "path": "qc.story.8-1[1].set[0]",
+   "text": "22.5。沒回 20，也沒往上衝。"
+  },
+  {
+   "path": "qc.story.8-1[1].set[1]",
+   "text": "兩個都沒押中。碗一起洗。"
+  },
+  {
+   "path": "qc.story.8-1[1].up[0]",
+   "text": "22.5。它沒回 20。"
+  },
+  {
+   "path": "qc.story.8-1[1].up[1]",
+   "text": "你押對了。碗我洗。"
+  },
+  {
+   "path": "qc.story.8-1[1].run[0]",
+   "text": "22.5。沒回 20，也沒衝上去。"
+  },
+  {
+   "path": "qc.story.8-1[1].run[1]",
+   "text": "兩個都沒押中。碗一起洗。"
+  },
+  {
+   "path": "qc.story.8-1[1].other[0]",
+   "text": "22.5。它沒回 20。"
+  },
+  {
+   "path": "qc.story.8-1[2]",
+   "text": "門縫底下，又塞進來一張單子。"
+  },
+  {
+   "path": "qc.story.8-1[3]",
+   "text": "是不是問面板為什麼沒用？"
+  },
+  {
+   "path": "qc.story.8-1[4]",
+   "text": "單子上寫的，你還沒念給學姊聽。"
+  },
+  {
+   "path": "qc.story.8-1[5].note.by",
+   "text": "新來的"
+  },
+  {
+   "path": "qc.story.8-1[5].note.t[0]",
+   "text": "面板明明設 20 mK。"
+  },
+  {
+   "path": "qc.story.8-1[5].note.t[1]",
+   "text": "它卻停在 22.5。面板壞了嗎？"
+  },
+  {
+   "path": "qc.story.8-1[6]",
+   "text": "面板沒壞。是設得太客氣。"
+  },
+  {
+   "path": "qc.story.8-1[7]",
+   "text": "設 10，它就會乖乖往下降。真的。"
+  },
+  {
+   "path": "qc.story.8-1[8].pick.q",
+   "text": "面板改成 10 mK。溫度計會停在哪？"
+  },
+  {
+   "path": "qc.story.8-1[8].pick.opts[0]",
+   "text": "降到 10 mK"
+  },
+  {
+   "path": "qc.story.8-1[8].pick.opts[1]",
+   "text": "降到 20 mK"
+  },
+  {
+   "path": "qc.story.8-1[8].pick.opts[2]",
+   "text": "還是 22.5 mK"
+  },
+  {
+   "path": "qc.story.8-1[8].pick.lock",
+   "text": "叫貓改面板"
+  },
+  {
+   "path": "qc.story.8-1[8].pick.re.ok[0]",
+   "text": "改好了。10。"
+  },
+  {
+   "path": "qc.story.8-1[8].pick.re.ok[1]",
+   "text": "一格都沒動。你怎麼知道？"
+  },
+  {
+   "path": "qc.story.8-1[8].pick.re.other[0]",
+   "text": "改好了。10。"
+  },
+  {
+   "path": "qc.story.8-1[8].pick.re.other[1]",
+   "text": "一格都沒動。還是 22.5。"
+  },
+  {
+   "path": "qc.story.8-1[9]",
+   "text": "那冷氣開到最強。"
+  },
+  {
+   "path": "qc.story.8-1[10]",
+   "text": "你穿上外套。溫度計還是 22.5 mK。"
+  },
+  {
+   "path": "qc.story.8-1[11]",
+   "text": "20 mK 只搬得動 19。進來的是 24。"
+  },
+  {
+   "path": "qc.story.8-1[12]",
+   "text": "多的 5 沒人搬。難怪變熱。"
+  },
+  {
+   "path": "qc.story.8-1[13]",
+   "text": "那怎麼沒有一路熱上去？"
+  },
+  {
+   "path": "qc.story.8-1[14].me[0].t",
+   "text": "越熱搬得越多。搬得動 24 就停。"
+  },
+  {
+   "path": "qc.story.8-1[14].me[0].do[0]",
+   "text": "到 22.5 mK，剛好搬得動 24。"
+  },
+  {
+   "path": "qc.story.8-1[14].me[0].do[1]",
+   "text": "進來多少，搬走多少。就不動了。"
+  },
+  {
+   "path": "qc.story.8-1[14].me[1].t",
+   "text": "熱一點，它就多搬一點吧？"
+  },
+  {
+   "path": "qc.story.8-1[14].me[1].do[0]",
+   "text": "對。到 22.5 mK，剛好搬得動 24。"
+  },
+  {
+   "path": "qc.story.8-1[14].me[1].do[1]",
+   "text": "進來多少，搬走多少。就不動了。"
+  },
+  {
+   "path": "qc.story.8-1[15]",
+   "text": "面板只是許願。它不管的。"
+  },
+  {
+   "path": "qc.story.8-2[0]",
+   "text": "那我會算了。熱多幾倍，溫度就幾倍。"
+  },
+  {
+   "path": "qc.story.8-2[1]",
+   "text": "24 ÷ 19 × 20，是 25.3 mK。真的。"
+  },
+  {
+   "path": "qc.story.8-2[2]",
+   "text": "……可是它停在 22.5。"
+  },
+  {
+   "path": "qc.story.8-2[3]",
+   "text": "溫度 2 倍，搬得動幾倍？你們算過。"
+  },
+  {
+   "path": "qc.story.8-2[4].pick.q",
+   "text": "進來的熱變 4 倍。溫度會變幾倍？"
+  },
+  {
+   "path": "qc.story.8-2[4].pick.opts[0]",
+   "text": "4 倍"
+  },
+  {
+   "path": "qc.story.8-2[4].pick.opts[1]",
+   "text": "2 倍"
+  },
+  {
+   "path": "qc.story.8-2[4].pick.opts[2]",
+   "text": "16 倍"
+  },
+  {
+   "path": "qc.story.8-2[4].pick.lock",
+   "text": "叫貓對格子"
+  },
+  {
+   "path": "qc.story.8-2[4].pick.re.ok[0]",
+   "text": "溫度 2 倍，搬得動 2 × 2，4 倍。"
+  },
+  {
+   "path": "qc.story.8-2[4].pick.re.ok[1]",
+   "text": "進來 4 倍，搬走 4 倍。停。"
+  },
+  {
+   "path": "qc.story.8-2[4].pick.re.lin[0]",
+   "text": "溫度 4 倍，搬得動 16 倍欸。"
+  },
+  {
+   "path": "qc.story.8-2[4].pick.re.lin[1]",
+   "text": "才進來 4 倍。搬太快，會降回去。"
+  },
+  {
+   "path": "qc.story.8-2[4].pick.re.sq[0]",
+   "text": "溫度 16 倍，搬得動 256 倍欸。"
+  },
+  {
+   "path": "qc.story.8-2[4].pick.re.sq[1]",
+   "text": "才進來 4 倍。搬太快，會降回去。"
+  },
+  {
+   "path": "qc.story.8-2[4].pick.demo[0]",
+   "text": "溫度 2 倍，搬得動 2 × 2，4 倍。"
+  },
+  {
+   "path": "qc.story.8-2[4].pick.demo[1]",
+   "text": "進來 4 倍，剛好搬完。停在 2 倍。"
+  },
+  {
+   "path": "qc.story.8-2[5].me[0].t",
+   "text": "搬得動的跟平方走。溫度就開根號。"
+  },
+  {
+   "path": "qc.story.8-2[5].me[0].do[0]",
+   "text": "開根號。4 開根號是 2。"
+  },
+  {
+   "path": "qc.story.8-2[5].me[1].t",
+   "text": "4 是 2 × 2，所以只要 2 倍。"
+  },
+  {
+   "path": "qc.story.8-2[5].me[1].do[0]",
+   "text": "這叫開根號。4 開根號是 2。"
+  },
+  {
+   "path": "qc.story.8-2[6]",
+   "text": "那 24 ÷ 19，是 1.26 倍。"
+  },
+  {
+   "path": "qc.story.8-2[7]",
+   "text": "1.26 開根號，計算機說 1.12。"
+  },
+  {
+   "path": "qc.story.8-2[8]",
+   "text": "20 × 1.12，22.5。跟溫度計一樣。"
+  },
+  {
+   "path": "qc.story.8-3[0]",
+   "text": "生意好的話，我想再接 28 條。"
+  },
+  {
+   "path": "qc.story.8-3[1]",
+   "text": "一共 38 μW。剛好是 19 的 2 倍。"
+  },
+  {
+   "path": "qc.story.8-3[2]",
+   "text": "2 倍……那就 40 mK？"
+  },
+  {
+   "path": "qc.story.8-3[3].pick.ctx0",
+   "text": "20 mK 搬得動 19 μW。熱負載變成 38 μW。"
+  },
+  {
+   "path": "qc.story.8-3[3].pick.q",
+   "text": "會停在大約幾 mK？"
+  },
+  {
+   "path": "qc.story.8-3[3].pick.opts[0]",
+   "text": "約 28 mK"
+  },
+  {
+   "path": "qc.story.8-3[3].pick.opts[1]",
+   "text": "約 38 mK"
+  },
+  {
+   "path": "qc.story.8-3[3].pick.opts[2]",
+   "text": "約 40 mK"
+  },
+  {
+   "path": "qc.story.8-3[3].pick.opts[3]",
+   "text": "約 80 mK"
+  },
+  {
+   "path": "qc.story.8-3[3].pick.lock",
+   "text": "叫貓記下來"
+  },
+  {
+   "path": "qc.story.8-3[3].pick.re.ok[0]",
+   "text": "28。離 20 更遠了。"
+  },
+  {
+   "path": "qc.story.8-3[3].pick.re.ok[1]",
+   "text": "這筆生意，我先不接。"
+  },
+  {
+   "path": "qc.story.8-3[3].pick.re.num[0]",
+   "text": "38 是熱，單位是 μW。"
+  },
+  {
+   "path": "qc.story.8-3[3].pick.re.num[1]",
+   "text": "溫度要另外算。"
+  },
+  {
+   "path": "qc.story.8-3[3].pick.re.lin[0]",
+   "text": "40 mK 搬得動 76 欸。"
+  },
+  {
+   "path": "qc.story.8-3[3].pick.re.lin[1]",
+   "text": "才進來 38。會降回來。"
+  },
+  {
+   "path": "qc.story.8-3[3].pick.re.sq[0]",
+   "text": "80 mK 搬得動 304 欸。"
+  },
+  {
+   "path": "qc.story.8-3[3].pick.re.sq[1]",
+   "text": "才進來 38。差太多了。"
+  },
+  {
+   "path": "qc.story.8-3[3].pick.demo[0]",
+   "text": "38 ÷ 19 是 2 倍。"
+  },
+  {
+   "path": "qc.story.8-3[3].pick.demo[1]",
+   "text": "2 開根號，是 1.41。"
+  },
+  {
+   "path": "qc.story.8-3[3].pick.demo[2]",
+   "text": "20 × 1.41，約 28 mK。"
+  },
+  {
+   "path": "qc.story.c8-door.q[0]",
+   "text": "拆掉一半，明早會停在幾 mK？"
+  },
+  {
+   "path": "qc.story.c8-door.steps[0]",
+   "text": "回覆我寫好了。蓋章。"
+  },
+  {
+   "path": "qc.story.c8-door.steps[1].note.by",
+   "text": "貓的公司"
+  },
+  {
+   "path": "qc.story.c8-door.steps[1].note.t[0]",
+   "text": "面板沒壞。"
+  },
+  {
+   "path": "qc.story.c8-door.steps[1].note.t[1]",
+   "text": "進來 24 μW，要 22.5 mK 才搬得完。"
+  },
+  {
+   "path": "qc.story.c8-door.steps[2]",
+   "text": "可以。不過規格是 20 mK 以下。"
+  },
+  {
+   "path": "qc.story.c8-door.steps[3]",
+   "text": "那我拆一半。12 條。"
+  },
+  {
+   "path": "qc.story.c8-door.steps[4]",
+   "text": "剩 18 μW。又要降一整夜。"
+  },
+  {
+   "path": "qc.story.c8-door.steps[5].bet.q",
+   "text": "拆掉 12 條，剩 18 μW。明早停在哪？"
+  },
+  {
+   "path": "qc.story.c8-door.steps[5].bet.opts[0].t",
+   "text": "約 19.5 mK"
+  },
+  {
+   "path": "qc.story.c8-door.steps[5].bet.opts[0].do[0]",
+   "text": "熱少四分之一，溫度也少四分之一。"
+  },
+  {
+   "path": "qc.story.c8-door.steps[5].bet.opts[0].do[1]",
+   "text": "我押 17。輸的洗碗。"
+  },
+  {
+   "path": "qc.story.c8-door.steps[5].bet.opts[1].t",
+   "text": "約 17 mK"
+  },
+  {
+   "path": "qc.story.c8-door.steps[5].bet.opts[1].do[0]",
+   "text": "17 是我要押的。那我押它不動。"
+  },
+  {
+   "path": "qc.story.c8-door.steps[5].bet.opts[1].do[1]",
+   "text": "輸的洗碗。"
+  },
+  {
+   "path": "qc.story.c8-door.steps[5].bet.opts[2].t",
+   "text": "還是 22.5 mK"
+  },
+  {
+   "path": "qc.story.c8-door.steps[5].bet.opts[2].do[0]",
+   "text": "熱少四分之一，溫度也少四分之一。"
+  },
+  {
+   "path": "qc.story.c8-door.steps[5].bet.opts[2].do[1]",
+   "text": "我押 17。輸的洗碗。"
+  },
+  {
+   "path": "qc.story.c8-door.steps[5].bet.out",
+   "text": "溫度計停在 19.5 mK，回到 20 以下。"
+  },
+  {
+   "path": "qc.story.c8-door.bye[0]",
+   "text": "你去忙。拆下來的線，我當枕頭。"
+  },
+  {
+   "path": "qc.c9.name",
+   "text": "先動哪裡"
+  },
+  {
+   "path": "qc.c9.odd",
+   "text": "24 條都要用，又要守住 20 mK。"
+  },
+  {
+   "path": "qc.card.c9.first.name",
+   "text": "先動哪裡"
+  },
+  {
+   "path": "qc.card.c9.first[0]",
+   "text": "要降溫，就讓進來的熱變少。"
+  },
+  {
+   "path": "qc.card.c9.first[1]",
+   "text": "改面板、多接線，都沒有用。"
+  },
+  {
+   "path": "qc.card.c9.first[2]",
+   "text": "每個做法都有代價。"
+  },
+  {
+   "path": "qc.card.c9.first[3]",
+   "text": "先看什麼不能讓，再挑付得起的。"
+  },
+  {
+   "path": "qc.card.c9.check.name",
+   "text": "對紀錄"
+  },
+  {
+   "path": "qc.card.c9.check[0]",
+   "text": "熱少幾成，溫度降得比較少。"
+  },
+  {
+   "path": "qc.card.c9.check[1]",
+   "text": "越冷，搬得動的越少。"
+  },
+  {
+   "path": "qc.card.c9.check[2]",
+   "text": "停住時，搬走的等於進來的。"
+  },
+  {
+   "path": "qc.card.c9.check[3]",
+   "text": "拿量到的數字，一句一句對。"
+  },
+  {
+   "path": "qc.story.9-1[0]",
+   "text": "溫度計上的數字：19.5 mK。"
+  },
+  {
+   "path": "qc.story.9-1[1].just[0]",
+   "text": "19.5。才降 3。我算的是 17 欸。"
+  },
+  {
+   "path": "qc.story.9-1[1].just[1]",
+   "text": "你押對了。碗我洗。"
+  },
+  {
+   "path": "qc.story.9-1[1].lin[0]",
+   "text": "19.5。才降 3，沒到 17。"
+  },
+  {
+   "path": "qc.story.9-1[1].lin[1]",
+   "text": "兩個都沒押中。碗一起洗。"
+  },
+  {
+   "path": "qc.story.9-1[1].same[0]",
+   "text": "19.5。有降，可是才降 3。"
+  },
+  {
+   "path": "qc.story.9-1[1].same[1]",
+   "text": "兩個都沒押中。碗一起洗。"
+  },
+  {
+   "path": "qc.story.9-1[1].other[0]",
+   "text": "19.5。才降 3。"
+  },
+  {
+   "path": "qc.story.9-1[2].keep.t",
+   "text": "拆 12 條：24 → 18 μW，22.5 → 19.5 mK。"
+  },
+  {
+   "path": "qc.story.9-1[3]",
+   "text": "門縫底下，第三張單子。"
+  },
+  {
+   "path": "qc.story.9-1[4].note.by",
+   "text": "新來的"
+  },
+  {
+   "path": "qc.story.9-1[4].note.t[0]",
+   "text": "拆掉的 12 條，我全都要用。"
+  },
+  {
+   "path": "qc.story.9-1[4].note.t[1]",
+   "text": "多接幾條粗銅線散熱，可以吧？"
+  },
+  {
+   "path": "qc.story.9-1[5]",
+   "text": "可以。銅很會導熱，熱會順著跑出去。"
+  },
+  {
+   "path": "qc.story.9-1[6]",
+   "text": "先加 4 條粗銅線。真的。"
+  },
+  {
+   "path": "qc.story.9-1[7]",
+   "text": "熱只會自己從熱的地方，流到冷的。"
+  },
+  {
+   "path": "qc.story.9-1[8].pick.q",
+   "text": "多接 4 條粗銅線。溫度計會怎樣？"
+  },
+  {
+   "path": "qc.story.9-1[8].pick.opts[0]",
+   "text": "降下來"
+  },
+  {
+   "path": "qc.story.9-1[8].pick.opts[1]",
+   "text": "不會動"
+  },
+  {
+   "path": "qc.story.9-1[8].pick.opts[2]",
+   "text": "升更高"
+  },
+  {
+   "path": "qc.story.9-1[8].pick.lock",
+   "text": "叫貓接上去"
+  },
+  {
+   "path": "qc.story.9-1[8].pick.re.ok[0]",
+   "text": "接好了。"
+  },
+  {
+   "path": "qc.story.9-1[8].pick.re.ok[1]",
+   "text": "更高了。你早就知道？"
+  },
+  {
+   "path": "qc.story.9-1[8].pick.re.other[0]",
+   "text": "接好了。"
+  },
+  {
+   "path": "qc.story.9-1[8].pick.re.other[1]",
+   "text": "更高了。熱沒有跑出去。"
+  },
+  {
+   "path": "qc.story.9-1[9].me[0].t",
+   "text": "上面比較熱。銅線只會把熱帶進來。"
+  },
+  {
+   "path": "qc.story.9-1[9].me[0].do[0]",
+   "text": "銅線我拆了。當我沒說。"
+  },
+  {
+   "path": "qc.story.9-1[9].me[1].t",
+   "text": "線就是熱進來的路。你查過的。"
+  },
+  {
+   "path": "qc.story.9-1[9].me[1].do[0]",
+   "text": "我記得。我是在考你。"
+  },
+  {
+   "path": "qc.story.9-1[9].me[1].do[1]",
+   "text": "貓把 4 條粗銅線拆掉了。"
+  },
+  {
+   "path": "qc.story.9-1[10].keep.t",
+   "text": "多接 4 條粗銅線：溫度更高。"
+  },
+  {
+   "path": "qc.story.9-2[0]",
+   "text": "真的降得了溫的做法，有三個。"
+  },
+  {
+   "path": "qc.story.9-2[1].show.name",
+   "text": "三個做法"
+  },
+  {
+   "path": "qc.story.9-2[1].show.lines[0]",
+   "text": "拆線：今天就降。可是線變少。"
+  },
+  {
+   "path": "qc.story.9-2[1].show.lines[1]",
+   "text": "衰減器搬上一層：熱少了，雜訊漏下來。"
+  },
+  {
+   "path": "qc.story.9-2[1].show.lines[2]",
+   "text": "換細線、每層夾緊：一條剩 0.2 μW，要一週。"
+  },
+  {
+   "path": "qc.story.9-2[1].show.small",
+   "text": "0.2 μW 是教學值。"
+  },
+  {
+   "path": "qc.story.9-2[1].show.label",
+   "text": "看完了"
+  },
+  {
+   "path": "qc.story.9-2[2]",
+   "text": "新來的說，24 條都要用。"
+  },
+  {
+   "path": "qc.story.9-2[3]",
+   "text": "雜訊也不能多。晶片會留不住。"
+  },
+  {
+   "path": "qc.story.9-2[4]",
+   "text": "選最快的。今天做完，今天收錢。"
+  },
+  {
+   "path": "qc.story.9-2[5].pick.q",
+   "text": "24 條都要，也不能變吵。先動哪裡？"
+  },
+  {
+   "path": "qc.story.9-2[5].pick.opts[0]",
+   "text": "再多拆幾條線"
+  },
+  {
+   "path": "qc.story.9-2[5].pick.opts[1]",
+   "text": "衰減器搬上一層"
+  },
+  {
+   "path": "qc.story.9-2[5].pick.opts[2]",
+   "text": "換細線，每層夾緊"
+  },
+  {
+   "path": "qc.story.9-2[5].pick.lock",
+   "text": "叫貓去做"
+  },
+  {
+   "path": "qc.story.9-2[5].pick.re.ok[0]",
+   "text": "要回溫、拆、裝、再降溫。一個禮拜。"
+  },
+  {
+   "path": "qc.story.9-2[5].pick.re.ok[1]",
+   "text": "可是 24 條都在，也沒變吵。"
+  },
+  {
+   "path": "qc.story.9-2[5].pick.re.cut[0]",
+   "text": "拆了。溫度很漂亮。"
+  },
+  {
+   "path": "qc.story.9-2[5].pick.re.cut[1]",
+   "text": "可是單子寫，24 條都要用。"
+  },
+  {
+   "path": "qc.story.9-2[5].pick.re.att[0]",
+   "text": "搬了。熱少了。"
+  },
+  {
+   "path": "qc.story.9-2[5].pick.re.att[1]",
+   "text": "可是上面的雜訊漏下來，變吵了。"
+  },
+  {
+   "path": "qc.story.9-2[5].pick.demo[0]",
+   "text": "線不能少，雜訊不能多。"
+  },
+  {
+   "path": "qc.story.9-2[5].pick.demo[1]",
+   "text": "只剩時間付得起。換線，等一週。"
+  },
+  {
+   "path": "qc.story.9-2[6].me[0].t",
+   "text": "線和安靜都不能讓。只能付時間。"
+  },
+  {
+   "path": "qc.story.9-2[6].me[0].do[0]",
+   "text": "一週沒收入。記在你帳上。"
+  },
+  {
+   "path": "qc.story.9-2[6].me[1].t",
+   "text": "每個做法都有代價，挑付得起的。"
+  },
+  {
+   "path": "qc.story.9-2[6].me[1].do[0]",
+   "text": "這次付的是時間。一週。"
+  },
+  {
+   "path": "qc.story.9-2[7]",
+   "text": "細線，第一晚就該買的。"
+  },
+  {
+   "path": "qc.story.9-2[8]",
+   "text": "要是明天就要交，我就拆線了。"
+  },
+  {
+   "path": "qc.story.9-2[10]",
+   "text": "換完一條 0.2。24 條，加原本的 12。"
+  },
+  {
+   "path": "qc.story.9-2[11].keep.t",
+   "text": "換細線：24 × 0.2 ＝ 4.8，加 12，是 16.8 μW。"
+  },
+  {
+   "path": "qc.story.9-3[0]",
+   "text": "回覆我來寫。順便教新來的算。"
+  },
+  {
+   "path": "qc.story.9-3[1]",
+   "text": "熱少四分之一，溫度也少四分之一。"
+  },
+  {
+   "path": "qc.story.9-3[2]",
+   "text": "真的。"
+  },
+  {
+   "path": "qc.story.9-3[3]",
+   "text": "挑一張紀錄，拿給貓看。"
+  },
+  {
+   "path": "qc.story.9-3[4].catch.claim",
+   "text": "熱少四分之一，溫度也少四分之一。真的。"
+  },
+  {
+   "path": "qc.story.9-3[4].catch.re.ok[0]",
+   "text": "24 到 18，熱少了四分之一。"
+  },
+  {
+   "path": "qc.story.9-3[4].catch.re.ok[1]",
+   "text": "22.5 到 19.5，溫度只少一成多。"
+  },
+  {
+   "path": "qc.story.9-3[4].catch.re.ok[2]",
+   "text": "喔。要開根號。我忘了。"
+  },
+  {
+   "path": "qc.story.9-3[4].catch.re.other[0]",
+   "text": "這張又沒寫溫度降多少。"
+  },
+  {
+   "path": "qc.story.9-3[5]",
+   "text": "好，我重寫。換完線以後的三句。"
+  },
+  {
+   "path": "qc.story.9-3[6].pick.ctx0",
+   "text": "換完線，進來 16.8 μW。20 mK 搬得動 19 μW。"
+  },
+  {
+   "path": "qc.story.9-3[6].pick.q",
+   "text": "貓寫的三句，哪一句站不住腳？"
+  },
+  {
+   "path": "qc.story.9-3[6].pick.opts[0]",
+   "text": "換完線，停在約 18.8 mK。"
+  },
+  {
+   "path": "qc.story.9-3[6].pick.opts[1]",
+   "text": "停住時，搬得動的比 19 μW 多。"
+  },
+  {
+   "path": "qc.story.9-3[6].pick.opts[2]",
+   "text": "比 20 mK 冷，規格過關。"
+  },
+  {
+   "path": "qc.story.9-3[6].pick.lock",
+   "text": "叫貓改這句"
+  },
+  {
+   "path": "qc.story.9-3[6].pick.re.ok[0]",
+   "text": "更冷了，搬得動的只會更少。"
+  },
+  {
+   "path": "qc.story.9-3[6].pick.re.ok[1]",
+   "text": "停住時，搬走的就是 16.8。我改。"
+  },
+  {
+   "path": "qc.story.9-3[6].pick.re.temp[0]",
+   "text": "20 × √(16.8 ÷ 19)，是 18.8。"
+  },
+  {
+   "path": "qc.story.9-3[6].pick.re.temp[1]",
+   "text": "這句我按過計算機。沒錯。"
+  },
+  {
+   "path": "qc.story.9-3[6].pick.re.spec[0]",
+   "text": "18.8 比 20 小。這句哪裡錯？"
+  },
+  {
+   "path": "qc.story.9-3[6].pick.demo[0]",
+   "text": "越冷，搬得動的越少。"
+  },
+  {
+   "path": "qc.story.9-3[6].pick.demo[1]",
+   "text": "停住時，搬走的等於進來的 16.8。"
+  },
+  {
+   "path": "qc.story.9-3[6].pick.demo[2]",
+   "text": "比 19 少。第二句是我寫錯。"
+  },
+  {
+   "path": "qc.story.9-3[7].me[0].t",
+   "text": "停住時，搬走的等於進來的。"
+  },
+  {
+   "path": "qc.story.9-3[7].me[0].do[0]",
+   "text": "進來 16.8，就搬走 16.8。"
+  },
+  {
+   "path": "qc.story.9-3[7].me[1].t",
+   "text": "更冷了，它只會搬得更少。"
+  },
+  {
+   "path": "qc.story.9-3[7].me[1].do[0]",
+   "text": "越冷，它越沒力。跟我一樣。"
+  },
+  {
+   "path": "qc.story.c9-door.q[0]",
+   "text": "剛好 19 μW，明早會停在哪？"
+  },
+  {
+   "path": "qc.story.c9-door.steps[0]",
+   "text": "回覆我寫好了。蓋章。"
+  },
+  {
+   "path": "qc.story.c9-door.steps[1].note.by",
+   "text": "貓的公司"
+  },
+  {
+   "path": "qc.story.c9-door.steps[1].note.t[0]",
+   "text": "銅線不散熱，只會帶熱進來。"
+  },
+  {
+   "path": "qc.story.c9-door.steps[1].note.t[1]",
+   "text": "24 條都留。換細線，等一週。"
+  },
+  {
+   "path": "qc.story.c9-door.steps[2]",
+   "text": "三張單子，寫日期的地方都被塗掉了。"
+  },
+  {
+   "path": "qc.story.c9-door.steps[3]",
+   "text": "細線我去訂。這禮拜先撐著。"
+  },
+  {
+   "path": "qc.story.c9-door.steps[4]",
+   "text": "那今晚多接 2 條。一共 14 條。"
+  },
+  {
+   "path": "qc.story.c9-door.steps[5]",
+   "text": "12 加 7，剛好 19 μW。又要等一夜。"
+  },
+  {
+   "path": "qc.story.c9-door.steps[6].bet.q",
+   "text": "進來剛好 19 μW。明早溫度計停在哪？"
+  },
+  {
+   "path": "qc.story.c9-door.steps[6].bet.opts[0].t",
+   "text": "剛好 20 mK"
+  },
+  {
+   "path": "qc.story.c9-door.steps[6].bet.opts[0].do[0]",
+   "text": "哪有那麼剛好。我押比 20 低。"
+  },
+  {
+   "path": "qc.story.c9-door.steps[6].bet.opts[0].do[1]",
+   "text": "輸的洗碗。"
+  },
+  {
+   "path": "qc.story.c9-door.steps[6].bet.opts[1].t",
+   "text": "比 20 mK 低"
+  },
+  {
+   "path": "qc.story.c9-door.steps[6].bet.opts[1].do[0]",
+   "text": "你押低？那我押高。它愛唱反調。"
+  },
+  {
+   "path": "qc.story.c9-door.steps[6].bet.opts[1].do[1]",
+   "text": "輸的洗碗。"
+  },
+  {
+   "path": "qc.story.c9-door.steps[6].bet.opts[2].t",
+   "text": "比 20 mK 高"
+  },
+  {
+   "path": "qc.story.c9-door.steps[6].bet.opts[2].do[0]",
+   "text": "都壓線了還高？我押比 20 低。"
+  },
+  {
+   "path": "qc.story.c9-door.steps[6].bet.opts[2].do[1]",
+   "text": "輸的洗碗。"
+  },
+  {
+   "path": "qc.story.c9-door.steps[6].bet.out",
+   "text": "溫度計停在 20.0 mK，剛好壓線。"
+  },
+  {
+   "path": "qc.story.c9-door.bye[0]",
+   "text": "你去忙。我去跟溫度計講道理。"
+  },
+  {
    "path": "qc.can.c0.settle",
    "text": "我能說出：量完馬上再量，結果不變。"
   },
@@ -4731,6 +6187,30 @@
   {
    "path": "qc.can.c6.over",
    "text": "我能說明：步數多過頭，找對的機會反而變低。"
+  },
+  {
+   "path": "qc.can.c7.path",
+   "text": "我能說出控制線帶熱進來的兩條路。"
+  },
+  {
+   "path": "qc.can.c7.load",
+   "text": "我能算出加線之後的總熱負載。"
+  },
+  {
+   "path": "qc.can.c8.balance",
+   "text": "我能說明混合室的溫度為什麼停在那裡。"
+  },
+  {
+   "path": "qc.can.c8.stop",
+   "text": "我能算出加了熱以後會停在幾 mK。"
+  },
+  {
+   "path": "qc.can.c9.first",
+   "text": "我能判斷溫度降不下去時先動哪裡。"
+  },
+  {
+   "path": "qc.can.c9.audit",
+   "text": "我能找出降溫紀錄裡站不住腳的話。"
   },
   {
    "path": "qc.proof.q0a_0101.ctx[0]",
@@ -6461,6 +7941,722 @@
    "text": "不變：量子電腦一步就試完全部，步數多少都一樣"
   },
   {
+   "path": "qc.proof.q7a_0402.ctx[0]",
+   "text": "學校實驗室的冷凍機，有一條控制線。"
+  },
+  {
+   "path": "qc.proof.q7a_0402.ctx[1]",
+   "text": "不送訊號時，它帶進 0.2 μW。"
+  },
+  {
+   "path": "qc.proof.q7a_0402.ctx[2]",
+   "text": "送脈衝時，一共帶進 0.6 μW。"
+  },
+  {
+   "path": "qc.proof.q7a_0402.ctx[3]",
+   "text": "學生把它換成導熱更差的線。"
+  },
+  {
+   "path": "qc.proof.q7a_0402.q[0]",
+   "text": "送脈衝時，混合室最多少掉多少熱？"
+  },
+  {
+   "path": "qc.proof.q7a_0402.why[0]",
+   "text": "0.6 μW 有兩份。"
+  },
+  {
+   "path": "qc.proof.q7a_0402.why[1]",
+   "text": "0.2 是沿著金屬傳下來的。"
+  },
+  {
+   "path": "qc.proof.q7a_0402.why[2]",
+   "text": "另外 0.4 是脈衝被削弱時變的熱。"
+  },
+  {
+   "path": "qc.proof.q7a_0402.why[3]",
+   "text": "換線只減得了傳導那一份，最多 0.2。"
+  },
+  {
+   "path": "qc.proof.q7a_0402.opts[0]",
+   "text": "約 0.2 μW"
+  },
+  {
+   "path": "qc.proof.q7a_0402.opts[1]",
+   "text": "約 0.4 μW"
+  },
+  {
+   "path": "qc.proof.q7a_0402.opts[2]",
+   "text": "約 0.6 μW"
+  },
+  {
+   "path": "qc.proof.q7a_0402.reasons[0]",
+   "text": "換線只減得了金屬傳下來的熱"
+  },
+  {
+   "path": "qc.proof.q7a_0402.reasons[1]",
+   "text": "換線只減得了訊號變成的熱"
+  },
+  {
+   "path": "qc.proof.q7a_0402.reasons[2]",
+   "text": "熱都是金屬傳的，換線全擋掉"
+  },
+  {
+   "path": "qc.proof.q7a_0404.ctx[0]",
+   "text": "這台冷凍機的混合室，"
+  },
+  {
+   "path": "qc.proof.q7a_0404.ctx[1]",
+   "text": "原本的熱負載是 7 μW。"
+  },
+  {
+   "path": "qc.proof.q7a_0404.ctx[2]",
+   "text": "新接 12 條控制線，每條 0.25 μW。"
+  },
+  {
+   "path": "qc.proof.q7a_0404.ctx[3]",
+   "text": "再接 5 條讀取線，每條 0.4 μW。"
+  },
+  {
+   "path": "qc.proof.q7a_0404.q[0]",
+   "text": "接完以後，總熱負載是幾 μW？"
+  },
+  {
+   "path": "qc.proof.q7a_0404.why[0]",
+   "text": "控制線：12 × 0.25 ＝ 3 μW。"
+  },
+  {
+   "path": "qc.proof.q7a_0404.why[1]",
+   "text": "讀取線：5 × 0.4 ＝ 2 μW。"
+  },
+  {
+   "path": "qc.proof.q7a_0404.why[2]",
+   "text": "再加上原本的 7 μW。"
+  },
+  {
+   "path": "qc.proof.q7a_0404.why[3]",
+   "text": "7 ＋ 3 ＋ 2 ＝ 12 μW。"
+  },
+  {
+   "path": "qc.proof.q7b_0402.ctx[0]",
+   "text": "工廠用冷凍機測低溫感測器。"
+  },
+  {
+   "path": "qc.proof.q7b_0402.ctx[1]",
+   "text": "訊號線已經換成導熱很差的細線。"
+  },
+  {
+   "path": "qc.proof.q7b_0402.ctx[2]",
+   "text": "不送訊號時，混合室幾乎沒有多的熱。"
+  },
+  {
+   "path": "qc.proof.q7b_0402.ctx[3]",
+   "text": "一送脈衝，混合室又多了一份熱。"
+  },
+  {
+   "path": "qc.proof.q7b_0402.q[0]",
+   "text": "要減少送脈衝時多的熱，該動哪裡？"
+  },
+  {
+   "path": "qc.proof.q7b_0402.why[0]",
+   "text": "不送訊號時幾乎沒有熱，"
+  },
+  {
+   "path": "qc.proof.q7b_0402.why[1]",
+   "text": "表示沿著金屬傳的那一份已經很小。"
+  },
+  {
+   "path": "qc.proof.q7b_0402.why[2]",
+   "text": "熱跟著脈衝才出現，"
+  },
+  {
+   "path": "qc.proof.q7b_0402.why[3]",
+   "text": "是脈衝被削弱時就地變成的。"
+  },
+  {
+   "path": "qc.proof.q7b_0402.why[4]",
+   "text": "要減少它，就調低脈衝功率。"
+  },
+  {
+   "path": "qc.proof.q7b_0402.opts[0]",
+   "text": "再換導熱更差的線"
+  },
+  {
+   "path": "qc.proof.q7b_0402.opts[1]",
+   "text": "線外面多包一層保溫"
+  },
+  {
+   "path": "qc.proof.q7b_0402.opts[2]",
+   "text": "把脈衝的功率調低"
+  },
+  {
+   "path": "qc.proof.q7b_0402.reasons[0]",
+   "text": "熱是從線外面滲進來的"
+  },
+  {
+   "path": "qc.proof.q7b_0402.reasons[1]",
+   "text": "這份熱是脈衝被削弱時變的"
+  },
+  {
+   "path": "qc.proof.q7b_0402.reasons[2]",
+   "text": "熱都是沿著金屬傳下來的"
+  },
+  {
+   "path": "qc.proof.q7b_0404.ctx[0]",
+   "text": "這台冷凍機的混合室，"
+  },
+  {
+   "path": "qc.proof.q7b_0404.ctx[1]",
+   "text": "原本的熱負載是 10 μW，"
+  },
+  {
+   "path": "qc.proof.q7b_0404.ctx[2]",
+   "text": "其中 4 條舊線各帶進 0.5 μW。"
+  },
+  {
+   "path": "qc.proof.q7b_0404.ctx[3]",
+   "text": "技師拆掉舊線，改接 10 條新線。"
+  },
+  {
+   "path": "qc.proof.q7b_0404.ctx[4]",
+   "text": "新線每條帶進 0.3 μW。"
+  },
+  {
+   "path": "qc.proof.q7b_0404.q[0]",
+   "text": "改完以後，總熱負載是幾 μW？"
+  },
+  {
+   "path": "qc.proof.q7b_0404.why[0]",
+   "text": "舊線的 4 × 0.5 ＝ 2 μW，"
+  },
+  {
+   "path": "qc.proof.q7b_0404.why[1]",
+   "text": "原本就算在 10 μW 裡，拆掉要減。"
+  },
+  {
+   "path": "qc.proof.q7b_0404.why[2]",
+   "text": "新線：10 × 0.3 ＝ 3 μW。"
+  },
+  {
+   "path": "qc.proof.q7b_0404.why[3]",
+   "text": "10 － 2 ＋ 3 ＝ 11 μW。"
+  },
+  {
+   "path": "qc.proof.q7w_0402.ctx[0]",
+   "text": "一條控制線完全不送訊號，混合室還是多了 0.4 μW 的熱。"
+  },
+  {
+   "path": "qc.proof.q7w_0402.q[0]",
+   "text": "哪一個對策最對症？"
+  },
+  {
+   "path": "qc.proof.q7w_0402.why[0]",
+   "text": "沒送訊號還有熱，就是沿著金屬傳下來的熱：換導熱差的線，並在每一層夾緊（熱錨定），讓熱在上面幾層就被帶走。調低微波功率只管得到訊號變的熱；包保溫擋不住金屬裡的傳導。"
+  },
+  {
+   "path": "qc.proof.q7w_0402.opts[0]",
+   "text": "把送下去的微波功率調低"
+  },
+  {
+   "path": "qc.proof.q7w_0402.opts[1]",
+   "text": "換導熱差的線材，每層夾緊"
+  },
+  {
+   "path": "qc.proof.q7w_0402.opts[2]",
+   "text": "在線的外面多包一層保溫"
+  },
+  {
+   "path": "qc.proof.q7w_0404.ctx[0]",
+   "text": "混合室原本的熱負載是 8 μW。新裝 10 條控制線，每條帶進 0.3 μW；再裝 4 條讀取線，每條帶進 0.5 μW。"
+  },
+  {
+   "path": "qc.proof.q7w_0404.q[0]",
+   "text": "現在的總熱負載是多少？"
+  },
+  {
+   "path": "qc.proof.q7w_0404.why[0]",
+   "text": "8 + 10 × 0.3 + 4 × 0.5 = 8 + 3 + 2 = 13 μW。5 μW 忘了原本就有的 8 μW；8.8 μW 是沒有乘上條數。"
+  },
+  {
+   "path": "qc.proof.q7w_0404.opts[0]",
+   "text": "5 μW"
+  },
+  {
+   "path": "qc.proof.q7w_0404.opts[1]",
+   "text": "8.8 μW"
+  },
+  {
+   "path": "qc.proof.q7w_0404.opts[2]",
+   "text": "13 μW"
+  },
+  {
+   "path": "qc.proof.q8a_0407.ctx[0]",
+   "text": "兩間實驗室用同一型的冷凍機。"
+  },
+  {
+   "path": "qc.proof.q8a_0407.ctx[1]",
+   "text": "面板的目標溫度都設 10 mK。"
+  },
+  {
+   "path": "qc.proof.q8a_0407.ctx[2]",
+   "text": "甲只接了幾條線。"
+  },
+  {
+   "path": "qc.proof.q8a_0407.ctx[3]",
+   "text": "乙接的線，是甲的好幾倍。"
+  },
+  {
+   "path": "qc.proof.q8a_0407.q[0]",
+   "text": "降溫完成後，兩台的混合室會怎樣？"
+  },
+  {
+   "path": "qc.proof.q8a_0407.why[0]",
+   "text": "混合室停在進來的熱等於帶走的熱。"
+  },
+  {
+   "path": "qc.proof.q8a_0407.why[1]",
+   "text": "乙的線多，進來的熱也多。"
+  },
+  {
+   "path": "qc.proof.q8a_0407.why[2]",
+   "text": "越熱帶得走越多，"
+  },
+  {
+   "path": "qc.proof.q8a_0407.why[3]",
+   "text": "所以乙要升到比較高的溫度才停。"
+  },
+  {
+   "path": "qc.proof.q8a_0407.why[4]",
+   "text": "面板的設定管不到這件事。"
+  },
+  {
+   "path": "qc.proof.q8a_0407.opts[0]",
+   "text": "兩台都停在 10 mK"
+  },
+  {
+   "path": "qc.proof.q8a_0407.opts[1]",
+   "text": "乙停在比甲高的溫度"
+  },
+  {
+   "path": "qc.proof.q8a_0407.opts[2]",
+   "text": "乙會一路升回室溫"
+  },
+  {
+   "path": "qc.proof.q8a_0407.reasons[0]",
+   "text": "溫度照面板的設定走"
+  },
+  {
+   "path": "qc.proof.q8a_0407.reasons[1]",
+   "text": "熱帶不走，就會一直累積"
+  },
+  {
+   "path": "qc.proof.q8a_0407.reasons[2]",
+   "text": "進來的熱多，要更熱才搬得完"
+  },
+  {
+   "path": "qc.proof.q8a_0403.ctx[0]",
+   "text": "這型冷凍機在 20 mK 時，"
+  },
+  {
+   "path": "qc.proof.q8a_0403.ctx[1]",
+   "text": "能帶走 16 μW 的熱。"
+  },
+  {
+   "path": "qc.proof.q8a_0403.ctx[2]",
+   "text": "乙接完線，熱負載是 36 μW。"
+  },
+  {
+   "path": "qc.proof.q8a_0403.q[0]",
+   "text": "乙的混合室會停在幾 mK？"
+  },
+  {
+   "path": "qc.proof.q8a_0403.why[0]",
+   "text": "36 ÷ 16 ＝ 2.25 倍。"
+  },
+  {
+   "path": "qc.proof.q8a_0403.why[1]",
+   "text": "帶得走的熱跟溫度的平方走，"
+  },
+  {
+   "path": "qc.proof.q8a_0403.why[2]",
+   "text": "溫度只要 √2.25 ＝ 1.5 倍。"
+  },
+  {
+   "path": "qc.proof.q8a_0403.why[3]",
+   "text": "20 × 1.5 ＝ 30 mK。"
+  },
+  {
+   "path": "qc.proof.q8b_0407.ctx[0]",
+   "text": "一台冷凍機加裝讀取線之後，"
+  },
+  {
+   "path": "qc.proof.q8b_0407.ctx[1]",
+   "text": "混合室停在比原本高的溫度。"
+  },
+  {
+   "path": "qc.proof.q8b_0407.ctx[2]",
+   "text": "面板的目標一直設在 10 mK。"
+  },
+  {
+   "path": "qc.proof.q8b_0407.ctx[3]",
+   "text": "實驗室的冷氣也沒有動過。"
+  },
+  {
+   "path": "qc.proof.q8b_0407.q[0]",
+   "text": "哪一個說法對？"
+  },
+  {
+   "path": "qc.proof.q8b_0407.why[0]",
+   "text": "線多了，進來的熱變多。"
+  },
+  {
+   "path": "qc.proof.q8b_0407.why[1]",
+   "text": "越熱帶得走越多，"
+  },
+  {
+   "path": "qc.proof.q8b_0407.why[2]",
+   "text": "升到兩邊一樣多，就停在那裡。"
+  },
+  {
+   "path": "qc.proof.q8b_0407.why[3]",
+   "text": "溫度不照面板走，也不會一路往上升。"
+  },
+  {
+   "path": "qc.proof.q8b_0407.opts[0]",
+   "text": "熱變多，要更高溫才搬得完"
+  },
+  {
+   "path": "qc.proof.q8b_0407.opts[1]",
+   "text": "面板失靈了，才到不了 10 mK"
+  },
+  {
+   "path": "qc.proof.q8b_0407.opts[2]",
+   "text": "帶不走的熱，會讓它一直升溫"
+  },
+  {
+   "path": "qc.proof.q8b_0403.ctx[0]",
+   "text": "加線之前，熱負載是 9 μW，"
+  },
+  {
+   "path": "qc.proof.q8b_0403.ctx[1]",
+   "text": "混合室停在 15 mK。"
+  },
+  {
+   "path": "qc.proof.q8b_0403.ctx[2]",
+   "text": "加線之後，熱負載變成 16 μW。"
+  },
+  {
+   "path": "qc.proof.q8b_0403.q[0]",
+   "text": "加線之後，混合室會停在幾 mK？"
+  },
+  {
+   "path": "qc.proof.q8b_0403.why[0]",
+   "text": "加線前的讀數，就是一個平衡點。"
+  },
+  {
+   "path": "qc.proof.q8b_0403.why[1]",
+   "text": "熱負載變成 16 ÷ 9，約 1.78 倍。"
+  },
+  {
+   "path": "qc.proof.q8b_0403.why[2]",
+   "text": "溫度只跟著開根號：約 1.33 倍。"
+  },
+  {
+   "path": "qc.proof.q8b_0403.why[3]",
+   "text": "15 × 1.33 ≈ 20 mK。"
+  },
+  {
+   "path": "qc.proof.q8w_0407.ctx[0]",
+   "text": "控制面板的目標設在 10 mK。測試報告：帶走 4 μW 要到 10 mK，帶走 9 μW 要到 15 mK，帶走 36 μW 要到 30 mK。現在線和元件一共帶進 9 μW。"
+  },
+  {
+   "path": "qc.proof.q8w_0407.q[0]",
+   "text": "最後混合室會穩定在多冷？"
+  },
+  {
+   "path": "qc.proof.q8w_0407.why[0]",
+   "text": "帶進 9 μW，要找帶得走也是 9 μW 的溫度：15 mK。10 mK 只帶得走 4 μW，熱會累積、溫度往上升，直到 15 mK 兩邊相等。10 mK 是以為溫度照面板設定；9 mK 是把熱負載的數字當成溫度。"
+  },
+  {
+   "path": "qc.proof.q8w_0407.opts[0]",
+   "text": "約 9 mK"
+  },
+  {
+   "path": "qc.proof.q8w_0407.opts[1]",
+   "text": "約 10 mK"
+  },
+  {
+   "path": "qc.proof.q8w_0407.opts[2]",
+   "text": "約 15 mK"
+  },
+  {
+   "path": "qc.proof.q8w_0403.ctx[0]",
+   "text": "這台冷凍機在 20 mK 時能帶走 19 μW，冷卻功率和 T² 成正比。"
+  },
+  {
+   "path": "qc.proof.q8w_0403.q[0]",
+   "text": "熱負載降到 9.5 μW 時，混合室的溫度會是幾 mK？"
+  },
+  {
+   "path": "qc.proof.q8w_0403.why[0]",
+   "text": "平衡時 19 × (T ÷ 20)² = 9.5，T = 20 × √(9.5 ÷ 19) = 20 × √0.5 ≈ 14.1 mK。熱負載少一半，溫度只降到約 0.7 倍，不是 10 mK。"
+  },
+  {
+   "path": "qc.proof.q9a_0405.ctx[0]",
+   "text": "隔壁實驗室的混合室停在 25 mK。"
+  },
+  {
+   "path": "qc.proof.q9a_0405.ctx[1]",
+   "text": "規格是 20 mK 以下。"
+  },
+  {
+   "path": "qc.proof.q9a_0405.ctx[2]",
+   "text": "線全部都要用，雜訊也不能變多。"
+  },
+  {
+   "path": "qc.proof.q9a_0405.ctx[3]",
+   "text": "量測下個月才開始。"
+  },
+  {
+   "path": "qc.proof.q9a_0405.q[0]",
+   "text": "該先做哪一件事？"
+  },
+  {
+   "path": "qc.proof.q9a_0405.why[0]",
+   "text": "要降溫，只能讓進來的熱變少。"
+  },
+  {
+   "path": "qc.proof.q9a_0405.why[1]",
+   "text": "調面板沒有用。"
+  },
+  {
+   "path": "qc.proof.q9a_0405.why[2]",
+   "text": "衰減器上移，雜訊會漏下來。"
+  },
+  {
+   "path": "qc.proof.q9a_0405.why[3]",
+   "text": "換線要回溫再降溫，可是時間等得起。"
+  },
+  {
+   "path": "qc.proof.q9a_0405.why[4]",
+   "text": "線數和雜訊都不用讓。"
+  },
+  {
+   "path": "qc.proof.q9a_0405.opts[0]",
+   "text": "衰減器搬到上一層"
+  },
+  {
+   "path": "qc.proof.q9a_0405.opts[1]",
+   "text": "把面板目標再調低"
+  },
+  {
+   "path": "qc.proof.q9a_0405.opts[2]",
+   "text": "換導熱差的線並夾緊"
+  },
+  {
+   "path": "qc.proof.q9a_0405.reasons[0]",
+   "text": "等得起，線數和雜訊不能讓"
+  },
+  {
+   "path": "qc.proof.q9a_0405.reasons[1]",
+   "text": "設定調低，溫度就會跟著降"
+  },
+  {
+   "path": "qc.proof.q9a_0405.reasons[2]",
+   "text": "熱少得最快的做法就最好"
+  },
+  {
+   "path": "qc.proof.q9a_0406.ctx[0]",
+   "text": "這台 20 mK 時帶得走 16 μW。"
+  },
+  {
+   "path": "qc.proof.q9a_0406.ctx[1]",
+   "text": "換線前，熱負載是 25 μW。"
+  },
+  {
+   "path": "qc.proof.q9a_0406.ctx[2]",
+   "text": "換線後，熱負載降到 9 μW。"
+  },
+  {
+   "path": "qc.proof.q9a_0406.ctx[3]",
+   "text": "隔壁寫了三句紀錄。"
+  },
+  {
+   "path": "qc.proof.q9a_0406.q[0]",
+   "text": "哪一句站不住腳？"
+  },
+  {
+   "path": "qc.proof.q9a_0406.why[0]",
+   "text": "9 ÷ 25 ＝ 0.36，第一句對。"
+  },
+  {
+   "path": "qc.proof.q9a_0406.why[1]",
+   "text": "溫度只跟著開根號：√0.36 ＝ 0.6。"
+  },
+  {
+   "path": "qc.proof.q9a_0406.why[2]",
+   "text": "25 mK 降到 15 mK，是原本的 60%。"
+  },
+  {
+   "path": "qc.proof.q9a_0406.why[3]",
+   "text": "第二句把溫度當成和熱負載成正比。"
+  },
+  {
+   "path": "qc.proof.q9a_0406.opts[0]",
+   "text": "熱負載降到原本的 36%"
+  },
+  {
+   "path": "qc.proof.q9a_0406.opts[1]",
+   "text": "溫度也降到原本的 36%"
+  },
+  {
+   "path": "qc.proof.q9a_0406.opts[2]",
+   "text": "換完線會停在 15 mK"
+  },
+  {
+   "path": "qc.proof.q9b_0405.ctx[0]",
+   "text": "一台冷凍機的混合室停在 22 mK。"
+  },
+  {
+   "path": "qc.proof.q9b_0405.ctx[1]",
+   "text": "規格是 20 mK 以下。"
+  },
+  {
+   "path": "qc.proof.q9b_0405.ctx[2]",
+   "text": "週會上有人提議：從上一層"
+  },
+  {
+   "path": "qc.proof.q9b_0405.ctx[3]",
+   "text": "多拉幾條銅帶到混合室，幫忙散熱。"
+  },
+  {
+   "path": "qc.proof.q9b_0405.q[0]",
+   "text": "照做以後，混合室會怎樣？"
+  },
+  {
+   "path": "qc.proof.q9b_0405.why[0]",
+   "text": "熱只會自己從熱的地方流到冷的。"
+  },
+  {
+   "path": "qc.proof.q9b_0405.why[1]",
+   "text": "上一層比混合室熱。"
+  },
+  {
+   "path": "qc.proof.q9b_0405.why[2]",
+   "text": "多接銅帶，只是多一條熱進來的路。"
+  },
+  {
+   "path": "qc.proof.q9b_0405.why[3]",
+   "text": "進來的熱變多，停的溫度就更高。"
+  },
+  {
+   "path": "qc.proof.q9b_0405.opts[0]",
+   "text": "溫度升更高"
+  },
+  {
+   "path": "qc.proof.q9b_0405.opts[1]",
+   "text": "溫度降下來"
+  },
+  {
+   "path": "qc.proof.q9b_0405.opts[2]",
+   "text": "溫度沒有變"
+  },
+  {
+   "path": "qc.proof.q9b_0405.reasons[0]",
+   "text": "銅的導熱好，能把熱帶到上一層"
+  },
+  {
+   "path": "qc.proof.q9b_0405.reasons[1]",
+   "text": "上一層比較熱，熱會順著銅流進來"
+  },
+  {
+   "path": "qc.proof.q9b_0405.reasons[2]",
+   "text": "溫度是面板設的，接什麼都沒差"
+  },
+  {
+   "path": "qc.proof.q9b_0406.ctx[0]",
+   "text": "這台 20 mK 時帶得走 19 μW。"
+  },
+  {
+   "path": "qc.proof.q9b_0406.ctx[1]",
+   "text": "接完線，熱負載是 23 μW。"
+  },
+  {
+   "path": "qc.proof.q9b_0406.ctx[2]",
+   "text": "會議紀錄裡，寫了三句話。"
+  },
+  {
+   "path": "qc.proof.q9b_0406.q[0]",
+   "text": "哪一句站不住腳？"
+  },
+  {
+   "path": "qc.proof.q9b_0406.why[0]",
+   "text": "停住時，帶走的等於進來的。"
+  },
+  {
+   "path": "qc.proof.q9b_0406.why[1]",
+   "text": "22 mK 時帶走 23 μW，第二句對。"
+  },
+  {
+   "path": "qc.proof.q9b_0406.why[2]",
+   "text": "壓到 19 μW，剛好停在 20 mK。"
+  },
+  {
+   "path": "qc.proof.q9b_0406.why[3]",
+   "text": "越冷帶得走越少：20 mK 只有 19 μW。"
+  },
+  {
+   "path": "qc.proof.q9b_0406.why[4]",
+   "text": "第三句說反了。"
+  },
+  {
+   "path": "qc.proof.q9b_0406.opts[0]",
+   "text": "熱負載壓到 19 μW，就回到 20 mK"
+  },
+  {
+   "path": "qc.proof.q9b_0406.opts[1]",
+   "text": "停在 22 mK 時，帶得走 23 μW"
+  },
+  {
+   "path": "qc.proof.q9b_0406.opts[2]",
+   "text": "降到 20 mK 以後，帶得走的更多"
+  },
+  {
+   "path": "qc.proof.q9w_0405.ctx[0]",
+   "text": "加了 24 條新線，混合室停在 22.5 mK（規格 20 mK 以下）。拆掉一半新線，今天就能回到規格內。"
+  },
+  {
+   "path": "qc.proof.q9w_0405.q[0]",
+   "text": "下一版晶片只用得到其中一半，明天就要上機。先怎麼做？"
+  },
+  {
+   "path": "qc.proof.q9w_0405.why[0]",
+   "text": "用不到的線拆掉，等於沒有代價，今天就回到規格。換線材要回溫、拆裝、再降溫約一週，趕不上明天；衰減器上移會讓熱雜訊漏下來，相干時間變差。"
+  },
+  {
+   "path": "qc.proof.q9w_0405.opts[0]",
+   "text": "拆掉用不到的那一半新線"
+  },
+  {
+   "path": "qc.proof.q9w_0405.opts[1]",
+   "text": "全部換線材，重做熱錨定"
+  },
+  {
+   "path": "qc.proof.q9w_0405.opts[2]",
+   "text": "把衰減器移到上一層去"
+  },
+  {
+   "path": "qc.proof.q9w_0406.ctx[0]",
+   "text": "交接筆記寫：「熱負載從 12 μW 加到 27 μW，所以混合室的溫度也會變成 2.25 倍。」"
+  },
+  {
+   "path": "qc.proof.q9w_0406.q[0]",
+   "text": "冷卻功率和 T² 成正比。混合室的溫度其實會變成原來的幾倍？"
+  },
+  {
+   "path": "qc.proof.q9w_0406.why[0]",
+   "text": "27 ÷ 12 = 2.25 是熱負載的倍數；溫度只跟著開根號：√2.25 = 1.5 倍。筆記把溫度當成和熱負載成正比。"
+  },
+  {
    "path": "qc.chal.x_qc2.title[0]",
    "text": "推不動，卻一直變熱"
   },
@@ -7281,6 +9477,262 @@
    "answer": 0,
    "unit": "",
    "why": "振幅是一點一點轉向對的答案；轉到最好的位置再繼續，就轉過頭，對的振幅又變小，機率掉下來。步數不是越多越好，也不是一步就試完全部。"
+  },
+  {
+   "path": "qc.proof.q7a_0402",
+   "type": "V4T",
+   "stem": "學校實驗室的冷凍機，有一條控制線。不送訊號時，它帶進 0.2 μW。送脈衝時，一共帶進 0.6 μW。學生把它換成導熱更差的線。送脈衝時，混合室最多少掉多少熱？",
+   "options": [
+    "約 0.2 μW",
+    "約 0.4 μW",
+    "約 0.6 μW"
+   ],
+   "answer": 0,
+   "unit": "",
+   "why": "0.6 μW 有兩份。0.2 是沿著金屬傳下來的。另外 0.4 是脈衝被削弱時變的熱。換線只減得了傳導那一份，最多 0.2。",
+   "more": {
+    "reasons": [
+     "換線只減得了金屬傳下來的熱",
+     "換線只減得了訊號變成的熱",
+     "熱都是金屬傳的，換線全擋掉"
+    ],
+    "reason": 0
+   }
+  },
+  {
+   "path": "qc.proof.q7a_0404",
+   "type": "G2",
+   "stem": "這台冷凍機的混合室，原本的熱負載是 7 μW。新接 12 條控制線，每條 0.25 μW。再接 5 條讀取線，每條 0.4 μW。接完以後，總熱負載是幾 μW？",
+   "options": [],
+   "answer": 12,
+   "unit": "μW",
+   "why": "控制線：12 × 0.25 ＝ 3 μW。讀取線：5 × 0.4 ＝ 2 μW。再加上原本的 7 μW。7 ＋ 3 ＋ 2 ＝ 12 μW。",
+   "tol": 0.03
+  },
+  {
+   "path": "qc.proof.q7b_0402",
+   "type": "V4T",
+   "stem": "工廠用冷凍機測低溫感測器。訊號線已經換成導熱很差的細線。不送訊號時，混合室幾乎沒有多的熱。一送脈衝，混合室又多了一份熱。要減少送脈衝時多的熱，該動哪裡？",
+   "options": [
+    "再換導熱更差的線",
+    "線外面多包一層保溫",
+    "把脈衝的功率調低"
+   ],
+   "answer": 2,
+   "unit": "",
+   "why": "不送訊號時幾乎沒有熱，表示沿著金屬傳的那一份已經很小。熱跟著脈衝才出現，是脈衝被削弱時就地變成的。要減少它，就調低脈衝功率。",
+   "more": {
+    "reasons": [
+     "熱是從線外面滲進來的",
+     "這份熱是脈衝被削弱時變的",
+     "熱都是沿著金屬傳下來的"
+    ],
+    "reason": 1
+   }
+  },
+  {
+   "path": "qc.proof.q7b_0404",
+   "type": "G2",
+   "stem": "這台冷凍機的混合室，原本的熱負載是 10 μW，其中 4 條舊線各帶進 0.5 μW。技師拆掉舊線，改接 10 條新線。新線每條帶進 0.3 μW。改完以後，總熱負載是幾 μW？",
+   "options": [],
+   "answer": 11,
+   "unit": "μW",
+   "why": "舊線的 4 × 0.5 ＝ 2 μW，原本就算在 10 μW 裡，拆掉要減。新線：10 × 0.3 ＝ 3 μW。10 － 2 ＋ 3 ＝ 11 μW。",
+   "tol": 0.03
+  },
+  {
+   "path": "qc.proof.q7w_0402",
+   "type": "G4",
+   "stem": "一條控制線完全不送訊號，混合室還是多了 0.4 μW 的熱。哪一個對策最對症？",
+   "options": [
+    "把送下去的微波功率調低",
+    "換導熱差的線材，每層夾緊",
+    "在線的外面多包一層保溫"
+   ],
+   "answer": 1,
+   "unit": "",
+   "why": "沒送訊號還有熱，就是沿著金屬傳下來的熱：換導熱差的線，並在每一層夾緊（熱錨定），讓熱在上面幾層就被帶走。調低微波功率只管得到訊號變的熱；包保溫擋不住金屬裡的傳導。"
+  },
+  {
+   "path": "qc.proof.q7w_0404",
+   "type": "G4",
+   "stem": "混合室原本的熱負載是 8 μW。新裝 10 條控制線，每條帶進 0.3 μW；再裝 4 條讀取線，每條帶進 0.5 μW。現在的總熱負載是多少？",
+   "options": [
+    "5 μW",
+    "8.8 μW",
+    "13 μW"
+   ],
+   "answer": 2,
+   "unit": "",
+   "why": "8 + 10 × 0.3 + 4 × 0.5 = 8 + 3 + 2 = 13 μW。5 μW 忘了原本就有的 8 μW；8.8 μW 是沒有乘上條數。"
+  },
+  {
+   "path": "qc.proof.q8a_0407",
+   "type": "V4T",
+   "stem": "兩間實驗室用同一型的冷凍機。面板的目標溫度都設 10 mK。甲只接了幾條線。乙接的線，是甲的好幾倍。降溫完成後，兩台的混合室會怎樣？",
+   "options": [
+    "兩台都停在 10 mK",
+    "乙停在比甲高的溫度",
+    "乙會一路升回室溫"
+   ],
+   "answer": 1,
+   "unit": "",
+   "why": "混合室停在進來的熱等於帶走的熱。乙的線多，進來的熱也多。越熱帶得走越多，所以乙要升到比較高的溫度才停。面板的設定管不到這件事。",
+   "more": {
+    "reasons": [
+     "溫度照面板的設定走",
+     "熱帶不走，就會一直累積",
+     "進來的熱多，要更熱才搬得完"
+    ],
+    "reason": 2
+   }
+  },
+  {
+   "path": "qc.proof.q8a_0403",
+   "type": "G2",
+   "stem": "這型冷凍機在 20 mK 時，能帶走 16 μW 的熱。乙接完線，熱負載是 36 μW。乙的混合室會停在幾 mK？",
+   "options": [],
+   "answer": 30,
+   "unit": "mK",
+   "why": "36 ÷ 16 ＝ 2.25 倍。帶得走的熱跟溫度的平方走，溫度只要 √2.25 ＝ 1.5 倍。20 × 1.5 ＝ 30 mK。",
+   "tol": 0.03
+  },
+  {
+   "path": "qc.proof.q8b_0407",
+   "type": "G4",
+   "stem": "一台冷凍機加裝讀取線之後，混合室停在比原本高的溫度。面板的目標一直設在 10 mK。實驗室的冷氣也沒有動過。哪一個說法對？",
+   "options": [
+    "熱變多，要更高溫才搬得完",
+    "面板失靈了，才到不了 10 mK",
+    "帶不走的熱，會讓它一直升溫"
+   ],
+   "answer": 0,
+   "unit": "",
+   "why": "線多了，進來的熱變多。越熱帶得走越多，升到兩邊一樣多，就停在那裡。溫度不照面板走，也不會一路往上升。"
+  },
+  {
+   "path": "qc.proof.q8b_0403",
+   "type": "G2",
+   "stem": "加線之前，熱負載是 9 μW，混合室停在 15 mK。加線之後，熱負載變成 16 μW。加線之後，混合室會停在幾 mK？",
+   "options": [],
+   "answer": 20,
+   "unit": "mK",
+   "why": "加線前的讀數，就是一個平衡點。熱負載變成 16 ÷ 9，約 1.78 倍。溫度只跟著開根號：約 1.33 倍。15 × 1.33 ≈ 20 mK。",
+   "tol": 0.03
+  },
+  {
+   "path": "qc.proof.q8w_0407",
+   "type": "G4",
+   "stem": "控制面板的目標設在 10 mK。測試報告：帶走 4 μW 要到 10 mK，帶走 9 μW 要到 15 mK，帶走 36 μW 要到 30 mK。現在線和元件一共帶進 9 μW。最後混合室會穩定在多冷？",
+   "options": [
+    "約 9 mK",
+    "約 10 mK",
+    "約 15 mK"
+   ],
+   "answer": 2,
+   "unit": "",
+   "why": "帶進 9 μW，要找帶得走也是 9 μW 的溫度：15 mK。10 mK 只帶得走 4 μW，熱會累積、溫度往上升，直到 15 mK 兩邊相等。10 mK 是以為溫度照面板設定；9 mK 是把熱負載的數字當成溫度。"
+  },
+  {
+   "path": "qc.proof.q8w_0403",
+   "type": "G2",
+   "stem": "這台冷凍機在 20 mK 時能帶走 19 μW，冷卻功率和 T² 成正比。熱負載降到 9.5 μW 時，混合室的溫度會是幾 mK？",
+   "options": [],
+   "answer": 14.14,
+   "unit": "mK",
+   "why": "平衡時 19 × (T ÷ 20)² = 9.5，T = 20 × √(9.5 ÷ 19) = 20 × √0.5 ≈ 14.1 mK。熱負載少一半，溫度只降到約 0.7 倍，不是 10 mK。",
+   "tol": 0.03
+  },
+  {
+   "path": "qc.proof.q9a_0405",
+   "type": "V4T",
+   "stem": "隔壁實驗室的混合室停在 25 mK。規格是 20 mK 以下。線全部都要用，雜訊也不能變多。量測下個月才開始。該先做哪一件事？",
+   "options": [
+    "衰減器搬到上一層",
+    "把面板目標再調低",
+    "換導熱差的線並夾緊"
+   ],
+   "answer": 2,
+   "unit": "",
+   "why": "要降溫，只能讓進來的熱變少。調面板沒有用。衰減器上移，雜訊會漏下來。換線要回溫再降溫，可是時間等得起。線數和雜訊都不用讓。",
+   "more": {
+    "reasons": [
+     "等得起，線數和雜訊不能讓",
+     "設定調低，溫度就會跟著降",
+     "熱少得最快的做法就最好"
+    ],
+    "reason": 0
+   }
+  },
+  {
+   "path": "qc.proof.q9a_0406",
+   "type": "G4",
+   "stem": "這台 20 mK 時帶得走 16 μW。換線前，熱負載是 25 μW。換線後，熱負載降到 9 μW。隔壁寫了三句紀錄。哪一句站不住腳？",
+   "options": [
+    "熱負載降到原本的 36%",
+    "溫度也降到原本的 36%",
+    "換完線會停在 15 mK"
+   ],
+   "answer": 1,
+   "unit": "",
+   "why": "9 ÷ 25 ＝ 0.36，第一句對。溫度只跟著開根號：√0.36 ＝ 0.6。25 mK 降到 15 mK，是原本的 60%。第二句把溫度當成和熱負載成正比。"
+  },
+  {
+   "path": "qc.proof.q9b_0405",
+   "type": "V4T",
+   "stem": "一台冷凍機的混合室停在 22 mK。規格是 20 mK 以下。週會上有人提議：從上一層多拉幾條銅帶到混合室，幫忙散熱。照做以後，混合室會怎樣？",
+   "options": [
+    "溫度升更高",
+    "溫度降下來",
+    "溫度沒有變"
+   ],
+   "answer": 0,
+   "unit": "",
+   "why": "熱只會自己從熱的地方流到冷的。上一層比混合室熱。多接銅帶，只是多一條熱進來的路。進來的熱變多，停的溫度就更高。",
+   "more": {
+    "reasons": [
+     "銅的導熱好，能把熱帶到上一層",
+     "上一層比較熱，熱會順著銅流進來",
+     "溫度是面板設的，接什麼都沒差"
+    ],
+    "reason": 1
+   }
+  },
+  {
+   "path": "qc.proof.q9b_0406",
+   "type": "G4",
+   "stem": "這台 20 mK 時帶得走 19 μW。接完線，熱負載是 23 μW。會議紀錄裡，寫了三句話。哪一句站不住腳？",
+   "options": [
+    "熱負載壓到 19 μW，就回到 20 mK",
+    "停在 22 mK 時，帶得走 23 μW",
+    "降到 20 mK 以後，帶得走的更多"
+   ],
+   "answer": 2,
+   "unit": "",
+   "why": "停住時，帶走的等於進來的。22 mK 時帶走 23 μW，第二句對。壓到 19 μW，剛好停在 20 mK。越冷帶得走越少：20 mK 只有 19 μW。第三句說反了。"
+  },
+  {
+   "path": "qc.proof.q9w_0405",
+   "type": "G4",
+   "stem": "加了 24 條新線，混合室停在 22.5 mK（規格 20 mK 以下）。拆掉一半新線，今天就能回到規格內。下一版晶片只用得到其中一半，明天就要上機。先怎麼做？",
+   "options": [
+    "拆掉用不到的那一半新線",
+    "全部換線材，重做熱錨定",
+    "把衰減器移到上一層去"
+   ],
+   "answer": 0,
+   "unit": "",
+   "why": "用不到的線拆掉，等於沒有代價，今天就回到規格。換線材要回溫、拆裝、再降溫約一週，趕不上明天；衰減器上移會讓熱雜訊漏下來，相干時間變差。"
+  },
+  {
+   "path": "qc.proof.q9w_0406",
+   "type": "G2",
+   "stem": "交接筆記寫：「熱負載從 12 μW 加到 27 μW，所以混合室的溫度也會變成 2.25 倍。」冷卻功率和 T² 成正比。混合室的溫度其實會變成原來的幾倍？",
+   "options": [],
+   "answer": 1.5,
+   "unit": "倍",
+   "why": "27 ÷ 12 = 2.25 是熱負載的倍數；溫度只跟著開根號：√2.25 = 1.5 倍。筆記把溫度當成和熱負載成正比。",
+   "tol": 0.03
   },
   {
    "path": "qc.chal.x_qc2",

@@ -155,7 +155,8 @@ def test_naive_is_kept_per_version(hall):
 def test_naive_pack_supports_number_items():
     from foundry import graph
     pk = graph.naive_packs('quantum', ROOT, n=3)
-    assert set(pk) == {f'c{i}.p#{k}' for i in range(7) for k in (1, 2, 3)}
+    chs = [c['id'] for c in cases.load('quantum', ROOT)['ch']]          # 七章，加上加班篇有幾章算幾章
+    assert len(chs) >= 7 and set(pk) == {f'{c}.p#{k}' for c in chs for k in (1, 2, 3)}
     assert '填一個數字' in pk['c0.p#1'] and '解說' not in pk['c0.p#1']
 
 
@@ -164,7 +165,9 @@ def test_catalog_has_no_answers_and_matches_export():
     c = cases.catalog(ROOT)
     assert (SHARED / 'catalog.data.js').read_text(encoding='utf-8') == cases.catalog_js(ROOT)
     assert (len([u for u in c['units'] if u['hall'] == 'semi']), len([u for u in c['units'] if u['hall'] == 'quantum'])) == (9, 8)
-    assert sum(len(u['lps']) for u in c['units']) == 41 + 13
+    qc = {s['lp'] for s in cases.load('quantum', ROOT)['slots']}         # 量子館：有證明題的學習點，而且單元有圓章
+    names = {x['id'] for x in yaml.safe_load((ROOT / 'halls/quantum/cases/stations.yaml').read_text(encoding='utf-8'))['units']}
+    assert sum(len(u['lps']) for u in c['units']) == 41 + len([lp for lp in qc if lp[6:8] in names]) >= 41 + 13
     txt = json.dumps(c, ensure_ascii=False)
     assert '"ans"' not in txt and '"why"' not in txt and '"q"' not in txt
     said = [x['can'] for u in c['units'] for x in u['lps']] + [x['can'] for s in c['sets'] for x in s['slots']]
@@ -178,3 +181,16 @@ def test_item_naive_rate_reaches_the_page():
     runs = yaml.safe_load((ROOT / 'halls/quantum/graph/naive.yaml').read_text(encoding='utf-8'))['runs']
     c0 = next(s for s in cases.sets('quantum', ROOT) if s['case'] == 'c0')
     assert [i['naive_item'] for i in c0['vers']['A']['items']] == list(runs['c0.p#1']['each'].values())
+
+
+def test_proof_items_can_live_in_several_files(tmp_path):
+    """證明題一多，照單元分檔：proof.yaml 以外，proof-*.yaml 的 slots、items 接在後面。"""
+    import shutil
+    shutil.copytree(ROOT / 'halls' / 'quantum' / 'cases', tmp_path / 'halls' / 'quantum' / 'cases')
+    d = tmp_path / 'halls' / 'quantum' / 'cases'
+    base = cases.load('quantum', tmp_path)
+    (d / 'proof-zz.yaml').write_text('hall: quantum\nslots:\n- {case: c99, slot: s, lp: LP-QC-0402, can: 測試}\n'
+                                     'items:\n- {id: zz1, case: c99, slot: s, ver: A, sit: 測試, type: pick, q: 問, opts: [甲, 乙], ans: 0, why: 因為}\n', encoding='utf-8')
+    more = cases.load('quantum', tmp_path)
+    assert more['slots'][:len(base['slots'])] == base['slots'] and more['slots'][-1]['case'] == 'c99'
+    assert more['items'][:len(base['items'])] == base['items'] and more['items'][-1]['id'] == 'zz1'

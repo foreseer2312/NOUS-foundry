@@ -4,7 +4,7 @@
 在哪幾幕教過）、內容快照（給關卡查）。網頁只放播放器，不放內容。
 
   c0.yaml…       一章一檔（目前只有量子館用）：cards 工具卡、intro 亮出那年的圖時學姊講的背景、scenes 每一幕的步驟、door 樓梯口、redo 每一格補救時回到哪一幕
-  proof.yaml     隔天證明題：slots 每一格驗哪個學習點、證明上的句子；items 每一題（ver：A 第一次、B 重考、W 隔週）
+  proof.yaml、proof-*.yaml  隔天證明題（一多就照單元分檔，讀的時候接在一起）：slots 每一格驗哪個學習點、證明上的句子；items 每一題（ver：A 第一次、B 重考、W 隔週）
   challenge.yaml 極限挑戰
 
 一幕的步驟：
@@ -62,8 +62,8 @@ def rules_js(root: Path = ROOT) -> str:
 def load(hall: str, root: Path = ROOT) -> dict:
     d = root / 'halls' / hall / 'cases'
     ch = [yamlio.read(p) for p in d.glob('c[0-9]*.yaml')]
-    pr = yamlio.read(d / 'proof.yaml', {}) or {}
-    return {'ch': sorted(ch, key=lambda c: c['order']), 'slots': pr.get('slots') or [], 'items': pr.get('items') or [],
+    prs = [yamlio.read(p, {}) or {} for p in [d / 'proof.yaml', *sorted(d.glob('proof-*.yaml'))] if p.exists()]   # 證明題照單元分檔
+    return {'ch': sorted(ch, key=lambda c: c['order']), 'slots': [s for pr in prs for s in pr.get('slots') or []], 'items': [i for pr in prs for i in pr.get('items') or []],
             'chal': (yamlio.read(d / 'challenge.yaml', {}) or {}).get('items') or []}
 
 
@@ -177,7 +177,7 @@ def exports(hall: str, root: Path = ROOT) -> dict[Path, str]:
     d, note = load(hall, root), NOTE.format(hall)
     data = {'sets': sets(hall, root), 'chal': challenges(hall, root)}
     if d['ch']:
-        pages = [{k: c[k] for k in ('id', 'tag', 'name', 'year', 'odd', 'intro', 'scenes', 'door') if k in c} for c in d['ch']]
+        pages = [{k: c[k] for k in ('id', 'tag', 'name', 'year', 'part', 'odd', 'intro', 'scenes', 'door') if k in c} for c in d['ch']]
         data = {'cards': {k: v for c in d['ch'] for k, v in c['cards'].items()}, 'ch': pages, **data}
     return {root / PAGE[hall][2]: _js('CASES' if d['ch'] else 'FAB_PROOF', data, note),
             root / 'halls' / hall / 'graph' / 'cases.yaml': yamlio.dump(graph_cases(hall, root))}

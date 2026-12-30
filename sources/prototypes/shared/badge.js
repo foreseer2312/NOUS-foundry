@@ -24,6 +24,7 @@ const ART = {
   'qc.u5': ['#a9602a', '<path d="M100 52v20M100 128v20"/><rect x="80" y="72" width="40" height="56" rx="6"/><path d="M92 86v28M108 92v16"/>'],
   'qc.u6': ['#6a6f2a', '<path d="M60 60v80h84"/><path d="M66 66q14 58 74 66"/>'],
   'qc.u7': ['#14776b', '<circle cx="68" cy="124" r="11"/><circle cx="100" cy="76" r="11"/><circle cx="132" cy="124" r="11"/><path d="M75 114l18-28M125 114l-18-28M80 124h40"/>'],
+  'qc.u8': ['#5b6b2f', '<path d="M56 80h88M56 124h88M100 80v44"/><circle cx="100" cy="80" r="8" fill="#fff"/><circle cx="100" cy="124" r="14"/>'],
   'qc.u9': ['#a33f63', '<path d="M66 134v-22M88 134v-22M110 134V62M132 134v-22" stroke-width="12" stroke-linecap="butt"/>'],
   'qc.c0': ['#5a3b1e', '<path d="M62 82h76v54H62Z"/><path d="M62 82l-12-16M138 82l12-16M62 82l14-20h48l14 20"/>'],
   'qc.c1': ['#2f5f9a', '<path d="M60 64h22v20h22v20h22v20h20"/><path d="M136 140l12-14"/>'],
@@ -36,20 +37,22 @@ const ART = {
 const g = (x, a = '') => `<g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" ${a}>${x}</g>`;
 const svg = (x, t) => `<svg viewBox="-14 -14 228 228" role="img" aria-label="${t}">${x}</svg>`;
 const arc = (n, i, r) => { const gap = n > 1 ? 7 : 0, at = d => [100 + r * Math.cos((d - 90) * Math.PI / 180), 100 + r * Math.sin((d - 90) * Math.PI / 180)].map(v => v.toFixed(1)).join(' '), a = i * 360 / n + gap / 2, b = (i + 1) * 360 / n - gap / 2; return n === 1 ? `M100 ${100 - r}A${r} ${r} 0 1 1 99.9 ${100 - r}` : `M${at(a)}A${r} ${r} 0 ${b - a > 180 ? 1 : 0} 1 ${at(b)}`; };
+const PLAIN = ['#5a6472', '<circle cx="100" cy="100" r="24"/>'];   // 還沒畫圖案的
 /* 圓章。segs：每一段 none、on、gold */
-const round = (key, segs, name, neu = -1) => { const [c, i] = ART[key], n = segs.filter(x => x !== 'none').length, full = n === segs.length;
+const round = (key, segs, name, neu = -1) => { const [c, i] = ART[key] || PLAIN, n = segs.filter(x => x !== 'none').length, full = n === segs.length;
   return svg(`<circle cx="100" cy="100" r="96" fill="${full ? '#fff6dc' : '#f3ede0'}" stroke="${full ? '#a87a1c' : '#cfc4ae'}" stroke-width="3"/>${segs.map((v, k) => `<path d="${arc(segs.length, k, 82)}" fill="none" stroke="${v === 'gold' ? '#d99a1c' : v === 'on' ? c : '#ddd2bc'}" stroke-width="${v === 'gold' ? 17 : 14}"${v === 'none' ? ' stroke-dasharray="3 8"' : ''}${k === neu ? ' class="neu"' : ''}/>`).join('')}<circle cx="100" cy="100" r="64" fill="${n ? c : '#d8cdb6'}"/>${g(i, 'transform="translate(100 100) scale(.92) translate(-100 -100)"')}`, `${name}，${segs.length} 段亮了 ${n} 段`); };
 const HEX = 'M100 6l82 47v94l-82 47-82-47V53Z', IN = 'M100 20l70 40v80l-70 40-70-40V60Z';
 const STAR = Array.from({ length: 12 }, (_, i) => { const a = i * 30 * Math.PI / 180; return `M${(100 + 98 * Math.cos(a)).toFixed(1)} ${(100 + 98 * Math.sin(a)).toFixed(1)}L${(100 + 112 * Math.cos(a)).toFixed(1)} ${(100 + 112 * Math.sin(a)).toFixed(1)}`; }).join('');
 /* 六角章。st：none、on、gold；star：這一章的極限挑戰過了 */
-const hex = (key, st, name, star) => { const [c, i] = ART[key], on = st !== 'none', rim = st === 'gold' ? '#d99a1c' : on ? '#a87a1c' : '#cfc4ae';
+const hex = (key, st, name, star) => { const [c, i] = ART[key] || PLAIN, on = st !== 'none', rim = st === 'gold' ? '#d99a1c' : on ? '#a87a1c' : '#cfc4ae';
   return svg(`${star ? `<path d="${STAR}" stroke="#d99a1c" stroke-width="6" stroke-linecap="round"/>` : ''}<path d="${HEX}" fill="${on ? '#fff6dc' : '#f3ede0'}" stroke="${rim}" stroke-width="${st === 'gold' ? 10 : 4}" stroke-linejoin="round" ${on ? '' : 'stroke-dasharray="9 7"'}/><path d="${IN}" fill="${on ? c : '#d8cdb6'}"/>${g(i)}`, `${name}，${on ? '拿到了' : '還沒'}${star ? '，極限挑戰過關' : ''}`); };
 const diamond = name => svg(`<path d="M100 8l88 92-88 92L12 100Z" fill="#fff6dc" stroke="#a87a1c" stroke-width="4"/><path d="M100 26l72 74-72 74-72-74Z" fill="#33445c"/>${g('<path d="M72 100a18 18 0 1 0 36 0 18 18 0 1 0-36 0M92 100a18 18 0 1 0 36 0 18 18 0 1 0-36 0"/>')}`, name);
 
 /* ── 從紀錄算 ── */
 const setSt = (set, led) => { const h = PR.held(led, set); return !h ? 'none' : h.gold ? 'gold' : 'on'; };
 const starred = (set, chals, led) => chals.some(c => c.star === set.id && PR.chal(led, c, new Date(), false).st === 'done');
-const setHex = (set, led, chals = []) => hex(set.id, setSt(set, led), set.name, starred(set, chals, led));
+const unitKey = set => `${set.id.split('.')[0]}.u${+set.slots[0].lp.split('-').pop().slice(0, 2)}`;   // 沒有自己圖案的那一組（加班篇的委託）：用它單元的
+const setHex = (set, led, chals = []) => hex(ART[set.id] ? set.id : unitKey(set), setSt(set, led), set.name, starred(set, chals, led));
 const unitRound = (u, led) => round(u.id, u.lps.map(x => PR.seg(led, x.lp)), u.name);
 /* 兩館都證明過：兩館各有一組有證明，而且那兩組都守得住（沒學過的人兩題都對 ≤35%） */
 const both = (sk, sets, led) => { const hit = h => sets.find(s => s.hall === h && s.slots.some(x => sk.lp.includes(x.lp)) && PR.held(led, s)?.share), a = hit('semi'), b = hit('quantum'); return a && b ? [a, b].map(s => s.slots.find(x => sk.lp.includes(x.lp)).can) : null; };

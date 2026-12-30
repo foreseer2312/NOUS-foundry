@@ -35,7 +35,7 @@ const hands = p => p.evaluate(() => { const E = () => document.querySelector('#b
     timer: k => { if (document.querySelector('#kd')) set('kd', 1 + k % 12); else { hit('[data-q1="2"]'); set('kt', 100 + k % 4 * 100); } hit('[data-k=many]'); },
     fool: k => { hit('[data-w="0"]'); if (k % 4 > 1) hit('[data-w="1"]'); hit('[data-k=go]'); }, check: k => { if (hit('[data-k=new]')) return; if (!k || k % 7 === 0) return hit('[data-r="0"]'); hit('[data-c="0"]'); hit('[data-c="1"]'); const s = [...E().querySelectorAll('[data-c]')].map(e => e.classList.contains('bad')); hit(`[data-w="${s[0] && s[1] ? 1 : s[0] ? 0 : 2}"]`); },
     dist: k => { set('kp', [0, 3, 6][k % 3]); hit('[data-k=go]'); }, amp: () => { hit('[data-k=x]'); hit('[data-k=M]'); hit('[data-k=O]'); hit('[data-k=go]'); }, many: (k, t) => { set('kk', /144/.test(t) ? 9 : 6); hit('[data-k=go]'); } }; });
-const CHS = ['c0', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6'];
+const CHS = fs.readdirSync(path.join(__dirname, '../../halls/quantum/cases')).map(f => /^(c\d+)\.yaml$/.exec(f)?.[1]).filter(Boolean).sort((a, b) => a.slice(1) - b.slice(1));   // 七章，加上加班篇有幾章算幾章
 const T = {
   async walk(b) { for (const w of [360, 1200]) { const p = await open(b, w); for (const c of CHS) { await jump(p, c); const n = await drive(p, true, 7); console.log(w, c, n, '步'); } } },
   async mash(b) { await Promise.all([1, 2, 3].map(async s => { const p = await open(b); for (const c of CHS) { await jump(p, c); try { await drive(p, false, s * 7919); } catch (e) { errs.push(`亂按 ${s} ${c}：${e.message}`); } } })); },
@@ -85,6 +85,12 @@ const T = {
     assert.match(await z.evaluate(() => document.querySelector('#panel').innerText), /練考過的題，不計分/); await z.waitForTimeout(300); await z.click('[data-g="drill:c1"]'); await z.waitForSelector('#ok'); assert.match(await z.evaluate(() => document.querySelector('#panel').innerText), /共 6 題。不計分/);
     /* 結尾頁 */
     const e = await open(b); await jump(e, 'c6'); await drive(e, true, 5); assert.equal(await e.evaluate(() => S.node), 'end'); assert.match(await e.evaluate(() => document.querySelector('#panel').innerText), /去半導體館/);
+    /* 加班篇：終章走完才出現；樓層一次只多露一張還沒來的單；最後一張結案也回到結尾頁 */
+    if (CHS.length > 7) { const ot = CHS[7], et = () => e.evaluate(() => document.querySelector('#panel').innerText); assert.match(await et(), /加班：貓的公司開張了/);
+      const h = await open(b); await jump(h, 'c6'); await h.evaluate(() => { go('home'); }); assert.doesNotMatch(await h.evaluate(() => document.querySelector('#panel').innerText), /加班/, '終章還沒走完，看不到加班篇');
+      await e.evaluate(() => { go('home'); }); await e.waitForTimeout(100); assert.match(await et(), /加班：貓的公司/); assert.equal(await e.evaluate(() => document.querySelectorAll('.ot ~ .floor').length), Math.min(2, CHS.length - 7), '只露出現在這張和下一張');
+      await e.waitForTimeout(300); await e.click(`[data-g="ch:${ot}"]`); await e.waitForTimeout(100); assert.equal(await e.evaluate(() => S.node), 'ch:' + ot); await drive(e, true, 5); assert.match(await e.evaluate(() => S.node), CHS.length > 8 ? /^door:/ : /^end/);
+      await jump(e, CHS[CHS.length - 1]); await drive(e, true, 5); assert.equal(await e.evaluate(() => S.node), 'end'); assert.match(await et(), /委託都結案了/); assert.doesNotMatch(await et(), /加班：貓的公司開張了|接著加班/); }
     /* 試玩紀錄不含學生寫的那句話 */
     await e.evaluate(() => { S.note = '只有我知道'; save(); }); const g = await e.evaluate(() => playlog()); assert.doesNotMatch(g, /只有我知道/); assert.match(g, /"ev":"scene"/); if (process.env.OUT) fs.writeFileSync(process.env.OUT, g); console.log('回來、存檔、練習、結尾頁都對');
   },

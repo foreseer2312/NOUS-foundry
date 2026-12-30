@@ -220,3 +220,96 @@ events:
         - qc.proof.q6a_0905_over
         - qc.proof.q6b_0905_over
         - qc.proof.q6w_0905_over
+  c7.p:
+    format: proof
+    target: 案
+    versions: 3
+    lp:
+    - LP-QC-0402
+    - LP-QC-0404
+    can:
+    - text: 我能說出控制線帶熱進來的兩條路。
+      lp: LP-QC-0402
+    - text: 我能算出加線之後的總熱負載。
+      lp: LP-QC-0404
+    slots:
+      path:
+        lp:
+        - LP-QC-0402
+        taught:
+        - 7-1
+        items:
+        - qc.proof.q7a_0402
+        - qc.proof.q7b_0402
+        - qc.proof.q7w_0402
+      load:
+        lp:
+        - LP-QC-0404
+        taught:
+        - 7-2
+        items:
+        - qc.proof.q7a_0404
+        - qc.proof.q7b_0404
+        - qc.proof.q7w_0404
+  c8.p:
+    format: proof
+    target: 案
+    versions: 3
+    lp:
+    - LP-QC-0407
+    - LP-QC-0403
+    can:
+    - text: 我能說明混合室的溫度為什麼停在那裡。
+      lp: LP-QC-0407
+    - text: 我能算出加了熱以後會停在幾 mK。
+      lp: LP-QC-0403
+    slots:
+      balance:
+        lp:
+        - LP-QC-0407
+        taught:
+        - 8-1
+        items:
+        - qc.proof.q8a_0407
+        - qc.proof.q8b_0407
+        - qc.proof.q8w_0407
+      stop:
+        lp:
+        - LP-QC-0403
+        taught:
+        - 8-2
+        items:
+        - qc.proof.q8a_0403
+        - qc.proof.q8b_0403
+        - qc.proof.q8w_0403
+  c9.p:
+    format: proof
+    target: 案
+    versions: 3
+    lp:
+    - LP-QC-0405
+    - LP-QC-0406
+    can:
+    - text: 我能判斷溫度降不下去時先動哪裡。
+      lp: LP-QC-0405
+    - text: 我能找出降溫紀錄裡站不住腳的話。
+      lp: LP-QC-0406
+    slots:
+      first:
+        lp:
+        - LP-QC-0405
+        taught:
+        - 9-2
+        items:
+        - qc.proof.q9a_0405
+        - qc.proof.q9b_0405
+        - qc.proof.q9w_0405
+      audit:
+        lp:
+        - LP-QC-0406
+        taught:
+        - 9-3
+        items:
+        - qc.proof.q9a_0406
+        - qc.proof.q9b_0406
+        - qc.proof.q9w_0406
