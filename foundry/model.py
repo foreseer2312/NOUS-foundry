@@ -169,8 +169,10 @@ def _yaml(p: Path, default):
     return yamlio.load(p.read_text(encoding='utf-8')) if p.exists() else default
 
 
-def load_hall(key: str, root: Path = ROOT) -> Hall:
+def load_hall(key: str, root: Path = ROOT, retired: bool = False) -> Hall:
+    """retired=True：連退出把關的頁面（foundry.yaml 的 retired）一起讀，查舊內容時用。"""
     hroot = root / 'halls' / key
+    out = set() if retired else {k for k, v in (load_config(root).get('pages') or {}).items() if v.get('retired')}
     cfg = _yaml(hroot / 'hall.yaml', {})
     h = Hall(key=key, code=cfg.get('code', key.upper()), name=cfg.get('name', key), root=hroot, config=cfg)
     for p in sorted((hroot / 'cards').glob('*.yaml')):
@@ -179,6 +181,8 @@ def load_hall(key: str, root: Path = ROOT) -> Hall:
     for p in sorted((hroot / 'content').glob('*.json')):
         d = json.loads(p.read_text(encoding='utf-8'))
         page = d['page']
+        if page in out:
+            continue
         h.pages[page] = {k: v for k, v in d.items() if k not in ('segments', 'items', 'params')}
         h.segments += [Segment(s['path'], s['text'], page, key, s.get('seen', '')) for s in d['segments']]
         h.items += [Item(i['path'], i.get('type', ''), i.get('stem', ''), i.get('options', []), i.get('answer'),

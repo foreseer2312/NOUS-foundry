@@ -143,6 +143,11 @@ python -m foundry expert provisional                   # 暫定的判例、規�
 所有內容修改都走變更單（`foundry change propose｜apply｜export`）：格式和 artifact 的 `edit_version` 一樣，
 同一張單可以改 Git 裡的頁面（自動重抽、重跑關卡），也可以匯出給 agent 發布到線上的 artifact。
 
+**V5 的內容（2026-12-30 起）。** V2、V3 的頁面退出把關（`foundry.yaml` 的 `retired: true`，檔案都留著），變更單不能再對它們套用。
+半導體館（`fab_v4`）和量子館（`qc_box`）的變更單改的是正本 `halls/<館>/{cases,fab,modules}/*.yaml`：原文要在這些檔加起來剛好出現一次
+（yaml 折行的地方不能跨行）。套用時自動重新匯出網頁讀的資料檔、重抽內容；`foundry change export` 印出線上作品和要送上去的檔，
+由 agent 用 `publish_files` 更新線上的 V5。
+
 ## 學習品質：A3 審查，疑問累積就找 A2、A6 精進
 
 正確性之外，另一條線審「學得好不好」。品質規範在 `rules/learning_quality.yaml`（成熟度：假設），

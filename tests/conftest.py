@@ -86,10 +86,19 @@ def _pristine_graph(root: Path) -> None:
             yamlio.write(dp, d)
 
 
+def revive(root: Path) -> Path:
+    """把退出把關的 V2、V3 頁面請回來。維護流程（變更單、發布、退版、重查、品質審查）的測試一直拿它們當真實內容，
+    流程本身沒變，所以照舊；「現在的設定」另外在 test_v5.py 用沒改過的設定測。"""
+    import re
+    p = root / 'foundry.yaml'
+    p.write_text(re.sub(r'^    retired: true\n', '', p.read_text(encoding='utf-8'), flags=re.M), encoding='utf-8')
+    return root
+
+
 @pytest.fixture(scope='session')
 def clean_root(tmp_path_factory):
-    """整個測試階段共用、唯讀的未作答副本。"""
-    return pristine(_copy(tmp_path_factory.mktemp('repo')))
+    """整個測試階段共用、唯讀的未作答副本（舊頁面請回來，見 revive）。"""
+    return revive(pristine(_copy(tmp_path_factory.mktemp('repo'))))
 
 
 @pytest.fixture(scope='session')
@@ -106,4 +115,10 @@ def gate_results(halls):
 @pytest.fixture
 def sandbox(tmp_path):
     """一份可以亂改、還沒有人作答的 repo 副本（不含 .git）：發布、退版、變更單、決策卡回覆都在這裡試。"""
+    return revive(pristine(_copy(tmp_path)))
+
+
+@pytest.fixture
+def sandbox_v5(tmp_path):
+    """和 sandbox 一樣，但設定照現在的：V2、V3 已退出把關。"""
     return pristine(_copy(tmp_path))

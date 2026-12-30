@@ -76,7 +76,8 @@ def check(h: Hall, gate_result, units=None, root: Path = ROOT, allow_pending: bo
         problems.append(f'還有決策卡沒決定：{"、".join(pend)}（確定要先發其他內容，加 --allow-pending）')
     cur = current(h, root)
     if cur:
-        old = manifest(h, cur, root).get('frozen', {})
+        gone_pages = {k for k, v in (load_config(root).get('pages') or {}).items() if v.get('retired')}
+        old = {k: v for k, v in manifest(h, cur, root).get('frozen', {}).items() if k.split(':')[0] not in gone_pages}   # 退出把關的頁面：凍結題留在舊版裡，不再追
         now = frozen_items(h)
         ok = unfrozen(h, root)
         changed = [k for k, v in old.items() if k in now and now[k] != v and k not in ok]

@@ -2,13 +2,22 @@
 today: null            # 留空用系統日期；測試與回放時可以固定，例如 2026-12-12
 halls: [semi, quantum, ai, space, robot]
 
+# 線上的 V5：整個 NOUS Fab（入口與護照、半導體館、量子館）是同一個網頁作品，來源是 root 這個資料夾。
+# 更新線上只送這裡面執行用的檔；V4 的線上頁（3c87e36d…，《3 號機之謎》）還在內測，不要動。
+fab:
+  artifact: fcc6abbe-1b72-464a-8145-81eaaa54c71e
+  root: sources/prototypes
+
 # 原型頁面：Git 裡放頁面原始檔，foundry extract 會把內容攤平到各館的 content/
+# retired: true＝退出把關（2026-12-30，使用者）：檔案、content/、舊的發布和變更單都留著，必過關卡、分流、品質審查、發布都不再看它。
 pages:
   semi_v2:
+    retired: true
     file: sources/prototypes/semi_v2.html
     artifact: ff899e0a-f266-45af-a039-24fa191fca87   # NOUS Fab 第一章 V2 內測原型（工程師的一天）
     hall: semi
   semi_v3:
+    retired: true
     file: sources/prototypes/semi_v3.html
     proto_dir: fab            # 私有檔（lib/、eu/）在原型工作目錄的這個資料夾相對讀，見 FOUNDRY_PROTO_ROOT
     artifact: cf489065-a195-4ca7-babb-47555911b543#fab/index.html
@@ -16,14 +25,15 @@ pages:
   fab_v4:
     file: sources/prototypes/fab_v4/index.html
     kind: stations            # 題庫正本在 halls/semi/fab/，匯出成 JS 資料檔（items.js、st/u*.js），由 extract_stations.js 攤平；sha256 蓋到全部題庫檔
-    artifact: 3c87e36d-79e6-4c34-97fb-897009a5ae46   # NOUS Fab V4：序章與九個工作站
+    artifact: fcc6abbe-1b72-464a-8145-81eaaa54c71e#fab_v4/index.html   # V5 的半導體館（資料夾名沿用 fab_v4）
     hall: semi
   qc_box:
     file: halls/quantum/cases
     kind: cases               # 量子館《打開盒子之前》：內容正本是案子檔，網頁 sources/prototypes/fab_quantum/ 只放播放器
-    artifact: ''
+    artifact: fcc6abbe-1b72-464a-8145-81eaaa54c71e#fab_quantum/index.html   # V5 的量子館
     hall: quantum
   quantum_v3:
+    retired: true
     file: sources/prototypes/quantum_v3.html
     proto_dir: qc            # 私有檔（lib/、eu/）在原型工作目錄的這個資料夾相對讀，見 FOUNDRY_PROTO_ROOT
     artifact: cf489065-a195-4ca7-babb-47555911b543#qc/index.html

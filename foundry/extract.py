@@ -145,7 +145,7 @@ def extract_all(root: Path, only: list[str] | None = None) -> list[tuple[str, st
     cfg = yamlio.load((root / 'foundry.yaml').read_text(encoding='utf-8'))
     done = []
     for page, spec in cfg['pages'].items():
-        if only and page not in only:
+        if (only and page not in only) or (not only and spec.get('retired')):   # 退出把關的頁面要指名才重抽
             continue
         src = root / spec['file']
         data = extract_spec(root, spec)
