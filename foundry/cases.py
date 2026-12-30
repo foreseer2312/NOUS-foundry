@@ -159,7 +159,8 @@ def catalog(root: Path = ROOT) -> dict:
         can = {lp: t for x in u for lp, t in (x.get('can') or {}).items()} | ({s['lp']: s['can'] for s in d['slots']} if hall == 'quantum' else {})
         for x in u:
             lps = [lp for lp in can if _code(lp)[:2] == x['id']]
-            units.append({'id': f'{pre}.u{int(x["id"])}', 'hall': hall, 'name': x['name'], 'lps': [{'lp': lp, 'can': can[lp]} for lp in lps]})
+            if lps:                                   # 還沒有證明題的單元不畫
+                units.append({'id': f'{pre}.u{int(x["id"])}', 'hall': hall, 'name': x['name'], 'lps': [{'lp': lp, 'can': can[lp]} for lp in lps]})
         for lp, t in ((lp, t) for x in u for lp, t in (x.get('can') or {}).items()):      # 工作站：一個學習點兩題，兩版；重考沒用掉的那版留給隔週
             st.append({'id': f'semi.s{_code(lp)}', 'case': _code(lp), 'hall': 'semi', 'kind': 'station', 'name': t,
                        'slots': [{'id': str(k), 'lp': lp, 'can': t} for k in (1, 2)], 'vers': {v: {'naive': None, 'items': [{}, {}]} for v in 'AB'}})
@@ -297,7 +298,7 @@ def _split(x, key: str = '') -> str:
 
 
 def _calc_ok(i: dict) -> str:
-    env = {'__builtins__': {}} | {k: getattr(math, k) for k in ('exp', 'sqrt', 'sin', 'asin', 'log10', 'log')} | {'ceiling': math.ceil, 'min': min, 'max': max, 'abs': abs, 'round': round, 'all': all, 'range': range, 'sum': sum, 'zip': zip, 'sorted': sorted, 'len': len, 'settle': _settle}
+    env = {'__builtins__': {}} | {k: getattr(math, k) for k in ('exp', 'sqrt', 'sin', 'asin', 'log10', 'log')} | {'ceiling': math.ceil, 'floor': math.floor, 'min': min, 'max': max, 'abs': abs, 'round': round, 'all': all, 'range': range, 'sum': sum, 'zip': zip, 'sorted': sorted, 'len': len, 'settle': _settle}
     env.update(i.get('calc_vars') or {})
     if i.get('check') and eval(i['check'], env) is not True:   # 算式只來自 repo 裡的案子檔
         return f'check 不成立：{i["check"]}'

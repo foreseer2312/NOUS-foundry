@@ -313,6 +313,410 @@ events:
         - qc.proof.q9a_0406
         - qc.proof.q9b_0406
         - qc.proof.q9w_0406
+  c10.p:
+    format: proof
+    target: 案
+    versions: 3
+    lp:
+    - LP-QC-0503
+    - LP-QC-0504
+    can:
+    - text: 我能判斷衰減器怎麼配，熱、雜訊、訊號都顧到。
+      lp: LP-QC-0503
+    - text: 我能找出配線紀錄裡站不住腳的話。
+      lp: LP-QC-0504
+    slots:
+      trade:
+        lp:
+        - LP-QC-0503
+        taught:
+        - 10-1
+        items:
+        - qc.proof.q10a_0503
+        - qc.proof.q10b_0503
+        - qc.proof.q10w_0503
+      record:
+        lp:
+        - LP-QC-0504
+        taught:
+        - 10-2
+        items:
+        - qc.proof.q10a_0504
+        - qc.proof.q10b_0504
+        - qc.proof.q10w_0504
+  c11.p:
+    format: proof
+    target: 案
+    versions: 3
+    lp:
+    - LP-QC-0202
+    - LP-QC-0203
+    can:
+    - text: 我能說出非簡諧性為什麼重要、由什麼決定。
+      lp: LP-QC-0202
+    - text: 我能從電容算出 EC，再算出頻率。
+      lp: LP-QC-0203
+    slots:
+      gap:
+        lp:
+        - LP-QC-0202
+        taught:
+        - 11-1
+        items:
+        - qc.proof.q11a_0202
+        - qc.proof.q11b_0202
+        - qc.proof.q11w_0202
+      calc:
+        lp:
+        - LP-QC-0203
+        taught:
+        - 11-2
+        items:
+        - qc.proof.q11a_0203
+        - qc.proof.q11b_0203
+        - qc.proof.q11w_0203
+  c12.p:
+    format: proof
+    target: 案
+    versions: 3
+    lp:
+    - LP-QC-0204
+    - LP-QC-0205
+    can:
+    - text: 我能判斷規格互相牽動時該動電容還是接面。
+      lp: LP-QC-0204
+    - text: 我能找出設計紀錄裡站不住腳的話。
+      lp: LP-QC-0205
+    slots:
+      knob:
+        lp:
+        - LP-QC-0204
+        taught:
+        - 12-2
+        items:
+        - qc.proof.q12a_0204
+        - qc.proof.q12b_0204
+        - qc.proof.q12w_0204
+      claim:
+        lp:
+        - LP-QC-0205
+        taught:
+        - 12-3
+        items:
+        - qc.proof.q12a_0205
+        - qc.proof.q12b_0205
+        - qc.proof.q12w_0205
+  c13.p:
+    format: proof
+    target: 案
+    versions: 3
+    lp:
+    - LP-QC-0301
+    - LP-QC-0303
+    can:
+    - text: 我能說明室溫的電阻為什麼預告得了頻率。
+      lp: LP-QC-0301
+    - text: 我能判斷頻率跑掉的晶片救不救得回。
+      lp: LP-QC-0303
+    slots:
+      same:
+        lp:
+        - LP-QC-0301
+        taught:
+        - 13-1
+        items:
+        - qc.proof.q13a_0301
+        - qc.proof.q13b_0301
+        - qc.proof.q13w_0301
+      fix:
+        lp:
+        - LP-QC-0303
+        taught:
+        - 13-2
+        items:
+        - qc.proof.q13a_0303
+        - qc.proof.q13b_0303
+        - qc.proof.q13w_0303
+  c14.p:
+    format: proof
+    target: 案
+    versions: 3
+    lp:
+    - LP-QC-0302
+    - LP-QC-0304
+    can:
+    - text: 我能從接面電阻算出 EJ 和頻率。
+      lp: LP-QC-0302
+    - text: 我能找出製程紀錄裡站不住腳的話。
+      lp: LP-QC-0304
+    slots:
+      calc:
+        lp:
+        - LP-QC-0302
+        taught:
+        - 14-1
+        items:
+        - qc.proof.q14a_0302
+        - qc.proof.q14b_0302
+        - qc.proof.q14w_0302
+      audit:
+        lp:
+        - LP-QC-0304
+        taught:
+        - 14-3
+        items:
+        - qc.proof.q14a_0304
+        - qc.proof.q14b_0304
+        - qc.proof.q14w_0304
+  c15.p:
+    format: proof
+    target: 案
+    versions: 3
+    lp:
+    - LP-QC-0602
+    - LP-QC-0603
+    can:
+    - text: 我能說明同一個等待時間為什麼要量幾千次。
+      lp: LP-QC-0602
+    - text: 我能從等待時間和剩下的比例讀出 T1。
+      lp: LP-QC-0603
+    slots:
+      many:
+        lp:
+        - LP-QC-0602
+        taught:
+        - 15-1
+        items:
+        - qc.proof.q15a_0602
+        - qc.proof.q15b_0602
+        - qc.proof.q15w_0602
+      read:
+        lp:
+        - LP-QC-0603
+        taught:
+        - 15-2
+        items:
+        - qc.proof.q15a_0603
+        - qc.proof.q15b_0603
+        - qc.proof.q15w_0603
+  c16.p:
+    format: proof
+    target: 案
+    versions: 3
+    lp:
+    - LP-QC-0604
+    - LP-QC-0605
+    can:
+    - text: 我能估出每個閘因為 T1 出錯的機率。
+      lp: LP-QC-0604
+    - text: 我能判斷一顆變差的量子位元怎麼處置。
+      lp: LP-QC-0605
+    slots:
+      err:
+        lp:
+        - LP-QC-0604
+        taught:
+        - 16-1
+        items:
+        - qc.proof.q16a_0604
+        - qc.proof.q16b_0604
+        - qc.proof.q16w_0604
+      fix:
+        lp:
+        - LP-QC-0605
+        taught:
+        - 16-2
+        items:
+        - qc.proof.q16a_0605
+        - qc.proof.q16b_0605
+        - qc.proof.q16w_0605
+  c17.p:
+    format: proof
+    target: 案
+    versions: 3
+    lp:
+    - LP-QC-0606
+    can:
+    - text: 我能找出校正紀錄裡讀錯衰減的話。
+      lp: LP-QC-0606
+    - text: 我能找出校正紀錄裡算錯閘數和出錯的話。
+      lp: LP-QC-0606
+    slots:
+      decay:
+        lp:
+        - LP-QC-0606
+        taught:
+        - 17-1
+        - 17-2
+        items:
+        - qc.proof.q17a_0606d
+        - qc.proof.q17b_0606d
+        - qc.proof.q17w_0606d
+      gates:
+        lp:
+        - LP-QC-0606
+        taught:
+        - 17-1
+        - 17-2
+        items:
+        - qc.proof.q17a_0606g
+        - qc.proof.q17b_0606g
+        - qc.proof.q17w_0606g
+  c18.p:
+    format: proof
+    target: 案
+    versions: 3
+    lp:
+    - LP-QC-0703
+    - LP-QC-0704
+    can:
+    - text: 我能算出碼距多大要用幾顆實體量子位元。
+      lp: LP-QC-0703
+    - text: 我能估出碼距要加幾次才壓得到目標。
+      lp: LP-QC-0704
+    slots:
+      count:
+        lp:
+        - LP-QC-0703
+        taught:
+        - 18-1
+        items:
+        - qc.proof.q18a_0703
+        - qc.proof.q18b_0703
+        - qc.proof.q18w_0703
+      times:
+        lp:
+        - LP-QC-0704
+        taught:
+        - 18-2
+        items:
+        - qc.proof.q18a_0704
+        - qc.proof.q18b_0704
+        - qc.proof.q18w_0704
+  c19.p:
+    format: proof
+    target: 案
+    versions: 3
+    lp:
+    - LP-QC-0705
+    - LP-QC-0706
+    can:
+    - text: 我能判斷先降錯誤率還是先把數量做大。
+      lp: LP-QC-0705
+    - text: 我能找出路線圖簡報裡站不住腳的說法。
+      lp: LP-QC-0706
+    slots:
+      first:
+        lp:
+        - LP-QC-0705
+        taught:
+        - 19-1
+        items:
+        - qc.proof.q19a_0705
+        - qc.proof.q19b_0705
+        - qc.proof.q19w_0705
+      audit:
+        lp:
+        - LP-QC-0706
+        taught:
+        - 19-2
+        items:
+        - qc.proof.q19a_0706
+        - qc.proof.q19b_0706
+        - qc.proof.q19w_0706
+  c20.p:
+    format: proof
+    target: 案
+    versions: 3
+    lp:
+    - LP-QC-0801
+    - LP-QC-0803
+    can:
+    - text: 我能說出為什麼閘越多，結果越差。
+      lp: LP-QC-0801
+    - text: 我能估出一支程式全對的機率。
+      lp: LP-QC-0803
+    slots:
+      more:
+        lp:
+        - LP-QC-0801
+        taught:
+        - 20-1
+        items:
+        - qc.proof.q20a_0801
+        - qc.proof.q20b_0801
+        - qc.proof.q20w_0801
+      est:
+        lp:
+        - LP-QC-0803
+        taught:
+        - 20-2
+        items:
+        - qc.proof.q20a_0803
+        - qc.proof.q20b_0803
+        - qc.proof.q20w_0803
+  c21.p:
+    format: proof
+    target: 案
+    versions: 3
+    lp:
+    - LP-QC-0802
+    - LP-QC-0804
+    can:
+    - text: 我能說出真機為什麼要插入 SWAP。
+      lp: LP-QC-0802
+    - text: 我能算出插入 SWAP 之後的總閘數。
+      lp: LP-QC-0804
+    slots:
+      swap:
+        lp:
+        - LP-QC-0802
+        taught:
+        - 21-1
+        items:
+        - qc.proof.q21a_0802
+        - qc.proof.q21b_0802
+        - qc.proof.q21w_0802
+      count:
+        lp:
+        - LP-QC-0804
+        taught:
+        - 21-2
+        items:
+        - qc.proof.q21a_0804
+        - qc.proof.q21b_0804
+        - qc.proof.q21w_0804
+  c22.p:
+    format: proof
+    target: 案
+    versions: 3
+    lp:
+    - LP-QC-0805
+    - LP-QC-0806
+    can:
+    - text: 我能判斷程式跑不準時先改哪裡。
+      lp: LP-QC-0805
+    - text: 我能找出編譯報告裡站不住腳的話。
+      lp: LP-QC-0806
+    slots:
+      first:
+        lp:
+        - LP-QC-0805
+        taught:
+        - 22-2
+        items:
+        - qc.proof.q22a_0805
+        - qc.proof.q22b_0805
+        - qc.proof.q22w_0805
+      audit:
+        lp:
+        - LP-QC-0806
+        taught:
+        - 22-3
+        items:
+        - qc.proof.q22a_0806
+        - qc.proof.q22b_0806
+        - qc.proof.q22w_0806
   c26.p:
     format: proof
     target: 案

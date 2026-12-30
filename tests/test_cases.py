@@ -166,7 +166,8 @@ def test_catalog_has_no_answers_and_matches_export():
     """護照頁的目錄兩館都有，不帶題目和答案；沒有獨立重標過的跨館能力不畫。"""
     c = cases.catalog(ROOT)
     assert (SHARED / 'catalog.data.js').read_text(encoding='utf-8') == cases.catalog_js(ROOT)
-    assert (len([u for u in c['units'] if u['hall'] == 'semi']), len([u for u in c['units'] if u['hall'] == 'quantum'])) == (9, 8)
+    assert len([u for u in c['units'] if u['hall'] == 'semi']) == 9 and len([u for u in c['units'] if u['hall'] == 'quantum']) >= 8
+    assert all(u['lps'] for u in c['units']), '還沒有證明題的單元不畫圓章'
     qc = {s['lp'] for s in cases.load('quantum', ROOT)['slots']}         # 量子館：有證明題的學習點，而且單元有圓章
     names = {x['id'] for x in yaml.safe_load((ROOT / 'halls/quantum/cases/stations.yaml').read_text(encoding='utf-8'))['units']}
     assert sum(len(u['lps']) for u in c['units']) == 41 + len([lp for lp in qc if lp[6:8] in names]) >= 41 + 13

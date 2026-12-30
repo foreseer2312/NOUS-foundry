@@ -59,14 +59,15 @@ const slide = o => wait(done => { const t0 = Date.now(), fmt = v => `${o.dp ? v.
   wireRange(app); const s = $('#sl'), show = () => { $('#sv').textContent = fmt(+s.value); $('#ok').disabled = false; }; s.oninput = show; s.onclick = show;
   $('#ok').onclick = () => { const v = +s.value, cls = (o.zones.find(z => v >= z[0] && v <= z[1]) || [, , 'other'])[2], w = o.zones.filter(z => z[2] === 'ok').reduce((a, z) => a + z[1] - z[0], 0); record({ g: Math.max(.05, w / (o.max - o.min)), ...o }, cls === 'ok', v, cls, (Date.now() - t0) / 1000); done({ v, cls }); }; });
 
-/* ── 小計算機：只認數字、+ − × ÷、√ 和括號 ── */
-function calc(src) { const s = src.replace(/[０-９．]/g, c => String.fromCharCode(c.charCodeAt(0) - 65248)).replace(/[×xX＊]/g, '*').replace(/[÷／]/g, '/').replace(/[−–－]/g, '-').replace(/＋/g, '+').replace(/（/g, '(').replace(/）/g, ')').replace(/[,，\s=＝]/g, ''); let i = 0;
+/* ── 小計算機：只認數字、+ − × ÷、√、次方（^）和括號 ── */
+function calc(src) { const s = src.replace(/[０-９．]/g, c => String.fromCharCode(c.charCodeAt(0) - 65248)).replace(/[×xX＊]/g, '*').replace(/[÷／]/g, '/').replace(/[−–－]/g, '-').replace(/＋/g, '+').replace(/（/g, '(').replace(/）/g, ')').replace(/＾/g, '^').replace(/[,，\s=＝]/g, ''); let i = 0;
   const atom = () => { if (s[i] === '-') { i++; return -atom(); } if (s[i] === '√') { i++; return Math.sqrt(atom()); } if (s[i] === '(') { i++; const v = sum(); if (s[i++] !== ')') throw 0; return v; } const m = /^\d*\.?\d+|^\d+\.?/.exec(s.slice(i)); if (!m) throw 0; i += m[0].length; return +m[0]; };
-  const mul = () => { let v = atom(); while (s[i] === '*' || s[i] === '/') v = s[i++] === '*' ? v * atom() : v / atom(); return v; };
+  const pow = () => { const v = atom(); if (s[i] !== '^') return v; i++; return Math.pow(v, pow()); };
+  const mul = () => { let v = pow(); while (s[i] === '*' || s[i] === '/') v = s[i++] === '*' ? v * pow() : v / pow(); return v; };
   const sum = () => { let v = mul(); while (s[i] === '+' || s[i] === '-') v = s[i++] === '+' ? v + mul() : v - mul(); return v; };
   if (!s) return null; try { const v = sum(); return i === s.length && isFinite(v) ? v : null; } catch (e) { return null; } }
-const CALC = '<details class="calc"><summary>計算機</summary><div><label class="vh" for="cx">算式</label><input id="cx" inputmode="text" autocomplete="off" placeholder="例如 5 × √(9 ÷ 10)"><button type="button" id="cr" aria-label="加入根號">√</button><output id="co" for="cx"></output></div></details>';
-const wireCalc = () => { const x = $('#cx'); if (!x) return; const go = () => { const v = calc(x.value); $('#co').textContent = v === null ? '' : '＝ ' + (+v.toPrecision(6)).toLocaleString('en', { maximumFractionDigits: 6 }); }; x.oninput = go; $('#cr').onclick = () => { x.value += '√('; x.focus(); go(); }; };
+const CALC = '<details class="calc"><summary>計算機</summary><div><label class="vh" for="cx">算式</label><input id="cx" inputmode="text" autocomplete="off" placeholder="例如 5 × √(9 ÷ 10)"><button type="button" id="cr" aria-label="加入根號">√</button><button type="button" id="cp" aria-label="加入次方">^</button><output id="co" for="cx"></output></div></details>';
+const wireCalc = () => { const x = $('#cx'); if (!x) return; const go = () => { const v = calc(x.value); $('#co').textContent = v === null ? '' : '＝ ' + (+v.toPrecision(6)).toLocaleString('en', { maximumFractionDigits: 6 }); }; x.oninput = go; $('#cr').onclick = () => { x.value += '√('; x.focus(); go(); }; $('#cp').onclick = () => { x.value += '^'; x.focus(); go(); }; };
 
 /* ── 小視窗 ── */
 const openDlg = h => { din.innerHTML = h + '<button type="button" class="btn sec" id="cl">關閉</button>'; $('#cl').onclick = () => dlg.close(); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; };
