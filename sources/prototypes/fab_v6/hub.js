@@ -1,13 +1,20 @@
 /* 大廳和三個入口：故事模式、探索模式、晶圓展示廳，再加上我的展示櫃。這裡只有清單，內容在各自的檔案 */
 const door = (g, slot, name, en, line, tag) => `<button type="button" class="door" data-g="${g}"><span class="dp">${still(slot)}</span><span><i lang="en">${en}</i><b>${name}</b><em>${line}</em>${tag ? `<u>${tag}</u>` : ''}</span></button>`;
-$('#b-hub').onclick = () => go('hub');
+/* 上次停在哪裡：回到首頁時留一顆按鈕，選了別的就不再提。逛一逛的地方不算 */
+const keepLast = n => { if (N[n] && !['hub', 'film', 'free', 'hall', 'cab', 'map', 'home', 'about', 'id', 'dir', 'give', 'quiz'].includes(n)) S.last = n === 'back' && !dueOut() ? 'home' : n; };
+const lastSay = () => dueOut() && [dueAt(), 'back'].includes(S.last) ? `${alarm()[0]}，去看看` : `接著上次：${N[S.last].w.split('　')[0]}`;
+$('#b-hub').onclick = () => { keepLast(S.node); go('hub'); };
 
 const storyTag = () => !S.sc['1-1'] ? '從第一天開始' : dueOut() ? '結果出來了' : S.fin.T4 ? '三個案子都解開了' : '接著查';
 /* 首頁：三個入口在同一個轉盤上，上下轉。記得上次停在哪一個 */
 let hubAt = 0;
 const hub = async () => { const L = [[S.sc['1-1'] ? 'home' : 'film', 'hub_story', '故事模式', 'Story Mode', '3 號機印糊了三天，明天要被拆。', storyTag()], ['free', 'hub_explore', '探索模式', 'Explorer Mode', '做一顆自己的晶片，或去查九件怪事。', S.chip ? '晶片做到一半' : '親手做做看'], ['hall', 'hub_hall', '晶圓展示廳', 'Fab Gallery', '看你拿到的證明，也走進真的晶圓廠。', '隨意逛逛']];
-  go(await wait(done => { stage(''); const p = panel(`<div class="hubh"><h1><span lang="en">NOUS Fab</span>掌上晶圓廠</h1></div><div class="wheel" id="wh" role="group" aria-label="三個入口，上下滑動切換">${L.map((c, i) => `<button type="button" class="wc" data-g="${c[0]}" data-i="${i}">${moving(c[1])}<span class="wt"><i lang="en">${c[3]}</i><b>${c[2]}</b><em>${c[4]}</em><u>${c[5]}</u></span></button>`).join('')}</div>
-    <div class="whn"><button type="button" id="wu" aria-label="上一個入口">▲</button><span aria-hidden="true">${L.map(() => '<i></i>').join('')}</span><button type="button" id="wd" aria-label="下一個入口">▼</button></div>`, 1); wheel($('#wh', p), hubAt, i => { hubAt = i; $$('.whn i', p).forEach((e, j) => e.classList.toggle('on', j === i)); }, done); })); };
+  if (!N[S.last]) S.last = '';
+  const to = await wait(done => { stage(''); const p = panel(`<div class="hubh"><h1><span lang="en">NOUS Fab</span>掌上晶圓廠</h1></div>
+    <button type="button" class="wgo" id="wu"><span aria-hidden="true">▲</span><b></b></button>
+    <div class="wbox"><div class="wheel${S.last ? ' sm' : ''}" id="wh" role="group" aria-label="三個入口，上下滑動切換">${L.map((c, i) => `<button type="button" class="wc" data-g="${c[0]}" data-i="${i}">${moving(c[1])}<span class="wt"><i lang="en">${c[3]}</i><b>${c[2]}</b><em>${c[4]}</em><u>${c[5]}</u></span></button>`).join('')}</div><p class="wdot" aria-hidden="true">${L.map(() => '<i></i>').join('')}</p></div>
+    <button type="button" class="wgo" id="wd"><span aria-hidden="true">▼</span><b></b></button>
+    ${S.last ? `<button type="button" class="btn sec" id="last">${lastSay()}</button>` : ''}`, 1); if (S.last) $('#last').onclick = () => done(S.last); wheel($('#wh', p), hubAt, i => { hubAt = i; $$('.wdot i', p).forEach((e, j) => e.classList.toggle('on', j === i)); [['#wu', i + 2], ['#wd', i + 1]].forEach(([q, j]) => { $(q + ' b', p).textContent = L[j % 3][2]; }); }, done); }); S.last = ''; go(to); };
 
 const menu = html => wait(done => { stage(''); const p = panel(html, 1); $$('[data-g]', p).forEach(b => b.onclick = () => done(b.dataset.g)); });
 const free = async () => { const n = (S.chips || []).length, q = SK.filter(k => S.st?.[k]?.rep).length;
