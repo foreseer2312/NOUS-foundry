@@ -2,8 +2,8 @@
    每走完一章就下班，下一章要過一夜才開（now() 比 due.day 大）。 */
 const N = {};
 /* 大廳和各個清單頁。離開小頁面按「回去」，就回到最近的一個 */
-const PLACES = ['hub', 'free', 'hall', 'cab', 'map', 'home', 'chip'], QUIET = ['hub', 'free', 'hall', 'cab', 'chip'];
-const go = async n => { if (n === 'bk') n = S.bk || 'hub'; if (PLACES.includes(n)) S.bk = n; run++; S.node = n; S.day = now(); if (n !== 'film' && !S.days.includes(now())) { S.days.push(now()); log({ ev: 'visit', n: S.days.length, gap: Math.round((new Date(now()) - new Date(S.days[0])) / 864e5) }); }
+const PLACES = ['hub', 'free', 'hall', 'real', 'cab', 'map', 'home', 'chip'], QUIET = ['hub', 'free', 'hall', 'real', 'real:litho', 'dev:scan', 'cab', 'chip'], LOOK_AT = /^(real|dev):/, lookFrom = n => LOOK_AT.test(n) ? S.rb || 'real' : n;
+const go = async n => { if (n === 'bk') n = S.bk || 'hub'; if (LOOK_AT.test(n) && !LOOK_AT.test(S.node)) S.rb = S.node === 'chip' ? 'cab' : S.node; if (PLACES.includes(n)) S.bk = n; run++; S.node = n; S.day = now(); if (n !== 'film' && !S.days.includes(now())) { S.days.push(now()); log({ ev: 'visit', n: S.days.length, gap: Math.round((new Date(now()) - new Date(S.days[0])) / 864e5) }); }
   log({ ev: 'enter' }); Snd.node(n); $('#bar').hidden = n === 'film'; $('#b-hub').hidden = n === 'hub'; $('#b-log').hidden = QUIET.includes(n); $('.film')?.remove(); $('.ship')?.remove(); $('#where').textContent = N[n].w; if (dlg.open) dlg.close(); scrollTo(0, 0); await N[n].f(); };
 const chapOf = id => Object.keys(CHAP).find(k => CHAP[k].s.includes(id)), isMore = id => MORE[id] && !(id === '2-2' && S.sc['2-1']);
 const dueOut = () => S.due && S.due.day < now(), dueAt = () => CHAP[S.due.ch].s[0];
@@ -67,9 +67,9 @@ const wireOrig = (r, set) => { const d = $(`[data-o="${set.id}"]`, r); if (d) $(
 /* ── 演一幕 ── */
 const line = l => { if (l.startsWith('* ')) return ['*', l.slice(2)]; const i = l.indexOf(' '); return [l.slice(0, i), l.slice(i + 1)]; };
 /* 同一個人、同一個表情連續兩句，放在同一格 */
-const lines = async ls => { for (let i = 0; i < ls.length; i++) { const [w, t] = line(ls[i]), n = ls[i + 1] && line(ls[i + 1]); if (n && n[0] === w && w !== '*' && (t + n[1]).length < 34) { i++; await say(w, `${t}<br>${n[1]}`); } else await say(w, t); } };
+const lines = async ls => { for (let i = 0; i < ls.length; i++) { const [w, t] = line(ls[i]), n = ls[i + 1] && line(ls[i + 1]); if (n && n[0] === w && w !== '*' && (t + n[1]).length < 34) { i++; await say(w, `${t}<br>${n[1]}`, null, gloss(t + n[1])); } else await say(w, t, null, gloss(t)); } };
 const take = n => { if (!S.card.includes(n)) { S.card.push(n); S.card.sort((a, b) => a - b); save(); $('#b-log').classList.add('new'); } Snd.play('card'); };
-const scene = async (id, once) => { const s = SCENES[id], ch = chapOf(id), pn = +Object.keys(PSC).find(k => PSC[k] === id), next = () => { const L = CHAP[ch].s; let i = L.indexOf(id) + 1; while (L[i] && MORE[L[i]] && S.sc[L[i]]) i++; return L[i]; };
+const scene = async (id, once) => { shown.clear(); const s = SCENES[id], ch = chapOf(id), pn = +Object.keys(PSC).find(k => PSC[k] === id), next = () => { const L = CHAP[ch].s; let i = L.indexOf(id) + 1; while (L[i] && MORE[L[i]] && S.sc[L[i]]) i++; return L[i]; };
   if (s.held && !cheld(s.held)) { S.sc[id] = now(); save(); return go(next()); }   // 沒有證明就沒有簽名那一幕，故事照走
   /* 這一幕的證明：go 現在考、out 沒過正要看結果、done 考過了、later 今天不考 */
   const pst = pn && stOf(cset(pn)).st, pm = !pn ? '' : cheld(pn) ? 'done' : canCase(pn) ? 'go' : pst === 'repair' ? 'out' : lastTry(cset(pn))?.full ? 'done' : 'later'; stage(s.img); let last = true, buf = []; const flat = [...s.s, null];
@@ -86,7 +86,8 @@ const scene = async (id, once) => { const s = SCENES[id], ch = chapOf(id), pn = 
     else if (x.stamp) { S.sol[x.stamp[0]] = x.stamp[1]; save(); log({ ev: 'solved', n: x.stamp[0] }); stage(''); Snd.play('stamp'); await press(`<div class="stamp"><b>解開 ${x.stamp[0]}</b><span>${x.stamp[1]}</span></div>`, '繼續', 1); }
     else if (x.q) { if (x.when && last) continue; const ok = last = await play(x.q, x); if (x.each) await flushWith(x.each); else if (ITEMS[x.q].type !== 'pick' || ITEMS[x.q].use !== 'practice' || ITEMS[x.q].opts.length < 3 || ok) await flushWith(ok ? x.ok : x.no); }
     else if (x.tried) { S.told = 1; await flushWith(betSay(x)); }
-    else if (x.by && x.o) { const v = x.by[0] === 'wash' ? (S.wash ? 0 : 1) : ['side', 'ask'].includes(x.by[0]) ? S[x.by[0]] : S.bet[x.by[0]]; if (v !== undefined) await flushWith(x.o[x.by[1][v]]); }
+    else if (x.need && S[x.need] === undefined) continue;
+    else if (x.by && x.o) { const v = x.by[0] === 'wash' ? (S.wash ? 0 : 1) : ['side', 'ask', 'warn'].includes(x.by[0]) ? S[x.by[0]] : S.bet[x.by[0]]; if (v !== undefined) await flushWith(x.o[x.by[1][v]]); }
     else if (x.c) { if (!$('.scene')) stage(s.img); const r = await say(x.who || '*', x.c, x.o.map(o => o[0])); if (x.save) { S[x.save] = r; log({ ev: x.save, pick: x.o[r][0] }); save(); } await lines(x.o[r][1]); }
     else if (x.first) { if (pm === 'go') await flushWith(pst === 'half' ? [] : x.first); else if (pm === 'later') await flushWith(x.no); }
     else if (x.proof) { if (!['go', 'out'].includes(pm)) continue; const ok = pm === 'go' && await prove(cset(pn)); if (pm === 'go') await flushWith(ok ? x.ok : x.no); if (!ok) await failed(cset(pn)); }
@@ -136,9 +137,9 @@ const bye = ch => wait(done => { const b = byeOf(ch), my = chose(CHAP[ch].bet), 
   const p = panel(`<div class="bye"><h2>${b.t}</h2>${my ? `<p class="t">${b.bet.replace('〈你的選擇〉', my.replace(/[「」]/g, ''))}</p>` : ''}<p class="a">${b.a}</p><p class="b">${b.b}</p></div>
     <button type="button" class="btn gold" data-p="wait">${nx ? '明天看結果' : '明天看回信'}<small>進度都存好了，哪天回來都行。</small></button>
     ${nx ? `<button type="button" class="btn sec" data-p="rush">現在就看<small>${RUSH_SAY}</small></button>` : ''}
-    <h3 class="pick">要提醒你嗎？</h3>${remind(...alarm())}
+    ${onward('bye:' + ch)}<h3 class="pick">要提醒你嗎？</h3>${remind(...alarm())}
     <p class="more">${b.more}<button type="button" class="lnk" data-p="home">打開案件本</button></p>`); wireRemind();
-  $$('[data-p]', p).forEach(x => x.onclick = () => { const g = x.dataset.p; log({ ev: 'bye_pick', ch, pick: g }); done(g === 'wait' ? 'off' : g); }); }).then(go);
+  $$('.onw [data-g]', p).forEach(x => x.onclick = () => done(x.dataset.g)); $$('[data-p]', p).forEach(x => x.onclick = () => { const g = x.dataset.p; log({ ev: 'bye_pick', ch, pick: g }); done(g === 'wait' ? 'off' : g); }); }).then(go);
 const off = () => wait(done => { stage(''); const wt = S.due && !dueOut(), rb = wt ? `<button type="button" class="btn sec" id="ru">現在就看<small>${RUSH_SAY}</small></button>` : '';
   if (S.offd === now()) { const p = panel(`<h2>今天就到這裡</h2><p>${wt ? '結果明天揭曉。隔幾天回來都一樣，什麼都不會少。' : '進度都存好了，可以關掉。'}</p>${rb}<button type="button" class="lnk" id="rt">回案件本</button>`, 1); $('#rt').onclick = () => done('home'); if (wt) $('#ru').onclick = () => done('rush'); return; }
   S.offd = now(); save(); const p = panel(`<h2>進度都存好了，可以關掉</h2><p>${S.due ? '下次打開，直接看結果。隔幾天回來都一樣，什麼都不會少。' : '案件本會一直在這裡。'}</p><form id="why"><h3>今天為什麼停在這裡？</h3><div class="chips">${['時間到了', '累了', '這裡剛好一段落', '有點難', '沒那麼想看'].map(x => `<button type="button">${x}</button>`).join('')}</div><label for="tx"><b>用一句話說，你剛才在做什麼？</b></label><textarea id="tx" maxlength="200"></textarea><button class="btn">送出</button></form><button type="button" class="lnk" id="rt">回案件本</button>`, 1); let y = null;
@@ -189,7 +190,7 @@ CS.forEach(n => { N['prf:case' + n] = { w: '拿證明', f: () => caseProof(n) };
 
 /* ── 案件本小視窗 ── */
 const open = h => { din.innerHTML = h + '<button type="button" class="btn sec" id="cl">關閉</button>'; $('#cl').onclick = () => dlg.close(); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; };
-$('#b-log').onclick = () => { $('#b-log').classList.remove('new'); const sol = Object.values(S.sol); open(`<h2>案件本</h2>${sol.length ? `<h3>解開了</h3><ul>${sol.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}<h3>證據卡</h3>${S.card.length ? `<div class="evs">${S.card.map(n => evCard(n)).join('')}</div>` : '<p>還沒有。查到什麼，就會放進這裡。</p>'}${S.sc['1-6'] ? '<h3>第一頁的字</h3><div class="note">3 號機又糊了。我覺得它沒壞。可是沒有人信。<em>R.</em></div>' : ''}${CS.filter(hasCert).map(n => certHTML(n) + orig(cset(n))).join('')}${stCab()}${hasProof() || S.sc['7-3'] ? '<button type="button" class="btn" id="idb">識別證背面</button>' : ''}<button type="button" class="btn sec" id="gd2">圖解：真實的晶圓廠</button><button type="button" class="btn sec" id="pz">先停在這裡</button><div id="pzz"></div>`);
+$('#b-log').onclick = () => { $('#b-log').classList.remove('new'); const sol = Object.values(S.sol); open(`<h2>案件本</h2>${sol.length ? `<h3>解開了</h3><ul>${sol.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}<h3>證據卡</h3>${S.card.length ? `<div class="evs">${S.card.map(n => evCard(n)).join('')}</div>` : '<p>還沒有。查到什麼，就會放進這裡。</p>'}${S.sc['1-6'] ? '<h3>第一頁的字</h3><div class="note">3 號機又糊了。我覺得它沒壞。可是沒有人信。<em>R.</em></div>' : ''}${CS.filter(hasCert).map(n => certHTML(n) + orig(cset(n))).join('')}${S.tm && Object.keys(S.tm).length ? `<details class="aid"><summary>名詞（${Object.keys(S.tm).length}）</summary>${Object.keys(S.tm).map(k => `<p><b>${k}</b><br>${TERMS[k].join('<br>')}</p>`).join('')}</details>` : ''}${stCab()}${hasProof() || S.sc['7-3'] ? '<button type="button" class="btn" id="idb">識別證背面</button>' : ''}<button type="button" class="btn sec" id="gd2">圖解：真實的晶圓廠</button><button type="button" class="btn sec" id="pz">先停在這裡</button><div id="pzz"></div>`);
   CS.forEach(n => wireOrig(din, cset(n))); $('#gd2').onclick = () => guide(); if ($('#idb')) $('#idb').onclick = showBack;
   $('#pz').onclick = () => { log({ ev: 'pause' }); $('#pzz').innerHTML = `<p>線索都幫你留著，隨時接著走。</p>${remind('案子查到一半', '線索都留著，接著走。')}`; wireRemind(); $('#pz').hidden = true; $('#pzz').scrollIntoView({ block: 'nearest' }); }; };
 addEventListener('keydown', e => { if (['Enter', ' ', 'ArrowRight'].includes(e.key) && !dlg.open && !/^(BUTTON|INPUT|TEXTAREA|A|SUMMARY)$/.test(document.activeElement?.tagName)) { const b = $('.box#next'); if (b) { e.preventDefault(); b.click(); } } });

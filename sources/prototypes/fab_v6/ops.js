@@ -34,6 +34,9 @@ const OPS = {
 
   circle: t => act(t, `<div class="tapw">${wafer(0, 3)}${['左上', '右上', '左下', '右下'].map((x, i) => `<button type="button" data-q="${i}" aria-label="${x}"></button>`).join('')}<svg class="ring" viewBox="0 0 200 200" hidden><path d="M108 58c2-22 24-32 44-24s24 38 8 52-46 8-51-10c-3-10 2-22 14-30" fill="none" stroke="#b8341f" stroke-width="5" stroke-linecap="round"/></svg></div><p class="read" id="hint" aria-live="polite"></p>`, (p, end) => { $$('[data-q]', p).forEach(b => b.onclick = () => { if (b.dataset.q !== '1') { $('#hint').textContent = '這裡比較少。哪裡最擠？'; return; } $('#hint').textContent = ''; $('.ring', p).removeAttribute('hidden'); $$('[data-q]', p).forEach(x => { x.disabled = true; }); end(); }); }),
 
+  warnlog: t => act(t, `<div class="wlog">${WARN.slice(0, S.warn === undefined ? 3 : 4).map((x, i) => `<button type="button" data-w="${i}"><span class="yl">黃燈</span><b>${x[0]}</b><em></em></button>`).join('')}</div><p class="read" id="cmh" aria-live="polite"></p>`, (p, end) => { const B = $$('[data-w]', p); let n = 0;
+    B.forEach(b => b.onclick = () => { const i = +b.dataset.w; b.disabled = true; b.classList.add('on'); $('em', b).innerHTML = `右上角，有一點偏高。<br>${WARN[i][1]}：${i === 3 && S.warn === 1 ? '「有點高，請下一班看」' : '知道了'}`; Snd.play('card'); if (++n < B.length) { $('#cmh').textContent = `還有 ${B.length - n} 筆`; return; } $('#cmh').textContent = ''; end('<b>每一次，都在右上角。</b>灰塵早就在台子上了。'); }); }),
+
   book: t => press('', t),
 
   cmpA: t => compare(t, '昨天', '光源亮一倍', .22, .22, ''),

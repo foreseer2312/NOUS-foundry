@@ -1,7 +1,7 @@
 /* 測試模式：一鍵做對、故意做錯、快轉、直接過關、時間、換玩家、跳到、回報、進度表。整個模式只在這一檔，拿掉 index.html 那一行就沒有了。
    開著的時候用另一份存檔（名稱後面加 .test），自己的進度不會動。這一檔要最先載入，其他檔才讀得到 NOUS_SLOT。 */
 (() => {
-const ONKEY = 'nous.fab.v6.test', LOGKEY = 'nous.fab.v6.tested', VER = 'V6 第一批';
+const ONKEY = 'nous.fab.v6.test', LOGKEY = 'nous.fab.v6.tested', VER = 'V6 第二批';
 const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const ON = get(ONKEY, 0) === 1; if (ON) window.NOUS_SLOT = '.test';
 const q = s => document.querySelector(s), vis = e => e && !e.disabled && e.offsetParent && !e.closest('[inert]'), qa = s => [...document.querySelectorAll(s)].filter(vis), nap = ms => new Promise(f => setTimeout(f, ms));
@@ -60,6 +60,7 @@ const allSets = () => [...CS.map(cset), ...Object.keys(LPS).map(stSet)];
 const chipMade = u => { const h = [0, 1, 2].find(i => CHIP.machine(u, i).ok), did = CHIP.USES[u].tc ? ['room', 'cold', 'hot'] : ['room']; return { u, h, p: [0, 1, 2].find(i => CHIP.pack(u, h, did, i).ok), d: now(), name: '測試晶片', like: 'pack' }; };
 function skipIt() { const n = S.node, [a, b] = n.split(':'); let to = 'bk'; leave();
   if (n === 'chip' && q('#nm8')) { mark(n, 'skip'); return window.__q.chip.ok(); }
+  if (n === 'chip' && q('.let') && q('#next')) { mark(n, 'skip'); return q('#next').click(); }
   if (n === 'film') { S.sc['1-1'] = now(); to = '1-2'; } else if (SCENES[n]) { const ch = chapOf(n), L = ch ? CHAP[ch].s : []; sceneDone(n); to = isMore(n) || !ch ? 'home' : L[L.indexOf(n) + 1]; if (!to) { finish(ch); to = byeOf(ch) ? 'bye:' + ch : 'home'; } }
   else if (a === 'bye') to = 'home'; else if (a === 'lp') { lpDone(b); to = 'at:' + b; } else if (['st', 'rep', 'swall', 'rev'].includes(a)) { stDone(b); sst(b).rev = now(); to = 'map'; } else if (a === 'prf') win(/^case/.test(b) ? cset(+b.slice(4)) : stSet(b)); else if (a === 'mod') { const k = modLp(MODS[b]).k, s = sst(k); s.md = { ...s.md, [b]: now() }; to = 'mods:' + k; }
   else if (n === 'chip' && q('.road')) to = 'free';
@@ -75,7 +76,7 @@ function be(w) { leave(); P.clear(); S = fresh(); S.sc = {}; if (w !== 'new') ['
 
 /* ── 畫面 ── */
 const where = () => `${N[S.node]?.w || S.node}（${S.node}${S.node === 'chip' && S.chip ? (S.chip.i > 7 ? '，做好了' : '，第 ' + (S.chip.i + 1) + ' 道') : ''}）`;
-const jumps = () => [['大廳和展示廳', ['hub', 'free', 'hall', 'cab', 'home', 'map', 'about', 'id', 'dir', 'give', 'quiz']], ...Object.entries(CHAP).map(([k, c], i) => [i ? `故事，第 ${i} 次回來` : '故事，第一天', c.s.map(x => x === '1-1' ? 'film' : x)]), ['故事，加碼', ['2-2', 'X-1', 'X-2', 'X-3', 'X-4']], ...SK.map(k => [STN[k].name, ['st:' + k, ...STN[k].lps.map(p => 'lp:' + p.id), 'rep:' + k, 'swall:' + k, 'rev:' + k, ...FAB_MODS.mods.filter(m => modLp(m)?.k === k).map(m => 'mod:' + m.id)]]), ['證明', [...CS.map(n => 'prf:case' + n), ...Object.keys(LPS).map(id => 'prf:' + id)]], ['極限挑戰', FAB_PROOF.chal.map(c => 'chal:' + c.id)]];
+const jumps = () => [['大廳和展示廳', ['hub', 'free', 'hall', 'real', 'real:litho', 'dev:scan', 'cab', 'home', 'map', 'about', 'id', 'dir', 'give', 'quiz']], ...Object.entries(CHAP).map(([k, c], i) => [i ? `故事，第 ${i} 次回來` : '故事，第一天', c.s.map(x => x === '1-1' ? 'film' : x)]), ['故事，加碼', ['2-2', 'X-1', 'X-2', 'X-3', 'X-4']], ...SK.map(k => [STN[k].name, ['st:' + k, ...STN[k].lps.map(p => 'lp:' + p.id), 'rep:' + k, 'swall:' + k, 'rev:' + k, ...FAB_MODS.mods.filter(m => modLp(m)?.k === k).map(m => 'mod:' + m.id)]]), ['證明', [...CS.map(n => 'prf:case' + n), ...Object.keys(LPS).map(id => 'prf:' + id)]], ['極限挑戰', FAB_PROOF.chal.map(c => 'chal:' + c.id)]];
 const nameOf = n => n.startsWith('lp:') || (n.startsWith('prf:') && LPS[n.slice(4)]) ? LPS[n.split(':')[1]].p.name : n.startsWith('prf:case') ? cset(+n.slice(8)).name : N[n]?.w || n;
 /* 跳過去以前，把前面該有的東西補好，免得進去是空的 */
 function jump(n, i) { leave(); const [a, b] = n.split(':'), ch = SCENES[n] && chapOf(n); if (ch) for (const c of Object.keys(CHAP)) { if (c === ch) { const L = CHAP[c].s; L.slice(0, L.indexOf(n)).forEach(sceneDone); break; } if (!S.fin[c]) chapDone(c); } if (ch) S.due = null; if (Object.values(PSC).includes(n)) P.skip(1); if (SCENES[n]?.held && !cheld(SCENES[n].held)) { P.skip(1); win(cset(SCENES[n].held)); }

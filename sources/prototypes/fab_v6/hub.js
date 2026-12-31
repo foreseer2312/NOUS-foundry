@@ -1,7 +1,7 @@
 /* 大廳和三個入口：故事模式、探索模式、晶圓展示廳，再加上我的展示櫃。這裡只有清單，內容在各自的檔案 */
 const door = (g, slot, name, en, line, tag) => `<button type="button" class="door" data-g="${g}"><span class="dp">${still(slot)}</span><span><i lang="en">${en}</i><b>${name}</b><em>${line}</em>${tag ? `<u>${tag}</u>` : ''}</span></button>`;
 /* 上次停在哪裡：回到首頁時留一顆按鈕，選了別的就不再提。逛一逛的地方不算 */
-const keepLast = n => { if (N[n] && !['hub', 'film', 'free', 'hall', 'cab', 'map', 'home', 'about', 'id', 'dir', 'give', 'quiz'].includes(n)) S.last = n === 'back' && !dueOut() ? 'home' : n; };
+const keepLast = n => { n = lookFrom(n); if (N[n] && !['hub', 'film', 'free', 'hall', 'cab', 'map', 'home', 'about', 'id', 'dir', 'give', 'quiz', 'real'].includes(n)) S.last = n === 'back' && !dueOut() ? 'home' : n; };
 const lastSay = () => dueOut() && [dueAt(), 'back'].includes(S.last) ? `${alarm()[0]}，去看看` : `接著上次：${N[S.last].w.split('　')[0]}`;
 $('#b-hub').onclick = () => { keepLast(S.node); go('hub'); };
 
@@ -24,8 +24,8 @@ const free = async () => { const n = (S.chips || []).length, q = SK.filter(k => 
 
 const hall = async () => { const r = await wait(done => { stage(''); const p = panel(`<h2>晶圓展示廳</h2><div class="doors two2">
   ${door('cab', 'in_cab', '我的展示櫃', 'My Cabinet', '你做的晶片、解開的證明、走過的路。', '')}
-  <button type="button" class="door" id="gd"><span class="dp">${still('in_real')}</span><span><i lang="en">Real Fab</i><b>真實的晶圓廠</b><em>機台長什麼樣、怎麼搭、晶片怎麼做。</em></span></button></div>
-  <button type="button" class="btn sec" data-g="about">影片：晶片是什麼<small>二十秒，看它怎麼印出來。</small></button>`, 1); $$('[data-g]', p).forEach(b => b.onclick = () => done(b.dataset.g)); $('#gd').onclick = () => guide(); }); go(r); };
+  ${door('real', 'in_real', '真實的晶圓廠', 'Real Fab', '機台長什麼樣、怎麼搭、晶片怎麼做。', '')}</div>
+  <button type="button" class="btn sec" data-g="about">影片：晶片是什麼<small>二十秒，看它怎麼印出來。</small></button>`, 1); $$('[data-g]', p).forEach(b => b.onclick = () => done(b.dataset.g)); }); go(r); };
 
 /* ── 我的展示櫃 ── 全部從學習紀錄重算 */
 const chalV = c => NOUS_PROOF.chal(P.led, c, P.now(), !c.after || !!S.fin[CEND[c.after]]);
@@ -43,6 +43,6 @@ const cab = async () => { const cs = S.chips || [], rows = caseRows() + stRows()
   <h3>方向卡</h3>${canDir() ? `<button type="button" class="btn sec" data-g="dir">${dirName()}</button>` : '<p>做完一顆晶片，或解開一站，就會有一張。</p>'}
   <h3>極限挑戰</h3><p class="small">把兩件學過的事，用在沒見過的地方。不計分。</p>${FAB_PROOF.chal.map(chalLine).join('')}
   <h3>帶著走</h3>${giveOf().length ? '<button type="button" class="btn gold" data-g="give">做一張給家人看</button>' : ''}<div class="two"><button type="button" class="btn sec" id="cn">給別人看的一頁</button>${quizOf().length ? '<button type="button" class="btn sec" data-g="quiz">考考朋友</button>' : ''}<button type="button" class="btn sec" id="ko">存一份</button><button type="button" class="btn sec" id="ki">接回進度</button></div>`, 1);
-  wireBack(p); $$('[data-g]', p).forEach(b => b.onclick = () => done(b.dataset.g)); $$('[data-c]', p).forEach(b => b.onclick = () => showChip(cs[+b.dataset.c])); $('#cn').onclick = canList; $('#ko').onclick = () => NOUS_KEEP.out(P, open, toast); $('#ki').onclick = takeBack; }); go(r); };
+  wireBack(p); $$('[data-g]', p).forEach(b => b.onclick = () => done(b.dataset.g)); $$('[data-c]', p).forEach(b => b.onclick = () => { showChip(cs[+b.dataset.c]); $('#dv').onclick = () => done('dev:scan'); }); $('#cn').onclick = canList; $('#ko').onclick = () => NOUS_KEEP.out(P, open, toast); $('#ki').onclick = takeBack; }); go(r); };
 
 Object.assign(N, { hub: { w: 'NOUS Fab掌上晶圓廠', f: hub }, free: { w: '探索模式', f: free }, hall: { w: '晶圓展示廳', f: hall }, cab: { w: '我的展示櫃', f: cab } });
