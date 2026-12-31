@@ -86,20 +86,20 @@ def _edit_sources(hall: str, edits: list[dict], root: Path) -> None:
 
 
 def _exports(hall: str, root: Path) -> dict[Path, str]:
-    from . import cases, fab_mods, fab_src
+    from . import cases, fab_mods, fab_src, fab_v6
     out = {p: t for h in cases.PAGE for p, t in cases.exports(h, root).items()}
     if (root / 'halls' / hall / 'fab').exists():
-        out.update({**fab_src.files(hall, root), **fab_mods.files(hall, root)})
+        out.update({**fab_src.files(hall, root), **fab_mods.files(hall, root), **fab_v6.files(root)})
     return out
 
 
 def _rebuild(hall: str, root: Path) -> list[str]:
     """重新匯出網頁讀的資料檔，回傳有變的檔（相對 repo 根目錄）。"""
-    from . import cases, fab_mods, fab_src
+    from . import cases, fab_mods, fab_src, fab_v6
     before = {p: p.read_text(encoding='utf-8') if p.exists() else None for p in _exports(hall, root)}
     cases.build(root)
     if (root / 'halls' / hall / 'fab').exists():
-        fab_src.build(hall, root), fab_mods.build(hall, root)
+        fab_src.build(hall, root), fab_mods.build(hall, root), fab_v6.build(root)
     return sorted(str(p.relative_to(root)) for p, t in before.items() if p.read_text(encoding='utf-8') != t)
 
 

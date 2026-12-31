@@ -1,0 +1,3 @@
+/* 徽章的共用樣子。新亮的那一段閃兩下就停；不想看動態的人不閃 */
+.neu{animation:neu .5s ease 2}@keyframes neu{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.neu{animation:none}}

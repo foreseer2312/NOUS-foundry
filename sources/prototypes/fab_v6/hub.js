@@ -1,0 +1,41 @@
+/* 大廳和三個入口：故事模式、探索模式、晶圓展示廳，再加上我的展示櫃。這裡只有清單，內容在各自的檔案 */
+const door = (g, pic, name, en, line, tag) => `<button type="button" class="door" data-g="${g}"><img src="img/${pic}.webp" alt=""><span><i lang="en">${en}</i><b>${name}</b><em>${line}</em>${tag ? `<u>${tag}</u>` : ''}</span></button>`;
+const menu = html => wait(done => { stage(''); const p = panel(html, 1); $$('[data-g]', p).forEach(b => b.onclick = () => done(b.dataset.g)); });
+$('#b-hub').onclick = () => go('hub');
+
+const storyTag = () => !S.sc['1-1'] ? '從第一天開始' : dueOut() ? '結果出來了' : S.fin.T4 ? '三個案子都解開了' : '接著查';
+const hub = async () => go(await menu(`<div class="hubh"><p lang="en">NOUS Fab</p><h1>掌上晶圓廠</h1><p>你手上的晶片，是從這裡來的。<br>想從哪裡進去？</p></div><div class="doors">
+  ${door(S.sc['1-1'] ? 'home' : 'film', 'bay', '故事模式', 'Story Mode', '3 號機印糊了三天，明天要被拆。', storyTag())}
+  ${door('free', 'forge', '探索模式', 'Explorer Mode', '做一顆自己的晶片，或去查九件怪事。', S.chip ? '晶片做到一半' : '')}
+  ${door('hall', 'gate', '晶圓展示廳', 'Fab Gallery', '看你拿到的證明，也看真的晶圓廠。', '')}</div>
+  <p class="small">先進哪一個都可以。進度只存在這台裝置。</p>`));
+
+const free = async () => { const n = (S.chips || []).length, q = SK.filter(k => S.st?.[k]?.rep).length;
+  go(await menu(`<h2>探索模式</h2><p>兩個都開著，想先玩哪一個？</p><div class="doors two2">
+  ${door('chip', 'W8', '我的晶片', 'My Chip', '選一個十年後的用途，親手做出來。', S.chip ? `接著做：${CHIP.STEPS[Math.min(S.chip.i, 7)].name}` : n ? `做好 ${n} 顆，再做一顆` : '八道，約 5 分鐘')}
+  ${door('map', 'park', '九件怪事', 'Nine Mysteries', '九個工作站，每一站都有人搞不懂。', q ? `解開 ${q} 件` : '每一段約 8 分鐘')}</div>`)); };
+
+const hall = async () => { const r = await wait(done => { stage(''); const p = panel(`<h2>晶圓展示廳</h2><div class="doors two2">
+  ${door('cab', 'badge', '我的展示櫃', 'My Cabinet', '你做的晶片、解開的證明、走過的路。', '')}
+  <button type="button" class="door" id="gd"><img src="img/g_base.webp" alt=""><span><i lang="en">Real Fab</i><b>真實的晶圓廠</b><em>機台長什麼樣、怎麼搭、晶片怎麼做。</em></span></button></div>
+  <button type="button" class="btn sec" data-g="about">影片：晶片是什麼<small>二十秒，看它怎麼印出來。</small></button>`, 1); $$('[data-g]', p).forEach(b => b.onclick = () => done(b.dataset.g)); $('#gd').onclick = () => guide(); }); go(r); };
+
+/* ── 我的展示櫃 ── 全部從學習紀錄重算 */
+const chalV = c => NOUS_PROOF.chal(P.led, c, P.now(), !c.after || !!S.fin[CEND[c.after]]);
+const chalLine = c => { const v = chalV(c), t = { locked: '先拿到兩件事的證明', open: '去試試', wait: '明天可以再想', shown: '看過解答', done: v.n > 1 ? `想了 ${v.n} 次，解開了` : '解開了' }[v.st]; return v.st === 'open' ? `<button type="button" class="lnrow" data-g="chal:${c.id}"><b>${c.title}</b><span>${t}</span></button>` : `<div class="lnrow off"><b>${c.title}</b><span>${t}</span></div>`; };
+const stRows = () => Object.keys(LPS).filter(id => lpOf(id).done && (canProof(id) || canGold(id))).slice(0, 4).map(id => `<button type="button" class="lnrow" data-g="prf:${id}"><b>${LPS[id].p.name}</b><span>${pSay(id)}</span></button>`).join('');
+const canList = () => { const ls = [...CS.filter(n => okS(cheld(n))).flatMap(n => cset(n).slots.map(s => [s.can, cheld(n)])), ...Object.keys(LPS).filter(id => okS(heldS(stSet(id)))).map(id => [CAN(id), heldS(stSet(id))])];
+  open(`<h2>我做得到的事</h2>${ls.length ? `<ul>${ls.map(([t, h]) => `<li><b>${t}</b><br><small>${h.day}${h.gold ? `　${goldSay(h)}` : ''}</small></li>`).join('')}</ul><p>每一句都是隔一天、換情境、沒提示，兩題都對。</p>` : '<p>拿到第一張證明，就會出現在這裡。</p>'}<p class="small">${TESTING ? '測試用，不是證明。' : ''}自主練習紀錄，未經監考。</p>`); };
+/* 接回進度：紀錄在 P，故事和晶片在 S，兩份都要換成接回來的，不然下一次存檔會把它蓋掉 */
+const takeBack = () => NOUS_KEEP.back(P, open, n => { try { S = JSON.parse(localStorage.getItem(KEY)) || S; } catch (e) {} S.node = 'cab'; save(); go('cab'); toast(`接回來了，多了 ${n} 筆紀錄`); });
+const cab = async () => { const cs = S.chips || [], rows = caseRows() + stRows(); const r = await wait(done => { stage(''); const p = panel(`<h2>我的展示櫃</h2>
+  ${rows ? `<h3>現在可以拿的</h3>${rows}` : ''}
+  <h3>我做的晶片</h3>${cs.length ? `<div class="mine">${cs.map((c, i) => `<button type="button" data-c="${i}">${chipPic(c.u)}<b>${esc(c.name)}</b><small>${CHIP.USES[c.u].name}</small></button>`).join('')}</div>` : '<button type="button" class="btn sec" data-g="chip">還沒有，去做第一顆</button>'}
+  <h3>解開的案子</h3><div class="b3">${CS.map(n => `<button type="button" class="bdg" data-b="c${n}">${hexB(n)}<span>${cset(n).name}</span></button>`).join('')}</div>
+  <h3>九個工作站</h3><div class="b9">${SK.map(k => `<button type="button" class="bdg" data-b="${k}">${roundB(k)}<span>${NM9[k]}</span></button>`).join('')}</div><p class="small">一段，就是一件隔天還做得到的事。變成金色，是隔了一週還會。</p>
+  <h3>方向卡</h3>${canDir() ? `<button type="button" class="btn sec" data-g="dir">${dirName()}</button>` : '<p>做完一顆晶片，或解開一站，就會有一張。</p>'}
+  <h3>極限挑戰</h3><p class="small">把兩件學過的事，用在沒見過的地方。不計分。</p>${FAB_PROOF.chal.map(chalLine).join('')}
+  <h3>帶著走</h3>${giveOf().length ? '<button type="button" class="btn gold" data-g="give">做一張給家人看</button>' : ''}<div class="two"><button type="button" class="btn sec" id="cn">給別人看的一頁</button>${quizOf().length ? '<button type="button" class="btn sec" data-g="quiz">考考朋友</button>' : ''}<button type="button" class="btn sec" id="ko">存一份</button><button type="button" class="btn sec" id="ki">接回進度</button></div>`, 1);
+  wireBack(p); $$('[data-g]', p).forEach(b => b.onclick = () => done(b.dataset.g)); $$('[data-c]', p).forEach(b => b.onclick = () => showChip(cs[+b.dataset.c])); $('#cn').onclick = canList; $('#ko').onclick = () => NOUS_KEEP.out(P, open, toast); $('#ki').onclick = takeBack; }); go(r); };
+
+Object.assign(N, { hub: { w: '掌上晶圓廠', f: hub }, free: { w: '探索模式', f: free }, hall: { w: '晶圓展示廳', f: hall }, cab: { w: '我的展示櫃', f: cab } });

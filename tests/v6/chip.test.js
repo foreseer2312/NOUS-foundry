@@ -1,0 +1,40 @@
+// 我的晶片：規則（只有計算）。node --test tests/v6/chip.test.js
+const test = require('node:test'), assert = require('node:assert/strict'), C = require('../../sources/prototypes/fab_v6/chip.model.js');
+const U = Object.keys(C.USES), ids = C.STEPS.map(s => s.id);
+const okPack = (u, h, tc, p) => C.machine(u, h).ok && C.sort(u, tc, 9).ok && C.pack(u, h, tc, p).ok;
+const wins = u => [0, 1, 2].flatMap(h => [0, 1].flatMap(t => [0, 1, 2].filter(p => okPack(u, h, t ? ['room', 'cold', 'hot'] : ['room'], p)).map(p => `${h}${t}${p}`)));
+const longest = t => Math.max(...t.split(/<br>|(?<=[。！？])/).map(x => x.length));
+
+test('八道，前六道跑完一層', () => { assert.deepEqual(ids, ['film', 'coat', 'expo', 'dev', 'etch', 'clean', 'test', 'pack']); assert.equal(U.length, 5); });
+test('五種用途都做得出來，沒有一套能通吃', () => {
+  const all = U.map(wins); all.forEach((w, i) => assert.ok(w.length, U[i])); assert.deepEqual(all[0].filter(x => all.every(w => w.includes(x))), []);
+  assert.ok(all.every(w => w.length < 9), '隨便選都會過');
+});
+test('先進的機台不是到處都合用', () => { assert.ok(C.machine('robot', 2).ok); assert.ok(!C.machine('robot', 1).ok); assert.ok(!C.machine('moon', 2).ok); assert.ok(!C.machine('plant', 2).ok); });
+test('選到會過的機台，後面一定有路走', () => { for (const u of U) for (const h of [0, 1, 2]) if (C.machine(u, h).ok) assert.ok(wins(u).some(x => x[0] === String(h)), u + h); });
+test('鍍膜：太薄可以再補，太厚要重來', () => { assert.ok(C.film(100).ok); const a = C.film(70), b = C.film(130); assert.ok(!a.ok && !a.redo); assert.ok(!b.ok && b.redo); });
+test('塗光阻：沒滴就轉、轉太慢、轉太快都不行', () => { assert.ok(!C.coat(false, 3000).ok); assert.ok(!C.coat(true, 1000).ok); assert.ok(!C.coat(true, 5000).ok); assert.ok(C.coat(true, 3000).ok); assert.ok(C.thick(1000) > C.thick(3000)); });
+test('對準、顯影、蝕刻的好壞', () => {
+  assert.ok(C.align(2, 2).ok); assert.ok(!C.align(20, 0).ok);
+  assert.ok(!C.dev(20).ok && !C.dev(20).redo); assert.ok(C.dev(60).ok); assert.ok(C.dev(95).redo);
+  assert.ok(!C.etch('wet', 105).ok); assert.ok(!C.etch('dry', 60).ok); assert.ok(C.etch('dry', 105).ok); assert.ok(!C.etch('dry', 150).ok);
+});
+test('清洗：每一步放錯都說得出為什麼', () => {
+  const right = C.CLEAN.map(x => x.id); right.forEach((x, i) => assert.ok(C.clean(right.slice(0, i), x).ok));
+  for (let i = 0; i < 4; i++) for (const x of right.slice(i + 1)) assert.ok(!C.clean(right.slice(0, i), x).ok);
+});
+test('測試：沒量完不能走；會曬、會凍的要測冷熱；太貴的測太多也不行', () => {
+  assert.ok(!C.sort('fly', ['room', 'cold', 'hot'], 7).ok); assert.ok(!C.sort('fly', ['room'], 9).ok); assert.ok(!C.sort('moon', ['room', 'hot'], 9).ok); assert.ok(C.sort('brain', ['room'], 9).ok); assert.ok(!C.sort('plant', ['room', 'cold', 'hot'], 9).ok);
+  assert.ok(C.dies.filter(d => d.room).length > C.dies.filter(d => d.room && d.cold && d.hot).length, '冷熱要測得出常溫量不到的');
+});
+test('每一種做錯都有三層提示，越來越明白，而且不同', () => {
+  const bad = [C.film(70), C.film(130), C.coat(false, 3000), C.coat(true, 1000), C.coat(true, 5000), C.align(20, 0), C.dev(20), C.dev(95), C.etch('wet', 105), C.etch('dry', 60), C.etch('dry', 150), ...['wash', 'rinse', 'dry'].map(x => C.clean([], x)),
+    ...U.flatMap(u => [0, 1, 2].map(h => C.machine(u, h))), ...U.map(u => C.sort(u, ['room'], 5)), C.sort('fly', ['room'], 9), C.sort('plant', ['room', 'cold', 'hot'], 9), ...U.flatMap(u => [0, 1, 2].flatMap(h => C.machine(u, h).ok ? [0, 1, 2].map(p => C.pack(u, h, ['room'], p)) : []))].filter(r => !r.ok);
+  assert.ok(bad.length > 25);
+  for (const r of bad) { assert.ok(r.say, JSON.stringify(r)); assert.equal(r.hints.length, 3, r.say); assert.equal(new Set(r.hints).size, 3, r.say); [r.say, ...r.hints].forEach(t => { assert.ok(longest(t) <= 25, t); assert.doesNotMatch(t, /——|undefined|NaN/); }); }
+});
+test('難的那一顆，第一次就給場景', () => { assert.match(C.machine('robot', 1).hints[0], /長輩|養護/); assert.match(C.pack('robot', 2, ['room'], 0).hints[0], /長輩|養護/); });
+test('推薦的路：先照自己喜歡的那一道，再照這顆晶片最需要的人', () => {
+  assert.deepEqual(C.road('fly', 'pack').map(x => x.k), ['pack', 'test']); assert.deepEqual(C.road('fly', 'expo').map(x => x.k), ['litho', 'pack']); assert.deepEqual(C.road('robot', 'pack').map(x => x.k), ['pack', 'digital']);
+  for (const u of U) for (const s of ids) { const r = C.road(u, s); assert.equal(r.length, 2); assert.notEqual(r[0].k, r[1].k); r.forEach(x => assert.ok(x.why)); }
+});

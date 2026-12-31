@@ -20,7 +20,7 @@ jobs:
       - name: 內容快照和頁面一致、回歸測試、注入錯誤測試
         run: pytest -q
       - name: 兩館共用的學習者模型、護照、證明（node 內建測試）
-        run: node --test tests/shared/*.test.js tests/quantum/*.test.js
+        run: node --test tests/shared/*.test.js tests/quantum/*.test.js tests/v6/*.test.js
       - name: 必過關卡
         run: python -m foundry gate --json dist/gate.json
       - name: 案子與證明題的檢查（兩館；有 block 就失敗）

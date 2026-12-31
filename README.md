@@ -699,7 +699,8 @@ python -m foundry cases check    # G17 教過才能考、G20–G24：欄位、�
 python -m foundry extract qc_box fab_v4
 python -m foundry graph naive --hall quantum            # 匯出「沒學過的人」作答包
 python -m foundry graph naive --hall quantum --file 資料夾  # 匯入，超過 35% 會提醒；匯完再 cases build 一次
-node --test tests/shared/*.test.js tests/quantum/*.test.js
+node --test tests/shared/*.test.js tests/quantum/*.test.js tests/v6/*.test.js
+node tests/v6/play.e2e.js                               # 掌上晶圓廠（V6）：三個入口、五顆晶片、主線、九站、測試模式；可加段名只跑一部分
 node tests/fab.e2e.js                                   # 整個 Fab（V5）：入口、護照、兩館接在一起；練習不會變成證明；存一份再接回
 node tests/quantum/play.e2e.js                          # 真的開瀏覽器：照著做、亂按都走得完七章；隔天和第 8 天回來；存檔接回
 python -m foundry playtest 資料夾                        # 試玩紀錄彙整（兩館同一個格式）：每章、每站開始和走完幾人、停在哪一幕、隔天和一週內回來幾人、證明過了幾人、同事找你幫忙做了幾人

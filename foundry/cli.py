@@ -31,9 +31,9 @@ def cmd_extract(args):
 
 
 def cmd_cases(args):
-    from . import cases
+    from . import cases, fab_v6
     if args.action == 'build':
-        for p in cases.build(ROOT):
+        for p in cases.build(ROOT) + fab_v6.build(ROOT):
             print(p.relative_to(ROOT))
         return 0
     f = [x for h in ([args.hall] if args.hall else cases.PAGE) for x in cases.check(h, ROOT)]
@@ -669,8 +669,8 @@ def cmd_module(args):
         out.write_text(M.export_js(hall, commit=commit), encoding='utf-8')
         print(f'學習模組匯出：{out}（{out.stat().st_size} bytes，commit {commit}）')
     elif args.action == 'fab':
-        from . import fab_mods
-        for p in fab_mods.build(hall):
+        from . import fab_mods, fab_v6
+        for p in fab_mods.build(hall) + [p for p in fab_v6.build() if p.name == 'mods.data.js']:
             print(f'給 Fab 半導體館的學習模組：{p}（{p.stat().st_size} bytes）')
     elif args.action == 'balance':
         print(f'打散正解位置：{M.dumps(M.balance(hall))}')
@@ -679,8 +679,8 @@ def cmd_module(args):
 
 def cmd_fab(args):
     """Fab 半導體館讀的資料：九站、重考題、案子的題目（halls/<館>/fab/）和學習模組，一次匯出。"""
-    from . import fab_mods, fab_src
-    for p in fab_src.build(args.hall) + fab_mods.build(args.hall):
+    from . import fab_mods, fab_src, fab_v6
+    for p in fab_src.build(args.hall) + fab_mods.build(args.hall) + fab_v6.build():
         print(f'{p.relative_to(ROOT)}（{p.stat().st_size} bytes）')
     return 0
 
