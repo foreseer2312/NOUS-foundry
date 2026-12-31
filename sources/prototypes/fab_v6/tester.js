@@ -6,7 +6,9 @@ const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; }
 const ON = get(ONKEY, 0) === 1; if (ON) window.NOUS_SLOT = '.test';
 const q = s => document.querySelector(s), vis = e => e && !e.disabled && e.offsetParent && !e.closest('[inert]'), qa = s => [...document.querySelectorAll(s)].filter(vis), nap = ms => new Promise(f => setTimeout(f, ms));
 const type = (e, v) => { e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); };
-let T = get(LOGKEY, { seen: {}, notes: [] }); const keepT = () => put(LOGKEY, T), mark = (n, how) => { if (how === 'skip' && T.seen[n] === 'done') return; T.seen[n] = how; keepT(); };
+let T = get(LOGKEY, { seen: {}, notes: [] }); const keepT = () => put(LOGKEY, T), RANK = ['seen', 'skip', 'done'], mark = (n, how) => { if (RANK.indexOf(how) > RANK.indexOf(T.seen[n])) { T.seen[n] = how; keepT(); } };
+/* 中途離開的那一刻：回大廳、回案件本、過關、跳到別關。其他換頁都是走到底 */
+let out = 0; const leave = () => { out = Date.now(); };
 
 /* ── 做一步 ── 回傳 ok 做了、menu 這一頁要自己選、none 這一頁沒有對錯 */
 const range = (min, max, step) => Array.from({ length: Math.round((max - min) / step) + 1 }, (_, i) => +(min + i * step).toFixed(6));
@@ -25,6 +27,7 @@ function answer(X, bad) { const it = X.it, d = X.d || it.data || {}, A = X.A ?? 
   const ks = qa('[data-i]'), a = it.ans ?? 0; return (bad ? ks.find(b => +b.dataset.i !== a) || ks[0] : ks.find(b => +b.dataset.i === a) || ks[0])?.click(); }
 const press1 = s => { const e = qa(s)[0]; if (e) e.click(); return !!e; };
 function step(bad) {
+  const way = q('.ship:not(.out)'); if (way) { way.click(); return 'ok'; }
   if (q('.film')) return press1('.film #go') || press1('.film #next') || press1('.film #skip') ? 'ok' : 'none';
   const X = window.__q;
   if (bad) { if (X?.chip) { if (!X.chip.bad || q('#next')) return 'none'; press1('#re'); X.chip.bad(); return 'ok'; } if (X?.it && !X.forge && !X.tune && !q('#next') && !q('#lab input') && !q('#same')) { answer(X, 1); return 'ok'; } return 'none'; }
@@ -55,15 +58,17 @@ const stDone = k => { const s = sst(k); STN[k].lps.forEach(p => lpDone(p.id)); s
 const win = set => { for (let i = 0; i < 2; i++) { const v = stOf(set); if (!OPEN_ST.includes(v.st)) return; for (let j = v.step; j < 2; j++) NOUS_PROOF.answer(P, set, { ok: true, sec: 40, said: '測試', est: 60 }); if (stOf(set).st !== 'half') return; } };
 const allSets = () => [...CS.map(cset), ...Object.keys(LPS).map(stSet)];
 const chipMade = u => { const h = [0, 1, 2].find(i => CHIP.machine(u, i).ok), did = CHIP.USES[u].tc ? ['room', 'cold', 'hot'] : ['room']; return { u, h, p: [0, 1, 2].find(i => CHIP.pack(u, h, did, i).ok), d: now(), name: '測試晶片', like: 'pack' }; };
-function skipIt() { const n = S.node, [a, b] = n.split(':'); let to = 'bk';
+function skipIt() { const n = S.node, [a, b] = n.split(':'); let to = 'bk'; leave();
+  if (n === 'chip' && q('#nm8')) { mark(n, 'skip'); return window.__q.chip.ok(); }
   if (n === 'film') { S.sc['1-1'] = now(); to = '1-2'; } else if (SCENES[n]) { const ch = chapOf(n), L = ch ? CHAP[ch].s : []; sceneDone(n); to = isMore(n) || !ch ? 'home' : L[L.indexOf(n) + 1]; if (!to) { finish(ch); to = byeOf(ch) ? 'bye:' + ch : 'home'; } }
   else if (a === 'bye') to = 'home'; else if (a === 'lp') { lpDone(b); to = 'at:' + b; } else if (['st', 'rep', 'swall', 'rev'].includes(a)) { stDone(b); sst(b).rev = now(); to = 'map'; } else if (a === 'prf') win(/^case/.test(b) ? cset(+b.slice(4)) : stSet(b)); else if (a === 'mod') { const k = modLp(MODS[b]).k, s = sst(k); s.md = { ...s.md, [b]: now() }; to = 'mods:' + k; }
+  else if (n === 'chip' && q('.road')) to = 'free';
   else if (n === 'chip') { const u = S.chip?.u || 'fly', w = chipMade(u); if (S.chip && S.chip.i < 8) S.chip = { u, i: S.chip.i + 1, did: CHIP.USES[u].tc ? ['room', 'cold', 'hot'] : ['room'], miss: {}, h: S.chip.h ?? w.h, p: w.p, up: S.chip.i > 5 ? 1 : 0 }; else S.chip = S.chip || { u, i: 0, did: [], miss: {} }; to = 'chip'; }
   mark(n, 'skip'); save(); go(to); }
 
 /* ── 換一種玩家 ── 只動測試用的那份存檔 */
 const WHOS = [['new', '剛來的新人', '什麼都沒做過'], ['one', '解開第一案', '還沒拿證明'], ['main', '主線走完', '九件怪事還沒查'], ['all', '全部拿到', '證明、金色、晶片都有']];
-function be(w) { P.clear(); S = fresh(); S.sc = {}; if (w !== 'new') ['D1', 'D2', 'D3', 'D4'].forEach(chapDone); if (w === 'one') S.due.day = '2000-01-01';
+function be(w) { leave(); P.clear(); S = fresh(); S.sc = {}; if (w !== 'new') ['D1', 'D2', 'D3', 'D4'].forEach(chapDone); if (w === 'one') S.due.day = '2000-01-01';
   if (w === 'main' || w === 'all') { Object.keys(CHAP).filter(c => !S.fin[c]).forEach(chapDone); S.due = null; ['X-1', 'X-2', 'X-3', 'X-4'].forEach(sceneDone); }
   if (w === 'all') { SK.forEach(stDone); P.skip(1); allSets().forEach(win); P.skip(8); allSets().forEach(win); SK.forEach(k => { sst(k).rev = now(); }); S.chips = Object.keys(CHIP.USES).map(chipMade); S.dir = [{ d: now(), fun: ['動手做實驗'], go: ['pack'], why: '想知道更多', say: '', next: '去那一站，再查一件怪事', chip: { u: 'fly', name: '測試晶片', like: 'pack' } }]; }
   save(); go('hub'); }
@@ -73,7 +78,7 @@ const where = () => `${N[S.node]?.w || S.node}（${S.node}${S.node === 'chip' &&
 const jumps = () => [['大廳和展示廳', ['hub', 'free', 'hall', 'cab', 'home', 'map', 'about', 'id', 'dir', 'give', 'quiz']], ...Object.entries(CHAP).map(([k, c], i) => [i ? `故事，第 ${i} 次回來` : '故事，第一天', c.s.map(x => x === '1-1' ? 'film' : x)]), ['故事，加碼', ['2-2', 'X-1', 'X-2', 'X-3', 'X-4']], ...SK.map(k => [STN[k].name, ['st:' + k, ...STN[k].lps.map(p => 'lp:' + p.id), 'rep:' + k, 'swall:' + k, 'rev:' + k, ...FAB_MODS.mods.filter(m => modLp(m)?.k === k).map(m => 'mod:' + m.id)]]), ['證明', [...CS.map(n => 'prf:case' + n), ...Object.keys(LPS).map(id => 'prf:' + id)]], ['極限挑戰', FAB_PROOF.chal.map(c => 'chal:' + c.id)]];
 const nameOf = n => n.startsWith('lp:') || (n.startsWith('prf:') && LPS[n.slice(4)]) ? LPS[n.split(':')[1]].p.name : n.startsWith('prf:case') ? cset(+n.slice(8)).name : N[n]?.w || n;
 /* 跳過去以前，把前面該有的東西補好，免得進去是空的 */
-function jump(n, i) { const [a, b] = n.split(':'), ch = SCENES[n] && chapOf(n); if (ch) for (const c of Object.keys(CHAP)) { if (c === ch) { const L = CHAP[c].s; L.slice(0, L.indexOf(n)).forEach(sceneDone); break; } if (!S.fin[c]) chapDone(c); } if (ch) S.due = null; if (Object.values(PSC).includes(n)) P.skip(1); if (SCENES[n]?.held && !cheld(SCENES[n].held)) { P.skip(1); win(cset(SCENES[n].held)); }
+function jump(n, i) { leave(); const [a, b] = n.split(':'), ch = SCENES[n] && chapOf(n); if (ch) for (const c of Object.keys(CHAP)) { if (c === ch) { const L = CHAP[c].s; L.slice(0, L.indexOf(n)).forEach(sceneDone); break; } if (!S.fin[c]) chapDone(c); } if (ch) S.due = null; if (Object.values(PSC).includes(n)) P.skip(1); if (SCENES[n]?.held && !cheld(SCENES[n].held)) { P.skip(1); win(cset(SCENES[n].held)); }
   if (a === 'mod') lpDone(MODS[b].lp); if (a === 'rev') { const s = sst(b); s.b = s.b ?? 0; } if (['rep', 'swall'].includes(a)) sst(b).in = 1;
   if (a === 'prf') { const set = /^case/.test(b) ? cset(+b.slice(4)) : stSet(b); if (stOf(set).st === 'locked' || stOf(set).st === 'wait') { if (/^case/.test(b)) Object.keys(CHAP).slice(0, +b.slice(4) * 3).forEach(c => { if (!S.fin[c]) chapDone(c); }); else lpDone(b); P.skip(1); } }
   if (a === 'chal') { allSets().forEach(set => { const l = set.slots.map(s => s.lp); l.forEach(x => { if (!P.led.some(e => e.lp === x && e.kind === 'teach')) P.rec({ lp: x, kind: 'teach' }); }); }); P.skip(1); allSets().forEach(win); P.skip(1); Object.keys(CHAP).forEach(c => { S.fin[c] = S.fin[c] || now(); }); }
@@ -99,7 +104,8 @@ const said = { none: '這一頁沒有對錯', menu: '這一頁要自己選', bus
 addEventListener('load', () => {
   if (!ON) { document.body.insertAdjacentHTML('beforeend', '<button type="button" id="ton" hidden>測試模式</button>'); q('#ton').onclick = () => flip(1); setInterval(() => { q('#ton').hidden = !['hub', 'free', 'hall'].includes(S.node); }, 300); return; }
   document.body.classList.add('testing'); document.body.insertAdjacentHTML('beforeend', '<dialog id="tdlg" aria-label="測試模式"></dialog><div id="tbar"><p id="tnow"></p><button type="button" data-a="ok">做對</button><button type="button" data-a="bad">做錯</button><button type="button" data-a="run">快轉</button><button type="button" data-a="skip">過關</button><button type="button" data-a="more">更多</button></div>'); td = q('#tdlg');
-  let last = ''; setInterval(() => { q('#tnow').textContent = '測試中：' + where(); if (S.node !== last) { if (last && !T.seen[last]) mark(last, 'seen'); last = S.node; } }, 300);
+  let last = ''; setInterval(() => { q('#tnow').textContent = '測試中：' + where(); if (S.node !== last) { if (last) mark(last, S.node === 'off' || Date.now() - out < 900 ? 'seen' : 'done'); last = S.node; } }, 300);
+  document.addEventListener('click', e => { if (e.target.closest?.('#b-hub,#b-log,#rt,[data-g="bk"]')) leave(); }, true);
   const A = { ok: () => { const r = step(); if (said[r]) toast(said[r]); }, bad: () => { const r = step(1); if (said[r]) toast(said[r]); }, run: async () => { const r = await run(); toast(said[r] || '快轉好了'); }, skip: skipIt, more };
   document.querySelectorAll('#tbar button').forEach(b => { b.onclick = () => A[b.dataset.a](); });
 });

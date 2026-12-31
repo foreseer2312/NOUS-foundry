@@ -38,3 +38,4 @@ test('推薦的路：先照自己喜歡的那一道，再照這顆晶片最需�
   assert.deepEqual(C.road('fly', 'pack').map(x => x.k), ['pack', 'test']); assert.deepEqual(C.road('fly', 'expo').map(x => x.k), ['litho', 'pack']); assert.deepEqual(C.road('robot', 'pack').map(x => x.k), ['pack', 'digital']);
   for (const u of U) for (const s of ids) { const r = C.road(u, s); assert.equal(r.length, 2); assert.notEqual(r[0].k, r[1].k); r.forEach(x => assert.ok(x.why)); }
 });
+test('曝光那句話，三種機台都要說得通：EUV 的光罩是反射的，光不會穿過去', () => { assert.doesNotMatch(C.STEPS.find(s => s.id === 'expo').what, /穿過/); });

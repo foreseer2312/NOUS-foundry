@@ -4,7 +4,7 @@ const N = {};
 /* 大廳和各個清單頁。離開小頁面按「回去」，就回到最近的一個 */
 const PLACES = ['hub', 'free', 'hall', 'cab', 'map', 'home', 'chip'], QUIET = ['hub', 'free', 'hall', 'cab', 'chip'];
 const go = async n => { if (n === 'bk') n = S.bk || 'hub'; if (PLACES.includes(n)) S.bk = n; run++; S.node = n; S.day = now(); if (n !== 'film' && !S.days.includes(now())) { S.days.push(now()); log({ ev: 'visit', n: S.days.length, gap: Math.round((new Date(now()) - new Date(S.days[0])) / 864e5) }); }
-  log({ ev: 'enter' }); Snd.node(n); $('#bar').hidden = n === 'film'; $('#b-hub').hidden = n === 'hub'; $('#b-log').hidden = QUIET.includes(n); $('.film')?.remove(); $('#where').textContent = N[n].w; if (dlg.open) dlg.close(); scrollTo(0, 0); await N[n].f(); };
+  log({ ev: 'enter' }); Snd.node(n); $('#bar').hidden = n === 'film'; $('#b-hub').hidden = n === 'hub'; $('#b-log').hidden = QUIET.includes(n); $('.film')?.remove(); $('.ship')?.remove(); $('#where').textContent = N[n].w; if (dlg.open) dlg.close(); scrollTo(0, 0); await N[n].f(); };
 const chapOf = id => Object.keys(CHAP).find(k => CHAP[k].s.includes(id)), isMore = id => MORE[id] && !(id === '2-2' && S.sc['2-1']);
 const dueOut = () => S.due && S.due.day < now(), dueAt = () => CHAP[S.due.ch].s[0];
 const betSay = x => x.o[x.by[1][S.bet[x.by[0]]]] || [];   // 對照先前的猜測說話

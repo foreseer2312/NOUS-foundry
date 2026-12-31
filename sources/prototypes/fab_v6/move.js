@@ -13,9 +13,10 @@ const wheel = (el, from, turned, pick) => {
   const tick = t => { if (!el.isConnected) return; const dt = Math.min(.05, (t - last) / 1000 || .016); last = t; if (!drag) at += (to - at) * (1 - Math.exp(-dt * 9)); const still = !drag && Math.abs(to - at) < .002; if (still) at = to; draw(); el.dataset.still = still ? '1' : ''; raf = still ? 0 : requestAnimationFrame(tick); };
   const roll = () => { if (CALM.matches && !drag) { at = to; draw(); el.dataset.still = '1'; return; } el.dataset.still = ''; if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
   const turn = d => { to = Math.round(to) + d; roll(); };
-  el.onpointerdown = e => { drag = { y: e.clientY, at, t: e.timeStamp, far: 0 }; };
+  /* 手指或滑鼠可能在轉盤外面放開，所以在整個視窗聽 */
+  const up = e => { removeEventListener('pointerup', up); removeEventListener('pointercancel', up); if (!drag) return; const d = drag, y = d.y - e.clientY, quick = e.timeStamp - d.t < 350 && Math.abs(y) > 24; drag = null; if (!d.far && Math.abs(y) < 9) return; rolled = Date.now(); const m = at - d.at; to = Math.round(d.at) + (quick || (Math.abs(m) > .16 && Math.abs(m) < 1) ? Math.sign(y) : Math.round(m)); roll(); };
+  el.onpointerdown = e => { drag = { y: e.clientY, at, t: e.timeStamp, far: 0 }; addEventListener('pointerup', up); addEventListener('pointercancel', up); };
   el.onpointermove = e => { if (!drag || !e.buttons) return; const y = drag.y - e.clientY; if (!drag.far && Math.abs(y) < 9) return; if (!drag.far) { drag.far = 1; el.setPointerCapture(e.pointerId); } at = drag.at + y / (el.clientHeight * .55); roll(); };
-  el.onpointerup = el.onpointercancel = e => { if (!drag) return; const d = drag, y = d.y - e.clientY, quick = d.far && e.timeStamp - d.t < 350 && Math.abs(y) > 24; drag = null; if (!d.far) return; rolled = Date.now(); const m = at - d.at; to = Math.round(d.at) + (quick || (Math.abs(m) > .16 && Math.abs(m) < 1) ? Math.sign(y) : Math.round(m)); roll(); };
   let wAt = 0; el.addEventListener('wheel', e => { e.preventDefault(); if (Math.abs(e.deltaY) < 8 || Date.now() - wAt < 320) return; wAt = Date.now(); turn(Math.sign(e.deltaY)); }, { passive: false });
   const keys = e => { if (!el.isConnected) return removeEventListener('keydown', keys); if ($('dialog[open]')) return; const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); turn(d); } }; addEventListener('keydown', keys);
   $('#wu').onclick = () => turn(-1); $('#wd').onclick = () => turn(1);
@@ -25,9 +26,9 @@ const wheel = (el, from, turned, pick) => {
   new ResizeObserver(() => el.isConnected && draw()).observe(el); draw(); roll();
 };
 
-/* 送晶圓：天車吊著晶圓盒，從這一站滑到下一站。約一秒，點一下就到 */
+/* 送晶圓：天車吊著晶圓盒，從這一站滑到下一站。約一秒，點一下就到。正在送的時候再按不算，換頁時由 go() 收掉 */
 const FOUP = () => ARTS.foup.own ? `<img src="${ARTS.foup.img}" alt="">` : '<svg viewBox="0 0 90 90" aria-hidden="true"><path d="M33 8h24v9H33Z" fill="#5c6776"/><rect x="8" y="16" width="74" height="66" rx="8" fill="#e6c48acc" stroke="#22303f" stroke-width="3"/><g stroke="#5f7fb0" stroke-width="3">' + [30, 39, 48, 57, 66].map(y => `<path d="M18 ${y}h54"/>`).join('') + '</g><path d="M14 22v54" stroke="#fff" stroke-width="3" opacity=".7"/></svg>';
-const ship = (name, done) => { if (CALM.matches) return done(); const id = run, el = document.createElement('button'); el.type = 'button'; el.className = 'ship'; el.setAttribute('aria-label', `送往${name}，點一下跳過`);
+const ship = (name, done) => { if (CALM.matches) return done(); if ($('.ship:not(.out)')) return; const id = run, el = document.createElement('button'); el.type = 'button'; el.className = 'ship'; el.setAttribute('aria-label', `送往${name}，點一下跳過`);
   el.innerHTML = `${ARTS.ship.clip ? `<video src="${ARTS.ship.clip}" muted autoplay playsinline></video>` : ''}<span class="bays">${still('in_real')}</span><span class="rail"></span><span class="car"><span class="hoist"></span>${FOUP()}</span><span class="sgn">送往 <b>${name}</b></span>`;
   let over = 0; const end = () => { if (over) return; over = 1; el.classList.add('out'); setTimeout(() => el.remove(), 240); if (id === run) done(); }; el.onclick = end; document.body.append(el); Snd.play('blow'); setTimeout(end, 1250); };
 

@@ -94,3 +94,11 @@ def test_new_pictures_go_in_by_code(tmp_path):
         i = Image.open(page / s[c]['file'])
         assert abs(i.width / i.height - s[c]['w'] / s[c]['h']) < .01
     assert f"{s['N1']['file']}" in (page / 'art.data.js').read_text(encoding='utf-8')
+
+
+def test_picture_list_says_how_files_get_in():
+    """只把檔案丟進資料夾，遊戲不會換圖；清單要講清楚一定要跑那一行"""
+    from foundry import art_v6
+    t = art_v6.md()
+    assert '遊戲就會換上新的' not in t
+    assert '只把檔案丟進資料夾，遊戲不會換' in t
