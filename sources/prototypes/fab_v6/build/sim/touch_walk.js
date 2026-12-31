@@ -47,7 +47,7 @@ const PAGE = () => {
     if (/^bench:/.test(S.node)) return tap(A('[data-g^="try:"]')[P.i % 2], '操作台：選實驗');
     if (/^try:/.test(S.node)) { const e = A('input[data-k]')[0], n = q('.vs') ? A('.vs th').length : 0; if (n >= 3) return { act: 'end' }; if (memo.tr !== n || memo.tc > 2) { memo.tr = n; memo.tc = 0; return { act: 'slide', el: e, sl: e, to: .2 + Math.random() * .6, note: '操作台：拉滑桿', id: 'try' }; } memo.tc = (memo.tc || 0) + 1; return tap(q('#rec'), '操作台：記下這一組'); }
     const solo = /^one:/.test(S.node); if (solo && q('#ob')) { memo.one = 1; return tap(q('#ob'), '操作台：換一道'); }
-    if ((S.node === 'chip' || solo) && !q('dialog[open]')) { const c = solo ? { i: CSTEP.findIndex(x => 'one:' + x.id === S.node), miss: memo.sm = memo.sm || {} } : S.chip, n = c && c.i;
+    if ((S.node === 'chip' || solo) && !q('dialog[open]')) { const c = solo ? { i: CSTEP.findIndex(x => 'one:' + x.id === S.node), miss: memo.sm = memo.sm || {} } : S.chip, n = c && c.i; if (solo) { const h = q('.fb.hint'), id = CSTEP[n].id; if (h && memo.sh !== h) { memo.sh = h; c.miss[id] = (c.miss[id] || 0) + 1; } }   // 單獨玩的錯誤次數不存檔，看畫面上的提示算
       if (q('[data-g="design"]')) return ph === 'design' ? tap(q('[data-g="design"]'), '換我設計') : tap(q('[data-g="make"]'), '再做一顆');
       if (q('.uses')) return tap(q(`[data-u]:nth-child(${P.i % 5 + 1})`), '選用途');
       if (q('.road')) return { act: 'end' };
