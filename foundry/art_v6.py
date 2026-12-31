@@ -74,6 +74,31 @@ python -m foundry.art_v6 放圖的資料夾
 看懂就回「好」。
 ```
 '''
+REDO = '''# 掌上晶圓廠 V6：要重生的圖和影片（給 Gemini）
+
+這裡只有剪接修不好、要重新生成的。遊戲裡已經先剪掉演錯的地方，換上新的之前都能正常玩。
+
+## 怎麼用
+
+1. 開一個新對話，先貼開場白。
+2. 一次貼一個灰框，附上寫的那張圖。影片拿附圖當第一格。
+3. 同一格可以生兩三次，照「生好先看」挑一個。整段都要對，中間錯一秒也不行。
+4. 檔名開頭寫編號就好，例如 `V12.mp4`、`N21.png`。下載原始大小。
+5. 直接傳給 Claude，說「換上重生的」。
+
+### 開場白
+
+```text
+你是半導體設備教學片的水彩動畫師。我會一次給你一張圖和一段動作。附圖就是第一格，畫風、角度、零件的數量和位置都要和附圖一樣。
+動作只能照我寫的做，一次只有一樣東西在動。沒寫到的零件全部不動、不變形、不增加、不消失。整段是一個鏡頭，不切換、不推近。
+我會說明哪些東西從頭到尾不能變，這比動作好不好看更重要。
+看懂就回「好」。
+```
+
+## 放進遊戲時（給 Claude 看）
+
+新影片放進去以前，先抽畫面看過，再把 `art.yaml` 那一格的 `cut` 照新影片重新訂，刪掉 `redo`。現在的 `cut` 是替舊影片剪的，直接套會剪錯。
+'''
 ROUND = {1: '第一輪：入口和五種用途', 2: '第二輪：我的晶片的每一道', 3: '第三輪：設備介紹'}
 
 
@@ -97,6 +122,23 @@ def data_js(root: Path = ROOT) -> str:
     return '/* 由 art.yaml 產生（python -m foundry.art_v6），不要手改 */\nconst ARTS = ' + json.dumps(out, ensure_ascii=False, indent=1) + ';\n'
 
 
+def block(s: dict) -> str:
+    """一格的說明和可以整段複製的提示詞"""
+    kind = '段影片' if s['code'][0] == 'V' else '張場景圖'
+    body = f"請生成一{kind}，{ratio(s)}。\n" + (f"場景：{s['zone']}\n" if s['zone'] else '') + ('動作：' if s['code'][0] == 'V' else '畫面：') + s['prompt'] + '\n' + (move(s) if s['code'][0] == 'V' else CUT if s['w'] == s['h'] else STYLE)
+    why = f"- **現在哪裡不對**：{s['redo']['why']}\n" if s.get('redo') else ''
+    return f"### {s['code']}　{s['name']}\n\n{why}- **放在哪裡**：{s['where'].rstrip('。')}\n- **檔名**：`{s['file']}`\n- **附圖**：{s['attach']}\n\n```text\n{body}\n```\n\n生好先看：{s['check']}\n"
+
+
+def redo_md(root: Path = ROOT) -> str:
+    """只列要重生的，照要緊的程度排"""
+    ss = [s for s in slots(root) if s.get('redo')]
+    out = [REDO]
+    for n, title in ((1, '一、先重生：內容不對，或看不出在做什麼'), (2, '二、有空再換：現在看得過去')):
+        out += [f'---\n\n## {title}\n'] + [block(s) for s in ss if s['redo']['prio'] == n]
+    return '\n'.join(out)
+
+
 def md(root: Path = ROOT) -> str:
     ss = slots(root)
     pic, mov = [s for s in ss if s['code'][0] == 'N'], [s for s in ss if s['code'][0] == 'V']
@@ -110,15 +152,14 @@ def md(root: Path = ROOT) -> str:
             if g:
                 out.append(f'**{ROUND[p]}**\n')
             for s in g:
-                kind = '段影片' if s['code'][0] == 'V' else '張場景圖'
-                body = f"請生成一{kind}，{ratio(s)}。\n" + (f"場景：{s['zone']}\n" if s['zone'] else '') + ('動作：' if s['code'][0] == 'V' else '畫面：') + s['prompt'] + '\n' + (move(s) if s['code'][0] == 'V' else CUT if s['w'] == s['h'] else STYLE)
-                out.append(f"### {s['code']}　{s['name']}\n\n- **放在哪裡**：{s['where'].rstrip('。')}\n- **檔名**：`{s['file']}`\n- **附圖**：{s['attach']}\n\n```text\n{body}\n```\n\n生好先看：{s['check']}\n")
+                out.append(block(s))
     return '\n'.join(out)
 
 
 def build(root: Path = ROOT) -> None:
     (root / PAGE / 'art.data.js').write_text(data_js(root), encoding='utf-8')
     (root / PAGE / 'assets-gemini-v6.md').write_text(md(root), encoding='utf-8')
+    (root / PAGE / 'assets-gemini-v6-fix.md').write_text(redo_md(root), encoding='utf-8')
 
 
 def cutout(im):
@@ -148,11 +189,17 @@ def put(root: Path, src: Path) -> tuple[list[str], list[str]]:
             continue
         to = root / PAGE / s['file']
         if film:
-            c = s.get('cut')   # 只留看得到的那一段：從哪一秒到哪一秒、加快幾倍、要不要倒著接回來
+            c = s.get('cut')   # 只留看得到的那一段：從哪一秒到哪一秒、加快幾倍、要不要倒著接回來、尾巴疊回開頭幾秒、哪一塊要糊掉
             cut = f"trim={c['from']}:{c['to']},setpts=(PTS-STARTPTS)/{c.get('speed', 1)}," if c else ''
             if c and c.get('back'):
                 cut += 'split[a][b];[b]reverse[r];[a][r]concat,'
+            if c and c.get('fade'):
+                d = c['fade']
+                cut += f"fps=24,split[a][b];[a]trim=start={d},setpts=PTS-STARTPTS[m];[b]trim=end={d},setpts=PTS-STARTPTS[h];[m][h]xfade=duration={d}:offset={c['to'] - c['from'] - 2 * d:.3f},"
             size = f"{cut}scale={s['w']}:{s['h']}:force_original_aspect_ratio=increase,crop={s['w']}:{s['h']},fps=24"
+            if c and c.get('blur'):
+                x, y, w, h = c['blur']
+                size += f',split[p][q];[q]crop={w}:{h}:{x}:{y},gblur=sigma=2.5[t];[p][t]overlay={x}:{y}'
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(f), '-an', '-vf', size, '-c:v', 'libx264', '-crf', '28', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(to)], check=True)
         else:
             im = Image.open(f)

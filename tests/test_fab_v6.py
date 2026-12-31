@@ -128,9 +128,9 @@ def test_films_play_at_24_frames_a_second(tmp_path):
     (root / art_v6.PAGE / 'film').mkdir(parents=True)
     src.mkdir()
     (root / art_v6.PAGE / 'art.yaml').write_text((V6 / 'art.yaml').read_text(encoding='utf-8'), encoding='utf-8')
-    subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc=s=90x160:r=1000:d=0.5', str(src / 'V1.mp4')], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc=s=160x90:r=1000:d=0.5', str(src / 'V4.mp4')], check=True)
     art_v6.put(root, src)
-    for f in (root / art_v6.PAGE / 'film/hub_story.mp4', V6 / 'film/hub_story.mp4', V6 / 'film/hub_explore.mp4'):
+    for f in (root / art_v6.PAGE / 'film/use_fly.mp4', V6 / 'film/hub_story.mp4', V6 / 'film/hub_explore.mp4'):
         r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=r_frame_rate', '-of', 'csv=p=0', str(f)], capture_output=True, text=True, check=True)
         assert r.stdout.strip() == '24/1', f
 
@@ -148,15 +148,26 @@ def test_films_are_cut_to_the_part_the_player_sees(tmp_path):
     (root / art_v6.PAGE / 'art.yaml').write_text((V6 / 'art.yaml').read_text(encoding='utf-8'), encoding='utf-8')
     cuts = {s['code']: s for s in art_v6.slots(ROOT) if s.get('cut')}
     assert {'V9', 'V11', 'V12', 'V15'} <= set(cuts)
-    for code in ('V9', 'V15'):   # 一段加快，一段來回播
+    for code in ('V1', 'V7', 'V9', 'V15'):   # 接回開頭、糊掉假字、加快、來回播
         subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc=s=160x90:r=24:d=8', str(src / f'{code}.mp4')], check=True)
     art_v6.put(root, src)
     for code, s in cuts.items():
         c = s['cut']
-        want = (c['to'] - c['from']) / c.get('speed', 1) * (2 if c.get('back') else 1)
+        want = (c['to'] - c['from']) / c.get('speed', 1) * (2 if c.get('back') else 1) - c.get('fade', 0)
         assert abs(seconds(V6 / s['file']) - want) < .12, code
-        if code in ('V9', 'V15'):
+        if code in ('V1', 'V7', 'V9', 'V15'):
             assert abs(seconds(root / art_v6.PAGE / s['file']) - want) < .12, code
+
+
+def test_front_page_films_loop_without_a_jump():
+    """首頁三段一直重播，最後一格要接得回第一格；也不能停在頭燈把臉洗白的那一刻"""
+    from foundry import art_v6
+    for k in ('hub_story', 'hub_explore', 'hub_hall'):
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(V6 / f'film/{k}.mp4'), '-vf', 'scale=144:256,format=gray', '-f', 'rawvideo', '-'], capture_output=True, check=True).stdout
+        n = 144 * 256
+        gap = sum(abs(x - y) for x, y in zip(raw[:n], raw[-n:])) / n
+        assert gap < 2, f'{k} 接點跳了 {gap:.2f}'
+    assert next(s for s in art_v6.slots(ROOT) if s['code'] == 'V1').get('cut', {}).get('to', 9) <= 7, '7 秒以後臉會被洗白'
 
 
 def test_players_always_see_the_full_product_name():
@@ -168,6 +179,18 @@ def test_players_always_see_the_full_product_name():
             before = f.read_text(encoding='utf-8')[:m.start()]
             assert re.search(r'NOUS Fab(</span>)?$', before), f'{f.name}：…{before[-30:]}掌上晶圓廠'
     assert seen >= 10
+
+
+def test_redo_list_has_everything_needed_to_make_them_again():
+    """要重生的整理成一份：哪裡錯、附哪張圖、整段提示詞"""
+    from foundry import art_v6
+    t = art_v6.redo_md()
+    assert (V6 / 'assets-gemini-v6-fix.md').read_text(encoding='utf-8') == t
+    redo = [s for s in art_v6.slots(ROOT) if s.get('redo')]
+    assert {'V12', 'V15', 'V16'} <= {s['code'] for s in redo}
+    for s in redo:
+        assert f"{s['code']}　" in t and s['redo']['why'] in t and s['prompt'] in t and s['prompt'] in art_v6.md()
+    assert '開場白' in t
 
 
 def test_picture_list_says_how_files_get_in():
