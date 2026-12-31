@@ -148,7 +148,7 @@ def put(root: Path, src: Path) -> tuple[list[str], list[str]]:
             continue
         to = root / PAGE / s['file']
         if film:
-            size = f"scale={s['w']}:{s['h']}:force_original_aspect_ratio=increase,crop={s['w']}:{s['h']}"
+            size = f"scale={s['w']}:{s['h']}:force_original_aspect_ratio=increase,crop={s['w']}:{s['h']},fps=24"
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(f), '-an', '-vf', size, '-c:v', 'libx264', '-crf', '28', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(to)], check=True)
         else:
             im = Image.open(f)

@@ -120,6 +120,21 @@ def test_single_objects_lose_their_white_background(tmp_path):
         assert max(box[2] - box[0], box[3] - box[1]) > .93 * w, f
 
 
+@pytest.mark.skipif(not (shutil.which('ffmpeg') and shutil.which('ffprobe')), reason='沒有 ffmpeg')
+def test_films_play_at_24_frames_a_second(tmp_path):
+    """生成的影片會標成每秒 1000 格；照著轉，手機要多解碼四十倍的畫面"""
+    from foundry import art_v6
+    root, src = tmp_path / 'r', tmp_path / 'in'
+    (root / art_v6.PAGE / 'film').mkdir(parents=True)
+    src.mkdir()
+    (root / art_v6.PAGE / 'art.yaml').write_text((V6 / 'art.yaml').read_text(encoding='utf-8'), encoding='utf-8')
+    subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc=s=90x160:r=1000:d=0.5', str(src / 'V1.mp4')], check=True)
+    art_v6.put(root, src)
+    for f in (root / art_v6.PAGE / 'film/hub_story.mp4', V6 / 'film/hub_story.mp4', V6 / 'film/hub_explore.mp4'):
+        r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=r_frame_rate', '-of', 'csv=p=0', str(f)], capture_output=True, text=True, check=True)
+        assert r.stdout.strip() == '24/1', f
+
+
 def test_picture_list_says_how_files_get_in():
     """只把檔案丟進資料夾，遊戲不會換圖；清單要講清楚一定要跑那一行"""
     from foundry import art_v6
