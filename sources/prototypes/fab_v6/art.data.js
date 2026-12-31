@@ -12,7 +12,7 @@ const ARTS = {
  },
  "hub_hall": {
   "img": "img/hub_hall.webp",
-  "clip": "",
+  "clip": "film/hub_hall.mp4",
   "own": 1
  },
  "in_chip": {
@@ -42,67 +42,67 @@ const ARTS = {
  },
  "use_fly": {
   "img": "img/use_fly.webp",
-  "clip": "",
+  "clip": "film/use_fly.mp4",
   "own": 1
  },
  "use_robot": {
   "img": "img/use_robot.webp",
-  "clip": "",
+  "clip": "film/use_robot.mp4",
   "own": 1
  },
  "use_moon": {
   "img": "img/use_moon.webp",
-  "clip": "",
+  "clip": "film/use_moon.mp4",
   "own": 1
  },
  "use_brain": {
   "img": "img/use_brain.webp",
-  "clip": "",
+  "clip": "film/use_brain.mp4",
   "own": 1
  },
  "use_plant": {
   "img": "img/use_plant.webp",
-  "clip": "",
+  "clip": "film/use_plant.mp4",
   "own": 1
  },
  "p_film": {
   "img": "img/p_film.webp",
-  "clip": "",
+  "clip": "film/p_film.mp4",
   "own": 1
  },
  "p_coat": {
   "img": "img/p_coat.webp",
-  "clip": "",
+  "clip": "film/p_coat.mp4",
   "own": 1
  },
  "p_expo": {
   "img": "img/p_expo.webp",
-  "clip": "",
+  "clip": "film/p_expo.mp4",
   "own": 1
  },
  "p_dev": {
   "img": "img/p_dev.webp",
-  "clip": "",
+  "clip": "film/p_dev.mp4",
   "own": 1
  },
  "p_etch": {
   "img": "img/p_etch.webp",
-  "clip": "",
+  "clip": "film/p_etch.mp4",
   "own": 1
  },
  "p_clean": {
   "img": "img/p_clean.webp",
-  "clip": "",
+  "clip": "film/p_clean.mp4",
   "own": 1
  },
  "p_test": {
   "img": "img/p_test.webp",
-  "clip": "",
+  "clip": "film/p_test.mp4",
   "own": 1
  },
  "p_pack": {
   "img": "img/p_pack.webp",
-  "clip": "",
+  "clip": "film/p_pack.mp4",
   "own": 1
  },
  "m_dry": {
@@ -187,7 +187,7 @@ const ARTS = {
  },
  "ship": {
   "img": "",
-  "clip": "",
+  "clip": "film/ship.mp4",
   "own": 0
  }
 };
