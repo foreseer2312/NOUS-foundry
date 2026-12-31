@@ -160,14 +160,14 @@ def test_films_are_cut_to_the_part_the_player_sees(tmp_path):
 
 
 def test_front_page_films_loop_without_a_jump():
-    """首頁三段一直重播，最後一格要接得回第一格；也不能停在頭燈把臉洗白的那一刻"""
+    """首頁三段一直重播，最後一格要接得回第一格；也不能播到頭燈鏡片變白的那一段"""
     from foundry import art_v6
     for k in ('hub_story', 'hub_explore', 'hub_hall'):
         raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(V6 / f'film/{k}.mp4'), '-vf', 'scale=144:256,format=gray', '-f', 'rawvideo', '-'], capture_output=True, check=True).stdout
         n = 144 * 256
         gap = sum(abs(x - y) for x, y in zip(raw[:n], raw[-n:])) / n
         assert gap < 2, f'{k} 接點跳了 {gap:.2f}'
-    assert next(s for s in art_v6.slots(ROOT) if s['code'] == 'V1').get('cut', {}).get('to', 9) <= 4.2, '頭燈轉過來就把臉照白，只有 1.7 到 4.2 秒是乾淨的'
+    assert next(s for s in art_v6.slots(ROOT) if s['code'] == 'V1').get('cut', {}).get('from', 0) >= 5, '頭轉過去那段（2.4 到 4.8 秒）頭燈鏡片變白，只播 5.2 秒以後轉回正面的那段'
 
 
 def test_players_always_see_the_full_product_name():
