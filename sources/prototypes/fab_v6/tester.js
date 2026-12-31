@@ -37,6 +37,7 @@ function step(bad) {
   if (X?.tune) { const g = qa('[data-g]'); if (g.length) g[X.it.knobs[qa('.turn').length].ans].click(); else qa('[data-t$="-1"][aria-pressed="false"]').forEach(b => b.isConnected && b.click()); return 'ok'; }
   if (X?.forge) { solveForge(X.it); return 'ok'; }
   if (X?.lab) { const d = solveLab(X.lab); if (!d) { qa('#go')[0]?.click(); press1('#sk'); return 'ok'; } Object.keys(X.lab.vars).forEach(k => type(q(`[data-k="${k}"]`), d[k])); q('#go').click(); return 'ok'; }
+  if (q('#slant input')) { type(q('#slant input'), q('#slant input').min); return 'ok'; }
   if (X?.bench) { if (q('#lb').hidden) qa('[data-i]').find(b => +b.dataset.i === X.bench.ans).click(); else solveBench(X.bench); return 'ok'; }
   if (X?.it) { const r = qa('#lab input')[0], s = qa('#same')[0]; if (s) s.click(); else if (r && !qa('.reply [data-i]').length) type(r, r.min); else answer(X); return 'ok'; }
   if (q('.mclue')) { qa('[data-i]').forEach(b => b.click()); return 'ok'; }

@@ -42,7 +42,8 @@ const yes = (say, x) => ({ ok: true, say, hints: [], ...x }), no = (say, hints, 
 /* ── 1 到 6：跑完一層 ── */
 const film = t => t < 90 ? no('膜太薄。等一下一挖就破。', ['像油漆只刷了半層，底色還看得到。', '不用重來，再噴一點就好。', '噴到 90 到 110 之間，再放開。']) : t > 110 ? no('膜太厚。等一下挖不到底。', ['像蛋糕奶油塗太厚，刀子切不到盤子。', '早一點放開。', '數字到 90 到 110 之間，就放開。'], { redo: 1 }) : yes('厚度剛好，整片都鋪滿了。');
 const thick = rpm => 100 * Math.sqrt(3000 / rpm);
-const coat = (drop, rpm) => { const t = thick(rpm); return !drop ? no('轉了一圈，上面什麼都沒有。', ['盤子上還沒放東西。', '先滴，再轉。', '按「滴光阻」，再按「轉」。'], { redo: 1 }) : t > 112 ? no('光阻太厚，光照不到底。', ['像轉盤上的水，轉太慢就甩不開。', '轉快一點，會變薄。', '轉速調到 3000 左右。'], { redo: 1 }) : t < 88 ? no('光阻太薄，蝕刻時撐不住。', ['像轉盤上的水，轉太快就甩光了。', '轉慢一點，會變厚。', '轉速調到 3000 左右。'], { redo: 1 }) : yes('薄薄一層，整片一樣厚。'); };
+const RPM = [2400, 3800];   // 滑桿上綠色的範圍，厚度約 88 到 112
+const coat = rpm => { const t = thick(rpm); return t > 112 ? no('光阻太厚，光照不到底。', ['像轉盤上的水，轉太慢就甩不開。', '轉快一點，會變薄。', '轉速調到綠色那一段，3000 左右。'], { redo: 1 }) : t < 88 ? no('光阻太薄，蝕刻時撐不住。', ['像轉盤上的水，轉太快就甩光了。', '轉慢一點，會變厚。', '轉速調到綠色那一段，3000 左右。'], { redo: 1 }) : yes('薄薄一層，整片一樣厚。'); };
 const all = (u, h, p, t) => { const U = USES[u], x = { ...U.x, hp: HP[h], pkg: p, test: t }, r = sim(x, U.Ta); return { x, r, make: r.A <= 858 && r.fmax >= x.f && (p > 0 || r.L <= 11.7), fit: U.ok(x, r) }; };
 const works = (u, h, p, t) => { const a = all(u, h, p, t); return a.make && a.fit; };
 const can = (u, h) => [0, 1, 2].some(p => [1, 2].some(t => works(u, h, p, t)));
@@ -52,7 +53,11 @@ const machine = (u, h) => { if (can(u, h)) return yes(`${MACH[h]}，印得出來
   if (r.fmax < x.f && u !== 'brain') return no('線太粗，電晶體跟不上這個速度。', [S.any, '線越細，電晶體開關越快。', last]);
   if (r.P > .07 && u === 'brain') return no('線太粗，用電太多，晶片會變熱。', [S.any, '線越細，每次開關越省電。', last]);
   return no('印得出來，可是分到的錢太貴了。', [S.cost || S.any, '最先進的機台，光罩也最貴。', last]); };
-const align = (dx, dy) => Math.hypot(dx, dy) <= 5 ? yes('對準了，圖案印上去了。') : no('沒對準。線會接到旁邊那一條。<br>光阻幫你洗掉重塗了，再推一次。', ['像拼圖差了一格，看起來有放，其實沒接上。', '看十字，讓兩個疊在一起。', '用方向鍵慢慢推，推到差 5 以內。']);
+/* 這顆最細的線要到幾奈米：能用的機台裡，線最粗的那一台 */
+const fine = u => Math.round(HP[[0, 1, 2].find(h => can(u, h))]);
+/* 差幾奈米。畫面和判斷用同一個整數 */
+const gap = (dx, dy) => Math.round(Math.hypot(dx, dy));
+const align = (dx, dy) => gap(dx, dy) <= 5 ? yes('對準了，圖案印上去了。') : no('沒對準。線會接到旁邊那一條。<br>光阻幫你洗掉重塗了，再推一次。', ['像拼圖差了一格，看起來有放，其實沒接上。', '看十字，讓兩個疊在一起。', '用方向鍵慢慢推，推到差 5 以內。']);
 const dev = s => s < 45 ? no('太早停。底下還有光阻沒洗掉。', ['像洗碗洗到一半，碗底還黏黏的。', '不用重來，接著洗就好。', '洗到 45 到 75 秒之間，再喊停。']) : s > 75 ? no('洗太久。線變得很細，一乾就容易倒。', ['像沙堡被海浪沖太久。', '早一點喊停。這一道還能重來。', '45 到 75 秒之間，就喊停。'], { redo: 1 }) : yes('圖案出來了，邊緣很清楚。');
 const etch = (way, d) => way === 'wet' ? no('藥水往旁邊也吃，線斷了。', ['像水滲進沙子，會往四面八方跑。', '要一個只往下挖的方法。', '改用電漿。'], { redo: 1 }) : d < 100 ? no('沒挖到底，線和線還黏在一起。', ['像餅乾模沒壓到底，拿起來還連著。', '膜的厚度是 100，再挖深一點。', '深度調到 100 到 120。'], { redo: 1 }) : d > 120 ? no('挖過頭，傷到下面的矽了。', ['像餅乾模壓太用力，桌子也刮到了。', '膜的厚度是 100，挖淺一點。', '深度調到 100 到 120。'], { redo: 1 }) : yes('挖得很直，剛好到底。');
 /* 清洗的順序；bad 是搶先做這一步會看到什麼 */
@@ -67,7 +72,7 @@ const clean = (did, id) => { const w = CLEAN[did.length], c = CLEAN.find(x => x.
 /* ── 7 測試：九顆，常溫、低溫、高溫量到的不一樣 ── */
 const dies = Array.from({ length: 9 }, (_, i) => ({ room: ![1, 6].includes(i), cold: ![1, 6, 5].includes(i), hot: ![1, 6, 3].includes(i) }));
 const sort = (u, did, n) => { const U = USES[u], S = U.scene, both = did.includes('cold') && did.includes('hot');
-  if (n < 9) return no(`還有 ${9 - n} 顆沒量到。`, [S.test, '探針碰過，才知道是好是壞。', '拖著探針，九顆都碰一次。']);
+  if (n < 9) return no(`還有 ${9 - n} 顆沒量到。`, ['探針碰過，才知道是好是壞。', '灰色的，就是還沒量到的。', '用手指按住，拖過每一顆。']);
   if (U.tc && !both) return no('常溫是好的，換個溫度就壞了。', [S.test, '用的地方有冷有熱，就要先量過。', '冷的、熱的，都各量一輪。']);
   if (U.cheap && (did.includes('cold') || did.includes('hot'))) return no('多測了溫度，一顆就變太貴。', [S.test, '茶園沒有很冷，也沒有很燙。', '常溫量一輪就夠了。'], { redo: 1 });
   return yes('好的留下，壞的記下來了。'); };
@@ -90,6 +95,6 @@ const road = (u, id) => { const s = STEPS.find(x => x.id === id), b = USES[u].wh
 /* 十年後的信：等晶片的人寫來的，人物是編的。m 是重做最多的那一道；舊晶片沒有記，就不提 */
 const most = miss => Object.keys(miss || {}).filter(k => miss[k] > 0).sort((a, b) => miss[b] - miss[a])[0] || '';
 const letter = x => { const [a, b] = USES[x.u].wait.mail; return [a, b, ...(x.m === undefined ? [] : [x.m ? `聽說「${STEPS.find(s => s.id === x.m).name}」那一道，你重做過。` : '聽說八道製程，你都一次做好。']), `謝謝你做了「${x.name}」。`]; };
-const API = { most, letter, HP, MACH, PKG, USES, STEPS, SN, CLEAN, dies, film, thick, coat, machine, align, dev, etch, clean, sort, pack, result, road };
+const API = { most, letter, HP, MACH, PKG, USES, STEPS, SN, CLEAN, dies, film, thick, RPM, coat, machine, fine, gap, align, dev, etch, clean, sort, pack, result, road };
 if (typeof module !== 'undefined') module.exports = API; else root.CHIP = API;
 })(this);

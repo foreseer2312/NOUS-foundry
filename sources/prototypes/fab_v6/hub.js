@@ -10,11 +10,11 @@ const storyTag = () => !S.sc['1-1'] ? '從第一天開始' : dueOut() ? '結果�
 let hubAt = 0;
 const hub = async () => { const L = [[S.sc['1-1'] ? 'home' : 'film', 'hub_story', '故事模式', 'Story Mode', '3 號機印糊了三天，明天要被拆。', storyTag()], ['free', 'hub_explore', '探索模式', 'Explorer Mode', '做一顆自己的晶片，或去查九件怪事。', S.chip ? '晶片做到一半' : '親手做做看'], ['hall', 'hub_hall', '晶圓展示廳', 'Fab Gallery', '看你拿到的證明，也走進真的晶圓廠。', '隨意逛逛']];
   if (!N[S.last]) S.last = '';
-  const to = await wait(done => { stage(''); const p = panel(`<div class="hubh"><h1><span lang="en">NOUS Fab</span>掌上晶圓廠</h1></div>
+  const to = await wait(done => { stage(''); const p = panel(`<div class="hubg">${S.last ? `<button type="button" class="btn sec" id="last">${lastSay()}</button>` : ''}<div class="hubh"><h1><span lang="en">NOUS Fab</span>掌上晶圓廠</h1></div>
     <button type="button" class="wgo" id="wu"><span aria-hidden="true">▲</span><b></b></button>
     <div class="wbox"><div class="wheel${S.last ? ' sm' : ''}" id="wh" role="group" aria-label="三個入口，上下滑動切換">${L.map((c, i) => `<button type="button" class="wc" data-g="${c[0]}" data-i="${i}">${moving(c[1])}<span class="wt"><i lang="en">${c[3]}</i><b>${c[2]}</b><em>${c[4]}</em><u>${c[5]}</u></span></button>`).join('')}</div><p class="wdot" aria-hidden="true">${L.map(() => '<i></i>').join('')}</p></div>
     <button type="button" class="wgo" id="wd"><span aria-hidden="true">▼</span><b></b></button>
-    ${S.last ? `<button type="button" class="btn sec" id="last">${lastSay()}</button>` : ''}`, 1); if (S.last) $('#last').onclick = () => done(S.last); wheel($('#wh', p), hubAt, i => { hubAt = i; $$('.wdot i', p).forEach((e, j) => e.classList.toggle('on', j === i)); [['#wu', i + 2], ['#wd', i + 1]].forEach(([q, j]) => { $(q + ' b', p).textContent = L[j % 3][2]; }); }, done); }); S.last = ''; go(to); };
+    <button type="button" class="lnk" id="mv">做到哪都會自動存。要換手機？</button></div>`, 1); $('#mv').onclick = moveOn; if (S.last) $('#last').onclick = () => done(S.last); wheel($('#wh', p), hubAt, i => { hubAt = i; $$('.wdot i', p).forEach((e, j) => e.classList.toggle('on', j === i)); [['#wu', i + 2], ['#wd', i + 1]].forEach(([q, j]) => { $(q + ' b', p).textContent = L[j % 3][2]; }); }, done); }); S.last = ''; go(to); };
 
 const menu = html => wait(done => { stage(''); const p = panel(html, 1); $$('[data-g]', p).forEach(b => b.onclick = () => done(b.dataset.g)); });
 const free = async () => { const n = (S.chips || []).length, q = SK.filter(k => S.st?.[k]?.rep).length;
@@ -27,6 +27,10 @@ const hall = async () => { const r = await wait(done => { stage(''); const p = p
   ${door('real', 'in_real', '真實的晶圓廠', 'Real Fab', '機台長什麼樣、怎麼搭、晶片怎麼做。', '')}</div>
   <button type="button" class="btn sec" data-g="about">影片：晶片是什麼<small>二十秒，看它怎麼印出來。</small></button>`, 1); $$('[data-g]', p).forEach(b => b.onclick = () => done(b.dataset.g)); }); go(r); };
 
+/* 換手機：首頁和展示櫃都按得到 */
+const wireKeep = () => { $('#ko').onclick = () => NOUS_KEEP.out(P, open, toast); $('#ki').onclick = takeBack; };
+const moveOn = () => { open('<h2>進度會自動存</h2><p>存在這台的瀏覽器裡，隨時可以離開。</p><p>要換手機：在舊的這台存一份，<br>再到新的那台接回進度。</p><div class="two"><button type="button" class="btn sec" id="ko">存一份</button><button type="button" class="btn sec" id="ki">接回進度</button></div>'); wireKeep(); };
+
 /* ── 我的展示櫃 ── 全部從學習紀錄重算 */
 const chalV = c => NOUS_PROOF.chal(P.led, c, P.now(), !c.after || !!S.fin[CEND[c.after]]);
 const chalLine = c => { const v = chalV(c), t = { locked: '先拿到兩件事的證明', open: '去試試', wait: '明天可以再想', shown: '看過解答', done: v.n > 1 ? `想了 ${v.n} 次，解開了` : '解開了' }[v.st]; return v.st === 'open' ? `<button type="button" class="lnrow" data-g="chal:${c.id}"><b>${c.title}</b><span>${t}</span></button>` : `<div class="lnrow off"><b>${c.title}</b><span>${t}</span></div>`; };
@@ -37,12 +41,12 @@ const canList = () => { const ls = [...CS.filter(n => okS(cheld(n))).flatMap(n =
 const takeBack = () => NOUS_KEEP.back(P, open, n => { try { S = JSON.parse(localStorage.getItem(KEY)) || S; } catch (e) {} S.node = 'cab'; save(); go('cab'); toast(`接回來了，多了 ${n} 筆紀錄`); });
 const cab = async () => { const cs = S.chips || [], rows = caseRows() + stRows(); const r = await wait(done => { stage(''); const p = panel(`<h2>我的展示櫃</h2>
   ${rows ? `<h3>現在可以拿的</h3>${rows}` : ''}
-  <h3>我做的晶片</h3>${cs.length ? `<div class="mine">${cs.map((c, i) => `<button type="button" data-c="${i}">${chipPic(c.u)}<b>${esc(c.name)}</b><small>${CHIP.USES[c.u].name}</small></button>`).join('')}</div>` : '<button type="button" class="btn sec" data-g="chip">還沒有，去做第一顆</button>'}
+  <h3>我做的晶片</h3>${cs.length ? mineRow() : '<button type="button" class="btn sec" data-g="chip">還沒有，去做第一顆</button>'}
   <h3>解開的案子</h3><div class="b3">${CS.map(n => `<button type="button" class="bdg" data-b="c${n}">${hexB(n)}<span>${cset(n).name}</span></button>`).join('')}</div>
   <h3>九個工作站</h3><div class="b9">${SK.map(k => `<button type="button" class="bdg" data-b="${k}">${roundB(k)}<span>${NM9[k]}</span></button>`).join('')}</div><p class="small">一段，就是一件隔天還做得到的事。變成金色，是隔了一週還會。</p>
   <h3>方向卡</h3>${canDir() ? `<button type="button" class="btn sec" data-g="dir">${dirName()}</button>` : '<p>做完一顆晶片，或解開一站，就會有一張。</p>'}
   <h3>極限挑戰</h3><p class="small">把兩件學過的事，用在沒見過的地方。不計分。</p>${FAB_PROOF.chal.map(chalLine).join('')}
   <h3>帶著走</h3>${giveOf().length ? '<button type="button" class="btn gold" data-g="give">做一張給家人看</button>' : ''}<div class="two"><button type="button" class="btn sec" id="cn">給別人看的一頁</button>${quizOf().length ? '<button type="button" class="btn sec" data-g="quiz">考考朋友</button>' : ''}<button type="button" class="btn sec" id="ko">存一份</button><button type="button" class="btn sec" id="ki">接回進度</button></div>`, 1);
-  wireBack(p); $$('[data-g]', p).forEach(b => b.onclick = () => done(b.dataset.g)); $$('[data-c]', p).forEach(b => b.onclick = () => { showChip(cs[+b.dataset.c]); $('#dv').onclick = () => done('dev:scan'); }); $('#cn').onclick = canList; $('#ko').onclick = () => NOUS_KEEP.out(P, open, toast); $('#ki').onclick = takeBack; }); go(r); };
+  wireBack(p); $$('[data-g]', p).forEach(b => b.onclick = () => done(b.dataset.g)); wireMine(p); $('#cn').onclick = canList; wireKeep(); }); go(r); };
 
 Object.assign(N, { hub: { w: 'NOUS Fab掌上晶圓廠', f: hub }, free: { w: '探索模式', f: free }, hall: { w: '晶圓展示廳', f: hall }, cab: { w: '我的展示櫃', f: cab } });

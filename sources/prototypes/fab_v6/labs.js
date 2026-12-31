@@ -38,6 +38,18 @@ const LABS = {
       if (p <= 92 && !ok) { ok = true; done(); } };
     r.oninput = draw; draw();
   },
+  /* 光有多斜：193 nm 的光、NA 0.93 的鏡頭。斜多少照 sinθ ＝ λ ÷ p 畫，超過鏡頭就收不到 */
+  slant(el, done) {
+    el.innerHTML = `<div class="lab"><svg viewBox="0 0 400 250" role="img" aria-label="光穿過光罩，往兩旁斜，再進鏡頭"></svg><div class="rng"><span>疏</span>${track('min="180" max="600" step="10" value="600" aria-label="線排得多密" style="direction:rtl"')}<span>密</span></div><p class="read" aria-live="polite"></p><p class="small">示意圖。照出來的線，間隔也跟著變密。</p></div>`;
+    const svg = el.querySelector('svg'), r = el.querySelector('input'), t = el.querySelector('.read'); let ok = false;
+    const draw = () => { const p = +r.value, sn = 193 / p, inn = sn <= .93, off = 105 * sn / .93, w = p / 15, n = Math.floor(200 / w), x0 = 200 - n * w / 2, c = inn ? '#7a55c7' : '#b8432b', bars = (y, h) => Array.from({ length: n }, (_, i) => `<rect x="${(x0 + i * w + w * .25).toFixed(1)}" y="${y}" width="${(w * .5).toFixed(1)}" height="${h}" fill="${INK}"/>`).join('');
+      svg.innerHTML = `<path d="M170 2v26M200 2v26M230 2v26" stroke="#7a55c7" stroke-width="7" opacity=".5"/><rect x="96" y="32" width="208" height="16" fill="#cfe3e8" stroke="${INK}" stroke-width="2"/>${bars(34, 12)}
+        <path d="M200 50V140" stroke="#7a55c7" stroke-width="9" opacity=".4"/><path d="M200 50L${200 - off} 140M200 50L${200 + off} 140" stroke="${c}" stroke-width="7" ${inn ? '' : 'stroke-dasharray="9 7"'}/>${inn ? `<path d="M${200 - off} 158L200 206M${200 + off} 158L200 206" stroke="#7a55c7" stroke-width="6" opacity=".55"/>` : ''}<path d="M200 158V206" stroke="#7a55c7" stroke-width="6" opacity=".4"/>
+        <ellipse cx="200" cy="149" rx="108" ry="12" fill="#bfe3e6" fill-opacity=".85" stroke="${INK}" stroke-width="3"/><path d="M90 214h220v14H90z" fill="#cbbfe6" stroke="${INK}" stroke-width="2"/>${inn ? bars(207, 8) : ''}<g font-size="15" font-weight="700" fill="${INK}"><text x="316" y="46">光罩</text><text x="316" y="154">鏡頭</text><text x="318" y="227">晶圓</text></g>`;
+      t.textContent = !inn ? '太斜了，鏡頭收不到。圖案不見了。' : p > 500 ? '線很疏，光只偏一點點。' : p > 300 ? '開始往兩旁斜了。再拉密一點。' : '很斜了，快要跑出鏡頭。';
+      if (!inn && !ok) { ok = true; done(); } };
+    r.oninput = draw; draw();
+  },
   /* 兩堆沙：湊成一樣多再比 */
   piles(el, done) {
     const pile = (n, bad) => { const c = n > 100 ? 40 : 10, g = 200 / c, rows = n / c, s = g * .36; return `<svg viewBox="0 0 200 ${n > 100 ? 125 : 200}" role="img" aria-label="${n} 粒，髒的 ${bad} 粒">${Array.from({ length: rows }, (_, y) => `<path d="M${g / 2} ${y * g + g / 2}h${200 - g + .1}" stroke="#d8c08a" stroke-width="${s * 2}" stroke-linecap="round" stroke-dasharray="0 ${g}"/>`).join('')}${Array.from({ length: bad }, (_, k) => { const q = (137 + k * 383) % n; return `<circle cx="${(q % c + .5) * g}" cy="${(Math.floor(q / c) + .5) * g}" r="${Math.max(s * 1.5, 4)}" fill="#7a2f1d"/>`; }).join('')}</svg>`; };

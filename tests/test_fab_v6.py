@@ -9,7 +9,7 @@ from foundry import changes, fab_v6
 from foundry.model import ROOT
 
 V6 = ROOT / 'sources/prototypes/fab_v6'
-CODE = [p for p in V6.rglob('*') if p.suffix in ('.js', '.html', '.css')]
+CODE = [p for p in V6.rglob('*') if p.suffix in ('.js', '.html', '.css') and 'build' not in p.relative_to(V6).parts]   # build/ 是產圖和走查的工具，不隨遊戲上線
 node = pytest.mark.skipif(shutil.which('node') is None, reason='沒有 node')
 
 
