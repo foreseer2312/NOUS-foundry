@@ -2,12 +2,12 @@
 const ARTS = {
  "hub_story": {
   "img": "img/hub_story.webp",
-  "clip": "",
+  "clip": "film/hub_story.mp4",
   "own": 1
  },
  "hub_explore": {
   "img": "img/hub_explore.webp",
-  "clip": "",
+  "clip": "film/hub_explore.mp4",
   "own": 1
  },
  "hub_hall": {
