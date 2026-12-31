@@ -148,7 +148,11 @@ def put(root: Path, src: Path) -> tuple[list[str], list[str]]:
             continue
         to = root / PAGE / s['file']
         if film:
-            size = f"scale={s['w']}:{s['h']}:force_original_aspect_ratio=increase,crop={s['w']}:{s['h']},fps=24"
+            c = s.get('cut')   # 只留看得到的那一段：從哪一秒到哪一秒、加快幾倍、要不要倒著接回來
+            cut = f"trim={c['from']}:{c['to']},setpts=(PTS-STARTPTS)/{c.get('speed', 1)}," if c else ''
+            if c and c.get('back'):
+                cut += 'split[a][b];[b]reverse[r];[a][r]concat,'
+            size = f"{cut}scale={s['w']}:{s['h']}:force_original_aspect_ratio=increase,crop={s['w']}:{s['h']},fps=24"
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(f), '-an', '-vf', size, '-c:v', 'libx264', '-crf', '28', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(to)], check=True)
         else:
             im = Image.open(f)

@@ -530,6 +530,7 @@
   name: 腦機介面，第一句話
   prio: 1
   file: film/use_brain.mp4
+  cut: {from: 1.35, to: 8}
   w: 1280
   h: 720
   where: 我的晶片，做好的那一刻播放一次
@@ -554,6 +555,7 @@
   name: 天車送晶圓
   prio: 2
   file: film/ship.mp4
+  cut: {from: 0, to: 6.5, speed: 5}
   w: 1280
   h: 720
   where: 每一道製程之間的輸送畫面，快速播放
@@ -578,6 +580,7 @@
   name: 塗光阻，旋轉
   prio: 2
   file: film/p_coat.mp4
+  cut: {from: 0.8, to: 4.4, speed: 3.8}
   w: 1280
   h: 720
   where: 我的晶片，第 2 道，機台運轉時播放，會一直重複
@@ -590,6 +593,7 @@
   name: 曝光，一格一格印
   prio: 2
   file: film/p_expo.mp4
+  cut: {from: 0.7, to: 2.0, speed: 1.4}
   w: 1280
   h: 720
   where: 我的晶片，第 3 道，機台運轉時播放，會一直重複
@@ -614,6 +618,7 @@
   name: 蝕刻，電漿點亮
   prio: 2
   file: film/p_etch.mp4
+  cut: {from: 0.5, to: 8, speed: 1.5}
   w: 1280
   h: 720
   where: 我的晶片，第 5 道，機台運轉時播放，會一直重複
@@ -626,6 +631,7 @@
   name: 清洗，沖水甩乾
   prio: 2
   file: film/p_clean.mp4
+  cut: {from: 0, to: 1.8, back: true}
   w: 1280
   h: 720
   where: 我的晶片，第 6 道，機台運轉時播放，會一直重複
@@ -650,6 +656,7 @@
   name: 封裝，吸起一顆晶片
   prio: 2
   file: film/p_pack.mp4
+  cut: {from: 1.2, to: 7.6, speed: 2}
   w: 1280
   h: 720
   where: 我的晶片，第 8 道，機台運轉時播放，會一直重複

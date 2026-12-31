@@ -135,6 +135,30 @@ def test_films_play_at_24_frames_a_second(tmp_path):
         assert r.stdout.strip() == '24/1', f
 
 
+def seconds(f):
+    return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(f)], capture_output=True, text=True, check=True).stdout)
+
+
+def test_films_are_cut_to_the_part_the_player_sees(tmp_path):
+    """機台只轉一秒，八秒的影片要剪到關鍵動作；生壞的那一段也靠這裡剪掉"""
+    from foundry import art_v6
+    root, src = tmp_path / 'r', tmp_path / 'in'
+    (root / art_v6.PAGE / 'film').mkdir(parents=True)
+    src.mkdir()
+    (root / art_v6.PAGE / 'art.yaml').write_text((V6 / 'art.yaml').read_text(encoding='utf-8'), encoding='utf-8')
+    cuts = {s['code']: s for s in art_v6.slots(ROOT) if s.get('cut')}
+    assert {'V9', 'V11', 'V12', 'V15'} <= set(cuts)
+    for code in ('V9', 'V15'):   # 一段加快，一段來回播
+        subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc=s=160x90:r=24:d=8', str(src / f'{code}.mp4')], check=True)
+    art_v6.put(root, src)
+    for code, s in cuts.items():
+        c = s['cut']
+        want = (c['to'] - c['from']) / c.get('speed', 1) * (2 if c.get('back') else 1)
+        assert abs(seconds(V6 / s['file']) - want) < .12, code
+        if code in ('V9', 'V15'):
+            assert abs(seconds(root / art_v6.PAGE / s['file']) - want) < .12, code
+
+
 def test_players_always_see_the_full_product_name():
     """標題、證明、分享圖、回報，玩家看得到的地方都寫全名"""
     seen = 0
