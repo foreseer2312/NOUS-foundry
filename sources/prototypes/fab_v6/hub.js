@@ -1,23 +1,23 @@
 /* 大廳和三個入口：故事模式、探索模式、晶圓展示廳，再加上我的展示櫃。這裡只有清單，內容在各自的檔案 */
-const door = (g, pic, name, en, line, tag) => `<button type="button" class="door" data-g="${g}"><img src="img/${pic}.webp" alt=""><span><i lang="en">${en}</i><b>${name}</b><em>${line}</em>${tag ? `<u>${tag}</u>` : ''}</span></button>`;
-const menu = html => wait(done => { stage(''); const p = panel(html, 1); $$('[data-g]', p).forEach(b => b.onclick = () => done(b.dataset.g)); });
+const door = (g, slot, name, en, line, tag) => `<button type="button" class="door" data-g="${g}"><span class="dp">${still(slot)}</span><span><i lang="en">${en}</i><b>${name}</b><em>${line}</em>${tag ? `<u>${tag}</u>` : ''}</span></button>`;
 $('#b-hub').onclick = () => go('hub');
 
 const storyTag = () => !S.sc['1-1'] ? '從第一天開始' : dueOut() ? '結果出來了' : S.fin.T4 ? '三個案子都解開了' : '接著查';
-const hub = async () => go(await menu(`<div class="hubh"><p lang="en">NOUS Fab</p><h1>掌上晶圓廠</h1><p>你手上的晶片，是從這裡來的。<br>想從哪裡進去？</p></div><div class="doors">
-  ${door(S.sc['1-1'] ? 'home' : 'film', 'bay', '故事模式', 'Story Mode', '3 號機印糊了三天，明天要被拆。', storyTag())}
-  ${door('free', 'forge', '探索模式', 'Explorer Mode', '做一顆自己的晶片，或去查九件怪事。', S.chip ? '晶片做到一半' : '')}
-  ${door('hall', 'gate', '晶圓展示廳', 'Fab Gallery', '看你拿到的證明，也看真的晶圓廠。', '')}</div>
-  <p class="small">先進哪一個都可以。進度只存在這台裝置。</p>`));
+/* 首頁：三個入口在同一個轉盤上，上下轉。記得上次停在哪一個 */
+let hubAt = 0;
+const hub = async () => { const L = [[S.sc['1-1'] ? 'home' : 'film', 'hub_story', '故事模式', 'Story Mode', '3 號機印糊了三天，明天要被拆。', storyTag()], ['free', 'hub_explore', '探索模式', 'Explorer Mode', '做一顆自己的晶片，或去查九件怪事。', S.chip ? '晶片做到一半' : '親手做做看'], ['hall', 'hub_hall', '晶圓展示廳', 'Fab Gallery', '看你拿到的證明，也走進真的晶圓廠。', '隨意逛逛']];
+  go(await wait(done => { stage(''); const p = panel(`<div class="hubh"><p lang="en">NOUS Fab</p><h1>掌上晶圓廠</h1></div><div class="wheel" id="wh" role="group" aria-label="三個入口，上下滑動切換">${L.map((c, i) => `<button type="button" class="wc" data-g="${c[0]}" data-i="${i}">${moving(c[1])}<span class="wt"><i lang="en">${c[3]}</i><b>${c[2]}</b><em>${c[4]}</em><u>${c[5]}</u></span></button>`).join('')}</div>
+    <div class="whn"><button type="button" id="wu" aria-label="上一個入口">▲</button><span aria-hidden="true">${L.map(() => '<i></i>').join('')}</span><button type="button" id="wd" aria-label="下一個入口">▼</button></div>`, 1); wheel($('#wh', p), hubAt, i => { hubAt = i; $$('.whn i', p).forEach((e, j) => e.classList.toggle('on', j === i)); }, done); })); };
 
+const menu = html => wait(done => { stage(''); const p = panel(html, 1); $$('[data-g]', p).forEach(b => b.onclick = () => done(b.dataset.g)); });
 const free = async () => { const n = (S.chips || []).length, q = SK.filter(k => S.st?.[k]?.rep).length;
   go(await menu(`<h2>探索模式</h2><p>兩個都開著，想先玩哪一個？</p><div class="doors two2">
-  ${door('chip', 'W8', '我的晶片', 'My Chip', '選一個十年後的用途，親手做出來。', S.chip ? `接著做：${CHIP.STEPS[Math.min(S.chip.i, 7)].name}` : n ? `做好 ${n} 顆，再做一顆` : '八道，約 5 分鐘')}
-  ${door('map', 'park', '九件怪事', 'Nine Mysteries', '九個工作站，每一站都有人搞不懂。', q ? `解開 ${q} 件` : '每一段約 8 分鐘')}</div>`)); };
+  ${door('chip', 'in_chip', '我的晶片', 'My Chip', '選一個十年後的用途，親手做出來。', S.chip ? `接著做：${CHIP.STEPS[Math.min(S.chip.i, 7)].name}` : n ? `做好 ${n} 顆，再做一顆` : '八道，約 5 分鐘')}
+  ${door('map', 'in_nine', '九件怪事', 'Nine Mysteries', '九個工作站，每一站都有人搞不懂。', q ? `解開 ${q} 件` : '每一段約 8 分鐘')}</div>`)); };
 
 const hall = async () => { const r = await wait(done => { stage(''); const p = panel(`<h2>晶圓展示廳</h2><div class="doors two2">
-  ${door('cab', 'badge', '我的展示櫃', 'My Cabinet', '你做的晶片、解開的證明、走過的路。', '')}
-  <button type="button" class="door" id="gd"><img src="img/g_base.webp" alt=""><span><i lang="en">Real Fab</i><b>真實的晶圓廠</b><em>機台長什麼樣、怎麼搭、晶片怎麼做。</em></span></button></div>
+  ${door('cab', 'in_cab', '我的展示櫃', 'My Cabinet', '你做的晶片、解開的證明、走過的路。', '')}
+  <button type="button" class="door" id="gd"><span class="dp">${still('in_real')}</span><span><i lang="en">Real Fab</i><b>真實的晶圓廠</b><em>機台長什麼樣、怎麼搭、晶片怎麼做。</em></span></button></div>
   <button type="button" class="btn sec" data-g="about">影片：晶片是什麼<small>二十秒，看它怎麼印出來。</small></button>`, 1); $$('[data-g]', p).forEach(b => b.onclick = () => done(b.dataset.g)); $('#gd').onclick = () => guide(); }); go(r); };
 
 /* ── 我的展示櫃 ── 全部從學習紀錄重算 */

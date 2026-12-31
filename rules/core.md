@@ -185,6 +185,7 @@
 - 內容正本不分家：還是 `halls/semi/`，`python -m foundry cases build` 會同時匯出給 V5 和 V6（V6 的匯出在 `foundry/fab_v6.py`）。
 - 三個入口：故事模式（Story Mode）、探索模式（Explorer Mode）、晶圓展示廳（Fab Gallery）。
 - 探索模式第一關是「我的晶片」：選用途，照真的順序做八道，每一道動作不同；做錯會做不出來時才提示，當場調整；最後給方向卡和推薦的兩站。規則在 `chip.model.js`，畫面在 `chip.js`。
+- 圖：角色大頭照是 Q 版；場景一律擬真寫實水彩，內容要對得上那個入口或那一道製程，不借用不相干的圖（2026-12-31，使用者定）。新圖的正本是 `art.yaml`，提示詞清單 `assets-gemini-v6.md` 由它產生；圖到了用 `python -m foundry.art_v6 資料夾` 放進去。
 - 測試模式全在 `tester.js`，用另一份存檔。拿掉 `index.html` 裡的那一行就整個消失；正式給學生用之前要拿掉。
 - 計畫和分批：`docs/superpowers/plans/2026-12-31-fab-v6-batch1.md`。還沒有真人試玩，不能說有效。
 

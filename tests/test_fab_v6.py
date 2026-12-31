@@ -57,3 +57,40 @@ def test_changing_the_question_bank_updates_both_versions(sandbox_v5):
 def test_chip_rules():
     r = subprocess.run(['node', '--test', *map(str, sorted((ROOT / 'tests/v6').glob('*.test.js')))], capture_output=True, text=True)
     assert r.returncode == 0, r.stdout[-3000:]
+
+
+def test_every_new_picture_has_a_place_a_stand_in_and_a_prompt():
+    """新圖一張一格：提示詞清單、遊戲讀的資料檔、資料夾裡真的有的檔，三邊對得上"""
+    from foundry import art_v6
+    md = (V6 / 'assets-gemini-v6.md').read_text(encoding='utf-8')
+    slots = art_v6.slots(ROOT)
+    assert len({s['code'] for s in slots}) == len(slots) == len({s['file'] for s in slots})
+    for s in slots:
+        assert f"### {s['code']}　" in md and s['file'] in md, s
+        if s.get('now'):
+            assert (V6 / 'img' / f"{s['now']}.webp").exists(), s
+    assert (V6 / 'art.data.js').read_text(encoding='utf-8') == art_v6.data_js(ROOT)
+    assert not {'gate', 'forge', 'canyon', 'dunes', 'doors'} & {p.stem for p in (V6 / 'img').iterdir()}   # 奇幻城門和石頭爐子，和晶圓廠無關
+
+
+def test_new_pictures_go_in_by_code(tmp_path):
+    """檔名開頭是編號就放得進去：裁成那一格的比例、存成那個檔名；認不得的列出來，不動"""
+    from PIL import Image
+    from foundry import art_v6
+    root = tmp_path / 'r'
+    page = root / 'sources/prototypes/fab_v6'
+    (page / 'img').mkdir(parents=True)
+    (page / 'film').mkdir()
+    shutil.copy(V6 / 'art.yaml', page / 'art.yaml')
+    src = tmp_path / 'in'
+    src.mkdir()
+    Image.new('RGB', (1000, 1000), 'red').save(src / 'N1 故事模式.png')
+    Image.new('RGB', (1000, 1000), 'red').save(src / 'n10.jpg')
+    Image.new('RGB', (10, 10)).save(src / 'IMG_01.png')
+    done, unknown = art_v6.put(root, src)
+    s = {x['code']: x for x in art_v6.slots(root)}
+    assert sorted(done) == ['N1', 'N10'] and unknown == ['IMG_01.png']
+    for c in done:
+        i = Image.open(page / s[c]['file'])
+        assert abs(i.width / i.height - s[c]['w'] / s[c]['h']) < .01
+    assert f"{s['N1']['file']}" in (page / 'art.data.js').read_text(encoding='utf-8')

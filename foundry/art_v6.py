@@ -1,0 +1,143 @@
+"""掌上晶圓廠的新圖和影片。正本 art.yaml 一格一筆，由它產生提示詞清單（給 Gemini）和遊戲讀的 art.data.js。
+
+python -m foundry.art_v6            重新產生兩個檔
+python -m foundry.art_v6 資料夾      把資料夾裡檔名開頭是編號的圖和影片（N1.png、V3 展示廳.mp4）放進遊戲，再重新產生
+"""
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+PAGE = Path('sources/prototypes/fab_v6')
+STYLE = '''畫風：擬真的寫實水彩插畫。只參考「場景風格參考-新版」的畫法、筆觸和顏色，不要照抄裡面的東西。機器、工具和人的比例都要寫實，細的深墨藍色鋼筆線稿，透明水彩層層暈染，看得到水痕和米色水彩紙紋理，光影自然，看得出金屬、玻璃和塑膠的材質。不要卡通、不要粗黑線、不要扁平色塊、不要 3D 或照片感、不要奇幻或科幻造型。
+畫面填滿到邊，不留白框。畫面裡不要有任何文字、數字、標誌、簽名或浮水印；螢幕和紙張上只能有看不清楚的線條。
+用你能輸出的最高解析度，線條乾淨、細節精緻。'''
+CUT = STYLE.replace('，看得到水痕和米色水彩紙紋理', '').replace('畫面填滿到邊，不留白框。', '')
+MOVE = '''附圖是第一格，請照附圖的畫面和水彩畫風動起來，不要改變畫風、不要換角度、不要出現新的東西。鏡頭固定不動（有特別寫鏡頭怎麼動的除外）。動作要慢、穩、像真的機台和真的人，沒有誇張的特效。
+最後一格回到和第一格差不多的樣子，才能一直重複播放（只播一次的除外）。
+不要有任何文字、數字、標誌或浮水印。不要有聲音、音樂或說話。長度 8 秒。'''
+HEAD = '''# 掌上晶圓廠 V6：新圖和影片的提示詞（給 Gemini）
+
+一共 {n} 張圖、{v} 段影片。場景全部是**擬真的寫實水彩**。角色大頭照維持原本的 Q 版，不用重生。
+
+這份由 `art.yaml` 產生，要改請改那一份。
+
+## 怎麼用
+
+1. 開一個新對話，先貼下面的開場白。圖和影片分開，各開一個對話。
+2. 一次貼一個灰框，附上粗體寫的圖。「場景風格參考-新版」和「C1 的成品」是之前用過的那兩張。
+3. 影片要等同一格的圖生好，再拿那張圖當第一格。
+4. 尺寸選最高的，下載原始大小，不要用螢幕截圖。
+5. **檔名開頭寫編號就好**，例如 `N1.png`、`V3.mp4`。比例、大小、格式不用自己調。
+
+## 怎麼放進遊戲
+
+把檔案直接傳給 Claude，或放進雲端硬碟的「V6素材」資料夾，說「把新圖放進去」。Claude 會先看過，再用這一行放好：
+
+```bash
+python -m foundry.art_v6 放圖的資料夾
+```
+
+每一格都寫了「放在哪裡」和「檔名」。檔案放進 `sources/prototypes/fab_v6/` 底下的那個位置，遊戲就會換上新的。還沒生的格子，遊戲會先用現有的圖，或先不顯示，不會壞掉。
+
+## 先生哪些
+
+| 順序 | 編號 | 是什麼 |
+|---|---|---|
+{order}
+
+## 現有的圖，哪些留、哪些換
+
+- **留著用**：主線三個案子、九個工作站、曝光機特展的水彩場景。內容和畫風都對，不用重生。
+- **已經拿掉**：奇幻城門、石頭爐子、峽谷、沙丘、兩扇門。那是很早以前的版本，和晶圓廠無關。
+- **一定要換**：三個入口和第二層的四張。內容要能一眼看出「點進去會做什麼」，現在是暫時借用別的圖。
+- **程式畫的，不用生**：晶圓側面圖、滑桿、刻度、晶圓上的好壞顆。數字要準，交給程式畫。
+
+---
+
+### 開場白（圖）
+
+```text
+你是一本半導體職場書的水彩插畫師。附圖「場景風格參考-新版」只告訴你畫法和顏色，不要照抄裡面的東西。這本書給高中生和大學生看，每一張的機台、尺寸、工具、穿戴和動作，都要像真實的半導體工作現場。我寫的規則請嚴格照做，沒寫到的東西不要自己加。
+我會一次給你一張圖的描述。請直接生成圖片，一次一張，生成後等我回覆。畫面裡不要有任何文字、數字、標誌或浮水印。
+看懂就回「好」。
+```
+'''
+ROUND = {1: '第一輪：入口和五種用途', 2: '第二輪：我的晶片的每一道', 3: '第三輪：設備介紹'}
+
+
+def slots(root: Path = ROOT) -> list[dict]:
+    return yaml.safe_load((root / PAGE / 'art.yaml').read_text(encoding='utf-8'))
+
+
+def ratio(s: dict) -> str:
+    return {(900, 1200): '直式 3:4', (1200, 900): '橫式 4:3', (800, 600): '橫式 4:3', (1200, 675): '橫式 16:9', (800, 800): '正方形 1:1', (720, 1280): '直式 9:16', (1280, 720): '橫式 16:9'}[s['w'], s['h']]
+
+
+def data_js(root: Path = ROOT) -> str:
+    """每一格現在該用哪個檔：img 圖（沒有就是空的）、clip 影片、own 是不是新圖已經到了"""
+    out: dict[str, dict] = {}
+    for s in slots(root):
+        d, have = out.setdefault(s['slot'], {'img': '', 'clip': '', 'own': 0}), (root / PAGE / s['file']).exists()
+        if s['code'][0] == 'V':
+            d['clip'] = s['file'] if have else ''
+        else:
+            d['img'], d['own'] = (s['file'], 1) if have else (f"img/{s['now']}.webp" if s.get('now') else '', 0)
+    return '/* 由 art.yaml 產生（python -m foundry.art_v6），不要手改 */\nconst ARTS = ' + json.dumps(out, ensure_ascii=False, indent=1) + ';\n'
+
+
+def md(root: Path = ROOT) -> str:
+    ss = slots(root)
+    pic, mov = [s for s in ss if s['code'][0] == 'N'], [s for s in ss if s['code'][0] == 'V']
+    code = lambda g: '、'.join(s['code'] for s in g)
+    order = '\n'.join(f"| {p} | {code([s for s in ss if s['prio'] == p])} | {ROUND[p].split('：')[1]} |" for p in ROUND)
+    out = [HEAD.format(n=len(pic), v=len(mov), order=order)]
+    for group, title in ((pic, '圖'), (mov, '影片')):
+        out.append(f'---\n\n## {title}（{len(group)}）\n')
+        for p in ROUND:
+            g = [s for s in group if s['prio'] == p]
+            if g:
+                out.append(f'**{ROUND[p]}**\n')
+            for s in g:
+                kind = '段影片' if s['code'][0] == 'V' else '張場景圖'
+                body = f"請生成一{kind}，{ratio(s)}。\n" + (f"場景：{s['zone']}\n" if s['zone'] else '') + ('動作：' if s['code'][0] == 'V' else '畫面：') + s['prompt'] + '\n' + (MOVE if s['code'][0] == 'V' else CUT if s['w'] == s['h'] else STYLE)
+                out.append(f"### {s['code']}　{s['name']}\n\n- **放在哪裡**：{s['where'].rstrip('。')}\n- **檔名**：`{s['file']}`\n- **附圖**：{s['attach']}\n\n```text\n{body}\n```\n\n生好先看：{s['check']}\n")
+    return '\n'.join(out)
+
+
+def build(root: Path = ROOT) -> None:
+    (root / PAGE / 'art.data.js').write_text(data_js(root), encoding='utf-8')
+    (root / PAGE / 'assets-gemini-v6.md').write_text(md(root), encoding='utf-8')
+
+
+def put(root: Path, src: Path) -> tuple[list[str], list[str]]:
+    """放圖：裁成那一格的比例、縮到那一格的大小。回傳（放好的編號, 認不得的檔名）"""
+    from PIL import Image, ImageOps
+    by, done, unknown = {s['code']: s for s in slots(root)}, [], []
+    for f in sorted(p for p in Path(src).iterdir() if p.is_file()):
+        m = re.match(r'[NV]\d+(?!\d)', f.name.upper())
+        s, film = by.get(m[0]) if m else None, f.suffix.lower() in ('.mp4', '.mov', '.webm')
+        if not s or film != (s['code'][0] == 'V'):
+            unknown.append(f.name)
+            continue
+        to = root / PAGE / s['file']
+        if film:
+            size = f"scale={s['w']}:{s['h']}:force_original_aspect_ratio=increase,crop={s['w']}:{s['h']}"
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(f), '-an', '-vf', size, '-c:v', 'libx264', '-crf', '28', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(to)], check=True)
+        else:
+            ImageOps.fit(Image.open(f).convert('RGB'), (s['w'], s['h'])).save(to, quality=82)
+        done.append(s['code'])
+    build(root)
+    return done, unknown
+
+
+if __name__ == '__main__':
+    if len(sys.argv) > 1:
+        ok, no = put(ROOT, Path(sys.argv[1]))
+        print('放好了：' + ('、'.join(ok) or '沒有') + ('\n認不得：' + '、'.join(no) if no else ''))
+    else:
+        build()
