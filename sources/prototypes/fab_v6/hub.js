@@ -8,7 +8,7 @@ $('#b-hub').onclick = () => { keepLast(S.node); go('hub'); };
 const storyTag = () => !S.sc['1-1'] ? '從第一天開始' : dueOut() ? '結果出來了' : S.fin.T4 ? '三個案子都解開了' : '接著查';
 /* 首頁：三個入口在同一個轉盤上，上下轉。記得上次停在哪一個 */
 let hubAt = 0;
-const hub = async () => { const L = [[S.sc['1-1'] ? 'home' : 'film', 'hub_story', '故事模式', 'Story Mode', '3 號機印糊了三天，明天要被拆。', storyTag()], ['free', 'hub_explore', '探索模式', 'Explorer Mode', '做一顆自己的晶片，或去查九件怪事。', S.chip ? '晶片做到一半' : '親手做做看'], ['hall', 'hub_hall', '晶圓展示廳', 'Fab Gallery', '看你拿到的證明，也走進真的晶圓廠。', '隨意逛逛']];
+const hub = async () => { const L = [[S.sc['1-1'] ? 'home' : 'film', 'hub_story', '故事模式', 'Story Mode', '3 號機印糊了三天，明天要被拆。', storyTag()], ['free', 'hub_explore', '探索模式', 'Explorer Mode', '設計自己的晶片，開機台，查怪事。', S.chip ? '晶片做到一半' : '親手做做看'], ['hall', 'hub_hall', '晶圓展示廳', 'Fab Gallery', '看你拿到的證明，也走進真的晶圓廠。', '隨意逛逛']];
   if (!N[S.last]) S.last = '';
   const to = await wait(done => { stage(''); const p = panel(`<div class="hubg">${S.last ? `<button type="button" class="btn sec" id="last">${lastSay()}</button>` : ''}<div class="hubh"><h1><span lang="en">NOUS Fab</span>掌上晶圓廠</h1></div>
     <button type="button" class="wgo" id="wu"><span aria-hidden="true">▲</span><b></b></button>
@@ -18,8 +18,9 @@ const hub = async () => { const L = [[S.sc['1-1'] ? 'home' : 'film', 'hub_story'
 
 const menu = html => wait(done => { stage(''); const p = panel(html, 1); $$('[data-g]', p).forEach(b => b.onclick = () => done(b.dataset.g)); });
 const free = async () => { const n = (S.chips || []).length, q = SK.filter(k => S.st?.[k]?.rep).length;
-  go(await menu(`<h2>探索模式</h2><p>兩個都開著，想先玩哪一個？</p><p class="small">圖上的手碰到了晶圓。真的晶圓，手不能碰正面。</p><div class="doors two2">
-  ${door('chip', 'in_chip', '我的晶片', 'My Chip', '選一個十年後的用途，親手做出來。圖上的晶片還沒包外殼，第 8 道才會包上。', S.chip ? `接著做：${CHIP.STEPS[Math.min(S.chip.i, 7)].name}` : n ? `做好 ${n} 顆，再做一顆` : '八道，約 5 分鐘')}
+  go(await menu(`<h2>探索模式</h2><p>三個都開著，想先玩哪一個？</p><p class="small">圖上的手碰到了晶圓。真的晶圓，手不能碰正面。</p><div class="doors big1">
+  ${door('chip', 'in_chip', '我的晶片', 'My Chip', n ? '做過一顆了，換你決定規格，一直改到滿意。' : '選一個十年後的用途，親手做出來。圖上的晶片還沒包外殼，第 8 道才會包上。', S.dz ? `接著改：第 ${(S.dz.n || 0) + 1} 版` : S.chip ? `接著做：${CHIP.STEPS[Math.min(S.chip.i, 7)].name}` : n ? `做好 ${n} 顆，再做一顆` : '八道，約 5 分鐘')}
+  ${door('bench', 'p_etch', '自由操作台', 'Free Lab', '機台和實驗全部打開，隨你調。', '沒有任務，不計分')}
   ${door('map', 'in_nine', '九件怪事', 'Nine Mysteries', '九個工作站，每一站都有人搞不懂。', q ? `解開 ${q} 件` : '每一段約 8 分鐘')}</div>`)); };
 
 const hall = async () => { const r = await wait(done => { stage(''); const p = panel(`<h2>晶圓展示廳</h2><div class="doors two2">

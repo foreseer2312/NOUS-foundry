@@ -74,3 +74,8 @@ body.testing{padding-bottom:104px}html:has(body.testing){scroll-padding-bottom:1
 .gens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gens .pic8{display:block;min-width:0;padding:8px;text-align:center;font-size:15px}.gens img{width:100%;height:auto;margin-bottom:6px}.gline{width:100%;height:auto;border-radius:12px;display:block;margin:10px 0}
 .devt{width:100%;border-collapse:collapse;margin:8px 0}.devt th,.devt td{border-bottom:1px solid var(--line,#d8cfbd);padding:8px 4px;text-align:left;vertical-align:top}
 .note.let em{font-size:17px;font-style:normal;font-weight:500}
+/* 第三批：換我設計 */
+.vs td,.vs th{font-variant-numeric:tabular-nums}.vs td small{display:block;color:var(--muted);font-size:13px}.dz5 .rng.fine{padding:2px 0}.dz5 .tri3 p{margin:0 0 4px;font-weight:700;font-size:14px}.dz5 .tri3:last-child{border:0}
+/* 第三批：自由操作台；探索模式的第一個門最大 */
+@media(min-width:760px){.doors.big1{grid-template-columns:repeat(2,minmax(0,1fr))}.big1>:first-child{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ones{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin:8px 0 18px}.ones button{padding:0 0 9px;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--paper);text-align:center}.ones img{display:block;width:100%;height:84px;object-fit:cover;margin-bottom:7px}.ones b,.ones small{display:block;line-height:1.35}.ones small{color:var(--muted);font-size:14px}

@@ -88,6 +88,19 @@ const pack = (u, h, did, p) => { const t = USES[u].tc || (did.includes('cold') &
   if (r.run || r.T > 95) return no('裝上去越來越燙，自己關掉了。', [sc, '熱要有地方走，而且要走得夠快。', last]);
   return no('包得太講究，一顆就變太貴。', [sc, '這顆不燙也不大，不必包得很講究。', last]); };
 
+/* ── 換我設計 ── 五樣自己調，和八道同一套算式。工作量 ＝ 電晶體數量 × 速度，要到這個用途原本的量。
+   top 是撐得住的上限：T 溫度、W 用電、cost 成本；flat 表示放不下風扇。say 只說發生什麼，tip 只講原理 */
+const TOP = { fly: { T: 125, flat: '加了風扇太高，機身那一格塞不下。' }, robot: { T: 95, W: 24, watt: '電池撐不到下班。' }, moon: { T: 105, cost: 6, dear: '超過預算，做不出兩百顆。' }, brain: { T: 39, W: .07, flat: '風扇太高，放不進頭骨下面。', hot: '太熱了，會傷到旁邊的大腦。', watt: '太耗電，電池很快就空了。' }, plant: { T: 125, W: .035, cost: .065, watt: '太耗電，一下就沒電了。', dear: '一顆太貴，茶農買不起一萬顆。' } };
+const TIP = { print: '線越細，同樣多的電晶體，佔的地方越小。', speed: '電壓高，電晶體開關就快。線細也會快一些。', work: '電晶體多，或是跑得快，做完的事就多。', edge: '晶片越大，和板子脹得差越多。<br>接點要有東西托著。', tall: '不靠風扇，熱也能往板子走。', hot: '電壓低，熱會少很多。<br>熱也要有路可以走。', watt: '電壓低一點，每次開關省很多電。<br>用不到的電晶體，也會偷偷漏電。', cost: '晶片越小，一片切得越多顆。<br>機台和外殼越高級，也越貴。' };
+const r4 = x => +x.toFixed(4), steps = (a, b, d) => Array.from({ length: Math.round((b - a) / d) + 1 }, (_, i) => r4(a + i * d));
+const KNOB = u => ({ size: [.25, .5, .75, 1, 1.25, 1.5, 2, 2.5, 3, 4].map(k => r4(USES[u].x.size * k)), f: steps(.25, 4, .25), V: steps(.4, 1, .05) });
+/* 第一版：什麼都多一點，所以撐不住 */
+const START = u => ({ size: r4(USES[u].x.size * 2), f: USES[u].x.f * 2 > 4 ? 4 : USES[u].x.f * 2, V: .9, h: 1, p: 0 });
+const design = (u, d) => { const U = USES[u], t = TOP[u], b = U.x, r = sim({ ...b, size: d.size, f: d.f, V: d.V, hp: HP[d.h], pkg: d.p, test: U.tc ? 2 : 1 }, U.Ta), done = Math.round(d.size * d.f / (b.size * b.f) * 100), T = +r.T.toFixed(1), [W, cost] = [r.P, r.cost].map(x => +x.toPrecision(2));   // 判斷用畫面上看得到的數字
+  const why = r.A > 858 ? 'print' : r.fmax < d.f ? 'speed' : done < 100 ? 'work' : d.p === 0 && r.L > 11.7 ? 'edge' : d.p === 2 && t.flat ? 'tall' : r.run || T > t.T ? 'hot' : t.W && W > t.W ? 'watt' : t.cost && cost > t.cost ? 'cost' : '';
+  const say = { print: '印不下，比機台一次能印的還大。', speed: '跑不到這個速度，算到一半就出錯。', work: '工作只做完一部分，來不及。', edge: '一冷一熱，角落的接點裂了。', tall: t.flat, hot: r.run ? '越來越燙，自己關掉了。' : t.hot || '太熱了，撐不住。', watt: t.watt, cost: t.dear, '': U.done }[why];
+  return { ok: !why, why, say, tip: TIP[why] || '', done, mm: Math.sqrt(r.A), T, W, cost, run: r.run }; };
+
 /* 做完以後 */
 const result = (u, h, did, p) => { const { r } = all(u, h, p, did.includes('cold') && did.includes('hot') ? 2 : 1); return { mm: Math.sqrt(r.A), T: Math.round(r.T), W: r.P, n: Math.floor(63000 / r.A) }; };
 /* 推薦先走的兩站：自己還想再做的那一道，加上這顆晶片最需要的人 */
@@ -95,6 +108,6 @@ const road = (u, id) => { const s = STEPS.find(x => x.id === id), b = USES[u].wh
 /* 十年後的信：等晶片的人寫來的，人物是編的。m 是重做最多的那一道；舊晶片沒有記，就不提 */
 const most = miss => Object.keys(miss || {}).filter(k => miss[k] > 0).sort((a, b) => miss[b] - miss[a])[0] || '';
 const letter = x => { const [a, b] = USES[x.u].wait.mail; return [a, b, ...(x.m === undefined ? [] : [x.m ? `聽說「${STEPS.find(s => s.id === x.m).name}」那一道，你重做過。` : '聽說八道製程，你都一次做好。']), `謝謝你做了「${x.name}」。`]; };
-const API = { most, letter, HP, MACH, PKG, USES, STEPS, SN, CLEAN, dies, film, thick, RPM, coat, machine, fine, gap, align, dev, etch, clean, sort, pack, result, road };
+const API = { most, letter, HP, MACH, PKG, USES, STEPS, SN, CLEAN, dies, film, thick, RPM, coat, machine, fine, gap, align, dev, etch, clean, sort, pack, TOP, KNOB, START, design, result, road };
 if (typeof module !== 'undefined') module.exports = API; else root.CHIP = API;
 })(this);

@@ -1,0 +1,10 @@
+// 第三批：自由操作台。每一個實驗、每一道製程都要有名字和一句「試試看」。node --test tests/v6/bench.test.js
+const test = require('node:test'), assert = require('node:assert/strict'), path = require('path');
+const D = path.join(__dirname, '../../sources/prototypes/fab_v6/'), STN = Object.assign({}, ...[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => require(`${D}st/u${i}.js`)));
+const LABS = Object.fromEntries(Object.values(STN).flatMap(s => s.lps).filter(p => p.lab).map(p => [p.id, p.lab])), { BENCH, ONE } = require(D + 'bench.data.js'), C = require(D + 'chip.model.js');
+
+test('九站的 23 個實驗都在操作台上，沒有多也沒有少', () => { assert.equal(Object.keys(LABS).length, 23); assert.deepEqual(Object.keys(BENCH).sort(), Object.keys(LABS).sort()); });
+test('八道製程都在操作台上', () => assert.deepEqual(Object.keys(ONE), C.STEPS.map(s => s.id)));
+test('每一個都有一句「試試看」，不寫目標、不說對錯', () => { for (const [id, b] of [...Object.entries(BENCH), ...Object.entries(ONE).map(([k, t]) => [k, { n: k, t }])]) { assert.ok(b.n && b.t, id); for (const s of b.t.split(/(?<=[。？])/)) assert.ok(s.length <= 25, s); assert.doesNotMatch(b.n + b.t + (b.at || ''), /目標|答案|過關|停在|讓.*(低於|超過)|以下|至少/, id); } });
+test('固定不動的條件要寫出來，數字和算式用的一樣', () => { for (const [id, L] of Object.entries(LABS)) { const at = BENCH[id].at || '', k = L.consts || {}; const say = { lam: v => v, NA: v => v, k: v => v, L: v => v, D: v => v, A: v => v, da: v => v, dT: v => v, h: v => v, d: v => v, g: v => v, Vo: v => v, Ta: v => v, th: v => v, t: v => v, C: v => v, f: v => v, I: v => v * 1000 }; for (const [n, v] of Object.entries(k)) if (say[n]) assert.ok(at.includes(String(say[n](v))), `${id} 沒寫 ${n}＝${v}`); } });
+test('問「變成幾倍」的，滑桿真的拉得到', () => { const r = (id, k) => LABS[id].vars[k], has = (id, k, a, b) => assert.ok(r(id, k).min <= a && r(id, k).max >= b, id); has('0103', 'D', 100, 200); has('0202', 'V', .4, .8); has('0302', 'I', 50, 100); has('0601', 'D', .5, 1); has('0603', 'n', .5, 1); has('0603', 't', 1, 2); has('0606', 'p', 50, 100); has('0801', 'a', 2.6, 2.6); has('0802', 'L', 10, 20); has('0901', 'D', .1, .2); has('0902', 'A', 1, 2); has('0903', 's', 0, 0); });
