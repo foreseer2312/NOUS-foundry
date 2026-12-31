@@ -18,8 +18,8 @@ const hub = async () => { const L = [[S.sc['1-1'] ? 'home' : 'film', 'hub_story'
 
 const menu = html => wait(done => { stage(''); const p = panel(html, 1); $$('[data-g]', p).forEach(b => b.onclick = () => done(b.dataset.g)); });
 const free = async () => { const n = (S.chips || []).length, q = SK.filter(k => S.st?.[k]?.rep).length;
-  go(await menu(`<h2>探索模式</h2><p>兩個都開著，想先玩哪一個？</p><div class="doors two2">
-  ${door('chip', 'in_chip', '我的晶片', 'My Chip', '選一個十年後的用途，親手做出來。', S.chip ? `接著做：${CHIP.STEPS[Math.min(S.chip.i, 7)].name}` : n ? `做好 ${n} 顆，再做一顆` : '八道，約 5 分鐘')}
+  go(await menu(`<h2>探索模式</h2><p>兩個都開著，想先玩哪一個？</p><p class="small">圖上的手碰到了晶圓。真的晶圓，手不能碰正面。</p><div class="doors two2">
+  ${door('chip', 'in_chip', '我的晶片', 'My Chip', '選一個十年後的用途，親手做出來。圖上的晶片還沒包外殼，第 8 道才會包上。', S.chip ? `接著做：${CHIP.STEPS[Math.min(S.chip.i, 7)].name}` : n ? `做好 ${n} 顆，再做一顆` : '八道，約 5 分鐘')}
   ${door('map', 'in_nine', '九件怪事', 'Nine Mysteries', '九個工作站，每一站都有人搞不懂。', q ? `解開 ${q} 件` : '每一段約 8 分鐘')}</div>`)); };
 
 const hall = async () => { const r = await wait(done => { stage(''); const p = panel(`<h2>晶圓展示廳</h2><div class="doors two2">

@@ -34,6 +34,10 @@ test('每一種做錯都有三層提示，越來越明白，而且不同', () =>
   for (const r of bad) { assert.ok(r.say, JSON.stringify(r)); assert.equal(r.hints.length, 3, r.say); assert.equal(new Set(r.hints).size, 3, r.say); [r.say, ...r.hints].forEach(t => { assert.ok(longest(t) <= 25, t); assert.doesNotMatch(t, /——|undefined|NaN/); }); }
 });
 test('難的那一顆，第一次就給場景', () => { assert.match(C.machine('robot', 1).hints[0], /長輩|養護/); assert.match(C.pack('robot', 2, ['room'], 0).hints[0], /長輩|養護/); });
+test('腦機介面：升溫超過兩度就不能過，理由要說是太熱', () => {
+  const x = C.pack('brain', 2, ['room'], 0); assert.ok(!x.ok); assert.match(x.say, /熱/); assert.ok(C.pack('brain', 2, ['room'], 1).ok);
+  assert.match(C.machine('brain', 0).say, /電/);
+});
 test('推薦的路：先照自己喜歡的那一道，再照這顆晶片最需要的人', () => {
   assert.deepEqual(C.road('fly', 'pack').map(x => x.k), ['pack', 'test']); assert.deepEqual(C.road('fly', 'expo').map(x => x.k), ['litho', 'pack']); assert.deepEqual(C.road('robot', 'pack').map(x => x.k), ['pack', 'digital']);
   for (const u of U) for (const s of ids) { const r = C.road(u, s); assert.equal(r.length, 2); assert.notEqual(r[0].k, r[1].k); r.forEach(x => assert.ok(x.why)); }

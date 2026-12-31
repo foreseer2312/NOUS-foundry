@@ -148,14 +148,14 @@ def test_films_are_cut_to_the_part_the_player_sees(tmp_path):
     (root / art_v6.PAGE / 'art.yaml').write_text((V6 / 'art.yaml').read_text(encoding='utf-8'), encoding='utf-8')
     cuts = {s['code']: s for s in art_v6.slots(ROOT) if s.get('cut')}
     assert {'V9', 'V11', 'V12', 'V15'} <= set(cuts)
-    for code in ('V1', 'V7', 'V9', 'V15'):   # 接回開頭、糊掉假字、加快、來回播
-        subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc=s=160x90:r=24:d=8', str(src / f'{code}.mp4')], check=True)
+    for code in ('V2', 'V7', 'V9', 'V15'):   # 接回開頭、糊掉假字、加快、來回播
+        subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc=s=160x90:r=24:d=10', str(src / f'{code}.mp4')], check=True)
     art_v6.put(root, src)
     for code, s in cuts.items():
         c = s['cut']
         want = (c['to'] - c['from']) / c.get('speed', 1) * (2 if c.get('back') else 1) - c.get('fade', 0)
         assert abs(seconds(V6 / s['file']) - want) < .12, code
-        if code in ('V1', 'V7', 'V9', 'V15'):
+        if code in ('V2', 'V7', 'V9', 'V15'):
             assert abs(seconds(root / art_v6.PAGE / s['file']) - want) < .12, code
 
 
@@ -167,7 +167,7 @@ def test_front_page_films_loop_without_a_jump():
         n = 144 * 256
         gap = sum(abs(x - y) for x, y in zip(raw[:n], raw[-n:])) / n
         assert gap < 2, f'{k} 接點跳了 {gap:.2f}'
-    assert next(s for s in art_v6.slots(ROOT) if s['code'] == 'V1').get('cut', {}).get('to', 9) <= 7, '7 秒以後臉會被洗白'
+    assert next(s for s in art_v6.slots(ROOT) if s['code'] == 'V1').get('cut', {}).get('to', 9) <= 4.2, '頭燈轉過來就把臉照白，只有 1.7 到 4.2 秒是乾淨的'
 
 
 def test_players_always_see_the_full_product_name():

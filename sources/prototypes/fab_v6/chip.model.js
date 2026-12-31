@@ -14,28 +14,28 @@ const sim = (x, Ta) => {
 const cool = (r, t) => !r.run && r.T <= t;
 /* 五種用途。x 是設計圖上已經定好的；ok 是裝上去以後過不過得了 */
 const USES = {
-  fly: { name: '飛天電動車', year: '2036 年，樓頂停機坪', job: '一瞬間穩住機身', need: ['機身要輕', '曬一整天也不能壞', '冷熱都要撐得住'], who: ['pack', 'test'], x: { size: 40, f: 1.5, V: .6 }, Ta: 60, tc: 1, ok: (x, r) => x.pkg < 2 && cool(r, 125) && x.test === 2,
-    done: '機身晃了一下，馬上穩住。', scene: { any: '停機坪上，機身只留了一小格給晶片。', pack: '停機坪的地面，曬到快六十度。', test: '早上在地面曬，下午飛到冷空氣裡。' } },
+  fly: { name: '飛天電動車', year: '2036 年，樓頂停機坪', job: '一瞬間穩住機身', need: ['晶片的位置很小', '曬一整天也不能壞', '冷熱都要撐得住'], who: ['pack', 'test'], x: { size: 40, f: 1.5, V: .6 }, Ta: 60, tc: 1, ok: (x, r) => x.pkg < 2 && cool(r, 125) && x.test === 2,
+    done: '機身晃了一下，馬上穩住。', scene: { any: '停機坪上，機身只留了一小格給晶片。', pack: '夏天的停機坪，地面曬得很燙。', test: '早上在地面曬，下午飛到冷空氣裡。' } },
   robot: { name: 'AI 機器人', year: '2036 年，養護中心', job: '看見就馬上反應', need: ['要想得很快', '陪一整天不能發燙', '電池要撐到下班'], who: ['digital', 'pack'], x: { size: 160, f: 3, V: .8 }, Ta: 35, tc: 0, ok: (x, r) => cool(r, 95) && r.P <= 24,
     done: '長輩晃了一下，它穩穩扶住。', scene: { any: '長輩快跌倒了，機器人要馬上扶住。<br>這顆的電晶體，是五種裡最多的。', pack: '養護中心的機器人，走了一下午。<br>它胸口摸起來很燙。', test: '機器人每天都要陪在長輩身邊。' } },
   moon: { name: '月球探測車', year: '2036 年，月球', job: '自己看路、避開大石頭', need: ['沒有空氣也要散熱', '只做兩百顆', '白天很熱，晚上很冷'], who: ['device', 'test'], x: { size: 20, f: 1.5, V: .6, vac: 1, few: 200 }, Ta: 60, tc: 1, ok: (x, r) => cool(r, 105) && r.cost <= 6 && x.test === 2,
-    done: '車子自己繞過了一塊大石頭。', scene: { any: '前面有大石頭，車子得自己繞過去。', cost: '探測車很少，晶片只要兩百顆。', pack: '月球上很安靜，連一點風都沒有。', test: '月球的白天很燙，晚上冷到零下。' } },
-  brain: { name: '腦機介面', year: '2036 年，復健病房', job: '用念頭打出第一句話', need: ['只能用一點點電', '要放進頭骨下面', '一點都不能燙'], who: ['analog', 'pack'], x: { size: 2, f: 1.5, V: .6 }, Ta: 37, tc: 0, ok: (x, r) => x.pkg < 2 && !r.run && r.P <= .07,
-    done: '螢幕上，出現了第一句話。', scene: { any: '晶片貼著大腦，只能熱一點點。', pack: '頭骨下面，只有薄薄一層空間。', test: '手術只有一次，壞的不能放進去。' } },
+    done: '車子自己繞過了一塊大石頭。', scene: { any: '前面有大石頭，車子得自己繞過去。', cost: '探測車很少，晶片只要兩百顆。', pack: '月球上很安靜，連一點風都沒有。', test: '月球白天超過一百度，晚上零下一百多度。' } },
+  brain: { name: '腦機介面', year: '2036 年，復健病房', job: '用念頭打出第一句話', need: ['只能用一點點電', '要放進頭骨下面', '一點都不能燙'], who: ['analog', 'pack'], x: { size: 2, f: 1.5, V: .6 }, Ta: 37, tc: 0, ok: (x, r) => x.pkg < 2 && r.T - 37 <= 2 && r.P <= .07,
+    done: '螢幕上，病人打出了第一句話。', scene: { any: '晶片貼著大腦，只能熱一點點。', pack: '頭骨下面，只有薄薄一層空間。', test: '開刀不容易，壞的不能放進去。' } },
   plant: { name: '盆栽感測器', year: '2036 年，山坡上的茶園', job: '讓茶樹說「我渴了」', need: ['一點點電就能動', '要很便宜', '每一株都要放一顆'], who: ['device', 'litho'], x: { size: .2, f: .5, V: .6 }, Ta: 40, tc: 0, cheap: 1, ok: (x, r) => r.P <= .035 && r.cost <= .065,
     done: '一株茶樹傳來訊息：我渴了。', scene: { any: '整座茶園，每一株都要放一顆。', test: '茶農一次要買一萬顆。' } },
 };
 const SN = { mat: '材料', digital: '數位設計', analog: '類比設計', device: '元件', litho: '微影', integ: '製程整合', equip: '設備', pack: '封裝', test: '測試' };
 /* 八道。st 是哪一站的工作；real 是真的工廠怎麼做 */
 const STEPS = [
-  { id: 'film', name: '鍍膜', st: 'equip', what: '在晶圓上鋪一層薄膜，等一下要刻成線路。', real: ['真的機台把氣體送進密閉的爐子。', '氣體在晶圓表面反應，長出一層膜。'] },
-  { id: 'coat', name: '塗光阻', st: 'litho', what: '光阻碰到光會變。圖案就印在它上面。', real: ['光阻滴在正中間，晶圓高速旋轉。', '轉得越快，甩得越薄。'] },
-  { id: 'expo', name: '曝光', st: 'litho', what: '用光把光罩上的圖案，印到光阻上。', real: ['每一層都要和下面那層對準。', '先進的機台，只能差幾奈米。'] },
-  { id: 'dev', name: '顯影', st: 'litho', what: '倒上顯影液，照到光的地方會洗掉。', real: ['這一道做壞了，還可以洗掉重來。', '所以工廠會在這裡先檢查。'] },
-  { id: 'etch', name: '蝕刻', st: 'integ', what: '沒有光阻蓋住的地方，往下挖。', real: ['電漿裡的離子直直往下撞。', '挖錯就回不來了，這一片只能報廢。'] },
-  { id: 'clean', name: '清洗', st: 'mat', what: '光阻用完了，要去掉，再把晶圓洗乾淨。', real: ['工廠裡，幾乎每一道後面都要洗。', '洗的水比喝的水乾淨很多。'] },
-  { id: 'test', name: '測試', st: 'test', what: '探針碰到接點，亮綠燈就是好的。', real: ['還沒切開，就先一顆一顆量。', '壞的不必包，省下封裝的錢。'] },
-  { id: 'pack', name: '封裝', st: 'pack', what: '切開，挑一顆好的，包起來裝上去。', real: ['晶片太脆，要有外殼保護。', '外殼還要把電接出來、把熱送出去。'] },
+  { id: 'film', name: '鍍膜', st: 'equip', what: '在晶圓上鋪一層薄膜，等一下要刻成線路。', real: ['真的機台把氣體送進密閉的爐子。', '氣體在晶圓表面反應，長出一層膜。', '這是常見的一種做法。按住噴，只是比喻。'] },
+  { id: 'coat', name: '塗光阻', st: 'litho', what: '光阻碰到光會變。圖案就印在它上面。', real: ['光阻滴在正中間，晶圓高速旋轉。', '轉得越快，甩得越薄。', '塗好還要烘烤，這裡省略了。'] },
+  { id: 'expo', name: '曝光', st: 'litho', what: '用光把光罩上的圖案，印到光阻上。', real: ['每一層都要和下面那層對準。', '這裡差 5 奈米算過，先進的要更準。', '真的是機台自己量記號、自己對準。', '最細的幾層用最貴的機台，其他層用別台。', '線變細會變快，只是近年快得不多。'] },
+  { id: 'dev', name: '顯影', st: 'litho', what: '倒上顯影液。這種光阻，照到光就會洗掉。', real: ['這一道做壞了，還可以洗掉重來。', '所以工廠會在這裡先檢查。', '也有相反的光阻，沒照到光的才會洗掉。'] },
+  { id: 'etch', name: '蝕刻', st: 'integ', what: '沒有光阻蓋住的地方，往下挖。', real: ['電漿裡的氣體會吃膜。離子往下撞，才挖得直。', '挖錯就回不來了，這一片只能報廢。'] },
+  { id: 'clean', name: '清洗', st: 'mat', what: '光阻用完了，要去掉，再把晶圓洗乾淨。', real: ['工廠裡，一片晶圓要洗很多次。', '洗的水比喝的水乾淨很多。'] },
+  { id: 'test', name: '測試', st: 'test', what: '探針碰到接點，亮綠燈就是好的。', real: ['還沒切開，就先一顆一顆量。', '壞的不必包，省下封裝的錢。', '以前在壞的上面點墨水，現在記在電腦裡。', '上太空的晶片，還要能抗輻射。'] },
+  { id: 'pack', name: '封裝', st: 'pack', what: '切開，挑一顆好的，包起來裝上去。', real: ['晶片太脆，要有外殼保護。', '外殼還要把電接出來、把熱送出去。', '包好以後，還要再測一次。'] },
 ];
 const yes = (say, x) => ({ ok: true, say, hints: [], ...x }), no = (say, hints, x) => ({ ok: false, say, hints, ...x });
 
@@ -49,11 +49,11 @@ const can = (u, h) => [0, 1, 2].some(p => [1, 2].some(t => works(u, h, p, t)));
 const machine = (u, h) => { if (can(u, h)) return yes(`${MACH[h]}，印得出來，也用得起。`, { A: all(u, h, 1, 1).r.A });
   const U = USES[u], { r, x } = all(u, h, 1, U.tc ? 2 : 1), S = U.scene, good = MACH[[0, 1, 2].find(i => can(u, i))], last = `改用${good}。`;
   if (r.A > 858) return no('印不下。晶片比機台一次能印的還大。', [S.any, '線印得越細，晶片就越小。', last]);
-  if (r.fmax < x.f) return no('線太粗，電晶體跟不上這個速度。', [S.any, '線越細，電晶體開關越快。', last]);
-  if (r.P > .07 && u === 'brain') return no('線太粗，用電太多，會燙到大腦。', [S.any, '線越細，每次開關越省電。', last]);
+  if (r.fmax < x.f && u !== 'brain') return no('線太粗，電晶體跟不上這個速度。', [S.any, '線越細，電晶體開關越快。', last]);
+  if (r.P > .07 && u === 'brain') return no('線太粗，用電太多，晶片會變熱。', [S.any, '線越細，每次開關越省電。', last]);
   return no('印得出來，可是分到的錢太貴了。', [S.cost || S.any, '最先進的機台，光罩也最貴。', last]); };
-const align = (dx, dy) => Math.hypot(dx, dy) <= 5 ? yes('對準了，圖案印上去了。') : no('沒對準。線會接到旁邊那一條。', ['像拼圖差了一格，看起來有放，其實沒接上。', '看十字，讓兩個疊在一起。', '用方向鍵慢慢推，推到差 5 以內。']);
-const dev = s => s < 45 ? no('太早停。底下還有光阻沒洗掉。', ['像洗碗洗到一半，碗底還黏黏的。', '不用重來，接著洗就好。', '洗到 45 到 75 秒之間，再喊停。']) : s > 75 ? no('洗太久。線變得很細，倒了。', ['像沙堡被海浪沖太久。', '早一點喊停。這一道還能重來。', '45 到 75 秒之間，就喊停。'], { redo: 1 }) : yes('圖案出來了，邊緣很清楚。');
+const align = (dx, dy) => Math.hypot(dx, dy) <= 5 ? yes('對準了，圖案印上去了。') : no('沒對準。線會接到旁邊那一條。<br>光阻幫你洗掉重塗了，再推一次。', ['像拼圖差了一格，看起來有放，其實沒接上。', '看十字，讓兩個疊在一起。', '用方向鍵慢慢推，推到差 5 以內。']);
+const dev = s => s < 45 ? no('太早停。底下還有光阻沒洗掉。', ['像洗碗洗到一半，碗底還黏黏的。', '不用重來，接著洗就好。', '洗到 45 到 75 秒之間，再喊停。']) : s > 75 ? no('洗太久。線變得很細，一乾就倒了。', ['像沙堡被海浪沖太久。', '早一點喊停。這一道還能重來。', '45 到 75 秒之間，就喊停。'], { redo: 1 }) : yes('圖案出來了，邊緣很清楚。');
 const etch = (way, d) => way === 'wet' ? no('藥水往旁邊也吃，線斷了。', ['像水滲進沙子，會往四面八方跑。', '要一個只往下挖的方法。', '改用電漿。'], { redo: 1 }) : d < 100 ? no('沒挖到底，線和線還黏在一起。', ['像餅乾模沒壓到底，拿起來還連著。', '膜的厚度是 100，再挖深一點。', '深度調到 100 到 120。'], { redo: 1 }) : d > 120 ? no('挖過頭，傷到下面的矽了。', ['像餅乾模壓太用力，桌子也刮到了。', '膜的厚度是 100，挖淺一點。', '深度調到 100 到 120。'], { redo: 1 }) : yes('挖得很直，剛好到底。');
 /* 清洗的順序；bad 是搶先做這一步會看到什麼 */
 const CLEAN = [
@@ -68,24 +68,25 @@ const clean = (did, id) => { const w = CLEAN[did.length], c = CLEAN.find(x => x.
 const dies = Array.from({ length: 9 }, (_, i) => ({ room: ![1, 6].includes(i), cold: ![1, 6, 5].includes(i), hot: ![1, 6, 3].includes(i) }));
 const sort = (u, did, n) => { const U = USES[u], S = U.scene, both = did.includes('cold') && did.includes('hot');
   if (n < 9) return no(`還有 ${9 - n} 顆沒量到。`, [S.test, '探針碰過，才知道是好是壞。', '拖著探針，九顆都碰一次。']);
-  if (U.tc && !both) return no('常溫是好的，換個溫度就壞了。', [S.test, '它會遇到的溫度，都要先量過。', '冷的、熱的，都各量一輪。']);
-  if (U.cheap && (did.includes('cold') || did.includes('hot'))) return no('測試的錢，比晶片還貴。', [S.test, '茶園的溫度，和這裡差不多。', '常溫量一輪就夠了。'], { redo: 1 });
-  return yes('好的留下，壞的做了記號。'); };
+  if (U.tc && !both) return no('常溫是好的，換個溫度就壞了。', [S.test, '用的地方有冷有熱，就要先量過。', '冷的、熱的，都各量一輪。']);
+  if (U.cheap && (did.includes('cold') || did.includes('hot'))) return no('多測了溫度，一顆就變太貴。', [S.test, '茶園沒有很冷，也沒有很燙。', '常溫量一輪就夠了。'], { redo: 1 });
+  return yes('好的留下，壞的記下來了。'); };
 
 /* ── 8 封裝 ── */
 const pack = (u, h, did, p) => { const t = USES[u].tc || (did.includes('cold') && did.includes('hot')) ? 2 : 1; if (works(u, h, p, t)) return yes(USES[u].done);
   const U = USES[u], S = U.scene, { r } = all(u, h, p, t), last = `改用${PKG[[0, 1, 2].find(i => works(u, h, i, t))]}。`, sc = S.pack || S.any;
-  if (p === 2 && u === 'moon') return no('風扇在轉，熱卻一點都沒走。', [sc, '沒有空氣，熱只能從底下傳走。', last]);
-  if (p === 2 && u === 'fly') return no('裝了風扇，機身太重，飛不起來。', [sc, '不靠風扇，熱也能往板子走。', last]);
+  if (p === 2 && u === 'moon') return no('風扇在轉，卻吹不出風，帶不走熱。', [sc, '沒有空氣，熱多半得從底下傳走。', last]);
+  if (p === 2 && u === 'fly') return no('加了風扇太高，機身那一格塞不下。', [sc, '不靠風扇，熱也能往板子走。', last]);
   if (p === 2 && u === 'brain') return no('風扇太高，放不進頭骨下面。', [sc, '這顆用電很少，不必靠風扇。', last]);
+  if (p === 0 && u === 'brain') return no('熱散得太慢，會燙到旁邊的大腦。', [S.any, '多熱超過兩度，腦就可能受傷。', last]);
   if (p === 0 && r.L > 11.7) return no('一冷一熱，角落的接點裂了。', [sc, '大晶片和板子，脹得不一樣多。', last]);
   if (r.run || r.T > 95) return no('裝上去越來越燙，自己關掉了。', [sc, '熱要有地方走，而且要走得夠快。', last]);
-  return no('包裝的錢，比晶片還貴。', [sc, '這顆不燙也不大，不必包得很講究。', last]); };
+  return no('包得太講究，一顆就變太貴。', [sc, '這顆不燙也不大，不必包得很講究。', last]); };
 
 /* 做完以後 */
 const result = (u, h, did, p) => { const { r } = all(u, h, p, did.includes('cold') && did.includes('hot') ? 2 : 1); return { mm: Math.sqrt(r.A), T: Math.round(r.T), W: r.P, n: Math.floor(63000 / r.A) }; };
 /* 推薦先走的兩站：自己還想再做的那一道，加上這顆晶片最需要的人 */
-const road = (u, id) => { const s = STEPS.find(x => x.id === id), b = USES[u].who.find(k => k !== s.st); return [{ k: s.st, why: `你說「${s.name}」還想再做一次。` }, { k: b, why: `${USES[u].name}很需要做${SN[b]}的人。` }]; };
+const road = (u, id) => { const s = STEPS.find(x => x.id === id), b = USES[u].who.find(k => k !== s.st); return [{ k: s.st, why: `你說「${s.name}」還想再做，這站最接近。` }, { k: b, why: `${USES[u].name}很需要做${SN[b]}的人。` }]; };
 const API = { HP, MACH, PKG, USES, STEPS, SN, CLEAN, dies, film, thick, coat, machine, align, dev, etch, clean, sort, pack, result, road };
 if (typeof module !== 'undefined') module.exports = API; else root.CHIP = API;
 })(this);

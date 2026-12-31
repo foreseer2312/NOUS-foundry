@@ -16,7 +16,7 @@ const NINE = ['材料', '數位', '類比', '元件', '微影', '整合', '設�
 
 const OPS = {
   zoom: t => act(t, '<button type="button" class="zm" id="zm"></button><p class="small" id="zt"></p>', (p, end) => { let n = -1, d0 = 0; const b = $('#zm'), pts = new Map();
-    const next = () => { if (n > 1) return; n++; b.innerHTML = `<span class="zi">${ART.has('zoom') ? `<span class="zp" role="img" aria-label="${ZOOM[n][0]}" style="background-image:url(img/zoom.webp);background-position:${n * 50}% 50%"></span>` : ZOOM[n][1]}</span><b>${ZOOM[n][0]}</b>`; $('#zt').textContent = n < 2 ? '點圖就會放大。' : ''; if (n === 2) { b.disabled = true; end(); } };
+    const next = () => { if (n > 1) return; n++; b.innerHTML = `<span class="zi">${ART.has('zoom') ? `<span class="zp" role="img" aria-label="${ZOOM[n][0]}" style="background-image:url(img/zoom.webp);background-position:${n * 50}% 50%"></span>` : ZOOM[n][1]}</span><b>${ZOOM[n][0]}</b>`; $('#zt').textContent = n < 2 ? '點圖就會放大。' : '示意圖。真的線很細，肉眼看不見。'; if (n === 2) { b.disabled = true; end(); } };
     b.onclick = next; b.onwheel = e => { e.preventDefault(); if (e.deltaY < 0 && Date.now() - d0 > 500) { d0 = Date.now(); next(); } };
     const gap = () => { const [a, c] = [...pts.values()]; return Math.hypot(a.x - c.x, a.y - c.y); }; let g0 = 0; b.onpointerdown = e => { pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (pts.size === 2) g0 = gap(); }; b.onpointermove = e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (pts.size === 2 && gap() > g0 * 1.35) { g0 = 1e9; next(); } }; b.onpointerup = b.onpointercancel = b.onpointerleave = e => pts.delete(e.pointerId);
     next(); }),
