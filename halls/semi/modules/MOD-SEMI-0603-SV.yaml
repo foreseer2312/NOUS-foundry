@@ -35,11 +35,11 @@ events:
 - stuck_resolved
 body:
   problem:
-    scene: 一層 N 型摻雜層：劑量 3 × 10¹²/cm²，退火後磷分布在約 0.6 μm 深。遷移率用 1,200 cm²/(V·s)（教學值），電子電量 1.6 × 10⁻¹⁹ C。
+    scene: 一層 N 型摻雜層：劑量 3 × 10¹¹/cm²，退火後磷分布在約 0.6 μm 深。遷移率用 1,200 cm²/(V·s)（教學值），電子電量 1.6 × 10⁻¹⁹ C。
     ask: 這一層的片電阻約多少？
     vars:
       Phi:
-        value: 3000000000000.0
+        value: 300000000000.0
         unit: 1/cm**2
       t:
         value: 0.6
@@ -54,7 +54,7 @@ body:
         const: true
     calc: 1/(q*mu*(Phi/t)*t)
     unit: Ω/□
-    answer: 1736
+    answer: 17361
     tol: 0.03
   steps:
   - 先用劑量 ÷ 厚度算濃度（厚度要換成公分）
@@ -63,7 +63,7 @@ body:
   example:
     vars:
       Phi:
-        value: 5000000000000.0
+        value: 500000000000.0
         unit: 1/cm**2
       t:
         value: 0.4
@@ -79,11 +79,11 @@ body:
   - text: 片電阻寫成電阻率乘上厚度
     mis: M3
   problem_easy:
-    scene: 一層 N 型摻雜層：劑量 1 × 10¹³/cm²，磷分布在約 1 μm 深。遷移率用 1,200 cm²/(V·s)（教學值），電子電量 1.6 × 10⁻¹⁹ C。
+    scene: 一層 N 型摻雜層：劑量 8 × 10¹¹/cm²，磷分布在約 1 μm 深。遷移率用 1,200 cm²/(V·s)（教學值），電子電量 1.6 × 10⁻¹⁹ C。
     ask: 這一層的片電阻約多少？
     vars:
       Phi:
-        value: 10000000000000.0
+        value: 800000000000.0
         unit: 1/cm**2
       t:
         value: 1
@@ -92,14 +92,14 @@ body:
       q: *id002
     calc: 1/(q*mu*(Phi/t)*t)
     unit: Ω/□
-    answer: 521
+    answer: 6510
     tol: 0.03
   problem_hard:
-    scene: 客戶要一層 N 型層：劑量 4.5 × 10¹²/cm²，退火後磷分布在約 0.35 μm 深。遷移率用 1,200 cm²/(V·s)（教學值），電子電量 1.6 × 10⁻¹⁹ C。
+    scene: 客戶要一層 N 型層：劑量 4.5 × 10¹¹/cm²，退火後磷分布在約 0.35 μm 深。遷移率用 1,200 cm²/(V·s)（教學值），電子電量 1.6 × 10⁻¹⁹ C。
     ask: 先算濃度和電阻率，再求這一層的片電阻約多少？
     vars:
       Phi:
-        value: 4500000000000.0
+        value: 450000000000.0
         unit: 1/cm**2
       t:
         value: 0.35
@@ -108,7 +108,7 @@ body:
       q: *id002
     calc: 1/(q*mu*(Phi/t)*t)
     unit: Ω/□
-    answer: 1157
+    answer: 11574
     tol: 0.03
 steps:
 - part: example

@@ -13,6 +13,7 @@
   numbers: [1200]
   unit: u5
   find: '1,200 cm²'
+  reference: {min: 1030 cm**2/V/s, max: 1320 cm**2/V/s, source: '磷濃度 0.25 到 2.5 × 10¹⁶／cm³ 時，用 Masetti、Arora 兩個模型重算（evidence_ask_c.md QC-42、43）；再濃就不適用'}
 - id: S3
   name: 有機基板的熱膨脹係數
   value: 15 ppm/K
@@ -25,6 +26,7 @@
   numbers: [80]
   unit: u7
   find: '80 μm'
+  reference: {min: 50 um, max: 100 um, source: '一份實測接合後 69.5 μm，一份專利寫 50 到 100 μm（evidence_ask_d.md QD-59、60）'}
 - id: S5
   name: 缺陷密度
   value: 0.1 /cm**2
@@ -38,7 +40,7 @@
   numbers: [1]
   unit: u1
   find: '1 fF'
-  reference: {note: '1 fF 與 1% 的切換比例這次沒查到來源；算出 74 W 和高效能晶片同一個量級'}
+  reference: {note: '1 fF 與 1% 沒有直接的來源；乘起來和 Harris 課本 65 nm 例題同一個量級（evidence_ask_c.md QC-37、38）'}
   ask: calib-001/c3
   reviewed: {by: sim:panel, date: 2026-12-14, verdict: 合理, from: calib-001/c3, tier: sim}
 - id: S7
@@ -47,7 +49,7 @@
   numbers: [200]
   unit: u2
   find: '200 °C/W'
-  reference: {note: '200 °C/W 與接面上限 125 °C 這次沒查到來源'}
+  reference: {min: 44 delta_degC/W, max: 321 delta_degC/W, source: 'TI 資料表，隨封裝和電路板變（evidence_ask_d.md QD-52 到 55）'}
   ask: calib-001/c4
   reviewed: {by: sim:panel, date: 2026-12-14, verdict: 合理, from: calib-001/c4, tier: sim}
 - id: S8
@@ -56,7 +58,7 @@
   numbers: [0.5]
   unit: u6
   find: '0.5 mTorr'
-  reference: {note: '規格值 0.5 mTorr／分鐘這次沒查到來源；判讀邏輯（直線上升＝漏氣）沒問題'}
+  reference: {note: '一份專利舉例每分鐘 0.1 到 1；各機台從約 0.002 到 10 都有（evidence_ask_a.md QA-13 到 15）；判讀邏輯（直線上升＝漏氣）沒問題'}
   ask: calib-001/c5
   reviewed: {by: sim:panel, date: 2026-12-14, verdict: 合理, from: calib-001/c5, tier: sim}
 # 以下由三個案子的查核登記（2026-12-27）：NOUS Fab V4 的教學模型，等專家用判準卡第 2 批確認

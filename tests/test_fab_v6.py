@@ -199,3 +199,24 @@ def test_picture_list_says_how_files_get_in():
     t = art_v6.md()
     assert '遊戲就會換上新的' not in t
     assert '只把檔案丟進資料夾，遊戲不會換' in t
+
+
+def test_sheet_resistance_questions_stay_where_1200_is_true():
+    """遷移率 1,200 只在濃度約 2 × 10¹⁵ 到 3 × 10¹⁶ 說得通（evidence_ask_c.md QC-42、43）；再濃，真的會低很多"""
+    import yaml
+    b = yaml.safe_load((ROOT / 'halls/semi/modules/MOD-SEMI-0603-SV.yaml').read_text(encoding='utf-8'))['body']
+    for k in ('problem', 'problem_easy', 'problem_hard', 'example'):
+        v = b[k]['vars']
+        n = v['Phi']['value'] / (v['t']['value'] * 1e-4)
+        assert 2e15 <= n <= 3e16, f'{k} 濃度 {n:.2g}'
+        if 'answer' in b[k]:
+            assert abs(b[k]['answer'] * 1.6e-19 * 1200 * v['Phi']['value'] - 1) < .01, k
+
+
+def test_engineer_questions_follow_what_was_found():
+    """31 題查證後的改寫（realism/audit_ask.md）：匯出到遊戲的檔案也要跟著變"""
+    t = {f: (V6 / f).read_text(encoding='utf-8') for f in ('mods.data.js', 'items.js', 'st/u1.js', 'st/u3.js', 'st/u4.js', 'st/u6.js', 'st/u7.js', 'st/u8.js', 'st/proof2.js', 'story.js', 'chip.js', 'chip.model.js', 'ops.js')}
+    for f, old in [('mods.data.js', '合格的晶粒照常送封裝，把 map'), ('st/u3.js', '助聽器'), ('st/u7.js', '藍牙耳機'), ('st/u7.js', '遙控器'), ('st/proof2.js', '電動車的功率模組：碳化矽晶粒 4'), ('story.js', '用強光'), ('chip.js', '蓋子是關著的')]:
+        assert old not in t[f], f'{f} 還寫著 {old}'
+    for f, new in [('mods.data.js', '這批先扣住，把 map'), ('st/u4.js', '每次都把打光的角度調到最合適'), ('st/u6.js', '進氣和抽氣的閥都關上'), ('chip.model.js', '20 到 50 奈米'), ('ops.js', '看散射的光找灰塵')]:
+        assert new in t[f], f'{f} 少了 {new}'
