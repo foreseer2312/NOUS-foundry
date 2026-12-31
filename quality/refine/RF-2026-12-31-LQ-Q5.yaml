@@ -1,0 +1,36 @@
+id: RF-2026-12-31-LQ-Q5
+to:
+- A3
+- A2
+trigger: R1
+why: 3 則疑問：這條標準寫得不夠清楚，或不適用某種內容
+criterion: LQ-Q5 條件給足、精度合理
+standard: '0.4'
+status: done
+at: '2026-12-31'
+ask: 請決定：改寫判準／拆成兩條／新增標準／維持並寫明例外。改完更新 rules/learning_quality.yaml（判準改變換小版號），把這張單的 status 改成 done，並寫下改了什麼。
+doubts:
+- where: fab_v4:p4.a_calc
+  kind: 不確定
+  note: 題目和說明直接用 NA、k₁，X-2 看得到的文字裡沒有式子，也沒有白話說明（X-2[1] 沒有列出內容）。式子和符號說明如果在那張卡上就合格；如果沒有，沒學過的學生算不出來。
+  by: A3
+- where: qc_box:qc.proof.q14a_0302、qc.proof.q14b_0302
+  kind: 例外合理
+  note: 題目直接給了頻率公式和常數，要自己想起的只剩 EJ 是「除以」電阻。公式不必背，這樣給比較合理。
+  by: A3
+- where: qc_box:qc.card.c15.read
+  kind: 標準沒涵蓋
+  note: 卡片上的常數（0.69 個 T1、14%）隔天要不要背，標準沒寫。建議分開：核心關係要自己想起，查表的數字由題目給。
+  by: A3
+doubts_ids:
+- b22acf3db9
+- 6a513e7ba6
+- f7ca1730a4
+done:
+  at: '2026-12-31'
+  by:
+  - A6
+  - A2
+  standard: '0.5'
+  decision: 改寫判準
+  what: 查表的常數由題目給，要考的關係自己想起。X-2 的式子在卡片上，審查包看不到，維持

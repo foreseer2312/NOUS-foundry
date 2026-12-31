@@ -2,9 +2,9 @@
  "page": "qc_box",
  "source": "halls/quantum/cases",
  "artifact": "fcc6abbe-1b72-464a-8145-81eaaa54c71e#fab_quantum/index.html",
- "sha256": "53d41b308268e823970aeb3471289aafc8738e0942d3194212a7d7801834d4fb",
+ "sha256": "0a93c8a1e6e75cbe771ff7bd335b527a388e2fc444b897c9508e0ae10f5ea987",
  "counts": {
-  "segments": 5628,
+  "segments": 5638,
   "items": 164
  },
  "segments": [
@@ -3826,14 +3826,18 @@
   },
   {
    "path": "qc.card.c6.cancel[0]",
-   "text": "直接量，只隨機得到一個。只標記也一樣。"
+   "text": "疊加，就是每個號碼都有份，還沒定。"
   },
   {
    "path": "qc.card.c6.cancel[1]",
-   "text": "翻過以後，錯的互相抵消，對的才變大。"
+   "text": "直接量，只隨機得到一個。只標記也一樣。"
   },
   {
    "path": "qc.card.c6.cancel[2]",
+   "text": "翻過以後，錯的互相抵消，對的才變大。"
+  },
+  {
+   "path": "qc.card.c6.cancel[3]",
    "text": "所以，它沒有一次看到所有答案。"
   },
   {
@@ -3918,22 +3922,30 @@
   },
   {
    "path": "qc.story.6-1[9]",
+   "text": "真的那盒，四個都有份，還沒定。"
+  },
+  {
+   "path": "qc.story.6-1[10]",
+   "text": "這就叫疊加。"
+  },
+  {
+   "path": "qc.story.6-1[11]",
    "text": "都是 0.5。那 3 號會中一半囉？"
   },
   {
-   "path": "qc.story.6-1[10].me[0].t",
+   "path": "qc.story.6-1[12].me[0].t",
    "text": "自己乘自己，四分之一。"
   },
   {
-   "path": "qc.story.6-1[10].me[0].do[0]",
+   "path": "qc.story.6-1[12].me[0].do[0]",
    "text": "你還記得標籤喔。"
   },
   {
-   "path": "qc.story.6-1[10].me[1].t",
+   "path": "qc.story.6-1[12].me[1].t",
    "text": "一半啊。"
   },
   {
-   "path": "qc.story.6-1[10].me[1].do[0]",
+   "path": "qc.story.6-1[12].me[1].do[0]",
    "text": "我也這樣想。量量看。"
   },
   {
@@ -6694,10 +6706,14 @@
   },
   {
    "path": "qc.card.c11.calc[2]",
-   "text": "頻率 ≈ √(8 × EJ × EC) − EC，都用 GHz。"
+   "text": "電容變幾倍，EC 就除以幾。"
   },
   {
    "path": "qc.card.c11.calc[3]",
+   "text": "頻率 ≈ √(8 × EJ × EC) − EC，都用 GHz。"
+  },
+  {
+   "path": "qc.card.c11.calc[4]",
    "text": "√(8 × 15 × 0.242) ≈ 5.39，減 0.242 是 5.15。"
   },
   {
@@ -7146,10 +7162,18 @@
   },
   {
    "path": "qc.story.11-3[4]",
-   "text": "所以要更大的差，電容要改小。"
+   "text": "80 變 100，是 1.25 倍。"
   },
   {
    "path": "qc.story.11-3[5]",
+   "text": "242 ÷ 1.25，也是 194。直接除就好。"
+  },
+  {
+   "path": "qc.story.11-3[6]",
+   "text": "所以要更大的差，電容要改小。"
+  },
+  {
+   "path": "qc.story.11-3[7]",
    "text": "我本來就要這樣講。"
   },
   {
@@ -8990,6 +9014,10 @@
   },
   {
    "path": "qc.card.c15.many[3]",
+   "text": "連續都一樣的機會：各自連乘，再相加。"
+  },
+  {
+   "path": "qc.card.c15.many[4]",
    "text": "量再多次，它也不會磨損。"
   },
   {
@@ -9186,6 +9214,18 @@
   },
   {
    "path": "qc.story.15-1[19]",
+   "text": "那 3 次都是 0 呢？"
+  },
+  {
+   "path": "qc.story.15-1[20]",
+   "text": "0 的機會是 0.63。乘三次，0.25。"
+  },
+  {
+   "path": "qc.story.15-1[21]",
+   "text": "加起來 0.3。三次都一樣，很常見。"
+  },
+  {
+   "path": "qc.story.15-1[22]",
    "text": "新來的那張，只量了一次。"
   },
   {

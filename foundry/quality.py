@@ -17,7 +17,7 @@ from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-from . import yamlio
+from . import quality_v5, yamlio
 from .model import ROOT, Hall, load_rules
 from .text import numbers
 
@@ -64,9 +64,13 @@ def gap_mode(seg: dict, unit: str) -> str | None:
     return '看不出作答方式'
 
 
-def profile(unit: str) -> str:
-    """單元的型態：每日一猜（daily）是單題、先猜再看為什麼；其餘是完整的職業案例單元（unit）。"""
-    return 'daily' if unit == 'daily' else 'unit'
+def profile(unit: str, page: str = '') -> str:
+    """單元的型態：每日一猜（daily）是單題、先猜再看為什麼；V5 的案子（case）和工作站（station）；其餘是職業案例單元（unit）。"""
+    if unit == 'daily':
+        return 'daily'
+    if re.match(r'[sc]\d', unit):
+        return 'case'
+    return quality_v5.PAGES.get(page, 'unit') if unit.startswith('u') else 'unit'
 
 
 def applies(c: dict, prof: str) -> bool:
@@ -94,15 +98,20 @@ def units(h: Hall, std: dict) -> dict[tuple[str, str], list]:
     pages = set(_pages(h, std))
     for s in h.segments:
         if s.page in pages and '@v' not in s.path:
-            u = 'daily' if block_of(s.path) == 'g' else s.unit
+            u = _unit_key(h, s.page, s.path, s.unit)
             if u:
                 out[(s.page, u)].append(s)
     return dict(out)
 
 
+def _unit_key(h: Hall, page: str, path: str, unit: str) -> str:
+    if page in quality_v5.PAGES:
+        return quality_v5.unit_of(page, path, h.root.parent.parent)
+    return 'daily' if block_of(path) == 'g' else unit
+
+
 def _items(h: Hall, page: str, unit: str) -> list:
-    return [i for i in h.items if i.page == page and '@v' not in i.path
-            and (i.unit == unit or (unit == 'daily' and block_of(i.path) == 'g'))]
+    return [i for i in h.items if i.page == page and '@v' not in i.path and _unit_key(h, page, i.path, i.unit) == unit]
 
 
 def _sig(text: str) -> set[float]:
@@ -179,14 +188,15 @@ def check(h: Hall, std: dict | None = None, root: Path = ROOT) -> tuple[list[QFi
         out.append(QFinding(cid, level or crit.get(cid, {}).get('level', '建議'), h.key, where, msg))
 
     for (page, unit), segs in units(h, std).items():
-        prof = profile(unit)
+        prof = profile(unit, page)
+        v5 = page in quality_v5.PAGES
         seg = {s.path: s.text for s in segs}
         items = _items(h, page, unit)
         blocks = {block_of(s.path) for s in segs}
-        for b in sorted(blocks - known):
+        for b in sorted(blocks - known if not v5 else ()):          # V5 的版型不分區塊
             doubts.append({'criterion': None, 'kind': '標準沒涵蓋', 'where': f'{page}:{unit}.{b}', 'by': '程式',
                            'note': f'區塊「{b}」不在標準的區塊清單裡：它的學習用途是什麼、要套哪些標準？'})
-        if unit != 'daily':
+        if prof == 'unit':
             # LQ-I5 缺口預測用填充或簡答
             mode = gap_mode(seg, unit)
             if mode in ('選擇', '看不出作答方式'):
@@ -237,21 +247,23 @@ def check(h: Hall, std: dict | None = None, root: Path = ROOT) -> tuple[list[QFi
                 if len(right) == lens[0] and len(lens) > 1 and lens[1] and len(right) >= 1.5 * lens[1] and len(right) >= 8:
                     F('LQ-Q4', where, f'正解（{len(right)} 字）比其他選項長很多（次長 {lens[1]} 字）')
                 core = right.strip('。 ')
-                if len(core) >= 4 and core in i.stem and not any(core in str(o) for k, o in enumerate(i.options) if k != i.answer):
+                rest = [str(o).strip('。 ') for k, o in enumerate(i.options) if k != i.answer]
+                # v0.5：別的選項也列在題幹裡（甲、乙、丙並列），就沒有指出哪個對
+                if len(core) >= 4 and core in i.stem and not any(core in o or o in i.stem for o in rest):
                     F('LQ-Q4', where, f'題幹裡就有正解「{core[:20]}」')
             # LQ-H1 提點洩答；LQ-H2 示範沒換數字
-            hints = {k: _hint(seg, i.path, k) for k in 'sdw'}
+            hints = {f'hints[{n}]': seg.get(f'{i.path}.hints[{n}]', '') for n in range(3)} if v5 else {k: _hint(seg, i.path, k) for k in 'sdw'}
             stem_nums = _sig(i.stem)
             if isinstance(i.answer, (int, float)) and not isinstance(i.answer, bool) and not is_choice:
                 ans = float(i.answer)
                 for k, t in hints.items():
                     if t and any(_same(ans, v) for v in _results(t)) and not any(_same(ans, n) for n in stem_nums):
-                        F('LQ-H1', f'{where}.hint.{k}', f'提點「{t[:40]}」算出來的就是這題的答案 {ans:.4g}')
+                        F('LQ-H1', f'{where}.{k}' if v5 else f'{where}.hint.{k}', f'提點「{t[:40]}」算出來的就是這題的答案 {ans:.4g}')
             elif is_choice:
                 core = str(i.options[i.answer]).strip('。 ')
                 for k, t in hints.items():
                     if t and len(core) >= 4 and core in t and core not in i.stem:
-                        F('LQ-H1', f'{where}.hint.{k}', f'提點直接寫出正解「{core[:20]}」')
+                        F('LQ-H1', f'{where}.{k}' if v5 else f'{where}.hint.{k}', f'提點直接寫出正解「{core[:20]}」')
             d = hints.get('d', '')
             if d and stem_nums and stem_nums <= _sig(d) and not d.startswith('例'):
                 F('LQ-H2', f'{where}.hint.d', f'「看示範」用的是題目同一組數字：{d[:40]}')
@@ -286,15 +298,17 @@ def _blind_findings(h: Hall, root: Path) -> list[QFinding]:
 ORDER = ['title', 'cat', 'kind', 'why', 'start', 'bb', 'case', 'gap', 'targets', 'guess', 'tools', 'see', 'num', 'dec', 'fix',
          'close', 'summary', 'proof', 'frontier', 'role', 'field', 'research', 'cross', 'more', 'g']
 
+PAGE_NOTE = """頁面上：選項順序每次打亂；每題可以看三層提點（拆步驟→看示範→回原理），看了提點答對記為「做過」，不算「真的會」；驗收（proof）在隔天，換情境、不給提示。
+題型：G4、G5 三選一；G1 公式卡三選一；G2 數值填答（標「兩格輸入」的是「□ × 10^□」，學生填係數和次方）；G3 數量級按鈕（從一排 10ⁿ 按鈕選一個，比對數量級）；GJ 判斷表格（幾條路各判可不可行）；guess 講解前先猜（先押一個方向的選擇題，不是缺口預測，LQ-I5 不管它）。
+數值填答預設容許 ±10% 相對誤差（少數題另設更嚴），所以正解寫到幾位小數不影響判分，別因此判不一致；畫面右下角一直有計算機（含 √、ln、e^），單純按計算機的計算量不算負擔，除非步驟多到蓋過要學的觀念。
+講解裡的 ⬚ 是挖空：學生答完下面那一題才會填上，作答前看不到數字，所以不算把答案寫在前文；⬚ 以外的地方直接寫出答案，才算。"""      # 職業案例單元、每日一猜；V5 的版型在 quality_v5.NOTES
+
 PROMPT_REVIEW = """你是 A3（NOUS 的知識內容專家）。你和 A2（學習設計師）、A6（學習體驗架構師）一起訂了下面這份學習品質標準（v{version}，成熟度：{maturity}）。
 請用它審查一個學習單元，站在真實高中生的位置想：他在這裡經歷了什麼、會不會卡住、會不會帶走錯的觀念、做完覺得值不值得。
 
 今天是 {today}（題目裡的年份、「目前」以這天為準）。學習者：{scope}。
 北極星：學會＝{north_star}。
-頁面上：選項順序每次打亂；每題可以看三層提點（拆步驟→看示範→回原理），看了提點答對記為「做過」，不算「真的會」；驗收（proof）在隔天，換情境、不給提示。
-題型：G4、G5 三選一；G1 公式卡三選一；G2 數值填答（標「兩格輸入」的是「□ × 10^□」，學生填係數和次方）；G3 數量級按鈕（從一排 10ⁿ 按鈕選一個，比對數量級）；GJ 判斷表格（幾條路各判可不可行）；guess 講解前先猜（先押一個方向的選擇題，不是缺口預測，LQ-I5 不管它）。
-數值填答預設容許 ±10% 相對誤差（少數題另設更嚴），所以正解寫到幾位小數不影響判分，別因此判不一致；畫面右下角一直有計算機（含 √、ln、e^），單純按計算機的計算量不算負擔，除非步驟多到蓋過要學的觀念。
-講解裡的 ⬚ 是挖空：學生答完下面那一題才會填上，作答前看不到數字，所以不算把答案寫在前文；⬚ 以外的地方直接寫出答案，才算。
+{page_note}
 你只看得到文字：圖、動畫、可拖拉的互動元件只看得到它的文字說明。事實與數字的對錯另有獨立重查，這裡不評。
 
 標準（等級：擋＝會傷害學習；改＝明顯變差；建議＝更好）：
@@ -336,7 +350,31 @@ def _answer_shown(i) -> str:
     return s + (f'｜容許 ±{i.tol:.0%}' if i.tol is not None else '')
 
 
+def _item_lines(i, segs: list) -> list[str]:
+    lines = [f'【題 {i.path}｜{i.type or block_of(i.path)}】{i.stem}']
+    if i.options:
+        for k, o in enumerate(i.options):
+            lines.append(f'   {"✓" if k == i.answer else "・"} {o}')
+    elif i.answer not in (None, ''):
+        lines.append(f'   正解：{_answer_shown(i)}')
+    more = i.more if isinstance(i.more, dict) else {}      # 每日一猜的 more 是一段文字
+    if more.get('reasons'):
+        lines.append('   再選理由：' + '／'.join(('✓' if k == more.get('reason') else '・') + r for k, r in enumerate(more['reasons'])))
+    if more.get('choice') is not None:
+        lines.append(f'   填完數字再判斷，正解：{more["choice"]}')
+    if i.why:
+        lines.append(f'   說明：{i.why}')
+    for k, name in (('hint.s', '拆步驟'), ('hint.d', '看示範'), ('hint.w', '回原理'), ('steps', '步驟'), ('hints', '提點'), ('against', '選錯時的反問')):
+        ts = [x.text for x in segs if x.path == f'{i.path}.{k}' or x.path.startswith(f'{i.path}.{k}[')]
+        if ts:
+            lines.append(f'   提點（{name}）：{"／".join(ts)}' if k.startswith('hint.') else f'   {name}：{"／".join(ts)}')
+    return lines
+
+
 def unit_text(h: Hall, page: str, unit: str, segs: list) -> str:
+    if page in quality_v5.PAGES:
+        mine = _items(h, page, unit)
+        return quality_v5.text(h, page, unit, lambda ok: [x for i in mine if ok(i.path) for x in _item_lines(i, segs)])
     items = {i.path: i for i in _items(h, page, unit)}
     item_paths = sorted(items, key=len, reverse=True)
     shown, lines = set(), []
@@ -347,18 +385,7 @@ def unit_text(h: Hall, page: str, unit: str, segs: list) -> str:
             i = items[owner]
             if owner not in shown:
                 shown.add(owner)
-                lines.append(f'【題 {owner}｜{i.type or block_of(owner)}】{i.stem}')
-                if i.options:
-                    for k, o in enumerate(i.options):
-                        lines.append(f'   {"✓" if k == i.answer else "・"} {o}')
-                elif i.answer not in (None, ''):
-                    lines.append(f'   正解：{_answer_shown(i)}')
-                if i.why:
-                    lines.append(f'   說明：{i.why}')
-                for k, name in (('s', '拆步驟'), ('d', '看示範'), ('w', '回原理')):
-                    t = next((x.text for x in segs if x.path == f'{owner}.hint.{k}'), '')
-                    if t:
-                        lines.append(f'   提點（{name}）：{t}')
+                lines += _item_lines(i, segs)
             if s.text in (i.stem, i.why) or s.text in map(str, i.options) or '.hint.' in s.path:
                 continue
         if mode and s.path.startswith(f'{unit}.gap.try.') and 'gap.try' not in shown:
@@ -380,15 +407,17 @@ def packets(h: Hall, std: dict | None = None, only: list[str] | None = None, roo
     for (page, unit), segs in sorted(units(h, std).items()):
         if only and unit not in only:
             continue
-        mine = [f for f in prog if f.where.startswith(f'{page}:{unit}') or (unit == 'daily' and f.where.startswith(f'{page}:g'))]
+        mine = [f for f in prog if f.where.startswith(f'{page}:') and (_unit_key(h, page, p := f.where.split(':', 1)[1], p.split('.')[0]) == unit)]
+        body = unit_text(h, page, unit, segs)
         prompt = PROMPT_REVIEW.format(
             version=std.get('version', ''), maturity=std.get('maturity', ''), scope=std.get('scope', ''),
             today=dt.date.today().isoformat(),
-            north_star=std.get('north_star', ''), criteria=crit_text(profile(unit)),
+            north_star=std.get('north_star', ''), criteria=crit_text(profile(unit, page)),
+            page_note=quality_v5.NOTES.get(profile(unit, page), PAGE_NOTE),
             program='\n'.join(f'- {f.criterion}｜{f.where}｜{f.msg}' for f in mine) or '（沒有）',
-            unit=unit_text(h, page, unit, segs))
+            unit=body)
         # 內容和適用的標準條文都沒變，就不必再審（改版只動到每日一猜，案例單元就不重審）
-        digest = _id(crit_text(profile(unit)), unit_text(h, page, unit, segs))
+        digest = _id(crit_text(profile(unit, page)), body)
         for n in range(1, passes + 1):
             out.append({'id': f'{page}:{unit}#{n}', 'kind': 'quality', 'hall': h.key, 'page': page, 'unit': unit,
                         'pass': n, 'passes': passes, 'standard': std.get('version', ''), 'digest': digest, 'prompt': prompt})
@@ -467,7 +496,7 @@ _RANGE = re.compile(r'\[\d+\.\.\d+\].*$')
 def _paths(where: str) -> set[str]:
     """「u3.frontier.steps[0..4].gaps[0], u3.num[1]」→ {u3.frontier.steps, u3.num[1]}（範圍以前的部分）。"""
     w = (where or '').split(':', 1)[-1]
-    ps = re.findall(r'(?:u\d+|g\d+|daily)(?:\.[A-Za-z_]\w*|\[[\d.]+\])*', w)
+    ps = re.findall(r'(?:u\d+|g\d+|daily|p4|qc|[sc]\d+)(?:\.[\w-]+|\[[\d.]+\])*', w)
     return {_RANGE.sub('', p) for p in ps} or {w.strip()}
 
 
@@ -593,7 +622,7 @@ def _stale(d: dict, std: dict) -> bool:
         if _ver(c.get('version')) <= _ver(d.get('standard')):
             continue
         a = c.get('affects', {})
-        if profile(d.get('unit', '')) in a.get('profiles', []) or (d.get('criterion') and d['criterion'] in a.get('criteria', [])):
+        if profile(d.get('unit', ''), (d.get('where') or '').split(':')[0]) in a.get('profiles', []) or (d.get('criterion') and d['criterion'] in a.get('criteria', [])):
             return True
     return False
 

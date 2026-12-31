@@ -116,7 +116,7 @@ measure:
     1: M2
   why: 效率雖然只有 3.3 ÷ 12 ≈ 28%，但發熱只有 8.7 V × 2 mA ≈ 17 mW，幾乎不燙；時脈晶片怕雜訊，LDO 的輸出最乾淨。效率低不等於發熱多，要看電流。
 - level: 難
-  scene: 鋰電池 3.6 V 要供應射頻晶片 1.2 V、250 mA；射頻電路很怕雜訊。單用 LDO，效率只有三成多。
+  scene: 鋰電池 3.6 V 要供應射頻晶片 1.2 V、250 mA；射頻電路很怕雜訊。θJA 120 °C/W，機殼內最熱 60 °C，接面上限 125 °C。
   ask: 怎麼搭最合理？
   options:
   - 只用 LDO，雜訊最少最乾淨
@@ -136,10 +136,22 @@ measure:
       value: 250
       unit: mA
       from: 情境
+    th:
+      value: 120
+      unit: delta_degC/W
+      from: 情境
+    Ta:
+      value: 60
+      unit: delta_degC
+      from: 情境
+    Tmax:
+      value: 125
+      unit: delta_degC
+      from: 情境
   distractors:
     0: M4
     1: M1
-  why: 只用 LDO，2.4 V × 0.25 A = 0.6 W 變成熱，電池也撐不久；只用 buck，漣波會干擾射頻。先用 buck 降到比 1.2 V 略高，再讓 LDO 只吃一點點壓差：省電又乾淨，代價是多一顆元件。
+  why: 只用 LDO，2.4 V × 0.25 A = 0.6 W 變成熱，60 + 0.6 × 120 = 132 °C，超過 125 °C 的上限；只用 buck，漣波會干擾射頻。先用 buck 降到比 1.2 V 略高，再讓 LDO 只吃一點點壓差：不燙又乾淨，代價是多一顆元件。
 misconceptions:
 - id: M1
   text: Buck 效率高，所以什麼負載都該用 buck；效率是唯一的考量。

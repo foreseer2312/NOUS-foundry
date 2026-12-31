@@ -1,3 +1,1190 @@
+- id: '9726368820'
+  criterion: LQ-T4
+  where: qc_box:qc.card.c13.up
+  level: 改
+  problem: 工具卡寫「太高的救不回。偏低的才修得到」，沒說是電阻。學生記成口訣，遇到講頻率的題目（qc.proof.q13w_0303）會剛好選反。
+  suggest: 卡片寫明主詞，補上頻率的方向：「電阻太高的救不回，電阻偏低的才修得到。」「換成頻率要反過來：偏高的才修得到。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 604bbc6395
+  criterion: LQ-T4
+  where: qc_box:qc.card.c16.err、qc.story.16-1[13]
+  level: 改
+  problem: 卡片寫「每個閘出錯的機率，約是閘時間 ÷ T1」，沒說只算 T1 這一種錯。學生會以為閘出錯全是 T1 造成的，只要 T1 夠長就幾乎不錯。
+  suggest: 在 16-1[13] 前加：「學姊：閘還有別的錯法。先只算 T1 這一種。」卡片第一行改成：「每個閘因為 T1 出錯，約是閘時間 ÷ T1。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 5a964cf28a
+  criterion: LQ-T4
+  where: qc_box:qc.card.c18.times、qc.story.18-2[9]
+  level: 建議
+  problem: 卡片寫「碼距每加 2，就再除一次」，沒提要先低於門檻，也沒說除以多少看機器。只看卡片的學生會以為加碼距一定變好，和第 5 章打架。
+  suggest: 卡片第二行改成：「低於門檻時，碼距每加 2 就再除一次。」加一行：「除以多少，要看那台量到的。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 719db716f8
+  criterion: LQ-T4
+  where: qc_box:qc.card.c2.layer
+  level: 改
+  problem: 卡片寫「每塊有溫度，自己也會吵。所以每層都放。」學生會記成「分層是為了更安靜」，正好選中 q2w_0501 的錯選項「分好幾層放，雜訊反而削得更乾淨」。零件自己會吵這件事，故事裡也沒有演過。
+  suggest: 卡片第三行換成兩句：「全放最底下，那層會太熱。」「全放上面，零件太溫，自己會吵。」並在 qc.story.2-4[8] 後補一小段：貓「那我全搬到最上面？」學姊「上面比較溫，零件自己會吵。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 8aec5a5d03
+  criterion: LQ-T4
+  where: qc_box:qc.card.c22.first
+  level: 建議
+  problem: 工具卡只寫「多跑幾次，每一次的機率不會變」。第 15 章才教過要重複幾千次才有比例，學生可能帶走「多跑沒有用」。「多跑只是數得更準」只在其中一個選項裡出現。
+  suggest: 工具卡第一行改「多跑只是數得更準。每一次的機率不會變。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 32db400873
+  criterion: LQ-T4
+  where: qc_box:qc.card.c26.check
+  level: 建議
+  problem: 工具卡寫「兩項的機率，加起來要是 100%」，沒說前提是只有兩項。學生遇到四個號碼的疊加，可能挑兩項去湊 100%。
+  suggest: 改成「全部的項，機率加起來是 100%。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 271af447fd
+  criterion: LQ-T1
+  where: qc_box:qc.card.c4.t1
+  level: 建議
+  problem: 「T1」第一次出現就在卡片上，故事裡沒有人說過這個名字；μs 也沒有說是多久。證明題每一題都用 T1。
+  suggest: 在 qc.story.4-3[4] 前補：貓「剩三成七要等多久，有名字嗎？」學姊「叫 T1。這顆是 100 μs。」並在維修單加小字：「1 μs，是一百萬分之一秒。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: ee8a6617c6
+  criterion: LQ-T4
+  where: qc_box:qc.card.c8.bal
+  level: 改
+  problem: 「改面板、開冷氣，都動不了它」和 8-1[15]「它不管的」說成面板永遠沒用。這裡成立，是因為想要的溫度比平衡點低；學生會帶走「面板是裝飾」，之後看到控溫的機器會搞錯。
+  suggest: 工具卡最後一行改成：「想比平衡點更冷，改面板沒有用。」8-1[15] 改成：「貓：搬不動，面板設再低也只是許願。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 9d326f5115
+  criterion: LQ-U6
+  where: qc_box:qc.chal.x_qc1
+  level: 改
+  problem: 設計 5.0 GHz、電阻高 8%、答案 4.8 GHz，和第三章 2 號那顆的數字完全一樣，記得「2 號是 4.80」就選得出來，看不出會不會推。
+  suggest: 換一組數字：設計是 6.0 GHz，室溫電阻高了 10%。四個缺陷改成 6.0、5.4、6.3、5.7 GHz，正解 5.7。說明改成：「電阻高 10%，頻率約低 5%，約 5.7 GHz。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: f2ecd7f8c4
+  criterion: LQ-C4
+  where: qc_box:qc.proof.q0w_0101
+  level: 改
+  problem: 題幹寫「處在疊加」，q0a_0101 的理由也有「疊加還在」，可是這一章（連後面六章的故事）都沒有出現過「疊加」這個詞，只玩過故事的學生讀不懂題目在說什麼。
+  suggest: 在 qc.story.0-5[4] 後面補學姊兩句：「還沒定，兩種都有份。」「這個狀態，就叫疊加。」並在工具卡 qc.card.c0.settle 加一行：「量之前還沒定，叫疊加。」後面第五、六章的證明題也靠這個詞。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 902d2f0ee4
+  criterion: LQ-T2
+  where: qc_box:qc.proof.q0w_0105
+  level: 建議
+  problem: 「某個多量子位元狀態裡，甲組結果的振幅」是這一章沒有的說法：故事裡只有 0 和 1 兩種結果，學生會先卡在題目在講什麼，才輪得到算平方。
+  suggest: 題幹改成：「有一台機器，會量出好幾種結果。」「甲結果的振幅是 0.25，乙結果是 0.75。」「量到乙的機會，是量到甲的幾倍？」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: e8e5d5d4ce
+  criterion: LQ-C4
+  where: qc_box:qc.proof.q11a_0203
+  level: 擋
+  problem: 題目沒給 EC ≈ 19.4 ÷ 電容，只給「80 fF 時 EC 是 242 MHz」。故事和工具卡每次都是拿 19.4 去除，從沒示範過用舊的 EC 按反比換算（242 × 80 ÷ 120）。沒背下 19.4 的學生第一步就算不出來；B 卷 q11b_0203 也一樣。W 卷反而有給公式。
+  suggest: 兩題都把公式寫進題目：「EC（GHz）≈ 19.4 ÷ 電容（fF）。」並拿掉「80 fF、242 MHz」那兩句。若想考反比，就要先教：在 11-3[3] 後補「貓：電容變 1.25 倍，EC 就除以 1.25。」「貓：242 ÷ 1.25，也是 194。」工具卡 c11.calc 也加一行。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: accepted
+  judged:
+    by: Claude（A6、A2、A3 代理）
+    at: '2026-12-31'
+    why: 對過原文，成立。已補教：c6 說出「疊加」、c11 示範按倍數換算 EC、c15 示範各自連乘再相加
+- id: dcca51ca26
+  criterion: LQ-U6
+  where: qc_box:qc.proof.q11b_0203
+  level: 改
+  problem: 證明上寫「從電容算出 EC，再算出頻率」，可是只有 A 卷要算頻率；B 卷算到 EC 就停，W 卷是由 EC 反推電容。走 B 卷過關的學生沒證明過會算頻率。B 卷答案 303 也正好是 11-3 裡的錯選項「約 303 MHz」。
+  suggest: B 卷改問頻率，並給齊公式：「甲的電容是 64 fF，EJ 是 12 GHz。頻率約幾 GHz？」正解約 5.09（EC 0.303；√(8 × 12 × 0.303) ≈ 5.39，減 0.303）。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: cd296adeaf
+  criterion: LQ-Q5
+  where: qc_box:qc.proof.q12a_0205
+  level: 改
+  problem: 第三句寫「EJ ÷ EC 約 77，過得了規格」，這一題卻沒說規格是多少；隔壁那一顆也不是上一題那顆。學生沒辦法判斷這句對不對，只能靠第一句太明顯來選。
+  suggest: 選項改成：「EJ ÷ EC 約 77，過得了 50 的規格」，說明補一句：「16.2 ÷ 0.21 ≈ 77，比 50 大。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 57c7a18418
+  criterion: LQ-Q6
+  where: qc_box:qc.proof.q13b_0303（說明）
+  level: 建議
+  problem: 題目給了「最多改變 6%」，說明只說往上修就到 9.0，沒檢查最低的那顆構不構得到。學生不知道為什麼不能瞄得更低。
+  suggest: 說明最後補一句：「最低 8.58 × 1.06 ≈ 9.09，構得到。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: ffec9a4054
+  criterion: LQ-Q6
+  where: qc_box:qc.proof.q14a_0304（說明）
+  level: 建議
+  problem: 說明只說「開根號，只差一半」，沒算給人看。選錯的學生不知道開根號和「一半」怎麼連起來。
+  suggest: 補一步：「√0.91 ≈ 0.95，所以頻率約低 5%。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 1662db2ff4
+  criterion: LQ-Q1
+  where: qc_box:qc.proof.q15a_0602
+  level: 改
+  problem: 證明寫的是「我能說明為什麼要量幾千次」，題目卻只要算 0.86 連乘 4 次。算錯的學生可能懂道理，算對的也不必說出「次數太少，比例會跳」。
+  suggest: 改成 V4T：「4 次都量到 0，可以說它撐不久嗎？」理由放「只量 4 次，看不出比例」。要留計算題，故事裡先補「量到 0 的機會是 1 減去剩下的比例」。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: a50bb51bc0
+  criterion: LQ-C4
+  where: qc_box:qc.proof.q15b_0602
+  level: 擋
+  problem: 要分成「兩次都是 1」和「兩次都是 0」各自連乘，再相加。故事只有貓順口算過「連 3 次都是 1，0.37 乘三次」，沒教「都是 0」用 0.63，也沒教兩種情況相加，卡片上也沒有。懂「量太少看不出比例」的學生一樣算不出來。
+  suggest: 在 15-1[18] 後補：「貓：連 3 次都是 0 呢？0.63 乘三次，0.25。」「貓：加起來 0.3。三次一樣，很常見。」卡片加一行：「連續幾次的機會用乘的，兩種情況再相加。」不想加教學，就改成 V4T，考該不該定案和理由。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: accepted
+  judged:
+    by: Claude（A6、A2、A3 代理）
+    at: '2026-12-31'
+    why: 對過原文，成立。已補教：c6 說出「疊加」、c11 示範按倍數換算 EC、c15 示範各自連乘再相加
+- id: ad4f6638fa
+  criterion: LQ-Q5
+  where: qc_box:qc.proof.q15b_0603
+  level: 改
+  problem: 要用 0.69 才算得出甲是 43 μs，題目沒給，也沒有提示。忘了這個數的學生卡在記憶，量不到會不會讀 T1。
+  suggest: 題目附上故事裡那張對照表（82%、67%、50%、37%、14%），讓學生自己挑哪一列。整張給，不會洩漏答案。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: f3950c0726
+  criterion: LQ-U6
+  where: qc_box:qc.proof.q16b_0604
+  level: 改
+  problem: 「等 69 μs，剩一半」和第 15 章 2 號的例子一字不差，答案一樣是 100 μs。記得故事的學生不用想就過了最難的一步；忘了 0.69 的學生，題目又沒給。
+  suggest: 換一組數字並附對照表：「等 55 μs，剩一半，一個閘 24 ns。」55 ÷ 0.69 ≈ 80 μs，24 ÷ 80,000 ＝ 0.03%。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: a71b7c74b0
+  criterion: LQ-Q5
+  where: qc_box:qc.proof.q16w_0604
+  level: 改
+  problem: 要填 0.00119 這種小數第五位的百分比，還要自己把 ms 換成 ns。會估的學生填 0.001 就被判錯，變成在考小數點和單位。
+  suggest: 改問「做 100 萬個閘，約錯幾次？」正解 12，和故事的算法一致。題目補一句：「1 ms ＝ 1,000 μs。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 320786f48f
+  criterion: LQ-T3
+  where: qc_box:qc.proof.q16w_0604
+  level: 改
+  problem: 「最長做到 1.68 ms」是會被刷新的真實紀錄，題目沒寫年份，學生不知道這是哪一年的紀錄。
+  suggest: 補上發表年份（請事實重查確認），例如：「2025 年，普林斯頓大學把 T1 做到 1.68 ms。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: eb98c02401
+  criterion: LQ-U6
+  where: qc_box:qc.proof.q17w_0606d
+  level: 改
+  problem: T1 100 μs、閘 20 ns、等 200 μs 剩 14%、出錯 0.02%，全是故事裡 2 號的數字，17-3 貓的三句才對過。記得故事的學生刪掉兩句就選到答案，不用懂衰減。
+  suggest: 換一顆：T1 60 μs、閘 30 ns。三句改成「出錯約 0.05%」「等 120 μs 還有約 14%」「24 μs 剩 67%，48 μs 剩 34%」。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: b67cb7eb80
+  criterion: LQ-Q6
+  where: qc_box:qc.proof.q17w_0606d（說明）
+  level: 改
+  problem: 說明用 e^(−0.4)、e^(−0.8)、e^(−2) 解釋，故事從頭到尾只教「乘同一個比例」。答錯的學生看不懂，也不知道自己錯在用減的。
+  suggest: 改成：「再等 40 μs，剩下的再乘 0.67。」「0.67 × 0.67 ≈ 45%，不會是 34%。」「兩個 T1：0.37 × 0.37，約 14%。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: b7a3cf0465
+  criterion: LQ-Q5
+  where: qc_box:qc.proof.q18a_0703、qc.proof.q18b_0703
+  level: 建議
+  problem: 顆數是整數，卻容許 ±3%。忘了減 1 填 162 會過；沒想到「不夠一組要捨去」填 10.2 也會過，剛好放掉要驗的那一步。
+  suggest: 這兩題的容許改成 0，題目加一句：「請填整數。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 7e92651ca9
+  criterion: LQ-Q3
+  where: qc_box:qc.proof.q19b_0705（理由第三項）
+  level: 建議
+  problem: 卡片用「超過門檻」指錯誤率太高，這個理由卻用「沒過門檻」指同一件事。學生可能讀成 1.6% 低於門檻，靠字面就刪掉，量不到「以為沒差」的想法。
+  suggest: 改成：「高於門檻，碼距再大都不起作用」。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 31d1d66707
+  criterion: LQ-C4
+  where: qc_box:qc.proof.q1a_0401
+  level: 改
+  problem: 這章的六題證明題都寫「混合室」和「μW」，故事裡只說過「最底下」和「微瓦」；混合室要到第二章才說是最底那層，隔天沒有提示的學生不確定題目在問哪裡、單位怎麼唸。
+  suggest: 在 qc.story.1-1[9] 前補一句：「最底下那層，叫混合室。」並把 qc.story.1-1[10] 改成：「1 微瓦寫成 1 μW。」「它是 1 瓦的百萬分之一。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: d3487ca40b
+  criterion: LQ-C4
+  where: qc_box:qc.proof.q20w_0803
+  level: 建議
+  problem: 題目用「單位元閘」「雙位元閘」，這一章只出現過「閘」和 CNOT，兩個詞要到下一章才教。只玩過這一章的學生會先停在名詞上。
+  suggest: 題幹加白話：「300 個單位元閘（只動一顆）」「90 個雙位元閘（兩顆一起做）」。數字不用動。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 56b594d509
+  criterion: LQ-Q1
+  where: qc_box:qc.proof.q21w_0802
+  level: 改
+  problem: 證明寫的是「我能說出真機為什麼要插入 SWAP」，這題只比 4 × 3 和 9 誰大。學生不知道「只有相鄰才能做閘」也答得對，隔週量不到這個目標。
+  suggest: 換成問原因的題：「晶片 4 顆排成一排。甲程式只讓 1、2 和 3、4 做閘。乙程式讓 1、4 做閘。編譯器會在哪一支插 SWAP？」選項：「甲，因為閘比較多」「✓乙，因為那兩顆不相鄰」「兩支都插，當作備份」。說明：「只有相鄰的兩顆有連線。1 和 4 隔著兩顆，要先換到隔壁。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 9aad96017e
+  criterion: LQ-Q3
+  where: qc_box:qc.proof.q22b_0805
+  level: 改
+  problem: 理由「甲約 51%，乙約 42%」的數字從題目怎麼算錯都湊不出來，是湊數的選項；正確理由又直接寫「甲約 49%，乙約 61%」，看理由就知道該選乙，不用自己算。
+  suggest: 理由改成講想法，不寫算好的數字：「✓每一段都要對，連乘以後乙比較高」「閘數最少的那一招，一定最準」「多跑的話，錯的會平均掉」。說明保留 49%、61%、34%。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 8650a5c2a4
+  criterion: LQ-Q1
+  where: qc_box:qc.proof.q22w_0805
+  level: 改
+  problem: 證明寫的是「我能判斷程式跑不準時先改哪裡」，這題是反推最多能插幾個 SWAP。學生全程沒有在幾招之間做判斷，隔週量不到這個目標。
+  suggest: 換成有「不能讓的條件」的選擇題：「程式 180 個閘，每 60 個閘全對 0.74。今晚就要交，要過 50%。甲：重排到 120 個閘，今晚能做。乙：換一區，每 60 個閘全對 0.9，要等兩天。丙：今晚多跑十倍。先做哪一招？」正解甲（約 55%）；乙約 73% 但來不及；丙還是約 41%。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: d675417454
+  criterion: LQ-Q1
+  where: qc_box:qc.proof.q23a_0901
+  level: 改
+  problem: 證明寫的是「我能說出平方加速和指數加速差在哪」，第一次考的卻只有 25 開根號乘 4,000，完全沒碰到指數加速。學生不懂秀爾那一招也拿得到這張證明。
+  suggest: 改成兩招都要用到的選擇加理由：「排法變成 400 倍，用葛羅佛。秀爾要拆的數長了 12 位。傳統每長 1 位，步數翻倍。哪一題的領先拉開得多？」正解：拆大數。理由：「✓葛羅佛只多拉開 20 倍，秀爾約四千倍」「排法 400 倍，領先就多 400 倍」「兩招的領先都固定，不會變」。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 522a086b4d
+  criterion: LQ-Q1
+  where: qc_box:qc.proof.q23w_0901
+  level: 改
+  problem: 證明寫的是兩種加速差在哪，這題問的是「N 要多大才追得上」，只有平方加速。找追平點的算法這一章也沒帶學生做過，只比過 12 碼和 14 碼誰先跑完。
+  suggest: 改問兩種加速的差別：「題目一直變大。甲是平方加速，乙是指數加速。哪一句對？」選項：「兩個領先都是固定倍數」「甲領先得比較快，因為開根號」「✓兩個領先都變大，乙大得快很多」。追平點的題可移到第 24 章的 0903。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 478d50f90c
+  criterion: LQ-Q4
+  where: qc_box:qc.proof.q24a_0103
+  level: 改
+  problem: 丙「同時幫一萬個病人排掛號」被判不適合，下一題卻說醫院排班可以用葛羅佛演算法。學生會想：排掛號也能一種一種試，為什麼不行？工具卡「有專門招數的」只寫拆大數，沒有交代葛羅佛那一類。
+  suggest: 丙改成「讓掛號網站同時服務一萬人」，選項改「丙：掛號網站」，理由「疊加能同時做一萬件事」就對得上。工具卡 c24.fit 第二行改「有專門招數的：拆大數、一個一個試的搜尋。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: fc31c771b3
+  criterion: LQ-Q1
+  where: qc_box:qc.proof.q24a_0903
+  level: 改
+  problem: 證明寫的是「我能判斷一個問題值不值得用量子電腦」，A 卷這題和 B 卷 q24b_0903 都只算時間倍數。學生不用想「機器撐不撐得完」也能拿到證明，這章最重要的一步只有隔週才考。
+  suggest: A 卷接著問判斷：「假設能用的量子電腦，最多穩定跑 30 分鐘。三年後，該怎麼建議？」選項：「改用量子，它快 10 倍」「✓量子有潛力，先用傳統」「量子沒用，別再評估」。說明：量子要連跑 1,000 分鐘，機器撐不完。B 卷用同樣的方式加上穩定時間。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: e75baade4a
+  criterion: LQ-U6
+  where: qc_box:qc.proof.q24w_0103
+  level: 改
+  problem: 故事的正解是「電池材料裡的電子」，B 卷是「電解液分子裡電子」，隔週又是「觸媒分子裡電子」。學生只要記住「看到電子就選」就會對，量不出會不會判斷。
+  suggest: 隔週的正解換成要自己認出來的說法：「算新藥分子裡，每條化學鍵有多牢」。說明補一句：「化學鍵靠電子，電子照量子的規則走。」B 卷維持原樣就好。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 75331c0e10
+  criterion: LQ-Q5
+  where: qc_box:qc.proof.q25b_0102
+  level: 改
+  problem: 答案是 35 個，容許 ±3% 等於 ±1.05，填 34 或 36 也會算對。少加倍一次或多加倍一次正是這題要抓的錯，學生會拿著算錯的方法過關。
+  suggest: 這題的容許誤差改成 0（或 ±1%），只收 35。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 33a86a51c3
+  criterion: LQ-U6
+  where: qc_box:qc.proof.q25b_0904
+  level: 改
+  problem: 這題的 7,850 步和 2.2 小時，跟故事 25-2 裡貓改好的「7,850 秒，約 2.2 小時」是同一組數字。學生憑印象會覺得這句對，答錯是因為記混，量不到會不會換算。
+  suggest: 換一組數字：一共 4 億種，伺服器每秒試 10 萬種。三句改成「伺服器平均約 33 分鐘」「量子大約要走 15,700 步」「✓15,700 步，約 4.4 小時」。說明：4 億開根號是 20,000，乘 0.785 是 15,700 步，每步 0.001 秒，只要 15.7 秒。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 810faf752f
+  criterion: LQ-U6
+  where: qc_box:qc.proof.q26b_0104p
+  level: 改
+  problem: 一項振幅 0.6，另一項要選 0.8，跟這一章筆記第一頁（也是第一晚的標籤）是同一對數字。學生記得「0.6 配 0.8」就能答對，不用真的算。
+  suggest: 換一對數字：草稿改「一項振幅 0.2，另一項振幅 0.8」。選項改「站得住，振幅加起來是 1」「✓站不住，另一項約 0.98」「站不住，另一項 0.96」。說明：0.2 × 0.2 ＝ 0.04，另一項機率 96%，0.98 × 0.98 約 0.96。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 8b591ede86
+  criterion: LQ-Q5
+  where: qc_box:qc.proof.q2w_0502
+  level: 改
+  problem: 題目給 μW、要填 nW，可是 1 μW ＝ 1,000 nW 只寫在答完的說明裡，故事也只出現過 nW、沒有說它多大；dB 算對的學生會敗在單位換算。
+  suggest: 題幹最後加：「1 μW ＝ 1,000 nW。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: bba752b8d3
+  criterion: LQ-C4
+  where: qc_box:qc.proof.q3a_0201
+  level: 改
+  problem: 正確的理由是「光子能量要剛好對上能階差」，q3b、q3w 也考「光子能量」，可是故事只說頻率要對上，沒有出現過光子，也沒有說頻率和能量的關係；「能量一階一階」只在可以跳過的 1985 那扇窗和工具卡裡。學生只能靠「剛好對上」四個字去配。
+  suggest: 在 qc.story.3-3[2] 後補學姊四句：「微波的能量，是一份一份給的。」「一份叫一顆光子。」「頻率越高，一份的能量越大。」「一份要剛好等於一階，1 號才收。」卡片 qc.card.c3.level 也加：「頻率決定一顆光子的能量。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: e9ef384324
+  criterion: LQ-Q6
+  where: qc_box:qc.proof.q3a_0305
+  level: 改
+  problem: 說明用「EJ 低約 12%」「跟著 √EJ 走」解釋，EJ 從來沒有出現過；算錯的學生看完還是不知道自己錯在哪。q3b_0305、q3w_0305 的說明也一樣。
+  suggest: 改用故事教的方法：「電阻高 12%，頻率約低一半的 %，是 6%。」「5.0 × 0.94 ＝ 4.7 GHz。」q3b_0305 同樣改寫。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: dd26dd31f7
+  criterion: LQ-Q6
+  where: qc_box:qc.proof.q3w_0305
+  level: 改
+  problem: 照故事的「一半」去算會得到 4.7，畫面卻把正解寫成 4.38，說明又先走 EJ 開根號那條沒教過的路；答對的學生會以為自己只是矇到。
+  suggest: 正解改成 4.7（容許 ±10% 照舊），說明先寫：「電阻高 0.6 ÷ 6.4，約 9.4%。」「頻率約低一半的 %，約 4.7%。」開根號的精算移到最後一句，標「更精確的算法」。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: eaa4b73081
+  criterion: LQ-U6
+  where: qc_box:qc.proof.q4b_0601
+  level: 改
+  problem: 重來 1,000 次、等兩個 T1，答案 135，和維修單、第 4-3 幕「1,000 剩 368，368 剩 135」是同一組數字，背得出 135 就過關。說明又算出 137，和正解 135 對不起來。
+  suggest: 改成重來 2,000 次，正解 271，容許 ±6%。說明改成：「過了第一個 T1，約剩 740 次。」「再過一個，740 × 0.37，約 274 次。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 54b9ba7aa2
+  criterion: LQ-U6
+  where: qc_box:qc.proof.q4w_0601
+  level: 建議
+  problem: T1 ＝ 100 μs、再等 100 μs，和第 4-3 幕的情境和數字一樣。
+  suggest: T1 改成 60 μs，等待時間也都改成 60 μs，選項不用動。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 807106a494
+  criterion: LQ-T1
+  where: qc_box:qc.proof.q4w_0607
+  level: 建議
+  problem: 正解寫「甲附近氧化層裡」，氧化層沒有教過，學生不知道它在晶片上還是別的地方。
+  suggest: 正解改成：「甲附近的晶片表面，有缺陷的頻率飄到和甲對上」。說明裡的「氧化層」也改成「晶片表面」。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 1bf11edceb
+  criterion: LQ-T1
+  where: qc_box:qc.proof.q5w_0702
+  level: 改
+  problem: 題目用「邏輯錯誤率」「實體錯誤率」，故事只說過「那份弄丟」和「每顆錯在幾 %」；一週後沒有提示的學生分不出這兩個詞各指什麼。
+  suggest: 題幹改成：「某團隊量到，保護後每輪的錯誤率：」「碼距 3 是 2%，碼距 5 是 3%，碼距 7 是 4.5%。」「每顆的錯誤率，在門檻的哪一邊？」說明裡的「邏輯錯誤率」也改成「保護後的錯誤率」。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 7d8bfb78e6
+  criterion: LQ-C4
+  where: qc_box:qc.proof.q6a_0905_shuffle
+  level: 擋
+  problem: 題幹是「把 16 個編號放進疊加」，q6b、q6w 和證明上的句子也都靠「疊加」，可是七章的故事和工具卡都沒有出現過這個詞，也沒有說「四個號碼振幅都是 0.5」就叫疊加；只玩過故事的學生不知道三個人一開始做了什麼。
+  suggest: 在 qc.story.6-1[8] 後補學姊三句：「四個號碼都有份，還沒定。」「這就叫疊加。」「量一次，只會落在其中一個。」工具卡 qc.card.c6.cancel 第一行改成：「疊加直接量，只隨機得到一個。」第一章也先把這個詞講一次。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: accepted
+  judged:
+    by: Claude（A6、A2、A3 代理）
+    at: '2026-12-31'
+    why: 對過原文，成立。已補教：c6 說出「疊加」、c11 示範按倍數換算 EC、c15 示範各自連乘再相加
+- id: d4a73c65e5
+  criterion: LQ-T1
+  where: qc_box:qc.proof.q6w_0905_shuffle
+  level: 建議
+  problem: 說明寫「沒有演算法安排干涉」，故事裡一直叫「抵消」，沒有出現過干涉。
+  suggest: 改成：「量一次，只落定成一個結果。」「沒有讓錯的抵消，就只是隨機拿到一筆。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 51abf95339
+  criterion: LQ-C4
+  where: qc_box:qc.proof.q7b_0404
+  level: 改
+  problem: B 卷和 W 卷（q7w_0404）都要先把舊線的熱從「原本的」裡減掉，故事和工具卡只教過「條數乘每條、再加原本的」；7-3 拆線時也是重新加一次，沒示範過減。A 卷不用這一步，重考反而更難。
+  suggest: 在 qc.story.7-3[2] 之後補一句所有人都看得到的：「貓：拆線，就把那幾條的熱減掉。」「貓：24 − 8 × 0.5，也是 20。」工具卡 c7.sum 加一行：「拆掉的線，熱要減掉。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: d6815799bc
+  criterion: LQ-Q5
+  where: qc_box:qc.proof.q7w_0404
+  level: 建議
+  problem: 要把 250 nW 換成 μW，換算在故事裡沒出現過；忘記 1,000 倍的學生會卡在單位，不是卡在總熱負載。
+  suggest: 題目補上換算：「每條帶進 250 nW（1 μW ＝ 1,000 nW）」。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 3bfb36e9da
+  criterion: LQ-U6
+  where: qc_box:qc.proof.q9a_0405
+  level: 改
+  problem: 線全都要用、雜訊不能多、時間等得起，和 9-2 的條件一模一樣，選項也幾乎相同；記得「換細線」就答對。B 卷考銅帶、W 卷算拆幾條，所以三卷都沒考到「條件變了，先動哪裡就跟著變」，而這正是工具卡教的。
+  suggest: 把 A 卷的條件反過來：「有 14 條線，這個月都用不到。雜訊不能變多。量測後天就開始。」選項用「拆掉用不到的線／衰減器搬到上一層／換導熱差的線並夾緊」，正解改成拆線，理由「時間不能等，用不到的線可以讓」。故事 9-2[8] 貓已經講過這個判斷。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: b64aaf64bb
+  criterion: LQ-C4
+  where: qc_box:qc.proof.q9b_0405
+  level: 改
+  problem: B 卷考「上一層多拉銅帶」，教在 9-1；可是沒過時的回看清單 first 只指到 9-2，那一幕沒有講熱往哪邊流，學生回去看不到要補的東西。
+  suggest: '回看清單改成 "first": ["9-1", "9-2"]。'
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 3a5bb33eea
+  criterion: LQ-T4
+  where: qc_box:qc.story.0-0[16]
+  level: 建議
+  problem: 「那套怪規則，就叫量子」把「量子」當成規則的名字，和高一物理的光量子、量子化（一份一份）對不起來，第三章講能量一階一階時也接不上。
+  suggest: 改成：「那套怪規則，叫量子力學。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: c28765801d
+  criterion: LQ-T1
+  where: qc_box:qc.story.1-2[0]
+  level: 改
+  problem: 整章的溫度都用 mK，卻沒有說 mK 是什麼、和 K 差多少；同一個畫面又寫「約 4 K，這裡還要再冷幾百倍」，學生看到 4 和 10，會以為 10 mK 比 4 K 熱。
+  suggest: 改成學姊兩句：「冷到那樣，溫度用 mK 算。」「1,000 mK，才等於 1 K。」qc.story.1-2[5].bench.small[1] 補一句：「4 K 就是 4,000 mK。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: c3b60c1beb
+  criterion: LQ-R1
+  where: qc_box:qc.story.10-1[0]
+  level: 建議
+  problem: 昨晚押了「剛好 19 μW 會停在哪」，這一章開頭直接進第四張單子；20.0 mK 到 10-1[18] 才順帶出現，沒說誰押中、誰洗碗，也沒說為什麼剛好 20（8-1、9-1、12-1 都有）。
+  suggest: 開頭補依選項的回話，例如押中：「貓：20.0。剛好壓線。碗我洗。」沒中：「貓：20.0。你沒押中，我也沒有。碗一起洗。」再加一句共用的：「貓：進來 19，搬走 19。所以停在 20。」（三個選項貓都沒押 20，可直接套用。）
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: rejected
+  judged:
+    by: Claude（A6、A2、A3 代理）
+    at: '2026-12-31'
+    why: 審查包看不到畫面。賭注結果（bet.out）在隔天回來的第一個畫面就播，也會說誰洗碗；審查包的說明已補上
+- id: 888a9830bd
+  criterion: LQ-C2
+  where: qc_box:qc.story.10-1[28].pick.re.ok[1]
+  level: 改
+  problem: 新來的要的是「更安靜」。選對冷板的學生只看到混合室 25 nW 沒動，沒看到雜訊有沒有變少；「4 K 和冷板自己的吵，沒多削到」只有選錯 4 K 的人聽得到，而 q10a_0503 的正解理由就要用這一點。
+  suggest: 在 qc.story.10-1[29] 前補兩句所有人都看得到的：「旁白：螢幕上，雜訊也變少了。」「學姊：每塊自己也會吵。下面的才削得到它。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 2c98355078
+  criterion: LQ-T3
+  where: qc_box:qc.story.10-1[28].pick.re.ok[2]
+  level: 建議
+  problem: 「冷板搬得動」只是貓說了算。會往回推的學生算得出冷板多了很多熱（每條從約 2.5 變約 25 μW），卻看不到冷板的上限，也不知道這是不是教學值。
+  suggest: 改成：「旁白：冷板那格，2.5 變 25 μW。」「旁白：冷板搬得動這些（教學值）。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: eeff313bec
+  criterion: LQ-R1
+  where: qc_box:qc.story.11-1[0]
+  level: 建議
+  problem: 昨晚押了「14 條都多一塊，會停在哪」，這一章開頭沒有結果，也沒人提起誰洗碗；貓說的「14 條一起，總會漏一點」就這樣留著。
+  suggest: 開頭補依選項的回話。共用句：「貓：還是 20.0。多的熱留在冷板。」押中：「貓：你押對了。碗我洗。」沒中：「貓：兩個都沒押中。碗一起洗。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: rejected
+  judged:
+    by: Claude（A6、A2、A3 代理）
+    at: '2026-12-31'
+    why: 審查包看不到畫面。賭注結果（bet.out）在隔天回來的第一個畫面就播，也會說誰洗碗；審查包的說明已補上
+- id: cd8061303f
+  criterion: LQ-T4
+  where: qc_box:qc.story.11-1[19]
+  level: 改
+  problem: 怪事是「脈衝一縮短就衝到第 2 階」，但為什麼短了會推錯，只有學姊一句「越短越容易推錯階」。學生在第三章學的是頻率沒對上就推不動、大聲也沒用；這裡 5.15 對不上 4.91 卻推上去了，兩件事打架沒人解釋。
+  suggest: 在 11-1[19] 後補一句：「學姊：脈衝越短，頻率越散，會碰到旁邊那階。」工具卡 c11.gap 加一行：「脈衝越短，頻率越散，越容易碰到 1→2。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 1a0190021c
+  criterion: LQ-T1
+  where: qc_box:qc.story.11-1[24]
+  level: 改
+  problem: 剛講完「接面讓能階越擠」，下一句又說那個差「看電容」。貓問「跟接面沒關係？」沒人回答就收進工具卡，學生分不清非簡諧性到底由誰決定，而 q11a_0202 就考這個。
+  suggest: 在 11-1[24] 後補一句：「學姊：接面讓它擠。擠多少，看電容。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: '2095926931'
+  criterion: LQ-T1
+  where: qc_box:qc.story.12-1[9].show.lines[3]
+  level: 改
+  problem: 「電荷雜訊」第一次出現，沒說是什麼；後面只說「怕雜訊」「快的代價是吵」。前面幾章的雜訊都是線帶下來的熱雜訊，學生會以為電容改小會讓線變吵。
+  suggest: 規格單後補一句：「學姊：晶片附近的電荷會亂動，頻率就跟著飄。」「學姊：這叫電荷雜訊。跟線上的吵不同。」工具卡 c12.knob 的「更怕雜訊」「不怕雜訊」改成「更怕電荷雜訊」「比較不怕電荷雜訊」。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 852019a517
+  criterion: LQ-T2
+  where: qc_box:qc.story.12-2[5].pick.q
+  level: 改
+  problem: 「差一點都不能少」的「差」是指非簡諧性，可是讀起來像「差一點」。學生要回頭找「差」是什麼，才看得懂這題在限制什麼；12-2[2]「差不能少」也一樣。
+  suggest: 題目改成：「頻率要降到 5.0，非簡諧性不能變小。動哪裡？」12-2[2] 改成：「學姊：5 號降到 5.0。非簡諧性不能變小。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 9d4e002bb6
+  criterion: LQ-R1
+  where: qc_box:qc.story.13-1[0]
+  level: 建議
+  problem: 第 12 章押「三個規格過幾個」，這章開場直接塞新單子，沒人提結果。貓押注時說的「動了接面，總有一項會跑」也沒人收回。
+  suggest: 開場前加兩句：「旁白：報告出來了。三個規格都過。」「貓：只動接面，另外兩項沒跑。」再依押注接洗碗。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: rejected
+  judged:
+    by: Claude（A6、A2、A3 代理）
+    at: '2026-12-31'
+    why: 審查包看不到畫面。賭注結果（bet.out）在隔天回來的第一個畫面就播，也會說誰洗碗；審查包的說明已補上
+- id: 7a61cdb323
+  criterion: LQ-Q3
+  where: qc_box:qc.story.13-2[6].pick.opts[2]
+  level: 改
+  problem: 「照了電阻會降」和「照了頻率會升」是同一件事（上一幕剛教電阻低、頻率高）。兩個錯的選項等於同一個，學生不懂雷射也能刪到只剩正解。
+  suggest: 把 opts[2] 換成證明題會考的迷思：「救得回，調高調低都行」。貓的回話可以沿用。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 225c2d9d90
+  criterion: LQ-T4
+  where: qc_box:qc.story.14-2[2].pick.re.ok、qc.story.14-2[5]
+  level: 改
+  problem: 昨天教「電阻高過 8.9 就救不回，這批要重做」，今天同一盒的 10.0 kΩ 卻可以收。沒人說明「修到目標」和「落在規格內」是兩件事，學生會覺得兩天互相打架，或以為高過目標就一定報廢。
+  suggest: 在 14-2[4] 前後補兩句：「貓：昨天不是說整批重做？」「學姊：修不到目標，還是可能在規格內。算了才知道。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 03a1a3147a
+  criterion: LQ-T4
+  where: qc_box:qc.story.14-3[8].pick.re.half[1]、qc.card.c14.check
+  level: 改
+  problem: 「電阻高 4.5%，頻率低一半」「頻率只差一半」字面上是頻率剩一半，學生可能讀成 5 GHz 掉到 2.5 GHz。
+  suggest: 回話改成「電阻高 4.5%，頻率約低 2.3%。沒錯。」卡片改成「頻率差的 %，約是電阻的一半。」q14a_0304 的理由也改成「頻率跟著 EJ 開根號，% 約只有一半」。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 2b1073c98e
+  criterion: LQ-R1
+  where: qc_box:qc.story.15-1[0]
+  level: 建議
+  problem: 第 14 章押「9.3 kΩ 那片量到幾 GHz」，這章開場沒有結果。貓押的 5.26 沒人收回，洗碗也沒下文。
+  suggest: 開場前加：「旁白：螢幕上的數字：5.02 GHz。」「貓：跟算的一樣。5.26 忘了減 EC。」再依押注接洗碗。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: rejected
+  judged:
+    by: Claude（A6、A2、A3 代理）
+    at: '2026-12-31'
+    why: 審查包看不到畫面。賭注結果（bet.out）在隔天回來的第一個畫面就播，也會說誰洗碗；審查包的說明已補上
+- id: 8d5d41c1ca
+  criterion: LQ-T4
+  where: qc_box:qc.story.15-1[15].me[1].t
+  level: 改
+  problem: 「丟 10 次硬幣，也不會剛好 5 次正面」說得太死。剛好 5 次本來就會發生，學生會帶走錯的機率觀念，而且這句是學生自己講的。
+  suggest: 改成：「丟 10 次硬幣，不一定剛好 5 次正面。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 2824c14b09
+  criterion: LQ-V1
+  where: qc_box:qc.story.16-1[6]、qc.story.16-2[9].pick.re.ok[0]、qc.story.16-2[11]
+  level: 改
+  problem: 「照常接客」「掛牌：今晚不接客」在中文裡有性交易的意思。高中生會笑場或尷尬，注意力離開處置的判斷。
+  suggest: 改成「照常上工」「3 號掛牌：今晚休息。」「在規格內，照常上工。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 831fa44571
+  criterion: LQ-C3
+  where: qc_box:qc.story.18-1[0]（承 qc.story.c17-door.steps[9].bet）
+  level: 改
+  problem: 昨晚貓說「躲開缺陷，就沒人偷它能量。我押 0」。這章開場直接塞新單子，沒有結果也沒人推翻，學生可能留著「避開缺陷就不會出錯」。
+  suggest: 開場前加：「旁白：3 號的 T1 回到 98 μs。每個閘出錯約 0.02%。」「貓：沒了缺陷，還是會自己掉。」再依押注接洗碗。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: rejected
+  judged:
+    by: Claude（A6、A2、A3 代理）
+    at: '2026-12-31'
+    why: 審查包看不到畫面。賭注結果（bet.out）在隔天回來的第一個畫面就播，也會說誰洗碗；審查包的說明已補上
+- id: 256a9d65ec
+  criterion: LQ-T1
+  where: qc_box:qc.story.18-2[2]
+  level: 建議
+  problem: 「每一輪出錯 0.143%」的「一輪」第一次在故事裡出現，沒說是什麼。學生不知道是跑一次程式還是跑一整夜。
+  suggest: 前面加一句：「旁白：檢查位元全部比過一次，叫一輪。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: b7b56774f6
+  criterion: LQ-C2
+  where: qc_box:qc.story.19-2[8].pick.re
+  level: 改
+  problem: 三個選項裡，「碼距 15 的一份，要 449 顆」沒有自己的回話。選這句的學生只聽到第二句錯在哪，不知道自己懷疑的 449 其實是對的。
+  suggest: 補一段回話：「貓：225 × 2，減 1，是 449。」「貓：檢查的有算進去。這句沒錯。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 9ddbe10806
+  criterion: LQ-T2
+  where: qc_box:qc.story.2-2[2]
+  level: 建議
+  problem: 「只受得了 0.01 個」：雜訊用「個」算，又出現不到一個，學生不知道 0.01 個是什麼意思。
+  suggest: 在後面補一句學姊的話：「0.01 個，是平均下來的數。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 12674de8d2
+  criterion: LQ-T1
+  where: qc_box:qc.story.2-4[3]
+  level: 改
+  problem: 「衰減器」第一次出現就直接拿來辦案，前面只叫「零件」；「冷板」也是第一次出現就當選項。三題證明題和證明上的句子都用衰減器，學生不一定連得起來。
+  suggest: 把 qc.story.2-2[3] 改成：「倉庫有零件，叫衰減器。」「它能把雜訊削小。」並在 qc.story.2-4[6].phrase.q 前補一句：「冷板，是混合室上面那層。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 98b5a5774c
+  criterion: LQ-U2
+  where: qc_box:qc.story.20-1[3]
+  level: 建議
+  problem: 閘在第 11、12、16、17 章都用過，第 16 章還跑過 500 個閘的程式；貓這裡卻說沒聽過，四句後又說前幾晚算過。學生接不上自己已經會的東西。
+  suggest: 20-1[3] 改「貓：閘我知道。推它一次，就是一個閘。」20-1[4] 改「學姊：對。對量子位元做的一個動作。」後面照舊。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 78c0eebb0f
+  criterion: LQ-T4
+  where: qc_box:qc.story.20-2[8]
+  level: 改
+  problem: 前幾晚（17-1）貓用「每個閘 0.02%，500 個，大約一成」把錯直接相加，還跟報表對上；這一章卻說不能用加的。學生會覺得兩晚互相矛盾，不知道何時能加。
+  suggest: 在 20-2[8] 之後補三句。貓：「上次 500 個閘，我用加的也對上了。」學姊：「那次錯很少，加起來剛好差不多。」學姊：「錯一多，就差很遠。所以一律用乘的。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 28ce9c74fb
+  criterion: LQ-C1
+  where: qc_box:qc.story.20-2[9]
+  level: 建議
+  problem: 怪事問「怎麼像雜訊」，謎底算出來卻是 55% 全對。學生會想：一半以上都對，答案明明看得出來，哪裡像雜訊？
+  suggest: 把怪事改成數字撐得住的說法。20-1[2].note.t[2] 改「真的機器跑出來，怎麼錯這麼多？」；20-2[10] 改「難怪新來的說，錯很多。」案子的怪事一句同步改。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 03fa622912
+  criterion: LQ-Q5
+  where: qc_box:qc.story.21-2[3].pick
+  level: 改
+  problem: 這一章剛分清楚單位元閘和雙位元閘，題目卻問「幾個雙位元閘」，只給「程式 120 個閘」。認真的學生會問：這 120 個都是雙位元閘嗎？條件不夠就算不出 210。
+  suggest: 21-1[5].note.t[0] 改「這支程式，我只寫 120 個雙位元閘。」21-2[3].pick.ctx0 改「程式 120 個雙位元閘。編譯器插了 30 個 SWAP。」21-3[3].pick.ctx0 同樣改成「程式 90 個雙位元閘。編譯後一共 150 個。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 22d3a5731a
+  criterion: LQ-C2
+  where: qc_box:qc.story.23-1[10].me[1].t
+  level: 改
+  problem: 這一句是學生要選的回話，開頭卻寫著「貓：」，內容也是貓剛講過的話。學生會搞不清楚是誰在說，選了也沒有用到自己的想法。
+  suggest: 改成學生的話：「號碼要乘 4，步數只要乘 2。」後面貓的回話「4 開根號是 2。又是開根號。」照舊。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: c08a1a7918
+  criterion: LQ-C2
+  where: qc_box:qc.story.23-1[14]
+  level: 建議
+  problem: 怪事問的是「題目再大，也是快這麼多倍嗎」。真正推翻它的一步（一百萬個省六百多倍，一億個省六千多倍），六句全由貓算完，學生只是在旁邊看。
+  suggest: 算完一百萬個後插一題：「號碼變一億個，省幾倍？」選項「還是六百多倍」「✓六千多倍」「六萬多倍」。原本 23-1[17] 到 [19] 改成選完的回話。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 71694cc575
+  criterion: LQ-T4
+  where: qc_box:qc.story.23-1[7]
+  level: 建議
+  problem: 貓說 64 個轉 6 步「省了十倍左右」，是拿全部 64 個去除；同一幕後面算一百萬個，卻用平均試一半。照前面的算法做隔天的題，答案會差一倍，而且沒人說十倍算錯。
+  suggest: 改成不談省幾倍。23-1[7]「貓：64 個轉 6 步。大約十個號碼轉一步。」23-1[8]「貓：256 個照這樣算，轉 24 步。真的。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 75c7de1946
+  criterion: LQ-Q4
+  where: qc_box:qc.story.24-1[16]
+  level: 改
+  problem: 學姊剛說完「像分子裡的電子」，三句後的正解就是「電池材料裡的電子」。學生對字就能選，不用想為什麼適合。
+  suggest: 把 24-1[14] 到 [16] 移到這一題的後面，讓學生先挑再聽歸類。選完後學姊說：「電子本身就是量子的。這是一種。」「另一種有專門的招數。像秀爾拆大數。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 1562eaa203
+  criterion: LQ-T3
+  where: qc_box:qc.story.24-1[24].show.small
+  level: 改
+  problem: 小字寫「都是估計。後兩個是預印本。」可是最後一行是中研院已經做出來的 20 個，不是估計，也不是預印本。學生照字面讀，會把真的做出來的當成估計。
+  suggest: 小字改成「前三行是估計。2025、2026 年的是預印本。」第四行另寫「（實際做出來的）」。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: dfe44e629f
+  criterion: LQ-T4
+  where: qc_box:qc.story.24-1[25]
+  level: 建議
+  problem: 表上只放中研院的 20 個，貓接著說「20 個，對上好幾萬個。差好遠」。學生會以為全世界最大的機器就是 20 個。
+  suggest: 表裡補一行國外已做出的機器（查證後附年份），或在 24-1[25] 前加旁白：「國外有更多顆的機器。離好幾萬個也還很遠。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 4f196a7b16
+  criterion: LQ-C2
+  where: qc_box:qc.story.25-1[20]
+  level: 建議
+  problem: 怪事問「40 個，兩台筆電夠嗎」。學生只排過 4 個的卡片，表就把 40 個要 17,600 GB 寫出來，貓接著說一千一百台。答案是看到的，不是推出來的。
+  suggest: 表先只放 10、20、30 個。接著問：「30 個約 17 GB。40 個約要多少？」選項「約 23 GB」「約 34 GB」「✓約 17,600 GB」。選完再補上 40 個那一行。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 37ae756450
+  criterion: LQ-T2
+  where: qc_box:qc.story.26-2[9].pick.opts[1]
+  level: 建議
+  problem: 昨晚的表寫 40 個要 17,600 GB，這裡的正解變成約 16,000 GB，貓還說「昨晚算過」。記得昨晚數字的學生會以為有一次算錯。
+  suggest: 在 pick.re.ok[1] 前加一句。貓：「昨晚是 17,600。一兆是約數，所以差一點。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: fb43dd1f49
+  criterion: LQ-R1
+  where: qc_box:qc.story.26-3[5]
+  level: 建議
+  problem: 單子揭曉是三年前寫的，可是第 22 章那張寫「我今天就要一半以上」，最下面一行還被撕掉，學生當晚就是照「今天要」選答案的。這兩件事都沒有人提起，記得的學生會覺得對不上。
+  suggest: 在 26-3[8] 後補三句。貓：「那張『今天就要』呢？」學姊：「三年前的今天。那晚我真的很急。」學姊：「撕掉的那行，是我的名字。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 122e1438b1
+  criterion: LQ-T1
+  where: qc_box:qc.story.3-2[0].menu.items[2].do[0].show.lines[1]
+  level: 建議
+  problem: 紀錄單只寫「電阻高 2%」，沒有說是哪裡的電阻、什麼時候量的；證明題卻寫「接面的室溫電阻」，學生要自己猜是同一件事。
+  suggest: 在紀錄單加一行小字：「電阻：在室溫，量那顆的接面。」「接面，是它最關鍵的零件。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: f5ac5598a1
+  criterion: LQ-C2
+  where: qc_box:qc.story.3-3[1].pick.re.other[0]
+  level: 建議
+  problem: 選錯的學生聽到「我就說吧。……欸？隔壁倒是動了。」，這段話沒有說出 1 號幾乎沒動，不容易看出自己錯在哪。
+  suggest: 第二張紙條改成：「……欸？1 號幾乎沒動。」「隔壁倒是動了。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: cb15c98fa9
+  criterion: LQ-C3
+  where: qc_box:qc.story.5-1[7]
+  level: 改
+  problem: 貓抄三份錯在哪沒有說清楚：學姊說「沒看過的量子狀態，抄不了」，學生會反過來想「那先看一眼就抄得了」，隔天很容易選「各讀一次，記下來再寫回去」。
+  suggest: 在這句前面補學姊兩句：「看一眼，它就定了。」「抄到的，是看完以後的樣子。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: eef1ed9e1a
+  criterion: LQ-I3
+  where: qc_box:qc.story.5-3[2].bench.hint
+  level: 改
+  problem: 提點叫學生「看哪一顆夾在中間」，只有兩盞燈都說不一致時才對；翻的是第 1 或第 3 顆時，照著做會抓錯人。怎麼從兩盞燈推出是哪一顆，全章也沒有別的地方講清楚，開頭的怪事就少了謎底。
+  suggest: 提點改成：「兩盞都不一致，是中間那顆。」「只有一盞不一致，是它靠外的那顆。」這兩句也加進工具卡 qc.card.c5.noread。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: a8f3859b79
+  criterion: LQ-T4
+  where: qc_box:qc.story.5-4[2]
+  level: 改
+  problem: 「碼距，就是要錯幾顆才瞞得過」：學生剛在第 5-2 幕翻兩顆就騙倒貓，會以為三顆的碼距是 2，和後面的碼距 3 對不上。
+  suggest: 改成學姊兩句：「碼距 3，能修好一顆錯。」「碼距 5，能修好兩顆錯。」再接原本的「碼距越大，要用的顆數越多。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: d482615e62
+  criterion: LQ-C4
+  where: qc_box:qc.story.6-2[0].bench.small[1]
+  level: 改
+  problem: 故事只說「跳到虛線的另一邊」，沒有說虛線是平均；證明題卻寫「翻到平均另一邊」「對平均線翻過去」，學生對不起來。q6b 考「先翻再標」，要知道虛線是平均，才推得出一樣高時翻了等於沒翻。
+  suggest: 這行後面加一句：「虛線，是四條的平均。」並在 qc.story.6-2[4] 前補：貓「我先翻再標，怎麼還是兩百多？」學姊「先翻的時候，四條一樣高。」「平均也一樣高，翻了等於沒翻。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 7ae468c8ab
+  criterion: LQ-C2
+  where: qc_box:qc.story.6-2[5]
+  level: 改
+  problem: 1、2、4 號去哪了，正解只說「有正有負，加一加沒了」；學生看到的是 1、2、4 號都是正的、跳過虛線變成 0，兩邊接不起來，抵消會變成一句背下來的話。只標記為什麼量不出差別，也沒有說。
+  suggest: 選完後補學姊幾句：「3 號變負，平均就掉到 0.25。」「1、2、4 號從 0.5 翻過去，剛好是 0。」「3 號從負 0.5 翻過去，變成 1。」只標記那段補：「負 0.5 自己乘自己，還是 0.25。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 75b69ea4fa
+  criterion: LQ-T4
+  where: qc_box:qc.story.6-5[14]
+  level: 改
+  problem: 這裡用「有人知道你在」「整棟都知道」來推翻又醒又睡，學生會帶走「要有人看到，才會定下來」這個常見迷思；「消息跑出來就算被讀過」要到散場後的卡片才出現。
+  suggest: 在「消息早跑光了。整棟都知道。」後補學姊兩句：「就算沒人看，也一樣。」「消息一跑出來，就算被讀過了。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 51d9dd1b86
+  criterion: LQ-T4
+  where: qc_box:qc.story.7-1[12]
+  level: 建議
+  problem: 貓在機器冷著的時候直接接線、拔線，溫度計馬上有反應；第一季 4-4 說過換零件要整台回溫，9-2 也說換線要回溫。學生會以為冷凍機能冷著接線，前後也對不起來。
+  suggest: 在 qc.story.7-1[10] 前後補一句說明：「旁白：真的要先回溫才能接線。這裡先省略。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: c62efe78d3
+  criterion: LQ-T4
+  where: qc_box:qc.story.7-1[18]
+  level: 建議
+  problem: 「熱只能沿著線走」說得太滿，真空裡還有輻射傳熱；兩句後又說訊號也會變成熱，「只能」馬上被打破。
+  suggest: 改成：「旁白：線外面沒有空氣。熱主要沿著金屬走。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: dfcb215741
+  criterion: LQ-Q4
+  where: qc_box:qc.story.7-2[7].pick.opts[2]
+  level: 建議
+  problem: 線有 24 條，答案也是 24 μW；新線 12、原本也是 12。隨手抄題目裡的 24 也會對，而答對的回話只說「比 19 還多」，沒說 24 怎麼來。
+  suggest: re.ok 最前面補一句：「貓：新的 12，加原本的 12。24。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 841b6c561b
+  criterion: LQ-I3
+  where: qc_box:qc.story.7-3[2].pick.re.new[0]
+  level: 改
+  problem: 選 8 或 12.5 的學生只聽到「那很夠啊」和「溫度計還是不肯回 20 mK」，沒人說漏了哪一項；下一句貓直接說「才多 1」，他接不上這個 1 從哪來。
+  suggest: re.new 改成：「貓：8？原本那 12，又漏掉了。」「貓：加起來 20，比 19 還多 1。」re.once 改成：「貓：12.5？16 條只算到 1 條。」「貓：8 加 12 是 20，比 19 還多 1。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 86255eb85a
+  criterion: LQ-T2
+  where: qc_box:qc.story.8-2[8]
+  level: 改
+  problem: 學生照著按 20 × 1.12，計算機是 22.4，貓卻說「22.5。跟溫度計一樣」。這一步正是要他相信開根號算得準，卻差了 0.1，會以為自己按錯。
+  suggest: 少捨一位：8-2[6]「貓：那先算 24 ÷ 19。再開根號。」8-2[7]「貓：計算機說，約 1.124。」8-2[8]「貓：20 × 1.124，約 22.5。跟溫度計一樣。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 006043be21
+  criterion: LQ-T4
+  where: qc_box:qc.story.c10-door.steps[1].note.t[0]
+  level: 建議
+  problem: 「加了，那層熱 10 倍」會被讀成整個混合室的熱（約 19 μW）變 10 倍；變 10 倍的只有這條線送脈衝的那一份。
+  suggest: 改成：「最底下不加。脈衝在那層的熱會變 10 倍。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: ed63b72c73
+  criterion: LQ-R1
+  where: qc_box:qc.story.c12-door.steps[7].bet.q
+  level: 建議
+  problem: 押的三個規格，12-2 的貓才剛算完「三個都過」，沒什麼好猜；而下一章（13-1）開頭也沒有報告結果，沒人提起誰洗碗。
+  suggest: 下一章開頭補：「貓：報告來了。三個都過。」押中：「貓：你押對了。碗我洗。」沒中：「貓：兩個都沒押中。碗一起洗。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: a09c329187
+  criterion: LQ-C3
+  where: qc_box:qc.story.c14-door.steps[6].bet
+  level: 建議
+  problem: 14-3 貓才承認 5.26 忘了減 EC、自己圈起來，押注時又說「背面寫 5.26。客人永遠是對的」。當晚最後一句停在已經推翻的數字。
+  suggest: 讓貓換個理由押，不要回頭信 5.26。例如多一個選項「約 4.9 GHz」，貓說：「昨天剛好而已。今天哪有這麼準。」「我押 4.9。輸的洗碗。」5.26 仍留給漏減 EC 的學生選。
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
+- id: 1f6a13ffeb
+  criterion: LQ-T4
+  where: qc_box:qc.story.c9-door.steps[1].note.t[0]
+  level: 改
+  problem: 回覆寫「銅線不散熱，只會帶熱進來」，工具卡 c9.first 也寫「多接線，都沒有用」，沒說是從哪接到哪。學生會帶走「銅不能散熱」；實際上同一層裡用銅把線夾緊，正是第七章教的熱錨定。
+  suggest: 回覆改成：「從上面接銅線下來，只會帶熱進來。」工具卡那行改成：「面板調低、從上層多接線，都沒有用。」
+  by: A3
+  agree: 1/1
+  standard: '0.4'
+  at: '2026-12-31'
+  status: open
 - id: 7c95c1cc5b
   criterion: LQ-U4
   where: quantum_v3:u0.case.data

@@ -1,0 +1,36 @@
+id: RF-2026-12-31-new
+to:
+- A6
+- A2
+trigger: R3
+why: 3 則「標準沒涵蓋」：可能要新增標準
+criterion: （新標準？）
+standard: '0.4'
+status: done
+at: '2026-12-31'
+ask: 請決定：改寫判準／拆成兩條／新增標準／維持並寫明例外。改完更新 rules/learning_quality.yaml（判準改變換小版號），把這張單的 status 改成 done，並寫下改了什麼。
+doubts:
+- where: fab_v4:p4.chal.x_se2
+  kind: 標準沒涵蓋
+  note: 挑戰題寫「照你學過的規律變」，可是漏電每熱 18 度變兩倍要到下一案 8-1 才教。看不出挑戰題何時開放、先備是哪一站。標準沒有規定挑戰題要標出先備或開放條件。
+  by: A3
+- where: fab_v4:p4.chal.x_se3
+  kind: 標準沒涵蓋
+  note: 缺陷密度和良率在這個案子裡沒有出現，應該是別的工作站教的。看不出挑戰題何時開放；標準沒有規定挑戰題要標出先備或開放條件。
+  by: A3
+- where: qc_box:qc.story.26-3[5]
+  kind: 標準沒涵蓋
+  note: 標準沒有一條管整季故事前後一致（單子的年代、線索有沒有收）。單看一章驗不出來，建議加一條跨章的檢查。
+  by: A3
+doubts_ids:
+- 626cee5607
+- 79533d867e
+- 942619a6f7
+done:
+  at: '2026-12-31'
+  by:
+  - A6
+  - A2
+  standard: '0.5'
+  decision: 併入既有條文
+  what: 跨章一致併進 LQ-R1；挑戰題的先備由開放條件（after）管，不另立條文

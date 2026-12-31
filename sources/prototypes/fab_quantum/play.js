@@ -91,7 +91,7 @@ const go = async (n, at) => { run++; redo = false; view = null; V = {}; MISS = {
 const opened = i => !i || !!S.fin[CASES.ch[i - 1].id], doorAfter = id => { const i = CASES.ch.findIndex(c => c.id === id); return i === CASES.ch.length - 1 ? !!S.fin[id] : opened(i + 1); };
 const due = () => SETS.filter(s => ['ready', 'half', 'week'].includes(NOUS_PROOF.view(P.led, s, P.now()).st));
 /* 押了、下一章還沒開的那一注：{ b 押什麼, m 選了哪個, nx 下一章 } */
-const waiting = () => { const i = CASES.ch.findIndex(c => !S.fin[c.id]), b = i > 0 && !S.ch[CASES.ch[i].id] && betOf(CASES.ch[i - 1]), m = b && S.mem[b.key]; return m ? { b, m, nx: CASES.ch[i] } : null; };
+const waiting = () => { const j = CASES.ch.findIndex(c => !S.fin[c.id]), i = j < 0 ? CASES.ch.length : j, nx = CASES.ch[i], b = i > 0 && !(nx && S.ch[nx.id]) && betOf(CASES.ch[i - 1]), m = b && S.mem[b.key]; return m && !m.seen ? { b, m, nx } : null; };   // 最後一章沒有下一章，看過結果就記 seen
 const back = () => due().length || waiting()?.m.day < P.today();   // 隔天了：有證明可以拿，或押的有結果了
 const begun = () => !!Object.keys(S.ch).length || !!S.fin.c0, viewOf = id => NOUS_PROOF.view(P.led, setOf(id), P.now()), when = v => NOUS_PROOF.when(v, P.now());
 const keep = () => NOUS_KEEP.out(P, openDlg, toast), restore = () => NOUS_KEEP.back(P, openDlg, () => { S = JSON.parse(localStorage.getItem(KEY)) || S; go(back() ? 'back' : begun() ? 'home' : 'title'); toast('接回來了'); });
@@ -99,7 +99,7 @@ N.title = async () => { stage(ART.closed()); const i = await choose('<h1>打開�
 /* 隔天回來的第一個畫面：貓說一句，下面就是證明鈕。考過的內容一個字都不先提 */
 N.back = async () => { const d = due(), w = waiting(); if (!back()) return go('home'); stage(fridge(0)); const nx = CASES.ch.find(c => !S.fin[c.id]), st = d.length && viewOf(d[0].case).st;
   const hi = w ? ['你回來了。', `你押「${w.m.v}」，貓押「${wager(w.b, w.m).cat}」。`] : [`你回來了。${nx ? nx.part ? '桌上有一張新的委託單。' : `${nx.year ? nx.year + ' ' : ''}那扇門還開著。` : OT.length ? '今天沒有新的委託單。' : '七扇門都還開著。'}`], opts = [...(d.length ? [st === 'half' ? '把剩下那題做完' : st === 'week' ? '先換金色，兩題' : '先拿證明，兩題'] : []), '往下走'];
-  const i = await choose(`${boxHTML('貓', hi)}${w ? boxHTML('*', w.b.out + (w.b.late ? '' : '<br>' + { you: '碗歸貓洗。', cat: '碗歸你洗。', none: '兩個都沒中，一起洗碗。' }[wager(w.b, w.m).win])) : ''}${d.length ? `<p>〈${d[0].name}〉${ST[st]}。</p><p class="small">沒有提示。${d.length > 1 ? `後面還有 ${d.length - 1} 張。` : ''}</p>` : ''}`, opts); go(d.length && !i ? 'proof:' + d[0].case : w ? 'ch:' + w.nx.id : 'home'); };
+  const i = await choose(`${boxHTML('貓', hi)}${w ? boxHTML('*', w.b.out + (w.b.late ? '' : '<br>' + { you: '碗歸貓洗。', cat: '碗歸你洗。', none: '兩個都沒中，一起洗碗。' }[wager(w.b, w.m).win])) : ''}${d.length ? `<p>〈${d[0].name}〉${ST[st]}。</p><p class="small">沒有提示。${d.length > 1 ? `後面還有 ${d.length - 1} 張。` : ''}</p>` : ''}`, opts); if (w && !w.nx) { w.m.seen = 1; save(); } go(d.length && !i ? 'proof:' + d[0].case : w?.nx ? 'ch:' + w.nx.id : 'home'); };
 const ST = { locked: '', wait: '可以拿證明', ready: '可以拿證明', half: '還有一題', repair: '補一次，再考一次', empty: '題目都考過了', held: '證明拿到了', week: '可以換金色', gold: '金色' };
 const stOf = v => v.st === 'wait' ? `${when(v)}起，可以拿證明` : v.st === 'held' && v.empty ? '證明拿到了，隔週題準備中' : ST[v.st];
 const NONEW = '每一組題目都考過了。新題做好，會出現在樓層裡。';

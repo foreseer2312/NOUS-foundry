@@ -6,10 +6,10 @@
 # 改版：細修不換版號；判準改變才換小版號（0.2…），並在 changes 寫明影響範圍（affects）：
 #       受影響的單元自動重審（審查包的雜湊只看適用的條文和單元內容），受影響的舊版疑問不再累積。
 # 適用範圍（applies）：unit＝職業案例單元；daily＝每日一猜（首頁、單題、約 20 秒、先猜再看為什麼；不計分、沒有提點、沒有隔天驗收）。
-#       沒寫 applies 的兩種都適用。
-version: '0.3'
+#       station＝工作站（V5 半導體館九站）；case＝案子（V5 半導體館三案、量子館每一章）。沒寫 applies 的都適用。
+version: '0.5'
 maturity: 假設
-scope: NOUS 科學主題館的職業案例單元與每日一猜；學習者是高中生，以高一學科程度為地板
+scope: NOUS 科學主題館的案子、工作站、職業案例單元與每日一猜；學習者是高中生，以高一學科程度為地板
 # 北極星：「學會」＝隔一段時間、不靠提示、自己做得出來（頁面上的「真的會」：明天換一個情境、不給提示，還做得到）
 north_star: 隔一段時間、不靠提示、自己做得出來
 
@@ -21,18 +21,7 @@ north_star: 隔一段時間、不靠提示、自己做得出來
 reviewer: {role: A3, provider: gemini, model: gemini-3.8-flash, passes: 1}
 
 # 要審查的頁面（同一館只審最新版）
-pages: [quantum_v3, semi_v3, v3_opening]
-
-# 還沒納入審查的頁面（A6，2026-12-29）：這兩頁的版型是「工作站／案子」，不是上面的「職業案例單元」或「每日一猜」，
-# 直接加進 pages 只會得到一堆「標準沒涵蓋」。現在各自由 by 列的檢查顧著；要納入，先在 applies 加一種版型、補 blocks，再換小版號。
-# carry＝不看版型、到時候可以直接沿用的條文。
-not_yet:
-  fab_v4:
-    by: [fab_v4/build/check_st.js（每站每題的必過檢查）, foundry module check（學習模組、隔天驗收版）, foundry cases check（證明題）, 獨立盲解, 沒學過的人（35%）]
-    carry: [LQ-U6, LQ-T2, LQ-T3, LQ-T4, LQ-Q1, LQ-Q2, LQ-Q3, LQ-Q4, LQ-Q5, LQ-Q6, LQ-H1, LQ-H2, LQ-V1, LQ-V2]
-  qc_box:
-    by: [foundry cases check（證明題）, tests/quantum（node --test、play.e2e.js）, 獨立盲解, 沒學過的人（35%）]
-    carry: [LQ-U6, LQ-T2, LQ-T3, LQ-T4, LQ-Q1, LQ-Q2, LQ-Q3, LQ-Q4, LQ-Q5, LQ-Q6, LQ-V1, LQ-V2]
+pages: [fab_v4, qc_box, quantum_v3, semi_v3, v3_opening]   # quantum_v3、semi_v3 已退出把關，平常載入時就不在
 
 # 單元裡有哪些區塊，各自的學習用途（程式遇到不在這裡的區塊，記一筆「標準沒涵蓋」）
 blocks:
@@ -96,7 +85,7 @@ criteria:
 
   - id: LQ-U2
     layer: 單元弧線
-    applies: [unit]
+    applies: [unit, station, case]
     name: 先備接得上
     ask: 換一種學生，他會遇到什麼？（原則 2）
     pass: 先備暖身驗的是這個單元真正要用的先備，且在高一程度內；超出地板的工具（開根號、對數……）在單元裡有教到或有提示。頁面計算機有按鍵、題目給了數值或提示的 ln、e^x、三角函數、√，以及單元裡直接給出、照著代入的公式，不算超出地板（v0.3）
@@ -141,10 +130,10 @@ criteria:
 
   - id: LQ-U6
     layer: 單元弧線
-    applies: [unit]
+    applies: [unit, station, case]
     name: 驗收換情境、不靠提示
     ask: 這個證據撐得起「真的會」嗎？（鐵律 2）
-    pass: 驗收題換了情境或數字，不和情境、講解、隨堂題用同一組數字；涵蓋學習目標；不靠記住前面的答案就答得出來
+    pass: 驗收題換了情境或數字，不和情境、講解、隨堂題用同一組數字；涵蓋學習目標，回報主管要用到的那一步一定要考到；不靠記住前面的答案就答得出來。量測題（meas）也要換數字，沒換的列「改」；同一台機器的規格沿用不算同一組數字；同一張證明的幾卷要考同一種能力（v0.5）
     bad: 驗收題沿用情境的 24 條線、0.5 μW（背答案也能過）
     check: [程式, A3]
     level: 擋
@@ -167,7 +156,7 @@ criteria:
   # ── B 講解：這一步，是他在想，還是我們在講？（主責 A2，A3 協作）
   - id: LQ-T1
     layer: 講解
-    applies: [unit]
+    applies: [unit, station, case]
     name: 一段一個新觀念
     ask: 這一步，是他在想，還是我們在講？（原則 8）
     pass: 一段講解只帶進一個新觀念；新名詞第一次出現時有白話說明；講解之後馬上有一題讓學生用一次
@@ -179,7 +168,7 @@ criteria:
 
   - id: LQ-T2
     layer: 講解
-    applies: [unit, daily]
+    applies: [unit, daily, station, case]
     name: 不量到別的能力（閱讀負荷）
     ask: 換一種學生，他會遇到什麼？（原則 2）
     pass: 句子不過長；不需要課外背景就看得懂；計算量不喧賓奪主（要學的是觀念時，數字好算）
@@ -190,7 +179,7 @@ criteria:
 
   - id: LQ-T3
     layer: 講解
-    applies: [unit, daily]
+    applies: [unit, daily, station, case]
     name: 假設說是假設
     ask: 學生知道哪些是真的量測、哪些是為了好算的假設嗎？
     pass: 教學值、假設情境、估算都讓學生看得出是假設（標「教學值」「假設」「約」）；真實數據說得出來源或年份
@@ -201,10 +190,10 @@ criteria:
 
   - id: LQ-T4
     layer: 講解
-    applies: [unit, daily]
+    applies: [unit, daily, station, case]
     name: 不製造迷思
     ask: 學生讀完，會不會帶走一個錯的觀念？
-    pass: 比喻與簡化不讓學生帶走錯的觀念；用詞不和其他學科的意思打架；簡化之處說明「這裡先簡化」
+    pass: 比喻與簡化不讓學生帶走錯的觀念；用詞不和其他學科的意思打架；簡化之處說明「這裡先簡化」。觀念講錯是「擋」；觀念沒錯、只是漏標簡化，列「改」（v0.5）
     bad: 「缺陷常會自己飄走」（其實飄的是缺陷的頻率）；「三位用實驗驗證貝爾不等式的物理學家」（應是驗證量子系統違反它）
     check: [A3]
     level: 擋
@@ -226,7 +215,7 @@ criteria:
   # ── C 題目：量到要量的，不量到別的（主責 A3）
   - id: LQ-Q1
     layer: 題目
-    applies: [unit]
+    applies: [unit, station, case]
     name: 量到目標
     ask: 這題答對，代表他會了哪一個目標？
     pass: 每題對得到一個學習目標或先備；主要考的是觀念或判斷，不是閱讀速度、計算量或課外知識
@@ -237,7 +226,7 @@ criteria:
 
   - id: LQ-Q2
     layer: 題目
-    applies: [unit, daily]
+    applies: [unit, daily, station, case]
     name: 只有一個說得通的答案
     ask: 懂的學生會不會選到兩個都對？
     pass: 盲答與答案一致，且沒有兩個選項都說得通
@@ -248,7 +237,7 @@ criteria:
 
   - id: LQ-Q3
     layer: 題目
-    applies: [unit, daily]
+    applies: [unit, daily, station, case]
     name: 錯的選項是真的迷思
     ask: 選錯的學生，是哪一種想法？
     pass: 每個錯的選項對應一個學生真的可能有的想法（迷思、常見算錯、漏掉一步），說明點出錯在哪；不放湊數的選項
@@ -260,20 +249,20 @@ criteria:
 
   - id: LQ-Q4
     layer: 題目
-    applies: [unit, daily]
+    applies: [unit, daily, station, case]
     name: 不靠線索就猜得到
     ask: 不懂的學生，靠題目長相猜得到嗎？
-    pass: 正解不是唯一特別長、特別精確或特別像課本的那個；題幹沒有洩題；選項長短相近（程式另有 C1）
+    pass: 正解不是唯一特別長、特別精確或特別像課本的那個；題幹沒有洩題（只有正解出現在題幹才算，選項全都列在題幹裡不算）；選項長短相近（程式另有 C1）
     check: [程式, A3]
     level: 改
     owner: A3
 
   - id: LQ-Q5
     layer: 題目
-    applies: [unit, daily]
+    applies: [unit, daily, station, case]
     name: 條件給足、精度合理
     ask: 只看這一屏，他算得出來嗎？
-    pass: 計算題要用的數字都在題目或同一屏的情境表裡；說明用到的數字，題目有交代；要填的數字精度合理（不要求小數第三位）
+    pass: 計算題要用的數字都在題目或同一屏的情境表裡；說明用到的數字，題目有交代；要填的數字精度合理（不要求小數第三位）；查表用的常數由題目給，要考的關係才讓學生自己想起（v0.5）
     bad: 說明出現「12 ÷ 0.215 ≈ 56」，題目沒交代 12 是什麼（quantum u1.proof[1].items.D）
     check: [A3]
     level: 擋
@@ -281,7 +270,7 @@ criteria:
 
   - id: LQ-Q6
     layer: 題目
-    applies: [unit, daily]
+    applies: [unit, daily, station, case]
     name: 說明講「為什麼」
     ask: 答錯的學生，看完說明知道自己錯在哪嗎？
     pass: 每題都有說明；說明講推理或關鍵一步，不只重複答案。進階延伸的逐步題也一樣：每一步填完要有說明，不能只靠下一步的前文帶過（v0.3）
@@ -289,10 +278,22 @@ criteria:
     level: 改
     owner: A2
 
+  - id: LQ-Q7
+    layer: 題目
+    applies: [unit, station, case]
+    name: 答案不一面倒
+    ask: 不看題目、全部押同一邊，會過嗎？
+    pass: 同一種問法（過不過得了、站不站得住、誰比較多）在同一站或同一案裡，兩個方向的答案都出現過
+    bad: 最後一關四題都問「站得住嗎」，答案全是站不住
+    check: [A3]
+    level: 改
+    owner: A3
+    basis: 鐵律 2（猜得到就不是證據）
+
   # ── D 提點：拆步驟 → 看示範 → 回原理（主責 A2）
   - id: LQ-H1
     layer: 提點
-    applies: [unit]
+    applies: [unit, station]
     name: 提點不給最終答案
     ask: 看完提點，最後一步還是他自己做的嗎？
     pass: 三層提點逐層加深（拆步驟指方向、看示範換一組數字、回原理講原理），每一層都留最後一步給學生；不直接寫出這題的答案
@@ -316,7 +317,7 @@ criteria:
   # ── E 互動：互動是為了讓腦袋動起來（主責 A2，A6 協作）
   - id: LQ-I1
     layer: 互動
-    applies: [unit]
+    applies: [unit, station, case]
     name: 每個互動都要他想
     ask: 這一步，是他在想，還是我們在講？（原則 8）
     pass: 每個互動是預測、做決定、自己算一次或自己解釋；只點「下一步」、看答案、展開說明不算互動
@@ -326,10 +327,10 @@ criteria:
 
   - id: LQ-I2
     layer: 互動
-    applies: [unit]
+    applies: [unit, station]
     name: 決定是真的取捨
     ask: 會不會有一個做法一看就是對的？
-    pass: 做決定的每個做法都有真實的代價，限制條件寫清楚；沒有一眼就能淘汰的做法；說明講出為什麼這個代價付得起
+    pass: 做決定的每個做法都有真實的代價，限制條件寫清楚；沒有一眼就能淘汰的做法（最常見的直覺錯誤可以留）；選之前就看得到要用的條件；說明講出為什麼這個代價付得起
     good: quantum u3：換線材（花一週）、移衰減器（傷相干時間）、拆線（少一半位元），各有代價
     check: [A3]
     level: 改
@@ -337,7 +338,7 @@ criteria:
 
   - id: LQ-I3
     layer: 互動
-    applies: [unit]
+    applies: [unit, station, case]
     name: 卡住時接得住
     ask: 他在哪一刻會有感覺？挫折時有人接住嗎？（原則 4）
     pass: 難的地方有提點與第二次機會；答錯的回饋講下一步，不責備
@@ -367,6 +368,103 @@ criteria:
     good: 半導體館「良率掉到 90%」：先填你預測良率會掉多少（%），再看量測結果
     bad: 「你預測會怎樣？A 變高 B 變低 C 不變」——三個方向都攤在眼前，猜中的機率是三分之一
     basis: 推論（v0.3，精進單 RF-2026-12-12-new-2）：生成效應（Slamecka & Graf 1978）；自己產出的預測比從選項挑更能暴露原本的模型
+
+  # ── H 案子：學生親手解開謎題（v0.4，core.md 規則 1、3、8、10；主責 A7，A6 協作）
+  - id: LQ-C1
+    layer: 案子
+    applies: [case]
+    name: 拿掉知識，謎題就解不開
+    ask: 把這一章要學的東西拿掉，故事還講得通嗎？
+    pass: 怪事要用這一章教的知識才解得開；謎底回答得了一開始的怪事，而且一步一步推得出來
+    bad: 謎底是有人忘了關門，知識只是中途順便講
+    check: [A3]
+    level: 改
+    owner: A7
+    basis: core.md 規則 1
+
+  - id: LQ-C2
+    layer: 案子
+    applies: [case]
+    name: 關鍵一步由學生推出來
+    ask: 這一步，是他在想，還是角色在講？（原則 8）
+    pass: 結論出來以前，學生先看到線索、自己押過或做過；選完看得到他的選擇帶來的結果，不是不管選什麼都聽同一段講解
+    bad: 學姊直接說出答案，學生只按「繼續」，之後才問一題剛講過的
+    check: [A3]
+    level: 改
+    owner: A7
+    basis: 原則 1、8；core.md 第 1 節「親手解開」
+
+  - id: LQ-C3
+    layer: 案子
+    applies: [case]
+    name: 角色說錯的話，有被推翻
+    ask: 只記得這句台詞的學生，會帶走什麼？
+    pass: 角色為了劇情說錯的話，同一章裡有看得見的結果或另一個角色把它推翻，而且說清楚錯在哪；沒推翻的不能留到隔天。兩種例外：和過夜賭注綁在一起、隔天的結果會推翻它；整季的主謎，當場有人說是假的，並記進待查清單（v0.5）
+    bad: 貓說「量一次就知道」，後面只換了話題，沒有人說這句不對
+    check: [A3]
+    level: 擋
+    owner: A3
+    basis: LQ-T4 在故事裡的用法
+
+  - id: LQ-C4
+    layer: 案子
+    applies: [case]
+    name: 要考的，故事裡真的教過
+    ask: 只玩過這一章的學生，隔天有沒有本錢答這一題？
+    pass: 證明題要用的每一步，都指得出故事或工具卡裡的哪一句；換了情境，但沒有換成沒教過的方法
+    check: [A3]
+    level: 擋
+    owner: A6
+    basis: core.md 規則 3；程式只查得到「有沒有工具卡」，查不到「教得夠不夠」
+
+  # ── I 工作站：同一個任務一路做到回報（v0.4；主責 A2，A6 協作）
+  - id: LQ-S1
+    layer: 工作站
+    applies: [station]
+    name: 一個任務，每一關往前推一步
+    ask: 他知道現在做的這一關，是為了回答哪個問題嗎？
+    pass: 開場的問題在回報時得到回答；每個學習點都替這個回答補上一塊，回報要用到前面算出來的數字或判斷
+    bad: 前面四關都在算，回報卻靠常識就選得對
+    check: [A3]
+    level: 改
+    owner: A2
+    basis: 原則 5、6
+
+  - id: LQ-S2
+    layer: 工作站
+    applies: [station]
+    name: 動手看得到因果
+    ask: 他亂拖一通也會過嗎？過了以後說得出為什麼嗎？
+    pass: 動手實驗的目標要靠這一關的觀念才達得到；調一個東西，看得到它影響什麼；過關時系統說出為什麼，後面的練習或量測要學生自己說一次
+    bad: 只有一根拉桿，拉到底就過關
+    check: [A3]
+    level: 改
+    owner: A2
+    basis: 原則 7、8
+
+  # ── J 回來：學習是持續的（v0.4，補上原則 3；主責 A6，A7 協作）
+  - id: LQ-R1
+    layer: 回來
+    applies: [station, case]
+    name: 下次回來，接得上
+    ask: 他隔天或隔週才回來，還接得住嗎？（原則 3）
+    pass: 留到下次的事（賭注、線索、下一站的鉤子），回來時有結果或有人提起；晚回來不會少掉任何東西，也不催、不讓人有罪惡感；線索、年代、數字前後章一致。沒放賭注不算不合格
+    bad: 樓梯口問了「明早剩幾次」，下一章沒有人再提
+    check: [A3]
+    level: 建議
+    owner: A6
+    basis: 原則 3；core.md 規則 9
+
+  - id: LQ-R2
+    layer: 回來
+    applies: [station, case]
+    name: 要專心的時候不打擾
+    ask: 他正在算的時候，旁邊有人在講笑話嗎？
+    pass: 計算、結案、驗收的題目裡沒有玩笑和劇情；故事放在進場前和做完後
+    check: [A3]
+    level: 改
+    owner: A7
+    basis: core.md 規則 10
 
   # ── G 每日一猜：首頁的好奇心入口，不是量測（v0.2，精進單 RF-2026-12-12-new；主責 A2，A6 協作）
   - id: LQ-D1
@@ -400,10 +498,10 @@ criteria:
   # ── F 語氣與職業：正向、真實、有深度（主責 A6）
   - id: LQ-V1
     layer: 語氣
-    applies: [unit, daily]
+    applies: [unit, daily, station, case]
     name: 正向、不貶低
     ask: 他事後會怎麼說這一段？（原則 9）
-    pass: 不用負面詞描述學生面對學校、補教的任務；不用「很簡單」「顯然」讓沒懂的人覺得自己笨；錯了的回饋不責備
+    pass: 不用負面詞描述學生面對學校、補教的任務；不用「很簡單」「顯然」讓沒懂的人覺得自己笨；錯了的回饋不責備；不用帶性或酒色聯想的詞。角色說自己、說機器、說方法的話不算
     check: [程式, A3]
     level: 改
     owner: A6
@@ -413,7 +511,7 @@ criteria:
 
   - id: LQ-V2
     layer: 語氣
-    applies: [unit, daily]
+    applies: [unit, daily, station, case]
     name: 職業寫實、不誇大
     ask: 高中生讀完，對這份工作的想像對嗎？
     pass: 職業與產業段落寫的是一天實際在做什麼、要具備什麼；不保證就業與薪資；會變的現況帶年份
@@ -430,7 +528,7 @@ refine:
     標準衝突: 兩條標準要的東西互相衝突
     例外合理: 不合標準，但這裡這樣做比較好
   # 誰負責精進哪一層
-  owners: {單元弧線: [A6, A2], 講解: [A2, A3], 題目: [A3, A2], 提點: [A2], 互動: [A2, A6], 每日一猜: [A2, A6], 語氣: [A6], 未分類: [A6, A2]}
+  owners: {單元弧線: [A6, A2], 講解: [A2, A3], 題目: [A3, A2], 提點: [A2], 互動: [A2, A6], 每日一猜: [A2, A6], 案子: [A7, A6], 工作站: [A2, A6], 回來: [A6, A7], 語氣: [A6], 未分類: [A6, A2]}
   triggers:
     - {id: R1, when: 同一條標準累積的疑問, at_least: 3, why: 這條標準寫得不夠清楚，或不適用某種內容}
     - {id: R2, when: 同一條標準的疑問佔它被套用的次數, ratio: 0.2, min_applied: 10, why: 不是個案，是標準本身的問題}
@@ -457,3 +555,16 @@ changes:
     what: LQ-U2 寫明有計算機鍵或提示的 ln、e^x、三角函數、√ 不算超出地板；LQ-Q6 寫明進階延伸的逐步題也要說明；新增 LQ-I5（缺口預測用填充或簡答）；LQ-U7（一次十分鐘）列入不處理；LQ-I5 補寫範圍：只管缺口型開場，講解前先猜維持選擇題
     why: A3 對先備地板、進階延伸沒有說明反覆回報「不確定」；「標準沒涵蓋」三則中，缺口預測的作答方式需要判準，另兩則（前沿抽象度底線、教學值要不要交代差距）不另立標準
     affects: {criteria: [LQ-U2, LQ-Q6, LQ-I5]}
+  - version: '0.4'
+    at: '2026-12-31'
+    by: [A6, A2, A3, A7]
+    what: 新增兩種版型：工作站（station）、案子（case）。舊條文裡 16 條兩種都沿用、2 條只給工作站；新寫 8 條：LQ-C1–C4（案子）、LQ-S1–S2（工作站）、LQ-R1–R2（回來）。V5 兩館列入審查，拿掉 not_yet
+    why: 使用者 2026-12-31 決定補條文、審 V5 兩館。V5 是「案子」和「工作站」，舊條文照職業案例單元寫，蓋不到故事、動手查和隔天回來；原則 3（學習是持續的）原本沒有對應條文
+    affects: {profiles: [station, case]}
+  - version: '0.5'
+    at: '2026-12-31'
+    ticket: [RF-2026-12-31-LQ-T4, RF-2026-12-31-LQ-I2, RF-2026-12-31-LQ-V1, RF-2026-12-31-LQ-Q4, RF-2026-12-31-LQ-S2, RF-2026-12-31-LQ-U6, RF-2026-12-31-LQ-Q5, RF-2026-12-31-LQ-C2, RF-2026-12-31-LQ-C3, RF-2026-12-31-LQ-R1, RF-2026-12-31-new]
+    by: [A6, A2, A3, A7]
+    what: 新增 LQ-Q7（答案不一面倒）；LQ-C3 加兩種例外（綁過夜賭注、整季主謎）；LQ-U6、T4、Q4、Q5、I2、S2、R1、V1 寫清楚範圍；洩題的程式檢查改成只有正解出現在題幹才報；審查包說明賭注結果在哪裡播
+    why: V5 兩館第一次審查，57 則疑問開出 11 張精進單。最多的是洩題檢查誤報、找錯題的答案一面倒、過夜賭注和 LQ-C3 衝突
+    affects: {criteria: [LQ-Q7, LQ-C3, LQ-U6, LQ-T4, LQ-Q4, LQ-Q5, LQ-I2, LQ-S2, LQ-R1, LQ-V1]}

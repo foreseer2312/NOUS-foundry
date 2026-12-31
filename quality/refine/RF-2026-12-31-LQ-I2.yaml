@@ -1,0 +1,36 @@
+id: RF-2026-12-31-LQ-I2
+to:
+- A2
+- A6
+trigger: R1
+why: 3 則疑問：這條標準寫得不夠清楚，或不適用某種內容
+criterion: LQ-I2 決定是真的取捨
+standard: '0.4'
+status: done
+at: '2026-12-31'
+ask: 請決定：改寫判準／拆成兩條／新增標準／維持並寫明例外。改完更新 rules/learning_quality.yaml（判準改變換小版號），把這張單的 status 改成 done，並寫下改了什麼。
+doubts:
+- where: semi_v3:u0.dec
+  kind: 例外合理
+  note: 段落命名為 dec（決策），但題目實質上是判斷純度門檻（6N 不行、9N 可以），沒有不同方案（如成本 vs 潔淨度）之間的代價取捨。但考量本單元為 u0 入門必修，核心在建立「摻雜 vs 雜質」的數量級觀念，暫不引入複雜工程權衡尚屬合理。
+  by: A3
+- where: semi_v3:u4.dec.gaps[0]
+  kind: 例外合理
+  note: 決策題中『加亮光源』與『加大劑量』明顯無效，看似是湊數選項，但它是真實世界中最常見的工程直覺迷思（以為印不清楚多照點光就好），保留作為迷思辨析是合理的。
+  by: A3
+- where: fab_v4:u7.v4.report
+  kind: 標準沒涵蓋
+  note: 標準管決定有沒有取捨，沒說「做決定要用的條件，選之前就要給」。計算題有 LQ-Q5 管，決策題沒有對應的條文。
+  by: A3
+doubts_ids:
+- fbcd13ae43
+- 1ee3c10ee0
+- ed1f1270fa
+done:
+  at: '2026-12-31'
+  by:
+  - A6
+  - A2
+  standard: '0.5'
+  decision: 改寫判準
+  what: 常見的直覺錯誤可以當選項；選之前要看得到條件

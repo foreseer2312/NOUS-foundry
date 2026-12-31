@@ -122,7 +122,7 @@ def test_unit_text_hides_blanks_the_student_has_not_filled(halls):
     assert '⬚' in seg.seen and '⬚' not in seg.text
     t = quality.unit_text(h, 'semi_v3', 'u0', [s for s in h.segments if s.page == 'semi_v3' and s.unit == 'u0'])
     assert f'u0.num[0].t：{seg.seen}' in t and f'u0.num[0].t：{seg.text}' not in t
-    assert '⬚' in quality.PROMPT_REVIEW
+    assert '⬚' in quality.PAGE_NOTE
 
 
 def test_review_sends_each_unit_once_and_resumes(sandbox, monkeypatch):
@@ -157,7 +157,7 @@ def _rows(units):
     for u, resps in units.items():
         for n, r in enumerate(resps, 1):
             out.append({'id': f'quantum_v3:{u}#{n}', 'kind': 'quality', 'hall': 'quantum', 'page': 'quantum_v3', 'unit': u,
-                        'pass': n, 'passes': len(resps), 'standard': '0.1', 'response': json.loads(r)})
+                        'pass': n, 'passes': len(resps), 'standard': quality.standard()['version'], 'response': json.loads(r)})
     return out
 
 
@@ -285,12 +285,47 @@ def test_try_first_is_a_design_option_not_required(sandbox):
     assert not any(f.criterion == 'LQ-U3' for f in quality.check(h, root=sandbox)[0])
 
 
-def test_pages_left_out_say_who_checks_them_and_which_criteria_carry_over():
-    """沒納入審查的頁面要寫明：現在誰在顧、以後哪些條文可以直接沿用（條文代號要存在）。"""
-    std = yamlio.read(ROOT / 'rules' / 'learning_quality.yaml')
-    ids = {c['id'] for c in std['criteria']}
-    cfg = yamlio.read(ROOT / 'foundry.yaml')['pages']
-    left = {p for p, s in cfg.items() if s.get('kind') in ('stations', 'cases')} - set(std['pages'])
-    assert left == set(std['not_yet'])
-    for page, d in std['not_yet'].items():
-        assert d['by'] and set(d['carry']) <= ids, page
+def test_v5_units_are_stations_and_cases(halls):
+    """V5 兩館都進審查：九站（station）、半導體三案和量子館每一章（case）；每一段學生看得到的字都歸得到單元。"""
+    std = quality.standard()
+    assert {'fab_v4', 'qc_box'} <= set(std['pages'])
+    semi = {u for p, u in quality.units(halls['semi'], std) if p == 'fab_v4'}
+    assert semi == {f'u{i}' for i in range(9)} | {'s1', 's2', 's3'}
+    chapters = {p.stem for p in (ROOT / 'halls/quantum/cases').glob('c[0-9]*.yaml')}
+    assert {u for p, u in quality.units(halls['quantum'], std) if p == 'qc_box'} == chapters
+    assert [quality.profile(u) for u in ('u3', 's1', 'c15', 'daily')] == ['unit', 'case', 'case', 'daily']
+    assert quality.profile('u3', 'fab_v4') == 'station'
+
+
+def test_v5_packets_show_speakers_items_and_own_criteria(halls):
+    """案子的審查包看得到誰在說話、這一章的證明題和答案；只套案子適用的條文。"""
+    [c15] = [p for p in quality.packets(halls['quantum'], quality.standard(), ['c15'])]
+    t = c15['prompt']
+    assert '貓：量到 1 就是沒掉。這題我接。' in t and '學姊：先別蓋章。' in t
+    assert '【題 qc.proof.q15a_0602' in t and '說明：' in t
+    assert 'LQ-C1 ' in t and 'LQ-S1 ' not in t and 'LQ-U5 ' not in t
+    [u3] = [p for p in quality.packets(halls['semi'], quality.standard(), ['u3']) if p['page'] == 'fab_v4']
+    assert 'LQ-S1 ' in u3['prompt'] and 'LQ-C1 ' not in u3['prompt'] and '閘極控制力' in u3['prompt']
+    [s1] = quality.packets(halls['semi'], quality.standard(), ['s1'])
+    assert '小葵：我出題' in s1['prompt'] and 'p4.proof.s1a_1001' in s1['prompt'] and 's2a_1101' not in s1['prompt']
+
+
+def test_v5_findings_keep_their_own_place():
+    """V5 的路徑（場景有連字號、站別在前）也分得開，不同場景不會合併成同一件。"""
+    assert quality._paths('qc_box:qc.story.15-1[10].pick') == {'qc.story.15-1[10].pick'}
+    assert quality._paths('fab_v4:p4.story.2-1[3], p4.proof.s1a_1001') == {'p4.story.2-1[3]', 'p4.proof.s1a_1001'}
+    assert not quality._near('qc.story.15-1[1]', 'qc.story.15-1[10]')
+
+
+def test_every_live_page_is_reviewed():
+    """沒退役的頁面都在審查清單裡，不再有「沒納入」的例外。"""
+    std = quality.standard()
+    live = {p for p, s in yamlio.read(ROOT / 'foundry.yaml')['pages'].items() if not s.get('retired')}
+    assert live <= set(std['pages']) and 'not_yet' not in std
+
+
+def test_stem_listing_every_option_is_not_a_leak():
+    """v0.5：甲、乙、丙都寫在題幹裡，沒有指出哪個對；只有正解在題幹才算洩題。"""
+    leaks = [f.where for h in ('semi', 'quantum') for f in quality.check(load_hall(h))[0]
+             if f.criterion == 'LQ-Q4' and '題幹裡就有正解' in f.msg]
+    assert not [w for w in leaks if 'q22b_0805' in w or 'v4.0604' in w or '0901.proof' in w], leaks
