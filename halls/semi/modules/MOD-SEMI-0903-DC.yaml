@@ -44,7 +44,7 @@ body:
     mis: M3
   reason_prompt: 為什麼選這個？這張 map 的哪一個特徵讓你這樣判斷？
   transfer:
-    scene: 另一顆晶片的 CP 良率從 90% 掉到 78%。按 site 分開看，site 1 到 site 3 都約 90%，只有 site 4 掉到約 42%；壞晶粒在 map 上每隔四顆出現一次。
+    scene: 另一顆晶片的 CP 良率從 90% 掉到 78%。按 site 分開看，site 1 到 site 3 都約 90%，只有 site 4 掉到約 42%；壞晶粒在 map 上大多每四顆出現一次。
     options:
     - text: 先不處理，78% 也還算可以出貨
       consequence: 每片多丟掉約一成二的晶粒，其中多半其實是好的，只是被 site 4 誤判
