@@ -121,6 +121,21 @@ def build(root: Path = ROOT) -> None:
     (root / PAGE / 'assets-gemini-v6.md').write_text(md(root), encoding='utf-8')
 
 
+def cutout(im):
+    """單獨一個東西的圖要疊在別的畫面上：把連到四角的白底變透明，裁到剛好，補成正方形"""
+    from PIL import Image, ImageChops, ImageDraw, ImageFilter
+    im, key = im.convert('RGB'), (255, 0, 255)
+    m, w, h = im.copy(), *im.size
+    for p in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)):
+        ImageDraw.floodfill(m, p, key, thresh=36)
+    a = ImageChops.difference(m, Image.new('RGB', im.size, key)).convert('L').point(lambda v: 255 if v else 0).filter(ImageFilter.MinFilter(3))
+    im.putalpha(a.filter(ImageFilter.GaussianBlur(.8)))
+    im = im.crop(a.filter(ImageFilter.MedianFilter(5)).getbbox())
+    out = Image.new('RGBA', (max(im.size) + 8,) * 2)
+    out.paste(im, ((out.width - im.width) // 2, (out.height - im.height) // 2))
+    return out
+
+
 def put(root: Path, src: Path) -> tuple[list[str], list[str]]:
     """放圖：裁成那一格的比例、縮到那一格的大小。回傳（放好的編號, 認不得的檔名）"""
     from PIL import Image, ImageOps
@@ -136,7 +151,8 @@ def put(root: Path, src: Path) -> tuple[list[str], list[str]]:
             size = f"scale={s['w']}:{s['h']}:force_original_aspect_ratio=increase,crop={s['w']}:{s['h']}"
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(f), '-an', '-vf', size, '-c:v', 'libx264', '-crf', '28', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(to)], check=True)
         else:
-            ImageOps.fit(Image.open(f).convert('RGB'), (s['w'], s['h'])).save(to, quality=82)
+            im = Image.open(f)
+            ImageOps.fit(cutout(im) if s['w'] == s['h'] else im.convert('RGB'), (s['w'], s['h'])).save(to, quality=82)
         done.append(s['code'])
     build(root)
     return done, unknown

@@ -26,12 +26,15 @@ const Snd = (() => {
   /* 瀏覽器規定：點過畫面才能出聲。每次點都確認一下，切回分頁也接得回來 */
   ['click', 'keydown'].forEach(e => addEventListener(e, () => { if (!on) return; const first = !ctx; start(); if (ctx && ctx.state !== 'running') ctx.resume(); if (first) settle(); }, true));
   document.addEventListener('visibilitychange', () => { if (ctx && on) document.hidden ? ctx.suspend() : ctx.resume(); });
-  const last = {};      // 同一個音效連放，先停掉前一聲
-  const play = async (n, back) => { if (!on || !ctx) return; const t = Date.now(), b = await get(n); if (!b || !on || Date.now() - t > 700) return;      // 來得太晚就不放
-    const s = ctx.createBufferSource(); s.buffer = b; s.connect(back ? bg : fx); try { last[n]?.stop(); } catch (e) {} last[n] = s; s.start(); if (back) { to(mus, VOL.mus * .15, .2); to(amb, 0, .2); setTimeout(() => { to(mus, VOL.mus, .8); to(amb, VOL.amb, .8); }, b.duration * 1000 - 900); } };
-  const api = { get on() { return on; }, get state() { return { on, ctx: ctx?.state, quiet, mus: now.mus?.n || null, amb: now.amb?.n || null }; }, play,
+  const last = {}, call = {};      // 正在響的音效；同一個連放，先停掉前一聲
+  const stop = n => { call[n] = 0; const o = last[n]; if (!o) return; delete last[n]; to(o.g, 0, .05); try { o.s.stop(ctx.currentTime + .3); } catch (e) {} };
+  /* ms 是只響多久。機台運轉的聲音給 Infinity：一直響到 stop()，換頁也會停 */
+  const play = async (n, back, ms) => { if (!on || !ctx) return; const t = Date.now(), k = call[n] = {}, b = await get(n); if (!b || !on || call[n] !== k || Date.now() - t > 700) return;      // 來得太晚就不放
+    const s = ctx.createBufferSource(), g = node(1, back ? bg : fx); s.buffer = b; s.loop = ms === Infinity; s.connect(g); try { last[n]?.s.stop(); } catch (e) {} last[n] = { s, g, ms }; s.onended = () => { if (last[n]?.s === s) delete last[n]; }; s.start(); if (ms < 1e6) { to(g, 0, .05, ms / 1000); s.stop(ctx.currentTime + ms / 1000 + .3); }
+    if (back) { to(mus, VOL.mus * .15, .2); to(amb, 0, .2); setTimeout(() => { to(mus, VOL.mus, .8); to(amb, VOL.amb, .8); }, b.duration * 1000 - 900); } };
+  const api = { get on() { return on; }, get state() { return { on, ctx: ctx?.state, quiet, mus: now.mus?.n || null, amb: now.amb?.n || null, fx: Object.keys(last) }; }, play, stop,
     hush: q => { if (q === quiet) return; quiet = q; if (ctx) to(bg, q ? 0 : 1, .3, q ? 0 : .6); },
-    node: n => { want = { mus: tune(n), amb: null }; if (ctx && on && PRE(n)) get(PRE(n)); api.hush(false); settle(); },
+    node: n => { Object.keys(last).forEach(k => last[k].ms && stop(k)); want = { mus: tune(n), amb: null }; if (ctx && on && PRE(n)) get(PRE(n)); api.hush(false); settle(); },
     place: p => { const k = (p || '').split('|').find(x => x in AMB || /^(night|park|report|phone)$/.test(x)); if (!p) return; want.amb = AMB[k] || null; settle(); },
     music: n => { want.mus = n; delete ended[n]; quiet = false; if (ctx) to(bg, 1, .1); settle(); },
     ask: () => new Promise(done => { const el = document.createElement('div'); el.className = 'film ask'; el.innerHTML = '<div class="fr"><div class="gate in"><span></span><div><h2>要打開聲音嗎？</h2><p>有音樂、機台聲和音效。<br>不開也能玩，畫面上什麼都不會少。</p><div class="two"><button type="button" data-v="1">打開聲音</button><button type="button" data-v="0">先不要</button></div><p>之後隨時可以按喇叭切換。</p></div><span></span></div></div>';

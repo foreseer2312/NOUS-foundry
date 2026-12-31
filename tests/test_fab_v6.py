@@ -96,6 +96,30 @@ def test_new_pictures_go_in_by_code(tmp_path):
     assert f"{s['N1']['file']}" in (page / 'art.data.js').read_text(encoding='utf-8')
 
 
+def test_single_objects_lose_their_white_background(tmp_path):
+    """晶圓盒、晶圓會疊在別的畫面上，方形的圖要去背，而且東西要填滿那一格"""
+    pytest.importorskip('PIL')
+    from PIL import Image, ImageDraw
+    from foundry import art_v6
+    root, src = tmp_path / 'r', tmp_path / 'in'
+    (root / art_v6.PAGE / 'img').mkdir(parents=True)
+    src.mkdir()
+    (root / art_v6.PAGE / 'art.yaml').write_text((V6 / 'art.yaml').read_text(encoding='utf-8'), encoding='utf-8')
+    im = Image.new('RGB', (1000, 1000), (253, 252, 250))
+    d = ImageDraw.Draw(im)
+    d.rectangle((300, 300, 700, 700), fill=(40, 50, 60))
+    d.rectangle((450, 450, 550, 550), fill='white')
+    im.save(src / 'N29.png')
+    art_v6.put(root, src)
+    for f in (root / art_v6.PAGE / 'img/foup.webp', V6 / 'img/foup.webp', V6 / 'img/wafer.webp'):
+        a = Image.open(f).convert('RGBA').getchannel('A')
+        w, h = a.size
+        assert [a.getpixel(p) for p in ((2, 2), (w - 3, 2), (2, h - 3), (w - 3, h - 3))] == [0] * 4, f
+        assert a.getpixel((w // 2, h // 2)) == 255, '東西裡面的白色要留著'
+        box = a.point(lambda v: 255 * (v > 128)).getbbox()
+        assert max(box[2] - box[0], box[3] - box[1]) > .93 * w, f
+
+
 def test_picture_list_says_how_files_get_in():
     """只把檔案丟進資料夾，遊戲不會換圖；清單要講清楚一定要跑那一行"""
     from foundry import art_v6
