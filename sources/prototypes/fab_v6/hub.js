@@ -6,7 +6,7 @@ const storyTag = () => !S.sc['1-1'] ? '從第一天開始' : dueOut() ? '結果�
 /* 首頁：三個入口在同一個轉盤上，上下轉。記得上次停在哪一個 */
 let hubAt = 0;
 const hub = async () => { const L = [[S.sc['1-1'] ? 'home' : 'film', 'hub_story', '故事模式', 'Story Mode', '3 號機印糊了三天，明天要被拆。', storyTag()], ['free', 'hub_explore', '探索模式', 'Explorer Mode', '做一顆自己的晶片，或去查九件怪事。', S.chip ? '晶片做到一半' : '親手做做看'], ['hall', 'hub_hall', '晶圓展示廳', 'Fab Gallery', '看你拿到的證明，也走進真的晶圓廠。', '隨意逛逛']];
-  go(await wait(done => { stage(''); const p = panel(`<div class="hubh"><p lang="en">NOUS Fab</p><h1>掌上晶圓廠</h1></div><div class="wheel" id="wh" role="group" aria-label="三個入口，上下滑動切換">${L.map((c, i) => `<button type="button" class="wc" data-g="${c[0]}" data-i="${i}">${moving(c[1])}<span class="wt"><i lang="en">${c[3]}</i><b>${c[2]}</b><em>${c[4]}</em><u>${c[5]}</u></span></button>`).join('')}</div>
+  go(await wait(done => { stage(''); const p = panel(`<div class="hubh"><h1><span lang="en">NOUS Fab</span>掌上晶圓廠</h1></div><div class="wheel" id="wh" role="group" aria-label="三個入口，上下滑動切換">${L.map((c, i) => `<button type="button" class="wc" data-g="${c[0]}" data-i="${i}">${moving(c[1])}<span class="wt"><i lang="en">${c[3]}</i><b>${c[2]}</b><em>${c[4]}</em><u>${c[5]}</u></span></button>`).join('')}</div>
     <div class="whn"><button type="button" id="wu" aria-label="上一個入口">▲</button><span aria-hidden="true">${L.map(() => '<i></i>').join('')}</span><button type="button" id="wd" aria-label="下一個入口">▼</button></div>`, 1); wheel($('#wh', p), hubAt, i => { hubAt = i; $$('.whn i', p).forEach((e, j) => e.classList.toggle('on', j === i)); }, done); })); };
 
 const menu = html => wait(done => { stage(''); const p = panel(html, 1); $$('[data-g]', p).forEach(b => b.onclick = () => done(b.dataset.g)); });
@@ -38,4 +38,4 @@ const cab = async () => { const cs = S.chips || [], rows = caseRows() + stRows()
   <h3>帶著走</h3>${giveOf().length ? '<button type="button" class="btn gold" data-g="give">做一張給家人看</button>' : ''}<div class="two"><button type="button" class="btn sec" id="cn">給別人看的一頁</button>${quizOf().length ? '<button type="button" class="btn sec" data-g="quiz">考考朋友</button>' : ''}<button type="button" class="btn sec" id="ko">存一份</button><button type="button" class="btn sec" id="ki">接回進度</button></div>`, 1);
   wireBack(p); $$('[data-g]', p).forEach(b => b.onclick = () => done(b.dataset.g)); $$('[data-c]', p).forEach(b => b.onclick = () => showChip(cs[+b.dataset.c])); $('#cn').onclick = canList; $('#ko').onclick = () => NOUS_KEEP.out(P, open, toast); $('#ki').onclick = takeBack; }); go(r); };
 
-Object.assign(N, { hub: { w: '掌上晶圓廠', f: hub }, free: { w: '探索模式', f: free }, hall: { w: '晶圓展示廳', f: hall }, cab: { w: '我的展示櫃', f: cab } });
+Object.assign(N, { hub: { w: 'NOUS Fab掌上晶圓廠', f: hub }, free: { w: '探索模式', f: free }, hall: { w: '晶圓展示廳', f: hall }, cab: { w: '我的展示櫃', f: cab } });

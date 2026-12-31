@@ -87,7 +87,7 @@ function jump(n, i) { leave(); const [a, b] = n.split(':'), ch = SCENES[n] && ch
   save(); td.close(); go(n); }
 let td; const kids = () => jumps().flatMap(x => x[1]);
 const copy = async (t, b) => { const x = q('#t-out'); x.value = t; x.hidden = false; x.select(); let ok = false; try { await navigator.clipboard.writeText(t); ok = true; } catch (e) { try { ok = document.execCommand('copy'); } catch (_) {} } b.textContent = ok ? '複製好了' : '已選取，請自己複製'; };
-const report = () => `掌上晶圓廠測試回報　${VER}\n走過 ${Object.values(T.seen).filter(x => x === 'done').length} 關\n\n${T.notes.map((n, i) => `${i + 1}. ${n.at}\n   ${n.t}`).join('\n')}`;
+const report = () => `NOUS Fab掌上晶圓廠測試回報　${VER}\n走過 ${Object.values(T.seen).filter(x => x === 'done').length} 關\n\n${T.notes.map((n, i) => `${i + 1}. ${n.at}\n   ${n.t}`).join('\n')}`;
 function more() { const J = jumps();
   td.innerHTML = `<div class="ghd"><h2>測試模式</h2><button type="button" class="btn sec" id="cl">關閉</button></div><p class="small">用的是測試存檔，你自己的進度不會動。現在在：${where()}</p>
   <h3>這裡有問題</h3><textarea id="t-tx" maxlength="400" placeholder="看到什麼、你覺得應該怎樣"></textarea><button type="button" class="btn" id="t-add">記下來</button>${T.notes.length ? `<ol>${T.notes.map((n, i) => `<li>${esc(n.t)}<br><small>${esc(n.at)}</small> <button type="button" class="lnk" data-x="${i}">刪掉</button></li>`).join('')}</ol><button type="button" class="btn gold" id="t-cp">複製全部回報</button>` : ''}<textarea id="t-out" hidden readonly aria-label="複製用的文字"></textarea>

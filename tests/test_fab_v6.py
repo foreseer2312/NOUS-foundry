@@ -135,6 +135,17 @@ def test_films_play_at_24_frames_a_second(tmp_path):
         assert r.stdout.strip() == '24/1', f
 
 
+def test_players_always_see_the_full_product_name():
+    """標題、證明、分享圖、回報，玩家看得到的地方都寫全名"""
+    seen = 0
+    for f in [V6 / 'index.html', *V6.glob('*.js')]:
+        for m in re.finditer('掌上晶圓廠', f.read_text(encoding='utf-8')):
+            seen += 1
+            before = f.read_text(encoding='utf-8')[:m.start()]
+            assert re.search(r'NOUS Fab(</span>)?$', before), f'{f.name}：…{before[-30:]}掌上晶圓廠'
+    assert seen >= 10
+
+
 def test_picture_list_says_how_files_get_in():
     """只把檔案丟進資料夾，遊戲不會換圖；清單要講清楚一定要跑那一行"""
     from foundry import art_v6
