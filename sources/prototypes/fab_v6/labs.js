@@ -38,9 +38,9 @@ const LABS = {
       if (p <= 92 && !ok) { ok = true; done(); } };
     r.oninput = draw; draw();
   },
-  /* 光有多斜：193 nm 的光、NA 0.93 的鏡頭。斜多少照 sinθ ＝ λ ÷ p 畫，超過鏡頭就收不到 */
+  /* 光有多斜：193 nm 的光、NA 0.93 的鏡頭。sinθ ＝ λ ÷ p，超過 NA 就收不到；圖上的斜度是示意 */
   slant(el, done) {
-    el.innerHTML = `<div class="lab"><svg viewBox="0 0 400 250" role="img" aria-label="光穿過光罩，往兩旁斜，再進鏡頭"></svg><div class="rng"><span>疏</span>${track('min="180" max="600" step="10" value="600" aria-label="線排得多密" style="direction:rtl"')}<span>密</span></div><p class="read" aria-live="polite"></p><p class="small">示意圖。照出來的線，間隔也跟著變密。</p></div>`;
+    el.innerHTML = `<div class="lab"><svg viewBox="0 0 400 250" role="img" aria-label="光穿過光罩，往兩旁斜，再進鏡頭"></svg><div class="rng"><span>疏</span>${track('min="200" max="600" step="10" value="600" aria-label="線排得多密" style="direction:rtl"')}<span>密</span></div><p class="read" aria-live="polite"></p><p class="small">示意圖。照出來的線，間隔也跟著變密。</p></div>`;
     const svg = el.querySelector('svg'), r = el.querySelector('input'), t = el.querySelector('.read'); let ok = false;
     const draw = () => { const p = +r.value, sn = 193 / p, inn = sn <= .93, off = 105 * sn / .93, w = p / 15, n = Math.floor(200 / w), x0 = 200 - n * w / 2, c = inn ? '#7a55c7' : '#b8432b', bars = (y, h) => Array.from({ length: n }, (_, i) => `<rect x="${(x0 + i * w + w * .25).toFixed(1)}" y="${y}" width="${(w * .5).toFixed(1)}" height="${h}" fill="${INK}"/>`).join('');
       svg.innerHTML = `<path d="M170 2v26M200 2v26M230 2v26" stroke="#7a55c7" stroke-width="7" opacity=".5"/><rect x="96" y="32" width="208" height="16" fill="#cfe3e8" stroke="${INK}" stroke-width="2"/>${bars(34, 12)}

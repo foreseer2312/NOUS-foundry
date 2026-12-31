@@ -130,7 +130,7 @@ const stNext = () => { const o = SK.find(k => { const s = S.st?.[k]; return s?.b
 const stCab = () => { const c = Object.keys(LPS).filter(id => S.st?.[LPS[id].k]?.lp[id]?.done); return c.length ? `<div class="cab">${c.map(id => `<div class="slotc ${heldS(stSet(id)) ? 'on' : ''}">${LPS[id].p.name}<br><small>${pSay(id)}</small></div>`).join('')}</div>` : ''; };
 
 /* 試玩紀錄：給團隊算「卡在哪一步、隔天有沒有回來、證明過了沒」（foundry playtest）。c 是這筆紀錄在哪一章、哪一站 */
-const logAt = n => chapOf(n) || (/^(st|rep|rev|swall|mods|bench):/.test(n) ? n.split(':')[1] : /^(lp|at|prf|try):/.test(n) ? LPS[n.split(':')[1]]?.k : /^mod:/.test(n) ? modLp(MODS[n.slice(4)])?.k : '') || '';
+const logAt = n => chapOf(n) || (/^(st|rep|rev|swall|mods):/.test(n) ? n.split(':')[1] : /^(lp|at|prf):/.test(n) ? LPS[n.split(':')[1]]?.k : /^mod:/.test(n) ? modLp(MODS[n.slice(4)])?.k : '') || '';
 const playlog = () => { if (!S.id) { S.id = Math.random().toString(36).slice(2, 10); save(); } const ev = S.ev.map(e => ({ ...e, c: logAt(e.node) }));
   return JSON.stringify({ kind: 'nous.playlog', v: 1, hall: 'semi', id: S.id, at: P.now().toISOString(), days: S.days, act: S.act, fin: { ...S.fin, ...Object.fromEntries(SK.filter(k => S.st?.[k]?.rep).map(k => [k, S.st[k].rep])) }, ch: Object.fromEntries(ev.filter(e => e.c).map(e => [e.c, 1])), ev,
     led: P.led.filter(e => e.lp.startsWith('LP-SEMI')).map(({ lp, kind, item, ok, day, at, pid, ver, sec, sim, imp, repair }) => ({ lp, kind, item, ok, day, at, pid, ver, sec, sim, imp, repair })) }); };

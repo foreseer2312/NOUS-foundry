@@ -1,6 +1,6 @@
 /* 自由操作台：八道製程各自單獨玩，九站的實驗全部打開。沒有任務、不計分，不寫進學習紀錄（P.led），也不碰正在做的晶片（S.chip）。
    S.try：每個實驗記下來的幾組設定，最多三組。文字在 bench.data.js，實驗的算式在 st/u*.js。 */
-const benchOf = k => STN[k].lps.filter(p => p.lab), menuGo = html => wait(done => { stage(''); const p = panel(html, 1); $$('[data-g]', p).forEach(b => b.onclick = () => done(b.dataset.g)); }).then(go);
+const benchOf = k => STN[k].lps.filter(p => p.lab), menuGo = html => menu(html).then(go);
 const tryBtn = p => `<button type="button" class="opt" data-g="try:${p.id}"><b>${BENCH[p.id].n}</b><br><small>${BENCH[p.id].t}</small></button>`;
 N.bench = { w: '自由操作台', f: () => menuGo(`<h2>自由操作台</h2><p>全部打開，沒有任務，也不計分。<br>想怎麼調，就怎麼調。</p><h3>八道製程</h3><div class="ones">${CSTEP.map(s => `<button type="button" data-g="one:${s.id}">${still('p_' + s.id)}<b>${s.name}</b></button>`).join('')}</div>
   <h3>工程師的實驗</h3><div class="ones">${SK.map(k => `<button type="button" data-g="bench:${k}">${art(STN[k].pic)}<b>${NM9[k]}</b><small>${benchOf(k).length} 個</small></button>`).join('')}</div>`) };
@@ -17,6 +17,6 @@ const tryLab = id => wait(done => { stage(''); const b = BENCH[id], { k, p: { la
 Object.keys(BENCH).forEach(id => { N['try:' + id] = { w: '自由操作台', f: () => tryLab(id) }; });
 
 /* 八道裡的一道，單獨玩。c 是臨時的，不存進 S.chip */
-let oneU = 'fly'; const oneChip = i => { const h = [0, 1, 2].find(x => CHIP.machine(oneU, x).ok); return { solo: 1, u: oneU, i, did: i > 6 ? ['room', 'cold', 'hot'] : [], miss: {}, ...(i > 2 ? { h } : {}) }; };
+let oneU = 'fly'; const oneChip = i => { const h = [0, 1, 2].find(x => CHIP.machine(oneU, x).ok); return { solo: 1, u: oneU, i, did: i < 7 ? [] : U5[oneU].tc ? ['room', 'cold', 'hot'] : ['room'], miss: {}, ...(i > 2 ? { h } : {}) }; };
 const oneNext = () => { const U = Object.keys(U5); oneU = U[(U.indexOf(oneU) + 1) % U.length]; go(S.node); };
 CSTEP.forEach((s, i) => { N['one:' + s.id] = { w: '自由操作台', f: () => DO[s.id](oneChip(i)) }; });

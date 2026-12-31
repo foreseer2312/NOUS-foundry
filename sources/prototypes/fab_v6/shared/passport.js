@@ -7,8 +7,8 @@ const STORY = ['nous.fab.v6.play' + SLOT], isMap = x => x && typeof x === 'objec
 const uniq = a => [...new Map(a.map(x => [JSON.stringify(x), x])).values()];
 /* 接回故事：這台沒玩過就整份接；玩過就合在一起，同一格以這台為準。做到一半的晶片是一整顆，不能逐格合 */
 function joinStory(mine, theirs) {
-  if (!mine || !['sc', 'fin', 'st', 'chips', 'chip'].some(k => Object.keys(mine[k] || {}).length)) return { ...theirs, ev: [], ...(mine?.note ? { note: mine.note } : {}) };
-  const out = { ...mine }; for (const [k, v] of Object.entries(theirs)) out[k] = k === 'chip' ? mine[k] || v : isMap(v) ? { ...v, ...mine[k] } : Array.isArray(v) ? uniq([...v, ...(mine[k] || [])]) : mine[k] ?? v;
+  if (!mine || !['sc', 'fin', 'st', 'chips', 'chip', 'dz'].some(k => Object.keys(mine[k] || {}).length)) return { ...theirs, ev: [], ...(mine?.note ? { note: mine.note } : {}) };
+  const out = { ...mine }; for (const [k, v] of Object.entries(theirs)) out[k] = k === 'chip' || k === 'dz' ? mine[k] || v : isMap(v) ? { ...v, ...mine[k] } : Array.isArray(v) ? uniq([...v, ...(mine[k] || [])]) : mine[k] ?? v;
   return out;
 }
 const valid = d => d && d.v === 1 && Array.isArray(d.led) && d.led.every(e => e && typeof e.lp === 'string' && typeof e.kind === 'string' && !isNaN(new Date(e.at)));

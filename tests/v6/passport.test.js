@@ -12,3 +12,7 @@ test('只有另一台有做到一半的晶片，就接過來', () => {
   const st = mem({ [K]: play({ chip: null }) }), b = open(st); b.load(open(mem({ [K]: play({ chip: { u: 'plant', i: 7, h: 0 } }) })).dump());
   assert.deepEqual(JSON.parse(st.getItem(K)).chip, { u: 'plant', i: 7, h: 0 });
 });
+test('兩台都有設計到一半的晶片，留這台的整顆，不能一格一格混在一起', () => {
+  const st = mem({ [K]: play({ dz: { u: 'fly', v: [], d: { V: 1 } } }) }), b = open(st); b.load(open(mem({ [K]: play({ dz: { u: 'moon', v: [{ V: .9 }], n: 7, bad: 3, d: { V: .8 } } }) })).dump());
+  assert.deepEqual(JSON.parse(st.getItem(K)).dz, { u: 'fly', v: [], d: { V: 1 } });
+});

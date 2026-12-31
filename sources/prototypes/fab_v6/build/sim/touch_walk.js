@@ -1,4 +1,4 @@
-// 100 位虛擬學生，用真的觸控（或滑鼠）把 V6 的三個入口走一遍。從 V4 的同名檔改來。node touch_walk.js 起 迄 並行 輸出.json，一位約 2 到 4 分鐘，放背景跑
+// 100 位虛擬學生，用真的觸控（或滑鼠）把 V6 的三個入口走一遍。從 V4 的同名檔改來。node touch_walk.js 起 迄 並行 輸出.json，ORDER=chip,nine,design,bench 只走這幾段，一位約 2 到 4 分鐘，放背景跑
 // 每一位照自己的順序走四段：故事（第一天、隔天；每五位有一位走到底）、我的晶片、九件怪事的一站一段、展示廳。段與段之間按「回大廳」，在轉盤上滑或按鈕轉到下一個入口。
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
 const [A0 = 0, A1 = 100, PAR = 6, OUT = 'out.json', GG] = process.argv.slice(2), G = GG || path.join(__dirname, '../..');
@@ -8,6 +8,7 @@ const DEV = [['小手機', 320, 480], ['iPhone SE', 375, 553], ['Android 一般'
 const WGT = [0, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 5, 5, 6, 6, 7, 8, 9, 9, 9];
 const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const persona = i => { const r = rng(9001 + i * 77), d = DEV[WGT[Math.floor(r() * WGT.length)]]; return { i, dev: d[0], W: d[1], H: d[2], mouse: !!d[3], sig: d[3] ? 1.5 : 4 + r() * 5, dbl: r() < .3 ? .12 : .01, abil: .45 + r() * .5, wob: r() * .55, drag: ['圖', '桿', '點桿'][Math.floor(r() * 3)], fast: r() < .35, rest: r() < .7 ? 'wait' : 'rush', rot: r() < .15, reload: r() < .25, spin: r() < .6 ? '滑' : '鈕', order: [['story', 'chip', 'nine', 'hall'], ['chip', 'story', 'hall', 'nine'], ['nine', 'hall', 'story', 'chip'], ['hall', 'chip', 'story', 'nine'], ['story', 'hall', 'nine', 'chip']][Math.floor(r() * 5)], full: i % 5 === 0, r }; };
+const NEW = ['design', 'bench'];   // 第三批：換我設計、自由操作台
 const sleep = t => new Promise(r => setTimeout(r, t));
 
 // 頁面裡：看畫面、決定下一個要碰的東西
@@ -23,9 +24,9 @@ const PAGE = () => {
     if (q('.ship:not(.out)')) return { act: 'wait' };
     if (q('.film.ask')) return tap(q(`.film.ask [data-v="${P.odd}"]`), '要不要聲音');
     if (P.out && S.node !== 'hub') return tap(q('dialog[open]') ? q('dialog[open] #cl') || q('dialog[open] .btn:last-of-type') : q('#b-hub'), '回大廳');
-    if (S.node === 'hub') { const w = q('#wh'); if (!w) return { act: 'wait' }; if (ph === 'story' && vis(q('#last')) && /^(\d|X-|bye|home|back)/.test(S.last)) return tap(q('#last'), '首頁接著上次'); const G = { story: ['film', 'home'], chip: ['free'], nine: ['free'], hall: ['hall'] }[ph], c = [...document.querySelectorAll('.wc')].find(x => G.includes(x.dataset.g)); if (w.dataset.still !== '1') return { act: 'wait' }; if (c.classList.contains('on')) { return { el: c, act: 'tap', note: '首頁進' + ph, mid: 1 }; } return P.spin === '滑' ? { el: w, act: 'spin', note: '首頁滑轉盤' } : tap(q('#wd'), '首頁按 ▼'); }
+    if (S.node === 'hub') { const w = q('#wh'); if (!w) return { act: 'wait' }; if (ph === 'story' && vis(q('#last')) && /^(\d|X-|bye|home|back)/.test(S.last)) return tap(q('#last'), '首頁接著上次'); const G = { story: ['film', 'home'], chip: ['free'], nine: ['free'], design: ['free'], bench: ['free'], hall: ['hall'] }[ph], c = [...document.querySelectorAll('.wc')].find(x => G.includes(x.dataset.g)); if (w.dataset.still !== '1') return { act: 'wait' }; if (c.classList.contains('on')) { return { el: c, act: 'tap', note: '首頁進' + ph, mid: 1 }; } return P.spin === '滑' ? { el: w, act: 'spin', note: '首頁滑轉盤' } : tap(q('#wd'), '首頁按 ▼'); }
     if (ph === 'story' && !P.full && S.fin.D2 && /^(bye:|home|at:|3-)/.test(S.node)) return { act: 'end' };
-    if (S.node === 'free') return tap(q(`[data-g="${ph === 'nine' ? 'map' : 'chip'}"]`), '探索模式選一個');
+    if (S.node === 'free') return tap(q(`[data-g="${{ nine: 'map', bench: 'bench' }[ph] || 'chip'}"]`), '探索模式選一個');
     if (S.node === 'map' && ph === 'nine') { const c = A('.case'); return memo.cs ? { act: 'end' } : (memo.cs = 1, { el: c[P.i % c.length], act: 'tap', note: '選一件怪事' }); }
     if (/^at:/.test(S.node) && ph === 'nine') return { act: 'end' };
     if (ph === 'hall') { const h = memo.h = memo.h || { cab: 0 };
@@ -34,14 +35,27 @@ const PAGE = () => {
       if (S.node === 'real') { if (q('dialog[open]')) return tap(q('dialog[open] #cl') || q('dialog[open] .btn:last-of-type'), '關視窗'); if (!h.li) { h.li = 1; return tap(q('[data-g="real:litho"]'), '真實晶圓廠選一個'); } if (!h.gd) { h.gd = 1; return tap(A('[data-gd]')[P.i % 4], '看圖解'); } h.end = 1; return tap(q('[data-g="hall"]'), '回展示廳'); }
       if (S.node === 'real:litho') { const j = A('[data-j]'); if (j.length) return tap(pickOne(j), '真實晶圓廠先猜'); const m = A('[data-h]').find(x => !(h.m = h.m || [0]).includes(+x.dataset.h)); if (m) { h.m.push(+m.dataset.h); return tap(m, '換機台看'); } if (vis(q('#rn1'))) return tap(q('#rn1'), '下一頁'); return tap(q('[data-g="dev:scan"]'), '看曝光機'); }
       if (S.node === 'dev:scan') { if (q('dialog[open]')) return tap(q('dialog[open] #cl') || q('dialog[open] .btn:last-of-type'), '關視窗'); if (!h.d3) { h.d3 = 1; return tap(q('#gd3'), '看圖解'); } return tap(A('[data-g]').pop(), '回到上一頁'); } }
-    if (S.node === 'chip' && !q('dialog[open]')) { const c = S.chip, n = c && c.i;
+    if (S.node === 'design' && !q('dialog[open]')) { const z = S.dz;
+      if (q('.uses')) return tap(q(`[data-u]:nth-child(${P.i % 5 + 1})`), '設計：選用途');
+      if (q('.let')) return { act: 'end' };
+      if (vis(q('#keep'))) return tap(q('#keep'), '設計：收進展示櫃'); if (vis(q('#again'))) return tap(q('#again'), '設計：再改一版');
+      if (vis(q('#send')) && z) { const d = z.d, K = CHIP.KNOB(z.u), v = z.v.length; if (memo.dz !== v || (memo.ch >= 2 && v && Object.keys(d).every(k => z.v[v - 1][k] === d[k]))) { memo.dz = v; memo.ch = 0; }
+        if (v && memo.ch < 2) { let best, bd = 99; for (const size of K.size) for (const f of K.f) for (const V of K.V) for (const h of [0, 1, 2]) for (const p of [0, 1, 2]) { const x = { size, f, V, h, p }; if (!CHIP.design(z.u, x).ok) continue; const D = ['size', 'f', 'V', 'h', 'p'].filter(k => x[k] !== d[k]).length; if (D < bd) { bd = D; best = x; } }
+          const k = ['size', 'f', 'V', 'h', 'p'].find(k => best[k] !== d[k]); if (k) { if (k === 'h' || k === 'p') { memo.ch++; return tap(q(`[data-${k}="${best[k]}"]`), '設計：選機台或外殼'); } const e = q(`[data-k="${k}"]`), to = K[k].indexOf(best[k]); if (Math.abs(to - e.value) <= 2) { return tap(q(`[data-m="${k}|${to > e.value ? 1 : -1}"]`), '設計：按加減'); } memo.ch += .34; return { act: 'slide', el: e, sl: e, to: to / +e.max, note: '設計：拉滑桿', id: 'dz' + k }; } }
+        return tap(q('#send'), '設計：送進廠'); } return { act: 'wait' }; }
+    if (S.node === 'bench') { memo.b = (memo.b || 0) + 1; return memo.one ? tap(A('[data-g^="bench:"]')[P.i % 9], '操作台：選一站') : tap(A('[data-g^="one:"]')[P.i % 8], '操作台：選一道'); }
+    if (/^bench:/.test(S.node)) return tap(A('[data-g^="try:"]')[P.i % 2], '操作台：選實驗');
+    if (/^try:/.test(S.node)) { const e = A('input[data-k]')[0], n = q('.vs') ? A('.vs th').length : 0; if (n >= 3) return { act: 'end' }; if (memo.tr !== n || memo.tc > 2) { memo.tr = n; memo.tc = 0; return { act: 'slide', el: e, sl: e, to: .2 + Math.random() * .6, note: '操作台：拉滑桿', id: 'try' }; } memo.tc = (memo.tc || 0) + 1; return tap(q('#rec'), '操作台：記下這一組'); }
+    const solo = /^one:/.test(S.node); if (solo && q('#ob')) { memo.one = 1; return tap(q('#ob'), '操作台：換一道'); }
+    if ((S.node === 'chip' || solo) && !q('dialog[open]')) { const c = solo ? { i: CSTEP.findIndex(x => 'one:' + x.id === S.node), miss: memo.sm = memo.sm || {} } : S.chip, n = c && c.i;
+      if (q('[data-g="design"]')) return ph === 'design' ? tap(q('[data-g="design"]'), '換我設計') : tap(q('[data-g="make"]'), '再做一顆');
       if (q('.uses')) return tap(q(`[data-u]:nth-child(${P.i % 5 + 1})`), '選用途');
       if (q('.road')) return { act: 'end' };
       if (q('#nm8')) { if (P.odd && !q('#nm8').value) return { act: 'type', el: q('#nm8'), text: '我的小晶片', note: '取名字' }; if (!q('.chips .sel')) return tap(pickOne(A('.chips [data-s]')), '選想再做的一道'); return tap(q('#ok'), '收進展示櫃'); }
-      if (vis(say)) return tap(say, '繼續鈕'); if (vis(q('#re'))) return tap(q('#re'), '重來'); if (q('#ctl')?.inert || !c) return { act: 'wait' };
+      if (vis(say)) return tap(say, '繼續鈕'); if (vis(q('#re'))) { if (solo && memo.sr !== q('#re')) { memo.sr = q('#re'); c.miss[CSTEP[n].id] = (c.miss[CSTEP[n].id] || 0) + 1; } return tap(q('#re'), '重來'); } if (q('#ctl')?.inert || !c) return { act: 'wait' };
       const id = CSTEP[n].id, ms = c.miss[id] || 0, K = '做晶片 ' + CSTEP[n].name;
       if (id === 'film') return { act: 'hold', el: q('#hold'), note: K, id, ms };
-      if (id === 'coat') { const r = q('#rp'); if (memo.co !== ms) { memo.co = ms; memo.set = 0; const v = +r.value, tx = memo.fb || ''; if (ms) { if (/太厚/.test(tx)) memo.lo = v; if (/太薄/.test(tx)) memo.hi = v; } } if (!memo.set && (ms || !P.skip)) { memo.set = 1; const lo = memo.lo ?? 600, hi = memo.hi ?? 6000, v = ms > 2 ? 3000 : (lo + hi) / 2 * (.85 + Math.random() * .3); return { act: 'slide', el: r, sl: r, to: (v - 600) / 5400, note: K + '（拉轉速）', id: 'x' }; } const seen = /沒有/.test(memo.fb || ''); if (vis(q('#dp')) && (P.ok || seen)) return tap(q('#dp'), K + '（滴）'); return tap(q('#sp'), K + '（轉）'); }
+      if (id === 'coat') { const r = q('#rp'); if (memo.co !== ms) { memo.co = ms; memo.set = 0; const v = +r.value, tx = memo.fb || ''; if (ms) { if (/太厚/.test(tx)) memo.lo = v; if (/太薄/.test(tx)) memo.hi = v; } } if (!memo.set && (ms || !P.skip)) { memo.set = 1; const lo = memo.lo ?? 600, hi = memo.hi ?? 6000, v = ms > 2 ? 3000 : (lo + hi) / 2 * (.85 + Math.random() * .3); return { act: 'slide', el: r, sl: r, to: (v - 600) / 5400, note: K + '（拉轉速）', id: 'x' }; } if (vis(q('#dp'))) return tap(q('#dp'), K + '（滴）'); return tap(q('#sp'), K + '（轉）'); }
       if (id === 'expo') { const o = A('#ctl .pic8'); if (o.length) return tap(pickOne(o), K + '（選機台）'); if (!q('#al')) return { act: 'wait' }; const g = +/(\d+)/.exec(q('#gapv').textContent)[1], t = /translate\((\S+) (\S+)\)/.exec(q('#mk').getAttribute('transform')), X = +t[1], Y = +t[2]; if (g <= 5 || (!ms && g <= 14)) return tap(q('#sh'), K + '（照下去）'); if (g > 9 && (memo.dg = (memo.dg || 0) + 1) < 9) return { act: 'move', el: q('#al'), dx: -X, dy: -Y, note: K + '（拖光罩）' }; const b = Math.abs(X) > Math.abs(Y) ? (X > 0 ? '-2,0' : '2,0') : Y > 0 ? '0,-2' : '0,2'; return tap(q(`[data-m="${b}"]`), K + '（方向鍵）'); }
       if (id === 'dev') return { act: 'stopat', el: q('#go8'), note: K, id };
       if (id === 'etch') { const r = q('#rp'), w = q('[data-w].sel')?.dataset.w; if (memo.et !== ms) { memo.et = ms; memo.ps = 0; memo.pw = 0; const v = +r.value, tx = memo.fb || ''; if (/旁邊/.test(tx)) memo.way = w === 'wet' ? 'dry' : 'wet'; else if (/沒.*底|還沒|淺|剩/.test(tx)) memo.elo = v; else if (ms) memo.ehi = v; } if (!w || !memo.pw) { memo.pw = 1; memo.way = memo.way || pickOne(['wet', 'dry']); return tap(q(`[data-w="${memo.way}"]`), K + '（選方法）'); } if (!memo.ps && (ms || !P.skip)) { memo.ps = 1; const lo = memo.elo ?? 95, hi = memo.ehi ?? 125, v = (lo + hi) / 2 + (Math.random() - .5) * 10; return { act: 'slide', el: r, sl: r, to: (v - 40) / 120, note: K + '（拉深度）', id: 'x' }; } return tap(q('#go8'), K + '（開始挖）'); }
@@ -76,6 +90,7 @@ const PAGE = () => {
     }
     // 工作站的題
     const h = q('.q')?.textContent, id = Object.keys(ITEMS).find(x => (ITEMS[x].q || '').replace(/<[^>]+>/g, '') === h), it = ITEMS[id];
+    if (vis(q('#slant input')) && q('#next')?.disabled) return { act: 'slide', el: q('#slant input'), sl: q('#slant input'), to: 0, note: '把線拉密', id: 'slant' };
     const Q = window.__q, st = !it && (/^(lp|st|swall|prf):/.test(S.node) || !!q('.kind.solo') || !!(q('#rs') && window.__q)); if (/還沒站穩/.test(q('#panel h2')?.textContent || '')) { const b = q(`[data-i="${P.odd && !memo.fail ? 0 : 1}"]`); memo.fail = 1; return tap(b, '沒過之後'); }
     if (st) {
       const kn = A('input[data-k]'); if (kn.length && q('#go')) { const L = LPS[S.node.slice(3)].p.lab; const d = { ...L.consts }; Object.entries(L.vars).forEach(([k, v]) => { d[k] = +q(`[data-k="${k}"]`).value; });
@@ -113,7 +128,7 @@ const PAGE = () => {
 
 (async () => {
   const br = await Promise.all(Array.from({ length: Math.ceil(+PAR / 3) }, () => chromium.launch())); const res = []; let nxt = +A0;
-  const one = async (i, b) => { const P = persona(i), r = P.r, N = () => { let u = 0; for (let k = 0; k < 6; k++) u += r(); return (u - 3) / .707; }, ev = [], add = (k, o) => ev.push({ k, ...o });
+  const one = async (i, b) => { const P = (x => ({ ...x, order: process.env.ORDER ? process.env.ORDER.split(',') : [...x.order, ...NEW] }))(persona(i)), r = P.r, N = () => { let u = 0; for (let k = 0; k < 6; k++) u += r(); return (u - 3) / .707; }, ev = [], add = (k, o) => ev.push({ k, ...o });
     const cx = await b.newContext({ viewport: { width: P.W, height: P.H }, hasTouch: !P.mouse, isMobile: !P.mouse, deviceScaleFactor: 1, serviceWorkers: 'block' }); await cx.route(/fonts\.g/, x => x.abort()); const p = await cx.newPage(), c = await cx.newCDPSession(p); const errs = []; p.on('pageerror', e => errs.push(e.message)); await p.addInitScript(() => { window.NOUS_SLOT = ''; }); await p.goto(`http://localhost:${srv.address().port}/`); await p.evaluate(PAGE); if (process.env.FROM) await p.evaluate(n => { const d = '2026-12-01'; for (const c of ['D1', 'D2', 'D3', 'D4', 'S1', 'S2']) { S.fin[c] = d; CHAP[c].s.forEach(x => { S.sc[x] = d; }); } S.card = [1, 2, 3, 4, 5, 6, 7, 8]; Object.assign(S.sol, { 1: 'a', 2: 'b', 3: 'c' }); go(n); }, process.env.FROM);
     const te = (type, pts) => c.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y], id) => ({ x, y, id, radiusX: 9, radiusY: 9, force: .5 })) });
     const tapAt = async (x, y) => { if (P.mouse) return p.mouse.click(x, y); await te('touchStart', [[x, y]]); await te('touchEnd', []); };
