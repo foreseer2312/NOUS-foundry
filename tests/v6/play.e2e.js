@@ -1,7 +1,7 @@
 // 掌上晶圓廠整個走一遍（要有 Playwright）：node tests/v6/play.e2e.js [只跑哪幾段，逗號分開] [截圖資料夾]
 // 段：wheel 首頁轉盤和輸送、chip 五顆晶片、hand 真的用手指和鍵盤、story 主線、st 九站、mods 幫忙的事、jump 每一頁都打開、save 存檔分開。各段在自己的分頁裡同時跑。
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), assert = require('node:assert/strict');
-const ROOT = path.join(__dirname, '../../sources/prototypes/fab_v6'), MIME = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html; charset=utf-8', '.webp': 'image/webp', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg', '.jpg': 'image/jpeg' };
+const ROOT = process.env.V6_ROOT || path.join(__dirname, '../../sources/prototypes/fab_v6'), MIME = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html; charset=utf-8', '.webp': 'image/webp', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg', '.jpg': 'image/jpeg' };
 const only = process.argv[2] && process.argv[2] !== 'all' ? process.argv[2].split(',') : null, shots = process.argv[3], errs = [];
 const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURI(q.url.split('?')[0]).replace(/\/$/, '/index.html')); fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream' }); r.end(b); }); }).listen(0), base = () => `http://localhost:${srv.address().port}/`;
 async function open(b, { w = 390, test = 1, who, touch, motion } = {}) { const c = await b.newContext({ viewport: { width: w, height: 844 }, reducedMotion: motion ? 'no-preference' : 'reduce', hasTouch: !!touch }), p = await c.newPage(); p.setDefaultTimeout(8000); await c.route(u => !u.href.startsWith(base()), r => r.abort());

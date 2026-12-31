@@ -69,7 +69,7 @@ function be(w) { P.clear(); S = fresh(); S.sc = {}; if (w !== 'new') ['D1', 'D2'
   save(); go('hub'); }
 
 /* ── 畫面 ── */
-const where = () => `${N[S.node]?.w || S.node}（${S.node}${S.node === 'chip' && S.chip ? '，第 ' + (S.chip.i + 1) + ' 道' : ''}）`;
+const where = () => `${N[S.node]?.w || S.node}（${S.node}${S.node === 'chip' && S.chip ? (S.chip.i > 7 ? '，做好了' : '，第 ' + (S.chip.i + 1) + ' 道') : ''}）`;
 const jumps = () => [['大廳和展示廳', ['hub', 'free', 'hall', 'cab', 'home', 'map', 'about', 'id', 'dir', 'give', 'quiz']], ...Object.entries(CHAP).map(([k, c], i) => [i ? `故事，第 ${i} 次回來` : '故事，第一天', c.s.map(x => x === '1-1' ? 'film' : x)]), ['故事，加碼', ['2-2', 'X-1', 'X-2', 'X-3', 'X-4']], ...SK.map(k => [STN[k].name, ['st:' + k, ...STN[k].lps.map(p => 'lp:' + p.id), 'rep:' + k, 'swall:' + k, 'rev:' + k, ...FAB_MODS.mods.filter(m => modLp(m)?.k === k).map(m => 'mod:' + m.id)]]), ['證明', [...CS.map(n => 'prf:case' + n), ...Object.keys(LPS).map(id => 'prf:' + id)]], ['極限挑戰', FAB_PROOF.chal.map(c => 'chal:' + c.id)]];
 const nameOf = n => n.startsWith('lp:') || (n.startsWith('prf:') && LPS[n.slice(4)]) ? LPS[n.split(':')[1]].p.name : n.startsWith('prf:case') ? cset(+n.slice(8)).name : N[n]?.w || n;
 /* 跳過去以前，把前面該有的東西補好，免得進去是空的 */
