@@ -1,189 +1,189 @@
 /* 由 art.yaml 產生（python -m foundry.art_v6），不要手改 */
 const ARTS = {
  "hub_story": {
-  "img": "img/tear.webp",
+  "img": "img/hub_story.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "hub_explore": {
-  "img": "img/g_dice.webp",
+  "img": "img/hub_explore.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "hub_hall": {
-  "img": "img/park.webp",
+  "img": "img/hub_hall.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "in_chip": {
-  "img": "img/zoom.webp",
+  "img": "img/in_chip.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "in_nine": {
-  "img": "img/report.webp",
+  "img": "img/in_nine.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "in_cab": {
-  "img": "img/badge.webp",
+  "img": "img/in_cab.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "in_real": {
-  "img": "img/g_fit.webp",
+  "img": "img/in_real.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "next_st": {
-  "img": "img/W8.webp",
+  "img": "img/next_st.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "use_fly": {
-  "img": "",
+  "img": "img/use_fly.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "use_robot": {
-  "img": "",
+  "img": "img/use_robot.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "use_moon": {
-  "img": "",
+  "img": "img/use_moon.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "use_brain": {
-  "img": "",
+  "img": "img/use_brain.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "use_plant": {
-  "img": "",
+  "img": "img/use_plant.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "p_film": {
-  "img": "",
+  "img": "img/p_film.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "p_coat": {
-  "img": "",
+  "img": "img/p_coat.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "p_expo": {
-  "img": "",
+  "img": "img/p_expo.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "p_dev": {
-  "img": "",
+  "img": "img/p_dev.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "p_etch": {
-  "img": "",
+  "img": "img/p_etch.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "p_clean": {
-  "img": "",
+  "img": "img/p_clean.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "p_test": {
-  "img": "",
+  "img": "img/p_test.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "p_pack": {
-  "img": "img/g_dice.webp",
+  "img": "img/p_pack.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "m_dry": {
-  "img": "",
+  "img": "img/m_dry.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "m_wet": {
-  "img": "",
+  "img": "img/m_wet.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "m_euv": {
-  "img": "",
+  "img": "img/m_euv.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "k_plastic": {
-  "img": "",
+  "img": "img/k_plastic.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "k_fill": {
-  "img": "",
+  "img": "img/k_fill.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "k_fan": {
-  "img": "",
+  "img": "img/k_fan.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "layers": {
-  "img": "",
+  "img": "img/layers.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "foup": {
-  "img": "",
+  "img": "img/foup.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "wafer": {
-  "img": "",
+  "img": "img/wafer.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "d_writer": {
-  "img": "",
+  "img": "img/d_writer.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "d_oht": {
-  "img": "",
+  "img": "img/d_oht.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "d_cvd": {
-  "img": "",
+  "img": "img/d_cvd.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "d_sem": {
-  "img": "",
+  "img": "img/d_sem.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "d_etch": {
-  "img": "",
+  "img": "img/d_etch.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "d_implant": {
-  "img": "",
+  "img": "img/d_implant.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "d_cmp": {
-  "img": "",
+  "img": "img/d_cmp.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "ship": {
   "img": "",
