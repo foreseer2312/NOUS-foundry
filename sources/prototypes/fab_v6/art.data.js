@@ -185,6 +185,21 @@ const ARTS = {
   "clip": "",
   "own": 1
  },
+ "life_show": {
+  "img": "",
+  "clip": "",
+  "own": 0
+ },
+ "life_card": {
+  "img": "",
+  "clip": "",
+  "own": 0
+ },
+ "life_dog": {
+  "img": "",
+  "clip": "",
+  "own": 0
+ },
  "ship": {
   "img": "",
   "clip": "film/ship.mp4",

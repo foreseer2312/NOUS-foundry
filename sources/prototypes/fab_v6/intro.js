@@ -1,7 +1,7 @@
 /* 第一次打開的開場影片。看完或跳過，最後一格「手捧晶圓」縮成首頁轉盤上的那張卡，再轉到第一張。展示廳可以重看。
    影片沒有字也沒有聲音：字幕在這裡，音樂由 sound.js 放。鏡頭順序在 build/intro.py，改了要對一下 TALK 的秒數 */
 const INTRO_KEY = 'nous.fab.v6.intro', introSeen = () => { try { return !!localStorage.getItem(INTRO_KEY); } catch (e) { return true; } };
-const TALK = [[0, '你每天用的東西，<br>裡面都有晶片。'], [4.6, '晶片裡最細的線，<br>比頭髮細上千倍。'], [8.3, '它來自一座<br>平常進不去的工廠。'], [12.9, '今天，出了怪事。'], [14.6, '你是新來的。'], [16.3, '跟著故事，找出真相。'], [18.1, '親手做一顆<br>自己的晶片。'], [21.1, '帶走你學會的證明。'], [23.2, '從哪裡開始，你選。']];
+const TALK = [[0, '會飛的計程車。'], [1.25, '會扶人的機器人。'], [2.5, '月球上的車。'], [3.5, '它們有什麼一樣？'], [4.75, '裡面都有晶片。'], [6.5, '晶片裡最細的線，<br>比頭髮細上千倍。'], [8.8, '它來自一座<br>平常進不去的工廠。'], [13.3, '今天，出了怪事。'], [15, '你是新來的。'], [16.8, '跟著故事，找出真相。'], [18.5, '親手做一顆<br>自己的晶片。'], [21.6, '帶走你學會的證明。'], [23.6, '從哪裡開始，你選。']];
 let landing = null;      // 影片的最後一格，等首頁畫好再降落
 const introPage = async () => { app.innerHTML = ''; app.className = ''; new Image().src = ARTS.hub_explore.img;
   const end = await wait(done => { const el = document.createElement('div'); el.className = 'film intro'; el.innerHTML = '<div class="fr"><video src="film/intro.mp4" poster="img/intro.webp" muted playsinline preload="auto"></video><div class="cap" aria-live="polite"></div><button type="button" class="fbtn" id="skip">跳過</button><button type="button" class="fbtn" id="play" hidden>▶ 開始，26 秒</button></div>'; app.append(el);
