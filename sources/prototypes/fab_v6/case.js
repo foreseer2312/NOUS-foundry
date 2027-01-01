@@ -2,9 +2,9 @@
    每走完一章就下班，下一章要過一夜才開（now() 比 due.day 大）。 */
 const N = {};
 /* 大廳和各個清單頁。離開小頁面按「回去」，就回到最近的一個 */
-const PLACES = ['hub', 'free', 'hall', 'real', 'cab', 'map', 'home', 'chip', 'design', 'bench'], QUIET = ['design', 'bench', 'hub', 'free', 'hall', 'real', 'real:litho', 'dev:scan', 'cab', 'chip'], LOOK_AT = /^(real|dev):/, lookFrom = n => LOOK_AT.test(n) ? S.rb || 'real' : n;
+const PLACES = ['hub', 'free', 'hall', 'real', 'cab', 'map', 'home', 'chip', 'design', 'bench'], QUIET = ['design', 'bench', 'hub', 'free', 'hall', 'real', 'cab', 'chip'], LOOK_AT = /^(real|dev):/, lookFrom = n => LOOK_AT.test(n) ? S.rb || 'real' : n;
 const go = async n => { if (n === 'bk') n = S.bk || 'hub'; if (LOOK_AT.test(n) && !LOOK_AT.test(S.node)) S.rb = S.node === 'chip' ? 'cab' : S.node; if (PLACES.includes(n)) S.bk = n; run++; S.node = n; S.day = now(); if (n !== 'film' && !S.days.includes(now())) { S.days.push(now()); log({ ev: 'visit', n: S.days.length, gap: Math.round((new Date(now()) - new Date(S.days[0])) / 864e5) }); }
-  log({ ev: 'enter' }); Snd.node(n); $('#bar').hidden = n === 'film' || n === 'intro'; $('#b-hub').hidden = n === 'hub'; $('#b-log').hidden = QUIET.includes(n) || /^(bench|try|one):/.test(n); $('.film')?.remove(); $('.ship')?.remove(); $('#where').textContent = N[n].w; if (dlg.open) dlg.close(); scrollTo(0, 0); await N[n].f(); };
+  log({ ev: 'enter' }); Snd.node(n); $('#bar').hidden = n === 'film' || n === 'intro'; $('#b-hub').hidden = n === 'hub'; $('#b-log').hidden = QUIET.includes(n) || /^(bench|try|one|real|dev):/.test(n); $('.film')?.remove(); $('.ship')?.remove(); $('#where').textContent = N[n].w; if (dlg.open) dlg.close(); scrollTo(0, 0); await N[n].f(); };
 const chapOf = id => Object.keys(CHAP).find(k => CHAP[k].s.includes(id)), isMore = id => MORE[id] && !(id === '2-2' && S.sc['2-1']);
 const dueOut = () => S.due && S.due.day < now(), dueAt = () => CHAP[S.due.ch].s[0];
 const betSay = x => x.o[x.by[1][S.bet[x.by[0]]]] || [];   // 對照先前的猜測說話
@@ -87,7 +87,7 @@ const scene = async (id, once) => { shown.clear(); const s = SCENES[id], ch = ch
     else if (x.q) { if (x.when && last) continue; const ok = last = await play(x.q, x); if (x.each) await flushWith(x.each); else if (ITEMS[x.q].type !== 'pick' || ITEMS[x.q].use !== 'practice' || ITEMS[x.q].opts.length < 3 || ok) await flushWith(ok ? x.ok : x.no); }
     else if (x.tried) { S.told = 1; await flushWith(betSay(x)); }
     else if (x.need && S[x.need] === undefined) continue;
-    else if (x.by && x.o) { const v = x.by[0] === 'wash' ? (S.wash ? 0 : 1) : ['side', 'ask', 'warn'].includes(x.by[0]) ? S[x.by[0]] : S.bet[x.by[0]]; if (v !== undefined) await flushWith(x.o[x.by[1][v]]); }
+    else if (x.by && x.o) { const v = x.by[0] === 'wash' ? (S.wash ? 0 : 1) : ['side', 'ask', 'warn', 'warn3'].includes(x.by[0]) ? S[x.by[0]] : S.bet[x.by[0]]; if (v !== undefined) await flushWith(x.o[x.by[1][v]]); }
     else if (x.c) { if (!$('.scene')) stage(s.img); const r = await say(x.who || '*', x.c, x.o.map(o => o[0])); if (x.save) { S[x.save] = r; log({ ev: x.save, pick: x.o[r][0] }); save(); } await lines(x.o[r][1]); }
     else if (x.first) { if (pm === 'go') await flushWith(pst === 'half' ? [] : x.first); else if (pm === 'later') await flushWith(x.no); }
     else if (x.proof) { if (!['go', 'out'].includes(pm)) continue; const ok = pm === 'go' && await prove(cset(pn)); if (pm === 'go') await flushWith(ok ? x.ok : x.no); if (!ok) await failed(cset(pn)); }

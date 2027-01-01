@@ -1,7 +1,7 @@
 /* 測試模式：一鍵做對、故意做錯、快轉、直接過關、時間、換玩家、跳到、回報、進度表。整個模式只在這一檔，拿掉 index.html 那一行就沒有了。
    開著的時候用另一份存檔（名稱後面加 .test），自己的進度不會動。這一檔要最先載入，其他檔才讀得到 NOUS_SLOT。 */
 (() => {
-const ONKEY = 'nous.fab.v6.test', LOGKEY = 'nous.fab.v6.tested', VER = 'V6 第三批';
+const ONKEY = 'nous.fab.v6.test', LOGKEY = 'nous.fab.v6.tested', VER = 'V6 第四批';
 const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const ON = get(ONKEY, 0) === 1; if (ON) window.NOUS_SLOT = '.test';
 const q = s => document.querySelector(s), vis = e => e && !e.disabled && e.offsetParent && !e.closest('[inert]'), qa = s => [...document.querySelectorAll(s)].filter(vis), nap = ms => new Promise(f => setTimeout(f, ms));
@@ -77,7 +77,7 @@ function be(w) { leave(); P.clear(); S = fresh(); S.sc = {}; if (w !== 'new') ['
 
 /* ── 畫面 ── */
 const where = () => `${N[S.node]?.w || S.node}（${S.node}${S.node === 'chip' && S.chip ? (S.chip.i > 7 ? '，做好了' : '，第 ' + (S.chip.i + 1) + ' 道') : ''}）`;
-const jumps = () => [['大廳和展示廳', ['intro', 'hub', 'free', 'hall', 'real', 'real:litho', 'dev:scan', 'cab', 'home', 'map', 'about', 'id', 'dir', 'give', 'quiz']], ...Object.entries(CHAP).map(([k, c], i) => [i ? `故事，第 ${i} 次回來` : '故事，第一天', c.s.map(x => x === '1-1' ? 'film' : x)]), ['故事，加碼', ['2-2', 'X-1', 'X-2', 'X-3', 'X-4']], ['換我設計和自由操作台', ['design', 'bench', ...CSTEP.map(s => 'one:' + s.id), ...SK.map(k => 'bench:' + k), ...Object.keys(BENCH).map(i => 'try:' + i)]], ...SK.map(k => [STN[k].name, ['st:' + k, ...STN[k].lps.map(p => 'lp:' + p.id), 'rep:' + k, 'swall:' + k, 'rev:' + k, ...FAB_MODS.mods.filter(m => modLp(m)?.k === k).map(m => 'mod:' + m.id)]]), ['證明', [...CS.map(n => 'prf:case' + n), ...Object.keys(LPS).map(id => 'prf:' + id)]], ['極限挑戰', FAB_PROOF.chal.map(c => 'chal:' + c.id)]];
+const jumps = () => [['大廳和展示廳', ['intro', 'hub', 'free', 'hall', 'real', ...Object.keys(N).filter(n => LOOK_AT.test(n)), 'cab', 'home', 'map', 'about', 'id', 'dir', 'give', 'quiz']], ...Object.entries(CHAP).map(([k, c], i) => [i ? `故事，第 ${i} 次回來` : '故事，第一天', c.s.map(x => x === '1-1' ? 'film' : x)]), ['故事，加碼', ['2-2', 'X-1', 'X-2', 'X-3', 'X-4']], ['換我設計和自由操作台', ['design', 'bench', ...CSTEP.map(s => 'one:' + s.id), ...SK.map(k => 'bench:' + k), ...Object.keys(BENCH).map(i => 'try:' + i)]], ...SK.map(k => [STN[k].name, ['st:' + k, ...STN[k].lps.map(p => 'lp:' + p.id), 'rep:' + k, 'swall:' + k, 'rev:' + k, ...FAB_MODS.mods.filter(m => modLp(m)?.k === k).map(m => 'mod:' + m.id)]]), ['證明', [...CS.map(n => 'prf:case' + n), ...Object.keys(LPS).map(id => 'prf:' + id)]], ['極限挑戰', FAB_PROOF.chal.map(c => 'chal:' + c.id)]];
 const nameOf = n => n.startsWith('lp:') || (n.startsWith('prf:') && LPS[n.slice(4)]) ? LPS[n.split(':')[1]].p.name : n.startsWith('prf:case') ? cset(+n.slice(8)).name : N[n]?.w || n;
 /* 跳過去以前，把前面該有的東西補好，免得進去是空的 */
 function jump(n, i) { leave(); const [a, b] = n.split(':'), ch = SCENES[n] && chapOf(n); if (ch) for (const c of Object.keys(CHAP)) { if (c === ch) { const L = CHAP[c].s; L.slice(0, L.indexOf(n)).forEach(sceneDone); break; } if (!S.fin[c]) chapDone(c); } if (ch) S.due = null; if (Object.values(PSC).includes(n)) P.skip(1); if (SCENES[n]?.held && !cheld(SCENES[n].held)) { P.skip(1); win(cset(SCENES[n].held)); }

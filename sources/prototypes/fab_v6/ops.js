@@ -37,6 +37,23 @@ const OPS = {
   warnlog: t => act(t, `<div class="wlog">${WARN.slice(0, S.warn === undefined ? 3 : 4).map((x, i) => `<button type="button" data-w="${i}"><span class="yl">黃燈</span><b>${x[0]}</b><em></em></button>`).join('')}</div><p class="read" id="cmh" aria-live="polite"></p>`, (p, end) => { const B = $$('[data-w]', p); let n = 0;
     B.forEach(b => b.onclick = () => { const i = +b.dataset.w; b.disabled = true; b.classList.add('on'); $('em', b).innerHTML = `右上角，有一點偏高。<br>${WARN[i][1]}：${i === 3 && S.warn === 1 ? '「有點高，請下一班看」' : '知道了'}`; Snd.play('card'); if (++n < B.length) { $('#cmh').textContent = `還有 ${B.length - n} 筆`; return; } $('#cmh').textContent = ''; end('<b>每一次，都在右上角。</b>灰塵早就在台子上了。'); }); }),
 
+  /* 出貨時的黃燈：兩站都按掉了，沒有人把兩盞放在一起看 */
+  warnlog3: t => act(t, `<div class="wlog">${WARN3.map((x, i) => `<button type="button" data-w="${i}"><span class="yl">黃燈</span><b>${x[0]}</b><em></em></button>`).join('')}</div><p class="read" id="cmh" aria-live="polite"></p>`, (p, end) => { const B = $$('[data-w]', p); let n = 0;
+    B.forEach(b => b.onclick = () => { b.disabled = true; b.classList.add('on'); $('em', b).innerHTML = `${WARN3[b.dataset.w][1]}<br>按的是：知道了`; Snd.play('card'); if (++n < B.length) { $('#cmh').textContent = '還有一筆'; return; } $('#cmh').textContent = ''; end('<b>兩盞都亮過。</b>沒有人把它們放在一起看。'); }); }),
+
+  /* 換個地方出錯：同一台機器印三片，看糊在哪裡 */
+  faults: t => act(t, `<div class="reply">${FAULTS.map((f, i) => `<button type="button" class="opt" data-f="${i}" aria-pressed="false">${f.t}</button>`).join('')}</div><div class="maps n3" id="fm"></div><p class="read" id="cmh" aria-live="polite"></p>`, (p, end) => { const seen = new Set(), B = $$('[data-f]', p);
+    B.forEach(b => b.onclick = () => { const i = +b.dataset.f, f = FAULTS[i]; seen.add(i); B.forEach(x => { x.classList.toggle('sel', x === b); x.setAttribute('aria-pressed', x === b); x.classList.toggle('on', seen.has(+x.dataset.f)); }); Snd.play('print');
+      $('#fm').innerHTML = f.m.map((m, j) => `<figure>${wafer(m, i * 3 + j + 3)}<figcaption>第 ${j + 1} 片</figcaption></figure>`).join(''); $('#cmh').textContent = f.see + (seen.size < FAULTS.length ? '還有一種沒試。' : ''); bring($('#cmh')); if (seen.size === FAULTS.length) end('<b>看糊在哪裡，就知道先查哪裡。</b>'); }); }),
+
+  /* 小葵的報告：一格一格補，答錯說為什麼，再選一次 */
+  tell: t => act(t, '<div id="tl"></div>', (p, end) => { let i = 0; const draw = () => { const x = TELL[i]; drawn = Date.now(); $('#tl').innerHTML = `${TELL.slice(0, i).map(y => `<p class="done4">${y.q.replace('＿＿', `<b>${y.o[y.ans]}</b>`)}</p>`).join('')}${x ? `<p class="q">${x.q}</p><div class="reply">${x.o.map((o, j) => `<button type="button" class="opt" data-t="${j}">${o}</button>`).join('')}</div><p class="read" id="cmh" aria-live="polite"></p>` : ''}`;
+      if (!x) return end('三格都補好了。'); $$('[data-t]', p).forEach(b => b.onclick = () => { const ok = +b.dataset.t === x.ans; log({ ev: 'tell', i, ok }); if (!ok) { b.disabled = true; $('#cmh').textContent = x.no; bring($('#cmh')); return; } Snd.play('card'); i++; draw(); if (i < TELL.length) { $('#tl .q').tabIndex = -1; $('#tl .q').focus({ preventScroll: true }); bring($('#tl').lastElementChild); } }); }; draw(); }),
+
+  /* 同一張紅點圖，四個人先看的地方不一樣 */
+  seats: t => act(t, `<div class="seatw">${wafer(0, 3)}</div><div id="tl"></div>`, (p, end) => { let i = 0; const left = [2, 0, 3, 1]; const draw = () => { const s = SEATS[i]; drawn = Date.now(); $('#tl').innerHTML = `${SEATS.slice(0, i).map(y => `<p class="done4"><b>${WHO[y.who]}</b>　${y.see}。<br>${y.why}</p>`).join('')}${s ? `<div class="seat4"><img src="img/c_${s.who}.webp" alt=""><p class="q">${WHO[s.who]}是${s.job}。<br>先看哪裡？</p></div><div class="reply">${left.map(j => `<button type="button" class="opt" data-t="${j}">${SEATS[j].see}</button>`).join('')}</div><p class="read" id="cmh" aria-live="polite"></p>` : ''}`;
+      if (!s) return end('<b>同一張圖，四種看法。</b>合起來，才看得完整。<small>誰先看哪裡是遊戲的安排。真的工廠，會把各站的資料合起來看。</small>'); $$('[data-t]', p).forEach(b => b.onclick = () => { const j = +b.dataset.t; log({ ev: 'seat_guess', i, ok: j === i }); if (j !== i) { b.disabled = true; $('#cmh').textContent = '這是別人會先看的。再猜一次。'; bring($('#cmh')); return; } Snd.play('card'); left.splice(left.indexOf(j), 1); i++; draw(); if (i < SEATS.length) { $('#tl .q').tabIndex = -1; $('#tl .q').focus({ preventScroll: true }); bring($('#tl').lastElementChild); } }); }; draw(); }),
+
   book: t => press('', t),
 
   cmpA: t => compare(t, '昨天', '光源亮一倍', .22, .22, ''),
