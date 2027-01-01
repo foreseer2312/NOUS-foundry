@@ -5,4 +5,4 @@ const night = () => { if (S.node === 'film' || S.day >= now()) return ''; log({ 
   return at === 'back' || /^(home|off|bye:|X-|2-2$|prf:case)/.test(at) ? dueAt() : ''; };
 const again = () => { const n = night(); if (n) go(n); return !!n; };
 document.addEventListener('visibilitychange', () => { if (!document.hidden) again(); });   // 分頁一直開著、隔天才切回來也算
-(Snd.on === null ? Snd.ask() : Promise.resolve()).then(() => { keepLast(night() || S.node); go('hub'); });   // 打開一律先到首頁，三個入口任選；上次的地方是一顆按鈕
+(Snd.on === null ? Snd.ask() : Promise.resolve()).then(() => { keepLast(night() || S.node); go(introSeen() ? 'hub' : 'intro'); });   // 第一次先看開場；之後打開一律先到首頁，三個入口任選；上次的地方是一顆按鈕

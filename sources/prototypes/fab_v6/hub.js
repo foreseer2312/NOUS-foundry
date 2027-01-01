@@ -1,7 +1,7 @@
 /* 大廳和三個入口：故事模式、探索模式、晶圓展示廳，再加上我的展示櫃。這裡只有清單，內容在各自的檔案 */
 const door = (g, slot, name, en, line, tag) => `<button type="button" class="door" data-g="${g}"><span class="dp">${still(slot)}</span><span><i lang="en">${en}</i><b>${name}</b><em>${line}</em>${tag ? `<u>${tag}</u>` : ''}</span></button>`;
 /* 上次停在哪裡：回到首頁時留一顆按鈕，選了別的就不再提。逛一逛的地方不算 */
-const keepLast = n => { n = lookFrom(n); if (N[n] && !['hub', 'film', 'free', 'hall', 'cab', 'map', 'home', 'about', 'id', 'dir', 'give', 'quiz', 'real'].includes(n)) S.last = n === 'back' && !dueOut() ? 'home' : n; };
+const keepLast = n => { n = lookFrom(n); if (N[n] && !['hub', 'intro', 'film', 'free', 'hall', 'cab', 'map', 'home', 'about', 'id', 'dir', 'give', 'quiz', 'real'].includes(n)) S.last = n === 'back' && !dueOut() ? 'home' : n; };
 const lastSay = () => dueOut() && [dueAt(), 'back'].includes(S.last) ? `${alarm()[0]}，去看看` : `接著上次：${N[S.last].w.split('　')[0]}`;
 $('#b-hub').onclick = () => { keepLast(S.node); go('hub'); };
 
@@ -14,7 +14,7 @@ const hub = async () => { const L = [[S.sc['1-1'] ? 'home' : 'film', 'hub_story'
     <button type="button" class="wgo" id="wu"><span aria-hidden="true">▲</span><b></b></button>
     <div class="wbox"><div class="wheel${S.last ? ' sm' : ''}" id="wh" role="group" aria-label="三個入口，上下滑動切換">${L.map((c, i) => `<button type="button" class="wc" data-g="${c[0]}" data-i="${i}">${moving(c[1])}<span class="wt"><i lang="en">${c[3]}</i><b>${c[2]}</b><em>${c[4]}</em><u>${c[5]}</u></span></button>`).join('')}</div><p class="wdot" aria-hidden="true">${L.map(() => '<i></i>').join('')}</p></div>
     <button type="button" class="wgo" id="wd"><span aria-hidden="true">▼</span><b></b></button>
-    <button type="button" class="lnk" id="mv">做到哪都會自動存。要換手機？</button></div>`, 1); $('#mv').onclick = moveOn; if (S.last) $('#last').onclick = () => done(S.last); wheel($('#wh', p), hubAt, i => { hubAt = i; $$('.wdot i', p).forEach((e, j) => e.classList.toggle('on', j === i)); [['#wu', i + 2], ['#wd', i + 1]].forEach(([q, j]) => { $(q + ' b', p).textContent = L[j % 3][2]; }); }, done); }); S.last = ''; go(to); };
+    <button type="button" class="lnk" id="mv">做到哪都會自動存。要換手機？</button></div>`, 1); $('#mv').onclick = moveOn; if (S.last) $('#last').onclick = () => done(S.last); wheel($('#wh', p), hubAt, i => { hubAt = i; $$('.wdot i', p).forEach((e, j) => e.classList.toggle('on', j === i)); [['#wu', i + 2], ['#wd', i + 1]].forEach(([q, j]) => { $(q + ' b', p).textContent = L[j % 3][2]; }); }, done); touchdown(); }); S.last = ''; go(to); };
 
 const menu = html => wait(done => { stage(''); const p = panel(html, 1); $$('[data-g]', p).forEach(b => b.onclick = () => done(b.dataset.g)); });
 const free = async () => { const n = (S.chips || []).length, q = SK.filter(k => S.st?.[k]?.rep).length;
@@ -26,7 +26,7 @@ const free = async () => { const n = (S.chips || []).length, q = SK.filter(k => 
 const hall = async () => { const r = await wait(done => { stage(''); const p = panel(`<h2>晶圓展示廳</h2><div class="doors two2">
   ${door('cab', 'in_cab', '我的展示櫃', 'My Cabinet', '你做的晶片、解開的證明、走過的路。', '')}
   ${door('real', 'in_real', '真實的晶圓廠', 'Real Fab', '機台長什麼樣、怎麼搭、晶片怎麼做。', '')}</div>
-  <button type="button" class="btn sec" data-g="about">影片：晶片是什麼<small>二十秒，看它怎麼印出來。</small></button>`, 1); $$('[data-g]', p).forEach(b => b.onclick = () => done(b.dataset.g)); }); go(r); };
+  <button type="button" class="btn sec" data-g="about">影片：晶片是什麼<small>二十秒，看它怎麼印出來。</small></button><button type="button" class="btn sec" data-g="intro">重看開場影片<small>二十六秒，看完回首頁。</small></button>`, 1); $$('[data-g]', p).forEach(b => b.onclick = () => done(b.dataset.g)); }); go(r); };
 
 /* 換手機：首頁和展示櫃都按得到 */
 const wireKeep = () => { $('#ko').onclick = () => NOUS_KEEP.out(P, open, toast); $('#ki').onclick = takeBack; };

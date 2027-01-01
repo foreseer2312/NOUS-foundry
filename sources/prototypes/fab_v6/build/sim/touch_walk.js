@@ -22,6 +22,7 @@ const PAGE = () => {
     const ok = P.ok, tap = (el, note) => el ? { el, act: 'tap', note } : null;
     const say = q('#next'), film = q('.film'), ph = P.ph, pickOne = L => L[Math.floor(Math.random() * L.length)];
     if (q('.ship:not(.out)')) return { act: 'wait' };
+    if (S.node === 'intro') return q('#skip') ? tap(vis(q('#play')) ? q('#play') : q('#skip'), '開場影片') : { act: 'wait' };
     if (q('.film.ask')) return tap(q(`.film.ask [data-v="${P.odd}"]`), '要不要聲音');
     if (P.out && S.node !== 'hub') return tap(q('dialog[open]') ? q('dialog[open] #cl') || q('dialog[open] .btn:last-of-type') : q('#b-hub'), '回大廳');
     if (S.node === 'hub') { const w = q('#wh'); if (!w) return { act: 'wait' }; if (ph === 'story' && vis(q('#last')) && /^(\d|X-|bye|home|back)/.test(S.last)) return tap(q('#last'), '首頁接著上次'); const G = { story: ['film', 'home'], chip: ['free'], nine: ['free'], design: ['free'], bench: ['free'], hall: ['hall'] }[ph], c = [...document.querySelectorAll('.wc')].find(x => G.includes(x.dataset.g)); if (w.dataset.still !== '1') return { act: 'wait' }; if (c.classList.contains('on')) { return { el: c, act: 'tap', note: '首頁進' + ph, mid: 1 }; } return P.spin === '滑' ? { el: w, act: 'spin', note: '首頁滑轉盤' } : tap(q('#wd'), '首頁按 ▼'); }
