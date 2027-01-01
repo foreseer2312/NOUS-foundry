@@ -15,7 +15,7 @@
 | 九站的證明 | `mus_fan` | V3 的 fanfare，9 秒 |
 | 案件本、下班 | `mus_night` | Open Books at Midnight，69 秒 |
 | 拿到證明 | `mus_cert` | 乘風旅行，後段 33 秒 |
-| V6 的開場影片、首頁轉盤、探索模式、展示廳 | `mus_hub`（只在 V6） | Tail Twitch Waltz，第 4.33 秒（樂團進來）到結尾，89 秒 |
+| V6 的開場影片、首頁轉盤、探索模式、展示廳 | `mus_hub`（只在 V6） | Unfinished Inventory（M1）原曲，從第 2 秒起，中段在拍點上重複一次，99 秒；開頭加 5 dB；低音落在影片第 8.7 秒「它來自一座平常進不去的工廠」 |
 | 黃光區、長晶廠、礦場的底聲 | `amb_fab`、`amb_grow`、`amb_wind` | 程式合成 |
 | 吹風、印晶片、清潔石、電話、爐子、3 號機 | `blow`、`print`、`stone`、`ring`、`fire`、`m3` | 程式合成 |
 | 旋鈕、證據卡 | `dial`、`card` | 程式合成 |

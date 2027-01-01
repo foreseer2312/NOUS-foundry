@@ -20,8 +20,8 @@ const Snd = (() => {
   /* 換幕時圖和節點會連續改幾次，等定下來再換聲音 */
   const settle = () => { clearTimeout(timer); timer = setTimeout(() => { if (!on || !ctx) return;
     const a = want.amb; if (!a) drop('amb'); else if (!same('amb', ...a)) { drop('amb'); lay('amb', a[0], a[1], amb); }
-    const m = want.mus; if (!m) drop('mus'); else if (now.mus?.k !== m) { drop('mus'); if (!(Date.now() - ended[m] < REST * 1000)) lay('mus', m === PAIR[0] ? PAIR[turn++ % 2] : m, want.soft ? .6 : 1, mus, m); }
-    else { const o = now.mus, v = want.soft ? .6 : 1; if (o.s && o.v !== v) to(o.g, o.v = v, 1); } }, 60); };      // 影片接到首頁是同一首，只慢慢變大聲
+    const m = want.mus; if (!m) drop('mus'); else if (now.mus?.k !== m) { drop('mus'); if (!(Date.now() - ended[m] < REST * 1000)) lay('mus', m === PAIR[0] ? PAIR[turn++ % 2] : m, want.soft ? .8 : 1, mus, m); }
+    else { const o = now.mus, v = want.soft ? .8 : 1; if (o.s && o.v !== v) to(o.g, o.v = v, 1); } }, 60); };      // 影片接到首頁是同一首，只慢慢變大聲
   const icon = () => { document.querySelectorAll('.b-snd').forEach(b => { b.setAttribute('aria-pressed', !!on); b.setAttribute('aria-label', on ? '聲音：開，點一下關掉' : '聲音：關，點一下打開'); b.innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path d="${on ? 'M15 9a4 4 0 0 1 0 6M17.5 6.5a7.5 7.5 0 0 1 0 11' : 'M15.5 9.5l5 5M20.5 9.5l-5 5'}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`; }); };
   const set = v => { on = v ? 1 : 0; try { localStorage.setItem(KEY, on); } catch (e) {} icon(); if (on) { start(); ctx?.resume(); settle(); } else if (ctx) { drop('amb'); drop('mus'); ctx.suspend(); } };
   /* 瀏覽器規定：點過畫面才能出聲。每次點都確認一下，切回分頁也接得回來 */
