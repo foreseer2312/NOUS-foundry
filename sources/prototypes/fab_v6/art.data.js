@@ -216,59 +216,59 @@ const ARTS = {
   "own": 1
  },
  "e_analog": {
-  "img": "img/W2.webp",
+  "img": "img/e_analog.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "e_mask": {
-  "img": "img/d_writer.webp",
+  "img": "img/e_mask.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "e_mat": {
-  "img": "img/grow.webp",
+  "img": "img/e_mat.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "e_fac": {
-  "img": "img/g_base.webp",
+  "img": "img/e_fac.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "e_equip": {
-  "img": "img/W6.webp",
+  "img": "img/e_equip.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "e_litho": {
-  "img": "img/W4.webp",
+  "img": "img/e_litho.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "e_thin": {
-  "img": "img/d_cvd.webp",
+  "img": "img/e_thin.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "e_device": {
-  "img": "img/W3.webp",
+  "img": "img/e_device.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "e_integ": {
-  "img": "img/W5.webp",
+  "img": "img/e_integ.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "e_test": {
-  "img": "img/W8.webp",
+  "img": "img/e_test.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "e_pack": {
-  "img": "img/W7.webp",
+  "img": "img/e_pack.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "x_layout": {
   "img": "",
