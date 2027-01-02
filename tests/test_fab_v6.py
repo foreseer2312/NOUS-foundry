@@ -211,7 +211,7 @@ def test_redo_list_has_everything_needed_to_make_them_again():
 
 
 def test_tour_pictures_have_their_own_short_list():
-    """製程介紹要生的圖和影片，單獨一份：十二張定妝照都在，每一格都能整段複製"""
+    """晶片背後的工程師要生的圖和影片，單獨一份：十二張定妝照都在，每一格都能整段複製"""
     from foundry import art_v6
     t = art_v6.tour_md()
     assert (V6 / 'assets-gemini-v6-tour.md').read_text(encoding='utf-8') == t

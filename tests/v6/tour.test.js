@@ -1,4 +1,4 @@
-// 製程介紹：十二種工程師、每一段製程的流程、影片和圖。node --test tests/v6/tour.test.js
+// 晶片背後的工程師：十二種工程師、每一段製程的流程、影片和圖。node --test tests/v6/tour.test.js
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), P = __dirname + '/../../sources/prototypes/fab_v6/', D = '../../sources/prototypes/fab_v6/';
 const T = require(D + 'tour.data.js'), { DEV } = require(D + 'real.data.js'), ARTS = new Function(fs.readFileSync(P + 'art.data.js', 'utf8') + ';return ARTS')();
 const bare = t => t.replace(/<[^>]+>/g, ''), long = t => Math.max(...t.split(/<br>|(?<=[。！？])/).map(x => bare(x).length)), has = f => fs.existsSync(P + f);

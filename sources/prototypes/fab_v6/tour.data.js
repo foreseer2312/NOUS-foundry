@@ -1,4 +1,4 @@
-/* 製程介紹的全部內容。頁面在 tour.js，照這份資料排，換一份同樣格式的就是另一套導覽：
+/* 晶片背後的工程師：全部內容。頁面在 tour.js，照這份資料排，換一份同樣格式的就是另一套導覽：
    groups 工程師怎麼分類；jobs 每一位：pic 定妝照（art.yaml 的格子）、wear 穿什麼和為什麼、at 在哪裡、day 一天、play 遊戲裡去哪裡試；
    procs 每一段製程：who 一到兩位工程師、media 影片和圖（第一格先放）、steps 流程、fact 真的工廠、dev 設備卡（real.data.js）。
    每一段都要有來源。真實的晶圓廠已經用過的來源，用 cite 照標題開頭拿過來 */
@@ -7,8 +7,8 @@ const TOUR = (() => {
   const ESD = { t: 'Desco：防靜電手冊（英文）', u: 'https://desco.descoindustries.com/pdf/ESD_Awareness_Booklet.pdf' }, PTI = { t: '力成：封裝和測試的流程', u: 'https://www.pti.com.tw/Handlers/CompanyAnnualReportDownload.ashx?lang=zh&id=5d525eca-085f-48a2-86af-ca925626ee4c' }, UMC = { t: '聯電新加坡徵才：元件工程師（英文）', u: 'https://sgcareers.umc.com/jobin.php?mid=322' };
   const cite = (k, ...t) => t.map(x => { const s = (B.REAL[k] || B.DEV[k]).src.find(s => s.t.startsWith(x)); if (!s) throw Error(`${k} 沒有來源 ${x}`); return s; });
   return {
-    t: '製程介紹',
-    lead: ['一顆晶片，要十二種工程師一起做。', '先看他們穿什麼、在哪裡上班。<br>點一位，再看這位手上的真實製程。', '穿著是常見的樣子，每家公司規定不同。'],
+    t: '晶片背後的工程師',
+    lead: ['一顆晶片，要十二種工程師一起做。', '每一種負責不同的一塊。<br>點一位，看穿什麼、在哪裡上班、一天做什麼。', '穿著是常見的樣子，每家公司規定不同。'],
     groups: [
       { t: '設計', l: '晶片還沒做，先畫出來。', jobs: ['digital', 'analog'] },
       { t: '晶圓和光罩', l: '做晶片的底，和印圖案的模板。', jobs: ['mat', 'mask'] },

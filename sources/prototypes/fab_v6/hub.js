@@ -8,7 +8,7 @@ $('#b-hub').onclick = () => { keepLast(S.node); go('hub'); };
 const storyTag = () => !S.sc['1-1'] ? '從第一天開始' : dueOut() ? '結果出來了' : S.fin.T4 ? '三個案子都解開了' : '接著查';
 /* 首頁：三個入口在同一個轉盤上，上下轉。記得上次停在哪一個 */
 let hubAt = 0;
-const hub = async () => { const L = [[S.sc['1-1'] ? 'home' : 'film', 'hub_story', '故事模式', 'Story Mode', '3 號機印糊了三天，明天要被拆。', storyTag()], ['free', 'hub_explore', '探索模式', 'Explorer Mode', '設計自己的晶片，開機台，查怪事。', S.chip ? '晶片做到一半' : '親手做做看'], ['hall', 'hub_hall', '晶圓展示廳', 'Fab Gallery', '認識十二種工程師，看晶片一段一段做出來。', '隨意逛逛']];
+const hub = async () => { const L = [[S.sc['1-1'] ? 'home' : 'film', 'hub_story', '故事模式', 'Story Mode', '3 號機印糊了三天，明天要被拆。', storyTag()], ['free', 'hub_explore', '探索模式', 'Explorer Mode', '設計自己的晶片，開機台，查怪事。', S.chip ? '晶片做到一半' : '親手做做看'], ['hall', 'hub_hall', '晶圓展示廳', 'Fab Gallery', '收好你的晶片，逛真實的工廠，認識工程師。', '隨意逛逛']];
   if (!N[S.last]) S.last = '';
   const to = await wait(done => { stage(''); const p = panel(`<div class="hubg">${S.last ? `<button type="button" class="btn sec" id="last">${lastSay()}</button>` : ''}<div class="hubh"><h1><span lang="en">NOUS Fab</span>掌上晶圓廠</h1></div>
     <button type="button" class="wgo" id="wu"><span aria-hidden="true">▲</span><b></b></button>
@@ -24,9 +24,9 @@ const free = async () => { const n = (S.chips || []).length, q = SK.filter(k => 
   ${door('map', 'in_nine', '九件怪事', 'Nine Mysteries', '九個工作站，每一站都有人搞不懂。', q ? `解開 ${q} 件` : '每一段約 8 分鐘')}</div>`)); };
 
 const hall = async () => { const r = await wait(done => { stage(''); const p = panel(`<h2>晶圓展示廳</h2><div class="doors big1">
-  ${door('tour', 'in_tour', '製程介紹', 'Meet the Engineers', '十二種工程師穿什麼、做什麼？點一位，看他們手上的每一段製程。', '不用先玩，直接看')}
   ${door('cab', 'in_cab', '我的展示櫃', 'My Cabinet', '你做的晶片、解開的證明、走過的路。', '')}
-  ${door('real', 'in_real', '真實的晶圓廠', 'Real Fab', '機台長什麼樣、怎麼搭、晶片怎麼做。', '')}</div>
+  ${door('real', 'in_real', '真實的晶圓廠', 'Real Fab', '機台長什麼樣、怎麼搭、晶片怎麼做。', '')}
+  ${door('tour', 'in_tour', '晶片背後的工程師', 'Meet the Engineers', '有哪些工程師？每一種負責哪一塊？', '不用先玩，直接看')}</div>
   <button type="button" class="btn sec" data-g="about">影片：晶片是什麼<small>二十秒，看它怎麼印出來。</small></button><button type="button" class="btn sec" data-g="intro">重看開場影片<small>二十六秒，看完回首頁。</small></button>`, 1); $$('[data-g]', p).forEach(b => b.onclick = () => done(b.dataset.g)); }); go(r); };
 
 /* 換手機：首頁和展示櫃都按得到 */

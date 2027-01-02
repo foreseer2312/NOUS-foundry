@@ -17,6 +17,7 @@ jobs:
           pip install -e '.[dev]'
           npm install
           npx playwright install --with-deps chromium
+          sudo apt-get install -y ffmpeg
       - name: 內容快照和頁面一致、回歸測試、注入錯誤測試
         run: pytest -q
       - name: 兩館共用的學習者模型、護照、證明（node 內建測試）
