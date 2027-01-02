@@ -211,9 +211,9 @@ const ARTS = {
   "own": 0
  },
  "e_digital": {
-  "img": "img/W1.webp",
+  "img": "img/e_digital.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "e_analog": {
   "img": "img/W2.webp",
