@@ -209,5 +209,120 @@ const ARTS = {
   "img": "",
   "clip": "film/film_saw.mp4",
   "own": 0
+ },
+ "e_digital": {
+  "img": "img/W1.webp",
+  "clip": "",
+  "own": 0
+ },
+ "e_analog": {
+  "img": "img/W2.webp",
+  "clip": "",
+  "own": 0
+ },
+ "e_mask": {
+  "img": "img/d_writer.webp",
+  "clip": "",
+  "own": 0
+ },
+ "e_mat": {
+  "img": "img/grow.webp",
+  "clip": "",
+  "own": 0
+ },
+ "e_fac": {
+  "img": "img/g_base.webp",
+  "clip": "",
+  "own": 0
+ },
+ "e_equip": {
+  "img": "img/W6.webp",
+  "clip": "",
+  "own": 0
+ },
+ "e_litho": {
+  "img": "img/W4.webp",
+  "clip": "",
+  "own": 0
+ },
+ "e_thin": {
+  "img": "img/d_cvd.webp",
+  "clip": "",
+  "own": 0
+ },
+ "e_device": {
+  "img": "img/W3.webp",
+  "clip": "",
+  "own": 0
+ },
+ "e_integ": {
+  "img": "img/W5.webp",
+  "clip": "",
+  "own": 0
+ },
+ "e_test": {
+  "img": "img/W8.webp",
+  "clip": "",
+  "own": 0
+ },
+ "e_pack": {
+  "img": "img/W7.webp",
+  "clip": "",
+  "own": 0
+ },
+ "x_layout": {
+  "img": "",
+  "clip": "",
+  "own": 0
+ },
+ "x_subfab": {
+  "img": "",
+  "clip": "",
+  "own": 0
+ },
+ "x_furnace": {
+  "img": "",
+  "clip": "",
+  "own": 0
+ },
+ "x_dice": {
+  "img": "",
+  "clip": "",
+  "own": 0
+ },
+ "x_bond": {
+  "img": "",
+  "clip": "",
+  "own": 0
+ },
+ "x_final": {
+  "img": "",
+  "clip": "",
+  "own": 0
+ },
+ "in_tour": {
+  "img": "img/g_team.webp",
+  "clip": "",
+  "own": 0
+ },
+ "film_pull": {
+  "img": "",
+  "clip": "",
+  "own": 0
+ },
+ "film_cmp": {
+  "img": "",
+  "clip": "",
+  "own": 0
+ },
+ "film_dice": {
+  "img": "",
+  "clip": "",
+  "own": 0
+ },
+ "film_bond": {
+  "img": "",
+  "clip": "",
+  "own": 0
  }
 };

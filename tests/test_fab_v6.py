@@ -210,6 +210,18 @@ def test_redo_list_has_everything_needed_to_make_them_again():
     assert '開場白' in t
 
 
+def test_tour_pictures_have_their_own_short_list():
+    """製程介紹要生的圖和影片，單獨一份：十二張定妝照都在，每一格都能整段複製"""
+    from foundry import art_v6
+    t = art_v6.tour_md()
+    assert (V6 / 'assets-gemini-v6-tour.md').read_text(encoding='utf-8') == t
+    want = [s for s in art_v6.slots(ROOT) if s['prio'] in (5, 6)]
+    assert len([s for s in want if s['slot'].startswith('e_') and s['code'][0] == 'N']) == 12
+    for s in want:
+        assert art_v6.block(s) in t
+    assert '開場白' in t and '### N1　' not in t
+
+
 def test_picture_list_says_how_files_get_in():
     """只把檔案丟進資料夾，遊戲不會換圖；清單要講清楚一定要跑那一行"""
     from foundry import art_v6
