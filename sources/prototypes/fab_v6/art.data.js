@@ -305,6 +305,11 @@ const ARTS = {
   "clip": "",
   "own": 1
  },
+ "x_pull": {
+  "img": "img/grow.webp",
+  "clip": "",
+  "own": 0
+ },
  "film_pull": {
   "img": "",
   "clip": "",

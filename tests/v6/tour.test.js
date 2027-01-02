@@ -29,3 +29,11 @@ test('一行二十五個字以內，沒有內部代號，也不寫製作過程',
   const walk = o => typeof o === 'string' ? assert.ok(long(o) <= 25, o) : o && typeof o === 'object' && Object.entries(o).forEach(([q, v]) => q !== 'src' && walk(v)); walk(T.lead); walk(T.jobs); walk(T.procs);
   assert.doesNotMatch(words(T), /待查|fab24hr|——|測試版|原型|企業版|客戶版|[AS][1-7]\b/);
 });
+test('重新查證後更正的說法：舊的不再出現，新的寫清楚（realism/evidence_tour.md 第二輪）', () => {
+  const w = bare(words(T)), all = w + bare(words(require(D + 'real.data.js')));
+  for (const x of ['把石英變成又純又圓', '手套和口罩：', '壓力放掉', '一輪長一層，做幾輪就有幾層', '紫色的光是電漿', '叫搬運系統工程師', '扳手、量表', '一顆一顆量，把壞的', '圖案是晶片上的 4 倍大']) assert.ok(!w.includes(x), x);
+  assert.ok(!all.includes('十五層'), '接線層數兩邊要一致');
+  const p = k => bare(words(T.procs[k])), j = k => bare(words(T.jobs[k]));
+  assert.match(p('logic'), /後端工程師/); assert.match(p('sand'), /原料工廠/); assert.match(p('wash'), /專門顧清洗/); assert.match(p('dope'), /擴散/); assert.match(p('move'), /AMHS/); assert.match(p('check'), /故障分析工程師/); assert.match(p('keep'), /大氣壓/);
+  assert.match(j('mat'), /工作服和髮帽/); assert.match(j('fac'), /機房/); assert.match(j('thin'), /好幾組/); assert.match(p('move'), /圖裡畫得比較少/);
+});

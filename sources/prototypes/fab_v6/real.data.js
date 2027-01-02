@@ -101,13 +101,13 @@ const REAL = {
   wire: { t: '接線和磨平', hook: '上百億個電晶體，線怎麼接？', dev: ['cmp'], s: [
     { t: '先猜', pic: 'layers', l: ['電晶體做好了，要用銅線接起來。', '先進晶片的線，接起來有幾十公里。', '這麼多線，怎麼擠得下？'], ans: 1, guess: [
       ['全部排在同一層', '線會互相擋住，繞不過去。<br>要往上疊。'],
-      ['往上蓋，一層疊一層', '對。現在的先進晶片，<br>上面大約疊了十五層線。'],
+      ['往上蓋，一層疊一層', '對。現在的先進晶片，<br>上面疊了十幾層到二十層左右的線。'],
       ['拉到晶片外面去接', '線太多，拉不出去。<br>要在晶片裡面，往上疊。']] },
     { t: '走一圈', l: ['蓋一層銅線，照這個順序。'], steps: [['鋪', '先鋪一層不導電的材料。'], ['挖溝', '線要走哪裡，就挖到哪裡。'], ['鋪襯層', '鋪一層很薄的金屬，不讓銅往外跑。'], ['填銅', '用電鍍，把溝填滿。'], ['磨平', '磨掉多的銅，再蓋下一層。']], f: '一層蓋完再一層，會重複很多圈。' },
     { t: '三個為什麼', l: ['這樣做，都有原因。按按看：'], cmp: [{ t: '為什麼先挖溝', l: ['銅用電漿很難挖走。', '所以先挖好溝，再把銅填進去。', 'IBM 在 1997 年宣布，晶片改用銅線。'] }, { t: '為什麼要襯層', l: ['銅會跑進旁邊的材料，把它弄壞。', '先鋪一層，把它擋住。'] }, { t: '為什麼要磨平', pic: 'd_cmp', l: ['每蓋完一層，表面就會凹凸不平。', '不磨平，下一層就印不清楚。'] }] },
     { t: '誰在這裡上班', jobs: [['研磨製程工程師', '把磨的條件調穩，顧品質。'], ['設備工程師', '排保養、裝機台，出狀況時找原因。'], ['製程整合工程師', '找每一站的人一起看，整條線順不順。']] }],
     seen: '2027-01-01', src: [
-      { t: 'IEEE Spectrum：晶片裡的銅線（英文）', u: 'https://spectrum.ieee.org/cobalt-could-untangle-chips-wiring-problems' },
+      { t: 'heise：Intel 的新製程，14、18 或 21 層接線（英文）', u: 'https://heise.de/en/news/Chip-technology-Intel-presents-its-latest-FinFET-process-family-9771288.html' }, { t: 'IEEE Spectrum：晶片裡的銅線（英文）', u: 'https://spectrum.ieee.org/cobalt-could-untangle-chips-wiring-problems' },
       { t: 'IBM：銅線的故事（英文）', u: 'https://www.ibm.com/history/copper-interconnects' },
       { t: 'SK 海力士：接線（英文）', u: 'https://news.skhynix.com/en/semiconductor-front-end-process-episode-6/' },
       { t: '科技新報：CMP 是什麼', u: 'https://technews.tw/2025/08/04/what-is-cmp/' },
