@@ -271,39 +271,39 @@ const ARTS = {
   "own": 1
  },
  "x_layout": {
-  "img": "",
+  "img": "img/x_layout.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "x_subfab": {
-  "img": "",
+  "img": "img/x_subfab.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "x_furnace": {
-  "img": "",
+  "img": "img/x_furnace.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "x_dice": {
-  "img": "",
+  "img": "img/x_dice.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "x_bond": {
-  "img": "",
+  "img": "img/x_bond.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "x_final": {
-  "img": "",
+  "img": "img/x_final.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "in_tour": {
-  "img": "img/g_team.webp",
+  "img": "img/in_tour.webp",
   "clip": "",
-  "own": 0
+  "own": 1
  },
  "film_pull": {
   "img": "",
