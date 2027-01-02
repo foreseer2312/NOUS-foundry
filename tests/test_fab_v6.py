@@ -159,6 +159,24 @@ def test_films_are_cut_to_the_part_the_player_sees(tmp_path):
             assert abs(seconds(root / art_v6.PAGE / s['file']) - want) < .12, code
 
 
+def gray(f, start, n=1):
+    """從第幾秒起的 n 格，縮小成灰階"""
+    return subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(start), '-i', str(f), '-frames:v', str(n), '-vf', 'scale=72:128,format=gray', '-f', 'rawvideo', '-'], capture_output=True, check=True).stdout
+
+
+def test_wire_saw_shot_in_the_story_film_is_the_new_one():
+    """故事 6-2：第 4 到 8 秒是新的切片鏡頭（切縫在下半部），前後兩段和總長不變"""
+    film, saw = V6 / 'film/film_f.mp4', V6 / 'film/film_saw.mp4'
+    far = lambda a, b: sum(abs(x - y) for x, y in zip(a, b)) / len(a)
+    assert abs(seconds(film) - 10.417) < .1
+    for t in (4.1, 6, 7.8):
+        assert far(gray(film, t), gray(saw, t - 4)) < 4, t
+    for t in (3.9, 8.1):
+        assert far(gray(film, t), gray(saw, 2)) > 15, t
+    story = (V6 / 'story.js').read_text(encoding='utf-8')
+    assert '切縫從底部往上長' in story
+
+
 def test_front_page_films_loop_without_a_jump():
     """首頁三段一直重播，最後一格要接得回第一格；也不能播到頭燈鏡片變白的那一段"""
     from foundry import art_v6
